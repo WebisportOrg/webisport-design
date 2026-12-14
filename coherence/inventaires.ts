@@ -6,29 +6,29 @@
 import {
   codes,
   type Doc,
-  fiches,
+  fileName,
   frontMatter,
-  GAMMES,
-  type Gamme,
-  liste,
-  nomDeFichier,
-  tableauxNommes,
-  texteVisible,
+  list,
+  namedTables,
+  RANGES,
+  type Range,
+  sheets,
+  visibleText,
 } from './doc.ts'
 
 /** Les plateformes où une entrée doit exister, par Gamme (en-tête « Comment le lire »). */
-const PLATEFORMES: Record<Gamme, string[]> = {
+const PLATFORMS: Record<Range, string[]> = {
   outils: ['flutter', 'php', 'react'],
   publication: ['php', 'remotion', 'html'],
 }
 /** Le rôle du Thème de Club employé. Plusieurs se combinent : `chrome, accent`. */
 const THEMES = ['chrome', 'accent', 'dérivé', '—']
-const COUCHES: Record<string, string> = { Composant: 'composants', Modèle: 'modeles' }
-const PRIORITES = ['P1', 'P2', 'P3']
+const LAYERS: Record<string, string> = { Composant: 'composants', Modèle: 'modeles' }
+const PRIORITIES = ['P1', 'P2', 'P3']
 /** Le Rang n'est que dans le tableau des P1 : il ne se lit pas ici. */
-const ENTETE = ['Couche', 'Nom', 'Identifiant', 'Plateformes', 'Priorité', 'Thème', 'Remplace']
+const HEADER = ['Couche', 'Nom', 'Identifiant', 'Plateformes', 'Priorité', 'Thème', 'Remplace']
 
-export interface Entree {
+export interface Entry {
   couche: string
   nom: string
   identifiants: string[]
@@ -38,113 +38,112 @@ export interface Entree {
   ligne: number
 }
 
-const separer = (cellule: string) =>
-  cellule
+const split = (cell: string) =>
+  cell
     .split(',')
     .map((s) => s.trim())
     .filter((s) => s !== '' && s !== '—')
 
-const memes = (a: string[], b: string[]) => [...a].sort().join('|') === [...b].sort().join('|')
+const same = (a: string[], b: string[]) => [...a].sort().join('|') === [...b].sort().join('|')
 
 /** Les entrées de l'inventaire d'une Gamme, et ses tableaux illisibles. */
-export function lireInventaire(doc: Doc, g: Gamme) {
-  const contenu = doc.fichiers.get(`${g}/inventaire.md`)
-  const lus = tableauxNommes(texteVisible(contenu ?? ''), ENTETE)
-  const entrees: Entree[] = lus.lignes.map(({ cellules: c, ligne }) => ({
+export function readInventory(doc: Doc, g: Range) {
+  const content = doc.fichiers.get(`${g}/inventaire.md`)
+  const readValues = namedTables(visibleText(content ?? ''), HEADER)
+  const entries: Entry[] = readValues.lignes.map(({ cellules: c, ligne: line }) => ({
     couche: c.Couche ?? '',
     nom: c.Nom ?? '',
     identifiants: codes(c.Identifiant ?? ''),
-    plateformes: separer(c.Plateformes ?? ''),
+    plateformes: split(c.Plateformes ?? ''),
     priorite: c['Priorité'] ?? '',
     themes: (c['Thème'] ?? '')
       .split(',')
       .map((s) => s.trim())
       .filter((s) => s !== ''),
-    ligne,
+    ligne: line,
   }))
-  return { contenu, entrees, illisibles: lus.illisibles }
+  return { contenu: content, entrees: entries, illisibles: readValues.illisibles }
 }
 
-function verifierGamme(doc: Doc, g: Gamme, aVenir: readonly string[]): string[] {
-  const fichier = `${g}/inventaire.md`
-  const { contenu, entrees, illisibles } = lireInventaire(doc, g)
-  const fautes = illisibles.map(
-    ({ ligne, absentes }) =>
-      `${fichier}:${ligne} : tableau d’inventaire illisible, colonnes absentes : ${absentes.join(', ')}`,
+function checkRange(doc: Doc, g: Range, upcoming: readonly string[]): string[] {
+  const file = `${g}/inventaire.md`
+  const { contenu: content, entrees: entries, illisibles: unreadable } = readInventory(doc, g)
+  const faults = unreadable.map(
+    ({ ligne: line, absentes: missingOnes }) =>
+      `${file}:${line} : tableau d’inventaire illisible, colonnes absentes : ${missingOnes.join(', ')}`,
   )
-  const chemin = (e: Entree) =>
-    `${g}/${COUCHES[e.couche] ?? 'composants'}/${nomDeFichier(e.nom)}.md`
+  const path = (e: Entry) => `${g}/${LAYERS[e.couche] ?? 'composants'}/${fileName(e.nom)}.md`
 
-  const parNom = new Map<string, Entree>()
-  for (const e of entrees) {
-    const ici = `${fichier}:${e.ligne}`
-    const premiere = parNom.get(e.nom)
-    if (premiere) fautes.push(`${ici} : « ${e.nom} » déjà inscrit à la ligne ${premiere.ligne}`)
-    else parNom.set(e.nom, e)
-    if (!(e.couche in COUCHES))
-      fautes.push(`${ici} : couche « ${e.couche} » inconnue (${Object.keys(COUCHES).join(', ')})`)
-    if (!PRIORITES.includes(e.priorite))
-      fautes.push(`${ici} : priorité « ${e.priorite} » inconnue (P1, P2, P3)`)
-    for (const p of e.plateformes.filter((p) => !PLATEFORMES[g].includes(p)))
-      fautes.push(`${ici} : plateforme « ${p} » inconnue (${PLATEFORMES[g].join(', ')})`)
+  const byName = new Map<string, Entry>()
+  for (const e of entries) {
+    const here = `${file}:${e.ligne}`
+    const firstOne = byName.get(e.nom)
+    if (firstOne) faults.push(`${here} : « ${e.nom} » déjà inscrit à la ligne ${firstOne.ligne}`)
+    else byName.set(e.nom, e)
+    if (!(e.couche in LAYERS))
+      faults.push(`${here} : couche « ${e.couche} » inconnue (${Object.keys(LAYERS).join(', ')})`)
+    if (!PRIORITIES.includes(e.priorite))
+      faults.push(`${here} : priorité « ${e.priorite} » inconnue (P1, P2, P3)`)
+    for (const p of e.plateformes.filter((p) => !PLATFORMS[g].includes(p)))
+      faults.push(`${here} : plateforme « ${p} » inconnue (${PLATFORMS[g].join(', ')})`)
     for (const t of e.themes.filter((t) => !THEMES.includes(t)))
-      fautes.push(`${ici} : thème « ${t} » inconnu (${THEMES.join(', ')})`)
+      faults.push(`${here} : thème « ${t} » inconnu (${THEMES.join(', ')})`)
   }
 
-  const ecrites = new Set<string>()
-  for (const f of fiches(doc).filter((f) => f.partie === g && f.type !== 'fondation')) {
-    const champs = frontMatter(f.contenu)?.champs ?? {}
-    const nom = typeof champs.nom === 'string' ? champs.nom : ''
-    const e = parNom.get(nom)
+  const writtenOnes = new Set<string>()
+  for (const f of sheets(doc).filter((f) => f.partie === g && f.type !== 'fondation')) {
+    const fields = frontMatter(f.contenu)?.champs ?? {}
+    const name = typeof fields.nom === 'string' ? fields.nom : ''
+    const e = byName.get(name)
     if (!e) {
-      fautes.push(`${f.chemin} : « ${nom} » absent de ${fichier}`)
+      faults.push(`${f.chemin} : « ${name} » absent de ${file}`)
       continue
     }
-    ecrites.add(nom)
+    writtenOnes.add(name)
     if (e.priorite !== 'P1') {
-      fautes.push(
-        `${f.chemin} : « ${nom} » est ${e.priorite} dans ${fichier} (ligne ${e.ligne}) : pas de Fiche pour une P2 ou une P3`,
+      faults.push(
+        `${f.chemin} : « ${name} » est ${e.priorite} dans ${file} (ligne ${e.ligne}) : pas de Fiche pour une P2 ou une P3`,
       )
       continue
     }
-    if (f.chemin !== chemin(e)) {
-      fautes.push(`${f.chemin} : la Fiche « ${nom} » doit s’appeler ${chemin(e)}`)
+    if (f.chemin !== path(e)) {
+      faults.push(`${f.chemin} : la Fiche « ${name} » doit s’appeler ${path(e)}`)
       continue
     }
-    const source = `(${fichier}:${e.ligne})`
-    const comparer = (champ: string, trouve: string[], attendu: string[]) => {
-      if (!memes(trouve, attendu))
-        fautes.push(
-          `${f.chemin} : ${champ} « ${trouve.join(', ')} » au lieu de « ${attendu.join(', ')} » ${source}`,
+    const source = `(${file}:${e.ligne})`
+    const compare = (field: string, found: string[], expected: string[]) => {
+      if (!same(found, expected))
+        faults.push(
+          `${f.chemin} : ${field} « ${found.join(', ')} » au lieu de « ${expected.join(', ')} » ${source}`,
         )
     }
-    comparer('identifiant', liste(champs, 'identifiant'), e.identifiants)
-    comparer('plateformes', liste(champs, 'plateformes'), e.plateformes)
-    comparer(
+    compare('identifiant', list(fields, 'identifiant'), e.identifiants)
+    compare('plateformes', list(fields, 'plateformes'), e.plateformes)
+    compare(
       'thème',
-      liste(champs, 'theme'),
+      list(fields, 'theme'),
       e.themes.filter((t) => t !== '—'),
     )
   }
 
-  for (const e of entrees.filter((e) => e.priorite === 'P1' && !ecrites.has(e.nom)))
-    if (!aVenir.includes(e.nom))
-      fautes.push(`${fichier}:${e.ligne} : « ${e.nom} » est P1 mais ${chemin(e)} n’existe pas`)
-  for (const nom of contenu === undefined ? [] : aVenir) {
-    const e = parNom.get(nom)
-    if (e && ecrites.has(nom))
-      fautes.push(
-        `${chemin(e)} : la Fiche existe, retirer « ${nom} » de FICHES_A_VENIR.${g} (coherence/a-venir.ts)`,
+  for (const e of entries.filter((e) => e.priorite === 'P1' && !writtenOnes.has(e.nom)))
+    if (!upcoming.includes(e.nom))
+      faults.push(`${file}:${e.ligne} : « ${e.nom} » est P1 mais ${path(e)} n’existe pas`)
+  for (const name of content === undefined ? [] : upcoming) {
+    const e = byName.get(name)
+    if (e && writtenOnes.has(name))
+      faults.push(
+        `${path(e)} : la Fiche existe, retirer « ${name} » de FICHES_A_VENIR.${g} (coherence/a-venir.ts)`,
       )
     else if (e?.priorite !== 'P1')
-      fautes.push(`coherence/a-venir.ts : « ${nom} » n’est pas une P1 de ${fichier}`)
+      faults.push(`coherence/a-venir.ts : « ${name} » n’est pas une P1 de ${file}`)
   }
-  return fautes
+  return faults
 }
 
-export function verifierInventaires(
+export function checkInventories(
   doc: Doc,
-  aVenir: Readonly<Record<Gamme, readonly string[]>>,
+  upcoming: Readonly<Record<Range, readonly string[]>>,
 ): string[] {
-  return GAMMES.flatMap((g) => verifierGamme(doc, g, aVenir[g]))
+  return RANGES.flatMap((g) => checkRange(doc, g, upcoming[g]))
 }

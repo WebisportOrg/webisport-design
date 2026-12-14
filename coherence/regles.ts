@@ -4,31 +4,23 @@
 // vérificateurs. Le Floor est regroupé en tête de chaque fichier, pour être recopié tel quel dans le
 // skill. Copié de Katalyx (`coherence/regles.ts`, v0.2.1), puis adapté aux Gammes et aux
 // vérificateurs de Webisport.
-import {
-  codes,
-  type Doc,
-  PARTIES,
-  rubriques,
-  tableaux,
-  tableauxNommes,
-  texteVisible,
-} from './doc.ts'
+import { codes, type Doc, namedTables, PARTS, sheetSections, tables, visibleText } from './doc.ts'
 
-export const FICHIERS_DE_REGLES = PARTIES.map((p) => `${p}/regles.md`)
+export const RULE_FILES = PARTS.map((p) => `${p}/regles.md`)
 /** La Fiche de Fondation « Règles » (ADR 0011) : elle explique les règles, sans en définir. */
-export const FICHE_REGLES = 'socle/fondations/regles.md'
-export const ENTETE_REGLES = ['Identifiant', 'Niveau', 'Vérificateur', 'Énoncé', 'Source']
-export const NIVEAUX = ['Floor', 'Reflex', 'Finish']
+export const RULES_SHEET = 'socle/fondations/regles.md'
+export const RULES_HEADER = ['Identifiant', 'Niveau', 'Vérificateur', 'Énoncé', 'Source']
+export const LEVEL_NAMES = ['Floor', 'Reflex', 'Finish']
 /**
  * `lint` : une règle ast-grep lancée par `webisport-design verifier` dans un Support (ADR 0008) ;
  * `test` : un test du dépôt ou d'un Support (chaîne, `meetsGuideline`, axe-core) ; `capture` : une
  * Planche ; `relecture` : le relecteur sans contexte, puis Victor.
  */
-export const VERIFICATEURS = ['lint', 'test', 'capture', 'relecture']
+export const CHECKERS = ['lint', 'test', 'capture', 'relecture']
 /** Les vérificateurs automatiques : une règle qui en a un est citée par son identifiant. */
-export const AUTOMATIQUES = ['lint', 'test']
+export const AUTOMATIC = ['lint', 'test']
 
-export interface Regle {
+export interface Rule {
   identifiant: string
   niveau: string
   verificateurs: string[]
@@ -38,8 +30,8 @@ export interface Regle {
 }
 
 /** Les vérificateurs d'une cellule : `lint, relecture` → `['lint', 'relecture']`. */
-export const verificateursDe = (cellule: string) =>
-  cellule
+export const checkersOf = (cell: string) =>
+  cell
     .split(',')
     .map((v) => v.trim())
     .filter((v) => v !== '')
@@ -52,31 +44,31 @@ interface Section {
 }
 
 /** Les sections d'un `regles.md`, précédées du texte écrit avant le premier titre `## `. */
-function sections(contenu: string): Section[] {
-  const titrees = rubriques(contenu)
-  const avant = texteVisible(contenu)
+function sections(content: string): Section[] {
+  const titled = sheetSections(content)
+  const before = visibleText(content)
     .split('\n')
-    .slice(0, (titrees[0]?.ligne ?? Number.POSITIVE_INFINITY) - 1)
+    .slice(0, (titled[0]?.ligne ?? Number.POSITIVE_INFINITY) - 1)
     .join('\n')
-  return [{ titre: undefined, contenu: avant, debut: 1 }, ...titrees]
+  return [{ titre: undefined, contenu: before, debut: 1 }, ...titled]
 }
 
 /** Les règles des trois `regles.md`, dans l'ordre Socle, Outils, Publication. */
-export function reglesDe(doc: Doc): Regle[] {
-  return FICHIERS_DE_REGLES.flatMap((fichier) => {
-    const contenu = doc.fichiers.get(fichier)
-    if (contenu === undefined) return []
-    return sections(contenu).flatMap((section) =>
-      tableauxNommes(section.contenu, ENTETE_REGLES, section.debut).lignes.map(
-        ({ cellules, ligne }) => {
-          const identifiant = cellules.Identifiant ?? ''
+export function rulesOf(doc: Doc): Rule[] {
+  return RULE_FILES.flatMap((file) => {
+    const content = doc.fichiers.get(file)
+    if (content === undefined) return []
+    return sections(content).flatMap((section) =>
+      namedTables(section.contenu, RULES_HEADER, section.debut).lignes.map(
+        ({ cellules: cells, ligne: line }) => {
+          const identifier = cells.Identifiant ?? ''
           return {
-            identifiant: /^\s*`[^`]+`\s*$/.test(identifiant) ? (codes(identifiant)[0] ?? '') : '',
-            niveau: cellules.Niveau ?? '',
-            verificateurs: verificateursDe(cellules['Vérificateur'] ?? ''),
-            fichier,
+            identifiant: /^\s*`[^`]+`\s*$/.test(identifier) ? (codes(identifier)[0] ?? '') : '',
+            niveau: cells.Niveau ?? '',
+            verificateurs: checkersOf(cells['Vérificateur'] ?? ''),
+            fichier: file,
             section: section.titre,
-            ligne,
+            ligne: line,
           }
         },
       ),
@@ -85,68 +77,64 @@ export function reglesDe(doc: Doc): Regle[] {
 }
 
 /** Les tableaux mal placés (avant tout titre) ou qui ont perdu une colonne attendue. */
-function tableauxFautifs(fichier: string, contenu: string): string[] {
-  return sections(contenu).flatMap((section) => [
+function faultyTables(file: string, content: string): string[] {
+  return sections(content).flatMap((section) => [
     ...(section.titre === undefined
-      ? tableaux(section.contenu, section.debut)
-          .filter((t) => ENTETE_REGLES.every((nom) => t.entete.includes(nom)))
+      ? tables(section.contenu, section.debut)
+          .filter((t) => RULES_HEADER.every((name) => t.entete.includes(name)))
           .map(
             (t) =>
-              `${fichier}:${t.ligne} : tableau de règles hors de toute section : le ranger sous « ## Floor » ou une autre section`,
+              `${file}:${t.ligne} : tableau de règles hors de toute section : le ranger sous « ## Floor » ou une autre section`,
           )
       : []),
-    ...tableauxNommes(section.contenu, ENTETE_REGLES, section.debut).illisibles.map(
-      ({ ligne, absentes }) =>
-        `${fichier}:${ligne} : tableau de règles illisible, colonnes absentes : ${absentes.join(', ')}`,
+    ...namedTables(section.contenu, RULES_HEADER, section.debut).illisibles.map(
+      ({ ligne: line, absentes: missingOnes }) =>
+        `${file}:${line} : tableau de règles illisible, colonnes absentes : ${missingOnes.join(', ')}`,
     ),
   ])
 }
 
-export function verifierRegles(doc: Doc): string[] {
-  const fautes: string[] = [...doc.fichiers.keys()]
-    .filter(
-      (c) => /(^|\/)regles\.md$/.test(c) && !FICHIERS_DE_REGLES.includes(c) && c !== FICHE_REGLES,
-    )
+export function checkRules(doc: Doc): string[] {
+  const faults: string[] = [...doc.fichiers.keys()]
+    .filter((c) => /(^|\/)regles\.md$/.test(c) && !RULE_FILES.includes(c) && c !== RULES_SHEET)
     .map((c) => `${c} : un fichier de règles vit dans socle/, outils/ ou publication/`)
-  for (const fichier of FICHIERS_DE_REGLES) {
-    const contenu = doc.fichiers.get(fichier)
-    if (contenu === undefined) continue
-    fautes.push(...tableauxFautifs(fichier, contenu))
-    const premiere = rubriques(contenu)[0]
-    if (premiere && premiere.titre !== 'Floor')
-      fautes.push(
-        `${fichier} : la première section doit être « ## Floor », pas « ${premiere.titre} »`,
-      )
+  for (const file of RULE_FILES) {
+    const content = doc.fichiers.get(file)
+    if (content === undefined) continue
+    faults.push(...faultyTables(file, content))
+    const firstOne = sheetSections(content)[0]
+    if (firstOne && firstOne.titre !== 'Floor')
+      faults.push(`${file} : la première section doit être « ## Floor », pas « ${firstOne.titre} »`)
   }
 
-  const vus = new Map<string, string>()
-  for (const r of reglesDe(doc)) {
-    const ici = `${r.fichier}:${r.ligne}`
-    if (r.identifiant === '') fautes.push(`${ici} : identifiant absent (entre accents graves)`)
-    else if (vus.has(r.identifiant))
-      fautes.push(
-        `${ici} : identifiant « ${r.identifiant} » déjà employé (${vus.get(r.identifiant)})`,
+  const seenOnes = new Map<string, string>()
+  for (const r of rulesOf(doc)) {
+    const here = `${r.fichier}:${r.ligne}`
+    if (r.identifiant === '') faults.push(`${here} : identifiant absent (entre accents graves)`)
+    else if (seenOnes.has(r.identifiant))
+      faults.push(
+        `${here} : identifiant « ${r.identifiant} » déjà employé (${seenOnes.get(r.identifiant)})`,
       )
     else if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(r.identifiant))
-      fautes.push(
-        `${ici} : identifiant « ${r.identifiant} » hors de l’anglais ASCII (minuscules, chiffres, tirets)`,
+      faults.push(
+        `${here} : identifiant « ${r.identifiant} » hors de l’anglais ASCII (minuscules, chiffres, tirets)`,
       )
-    if (r.identifiant !== '' && !vus.has(r.identifiant)) vus.set(r.identifiant, ici)
+    if (r.identifiant !== '' && !seenOnes.has(r.identifiant)) seenOnes.set(r.identifiant, here)
 
-    if (!NIVEAUX.includes(r.niveau))
-      fautes.push(`${ici} : niveau « ${r.niveau} » inconnu (${NIVEAUX.join(', ')})`)
-    const inconnus = r.verificateurs.filter((v) => !VERIFICATEURS.includes(v))
-    if (r.verificateurs.length === 0 || inconnus.length > 0)
-      fautes.push(
-        `${ici} : vérificateur « ${inconnus.join(', ')} » inconnu (${VERIFICATEURS.join(', ')})`,
+    if (!LEVEL_NAMES.includes(r.niveau))
+      faults.push(`${here} : niveau « ${r.niveau} » inconnu (${LEVEL_NAMES.join(', ')})`)
+    const unknowns = r.verificateurs.filter((v) => !CHECKERS.includes(v))
+    if (r.verificateurs.length === 0 || unknowns.length > 0)
+      faults.push(
+        `${here} : vérificateur « ${unknowns.join(', ')} » inconnu (${CHECKERS.join(', ')})`,
       )
 
     if (r.niveau === 'Floor' && r.section !== undefined && r.section !== 'Floor')
-      fautes.push(`${ici} : règle Floor hors de la section « Floor »`)
-    if (r.section === 'Floor' && NIVEAUX.includes(r.niveau) && r.niveau !== 'Floor')
-      fautes.push(`${ici} : règle ${r.niveau} dans la section « Floor »`)
-    if (r.niveau === 'Finish' && r.verificateurs.some((v) => AUTOMATIQUES.includes(v)))
-      fautes.push(`${ici} : une règle Finish n’est jamais vérifiée par lint ni test`)
+      faults.push(`${here} : règle Floor hors de la section « Floor »`)
+    if (r.section === 'Floor' && LEVEL_NAMES.includes(r.niveau) && r.niveau !== 'Floor')
+      faults.push(`${here} : règle ${r.niveau} dans la section « Floor »`)
+    if (r.niveau === 'Finish' && r.verificateurs.some((v) => AUTOMATIC.includes(v)))
+      faults.push(`${here} : une règle Finish n’est jamais vérifiée par lint ni test`)
   }
-  return fautes
+  return faults
 }

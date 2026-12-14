@@ -1,0 +1,7 @@
+/* Décaler ou colorer un anneau retiré ne le rend pas : rien de visible ne remplace l'outline. */
+.ws-field:focus-visible {
+  outline: none;
+  outline-offset: var(--ws-focus-offset);
+  outline-color: var(--ws-focus);
+  outline-width: var(--ws-focus-width);
+}

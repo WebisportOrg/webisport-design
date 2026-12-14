@@ -24,7 +24,7 @@ Elle ne fixe pas le détail de chaque Composant, dans sa Fiche.
 - **Règle** · Floor · relecture `meaning-by-color-alone` : une erreur porte toujours une icône et un texte.
 - **Règle** · Floor · test `touch-target-too-small` : 48 × 48 dp dans les apps, 24 × 24 px sur le web.
 - **Règle** · Floor · relecture `focus-ring` : un anneau de 2 px décalé de 2 px, dans le rôle de focus fixe du Socle.
-- **Règle** · Floor · lint `outline-none` : jamais `outline: none` sans remplacement.
+- **Règle** · Floor · lint `outline-none` : jamais `outline: none` sans remplacement visible (un `outline` non nul, une `box-shadow`, une bordure) ; décaler ou colorer un anneau retiré ne le rend pas.
 - **Règle** · Floor · relecture `text-scaling-blocked` : l'agrandissement du texte n'est jamais bloqué, et les écrans tiennent 200 %.
 - **Règle** · Floor · relecture `reduced-motion-ignored` : mouvement réduit, transition instantanée ou fondu de 100 ms au plus.
 - **Règle** · Floor · relecture `auto-moving-content` : rien ne défile ni ne clignote seul sans pause.

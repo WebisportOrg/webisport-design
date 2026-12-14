@@ -4,11 +4,16 @@
 // TSX. Les diagnostics des règles sont rapportés à l'identifiant de leur règle (`hardcoded-color`
 // pour `hardcoded-color/dart`) ; une sortie illisible est gardée à part, et échoue toujours.
 //
+// La grammaire PHP d'ast-grep ne lit que le code PHP : le HTML écrit hors des balises `<?php ?>`
+// y est une erreur de syntaxe. Un fichier PHP est donc lu deux fois : tel quel par les documents
+// `php`, puis, ses blocs PHP blanchis (espaces, sauts de ligne gardés), par les documents `html`
+// et, dans ses `<style>`, par les documents `css`. Les lignes restent celles du fichier.
+//
 // Le binaire est celui du paquet de la plateforme (`@ast-grep/cli-<os>-<arch>`), résolu depuis
 // `@ast-grep/cli` : jamais `sg` du PATH (sous Linux, c'est souvent la commande de util-linux), et
 // sans dépendre du script `postinstall` d'ast-grep, que pnpm ne lance pas par défaut.
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -59,27 +64,54 @@ interface Match {
   range: { start: { line: number } }
 }
 
-function configuration(): string {
+function configuration(globs: string[]): string {
   const dossier = mkdtempSync(join(tmpdir(), 'webisport-design-ast-grep-'))
   writeFileSync(
     join(dossier, 'sgconfig.yml'),
-    [
-      `ruleDirs: [${JSON.stringify(RULES_DIR)}]`,
-      'languageGlobs:',
-      "  tsx: ['*.ts', '*.mts', '*.cts', '*.js', '*.mjs', '*.cjs', '*.jsx']",
-      '',
-    ].join('\n'),
+    [`ruleDirs: [${JSON.stringify(RULES_DIR)}]`, 'languageGlobs:', ...globs, ''].join('\n'),
   )
   return dossier
 }
 
+const JS_AS_TSX = "  tsx: ['*.ts', '*.mts', '*.cts', '*.js', '*.mjs', '*.cjs', '*.jsx']"
+const PHP_AS_HTML = "  html: ['*.php']"
+
 const echapper = (texte: string) => texte.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/** Un bloc PHP : de `<?php` ou `<?=` jusqu'à `?>`, ou jusqu'à la fin du fichier. */
+const PHP_BLOCK = /<\?(?:php\b|=)[\s\S]*?(?:\?>|$)/g
+
+/**
+ * Le HTML d'un fichier PHP, ses blocs PHP remplacés par des espaces (sauts de ligne gardés) : les
+ * lignes et les colonnes restent celles du fichier.
+ */
+export const inlineHtml = (php: string): string =>
+  php.replace(PHP_BLOCK, (block) => block.replace(/[^\n]/g, ' '))
 
 /** Lance ast-grep sur ces fichiers (chemins POSIX depuis la racine), avec ces règles seulement. */
 export function scan(root: string, files: string[], rules: string[]): Scan {
   const sortie: Scan = { diagnostics: [], others: [] }
   if (files.length === 0 || rules.length === 0) return sortie
-  const dossier = configuration()
+  run(root, files, rules, [JS_AS_TSX], sortie)
+  // Le HTML hors des balises PHP, relu dans une copie blanchie, aux mêmes chemins.
+  const php = files.filter((f) => f.endsWith('.php'))
+  if (php.length > 0) {
+    const copie = mkdtempSync(join(tmpdir(), 'webisport-design-html-'))
+    try {
+      for (const f of php) {
+        mkdirSync(dirname(join(copie, f)), { recursive: true })
+        writeFileSync(join(copie, f), inlineHtml(readFileSync(join(root, f), 'utf8')))
+      }
+      run(copie, php, rules, [PHP_AS_HTML], sortie)
+    } finally {
+      rmSync(copie, { recursive: true, force: true })
+    }
+  }
+  return sortie
+}
+
+function run(root: string, files: string[], rules: string[], globs: string[], sortie: Scan) {
+  const dossier = configuration(globs)
   const binaire = astGrepBinary()
   try {
     for (let i = 0; i < files.length; i += BATCH) {
@@ -131,5 +163,4 @@ export function scan(root: string, files: string[], rules: string[]): Scan {
   } finally {
     rmSync(dossier, { recursive: true, force: true })
   }
-  return sortie
 }

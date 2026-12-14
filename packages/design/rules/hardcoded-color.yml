@@ -22,6 +22,17 @@ rule:
   kind: string_content
   regex: '(?:^|[^&\w/])#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b|\b(?:rgba?|hsla?|oklch|oklab)\('
 ---
+# Le HTML d'un fichier PHP écrit hors des balises `<?php ?>` : ses attributs `style` (le CSS d'un
+# `<style>` est jugé par le document `css`).
+id: hardcoded-color/html
+language: html
+severity: error
+message: 'hardcoded-color : couleur en dur ; prendre une variable --ws-* ou un hex du Thème résolu, voir doc/socle/regles.md'
+rule:
+  kind: attribute_value
+  regex: '(?:^|[^&\w/])#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b|\b(?:rgba?|hsla?|oklch|oklab)\('
+  inside: { kind: quoted_attribute_value, inside: { kind: attribute, has: { kind: attribute_name, regex: '^(?i)style$' } } }
+---
 id: hardcoded-color/css
 language: css
 severity: error

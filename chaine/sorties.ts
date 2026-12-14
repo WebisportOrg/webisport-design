@@ -3,19 +3,22 @@
 // `@font-face` des woff2) et `tailwind.css` (le pont `@theme inline` vers les variables des Outils).
 // Toutes les couleurs sortent en hex `srgb` (récit 11). Copié de Katalyx (`chaine/sorties.ts`,
 // v0.2.1) puis adapté : deux Gammes, pas de sombre, pas de `@source` (aucun Composant React).
-import { couleurCss } from './controles.ts'
-import { estRole, type Gamme, type Jeton, type Source } from './lire.ts'
+import { cssColor } from './controles.ts'
+import {
+  isRole,
+  type Measure,
+  type Range,
+  type ShadowLayer,
+  type Source,
+  type Token,
+  unhandledType,
+} from './lire.ts'
 
-export const ENTETE =
+export const HEADER =
   'Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main.'
 
-interface Mesure {
-  value: number
-  unit: string
-}
-
 /** Une police livrée, telle que le manifeste du script `polices` la décrit. */
-export interface PoliceLivree {
+export interface DeliveredFont {
   fichier: string
   famille: string
   /** `400`, ou une plage `100 1000` pour une police variable. */
@@ -26,74 +29,62 @@ export interface PoliceLivree {
 
 // --- Valeurs ---------------------------------------------------------------------------------------
 
-const familles = (f: string[]) => f.map((n) => (/\s/.test(n) ? `"${n}"` : n)).join(', ')
-const mesure = (m: Mesure) => (m.value === 0 ? '0' : `${m.value}${m.unit}`)
-const duree = (m: Mesure) => (m.value === 0 ? '0s' : `${m.value}${m.unit}`)
+const families = (f: string[]) => f.map((n) => (/\s/.test(n) ? `"${n}"` : n)).join(', ')
+const measure = (m: Measure) => (m.value === 0 ? '0' : `${m.value}${m.unit}`)
+const duration = (m: Measure) => (m.value === 0 ? '0s' : `${m.value}${m.unit}`)
 
-interface Ombre {
-  color: { hex: string; alpha?: number }
-  offsetX: Mesure
-  offsetY: Mesure
-  blur: Mesure
-  spread: Mesure
-  inset?: boolean
-}
+const shadowCss = (o: ShadowLayer) =>
+  `${o.inset ? 'inset ' : ''}${[o.offsetX, o.offsetY, o.blur, o.spread].map(measure).join(' ')} ${cssColor(o.color)}`
 
-const ombreCss = (o: Ombre) =>
-  `${o.inset ? 'inset ' : ''}${[o.offsetX, o.offsetY, o.blur, o.spread].map(mesure).join(' ')} ${couleurCss(o.color)}`
-
-/** La valeur CSS d'un jeton, ou `undefined` s'il ne sort pas en variable. */
-export function valeurCss(j: Jeton): string | undefined {
-  const v = j.valeur
+/** La valeur CSS d'un jeton. */
+export function cssValue(j: Token): string {
   switch (j.type) {
     case 'color':
-      return couleurCss(v as { hex: string; alpha?: number })
+      return cssColor(j.valeur)
     case 'dimension': {
-      const m = v as Mesure
+      const m = j.valeur
       // 16 px font 1 rem : la taille de texte de base du navigateur.
       return j.ext.unit === 'rem' && m.unit === 'px'
-        ? mesure({ value: m.value / 16, unit: 'rem' })
-        : mesure(m)
+        ? measure({ value: m.value / 16, unit: 'rem' })
+        : measure(m)
     }
     case 'duration':
-      return duree(v as Mesure)
+      return duration(j.valeur)
     case 'shadow': {
-      const ombres = Array.isArray(v) ? v : [v]
-      return ombres.length === 0 ? 'none' : ombres.map(ombreCss).join(', ')
+      const shadows = Array.isArray(j.valeur) ? j.valeur : [j.valeur]
+      return shadows.length === 0 ? 'none' : shadows.map(shadowCss).join(', ')
     }
     case 'fontWeight':
     case 'number':
-      return String(v)
+      return String(j.valeur)
     case 'cubicBezier':
-      return `cubic-bezier(${(v as number[]).join(', ')})`
+      return `cubic-bezier(${j.valeur.join(', ')})`
     case 'fontFamily':
-      return familles(v as string[])
+      return families(j.valeur)
     default:
-      return undefined
+      return unhandledType(j)
   }
 }
 
 /** Les déclarations `--ws-*` des rôles. */
-function declarations(jetons: Map<string, Jeton>): string[] {
-  return [...jetons.values()].flatMap((j) => {
-    if (!estRole(j.nom)) return []
-    const valeur = valeurCss(j)
-    return valeur === undefined ? [] : [`--ws-${j.nom}: ${valeur};`]
-  })
+function declarations(tokens: Map<string, Token>): string[] {
+  return [...tokens.values()].flatMap((j) =>
+    isRole(j.nom) ? [`--ws-${j.nom}: ${cssValue(j)};`] : [],
+  )
 }
 
-const regle = (selecteur: string, lignes: string[], retrait = '') =>
-  lignes.length === 0
+const rule = (selector: string, lines: string[], indent = '') =>
+  lines.length === 0
     ? ''
-    : `${retrait}${selecteur} {\n${lignes.map((l) => `${retrait}  ${l}`).join('\n')}\n${retrait}}`
+    : `${indent}${selector} {\n${lines.map((l) => `${indent}  ${l}`).join('\n')}\n${indent}}`
 
-const assembler = (blocs: string[]) => `${blocs.filter(Boolean).join('\n\n')}\n`
+const assemble = (blocks: string[]) => `${blocks.filter(Boolean).join('\n\n')}\n`
 
-function fontFaces(polices: PoliceLivree[]): string[] {
-  return polices
+function fontFaces(fonts: DeliveredFont[]): string[] {
+  return fonts
     .filter((p) => p.format === 'woff2')
     .map((p) =>
-      regle('@font-face', [
+      rule('@font-face', [
         `font-family: "${p.famille}";`,
         `src: url("./polices/${p.fichier}") format("woff2");`,
         'font-style: normal;',
@@ -109,19 +100,19 @@ function fontFaces(polices: PoliceLivree[]): string[] {
  * Les variables d'une Gamme sous l'identité Webisport. Sur un Support d'un Club, le plugin injecte
  * les rôles de marque depuis le Thème résolu par-dessus (ADR 0006) ; les autres ne changent pas.
  */
-export function gammeCss(source: Source, gamme: Gamme, polices: PoliceLivree[]): string {
-  const jetons = source.appliquer({ gamme, club: 'webisport' })
+export function rangeCss(source: Source, range: Range, fonts: DeliveredFont[]): string {
+  const tokens = source.appliquer({ gamme: range, club: 'webisport' })
   // Le mouvement réduit (ADR 0009) : les durées marquées `reducedMotion` tombent à 0.
-  const reduites = [...jetons.values()]
-    .filter((j) => estRole(j.nom) && j.type === 'duration' && j.ext.reducedMotion)
+  const reducedOnes = [...tokens.values()]
+    .filter((j) => isRole(j.nom) && j.type === 'duration' && j.ext.reducedMotion)
     .map((j) => `--ws-${j.nom}: 0s;`)
-  return assembler([
-    `/* ${ENTETE} Gamme ${gamme === 'outils' ? 'Outils' : 'Publication'}, identité Webisport. */`,
-    ...fontFaces(polices),
-    regle(':root', ['color-scheme: light;', ...declarations(jetons)]),
-    reduites.length === 0
+  return assemble([
+    `/* ${HEADER} Gamme ${range === 'outils' ? 'Outils' : 'Publication'}, identité Webisport. */`,
+    ...fontFaces(fonts),
+    rule(':root', ['color-scheme: light;', ...declarations(tokens)]),
+    reducedOnes.length === 0
       ? ''
-      : `@media (prefers-reduced-motion: reduce) {\n${regle(':root', reduites, '  ')}\n}`,
+      : `@media (prefers-reduced-motion: reduce) {\n${rule(':root', reducedOnes, '  ')}\n}`,
   ])
 }
 
@@ -131,7 +122,7 @@ export function gammeCss(source: Source, gamme: Gamme, polices: PoliceLivree[]):
  * Les namespaces de Tailwind vidés : une classe de la palette par défaut (`bg-blue-500`) ne produit
  * plus rien. L'espacement est l'échelle du Socle, par sa valeur en px (`p-16` = 16 px).
  */
-const NAMESPACES_VIDES = [
+const EMPTIED_NAMESPACES = [
   'spacing',
   'color',
   'font',
@@ -150,7 +141,7 @@ const NAMESPACES_VIDES = [
 ]
 
 /** Le nom Tailwind d'un rôle : `chrome` → `--color-chrome`, `font-size-body` → `--text-body`. */
-function nomTailwind(j: Jeton): string | undefined {
+function tailwindName(j: Token): string | undefined {
   if (j.type === 'color') return `--color-${j.nom}`
   if (j.type === 'fontFamily') return `--font-${j.nom.replace(/^font-/, '')}`
   if (j.type === 'fontWeight') return `--font-weight-${j.nom.replace(/^font-weight-/, '')}`
@@ -170,20 +161,20 @@ function nomTailwind(j: Jeton): string | undefined {
  * `outils.css`, puis pose le pont `@theme inline` vers les variables `--ws-*`.
  */
 export function tailwindCss(source: Source): string {
-  const jetons = source.appliquer({ gamme: 'outils', club: 'webisport' })
-  const alias = [...jetons.values()]
-    .filter((j) => estRole(j.nom))
+  const tokens = source.appliquer({ gamme: 'outils', club: 'webisport' })
+  const alias = [...tokens.values()]
+    .filter((j) => isRole(j.nom))
     .flatMap((j) => {
-      const nom = nomTailwind(j)
-      return nom ? [`${nom}: var(--ws-${j.nom});`] : []
+      const name = tailwindName(j)
+      return name ? [`${name}: var(--ws-${j.nom});`] : []
     })
-  return assembler([
-    `/* ${ENTETE} La seule feuille qu'un Support web des Outils importe : elle porte Tailwind et outils.css. */`,
+  return assemble([
+    `/* ${HEADER} La seule feuille qu'un Support web des Outils importe : elle porte Tailwind et outils.css. */`,
     '@import "tailwindcss";',
     '@import "./outils.css";',
-    regle('@theme inline', [
+    rule('@theme inline', [
       '--spacing: initial;',
-      ...NAMESPACES_VIDES.map((n) => `--${n}-*: initial;`),
+      ...EMPTIED_NAMESPACES.map((n) => `--${n}-*: initial;`),
       '--spacing-0: 0px;',
       ...alias,
     ]),

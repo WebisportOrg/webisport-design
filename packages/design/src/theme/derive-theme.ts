@@ -11,8 +11,11 @@
 // 3. Chrome et accent restent exacts en aplat ; leur encre est celle des deux encres du Socle qui
 //    contraste le plus, ou le noir ou le blanc purs si aucune n'atteint 4,5:1.
 // 4. Le texte coloré dérive du chrome, jamais de l'accent : le chrome tel quel s'il tient 4,5:1 sur
-//    chaque fond clair, sinon la palette `fidelity` de Material (teinte et chroma HCT du chrome)
-//    descendue par demi-ton jusqu'au premier ton qui tient 4,5:1 sur chaque fond clair.
+//    chaque fond clair, sinon le ton HCT du chrome descendu par demi-ton, à teinte et chroma HCT
+//    constants, jusqu'au premier hex émis qui tient 4,5:1 sur chaque fond clair. Ce n'est pas le
+//    `primary` de `SchemeFidelity` (ton 40 fixe), que le récit 22 nomme : le conseil du ticket #18
+//    l'a écarté à l'unanimité (`constat.2`), parce qu'il assombrit un chrome déjà lisible ; l'écart
+//    est soumis à Victor (#21, `docs/design-system/socle/README.md`).
 // 5. Trois avertissements, qui ne bloquent jamais : couleur quasi grise ou blanche, deux couleurs à
 //    moins de 3:1, teinte proche de l'erreur.
 //
@@ -128,7 +131,10 @@ function inkOn(background: string, socle: Socle): string {
   return contrast(ink, background) >= AA ? ink : best(['#ffffff', '#000000'])
 }
 
-/** Le texte coloré, dérivé du chrome par la palette `fidelity`, descendue jusqu'à l'AA. */
+/**
+ * Le texte coloré, dérivé du chrome : le chrome s'il tient l'AA, sinon son ton HCT descendu par
+ * demi-ton, à teinte et chroma constants, jusqu'à l'AA (pas `SchemeFidelity`, voir l'en-tête).
+ */
 function coloredTextFrom(chrome: string, socle: Socle): string {
   const holds = (hex: string) =>
     socle.coloredTextBackgrounds.every((background) => contrast(hex, background) >= AA)

@@ -3,23 +3,23 @@
 // `pnpm design:tokens` réécrit. Le test de dérive (`chaine/derive.test.ts`) vérifie ensuite que les
 // valeurs écrites sont celles de la source. La liste des valeurs à arbitrer de `socle/README.md`,
 // entre ses balises `arbitrage:debut` et `arbitrage:fin`, est elle aussi écrite par la chaîne. Copié de Katalyx (`coherence/valeurs.ts`, v0.2.1).
-import { type Doc, tableaux } from './doc.ts'
+import { type Doc, tables } from './doc.ts'
 
-export function verifierValeurs(doc: Doc): string[] {
+export function checkValues(doc: Doc): string[] {
   return [...doc.fichiers]
     .sort(([a], [b]) => a.localeCompare(b))
-    .flatMap(([chemin, contenu]) => {
+    .flatMap(([path, content]) => {
       // Le texte hors balises et hors code, aux mêmes numéros de ligne.
-      const effacer = (bloc: string) => bloc.replace(/[^\n]/g, '')
-      const horsBalises = contenu
-        .replace(/```[\s\S]*?```/g, effacer)
-        .replace(/<!--\s*jetons:debut\b[\s\S]*?<!--\s*jetons:fin\s*-->/g, effacer)
-        .replace(/<!--\s*arbitrage:debut\s*-->[\s\S]*?<!--\s*arbitrage:fin\s*-->/g, effacer)
-      return tableaux(horsBalises)
+      const erase = (block: string) => block.replace(/[^\n]/g, '')
+      const outsideMarkers = content
+        .replace(/```[\s\S]*?```/g, erase)
+        .replace(/<!--\s*jetons:debut\b[\s\S]*?<!--\s*jetons:fin\s*-->/g, erase)
+        .replace(/<!--\s*arbitrage:debut\s*-->[\s\S]*?<!--\s*arbitrage:fin\s*-->/g, erase)
+      return tables(outsideMarkers)
         .filter((t) => t.entete[0] === 'Jeton')
         .map(
           (t) =>
-            `${chemin}:${t.ligne} : tableau de jetons hors des balises jetons:debut / jetons:fin : ses valeurs ne seraient pas réécrites par pnpm design:tokens`,
+            `${path}:${t.ligne} : tableau de jetons hors des balises jetons:debut / jetons:fin : ses valeurs ne seraient pas réécrites par pnpm design:tokens`,
         )
     })
 }

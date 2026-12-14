@@ -6,10 +6,10 @@
 import { join } from 'node:path'
 import { designTokens } from './usine.ts'
 
-const { fautes, ecrits } = await designTokens(join(import.meta.dirname, '..'))
-if (fautes.length > 0) {
-  console.error(`design:tokens : source refusée, rien n'est écrit\n  ${fautes.join('\n  ')}`)
+const { fautes: faults, ecrits: writtenFiles } = await designTokens(join(import.meta.dirname, '..'))
+if (faults.length > 0) {
+  console.error(`design:tokens : source refusée, rien n'est écrit\n  ${faults.join('\n  ')}`)
   process.exit(1)
 }
-for (const chemin of ecrits) console.log(`design:tokens : ${chemin}`)
-if (ecrits.length === 0) console.log('design:tokens : tout est à jour')
+for (const path of writtenFiles) console.log(`design:tokens : ${path}`)
+if (writtenFiles.length === 0) console.log('design:tokens : tout est à jour')

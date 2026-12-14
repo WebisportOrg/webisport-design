@@ -3,66 +3,71 @@
 // toutes remplies (définition du fini). Copié de Katalyx (`coherence/rubriques.ts`, v0.2.1).
 import {
   type Doc,
-  fiches,
+  FINISHED_STATUSES,
   frontMatter,
-  GABARITS,
-  type Partie,
-  RUBRIQUES,
-  rubriques,
-  STATUTS,
-  STATUTS_FINIS,
-  type TypeFiche,
-  tableaux,
-  texte,
+  type Part,
+  SECTIONS,
+  type SheetType,
+  STATUSES,
+  sheetSections,
+  sheets,
+  TEMPLATES,
+  tables,
+  text,
 } from './doc.ts'
 
-export function verifierRubriques(doc: Doc, { gabaritsExiges = false } = {}): string[] {
-  const absents = Object.keys(GABARITS)
-    .filter((chemin) => gabaritsExiges && !doc.fichiers.has(chemin))
-    .map((chemin) => `${chemin} : gabarit absent`)
-  const gabarits = Object.entries(GABARITS).flatMap(([chemin, sorte]) => {
-    const contenu = doc.fichiers.get(chemin)
-    return contenu === undefined ? [] : [{ chemin, ...sorte, contenu }]
+export function checkSections(
+  doc: Doc,
+  { gabaritsExiges: requiredTemplates = false } = {},
+): string[] {
+  const missing = Object.keys(TEMPLATES)
+    .filter((path) => requiredTemplates && !doc.fichiers.has(path))
+    .map((path) => `${path} : gabarit absent`)
+  const templates = Object.entries(TEMPLATES).flatMap(([path, kind]) => {
+    const content = doc.fichiers.get(path)
+    return content === undefined ? [] : [{ chemin: path, ...kind, contenu: content }]
   })
-  return [...[...fiches(doc), ...gabarits].flatMap(verifierFiche), ...absents]
+  return [...[...sheets(doc), ...templates].flatMap(checkSheet), ...missing]
 }
 
-function verifierFiche({
-  chemin,
-  partie,
+function checkSheet({
+  chemin: path,
+  partie: part,
   type,
-  contenu,
+  contenu: content,
 }: {
   chemin: string
-  partie: Partie
-  type: TypeFiche
+  partie: Part
+  type: SheetType
   contenu: string
 }): string[] {
-  const enTete = frontMatter(contenu)
-  if (!enTete) return [`${chemin} : front-matter absent`]
-  const statut = texte(enTete.champs, 'statut') ?? ''
-  if (!(STATUTS as readonly string[]).includes(statut))
-    return [`${chemin} : statut « ${statut} » inconnu (Brouillon, Spécifiée, Prête ou Dépréciée)`]
+  const header = frontMatter(content)
+  if (!header) return [`${path} : front-matter absent`]
+  const status = text(header.champs, 'statut') ?? ''
+  if (!(STATUSES as readonly string[]).includes(status))
+    return [`${path} : statut « ${status} » inconnu (Brouillon, Spécifiée, Prête ou Dépréciée)`]
 
   // Une sorte de Fiche absente de sa partie (un Composant du Socle) relève de la frontière.
-  const attendues = RUBRIQUES[partie][type]
-  if (!attendues) return []
-  const trouvees = rubriques(enTete.corps)
-  for (const [i, attendue] of attendues.entries()) {
-    const trouvee = trouvees[i]
-    if (trouvee === undefined) return [`${chemin} : rubrique « ${attendue} » absente`]
-    if (trouvee.titre !== attendue)
-      return [`${chemin} : rubrique n° ${i + 1} « ${trouvee.titre} » au lieu de « ${attendue} »`]
+  const expectedValues = SECTIONS[part][type]
+  if (!expectedValues) return []
+  const foundOnes = sheetSections(header.corps)
+  for (const [i, expectedValue] of expectedValues.entries()) {
+    const foundOne = foundOnes[i]
+    if (foundOne === undefined) return [`${path} : rubrique « ${expectedValue} » absente`]
+    if (foundOne.titre !== expectedValue)
+      return [
+        `${path} : rubrique n° ${i + 1} « ${foundOne.titre} » au lieu de « ${expectedValue} »`,
+      ]
   }
-  const enTrop = trouvees[attendues.length]
-  if (enTrop)
-    return [`${chemin} : rubrique « ${enTrop.titre} » en trop après « ${attendues.at(-1)} »`]
+  const extra = foundOnes[expectedValues.length]
+  if (extra)
+    return [`${path} : rubrique « ${extra.titre} » en trop après « ${expectedValues.at(-1)} »`]
 
-  if (!STATUTS_FINIS.includes(statut)) return []
-  const vides = trouvees
+  if (!FINISHED_STATUSES.includes(status)) return []
+  const empties = foundOnes
     .filter((r) => r.contenu.trim() === '')
-    .map((r) => `${chemin} : rubrique « ${r.titre} » vide alors que la Fiche est ${statut}`)
-  return [...vides, ...verifierAccessibilite(chemin, type, enTete.corps)]
+    .map((r) => `${path} : rubrique « ${r.titre} » vide alors que la Fiche est ${status}`)
+  return [...empties, ...checkAccessibility(path, type, header.corps)]
 }
 
 /**
@@ -70,40 +75,40 @@ function verifierFiche({
  * une ligne « **Critères RGAA** » qui en cite au moins un ; pour un Composant, en plus, un tableau
  * des contrastes mesurés par état, entre balises jetons pour que la chaîne en calcule les ratios.
  */
-function verifierAccessibilite(chemin: string, type: TypeFiche, corps: string): string[] {
-  const brut = rubriquesBrutes(corps).find((r) => r.titre === 'Accessibilité')?.contenu ?? ''
-  const fautes: string[] = []
-  if (!/^\s*[-*]?\s*\*\*Critères RGAA\*\*.*\b\d+\.\d+/m.test(brut))
-    fautes.push(
-      `${chemin} : Accessibilité sans ligne « **Critères RGAA** » qui cite au moins un critère (3.2)`,
+function checkAccessibility(path: string, type: SheetType, body: string): string[] {
+  const raw = rawSections(body).find((r) => r.titre === 'Accessibilité')?.contenu ?? ''
+  const faults: string[] = []
+  if (!/^\s*[-*]?\s*\*\*Critères RGAA\*\*.*\b\d+\.\d+/m.test(raw))
+    faults.push(
+      `${path} : Accessibilité sans ligne « **Critères RGAA** » qui cite au moins un critère (3.2)`,
     )
-  const balises = [
-    ...brut.matchAll(/<!--\s*jetons:debut\b[^>]*-->([\s\S]*?)<!--\s*jetons:fin\s*-->/g),
+  const markers = [
+    ...raw.matchAll(/<!--\s*jetons:debut\b[^>]*-->([\s\S]*?)<!--\s*jetons:fin\s*-->/g),
   ]
-  const parEtat = balises.some((b) =>
-    tableaux(b[1] ?? '').some((t) =>
+  const byState = markers.some((b) =>
+    tables(b[1] ?? '').some((t) =>
       ['Jeton', 'État', 'Sur', 'Seuil'].every((c) => t.entete.includes(c)),
     ),
   )
-  if (type === 'composant' && !parEtat)
-    fautes.push(
-      `${chemin} : Accessibilité sans tableau de contrastes par état (colonnes Jeton, État, Sur et Seuil, entre balises jetons)`,
+  if (type === 'composant' && !byState)
+    faults.push(
+      `${path} : Accessibilité sans tableau de contrastes par état (colonnes Jeton, État, Sur et Seuil, entre balises jetons)`,
     )
-  return fautes
+  return faults
 }
 
 /** Les rubriques d'un texte avec leurs commentaires (les balises jetons en sont), hors code. */
-function rubriquesBrutes(md: string): { titre: string; contenu: string }[] {
-  const resultat: { titre: string; contenu: string }[] = []
-  let cloture = false
-  for (const ligne of md.split('\n')) {
-    if (/^\s*(```|~~~)/.test(ligne)) cloture = !cloture
-    const titre = cloture ? undefined : /^## (.+?)\s*#*\s*$/.exec(ligne)?.[1]
-    if (titre) resultat.push({ titre, contenu: '' })
+function rawSections(md: string): { titre: string; contenu: string }[] {
+  const result: { titre: string; contenu: string }[] = []
+  let closing = false
+  for (const line of md.split('\n')) {
+    if (/^\s*(```|~~~)/.test(line)) closing = !closing
+    const title = closing ? undefined : /^## (.+?)\s*#*\s*$/.exec(line)?.[1]
+    if (title) result.push({ titre: title, contenu: '' })
     else {
-      const derniere = resultat.at(-1)
-      if (derniere) derniere.contenu += `${ligne}\n`
+      const last = result.at(-1)
+      if (last) last.contenu += `${line}\n`
     }
   }
-  return resultat
+  return result
 }

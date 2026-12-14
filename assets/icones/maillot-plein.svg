@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<!-- Glyphe métier « Maillot » de WebisportIcons (maillot, U+E815), version pleine, redessiné à la main sur la grille de
+     Material Symbols Rounded (ADR 0005, amendement de l'ADR 0010) : 24 × 24, zone utile de 20, trait de 2,
+     bouts et angles ronds, plein pour l'état actif : le maillot en aplat, ses deux bandes évidées (le trait du bord de l'évidement en mange 1). Statut : à valider par Victor sur la Planche des icônes (#21). -->
+<path fill="currentColor" fill-rule="evenodd" d="M9 3.5c.5 1.3 1.6 2 3 2s2.5-.7 3-2l4.2 1.5L21 9.5 18 11v9.5H6V11L3 9.5 4.8 5zM8.5 7.5H12V20H8.5zM12 7.5h3.5V20H12z"/>
+</svg>

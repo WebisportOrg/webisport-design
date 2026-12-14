@@ -20,7 +20,7 @@ export const CONTEXT_REPOSITORY = 'WebisportOrg/webisport-context'
 export const CONTEXT_PATH = 'CONTEXT.md'
 
 /** Des expressions du design system que le vocabulaire partagé ne nomme pas en titre. */
-const EXPRESSIONS_DU_DESIGN_SYSTEM = ['tableau de bord', 'Site public']
+const DESIGN_SYSTEM_PHRASES = ['tableau de bord', 'Site public']
 
 export interface AvoidTerm {
   /** Le terme à éviter, tel qu'écrit dans CONTEXT.md. */
@@ -49,75 +49,75 @@ export interface AvoidList {
   terms: AvoidTerm[]
 }
 
-export const sha256 = (texte: string) => createHash('sha256').update(texte).digest('hex')
+export const sha256 = (text: string) => createHash('sha256').update(text).digest('hex')
 
 /** Les éléments d'une liste séparée par des virgules, hors des parenthèses. */
-function elements(liste: string): string[] {
-  const sortie: string[] = []
-  let profondeur = 0
-  let courant = ''
-  for (const c of liste) {
-    if (c === '(') profondeur++
-    if (c === ')') profondeur--
-    if (c === ',' && profondeur === 0) {
-      sortie.push(courant)
-      courant = ''
-    } else courant += c
+function elements(list: string): string[] {
+  const output: string[] = []
+  let depth = 0
+  let current = ''
+  for (const c of list) {
+    if (c === '(') depth++
+    if (c === ')') depth--
+    if (c === ',' && depth === 0) {
+      output.push(current)
+      current = ''
+    } else current += c
   }
-  sortie.push(courant)
-  return sortie.map((e) => e.trim()).filter(Boolean)
+  output.push(current)
+  return output.map((e) => e.trim()).filter(Boolean)
 }
 
-const slugDe = (texte: string) =>
-  texte
+const slugOf = (text: string) =>
+  text
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
 
-const motEntier = (terme: string, expression: string) =>
+const wholeWord = (term: string, expression: string) =>
   new RegExp(
-    `(?:^|[^\\p{L}\\p{N}])${terme.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:[^\\p{L}\\p{N}]|$)`,
+    `(?:^|[^\\p{L}\\p{N}])${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:[^\\p{L}\\p{N}]|$)`,
     'iu',
   ).test(expression)
 
 /** La liste tirée du texte de CONTEXT.md, avec sa provenance. */
-export function extractAvoid(contexte: string, commit: string): AvoidList {
-  const titres: string[] = []
-  const lignes: { avoid: string; use: string; qualifier?: string }[] = []
+export function extractAvoid(context: string, commit: string): AvoidList {
+  const titles: string[] = []
+  const lines: { avoid: string; use: string; qualifier?: string }[] = []
   let use = ''
-  for (const ligne of contexte.split('\n')) {
-    const titre = /^###\s+(.+?)\s*$/.exec(ligne)?.[1]
-    if (titre) {
-      const [, nom = titre, francais] = /^(.*?)\s*\(([^)]*)\)$/.exec(titre) ?? []
-      titres.push(nom, ...(francais ? [francais] : []))
-      use = francais ?? nom
+  for (const line of context.split('\n')) {
+    const title = /^###\s+(.+?)\s*$/.exec(line)?.[1]
+    if (title) {
+      const [, name = title, french] = /^(.*?)\s*\(([^)]*)\)$/.exec(title) ?? []
+      titles.push(name, ...(french ? [french] : []))
+      use = french ?? name
       continue
     }
-    const liste = /^_Avoid_\s*:\s*(.+)$/.exec(ligne)?.[1]
-    if (!liste) continue
-    for (const element of elements(liste)) {
-      const [, terme = element, qualifier] = /^(.*?)\s*\(([^)]*)\)$/.exec(element) ?? []
-      lignes.push({ avoid: terme.trim(), use, ...(qualifier ? { qualifier } : {}) })
+    const list = /^_Avoid_\s*:\s*(.+)$/.exec(line)?.[1]
+    if (!list) continue
+    for (const element of elements(list)) {
+      const [, term = element, qualifier] = /^(.*?)\s*\(([^)]*)\)$/.exec(element) ?? []
+      lines.push({ avoid: term.trim(), use, ...(qualifier ? { qualifier } : {}) })
     }
   }
-  const protegees = [...new Set([...titres, ...EXPRESSIONS_DU_DESIGN_SYSTEM])]
-  const vus = new Set<string>()
+  const protectedOnes = [...new Set([...titles, ...DESIGN_SYSTEM_PHRASES])]
+  const seenOnes = new Set<string>()
   const slugs = new Set<string>()
   const terms: AvoidTerm[] = []
-  for (const l of lignes) {
-    if (vus.has(l.avoid.toLowerCase())) continue
-    vus.add(l.avoid.toLowerCase())
-    let slug = slugDe(l.avoid)
-    for (let i = 2; slugs.has(slug); i++) slug = `${slugDe(l.avoid)}-${i}`
+  for (const l of lines) {
+    if (seenOnes.has(l.avoid.toLowerCase())) continue
+    seenOnes.add(l.avoid.toLowerCase())
+    let slug = slugOf(l.avoid)
+    for (let i = 2; slugs.has(slug); i++) slug = `${slugOf(l.avoid)}-${i}`
     slugs.add(slug)
     terms.push({
       ...l,
       lint: !/^(?:for|when|while|alone)\b/i.test(l.qualifier ?? ''),
       slug,
-      except: protegees.filter(
-        (p) => p.toLowerCase() !== l.avoid.toLowerCase() && motEntier(l.avoid, p),
+      except: protectedOnes.filter(
+        (p) => p.toLowerCase() !== l.avoid.toLowerCase() && wholeWord(l.avoid, p),
       ),
     })
   }
@@ -126,18 +126,18 @@ export function extractAvoid(contexte: string, commit: string): AvoidList {
       repository: CONTEXT_REPOSITORY,
       path: CONTEXT_PATH,
       commit,
-      sha256: sha256(contexte),
+      sha256: sha256(context),
     },
     terms,
   }
 }
 
-export const avoidJson = (liste: AvoidList) =>
+export const avoidJson = (list: AvoidList) =>
   `${JSON.stringify(
     {
       $comment:
         'Généré par `pnpm vocabulaire` depuis webisport-context/CONTEXT.md (récit 60) : ne pas modifier à la main.',
-      ...liste,
+      ...list,
     },
     null,
     2,
@@ -146,13 +146,13 @@ export const avoidJson = (liste: AvoidList) =>
 /** Le dépôt `webisport-context` voisin, là où l'espace de travail le range. */
 export const CONTEXT_CHECKOUT = '../webisport-context'
 
-/** CONTEXT.md tel que commité dans `dossier` à `ref`, et le commit lu ; `undefined` sans dépôt. */
+/** CONTEXT.md tel que commité dans `folder` à `ref`, et le commit lu ; `undefined` sans dépôt. */
 export function readContext(
-  dossier: string,
+  folder: string,
   ref = 'HEAD',
 ): { texte: string; commit: string } | undefined {
   const git = (...args: string[]) =>
-    execFileSync('git', ['-C', dossier, ...args], {
+    execFileSync('git', ['-C', folder, ...args], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
       maxBuffer: 64 * 1024 * 1024,
