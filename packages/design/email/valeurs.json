@@ -1,0 +1,42 @@
+{
+  "$comment": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main.",
+  "version": "0.0.0",
+  "tokens": {
+    "paper": "color.ink.light",
+    "ink": "color.ink.dark",
+    "textMuted": "color.neutral.600",
+    "line": "color.neutral.200",
+    "footerBackground": "color.neutral.50",
+    "font": "font.system",
+    "column": "dimension.email-column",
+    "rule": "dimension.email-rule",
+    "radius": "dimension.radius-4",
+    "fontSize": "dimension.font-size-text-16",
+    "lineHeight": "dimension.line-height-24",
+    "fontSizeFooter": "dimension.font-size-text-12",
+    "fontWeightButton": "font-weight.bold",
+    "padding": "dimension.space-32",
+    "gap": "dimension.space-24",
+    "buttonPaddingY": "dimension.space-12",
+    "buttonPaddingX": "dimension.space-24"
+  },
+  "values": {
+    "paper": "#ffffff",
+    "ink": "#15191e",
+    "textMuted": "#56616e",
+    "line": "#dde2e7",
+    "footerBackground": "#f6f7f9",
+    "font": "-apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+    "column": 600,
+    "rule": 6,
+    "radius": 4,
+    "fontSize": 16,
+    "lineHeight": 24,
+    "fontSizeFooter": 12,
+    "fontWeightButton": 700,
+    "padding": 32,
+    "gap": 24,
+    "buttonPaddingY": 12,
+    "buttonPaddingX": 24
+  }
+}

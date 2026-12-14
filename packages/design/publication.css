@@ -1,0 +1,79 @@
+/* Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Gamme Publication, identité Webisport. */
+
+@font-face {
+  font-family: "Fjalla One";
+  src: url("./polices/fjalla-one.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("./polices/dm-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ws-background: #eef1f4;
+  --ws-surface: #fcfdfe;
+  --ws-text: #15191e;
+  --ws-text-muted: #56616e;
+  --ws-line: #dde2e7;
+  --ws-line-strong: #b9c2cc;
+  --ws-shadow-color: #aeb8c3;
+  --ws-success: #136f45;
+  --ws-success-tint: #deebe6;
+  --ws-warning: #975a06;
+  --ws-warning-tint: #efe8de;
+  --ws-error: #b01048;
+  --ws-error-tint: #f2dee6;
+  --ws-font-display: "Fjalla One", sans-serif;
+  --ws-font-text: "DM Sans", sans-serif;
+  --ws-font-weight-regular: 400;
+  --ws-font-weight-semibold: 600;
+  --ws-font-weight-bold: 700;
+  --ws-font-size-display: 4.75rem;
+  --ws-font-size-title-1: 3.25rem;
+  --ws-font-size-title-2: 1.875rem;
+  --ws-font-size-title-3: 1.625rem;
+  --ws-font-size-title-4: 1.375rem;
+  --ws-font-size-body: 0.9375rem;
+  --ws-font-size-caption: 0.75rem;
+  --ws-line-height-body: 1.40625rem;
+  --ws-space-2: 2px;
+  --ws-space-4: 4px;
+  --ws-space-8: 8px;
+  --ws-space-12: 12px;
+  --ws-space-16: 16px;
+  --ws-space-24: 24px;
+  --ws-space-32: 32px;
+  --ws-space-48: 48px;
+  --ws-radius-control: 4px;
+  --ws-radius-card: 8px;
+  --ws-radius-corner: 24px;
+  --ws-radius-full: 9999px;
+  --ws-shadow-hard: 2px 3px 0 0 #aeb8c3;
+  --ws-focus-width: 2px;
+  --ws-focus-offset: 2px;
+  --ws-duration-fast: 100ms;
+  --ws-duration-medium: 180ms;
+  --ws-duration-slow: 280ms;
+  --ws-easing-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ws-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ws-chrome: #004aad;
+  --ws-on-chrome: #ffffff;
+  --ws-accent: #da1212;
+  --ws-on-accent: #ffffff;
+  --ws-colored-text: #004aad;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ws-duration-medium: 0s;
+    --ws-duration-slow: 0s;
+  }
+}

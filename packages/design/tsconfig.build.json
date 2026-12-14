@@ -1,0 +1,9 @@
+{
+  // Le build publié : `tsc` seul écrit `dist/` au `prepack`, un fichier par module, avec ses `.d.ts`.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true
+  },
+  "exclude": ["src/**/*.test.ts"]
+}

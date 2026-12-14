@@ -1,0 +1,35 @@
+{
+  "name": "@webisport/design",
+  "version": "0.0.0",
+  "description": "Le design system Webisport : jetons des Gammes Outils et Publication, pont Tailwind, formats de nombre, table des E-mails et polices.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WebisportOrg/webisport-design.git",
+    "directory": "packages/design"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    "./outils.css": "./outils.css",
+    "./publication.css": "./publication.css",
+    "./tailwind.css": "./tailwind.css",
+    "./number-format": {
+      "types": "./dist/number-format.d.ts",
+      "default": "./dist/number-format.js"
+    },
+    "./email/valeurs.json": "./email/valeurs.json",
+    "./polices/*": "./polices/*",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "pnpm build"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
