@@ -9,6 +9,9 @@
 // - `packages/design/email/valeurs.json`, la table des valeurs des E-mails ;
 // - `packages/webisport_design/lib/src/tokens.g.dart` et `museum_decor.g.dart` ;
 // - `packages/design/LICENSE` et `TRADEMARKS.md`, copiés de la racine ;
+// - les Thèmes de référence (`chaine/clubs.ts`) : `tokens/club-<id>.tokens.json`, calculés par la
+//   règle de dérivation, `packages/design/src/theme/socle.g.ts` et
+//   `packages/design/derivation/vecteurs.json` ;
 // - les Fiches de `docs/design-system/`, colonnes de valeurs réécrites entre leurs balises, et la
 //   liste des valeurs à arbitrer de `socle/README.md` ;
 // - `skills/design-system/doc/`, copie de `docs/design-system/`.
@@ -25,11 +28,23 @@ import {
 } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import { FICHE_ARBITRAGE, reecrireArbitrage } from './arbitrage.ts'
+import {
+  clubTokens,
+  deriverLesReferences,
+  fichierDuClub,
+  lireReferences,
+  resolverSansClub,
+  socleDeLaRegle,
+  socleTs,
+  type ThemeDeReference,
+  vecteurs,
+  verifierContextes,
+} from './clubs.ts'
 import { verifierContrastes, verifierSource } from './controles.ts'
 import { decorDart, tokensDart } from './dart.ts'
 import { valeursEmail } from './email.ts'
 import { BALISE, reecrireFiche } from './fondations.ts'
-import { lireSource } from './lire.ts'
+import { lireSource, RESOLVER } from './lire.ts'
 import { gammeCss, type PoliceLivree, tailwindCss } from './sorties.ts'
 
 export const PAQUET = 'packages/design'
@@ -38,6 +53,8 @@ export const DOC = 'docs/design-system'
 export const COPIE_DE_LA_DOC = 'skills/design-system/doc'
 export const VALEURS_EMAIL = `${PAQUET}/email/valeurs.json`
 export const MANIFESTE_DES_POLICES = `${PAQUET}/polices/manifeste.json`
+export const SOCLE_DE_LA_REGLE = `${PAQUET}/src/theme/socle.g.ts`
+export const VECTEURS = `${PAQUET}/derivation/vecteurs.json`
 
 /**
  * Les dossiers dont l'usine possède tout le contenu : un fichier qu'elle ne produit plus y est
@@ -77,13 +94,46 @@ function versionDuPaquet(racine: string): string {
     : '0.0.0'
 }
 
+/**
+ * Les Thèmes de référence passés par la règle : le Socle est lu d'abord, le modifier `club` retiré,
+ * puis chaque Thème devient le contenu de son fichier de contexte.
+ */
+async function themesDeReference(tokens: string) {
+  const resolver = readFileSync(join(tokens, RESOLVER), 'utf8')
+  const references = lireReferences(tokens)
+  const sansClub = await lireSource(tokens, new Map([[RESOLVER, resolverSansClub(resolver)]]))
+  const { socle, fautes } = socleDeLaRegle(sansClub)
+  if (!socle) return { fautes, fichiers: new Map<string, string>(), references }
+  const { themes, fautes: saisies } = deriverLesReferences(references, socle, sansClub)
+  const clubs = new Map(
+    [...themes].map(([id, t]) => [
+      fichierDuClub(id),
+      clubTokens(references.get(id) as ThemeDeReference, t),
+    ]),
+  )
+  const fichiers = new Map<string, string>([
+    ...[...clubs].map(([nom, texte]) => [`tokens/${nom}`, texte] as const),
+    [SOCLE_DE_LA_REGLE, socleTs(socle)],
+    [VECTEURS, vecteurs(references, themes, socle)],
+  ])
+  return {
+    fautes: [...saisies, ...verifierContextes(resolver, references)],
+    fichiers,
+    clubs,
+    references,
+  }
+}
+
 export async function produire(racine: string): Promise<Production> {
-  const source = await lireSource(join(racine, 'tokens'))
+  const tokens = join(racine, 'tokens')
+  const references = await themesDeReference(tokens)
+  if (references.fautes.length > 0) return { fautes: references.fautes, fichiers: new Map() }
+  const source = await lireSource(tokens, references.clubs)
   // Les paires de contraste ne se calculent que sur une source bien formée.
   const forme = verifierSource(source)
   const fautes = forme.length > 0 ? forme : verifierContrastes(source)
-  const fichiers = new Map<string, Contenu>()
-  if (fautes.length > 0) return { fautes, fichiers }
+  const fichiers = new Map<string, Contenu>(references.fichiers)
+  if (fautes.length > 0) return { fautes, fichiers: new Map() }
 
   const polices = policesLivrees(racine)
   fichiers.set(`${PAQUET}/outils.css`, gammeCss(source, 'outils', polices))
@@ -109,7 +159,8 @@ export async function produire(racine: string): Promise<Production> {
         fautes.push(...fiche.fautes.map((f) => `${chemin} : ${f}`))
         texte = fiche.texte
       }
-      if (relatif === FICHE_ARBITRAGE) texte = reecrireArbitrage(texte, source)
+      if (relatif === FICHE_ARBITRAGE)
+        texte = reecrireArbitrage(texte, source, references.references)
       if (texte !== contenu.toString()) {
         contenu = texte
         fichiers.set(chemin, contenu)

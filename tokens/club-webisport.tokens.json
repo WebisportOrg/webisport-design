@@ -1,8 +1,13 @@
 {
-  "$description": "L’identité Webisport passée par la règle des rôles (ADR 0004) : le bleu, le plus foncé, fait le chrome ; le rouge fait l’accent. Les encres et le texte coloré seront calculés par la règle de dérivation (ticket #17).",
+  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Identité Webisport », fictif. L’identité passe par la même règle : le bleu fait le chrome, le rouge l’accent (récit 27). Couleurs saisies #004aad et #da1212, règle de dérivation v1 ; avertissements : low-contrast-between.",
   "chrome": {
     "$type": "color",
-    "$value": "{color.webisport.blue}",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [0, 0.2902, 0.6784],
+      "alpha": 1,
+      "hex": "#004aad"
+    },
     "$description": "Le chrome : la couleur la plus foncée du Thème, en aplat exact (Signature 3).",
     "$extensions": {
       "fr.webisport.design": {
@@ -14,8 +19,13 @@
   },
   "on-chrome": {
     "$type": "color",
-    "$value": "{color.ink.light}",
-    "$description": "L’encre posée sur le chrome.",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [1, 1, 1],
+      "alpha": 1,
+      "hex": "#ffffff"
+    },
+    "$description": "L’encre posée sur le chrome, calculée par la règle de dérivation.",
     "$extensions": {
       "fr.webisport.design": {
         "usage": "Texte et icônes sur le chrome.",
@@ -25,18 +35,18 @@
             "on": "chrome",
             "min": 4.5
           }
-        ],
-        "arbitration": {
-          "status": "à arbitrer",
-          "source": "ADR 0002",
-          "note": "Constat 1 de socle/README.md (encres) : blanc pur de l’ADR 0002 ou #fcfdfe du prototype ; calculée par la règle de dérivation (#17)."
-        }
+        ]
       }
     }
   },
   "accent": {
     "$type": "color",
-    "$value": "{color.webisport.red}",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [0.8549, 0.0706, 0.0706],
+      "alpha": 1,
+      "hex": "#da1212"
+    },
     "$description": "L’accent : l’autre couleur du Thème, en aplat exact, rare.",
     "$extensions": {
       "fr.webisport.design": {
@@ -48,8 +58,13 @@
   },
   "on-accent": {
     "$type": "color",
-    "$value": "{color.ink.light}",
-    "$description": "L’encre posée sur l’accent.",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [1, 1, 1],
+      "alpha": 1,
+      "hex": "#ffffff"
+    },
+    "$description": "L’encre posée sur l’accent, calculée par la règle de dérivation.",
     "$extensions": {
       "fr.webisport.design": {
         "usage": "Texte et icônes sur un aplat d’accent.",
@@ -59,18 +74,18 @@
             "on": "accent",
             "min": 4.5
           }
-        ],
-        "arbitration": {
-          "status": "à arbitrer",
-          "source": "ADR 0002",
-          "note": "Constat 1 de socle/README.md (encres), comme on-chrome."
-        }
+        ]
       }
     }
   },
   "colored-text": {
     "$type": "color",
-    "$value": "{color.webisport.blue}",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [0, 0.2902, 0.6784],
+      "alpha": 1,
+      "hex": "#004aad"
+    },
     "$description": "Le texte coloré, dérivé du chrome et assombri jusqu’à l’AA (ADR 0004, 0005).",
     "$extensions": {
       "fr.webisport.design": {
@@ -85,12 +100,7 @@
             "on": "surface",
             "min": 4.5
           }
-        ],
-        "arbitration": {
-          "status": "à arbitrer",
-          "source": "ADR 0004 (le chrome tient déjà 4,5:1 sur les fonds clairs)",
-          "note": "Constat 2 de socle/README.md (dérivation) : le prototype garde la couleur quand elle tient l’AA ; SchemeFidelity donnerait primary #00357f. La règle de #17 tranche."
-        }
+        ]
       }
     }
   }

@@ -4,8 +4,8 @@
 // `dart.ts`. Copié de Katalyx (`chaine/lire.ts`, v0.2.1) puis adapté : Gamme et Club au lieu de
 // Déclinaison et thème, pas de sombre (ADR 0005), extension `fr.webisport.design`.
 import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { pathToFileURL } from 'node:url'
+import { basename, dirname, join, resolve } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { defineConfig, parse, type TokenNormalized } from '@terrazzo/parser'
 
 export const RESOLVER = 'webisport.resolver.json'
@@ -13,8 +13,11 @@ export const EXTENSION = 'fr.webisport.design'
 
 export type Gamme = 'outils' | 'publication'
 export const GAMMES: readonly Gamme[] = ['outils', 'publication']
-/** Le contexte du modifier `club` : l'identité Webisport seulement (ADR 0004, récit 8). */
-export type Club = 'webisport'
+/**
+ * Un contexte du modifier `club` : l'identité Webisport ou un Thème de référence fictif (ADR 0004,
+ * récits 26 et 27), jamais un Club réel.
+ */
+export type Club = string
 export interface Permutation {
   gamme: Gamme
   club: Club
@@ -79,11 +82,28 @@ export function jetonsDe(noeud: unknown, chemin: string[] = []): string[] {
 
 const ordre = (fichiers: unknown[]): string[] => [...new Set(fichiers.flatMap((f) => jetonsDe(f)))]
 
-export async function lireSource(dossier: string): Promise<Source> {
+/**
+ * Lit la source de `dossier`. `surcharges` remplace le contenu de fichiers de ce dossier, par nom,
+ * sans toucher au disque : l'usine y passe les Thèmes de référence qu'elle vient de calculer.
+ */
+export async function lireSource(
+  dossier: string,
+  surcharges: ReadonlyMap<string, string> = new Map(),
+): Promise<Source> {
+  const lireTexte = (nom: string) => surcharges.get(nom) ?? readFileSync(join(dossier, nom), 'utf8')
   const chemin = join(dossier, RESOLVER)
-  const texte = readFileSync(chemin, 'utf8')
+  const texte = lireTexte(RESOLVER)
   const config = defineConfig({}, { cwd: pathToFileURL(`${dossier}/`) })
-  const { resolver } = await parse([{ src: texte, filename: pathToFileURL(chemin) }], { config })
+  const req = async (src: URL) => {
+    const fichier = fileURLToPath(src)
+    return dirname(fichier) === resolve(dossier)
+      ? lireTexte(basename(fichier))
+      : readFileSync(fichier, 'utf8')
+  }
+  const { resolver } = await parse([{ src: texte, filename: pathToFileURL(chemin) }], {
+    config,
+    req,
+  })
   const definition = JSON.parse(texte) as {
     sets: Record<string, { sources: { $ref: string }[] }>
     modifiers: Record<string, { contexts: Record<string, { $ref: string }[]> }>
@@ -91,7 +111,7 @@ export async function lireSource(dossier: string): Promise<Source> {
   const fichiers = new Map<string, unknown>()
   const lire = (ref: string) => {
     const nom = ref.replace(/^\.\//, '')
-    if (!fichiers.has(nom)) fichiers.set(nom, JSON.parse(readFileSync(join(dossier, nom), 'utf8')))
+    if (!fichiers.has(nom)) fichiers.set(nom, JSON.parse(lireTexte(nom)))
     return nom
   }
   const contextes = new Map<string, string[]>()
@@ -115,7 +135,12 @@ export async function lireSource(dossier: string): Promise<Source> {
 
   const cache = new Map<string, Map<string, Jeton>>()
   const appliquer = (permutation: Permutation) => {
-    const entree = { gamme: permutation.gamme, club: permutation.club }
+    // Un modifier absent de la source (le `club` retiré pour lire le Socle seul) n'est pas passé.
+    const entree = Object.fromEntries(
+      Object.entries({ gamme: permutation.gamme, club: permutation.club }).filter(
+        ([m]) => m in definition.modifiers,
+      ),
+    )
     const cle = JSON.stringify(entree)
     const deja = cache.get(cle)
     if (deja) return deja

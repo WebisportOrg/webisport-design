@@ -56,9 +56,8 @@ La liste ci-dessous est générée par `pnpm design:tokens` depuis la source : l
 | `duration.slow` | 280 ms | Katalyx (duree.lente) | Aucun relevé dans les prototypes (constat 5 de socle/README.md). |
 | `easing.enter` | `cubic-bezier(0.2, 0, 0, 1)` | Katalyx (courbe.entree) | — |
 | `easing.exit` | `cubic-bezier(0.4, 0, 1, 1)` | Katalyx (courbe.sortie) | — |
-| `on-chrome` | `#ffffff` | ADR 0002 | Constat 1 de socle/README.md (encres) : blanc pur de l’ADR 0002 ou #fcfdfe du prototype ; calculée par la règle de dérivation (#17). |
-| `on-accent` | `#ffffff` | ADR 0002 | Constat 1 de socle/README.md (encres), comme on-chrome. |
-| `colored-text` | `#004aad` | ADR 0004 (le chrome tient déjà 4,5:1 sur les fonds clairs) | Constat 2 de socle/README.md (dérivation) : le prototype garde la couleur quand elle tient l’AA ; SchemeFidelity donnerait primary #00357f. La règle de #17 tranche. |
+| `club.demo-foot` | `#1b32b5` et `#dd3333` | proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:120 (FC MONCLUB, fictif) | Thème de la Démo foot : valeur encore libre, tranchée par le conseil (spec #15). |
+| `club.webivolley` | `#0b4f5c` et `#f28c28` | ticket #17 (inventé : aucun relevé exploitable) | Thème de webivolley : valeur encore libre, tranchée par le conseil (spec #15). |
 <!-- arbitrage:fin -->
 
 ## Constats ouverts pour le conseil

@@ -1,7 +1,7 @@
 {
   "name": "@webisport/design",
   "version": "0.0.0",
-  "description": "Le design system Webisport : jetons des Gammes Outils et Publication, pont Tailwind, formats de nombre, table des E-mails et polices.",
+  "description": "Le design system Webisport : jetons des Gammes Outils et Publication, pont Tailwind, règle de dérivation du Thème de Club et ses vecteurs, formats de nombre, table des E-mails et polices.",
   "license": "MIT",
   "type": "module",
   "repository": {
@@ -20,7 +20,12 @@
       "types": "./dist/number-format.d.ts",
       "default": "./dist/number-format.js"
     },
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "default": "./dist/theme/index.js"
+    },
     "./email/valeurs.json": "./email/valeurs.json",
+    "./derivation/vecteurs.json": "./derivation/vecteurs.json",
     "./polices/*": "./polices/*",
     "./package.json": "./package.json"
   },
@@ -31,5 +36,8 @@
   "publishConfig": {
     "access": "public",
     "provenance": true
+  },
+  "dependencies": {
+    "@material/material-color-utilities": "0.3.0"
   }
 }

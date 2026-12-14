@@ -32,11 +32,51 @@
       "default": "outils"
     },
     "club": {
-      "description": "Le Thème de Club : les rôles de marque. Seulement l’identité Webisport ; les Thèmes de référence fictifs entrent avec la règle de dérivation (ticket #17).",
+      "description": "Le Thème de Club : les rôles de marque, calculés par la règle de dérivation (ADR 0004, 0006). L’identité Webisport et les Thèmes de référence fictifs de themes-de-reference.json, un contexte chacun : les valeurs d’un Club réel n’entrent jamais dans le dépôt.",
       "contexts": {
         "webisport": [
           {
             "$ref": "./club-webisport.tokens.json"
+          }
+        ],
+        "jaune-bleu-nuit": [
+          {
+            "$ref": "./club-jaune-bleu-nuit.tokens.json"
+          }
+        ],
+        "jaune-ciel": [
+          {
+            "$ref": "./club-jaune-ciel.tokens.json"
+          }
+        ],
+        "vert-blanc": [
+          {
+            "$ref": "./club-vert-blanc.tokens.json"
+          }
+        ],
+        "rouge-erreur": [
+          {
+            "$ref": "./club-rouge-erreur.tokens.json"
+          }
+        ],
+        "deux-claires": [
+          {
+            "$ref": "./club-deux-claires.tokens.json"
+          }
+        ],
+        "trop-proches": [
+          {
+            "$ref": "./club-trop-proches.tokens.json"
+          }
+        ],
+        "demo-foot": [
+          {
+            "$ref": "./club-demo-foot.tokens.json"
+          }
+        ],
+        "webivolley": [
+          {
+            "$ref": "./club-webivolley.tokens.json"
           }
         ]
       },

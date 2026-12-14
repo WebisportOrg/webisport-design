@@ -17,6 +17,9 @@ importers:
       '@types/node':
         specifier: 24.19.5
         version: 24.19.5
+      rolldown:
+        specifier: 1.4.0
+        version: 1.4.0
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5
@@ -27,7 +30,11 @@ importers:
         specifier: 5.1.0
         version: 5.1.0(@types/node@24.19.5)(vite@8.4.3(@types/node@24.19.5))
 
-  packages/design: {}
+  packages/design:
+    dependencies:
+      '@material/material-color-utilities':
+        specifier: 0.3.0
+        version: 0.3.0
 
 packages:
 
@@ -113,6 +120,9 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
+
+  '@material/material-color-utilities@0.3.0':
+    resolution: {integrity: sha512-ztmtTd6xwnuh2/xu+Vb01btgV8SQWYCaK56CkRK8gEkWe5TuDyBcYJ0wgkMRn+2VcE9KUmhvkz+N9GHrqw/C0g==}
 
   '@oxc-project/types@0.161.0':
     resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
@@ -608,6 +618,8 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
+
+  '@material/material-color-utilities@0.3.0': {}
 
   '@oxc-project/types@0.161.0': {}
 

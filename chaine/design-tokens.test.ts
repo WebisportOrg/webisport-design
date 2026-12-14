@@ -144,11 +144,11 @@ describe('pnpm design:tokens : les contrôles refusent d’écrire', () => {
 
   it('un rôle de couleur sans paires déclarées', async () => {
     await refuse(
-      'club-webisport.tokens.json',
+      'outils.tokens.json',
       (j) => {
-        delete j.accent.$extensions['fr.webisport.design'].contrast
+        delete j.line.$extensions['fr.webisport.design'].contrast
       },
-      /accent : paires de contraste non déclarées/,
+      /line : paires de contraste non déclarées/,
     )
   })
 
@@ -406,7 +406,10 @@ describe('pnpm design:tokens : la doc', () => {
     expect(readme).toContain(
       '| `color.success` | `#136f45` | proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:158-161 | — |',
     )
-    expect(readme).toMatch(/\| `on-chrome` \| `#ffffff` \| ADR 0002 \| Constat 1/)
+    expect(readme).toMatch(
+      /\| `club.demo-foot` \| `#1b32b5` et `#dd3333` \| proto\/direction-outils 2f78a3e/,
+    )
+    expect(readme).not.toContain('`on-chrome`')
     expect(readme).not.toContain('`color.webisport.blue`')
   })
 })

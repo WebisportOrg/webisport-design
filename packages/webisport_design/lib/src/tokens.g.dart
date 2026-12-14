@@ -126,11 +126,11 @@ abstract final class WsTokens {
 abstract final class WsWebisportTheme {
   /// Le chrome : la couleur la plus foncée du Thème, en aplat exact (Signature 3).
   static const Color chrome = Color(0xFF004AAD);
-  /// L’encre posée sur le chrome.
+  /// L’encre posée sur le chrome, calculée par la règle de dérivation.
   static const Color onChrome = Color(0xFFFFFFFF);
   /// L’accent : l’autre couleur du Thème, en aplat exact, rare.
   static const Color accent = Color(0xFFDA1212);
-  /// L’encre posée sur l’accent.
+  /// L’encre posée sur l’accent, calculée par la règle de dérivation.
   static const Color onAccent = Color(0xFFFFFFFF);
   /// Le texte coloré, dérivé du chrome et assombri jusqu’à l’AA (ADR 0004, 0005).
   static const Color coloredText = Color(0xFF004AAD);
