@@ -9,103 +9,103 @@ import { describe, expect, it } from 'vitest'
 import { contrast } from '../packages/design/src/theme/contrast.ts'
 import { designTokens } from './usine.ts'
 
-const DEPOT = join(import.meta.dirname, '..')
-const VECTEURS = 'packages/design/derivation/vecteurs.json'
-const SOCLE_DE_LA_REGLE = 'packages/design/src/theme/socle.g.ts'
+const REPO = join(import.meta.dirname, '..')
+const VECTORS = 'packages/design/derivation/vecteurs.json'
+const RULE_FOUNDATION = 'packages/design/src/theme/socle.g.ts'
 
-function essai(): string {
-  const racine = mkdtempSync(join(tmpdir(), 'webisport-themes-'))
-  cpSync(join(DEPOT, 'tokens'), join(racine, 'tokens'), { recursive: true })
-  return racine
+function trial(): string {
+  const root = mkdtempSync(join(tmpdir(), 'webisport-themes-'))
+  cpSync(join(REPO, 'tokens'), join(root, 'tokens'), { recursive: true })
+  return root
 }
-const lire = (racine: string, chemin: string) => readFileSync(join(racine, chemin), 'utf8')
-const lireJson = (racine: string, chemin: string) => JSON.parse(lire(racine, chemin))
-function fausser(racine: string, fichier: string, modifier: (json: any) => void) {
-  const chemin = join(racine, 'tokens', fichier)
-  const json = JSON.parse(readFileSync(chemin, 'utf8'))
+const read = (root: string, path: string) => readFileSync(join(root, path), 'utf8')
+const readJson = (root: string, path: string) => JSON.parse(read(root, path))
+function corrupt(root: string, file: string, modifier: (json: any) => void) {
+  const path = join(root, 'tokens', file)
+  const json = JSON.parse(readFileSync(path, 'utf8'))
   modifier(json)
-  writeFileSync(chemin, JSON.stringify(json))
+  writeFileSync(path, JSON.stringify(json))
 }
 
-const hex = (racine: string, club: string, role: string) =>
-  lireJson(racine, `tokens/club-${club}.tokens.json`)[role].$value.hex
+const hex = (root: string, club: string, role: string) =>
+  readJson(root, `tokens/club-${club}.tokens.json`)[role].$value.hex
 
 describe('pnpm design:tokens : les Thèmes de référence dans le modifier club', () => {
   it('écrit le Thème résolu de chacun en jetons DTCG, aplats exacts et encres calculées', async () => {
-    const racine = essai()
-    expect((await designTokens(racine)).fautes).toEqual([])
-    expect(hex(racine, 'jaune-bleu-nuit', 'chrome')).toBe('#162657')
-    expect(hex(racine, 'jaune-bleu-nuit', 'accent')).toBe('#eec21b')
-    expect(hex(racine, 'jaune-bleu-nuit', 'on-accent')).toBe('#15191e')
-    expect(hex(racine, 'jaune-ciel', 'chrome')).toBe('#1d2530')
-    expect(hex(racine, 'rouge-erreur', 'colored-text')).not.toBe('#d81b3f')
+    const root = trial()
+    expect((await designTokens(root)).fautes).toEqual([])
+    expect(hex(root, 'jaune-bleu-nuit', 'chrome')).toBe('#162657')
+    expect(hex(root, 'jaune-bleu-nuit', 'accent')).toBe('#eec21b')
+    expect(hex(root, 'jaune-bleu-nuit', 'on-accent')).toBe('#15191e')
+    expect(hex(root, 'jaune-ciel', 'chrome')).toBe('#1d2530')
+    expect(hex(root, 'rouge-erreur', 'colored-text')).not.toBe('#d81b3f')
   })
 
   it('l’identité Webisport passe par la même règle, depuis les primitifs du Socle', async () => {
-    const racine = essai()
-    await designTokens(racine)
-    expect(hex(racine, 'webisport', 'chrome')).toBe('#004aad')
-    expect(hex(racine, 'webisport', 'accent')).toBe('#da1212')
-    expect(hex(racine, 'webisport', 'colored-text')).toBe('#004aad')
-    expect(lire(racine, 'packages/design/outils.css')).toContain('--ws-on-chrome: #ffffff;')
+    const root = trial()
+    await designTokens(root)
+    expect(hex(root, 'webisport', 'chrome')).toBe('#004aad')
+    expect(hex(root, 'webisport', 'accent')).toBe('#da1212')
+    expect(hex(root, 'webisport', 'colored-text')).toBe('#004aad')
+    expect(read(root, 'packages/design/outils.css')).toContain('--ws-on-chrome: #ffffff;')
   })
 
   it('suit le Socle : un autre chrome de repli change le Thème résolu des Clubs qui le prennent', async () => {
-    const racine = essai()
-    fausser(racine, 'socle.tokens.json', (j) => {
+    const root = trial()
+    corrupt(root, 'socle.tokens.json', (j) => {
       j.color['fallback-chrome'].$value.hex = '#202a38'
       j.color['fallback-chrome'].$value.components = [0.1255, 0.1647, 0.2196]
     })
-    expect((await designTokens(racine)).fautes).toEqual([])
-    expect(hex(racine, 'jaune-ciel', 'chrome')).toBe('#202a38')
-    expect(hex(racine, 'webisport', 'chrome')).toBe('#004aad')
-    expect(lire(racine, SOCLE_DE_LA_REGLE)).toContain("fallbackChrome: '#202a38'")
+    expect((await designTokens(root)).fautes).toEqual([])
+    expect(hex(root, 'jaune-ciel', 'chrome')).toBe('#202a38')
+    expect(hex(root, 'webisport', 'chrome')).toBe('#004aad')
+    expect(read(root, RULE_FOUNDATION)).toContain("fallbackChrome: '#202a38'")
   })
 
   it('refuse un Thème de référence absent du modifier club, et un contexte sans Thème', async () => {
-    const racine = essai()
-    fausser(racine, 'webisport.resolver.json', (j) => {
+    const root = trial()
+    corrupt(root, 'webisport.resolver.json', (j) => {
       delete j.modifiers.club.contexts.webivolley
       j.modifiers.club.contexts.inconnu = [{ $ref: './club-inconnu.tokens.json' }]
     })
-    const { fautes, ecrits } = await designTokens(racine)
-    expect(fautes.join('\n')).toMatch(/webivolley : Thème de référence absent du modifier club/)
-    expect(fautes.join('\n')).toMatch(/inconnu : contexte du modifier club sans Thème de référence/)
-    expect(ecrits).toEqual([])
+    const { fautes: faults, ecrits: writtenFiles } = await designTokens(root)
+    expect(faults.join('\n')).toMatch(/webivolley : Thème de référence absent du modifier club/)
+    expect(faults.join('\n')).toMatch(/inconnu : contexte du modifier club sans Thème de référence/)
+    expect(writtenFiles).toEqual([])
   })
 
   it('refuse une couleur saisie illisible, sans rien écrire', async () => {
-    const racine = essai()
-    fausser(racine, 'themes-de-reference.json', (j) => {
+    const root = trial()
+    corrupt(root, 'themes-de-reference.json', (j) => {
       j.themes['vert-blanc'].color2 = 'blanc'
     })
-    const { fautes, ecrits } = await designTokens(racine)
-    expect(fautes.join('\n')).toMatch(/vert-blanc : Couleur secondaire illisible : « blanc »/)
-    expect(ecrits).toEqual([])
-    expect(existsSync(join(racine, VECTEURS))).toBe(false)
+    const { fautes: faults, ecrits: writtenFiles } = await designTokens(root)
+    expect(faults.join('\n')).toMatch(/vert-blanc : Couleur secondaire illisible : « blanc »/)
+    expect(writtenFiles).toEqual([])
+    expect(existsSync(join(root, VECTORS))).toBe(false)
   })
 })
 
 describe('pnpm design:tokens : les vecteurs pour le contrôle serveur du plugin', () => {
   it('donnent la version de la règle, les paires déclarées et le Thème résolu de chaque Thème', async () => {
-    const racine = essai()
-    await designTokens(racine)
-    const vecteurs = lireJson(racine, VECTEURS)
-    expect(vecteurs.ruleVersion).toBe(1)
-    expect(vecteurs.knownVersions).toEqual([1])
-    expect(vecteurs.pairs).toContainEqual({
+    const root = trial()
+    await designTokens(root)
+    const vectors = readJson(root, VECTORS)
+    expect(vectors.ruleVersion).toBe(1)
+    expect(vectors.knownVersions).toEqual([1])
+    expect(vectors.pairs).toContainEqual({
       foreground: 'onChrome',
       background: 'chrome',
       min: 4.5,
     })
-    expect(vecteurs.pairs).toContainEqual({
+    expect(vectors.pairs).toContainEqual({
       foreground: 'coloredText',
       background: '#eef1f4',
       min: 4.5,
     })
-    const ids = vecteurs.themes.map((t: { id: string }) => t.id)
-    expect(ids).toEqual(Object.keys(lireJson(racine, 'tokens/themes-de-reference.json').themes))
-    expect(vecteurs.themes[0]).toMatchObject({
+    const ids = vectors.themes.map((t: { id: string }) => t.id)
+    expect(ids).toEqual(Object.keys(readJson(root, 'tokens/themes-de-reference.json').themes))
+    expect(vectors.themes[0]).toMatchObject({
       id: 'webisport',
       input: { color1: '#004aad', color2: '#da1212' },
       theme: { version: 1, chrome: '#004aad', onChrome: '#ffffff', chromeIsFallback: false },
@@ -113,14 +113,14 @@ describe('pnpm design:tokens : les vecteurs pour le contrôle serveur du plugin'
   })
 
   it('chaque paire tient l’AA sur chaque vecteur, comme le plugin la recalcule', async () => {
-    const racine = essai()
-    await designTokens(racine)
-    const { pairs, themes } = lireJson(racine, VECTEURS)
+    const root = trial()
+    await designTokens(root)
+    const { pairs, themes } = readJson(root, VECTORS)
     for (const { id, theme } of themes)
       for (const { foreground, background, min } of pairs) {
-        const fond = background.startsWith('#') ? background : theme[background]
+        const backdrop = background.startsWith('#') ? background : theme[background]
         expect(
-          contrast(theme[foreground], fond),
+          contrast(theme[foreground], backdrop),
           `${id} : ${foreground} sur ${background}`,
         ).toBeGreaterThanOrEqual(min)
       }

@@ -6,9 +6,9 @@ import { type Dirent, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, posix } from 'node:path'
 
 /** La racine de la doc, depuis la racine du dépôt. */
-export const RACINE_DOC = 'docs/design-system'
+export const DOC_ROOT = 'docs/design-system'
 
-export const DEPOT = join(import.meta.dirname, '..')
+export const REPO = join(import.meta.dirname, '..')
 
 export interface Doc {
   /** Les fichiers Markdown de la doc, par chemin POSIX relatif à `docs/design-system/`. */
@@ -17,42 +17,42 @@ export interface Doc {
    * Lit un fichier par son chemin POSIX depuis la racine du dépôt : `undefined` s'il n'existe pas,
    * une chaîne vide pour un dossier. Sert au skill, au paquet et aux plugins.
    */
-  lire: (cheminDepot: string) => string | undefined
+  lire: (repoPath: string) => string | undefined
   /** Les fichiers d'un dossier du dépôt (noms seuls), vide s'il n'existe pas. */
-  lister: (dossierDepot: string) => string[]
+  lister: (repoFolder: string) => string[]
 }
 
 /** La doc du dépôt. Un dossier absent donne une doc vide : les tests passent dessus. */
-export function lireDoc(depot = DEPOT): Doc {
-  const fichiers = new Map<string, string>()
-  const parcourir = (dossier: string) => {
-    let entrees: Dirent[]
+export function readDoc(repo = REPO): Doc {
+  const files = new Map<string, string>()
+  const walk = (folder: string) => {
+    let entries: Dirent[]
     try {
-      entrees = readdirSync(join(depot, RACINE_DOC, dossier), { withFileTypes: true })
+      entries = readdirSync(join(repo, DOC_ROOT, folder), { withFileTypes: true })
     } catch {
       return
     }
-    for (const entree of entrees) {
-      const chemin = dossier ? `${dossier}/${entree.name}` : entree.name
-      if (entree.isDirectory()) parcourir(chemin)
-      else if (entree.name.endsWith('.md'))
-        fichiers.set(chemin, readFileSync(join(depot, RACINE_DOC, chemin), 'utf8'))
+    for (const entry of entries) {
+      const path = folder ? `${folder}/${entry.name}` : entry.name
+      if (entry.isDirectory()) walk(path)
+      else if (entry.name.endsWith('.md'))
+        files.set(path, readFileSync(join(repo, DOC_ROOT, path), 'utf8'))
     }
   }
-  parcourir('')
+  walk('')
   return {
-    fichiers,
-    lire: (cheminDepot) => {
-      const absolu = join(depot, cheminDepot)
+    fichiers: files,
+    lire: (repoPath) => {
+      const absolute = join(repo, repoPath)
       try {
-        return statSync(absolu).isDirectory() ? '' : readFileSync(absolu, 'utf8')
+        return statSync(absolute).isDirectory() ? '' : readFileSync(absolute, 'utf8')
       } catch {
         return undefined
       }
     },
-    lister: (dossierDepot) => {
+    lister: (repoFolder) => {
       try {
-        return readdirSync(join(depot, dossierDepot)).sort()
+        return readdirSync(join(repo, repoFolder)).sort()
       } catch {
         return []
       }
@@ -63,34 +63,34 @@ export function lireDoc(depot = DEPOT): Doc {
 // --- Le rangement par Gamme ----------------------------------------------------------------------
 
 /** Les trois dossiers de la doc : le Socle et les deux Gammes (ADR 0003). */
-export const PARTIES = ['socle', 'outils', 'publication'] as const
-export type Partie = (typeof PARTIES)[number]
-export type Gamme = Exclude<Partie, 'socle'>
-export const GAMMES: readonly Gamme[] = ['outils', 'publication']
+export const PARTS = ['socle', 'outils', 'publication'] as const
+export type Part = (typeof PARTS)[number]
+export type Range = Exclude<Part, 'socle'>
+export const RANGES: readonly Range[] = ['outils', 'publication']
 
 /** Le nom d'une partie dans une phrase. */
-export const NOM_DE_PARTIE: Record<Partie, string> = {
+export const PART_NAME: Record<Part, string> = {
   socle: 'le Socle',
   outils: 'la Gamme Outils',
   publication: 'la Gamme Publication',
 }
 
 /** La partie d'un fichier de la doc, lue dans son chemin ; `undefined` à la racine de la doc. */
-export function partieDe(chemin: string): Partie | undefined {
-  const premier = chemin.split('/')[0] ?? ''
-  return (PARTIES as readonly string[]).includes(premier) ? (premier as Partie) : undefined
+export function partOf(path: string): Part | undefined {
+  const first = path.split('/')[0] ?? ''
+  return (PARTS as readonly string[]).includes(first) ? (first as Part) : undefined
 }
 
 // --- Fiches ---------------------------------------------------------------------------------------
 
-export type TypeFiche = 'composant' | 'modele' | 'fondation'
+export type SheetType = 'composant' | 'modele' | 'fondation'
 
-export const STATUTS = ['Brouillon', 'Spécifiée', 'Prête', 'Dépréciée'] as const
+export const STATUSES = ['Brouillon', 'Spécifiée', 'Prête', 'Dépréciée'] as const
 
 /** Les statuts qui exigent toutes les rubriques remplies (définition du fini « Spécifiée »). */
-export const STATUTS_FINIS = ['Spécifiée', 'Prête']
+export const FINISHED_STATUSES = ['Spécifiée', 'Prête']
 
-const FONDATION = [
+const FOUNDATION = [
   'Rôle',
   'Règles',
   'Échelle ou valeurs',
@@ -99,7 +99,7 @@ const FONDATION = [
   'Jetons',
 ]
 
-const MODELE = [
+const PATTERN = [
   'Problème et usage',
   'Composition',
   'Disposition',
@@ -116,10 +116,10 @@ const MODELE = [
  * A4, diapositive, Site public). Le Socle n'a ni Composant ni Modèle. Rubriques proposées par
  * l'usine (ticket #16), d'après Katalyx ; les gabarits du premier lot (#18) peuvent les ajuster.
  */
-export const RUBRIQUES: Record<Partie, Partial<Record<TypeFiche, string[]>>> = {
-  socle: { fondation: FONDATION },
+export const SECTIONS: Record<Part, Partial<Record<SheetType, string[]>>> = {
+  socle: { fondation: FOUNDATION },
   outils: {
-    fondation: FONDATION,
+    fondation: FOUNDATION,
     composant: [
       'Usage',
       'Anatomie',
@@ -132,10 +132,10 @@ export const RUBRIQUES: Record<Partie, Partial<Record<TypeFiche, string[]>>> = {
       'Jetons consommés',
       'Plateformes',
     ],
-    modele: MODELE,
+    modele: PATTERN,
   },
   publication: {
-    fondation: FONDATION,
+    fondation: FOUNDATION,
     composant: [
       'Usage',
       'Anatomie',
@@ -148,12 +148,12 @@ export const RUBRIQUES: Record<Partie, Partial<Record<TypeFiche, string[]>>> = {
       'Jetons consommés',
       'Plateformes',
     ],
-    modele: MODELE,
+    modele: PATTERN,
   },
 }
 
 /** Les gabarits, et la sorte de Fiche dont ils donnent la forme. */
-export const GABARITS: Record<string, { partie: Partie; type: TypeFiche }> = {
+export const TEMPLATES: Record<string, { partie: Part; type: SheetType }> = {
   'socle/_gabarits/fiche-fondation.md': { partie: 'socle', type: 'fondation' },
   'outils/_gabarits/fiche-composant.md': { partie: 'outils', type: 'composant' },
   'outils/_gabarits/fiche-modele.md': { partie: 'outils', type: 'modele' },
@@ -161,16 +161,16 @@ export const GABARITS: Record<string, { partie: Partie; type: TypeFiche }> = {
   'publication/_gabarits/fiche-modele.md': { partie: 'publication', type: 'modele' },
 }
 
-export const DOSSIERS: Record<string, TypeFiche> = {
+export const FOLDERS: Record<string, SheetType> = {
   fondations: 'fondation',
   composants: 'composant',
   modeles: 'modele',
 }
 
-export interface Fiche {
+export interface Sheet {
   chemin: string
-  partie: Partie
-  type: TypeFiche
+  partie: Part
+  type: SheetType
   contenu: string
 }
 
@@ -178,14 +178,14 @@ export interface Fiche {
  * Les Fiches : tout `.md` de `<partie>/fondations/`, `<partie>/composants/` et `<partie>/modeles/`,
  * sauf les sommaires. Une Fiche rangée ailleurs est signalée par le test de la frontière.
  */
-export function fiches(doc: Doc): Fiche[] {
+export function sheets(doc: Doc): Sheet[] {
   return [...doc.fichiers]
-    .flatMap(([chemin, contenu]) => {
-      const [premier, dossier, nom, ...reste] = chemin.split('/')
-      const partie = partieDe(chemin)
-      const type = dossier ? DOSSIERS[dossier] : undefined
-      if (!partie || !premier || !type || !nom || reste.length > 0 || nom === 'README.md') return []
-      return [{ chemin, partie, type, contenu }]
+    .flatMap(([path, content]) => {
+      const [first, folder, name, ...rest] = path.split('/')
+      const part = partOf(path)
+      const type = folder ? FOLDERS[folder] : undefined
+      if (!part || !first || !type || !name || rest.length > 0 || name === 'README.md') return []
+      return [{ chemin: path, partie: part, type, contenu: content }]
     })
     .sort((a, b) => a.chemin.localeCompare(b.chemin))
 }
@@ -196,83 +196,83 @@ export function fiches(doc: Doc): Fiche[] {
  * Le texte tel qu'un lecteur le voit : les blocs de code et les commentaires HTML sont effacés,
  * remplacés par des lignes vides pour garder les numéros de ligne.
  */
-export function texteVisible(md: string): string {
-  const sansCommentaires = md.replace(/<!--[\s\S]*?-->/g, (bloc) => bloc.replace(/[^\n]/g, ''))
-  let cloture: string | undefined
-  return sansCommentaires
+export function visibleText(md: string): string {
+  const withoutComments = md.replace(/<!--[\s\S]*?-->/g, (block) => block.replace(/[^\n]/g, ''))
+  let closing: string | undefined
+  return withoutComments
     .split('\n')
-    .map((ligne) => {
-      const ouverture = /^\s*(```|~~~)/.exec(ligne)?.[1]
-      if (cloture) {
-        if (ouverture === cloture) cloture = undefined
+    .map((line) => {
+      const opening = /^\s*(```|~~~)/.exec(line)?.[1]
+      if (closing) {
+        if (opening === closing) closing = undefined
         return ''
       }
-      if (ouverture) {
-        cloture = ouverture
+      if (opening) {
+        closing = opening
         return ''
       }
-      return ligne
+      return line
     })
     .join('\n')
 }
 
-export type Champs = Record<string, string | string[]>
+export type Fields = Record<string, string | string[]>
 
 export interface FrontMatter {
-  champs: Champs
+  champs: Fields
   /** Le reste du fichier, précédé de lignes vides pour garder les numéros de ligne. */
   corps: string
 }
 
 /** Le front-matter YAML simple d'une Fiche (`cle: valeur`, listes `[a, b]` ou `- a`). */
 export function frontMatter(md: string): FrontMatter | undefined {
-  const lignes = md.split('\n')
-  if (lignes[0]?.trim() !== '---') return undefined
-  const fin = lignes.findIndex((ligne, i) => i > 0 && ligne.trim() === '---')
-  if (fin < 0) return undefined
-  const champs: Champs = {}
-  let derniere: string | undefined
-  for (const ligne of lignes.slice(1, fin)) {
-    const element = /^\s+-\s+(.*)$/.exec(ligne)
-    if (element && derniere) {
-      const actuel = champs[derniere]
-      champs[derniere] = [...(Array.isArray(actuel) ? actuel : []), valeurSimple(element[1] ?? '')]
+  const lines = md.split('\n')
+  if (lines[0]?.trim() !== '---') return undefined
+  const end = lines.findIndex((line, i) => i > 0 && line.trim() === '---')
+  if (end < 0) return undefined
+  const fields: Fields = {}
+  let last: string | undefined
+  for (const line of lines.slice(1, end)) {
+    const element = /^\s+-\s+(.*)$/.exec(line)
+    if (element && last) {
+      const current = fields[last]
+      fields[last] = [...(Array.isArray(current) ? current : []), simpleValue(element[1] ?? '')]
       continue
     }
-    const paire = /^([A-Za-z_][\w-]*)\s*:\s*(.*)$/.exec(ligne)
-    if (!paire) continue
-    const [, cle = '', brut = ''] = paire
-    derniere = cle
-    const valeur = brut.trim()
-    if (valeur.startsWith('[') && valeur.endsWith(']'))
-      champs[cle] = valeur
+    const pair = /^([A-Za-z_][\w-]*)\s*:\s*(.*)$/.exec(line)
+    if (!pair) continue
+    const [, key = '', raw = ''] = pair
+    last = key
+    const value = raw.trim()
+    if (value.startsWith('[') && value.endsWith(']'))
+      fields[key] = value
         .slice(1, -1)
         .split(',')
-        .map(valeurSimple)
+        .map(simpleValue)
         .filter((v) => v !== '')
-    else champs[cle] = valeur === '' ? [] : valeurSimple(valeur)
+    else fields[key] = value === '' ? [] : simpleValue(value)
   }
-  return { champs, corps: `${'\n'.repeat(fin + 1)}${lignes.slice(fin + 1).join('\n')}` }
+  return { champs: fields, corps: `${'\n'.repeat(end + 1)}${lines.slice(end + 1).join('\n')}` }
 }
 
-function valeurSimple(brut: string): string {
-  const v = brut.trim()
+function simpleValue(raw: string): string {
+  const v = raw.trim()
   return /^(['"]).*\1$/.test(v) ? v.slice(1, -1) : v
 }
 
 /** Un champ du front-matter lu comme une liste (une valeur seule devient une liste d'un élément). */
-export function liste(champs: Champs, cle: string): string[] {
-  const valeur = champs[cle]
-  if (valeur === undefined) return []
-  return (Array.isArray(valeur) ? valeur : [valeur]).filter((v) => v !== '' && v !== '—')
+export function list(fields: Fields, key: string): string[] {
+  const value = fields[key]
+  if (value === undefined) return []
+  return (Array.isArray(value) ? value : [value]).filter((v) => v !== '' && v !== '—')
 }
 
-export function texte(champs: Champs, cle: string): string | undefined {
-  const valeur = champs[cle]
-  return typeof valeur === 'string' ? valeur : undefined
+export function text(fields: Fields, key: string): string | undefined {
+  const value = fields[key]
+  return typeof value === 'string' ? value : undefined
 }
 
-export interface Rubrique {
+export interface SheetSection {
   titre: string
   /** Numéro de ligne (à partir de 1) du titre. */
   ligne: number
@@ -283,22 +283,22 @@ export interface Rubrique {
 }
 
 /** Les rubriques (titres `## `) d'un texte Markdown, hors blocs de code et commentaires. */
-export function rubriques(md: string): Rubrique[] {
-  const resultat: Rubrique[] = []
-  texteVisible(md)
+export function sheetSections(md: string): SheetSection[] {
+  const result: SheetSection[] = []
+  visibleText(md)
     .split('\n')
-    .forEach((ligne, i) => {
-      const titre = /^## (.+?)\s*#*\s*$/.exec(ligne)?.[1]
-      if (titre) resultat.push({ titre, ligne: i + 1, contenu: '', debut: i + 2 })
+    .forEach((line, i) => {
+      const title = /^## (.+?)\s*#*\s*$/.exec(line)?.[1]
+      if (title) result.push({ titre: title, ligne: i + 1, contenu: '', debut: i + 2 })
       else {
-        const derniere = resultat.at(-1)
-        if (derniere) derniere.contenu += `${ligne}\n`
+        const last = result.at(-1)
+        if (last) last.contenu += `${line}\n`
       }
     })
-  return resultat
+  return result
 }
 
-export interface Tableau {
+export interface Table {
   entete: string[]
   lignes: { cellules: string[]; ligne: number }[]
   /** Numéro de ligne de l'en-tête. */
@@ -306,80 +306,80 @@ export interface Tableau {
 }
 
 /** Les tableaux GFM d'un texte (déjà débarrassé du code et des commentaires si besoin). */
-export function tableaux(md: string, premiereLigne = 1): Tableau[] {
-  const lignes = md.split('\n')
-  const resultat: Tableau[] = []
+export function tables(md: string, firstLine = 1): Table[] {
+  const lines = md.split('\n')
+  const result: Table[] = []
   let i = 0
-  while (i < lignes.length) {
-    const entete = lignes[i] ?? ''
-    const separation = lignes[i + 1] ?? ''
-    if (entete.trim().startsWith('|') && /^\s*\|?\s*:?-{3,}/.test(separation)) {
-      const tableau: Tableau = { entete: cellules(entete), lignes: [], ligne: i + premiereLigne }
+  while (i < lines.length) {
+    const header = lines[i] ?? ''
+    const separator = lines[i + 1] ?? ''
+    if (header.trim().startsWith('|') && /^\s*\|?\s*:?-{3,}/.test(separator)) {
+      const table: Table = { entete: cells(header), lignes: [], ligne: i + firstLine }
       i += 2
-      while (i < lignes.length && (lignes[i] ?? '').trim().startsWith('|')) {
-        tableau.lignes.push({ cellules: cellules(lignes[i] ?? ''), ligne: i + premiereLigne })
+      while (i < lines.length && (lines[i] ?? '').trim().startsWith('|')) {
+        table.lignes.push({ cellules: cells(lines[i] ?? ''), ligne: i + firstLine })
         i++
       }
-      resultat.push(tableau)
+      result.push(table)
     } else i++
   }
-  return resultat
+  return result
 }
 
-function cellules(ligne: string): string[] {
-  let corps = ligne.trim()
-  if (corps.startsWith('|')) corps = corps.slice(1)
-  if (corps.endsWith('|') && !corps.endsWith('\\|')) corps = corps.slice(0, -1)
-  return corps.split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, '|'))
+function cells(line: string): string[] {
+  let body = line.trim()
+  if (body.startsWith('|')) body = body.slice(1)
+  if (body.endsWith('|') && !body.endsWith('\\|')) body = body.slice(0, -1)
+  return body.split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, '|'))
 }
 
 /** Les mots entre accents graves d'une cellule ou d'une ligne : `` `a`, `b` `` → `['a', 'b']`. */
-export function codes(texteBrut: string): string[] {
-  return [...texteBrut.matchAll(/`([^`]+)`/g)].map((m) => m[1] ?? '')
+export function codes(rawText: string): string[] {
+  return [...rawText.matchAll(/`([^`]+)`/g)].map((m) => m[1] ?? '')
 }
 
-export interface LigneNommee {
+export interface NamedLine {
   /** La cellule de chaque colonne attendue, par nom de colonne. */
   cellules: Record<string, string>
   ligne: number
 }
 
-export interface TableauxNommes {
-  lignes: LigneNommee[]
+export interface NamedTables {
+  lignes: NamedLine[]
   /** Les tableaux qui portent au moins deux colonnes attendues sans les porter toutes. */
   illisibles: { ligne: number; absentes: string[] }[]
 }
 
 /**
- * Les lignes des tableaux qui portent toutes les colonnes `attendues`, lues par nom de colonne :
+ * Les lignes des tableaux qui portent toutes les colonnes `expectedValues`, lues par nom de colonne :
  * l'ordre des colonnes et les colonnes en plus n'ont pas d'importance.
  */
-export function tableauxNommes(md: string, attendues: string[], premiereLigne = 1): TableauxNommes {
-  const resultat: TableauxNommes = { lignes: [], illisibles: [] }
-  for (const t of tableaux(md, premiereLigne)) {
-    const presentes = attendues.filter((nom) => t.entete.includes(nom))
-    if (presentes.length < attendues.length) {
-      if (presentes.length >= 2)
-        resultat.illisibles.push({
+export function namedTables(md: string, expectedValues: string[], firstLine = 1): NamedTables {
+  const result: NamedTables = { lignes: [], illisibles: [] }
+  for (const t of tables(md, firstLine)) {
+    const present = expectedValues.filter((name) => t.entete.includes(name))
+    if (present.length < expectedValues.length) {
+      if (present.length >= 2)
+        result.illisibles.push({
           ligne: t.ligne,
-          absentes: attendues.filter((nom) => !t.entete.includes(nom)),
+          absentes: expectedValues.filter((name) => !t.entete.includes(name)),
         })
       continue
     }
-    for (const { cellules, ligne } of t.lignes)
-      resultat.lignes.push({
+    for (const { cellules: cells, ligne: line } of t.lignes)
+      result.lignes.push({
         cellules: Object.fromEntries(
-          attendues.map((nom) => [nom, cellules[t.entete.indexOf(nom)] ?? '']),
+          expectedValues.map((name) => [name, cells[t.entete.indexOf(name)] ?? '']),
         ),
-        ligne,
+        ligne: line,
       })
   }
-  return resultat
+  return result
 }
 
 /** Le nom de fichier d'une Fiche : le nom français en ASCII (« Zone de texte » → `zone-de-texte`). */
-export function nomDeFichier(nom: string): string {
-  return nom
+export function fileName(name: string): string {
+  return name
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
     .toLowerCase()
@@ -388,8 +388,8 @@ export function nomDeFichier(nom: string): string {
 }
 
 /** L'ancre qu'un titre reçoit sur GitHub (sans le suffixe des doublons). */
-export function ancreDe(titre: string): string {
-  return titre
+export function anchorOf(title: string): string {
+  return title
     .trim()
     .toLowerCase()
     .replace(/<[^>]+>/g, '')
@@ -398,46 +398,46 @@ export function ancreDe(titre: string): string {
 }
 
 /** Les ancres d'un fichier Markdown : ses titres, comme GitHub les numérote, et ses `id` explicites. */
-export function ancresDe(md: string): Set<string> {
-  const ancres = new Set<string>()
-  const vues = new Map<string, number>()
-  for (const ligne of texteVisible(md).split('\n')) {
-    const titre = /^#{1,6}\s+(.+?)\s*#*\s*$/.exec(ligne)?.[1]
-    if (!titre) continue
-    const base = ancreDe(titre)
-    const n = vues.get(base) ?? 0
-    vues.set(base, n + 1)
-    ancres.add(n === 0 ? base : `${base}-${n}`)
+export function anchorsOf(md: string): Set<string> {
+  const anchors = new Set<string>()
+  const seen = new Map<string, number>()
+  for (const line of visibleText(md).split('\n')) {
+    const title = /^#{1,6}\s+(.+?)\s*#*\s*$/.exec(line)?.[1]
+    if (!title) continue
+    const base = anchorOf(title)
+    const n = seen.get(base) ?? 0
+    seen.set(base, n + 1)
+    anchors.add(n === 0 ? base : `${base}-${n}`)
   }
-  for (const [, id = ''] of md.matchAll(/\b(?:id|name)="([^"]+)"/g)) ancres.add(id.toLowerCase())
-  return ancres
+  for (const [, id = ''] of md.matchAll(/\b(?:id|name)="([^"]+)"/g)) anchors.add(id.toLowerCase())
+  return anchors
 }
 
 /** Résout un lien relatif depuis un fichier de la doc, en chemin POSIX depuis la racine du dépôt. */
-export function resoudre(depuis: string, cible: string): string {
-  return posix.normalize(posix.join(RACINE_DOC, posix.dirname(depuis), cible))
+export function resolve(from: string, target: string): string {
+  return posix.normalize(posix.join(DOC_ROOT, posix.dirname(from), target))
 }
 
 /**
  * Les liens d'un texte Markdown, hors code : liens directs `[t](cible)` et définitions de
  * référence `[f]: cible`, avec leur numéro de ligne.
  */
-export function liens(md: string): { cible: string; ligne: number }[] {
-  return texteVisible(md)
+export function links(md: string): { cible: string; ligne: number }[] {
+  return visibleText(md)
     .split('\n')
-    .flatMap((ligne, i) => {
-      const definition = /^ {0,3}\[([^\]]+)\]:\s*<?([^\s>]+)>?/.exec(ligne)
-      const sansCode = ligne.replace(/`[^`]*`/g, '')
-      const cibles = definition
+    .flatMap((line, i) => {
+      const definition = /^ {0,3}\[([^\]]+)\]:\s*<?([^\s>]+)>?/.exec(line)
+      const withoutCode = line.replace(/`[^`]*`/g, '')
+      const targets = definition
         ? [definition[2] ?? '']
         : [
-            ...sansCode.matchAll(
+            ...withoutCode.matchAll(
               /\]\(\s*<?([^)\s>]+)>?(?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?\s*\)/g,
             ),
           ].map((m) => m[1] ?? '')
-      return cibles.map((cible) => ({ cible, ligne: i + 1 }))
+      return targets.map((target) => ({ cible: target, ligne: i + 1 }))
     })
 }
 
 /** Un lien vers un autre site (`https:`, `mailto:`…), qui ne se vérifie pas ici. */
-export const estExterne = (cible: string) => /^[a-z][a-z0-9+.-]*:/i.test(cible)
+export const isExternal = (target: string) => /^[a-z][a-z0-9+.-]*:/i.test(target)

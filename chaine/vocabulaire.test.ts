@@ -12,9 +12,9 @@ import {
   readContext,
 } from './vocabulaire.ts'
 
-const DEPOT = join(import.meta.dirname, '..')
+const REPO = join(import.meta.dirname, '..')
 
-const CONTEXTE = `# Contexte fictif
+const CONTEXT = `# Contexte fictif
 
 ### Guardian (Parent)
 
@@ -33,10 +33,10 @@ _Avoid_: match (for a Plateau Game), tuteur
 `
 
 describe('vocabulaire : la liste tirée de CONTEXT.md', () => {
-  const liste = extractAvoid(CONTEXTE, 'abc1234')
+  const list = extractAvoid(CONTEXT, 'abc1234')
 
   it('garde chaque terme, le terme à dire et sa précision', () => {
-    expect(liste.terms.map((t) => [t.avoid, t.use, t.qualifier])).toEqual([
+    expect(list.terms.map((t) => [t.avoid, t.use, t.qualifier])).toEqual([
       ['tuteur', 'Parent', undefined],
       ['responsable légal', 'Parent', 'in product copy'],
       ['ranking', 'Classement', undefined],
@@ -46,15 +46,15 @@ describe('vocabulaire : la liste tirée de CONTEXT.md', () => {
   })
 
   it('laisse à la relecture un terme borné à un contexte', () => {
-    expect(liste.terms.filter((t) => !t.lint).map((t) => t.avoid)).toEqual(['match'])
+    expect(list.terms.filter((t) => !t.lint).map((t) => t.avoid)).toEqual(['match'])
   })
 
   it('ne signale pas une expression du vocabulaire qui contient le terme', () => {
-    expect(liste.terms.find((t) => t.avoid === 'tableau')?.except).toEqual(['tableau de bord'])
+    expect(list.terms.find((t) => t.avoid === 'tableau')?.except).toEqual(['tableau de bord'])
   })
 
   it('porte sa provenance : dépôt, commit et empreinte du fichier lu', () => {
-    expect(liste.source).toEqual({
+    expect(list.source).toEqual({
       repository: 'WebisportOrg/webisport-context',
       path: 'CONTEXT.md',
       commit: 'abc1234',
@@ -63,20 +63,20 @@ describe('vocabulaire : la liste tirée de CONTEXT.md', () => {
   })
 })
 
-const voisin = join(DEPOT, CONTEXT_CHECKOUT)
-const epinglee = JSON.parse(readFileSync(join(DEPOT, AVOID_LIST), 'utf8')) as {
+const neighbor = join(REPO, CONTEXT_CHECKOUT)
+const pinned = JSON.parse(readFileSync(join(REPO, AVOID_LIST), 'utf8')) as {
   source: { commit: string }
 }
-const lu = existsSync(voisin) ? readContext(voisin, epinglee.source.commit) : undefined
+const readValue = existsSync(neighbor) ? readContext(neighbor, pinned.source.commit) : undefined
 
 describe('vocabulaire : la copie épinglée', () => {
   // En CI, le dépôt voisin (privé) n'est pas là : la règle reste tenue par le test de dérive, depuis
   // la liste épinglée. Sur un poste qui a l'espace de travail, la liste est régénérée et comparée.
-  it.skipIf(lu === undefined)(
+  it.skipIf(readValue === undefined)(
     'est exactement la liste tirée de CONTEXT.md au commit épinglé (lancer pnpm vocabulaire)',
     () => {
-      const attendue = avoidJson(extractAvoid(lu?.texte ?? '', lu?.commit ?? ''))
-      expect(readFileSync(join(DEPOT, AVOID_LIST), 'utf8')).toBe(attendue)
+      const expectedValue = avoidJson(extractAvoid(readValue?.texte ?? '', readValue?.commit ?? ''))
+      expect(readFileSync(join(REPO, AVOID_LIST), 'utf8')).toBe(expectedValue)
     },
   )
 })

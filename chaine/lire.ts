@@ -11,15 +11,15 @@ import { defineConfig, parse, type TokenNormalized } from '@terrazzo/parser'
 export const RESOLVER = 'webisport.resolver.json'
 export const EXTENSION = 'fr.webisport.design'
 
-export type Gamme = 'outils' | 'publication'
-export const GAMMES: readonly Gamme[] = ['outils', 'publication']
+export type Range = 'outils' | 'publication'
+export const RANGES: readonly Range[] = ['outils', 'publication']
 /**
  * Un contexte du modifier `club` : l'identité Webisport ou un Thème de référence fictif (ADR 0004,
  * récits 26 et 27), jamais un Club réel.
  */
 export type Club = string
 export interface Permutation {
-  gamme: Gamme
+  gamme: Range
   club: Club
 }
 
@@ -94,7 +94,7 @@ export function unhandledType(token: never): never {
 }
 
 /** Ce que les sorties et les contrôles lisent d'un jeton. */
-export type Jeton = TypedValue & {
+export type Token = TypedValue & {
   nom: string
   description?: string
   /** L'extension `fr.webisport.design`. */
@@ -116,7 +116,7 @@ export type Jeton = TypedValue & {
 
 export interface Source {
   /** Les jetons d'une permutation, dans l'ordre de la source. */
-  appliquer: (permutation: Permutation) => Map<string, Jeton>
+  appliquer: (permutation: Permutation) => Map<string, Token>
   /** Les fichiers JSON de la source, par nom, tels qu'écrits (pour les contrôles de la source). */
   fichiers: Map<string, unknown>
   /** Les fichiers de chaque contexte des modifiers : `gamme.outils` → `['outils.tokens.json']`. */
@@ -127,111 +127,109 @@ export interface Source {
  * Les chemins des jetons (les nœuds qui portent un `$value`) d'un groupe DTCG tel qu'écrit, en
  * profondeur et dans l'ordre du fichier.
  */
-export function jetonsDe(noeud: unknown, chemin: string[] = []): string[] {
-  if (!noeud || typeof noeud !== 'object') return []
-  if ('$value' in noeud) return [chemin.join('.')]
-  return Object.entries(noeud)
-    .filter(([cle]) => !cle.startsWith('$'))
-    .flatMap(([cle, enfant]) => jetonsDe(enfant, [...chemin, cle]))
+export function tokensOf(node: unknown, path: string[] = []): string[] {
+  if (!node || typeof node !== 'object') return []
+  if ('$value' in node) return [path.join('.')]
+  return Object.entries(node)
+    .filter(([key]) => !key.startsWith('$'))
+    .flatMap(([key, child]) => tokensOf(child, [...path, key]))
 }
 
-const ordre = (fichiers: unknown[]): string[] => [...new Set(fichiers.flatMap((f) => jetonsDe(f)))]
+const order = (files: unknown[]): string[] => [...new Set(files.flatMap((f) => tokensOf(f)))]
 
 /**
- * Lit la source de `dossier`. `surcharges` remplace le contenu de fichiers de ce dossier, par nom,
+ * Lit la source de `folder`. `overrides` remplace le contenu de fichiers de ce dossier, par nom,
  * sans toucher au disque : l'usine y passe les Thèmes de référence qu'elle vient de calculer.
  */
-export async function lireSource(
-  dossier: string,
-  surcharges: ReadonlyMap<string, string> = new Map(),
+export async function readSource(
+  folder: string,
+  overrides: ReadonlyMap<string, string> = new Map(),
 ): Promise<Source> {
-  const lireTexte = (nom: string) => surcharges.get(nom) ?? readFileSync(join(dossier, nom), 'utf8')
-  const chemin = join(dossier, RESOLVER)
-  const texte = lireTexte(RESOLVER)
-  const config = defineConfig({}, { cwd: pathToFileURL(`${dossier}/`) })
+  const readText = (name: string) => overrides.get(name) ?? readFileSync(join(folder, name), 'utf8')
+  const path = join(folder, RESOLVER)
+  const text = readText(RESOLVER)
+  const config = defineConfig({}, { cwd: pathToFileURL(`${folder}/`) })
   const req = async (src: URL) => {
-    const fichier = fileURLToPath(src)
-    return dirname(fichier) === resolve(dossier)
-      ? lireTexte(basename(fichier))
-      : readFileSync(fichier, 'utf8')
+    const file = fileURLToPath(src)
+    return dirname(file) === resolve(folder) ? readText(basename(file)) : readFileSync(file, 'utf8')
   }
-  const { resolver } = await parse([{ src: texte, filename: pathToFileURL(chemin) }], {
+  const { resolver } = await parse([{ src: text, filename: pathToFileURL(path) }], {
     config,
     req,
   })
-  const definition = JSON.parse(texte) as {
+  const definition = JSON.parse(text) as {
     sets: Record<string, { sources: { $ref: string }[] }>
     modifiers: Record<string, { contexts: Record<string, { $ref: string }[]> }>
   }
-  const fichiers = new Map<string, unknown>()
-  const lire = (ref: string) => {
-    const nom = ref.replace(/^\.\//, '')
-    if (!fichiers.has(nom)) fichiers.set(nom, JSON.parse(lireTexte(nom)))
-    return nom
+  const files = new Map<string, unknown>()
+  const read = (ref: string) => {
+    const name = ref.replace(/^\.\//, '')
+    if (!files.has(name)) files.set(name, JSON.parse(readText(name)))
+    return name
   }
-  const contextes = new Map<string, string[]>()
-  const socle: string[] = Object.values(definition.sets).flatMap((s) =>
-    s.sources.map((r) => lire(r.$ref)),
+  const contexts = new Map<string, string[]>()
+  const foundation: string[] = Object.values(definition.sets).flatMap((s) =>
+    s.sources.map((r) => read(r.$ref)),
   )
   for (const [modifier, m] of Object.entries(definition.modifiers))
-    for (const [contexte, refs] of Object.entries(m.contexts))
-      contextes.set(
-        `${modifier}.${contexte}`,
-        refs.map((r) => lire(r.$ref)),
+    for (const [context, refs] of Object.entries(m.contexts))
+      contexts.set(
+        `${modifier}.${context}`,
+        refs.map((r) => read(r.$ref)),
       )
-  const rangDe = (p: Permutation) => {
-    const noms = [
-      ...socle,
-      ...(contextes.get(`gamme.${p.gamme}`) ?? []),
-      ...(contextes.get(`club.${p.club}`) ?? []),
+  const rankOf = (p: Permutation) => {
+    const names = [
+      ...foundation,
+      ...(contexts.get(`gamme.${p.gamme}`) ?? []),
+      ...(contexts.get(`club.${p.club}`) ?? []),
     ]
-    return new Map(ordre(noms.map((n) => fichiers.get(n))).map((nom, i) => [nom, i]))
+    return new Map(order(names.map((n) => files.get(n))).map((name, i) => [name, i]))
   }
 
-  const cache = new Map<string, Map<string, Jeton>>()
-  const appliquer = (permutation: Permutation) => {
+  const cache = new Map<string, Map<string, Token>>()
+  const applyPermutation = (permutation: Permutation) => {
     // Un modifier absent de la source (le `club` retiré pour lire le Socle seul) n'est pas passé.
-    const entree = Object.fromEntries(
+    const entry = Object.fromEntries(
       Object.entries({ gamme: permutation.gamme, club: permutation.club }).filter(
         ([m]) => m in definition.modifiers,
       ),
     )
-    const cle = JSON.stringify(entree)
-    const deja = cache.get(cle)
-    if (deja) return deja
-    const jetons = resolver.apply(entree) as Record<string, TokenNormalized>
-    const rang = rangDe(permutation)
-    const tries = Object.values(jetons).sort(
+    const key = JSON.stringify(entry)
+    const already = cache.get(key)
+    if (already) return already
+    const tokens = resolver.apply(entry) as Record<string, TokenNormalized>
+    const rank = rankOf(permutation)
+    const sorted = Object.values(tokens).sort(
       (a, b) =>
-        (rang.get(a.id) ?? Infinity) - (rang.get(b.id) ?? Infinity) || a.id.localeCompare(b.id),
+        (rank.get(a.id) ?? Infinity) - (rank.get(b.id) ?? Infinity) || a.id.localeCompare(b.id),
     )
-    const resultat = new Map(
-      tries.map((t) => [
+    const result = new Map(
+      sorted.map((t) => [
         t.id,
         // Terrazzo a validé la valeur selon son type DTCG ; un type qu'aucune sortie n'émet passe
-        // ici tel quel et les contrôles le refusent (`verifierSource`).
+        // ici tel quel et les contrôles le refusent (`checkSource`).
         {
           nom: t.id,
           type: t.$type,
           valeur: t.$value,
           description: t.$description,
           ext: ((t.$extensions as Record<string, unknown> | undefined)?.[EXTENSION] ??
-            {}) as Jeton['ext'],
+            {}) as Token['ext'],
           alias: typeof t.aliasOf === 'string' ? t.aliasOf : undefined,
-        } as Jeton,
+        } as Token,
       ]),
     )
-    cache.set(cle, resultat)
-    return resultat
+    cache.set(key, result)
+    return result
   }
-  return { appliquer, fichiers, contextes }
+  return { appliquer: applyPermutation, fichiers: files, contextes: contexts }
 }
 
 /**
  * Un jeton primitif du Socle, qui ne sort jamais en variable : une Gamme le choisit par un rôle.
  * Une famille par Fondation qui porte des valeurs brutes.
  */
-export const FAMILLES_PRIMITIVES = [
+export const PRIMITIVE_FAMILIES = [
   'color',
   'font',
   'font-weight',
@@ -241,11 +239,11 @@ export const FAMILLES_PRIMITIVES = [
   'duration',
   'easing',
 ] as const
-const PRIMITIF = new RegExp(`^(${FAMILLES_PRIMITIVES.join('|')})\\.`)
-export const estPrimitif = (nom: string) => PRIMITIF.test(nom)
+const PRIMITIVE = new RegExp(`^(${PRIMITIVE_FAMILIES.join('|')})\\.`)
+export const isPrimitive = (name: string) => PRIMITIVE.test(name)
 
 /** Un jeton du Décor (récit 17) : hors des rôles de Gamme, émis seulement en Dart. */
-export const estDecor = (nom: string) => nom.startsWith('decor.')
+export const isDecor = (name: string) => name.startsWith('decor.')
 
 /** Un rôle : ni primitif ni Décor. Seuls les rôles sortent en variables `--ws-*`. */
-export const estRole = (nom: string) => !estPrimitif(nom) && !estDecor(nom)
+export const isRole = (name: string) => !isPrimitive(name) && !isDecor(name)

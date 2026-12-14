@@ -10,29 +10,29 @@ import { hook } from '../guardrails/hook.ts'
 import { init, USAGE_INIT } from '../guardrails/init.ts'
 import { sync, USAGE_SYNC } from '../guardrails/sync.ts'
 import { verify } from '../guardrails/verify.ts'
-import { deriver, USAGE_DERIVER } from './deriver.ts'
+import { DERIVE_USAGE, deriver } from './deriver.ts'
 
-const [commande, ...args] = process.argv.slice(2)
+const [command, ...args] = process.argv.slice(2)
 // Claude Code lance un hook avec la racine du projet dans CLAUDE_PROJECT_DIR.
-const racine = (commande === 'hook' && process.env.CLAUDE_PROJECT_DIR) || process.cwd()
-const sorties = {
-  out: (texte: string) => process.stdout.write(texte.endsWith('\n') ? texte : `${texte}\n`),
-  err: (texte: string) => process.stderr.write(`${texte}\n`),
+const root = (command === 'hook' && process.env.CLAUDE_PROJECT_DIR) || process.cwd()
+const outputs = {
+  out: (text: string) => process.stdout.write(text.endsWith('\n') ? text : `${text}\n`),
+  err: (text: string) => process.stderr.write(`${text}\n`),
 }
 
 const USAGE = `usage :
-  ${USAGE_DERIVER}
+  ${DERIVE_USAGE}
   ${USAGE_INIT}
   webisport-design verifier [--modifies | --floor <fichier> | --absorber=<règles> | <fichiers…>]
   ${USAGE_SYNC}
   webisport-design hook <post-tool-use|stop>`
 
-if (commande === 'deriver') process.exitCode = deriver(racine, args, sorties)
-else if (commande === 'init') process.exitCode = init(racine, args) ? 0 : 1
-else if (commande === 'verifier') process.exitCode = verify(racine, args) ? 0 : 1
-else if (commande === 'sync') process.exitCode = sync(racine, args) ? 0 : 1
-else if (commande === 'hook') process.exitCode = hook(racine, args[0])
+if (command === 'deriver') process.exitCode = deriver(root, args, outputs)
+else if (command === 'init') process.exitCode = init(root, args) ? 0 : 1
+else if (command === 'verifier') process.exitCode = verify(root, args) ? 0 : 1
+else if (command === 'sync') process.exitCode = sync(root, args) ? 0 : 1
+else if (command === 'hook') process.exitCode = hook(root, args[0])
 else {
-  sorties.err(USAGE)
+  outputs.err(USAGE)
   process.exitCode = 2
 }

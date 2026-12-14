@@ -6,7 +6,7 @@
  * Les P1 d'un inventaire dont la Fiche n'est pas encore écrite, dans l'ordre des rangs. Une P2
  * promue en P1 s'y inscrit le temps d'écrire sa Fiche.
  */
-export const FICHES_A_VENIR: Record<'outils' | 'publication', string[]> = {
+export const UPCOMING_SHEETS: Record<'outils' | 'publication', string[]> = {
   outils: [
     'Bouton',
     'Champ',

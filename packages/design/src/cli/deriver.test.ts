@@ -10,11 +10,11 @@ import { describe, expect, it } from 'vitest'
 const BIN = join(import.meta.dirname, 'bin.ts')
 
 function webisportDesign(...args: string[]) {
-  const dossier = mkdtempSync(join(tmpdir(), 'webisport-deriver-'))
-  const r = spawnSync(process.execPath, [BIN, ...args], { cwd: dossier, encoding: 'utf8' })
-  return { dossier, code: r.status, stdout: r.stdout, stderr: r.stderr }
+  const folder = mkdtempSync(join(tmpdir(), 'webisport-deriver-'))
+  const r = spawnSync(process.execPath, [BIN, ...args], { cwd: folder, encoding: 'utf8' })
+  return { dossier: folder, code: r.status, stdout: r.stdout, stderr: r.stderr }
 }
-const lireTheme = (chemin: string) => JSON.parse(readFileSync(chemin, 'utf8'))
+const readTheme = (path: string) => JSON.parse(readFileSync(path, 'utf8'))
 
 describe('webisport-design deriver', () => {
   it('écrit le Thème de mise en service d’un Club factice', () => {
@@ -28,7 +28,7 @@ describe('webisport-design deriver', () => {
       'theme.json',
     )
     expect(r.code).toBe(0)
-    expect(lireTheme(join(r.dossier, 'theme.json'))).toMatchObject({
+    expect(readTheme(join(r.dossier, 'theme.json'))).toMatchObject({
       version: 1,
       color1: '#eec21b',
       color2: '#162657',
@@ -56,7 +56,7 @@ describe('webisport-design deriver', () => {
     )
     expect(r.code).toBe(0)
     expect(r.stderr).toMatch(/^avertissement : La couleur #f4f4f4 est presque grise ou blanche/m)
-    expect(lireTheme(join(r.dossier, 'theme.json')).accentNearWhite).toBe(true)
+    expect(readTheme(join(r.dossier, 'theme.json')).accentNearWhite).toBe(true)
   })
 
   it('sans --sortie, écrit le Thème résolu sur stdout', () => {
@@ -66,15 +66,15 @@ describe('webisport-design deriver', () => {
   })
 
   it('recalcule un Thème résolu d’une autre version de la règle, et laisse un Thème à jour', () => {
-    const dossier = mkdtempSync(join(tmpdir(), 'webisport-deriver-'))
-    const sortie = join(dossier, 'theme.json')
-    const args = ['deriver', '--couleur-1', '#1b32b5', '--couleur-2', '#dd3333', '--sortie', sortie]
-    writeFileSync(sortie, JSON.stringify({ version: 0, color1: '#1b32b5', color2: '#dd3333' }))
+    const folder = mkdtempSync(join(tmpdir(), 'webisport-deriver-'))
+    const output = join(folder, 'theme.json')
+    const args = ['deriver', '--couleur-1', '#1b32b5', '--couleur-2', '#dd3333', '--sortie', output]
+    writeFileSync(output, JSON.stringify({ version: 0, color1: '#1b32b5', color2: '#dd3333' }))
     expect(webisportDesign(...args).stdout).toContain('Thème résolu recalculé (règle v0 → v1)')
-    const ecrit = readFileSync(sortie, 'utf8')
+    const written = readFileSync(output, 'utf8')
     const r = webisportDesign(...args)
     expect(r.stdout).toContain('Thème résolu à jour (règle v1)')
-    expect(readFileSync(sortie, 'utf8')).toBe(ecrit)
+    expect(readFileSync(output, 'utf8')).toBe(written)
   })
 
   it('refuse une couleur illisible, sans rien écrire', () => {

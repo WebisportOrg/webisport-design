@@ -9,19 +9,19 @@ import { resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { deriveTheme } from '../theme/index.ts'
 
-export const USAGE_DERIVER =
+export const DERIVE_USAGE =
   'webisport-design deriver --couleur-1 <#rrggbb> --couleur-2 <#rrggbb> [--sortie <fichier.json>]'
 
-export interface Sorties {
-  out: (texte: string) => void
-  err: (texte: string) => void
+export interface Outputs {
+  out: (text: string) => void
+  err: (text: string) => void
 }
 
-/** Lance `deriver` depuis `racine` ; rend le code de sortie (0, 1 si illisible, 2 si mal appelé). */
-export function deriver(racine: string, args: string[], { out, err }: Sorties): number {
-  let valeurs: { 'couleur-1'?: string; 'couleur-2'?: string; sortie?: string }
+/** Lance `deriver` depuis `root` ; rend le code de sortie (0, 1 si illisible, 2 si mal appelé). */
+export function deriver(root: string, args: string[], { out, err }: Outputs): number {
+  let values: { 'couleur-1'?: string; 'couleur-2'?: string; sortie?: string }
   try {
-    valeurs = parseArgs({
+    values = parseArgs({
       args,
       options: {
         'couleur-1': { type: 'string' },
@@ -30,47 +30,47 @@ export function deriver(racine: string, args: string[], { out, err }: Sorties): 
       },
     }).values
   } catch (e) {
-    err(`${(e as Error).message}\nusage : ${USAGE_DERIVER}`)
+    err(`${(e as Error).message}\nusage : ${DERIVE_USAGE}`)
     return 2
   }
-  const { 'couleur-1': couleur1, 'couleur-2': couleur2, sortie } = valeurs
-  if (!couleur1 || !couleur2) {
-    err(`les deux couleurs du Club sont requises\nusage : ${USAGE_DERIVER}`)
+  const { 'couleur-1': color1, 'couleur-2': color2, sortie: output } = values
+  if (!color1 || !color2) {
+    err(`les deux couleurs du Club sont requises\nusage : ${DERIVE_USAGE}`)
     return 2
   }
   let theme: ReturnType<typeof deriveTheme>
   try {
-    theme = deriveTheme(couleur1, couleur2)
+    theme = deriveTheme(color1, color2)
   } catch (e) {
     err((e as Error).message)
     return 1
   }
   for (const w of theme.warnings) err(`avertissement : ${w.message}`)
-  const texte = `${JSON.stringify(theme, null, 2)}\n`
-  if (!sortie) {
-    out(texte)
+  const text = `${JSON.stringify(theme, null, 2)}\n`
+  if (!output) {
+    out(text)
     return 0
   }
-  const chemin = resolve(racine, sortie)
-  const ancien = existsSync(chemin) ? readFileSync(chemin, 'utf8') : undefined
-  if (ancien === texte) {
-    out(`${sortie} : Thème résolu à jour (règle v${theme.version})`)
+  const path = resolve(root, output)
+  const old = existsSync(path) ? readFileSync(path, 'utf8') : undefined
+  if (old === text) {
+    out(`${output} : Thème résolu à jour (règle v${theme.version})`)
     return 0
   }
-  const ancienneVersion = versionDe(ancien)
-  writeFileSync(chemin, texte)
+  const oldVersion = versionOf(old)
+  writeFileSync(path, text)
   out(
-    ancienneVersion !== undefined && ancienneVersion !== theme.version
-      ? `${sortie} : Thème résolu recalculé (règle v${ancienneVersion} → v${theme.version})`
-      : `${sortie} : Thème résolu écrit (règle v${theme.version})`,
+    oldVersion !== undefined && oldVersion !== theme.version
+      ? `${output} : Thème résolu recalculé (règle v${oldVersion} → v${theme.version})`
+      : `${output} : Thème résolu écrit (règle v${theme.version})`,
   )
   return 0
 }
 
-function versionDe(texte: string | undefined): number | undefined {
-  if (texte === undefined) return undefined
+function versionOf(text: string | undefined): number | undefined {
+  if (text === undefined) return undefined
   try {
-    const version = (JSON.parse(texte) as { version?: unknown }).version
+    const version = (JSON.parse(text) as { version?: unknown }).version
     return typeof version === 'number' ? version : undefined
   } catch {
     return undefined

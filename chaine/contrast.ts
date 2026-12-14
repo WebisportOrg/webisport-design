@@ -11,8 +11,8 @@ export interface Rgba {
   a: number
 }
 
-export function lireCouleur(valeur: string): Rgba {
-  const h = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})?$/i.exec(valeur.trim())
+export function parseColor(value: string): Rgba {
+  const h = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})?$/i.exec(value.trim())
   if (h)
     return {
       r: Number.parseInt(h[1] ?? '0', 16),
@@ -21,9 +21,9 @@ export function lireCouleur(valeur: string): Rgba {
       a: h[4] ? Number.parseInt(h[4], 16) / 255 : 1,
     }
   const m = /^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/.exec(
-    valeur.trim(),
+    value.trim(),
   )
-  if (!m) throw new Error(`couleur illisible : « ${valeur} »`)
+  if (!m) throw new Error(`couleur illisible : « ${value} »`)
   return {
     r: Number(m[1]),
     g: Number(m[2]),
@@ -32,19 +32,19 @@ export function lireCouleur(valeur: string): Rgba {
   }
 }
 
-/** `dessus` posé sur `dessous` (opaque), en alpha simple. */
-export function composer(dessous: Rgba, dessus: Rgba): Rgba {
-  const m = (a: number, b: number) => b * dessus.a + a * (1 - dessus.a)
-  return { r: m(dessous.r, dessus.r), g: m(dessous.g, dessus.g), b: m(dessous.b, dessus.b), a: 1 }
+/** `above` posé sur `below` (opaque), en alpha simple. */
+export function composite(below: Rgba, above: Rgba): Rgba {
+  const m = (a: number, b: number) => b * above.a + a * (1 - above.a)
+  return { r: m(below.r, above.r), g: m(below.g, above.g), b: m(below.b, above.b), a: 1 }
 }
 
 /** Le rapport de contraste WCAG 2 ; chaque couche translucide est composée sur la précédente. */
-export function contraste(avantPlan: string | string[], fond: string | string[]): number {
-  const empiler = (couches: string | string[]) =>
-    (Array.isArray(couches) ? couches : [couches])
-      .map(lireCouleur)
-      .reduce((dessous, dessus) => composer(dessous, dessus))
-  const fondOpaque = empiler(fond)
-  const devant = composer(fondOpaque, empiler(avantPlan))
-  return contrastRatio(relativeLuminance(devant), relativeLuminance(fondOpaque))
+export function contrastOf(foreground: string | string[], backdrop: string | string[]): number {
+  const stack = (layers: string | string[]) =>
+    (Array.isArray(layers) ? layers : [layers])
+      .map(parseColor)
+      .reduce((below, above) => composite(below, above))
+  const opaqueBackground = stack(backdrop)
+  const front = composite(opaqueBackground, stack(foreground))
+  return contrastRatio(relativeLuminance(front), relativeLuminance(opaqueBackground))
 }

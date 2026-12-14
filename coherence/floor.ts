@@ -4,70 +4,70 @@
 // comparés une fois écrits depuis le skill, qui embarque la doc dans `doc/` : un agent les suit
 // depuis le dossier du skill. Repris de Katalyx (`coherence/floor.ts`), sans le skill `katalyx-doc`.
 import { posix } from 'node:path'
-import { type Doc, estExterne, PARTIES, type Partie, rubriques } from './doc.ts'
+import { type Doc, isExternal, PARTS, type Part, sheetSections } from './doc.ts'
 
 export const SKILL_DESIGN_SYSTEM = 'skills/design-system/SKILL.md'
 
 /** Le titre, dans le skill, de la copie du Floor de chaque partie. */
-export const TITRES_DU_FLOOR: Record<Partie, string> = {
+export const FLOOR_TITLES: Record<Part, string> = {
   socle: 'Floor du Socle',
   outils: 'Floor de la Gamme Outils',
   publication: 'Floor de la Gamme Publication',
 }
 
-interface LigneFloor {
+interface FloorLine {
   texte: string
   ligne: number
 }
 
-/** Le contenu d'une section, chaque lien relatif récrit par `reecrire`, sans lignes vides autour. */
+/** Le contenu d'une section, chaque lien relatif récrit par `rewrite`, sans lignes vides autour. */
 function section(
-  contenu: string | undefined,
-  titre: string,
-  reecrire: (cible: string) => string,
-): LigneFloor[] | undefined {
-  const trouvee =
-    contenu === undefined ? undefined : rubriques(contenu).find((r) => r.titre === titre)
-  if (!trouvee) return undefined
-  const lignes = trouvee.contenu.split('\n').map((texte, i) => ({
-    texte: texte
+  content: string | undefined,
+  title: string,
+  rewrite: (target: string) => string,
+): FloorLine[] | undefined {
+  const foundOne =
+    content === undefined ? undefined : sheetSections(content).find((r) => r.titre === title)
+  if (!foundOne) return undefined
+  const lines = foundOne.contenu.split('\n').map((text, i) => ({
+    texte: text
       .trimEnd()
-      .replace(/\]\(([^)\s]+)\)/g, (lien, cible: string) =>
-        estExterne(cible) ? lien : `](${reecrire(cible)})`,
+      .replace(/\]\(([^)\s]+)\)/g, (link, target: string) =>
+        isExternal(target) ? link : `](${rewrite(target)})`,
       ),
-    ligne: trouvee.debut + i,
+    ligne: foundOne.debut + i,
   }))
-  while (lignes[0]?.texte === '') lignes.shift()
-  while (lignes.at(-1)?.texte === '') lignes.pop()
-  return lignes
+  while (lines[0]?.texte === '') lines.shift()
+  while (lines.at(-1)?.texte === '') lines.pop()
+  return lines
 }
 
-export function verifierFloorRecopie(doc: Doc): string[] {
+export function checkFloorCopy(doc: Doc): string[] {
   const skill = doc.lire(SKILL_DESIGN_SYSTEM)
   if (skill === undefined) return []
-  return PARTIES.flatMap((partie) => {
-    const titre = TITRES_DU_FLOOR[partie]
-    const regles = `${partie}/regles.md`
+  return PARTS.flatMap((part) => {
+    const title = FLOOR_TITLES[part]
+    const rules = `${part}/regles.md`
     const source =
-      section(doc.fichiers.get(regles), 'Floor', (cible) =>
-        cible.startsWith('#')
-          ? `doc/${regles}${cible}`
-          : `doc/${posix.normalize(posix.join(partie, cible))}`,
+      section(doc.fichiers.get(rules), 'Floor', (target) =>
+        target.startsWith('#')
+          ? `doc/${rules}${target}`
+          : `doc/${posix.normalize(posix.join(part, target))}`,
       ) ?? []
-    const copie = section(skill, titre, (cible) => cible)
-    if (!copie) return [`${SKILL_DESIGN_SYSTEM} : section « ## ${titre} » absente`]
-    for (const [i, attendue] of source.entries()) {
-      const trouvee = copie[i]
-      if (!trouvee)
+    const copy = section(skill, title, (target) => target)
+    if (!copy) return [`${SKILL_DESIGN_SYSTEM} : section « ## ${title} » absente`]
+    for (const [i, expectedValue] of source.entries()) {
+      const foundOne = copy[i]
+      if (!foundOne)
         return [
-          `${SKILL_DESIGN_SYSTEM} : le ${titre} s’arrête avant la ligne ${regles}:${attendue.ligne}`,
+          `${SKILL_DESIGN_SYSTEM} : le ${title} s’arrête avant la ligne ${rules}:${expectedValue.ligne}`,
         ]
-      if (trouvee.texte !== attendue.texte)
+      if (foundOne.texte !== expectedValue.texte)
         return [
-          `${SKILL_DESIGN_SYSTEM}:${trouvee.ligne} : le ${titre} diffère de ${regles}:${attendue.ligne} : « ${trouvee.texte} » au lieu de « ${attendue.texte} »`,
+          `${SKILL_DESIGN_SYSTEM}:${foundOne.ligne} : le ${title} diffère de ${rules}:${expectedValue.ligne} : « ${foundOne.texte} » au lieu de « ${expectedValue.texte} »`,
         ]
     }
-    const enTrop = copie[source.length]
-    return enTrop ? [`${SKILL_DESIGN_SYSTEM}:${enTrop.ligne} : ligne en trop dans le ${titre}`] : []
+    const extra = copy[source.length]
+    return extra ? [`${SKILL_DESIGN_SYSTEM}:${extra.ligne} : ligne en trop dans le ${title}`] : []
   })
 }

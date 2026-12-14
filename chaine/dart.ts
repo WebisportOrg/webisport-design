@@ -7,98 +7,98 @@
 // - `museum_decor.g.dart` : `WsMuseumDecor`, le Décor du Musée, sous un nom qui l'isole. C'est sa
 //   seule sortie : il n'existe pas sur le web.
 // Toutes les couleurs sortent en `Color(0xFFRRGGBB)`, depuis le hex `srgb` de la source.
-import { estDecor, estRole, type Jeton, jetonsDe, type Source, unhandledType } from './lire.ts'
+import { isDecor, isRole, type Source, type Token, tokensOf, unhandledType } from './lire.ts'
 
-const ENTETE =
+const HEADER =
   '// Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main.'
 
 /** `colored-text` → `coloredText`, `museum.oak-dark` → `oakDark` (le dernier segment). */
-const camel = (nom: string) =>
-  (nom.split('.').at(-1) ?? nom).replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase())
+const camel = (name: string) =>
+  (name.split('.').at(-1) ?? name).replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase())
 
-const couleur = (v: { hex: string }) => `Color(0xFF${v.hex.slice(1).toUpperCase()})`
-const nombre = (n: number) => String(n)
+const color = (v: { hex: string }) => `Color(0xFF${v.hex.slice(1).toUpperCase()})`
+const numberText = (n: number) => String(n)
 
 /** La déclaration Dart d'un jeton, ou `undefined` s'il n'a pas d'équivalent. */
-function constante(j: Jeton): string | undefined {
-  const nom = camel(j.nom)
+function constant(j: Token): string | undefined {
+  const name = camel(j.nom)
   switch (j.type) {
     case 'color':
-      return `static const Color ${nom} = ${couleur(j.valeur)};`
+      return `static const Color ${name} = ${color(j.valeur)};`
     case 'dimension':
-      return `static const double ${nom} = ${nombre(j.valeur.value)};`
+      return `static const double ${name} = ${numberText(j.valeur.value)};`
     case 'number':
-      return `static const double ${nom} = ${nombre(j.valeur)};`
+      return `static const double ${name} = ${numberText(j.valeur)};`
     case 'fontWeight':
-      return `static const FontWeight ${nom} = FontWeight.w${j.valeur};`
+      return `static const FontWeight ${name} = FontWeight.w${j.valeur};`
     case 'fontFamily':
-      return `static const String ${nom} = '${j.valeur[0]}';`
+      return `static const String ${name} = '${j.valeur[0]}';`
     case 'duration': {
       const m = j.valeur
       const ms = m.unit === 's' ? m.value * 1000 : m.value
-      return `static const Duration ${nom} = Duration(milliseconds: ${ms});`
+      return `static const Duration ${name} = Duration(milliseconds: ${ms});`
     }
     case 'cubicBezier':
-      return `static const Cubic ${nom} = Cubic(${j.valeur.join(', ')});`
+      return `static const Cubic ${name} = Cubic(${j.valeur.join(', ')});`
     case 'shadow': {
       const o = Array.isArray(j.valeur) ? j.valeur[0] : j.valeur
       // Une ombre vide n'a pas d'équivalent en Dart.
       if (!o) return undefined
-      return `static const BoxShadow ${nom} = BoxShadow(color: ${couleur(o.color)}, offset: Offset(${o.offsetX.value}, ${o.offsetY.value}), blurRadius: ${o.blur.value}, spreadRadius: ${o.spread.value});`
+      return `static const BoxShadow ${name} = BoxShadow(color: ${color(o.color)}, offset: Offset(${o.offsetX.value}, ${o.offsetY.value}), blurRadius: ${o.blur.value}, spreadRadius: ${o.spread.value});`
     }
     default:
       return unhandledType(j)
   }
 }
 
-function classe(nom: string, doc: string, jetons: Jeton[]): string {
-  const lignes = jetons.flatMap((j) => {
-    const c = constante(j)
+function className(name: string, doc: string, tokens: Token[]): string {
+  const lines = tokens.flatMap((j) => {
+    const c = constant(j)
     return c ? [`  /// ${j.description ?? j.nom}`, `  ${c}`] : []
   })
-  return [`/// ${doc}`, `abstract final class ${nom} {`, ...lignes, '}'].join('\n')
+  return [`/// ${doc}`, `abstract final class ${name} {`, ...lines, '}'].join('\n')
 }
 
 /** Les noms des rôles fournis par le modifier `club` : ils ne sont pas des rôles de la Gamme. */
-function rolesDuClub(source: Source): Set<string> {
-  const fichiers = [...source.contextes]
-    .filter(([cle]) => cle.startsWith('club.'))
+function clubRoles(source: Source): Set<string> {
+  const files = [...source.contextes]
+    .filter(([key]) => key.startsWith('club.'))
     .flatMap(([, f]) => f)
-  return new Set(fichiers.flatMap((f) => jetonsDe(source.fichiers.get(f))))
+  return new Set(files.flatMap((f) => tokensOf(source.fichiers.get(f))))
 }
 
 export function tokensDart(source: Source): string {
-  const jetons = [...source.appliquer({ gamme: 'outils', club: 'webisport' }).values()]
-  const club = rolesDuClub(source)
-  const roles = jetons.filter((j) => estRole(j.nom) && !club.has(j.nom))
-  const marque = jetons.filter((j) => club.has(j.nom))
+  const tokens = [...source.appliquer({ gamme: 'outils', club: 'webisport' }).values()]
+  const club = clubRoles(source)
+  const roles = tokens.filter((j) => isRole(j.nom) && !club.has(j.nom))
+  const mark = tokens.filter((j) => club.has(j.nom))
   return [
-    ENTETE,
+    HEADER,
     "import 'package:flutter/animation.dart';",
     "import 'package:flutter/painting.dart';",
     '',
-    classe('WsTokens', 'Les rôles de la Gamme Outils, communs à toutes les identités.', roles),
+    className('WsTokens', 'Les rôles de la Gamme Outils, communs à toutes les identités.', roles),
     '',
-    classe(
+    className(
       'WsWebisportTheme',
       "Les rôles de marque de l'identité Webisport. Un Club emploie son Thème résolu, jamais ceux-ci.",
-      marque,
+      mark,
     ),
     '',
   ].join('\n')
 }
 
 export function decorDart(source: Source): string {
-  const jetons = [...source.appliquer({ gamme: 'outils', club: 'webisport' }).values()]
+  const tokens = [...source.appliquer({ gamme: 'outils', club: 'webisport' }).values()]
   return [
-    ENTETE,
+    HEADER,
     '// Le Décor du Musée (ADR 0005, récit 17) : seulement dans la visite spatiale peinte.',
     "import 'package:flutter/painting.dart';",
     '',
-    classe(
+    className(
       'WsMuseumDecor',
       'Les matières de la visite spatiale du Musée, hors des rôles de la Gamme Outils.',
-      jetons.filter((j) => estDecor(j.nom)),
+      tokens.filter((j) => isDecor(j.nom)),
     ),
     '',
   ].join('\n')

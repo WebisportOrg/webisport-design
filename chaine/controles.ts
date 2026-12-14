@@ -4,23 +4,23 @@
 // n'écrit rien. Copié de Katalyx (`chaine/controles.ts`, v0.2.1) puis adapté : pas de sombre ;
 // le contrôle « ni noir ni blanc purs » n'est pas repris : le conseil du ticket #18 a gardé le blanc
 // pur de l'ADR 0002 en encre claire.
-import { contraste } from './contrast.ts'
+import { contrastOf } from './contrast.ts'
 import {
   type Club,
   EXTENSION,
-  estDecor,
-  estRole,
-  GAMMES,
-  type Jeton,
+  isDecor,
+  isRole,
   type Permutation,
+  RANGES,
   type Source,
   TOKEN_TYPES,
+  type Token,
 } from './lire.ts'
 
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/
 /** Les mots d'état : un rôle ne porte pas d'état, le survol se construit dans le Composant. */
-const ETAT = /(^|-)(hover|pressed|active|focused|disabled)(-|$)/
-const A_ARBITRER = 'à arbitrer'
+const STATE = /(^|-)(hover|pressed|active|focused|disabled)(-|$)/
+const TO_ARBITRATE = 'à arbitrer'
 
 /** Les contextes du modifier `club` : l'identité Webisport seulement dans ce dépôt (récit 8). */
 const clubs = (source: Source): Club[] =>
@@ -30,86 +30,85 @@ const clubs = (source: Source): Club[] =>
 
 /** Les permutations émises : chaque Gamme sous chaque contexte de `club`. */
 export function permutations(source: Source): Permutation[] {
-  return GAMMES.flatMap((gamme) => clubs(source).map((club) => ({ gamme, club })))
+  return RANGES.flatMap((range) => clubs(source).map((club) => ({ gamme: range, club })))
 }
 
-export function verifierSource(source: Source): string[] {
-  const fautes = new Set<string>()
+export function checkSource(source: Source): string[] {
+  const faults = new Set<string>()
   for (const p of permutations(source))
     for (const j of source.appliquer(p).values()) {
       if (!j.nom.split('.').every((s) => KEBAB.test(s)))
-        fautes.add(`${j.nom} : nom hors de l’anglais ASCII en kebab-case (token-source)`)
-      else if (ETAT.test(j.nom))
-        fautes.add(`${j.nom} : un nom de jeton ne porte pas d’état (token-source)`)
+        faults.add(`${j.nom} : nom hors de l’anglais ASCII en kebab-case (token-source)`)
+      else if (STATE.test(j.nom))
+        faults.add(`${j.nom} : un nom de jeton ne porte pas d’état (token-source)`)
       if (!TOKEN_TYPES.includes(j.type))
-        fautes.add(`${j.nom} : type ${j.type}, qu’aucune sortie n’émet (token-source)`)
+        faults.add(`${j.nom} : type ${j.type}, qu’aucune sortie n’émet (token-source)`)
       if (
         j.type === 'color' &&
         (j.valeur.colorSpace !== 'srgb' || !/^#[0-9a-f]{6}$/.test(j.valeur.hex ?? ''))
       )
-        fautes.add(`${j.nom} : couleur hors sRGB ou sans hex (token-source)`)
-      const arbitrage = j.ext.arbitration
-      if (arbitrage && (arbitrage.status !== A_ARBITRER || !arbitrage.source))
-        fautes.add(
-          `${j.nom} : une valeur libre est « ${A_ARBITRER} » et donne sa provenance (token-source)`,
+        faults.add(`${j.nom} : couleur hors sRGB ou sans hex (token-source)`)
+      const arbitration = j.ext.arbitration
+      if (arbitration && (arbitration.status !== TO_ARBITRATE || !arbitration.source))
+        faults.add(
+          `${j.nom} : une valeur libre est « ${TO_ARBITRATE} » et donne sa provenance (token-source)`,
         )
-      if (!estRole(j.nom)) continue
-      if (!j.description) fautes.add(`${j.nom} : $description absente (token-source)`)
-      for (const champ of ['usage', 'avoid'] as const)
-        if (!j.ext[champ])
-          fautes.add(`${j.nom} : ${champ} absent de l’extension ${EXTENSION} (token-source)`)
+      if (!isRole(j.nom)) continue
+      if (!j.description) faults.add(`${j.nom} : $description absente (token-source)`)
+      for (const field of ['usage', 'avoid'] as const)
+        if (!j.ext[field])
+          faults.add(`${j.nom} : ${field} absent de l’extension ${EXTENSION} (token-source)`)
     }
   // Le Décor ne vit que dans le Socle : une Gamme ou un Club qui en écrit un en ferait un rôle.
-  for (const [nom, fichier] of source.fichiers)
-    if (!nom.startsWith('socle') && !nom.startsWith('decor') && hasDecor(fichier))
-      fautes.add(`${nom} : le Décor ne vit que dans decor.tokens.json (museum-decor)`)
-  return [...fautes]
+  for (const [name, file] of source.fichiers)
+    if (!name.startsWith('socle') && !name.startsWith('decor') && hasDecor(file))
+      faults.add(`${name} : le Décor ne vit que dans decor.tokens.json (museum-decor)`)
+  return [...faults]
 }
 
-const hasDecor = (fichier: unknown) =>
-  typeof fichier === 'object' && fichier !== null && 'decor' in fichier
+const hasDecor = (file: unknown) => typeof file === 'object' && file !== null && 'decor' in file
 
 /** Une couleur de jeton en CSS : `#rrggbb`, ou `rgba()` pour un calque translucide. */
-export function couleurCss({ hex, alpha = 1 }: { hex: string; alpha?: number }): string {
+export function cssColor({ hex, alpha = 1 }: { hex: string; alpha?: number }): string {
   if (alpha === 1) return hex
   const [r, g, b] = [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16))
   return `rgba(${r}, ${g}, ${b}, ${alpha})`
 }
 
 /** Chaque paire déclarée tient, dans chaque permutation émise, sur les hex émis (récit 10). */
-export function verifierContrastes(source: Source): string[] {
-  const fautes: string[] = []
+export function checkContrasts(source: Source): string[] {
+  const faults: string[] = []
   for (const p of permutations(source)) {
-    const jetons = source.appliquer(p)
-    const css = (nom: string): string => {
-      if (nom.startsWith('#')) return nom
-      const j = jetons.get(nom)
+    const tokens = source.appliquer(p)
+    const css = (name: string): string => {
+      if (name.startsWith('#')) return name
+      const j = tokens.get(name)
       if (!j || j.type !== 'color')
-        throw new Error(`${nom} : jeton de couleur inconnu dans une paire`)
-      return couleurCss(j.valeur)
+        throw new Error(`${name} : jeton de couleur inconnu dans une paire`)
+      return cssColor(j.valeur)
     }
-    const ou = `${p.gamme}, ${p.club}`
-    for (const j of jetons.values() as Iterable<Jeton>) {
-      if (j.type !== 'color' || !estRole(j.nom) || estDecor(j.nom)) continue
+    const or = `${p.gamme}, ${p.club}`
+    for (const j of tokens.values() as Iterable<Token>) {
+      if (j.type !== 'color' || !isRole(j.nom) || isDecor(j.nom)) continue
       if (!j.ext.contrast) {
-        fautes.push(`${j.nom} : paires de contraste non déclarées (contrast: []) (${ou})`)
+        faults.push(`${j.nom} : paires de contraste non déclarées (contrast: []) (${or})`)
         continue
       }
       for (const { on, min } of j.ext.contrast) {
-        const fonds = Array.isArray(on) ? on : [on]
+        const backgrounds = Array.isArray(on) ? on : [on]
         let ratio: number
         try {
-          ratio = contraste(css(j.nom), fonds.map(css))
+          ratio = contrastOf(css(j.nom), backgrounds.map(css))
         } catch (e) {
-          fautes.push(`${j.nom} (${ou}) : ${(e as Error).message} (contrast-pairs)`)
+          faults.push(`${j.nom} (${or}) : ${(e as Error).message} (contrast-pairs)`)
           continue
         }
         if (ratio < min)
-          fautes.push(
-            `${j.nom} sur ${fonds.join(' + ')} (${ou}) : ${ratio.toFixed(2)}:1 sous ${min}:1 (contrast-pairs)`,
+          faults.push(
+            `${j.nom} sur ${backgrounds.join(' + ')} (${or}) : ${ratio.toFixed(2)}:1 sous ${min}:1 (contrast-pairs)`,
           )
       }
     }
   }
-  return fautes
+  return faults
 }
