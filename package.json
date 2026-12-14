@@ -22,6 +22,7 @@
     "@biomejs/biome": "2.6.7",
     "@terrazzo/parser": "2.10.0",
     "@types/node": "24.19.5",
+    "rolldown": "1.4.0",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vitest": "5.1.0"
