@@ -1,0 +1,33 @@
+# french-typography (Floor) : typographie française, insécable avant « ; : ! ? » et dans les « », apostrophe
+# typographique, U+00A0 dans les nombres (ADR 0009). Le deux-points collé reste à la relecture.
+id: french-typography/dart
+language: dart
+severity: error
+message: 'french-typography : typographie française ; U+00A0 avant « ; : ! ? » et dans les « », apostrophe ’, U+00A0 dans les nombres, voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '[\p{L}\d»)] [;:!?](?:\s|$)|\p{L}[!?](?:\s|$)|\p{L}\\?''\p{L}|«[^\x{00A0}\x{202F}]|[^\x{00A0}\x{202F}]»|\d[ \x{202F}]\d{3}(?:\D|$)'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: french-typography/php
+language: php
+severity: error
+message: 'french-typography : typographie française ; U+00A0 avant « ; : ! ? » et dans les « », apostrophe ’, U+00A0 dans les nombres, voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '[\p{L}\d»)] [;:!?](?:\s|$)|\p{L}[!?](?:\s|$)|\p{L}\\?''\p{L}|«[^\x{00A0}\x{202F}]|[^\x{00A0}\x{202F}]»|\d[ \x{202F}]\d{3}(?:\D|$)'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: french-typography/tsx
+language: tsx
+severity: error
+message: 'french-typography : typographie française ; U+00A0 avant « ; : ! ? » et dans les « », apostrophe ’, U+00A0 dans les nombres, voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '[\p{L}\d»)] [;:!?](?:\s|$)|\p{L}[!?](?:\s|$)|\p{L}\\?''\p{L}|«[^\x{00A0}\x{202F}]|[^\x{00A0}\x{202F}]»|\d[ \x{202F}]\d{3}(?:\D|$)'
+    - regex: '\p{L}\s+\p{L}'

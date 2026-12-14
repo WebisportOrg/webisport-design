@@ -1,0 +1,48 @@
+# deprecated-element (Floor) : aucun élément retiré d'un inventaire (sections « Retirés » de
+# outils/inventaire.md et publication/inventaire.md ; ADR 0012, récit 58).
+id: deprecated-element/dart
+language: dart
+severity: error
+message: 'deprecated-element : élément retiré de l’inventaire ; prendre son remplaçant (Bouton, Avis, État vide, Enveloppe, Statut, Étiquette, Compteur), voir doc/outils/inventaire.md'
+rule:
+  any:
+    - kind: identifier
+      regex: '^(?:WhiteButton|GreenButton|StatusMessage|\w*Badge)$'
+    - kind: type_identifier
+      regex: '^(?:WhiteButton|GreenButton|StatusMessage|\w*Badge)$'
+    - kind: member_expression
+      regex: '^WSTheme\.filledButton\w*$'
+    - kind: import_specification
+      regex: 'features/navigation/main_page'
+---
+id: deprecated-element/php
+language: php
+severity: error
+message: 'deprecated-element : élément retiré de l’inventaire (.webisport-*, Badge, confirm() ou alert() natifs) ; prendre son remplaçant, voir doc/outils/inventaire.md'
+rule:
+  any:
+    - kind: string_content
+      regex: '(?i)(?:^|[\s."''])(?:webisport-[\w-]+|[\w-]*badge[\w-]*)(?:[\s"'']|$)|\b(?:alert|confirm)\('
+    - kind: name
+      regex: '^\w*Badge\w*$'
+---
+id: deprecated-element/css
+language: css
+severity: error
+message: 'deprecated-element : classe retirée de l’inventaire (.webisport-*, badge) ; prendre .ws-*, voir doc/outils/inventaire.md'
+rule:
+  kind: class_selector
+  regex: '(?i)^\.(?:webisport-|[\w-]*badge)'
+---
+id: deprecated-element/tsx
+language: tsx
+severity: error
+message: 'deprecated-element : élément retiré de l’inventaire (Badge, confirm() ou alert() natifs, .webisport-*) ; prendre son remplaçant, voir doc/outils/inventaire.md'
+rule:
+  any:
+    - kind: identifier
+      regex: '^(?:WhiteButton|GreenButton|StatusMessage|\w*Badge)$'
+    - kind: call_expression
+      has: { field: function, regex: '^(?:window\.)?(?:alert|confirm)$' }
+    - kind: string_fragment
+      regex: '(?i)(?:^|\s)(?:webisport-[\w-]+|[\w-]*badge[\w-]*)(?:\s|$)'

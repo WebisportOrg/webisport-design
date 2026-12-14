@@ -19,5 +19,7 @@
     "outDir": "dist",
     "noEmit": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  // Les Supports factices imitent le code d'un Support : ils ne se typent pas ici.
+  "exclude": ["src/guardrails/fixtures"]
 }

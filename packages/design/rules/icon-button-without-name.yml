@@ -1,0 +1,42 @@
+# icon-button-without-name (Floor) : un bouton fait d'une seule icône a un nom accessible, un verbe
+# et son objet (ADR 0009 ; récit 59).
+id: icon-button-without-name/dart
+language: dart
+severity: error
+message: 'icon-button-without-name : IconButton sans nom accessible ; lui donner un tooltip, un verbe et son objet (« Fermer la fiche »), voir doc/socle/fondations/accessibilite.md'
+rule:
+  any:
+    - kind: call_expression
+      has: { field: function, regex: '^IconButton(?:\.\w+)?$' }
+    - kind: const_object_expression
+      has: { field: type, regex: '^IconButton$' }
+  not:
+    has: { kind: arguments, has: { kind: named_argument, regex: '^(?:tooltip|semanticLabel)\s*:' } }
+---
+id: icon-button-without-name/php
+language: php
+severity: error
+message: 'icon-button-without-name : bouton d’une seule icône sans nom accessible ; ajouter aria-label, un verbe et son objet, voir doc/socle/fondations/accessibilite.md'
+rule:
+  kind: string_content
+  regex: '<button\b[^>]*>\s*<(?:span|i)\b[^>]*>[^<]*</(?:span|i)>\s*</button>'
+  not: { regex: '<button\b[^>]*(?:aria-label|aria-labelledby|title)=' }
+---
+id: icon-button-without-name/tsx
+language: tsx
+severity: error
+message: 'icon-button-without-name : bouton d’une seule icône sans nom accessible ; ajouter aria-label, un verbe et son objet (« Fermer la fiche »), voir doc/socle/fondations/accessibilite.md'
+rule:
+  kind: jsx_element
+  has:
+    field: open_tag
+    all:
+      - has: { field: name, regex: '^button$' }
+      - not: { has: { kind: jsx_attribute, regex: '^(?:aria-label|aria-labelledby|title)\b' } }
+  not:
+    has:
+      kind: jsx_text
+      regex: '\p{L}'
+      stopBy: end
+      not:
+        inside: { kind: jsx_element, regex: '^<\w+[^>]*material-symbols', stopBy: end }

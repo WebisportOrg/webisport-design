@@ -1,0 +1,52 @@
+# gradient-or-glow (Floor) : ni dégradé, ni ombre floue, ni halo, ni flou (ADR 0001, 0005, 0008).
+# L'ombre dure décalée, sans flou, reste permise (Signature 2).
+id: gradient-or-glow/dart
+language: dart
+severity: error
+message: 'gradient-or-glow : dégradé, ombre floue ou flou ; un aplat de rôle, et l’ombre dure sans flou sous une Boîte de chiffres seulement, voir doc/socle/regles.md'
+rule:
+  any:
+    - kind: identifier
+      regex: '^(LinearGradient|RadialGradient|SweepGradient|BackdropFilter)$'
+    - kind: type_identifier
+      regex: '^(LinearGradient|RadialGradient|SweepGradient|BackdropFilter)$'
+    - kind: named_argument
+      regex: '^(blurRadius|sigmaX|sigmaY)\s*:\s*(?:[1-9]|0?\.\d*[1-9])'
+    - kind: member_expression
+      regex: '^ImageFilter\.blur$'
+---
+id: gradient-or-glow/php
+language: php
+severity: error
+message: 'gradient-or-glow : dégradé, ombre floue ou flou ; un aplat de rôle, voir doc/socle/regles.md'
+rule:
+  kind: string_content
+  any:
+    - regex: '(?:linear|radial|conic)-gradient\('
+    - regex: '(?:box|text)-shadow\s*:\s*(?:inset\s+)?-?[\d.]+\w*\s+-?[\d.]+\w*\s+(?:[1-9]|0?\.\d*[1-9])'
+    - regex: '\b(?:backdrop-)?filter\s*:[^;]*\bblur\('
+---
+id: gradient-or-glow/css
+language: css
+severity: error
+message: 'gradient-or-glow : dégradé, ombre floue ou flou ; un aplat de rôle, et l’ombre dure sans flou (var(--ws-shadow-hard)), voir doc/socle/regles.md'
+rule:
+  any:
+    - kind: call_expression
+      has: { kind: function_name, regex: 'gradient$|^(blur|drop-shadow)$' }
+    - kind: declaration
+      regex: '^(?:box|text)-shadow\s*:\s*(?:inset\s+)?-?[\d.]+\w*\s+-?[\d.]+\w*\s+(?:[1-9]|0?\.\d*[1-9])'
+---
+id: gradient-or-glow/tsx
+language: tsx
+severity: error
+message: 'gradient-or-glow : dégradé, ombre floue ou flou ; un aplat de rôle, et shadow-hard sous une Boîte de chiffres seulement, voir doc/socle/regles.md'
+rule:
+  kind: string_fragment
+  any:
+    - regex: '(?:linear|radial|conic)-gradient\('
+    - regex: '(?:^|\s)(?:[\w-]+:)?(?:bg-gradient-|bg-linear-|bg-radial|bg-conic)'
+    - regex: '(?:^|\s)(?:[\w-]+:)?(?:backdrop-)?blur(?:-[a-z0-9]+)?(?:\s|$)'
+    - regex: '(?:^|\s)(?:[\w-]+:)?(?:drop-shadow|text-shadow)(?:-[a-z0-9]+)?(?:\s|$)'
+    - regex: '(?:^|\s)(?:[\w-]+:)?shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl|inner))?(?:\s|$)'
+    - regex: '-?[\d.]+px\s+-?[\d.]+px\s+(?:[1-9]|0?\.\d*[1-9])[\d.]*px'

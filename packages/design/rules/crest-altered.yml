@@ -1,0 +1,53 @@
+# crest-altered (Floor) : l'Écusson n'est ni recoloré, ni filtré, ni ombré dans le code (ADR 0004,
+# 0008). L'Écusson se reconnaît à son nom : crest, ecusson, club-logo.
+id: crest-altered/dart
+language: dart
+severity: error
+message: 'crest-altered : Écusson recoloré, filtré ou ombré ; l’afficher tel quel, sur une pastille claire si son fond ne le porte pas, voir doc/socle/fondations/ecusson.md'
+rule:
+  any:
+    - kind: call_expression
+      all:
+        - has: { field: function, regex: '^ColorFiltered$' }
+        - regex: '(?i)crest|ecusson|écusson|club_?logo'
+    - kind: const_object_expression
+      all:
+        - has: { field: type, regex: '^ColorFiltered$' }
+        - regex: '(?i)crest|ecusson|écusson|club_?logo'
+    - kind: named_argument
+      regex: '^(?:color|colorBlendMode)\s*:'
+      inside:
+        kind: arguments
+        inside:
+          kind: call_expression
+          all:
+            - has: { field: function, regex: '^(?:Image(?:\.\w+)?|SvgPicture\.\w+)$' }
+            - regex: '(?i)crest|ecusson|écusson|club_?logo'
+---
+id: crest-altered/css
+language: css
+severity: error
+message: 'crest-altered : Écusson recoloré, filtré ou ombré ; l’afficher tel quel, voir doc/socle/fondations/ecusson.md'
+rule:
+  kind: declaration
+  has:
+    kind: property_name
+    regex: '^(?:-webkit-)?(?:filter|box-shadow|mix-blend-mode|mask|mask-image|fill)$'
+  inside:
+    kind: rule_set
+    stopBy: end
+    has: { kind: selectors, regex: '(?i)crest|ecusson|club-logo' }
+---
+id: crest-altered/tsx
+language: tsx
+severity: error
+message: 'crest-altered : Écusson recoloré, filtré ou ombré ; l’afficher tel quel, voir doc/socle/fondations/ecusson.md'
+rule:
+  any:
+    - kind: jsx_self_closing_element
+    - kind: jsx_opening_element
+  all:
+    - regex: '(?i)crest|ecusson|club-logo'
+    - has:
+        kind: jsx_attribute
+        regex: '^style=.*\b(?:filter|boxShadow|mixBlendMode)\b|^className=.*(?:^|[\s"''])(?:grayscale|invert|sepia|hue-rotate-\S+|brightness-\S+|saturate-\S+|mix-blend-\S+)(?:[\s"'']|$)'

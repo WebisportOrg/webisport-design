@@ -1,0 +1,33 @@
+# outline-none (Floor) : jamais outline: none sans un anneau de remplacement dans la même règle
+# (ADR 0009 ; récit 59).
+id: outline-none/css
+language: css
+severity: error
+message: 'outline-none : outline: none sans anneau de remplacement ; garder l’anneau de focus du Socle (2 px, décalé de 2 px, var(--ws-focus)), voir doc/socle/fondations/accessibilite.md'
+rule:
+  kind: declaration
+  regex: '^outline\s*:\s*(?:none|0)\b'
+  not:
+    inside:
+      kind: block
+      has:
+        kind: declaration
+        regex: '^(?:box-shadow|outline-offset|outline-color|outline-width)\s*:|^outline\s*:\s*(?:[1-9]|var|thin|medium|thick)'
+---
+id: outline-none/php
+language: php
+severity: error
+message: 'outline-none : outline: none sans anneau de remplacement, voir doc/socle/fondations/accessibilite.md'
+rule:
+  kind: string_content
+  regex: 'outline\s*:\s*(?:none|0)\b'
+  not: { regex: 'box-shadow|outline-offset|outline-color' }
+---
+id: outline-none/tsx
+language: tsx
+severity: error
+message: 'outline-none : outline-none sans anneau de remplacement ; garder l’anneau de focus du Socle (outline-focus), voir doc/socle/fondations/accessibilite.md'
+rule:
+  kind: string_fragment
+  regex: '(?:^|\s)(?:[\w-]+:)*outline-(?:none|hidden)(?:\s|$)'
+  not: { regex: '(?:^|\s)(?:[\w-]+:)*(?:ring-|outline-(?:\d|solid|offset|focus))' }

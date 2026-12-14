@@ -1,0 +1,42 @@
+# foreign-icon-family (Floor) : une seule famille d'icônes, Material Symbols Rounded, et les glyphes
+# métier redessinés sur sa grille (ADR 0005, 0008).
+id: foreign-icon-family/dart
+language: dart
+severity: error
+message: 'foreign-icon-family : famille d’icônes étrangère ; Material Symbols Rounded (Symbols.*) et les glyphes métier, voir doc/socle/regles.md'
+rule:
+  any:
+    - kind: member_expression
+      has:
+        field: object
+        kind: identifier
+        regex: '^(Icons|CupertinoIcons|FontAwesomeIcons|FaIcon|LucideIcons|TablerIcons|Webi2)$'
+    - kind: import_specification
+      regex: 'font_awesome|lucide|tabler|octicons|cupertino_icons|webi2'
+---
+id: foreign-icon-family/php
+language: php
+severity: error
+message: 'foreign-icon-family : famille d’icônes étrangère (Dashicons, Font Awesome…) ; Material Symbols Rounded, voir doc/socle/regles.md'
+rule:
+  kind: string_content
+  regex: '\b(?:dashicons(?:-[\w-]+)?|fa[srb]?\s+fa-[\w-]+|fa-[\w-]+|ti-[\w-]+|octicon(?:-[\w-]+)?|material-icons(?:-outlined|-round|-sharp)?)\b'
+---
+id: foreign-icon-family/css
+language: css
+severity: error
+message: 'foreign-icon-family : famille d’icônes étrangère ; Material Symbols Rounded, voir doc/socle/regles.md'
+rule:
+  kind: class_selector
+  regex: '^\.(?:dashicons|fa|ti|octicon|material-icons)(?:-|$)'
+---
+id: foreign-icon-family/tsx
+language: tsx
+severity: error
+message: 'foreign-icon-family : famille d’icônes étrangère ; Material Symbols Rounded, voir doc/socle/regles.md'
+rule:
+  any:
+    - kind: import_statement
+      regex: '[''"](?:lucide-react|lucide|@tabler/icons[\w/-]*|react-icons[\w/-]*|@heroicons/[\w/-]+|@fortawesome/[\w/-]+|@primer/octicons-react|@mui/icons-material[\w/-]*)[''"]'
+    - kind: string_fragment
+      regex: '\b(?:dashicons(?:-[\w-]+)?|fa-[\w-]+|ti-[\w-]+|octicon(?:-[\w-]+)?|material-icons(?:-outlined|-round|-sharp)?)\b'

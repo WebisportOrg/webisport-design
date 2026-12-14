@@ -13,7 +13,11 @@
       "!packages/design/polices",
       "!packages/design/email",
       "!packages/webisport_design",
-      "!skills/design-system/doc"
+      "!skills/design-system/doc",
+      "!packages/design/skill",
+      "!packages/design/src/guardrails/fixtures",
+      "!packages/design/rules",
+      "!vocabulaire"
     ]
   },
   "formatter": {

@@ -1,0 +1,29 @@
+# placeholder-published (Floor) : un fait manquant s'écrit [À compléter] dans un brouillon, et
+# n'est jamais publié (ADR 0009).
+id: placeholder-published/dart
+language: dart
+severity: error
+message: 'placeholder-published : [À compléter] dans un Support ; écrire le fait, ou retirer le texte, voir doc/socle/fondations/redaction.md'
+rule: { kind: string_literal, regex: '\[À compléter\]' }
+---
+id: placeholder-published/php
+language: php
+severity: error
+message: 'placeholder-published : [À compléter] dans un Support ; écrire le fait, ou retirer le texte, voir doc/socle/fondations/redaction.md'
+rule: { kind: string_content, regex: '\[À compléter\]' }
+---
+id: placeholder-published/css
+language: css
+severity: error
+message: 'placeholder-published : [À compléter] dans un Support, voir doc/socle/fondations/redaction.md'
+rule: { kind: string_value, regex: '\[À compléter\]' }
+---
+id: placeholder-published/tsx
+language: tsx
+severity: error
+message: 'placeholder-published : [À compléter] dans un Support ; écrire le fait, ou retirer le texte, voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  regex: '\[À compléter\]'
