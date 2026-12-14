@@ -3,6 +3,6 @@
      Material Symbols Rounded (ADR 0005, amendement de l'ADR 0010) : 24 × 24, zone utile de 20, trait de 2,
      bouts et angles ronds, contour (graisse 400). Statut : à valider par Victor sur la Planche des icônes (#21). -->
 <path d="M10 8h11v3l-5.3 1.2A6 6 0 1 1 10 8z"/>
-<path d="M7 14a3 3 0 0 0 3 3"/>
+<circle cx="10" cy="14" r="1.5"/>
 <path d="M6.5 3.5 7.5 5M11 3v2M15.5 3.5 14.5 5"/>
 </svg>

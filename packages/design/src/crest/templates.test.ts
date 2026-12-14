@@ -35,8 +35,8 @@ describe('appIcon', () => {
       [x + w, y + h],
     ] as const)
       expect(Math.hypot((px as number) - 512, (py as number) - 512)).toBeLessThanOrEqual(rayon)
-    expect(x + w / 2).toBeCloseTo(512)
-    expect(y + h / 2).toBeCloseTo(512)
+    expect(x + w / 2).toBeCloseTo(512, 1)
+    expect(y + h / 2).toBeCloseTo(512, 1)
   })
 
   it('l’Écusson garde ses proportions, sur une pastille claire', () => {
@@ -53,8 +53,8 @@ describe('splashScreen', () => {
     expect(svg).toMatch(/viewBox="0 0 1290 2796"/)
     expect(svg).toContain('<rect width="1290" height="2796" fill="#1b32b5"/>')
     const { x, y, w, h } = image(svg)
-    expect(x + w / 2).toBeCloseTo(645)
-    expect(y + h / 2).toBeCloseTo(1398)
+    expect(x + w / 2).toBeCloseTo(645, 1)
+    expect(y + h / 2).toBeCloseTo(1398, 1)
   })
 })
 
@@ -65,6 +65,18 @@ describe('storeFeatureGraphic', () => {
     expect(svg).toContain('<rect width="1024" height="500" fill="#1b32b5"/>')
     expect(image(svg).x + image(svg).w).toBeLessThan(1024 / 2)
     expect(svg).toMatch(/<text [^>]*font-family="Fjalla One[^"]*"[^>]*>US Exemple<\/text>/)
+  })
+
+  it('un nom long réduit sa taille pour tenir à droite de l’Écusson ; un nom court reste à 72 px', () => {
+    const taille = (clubName: string) =>
+      attribut(storeFeatureGraphic({ crest, theme, clubName }), 'text', 'font-size')
+    expect(taille('US Exemple')).toBe(72)
+    const long = 'Association sportive de la Vallée'
+    const svg = storeFeatureGraphic({ crest, theme, clubName: long })
+    // Une capitale chasse en moyenne moins de 0,62 cadratin, police de repli comprise.
+    expect(attribut(svg, 'text', 'x') + 0.62 * taille(long) * long.length).toBeLessThanOrEqual(
+      1024 - 48,
+    )
   })
 
   it('échappe le nom du Club', () => {

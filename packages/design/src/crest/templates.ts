@@ -28,7 +28,7 @@ export interface CrestTemplateInput {
 /** La zone sûre d'une icône adaptative Android : un cercle de 66 dp sur 108, au centre. */
 export const ADAPTIVE_SAFE_ZONE = 66 / 108
 /** La part du diamètre de la pastille que la diagonale de l'Écusson occupe au plus. */
-const CREST_IN_BADGE = 0.84
+const CREST_IN_BADGE = 0.9
 
 const escape = (text: string) =>
   text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
@@ -61,7 +61,7 @@ ${placeCrest(crest, cx, cy, width, width * ratio)}`
  */
 export function appIcon({ crest, theme }: CrestTemplateInput): string {
   const size = 1024
-  const diameter = size * ADAPTIVE_SAFE_ZONE * 0.92
+  const diameter = size * ADAPTIVE_SAFE_ZONE
   return `${open(size, size)}
 <rect width="${size}" height="${size}" fill="${theme.chrome}"/>
 ${roundBadge(crest, size / 2, size / 2, diameter)}
@@ -100,11 +100,14 @@ export function storeFeatureGraphic({
   const [width, height] = [1024, 500]
   const diameter = 300
   const x = 72 + diameter + 48
+  // Une capitale chasse en moyenne moins de 0,62 cadratin, en Fjalla One comme dans une police de
+  // repli du système : le nom tient avant la marge de droite.
+  const fontSize = Math.min(72, Math.floor((width - 48 - x) / (0.62 * clubName.length)))
   return `${open(width, height)}
 <rect width="${width}" height="${height}" fill="${theme.chrome}"/>
 ${roundBadge(crest, 72 + diameter / 2, height / 2, diameter)}
 <path d="M${x + 4} ${height / 2 + 40}h96l-4 12h-96z" fill="${theme.accent}"/>
-<text x="${x}" y="${height / 2 + 16}" font-family="${CREST_SOCLE.displayFont}" font-size="72" fill="${ink}" style="text-transform:uppercase">${escape(clubName)}</text>
+<text x="${x}" y="${height / 2 + 16}" font-family="${CREST_SOCLE.displayFont}" font-size="${fontSize}" fill="${ink}" style="text-transform:uppercase">${escape(clubName)}</text>
 </svg>
 `
 }
