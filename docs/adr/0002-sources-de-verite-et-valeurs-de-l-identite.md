@@ -19,6 +19,8 @@ Décidé à la Question [Identité de Webisport : personnalité, Signatures, sou
 
 hallmark classe DM Sans parmi les polices saturées. On la garde quand même, pour trois raisons : en couple avec Fjalla One en capitales, elle ne fait pas générique ; elle fait partie de la charte de l'app, qui plaît ; et elle est déjà embarquée. La direction visuelle doit vérifier sa lisibilité en petite taille dans le tableau de bord dense, ainsi que ses chiffres tabulaires. Un échec rouvrirait la question.
 
+**Vérifié (ADR 0005).** DM Sans se lit bien à 13 px, mais le fichier embarqué n'a pas de chiffres tabulaires. Les chiffres qui s'alignent passent donc en Fjalla One, et DM Sans reste la police du texte.
+
 ## Pistes écartées
 
 - **Garder le kit comme source** à côté du design system : cela entretiendrait deux vérités.

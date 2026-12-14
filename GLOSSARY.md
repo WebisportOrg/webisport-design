@@ -50,6 +50,14 @@ _Avoid_: mascotte, avatar
 Le logo d'un Club, sa propriété. Sur les Supports du Club, il tient la place de l'Emblème, et le design system dit seulement comment l'employer : jamais recoloré, recadré, ombré ni placé dans les bandes.
 _Avoid_: logo du club, blason, emblème (réservé à Webisport)
 
+**Boîte de chiffres** :
+Le cadre qui porte un chiffre (score, date, heure, montant clé) en Fjalla One à chiffres tabulaires, sous l'ombre dure décalée de la Signature 2. Il est en aplat de chrome pour la valeur mise en avant, comme le score gagnant.
+_Avoid_: carte de statistique, KPI, badge
+
+**Décor** :
+Un jeu de jetons propre à un lieu d'un Support, hors des rôles de sa Gamme, comme les matières de la visite spatiale du Musée (chêne, plâtre, papier, encre, dorure). Il ne sort jamais de ce lieu.
+_Avoid_: ambiance, skin, thème
+
 ## La doc du design system
 
 Termes repris de `katalyx-design`, avec le même sens.
