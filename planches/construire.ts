@@ -9,19 +9,55 @@
 // - les jetons du Socle et les rôles du Thème de chaque Club, par `lireSource` sur `tokens/`, dont
 //   les `club-*.tokens.json` que la règle de dérivation a écrits ;
 // - les drapeaux et les avertissements du Thème résolu, `packages/design/derivation/vecteurs.json` ;
-// - les polices, `packages/design/polices/`.
+// - les polices, `packages/design/polices/` ;
+// - les tracés de l'identité et les glyphes métier, `packages/design/identite/` et `icones/`, posés à
+//   côté de leurs sources du kit de marque (`../webisport-studio/`, s'il est là) et de Material
+//   Symbols Rounded (chargée depuis Google Fonts) ; les gabarits de l'Écusson,
+//   `packages/design/src/crest/templates.ts`.
 //
 // `pnpm planches` écrit le site dans `node_modules/.cache/planches/` ; `pnpm planches --captures`
 // en fait aussi une capture PNG par page, avec le Chrome du poste, dans le même dossier.
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  copyFileSync,
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { join } from 'node:path'
 import { contraste } from '../chaine/contrast.ts'
 import { type Gamme, type Jeton, lireSource, type Source } from '../chaine/lire.ts'
 import { valeurCss } from '../chaine/sorties.ts'
+import {
+  appIcon,
+  lightBadge,
+  splashScreen,
+  storeFeatureGraphic,
+} from '../packages/design/src/crest/templates.ts'
 
 const DEPOT = join(import.meta.dirname, '..')
 export const SORTIE = join(DEPOT, 'node_modules/.cache/planches')
+/** Le kit de marque actuel, d'où les tracés de l'identité sont relevés (lecture seule). */
+const STUDIO = process.env.WEBISPORT_STUDIO ?? join(DEPOT, '..', 'webisport-studio')
+const MASCOTTE = 'productions/2026-10-mascotte-presentation/build'
+/** Les sources posées à côté des tracés, copiées dans `sources/` du site si le kit est là. */
+const SOURCES_DU_KIT: Record<string, string> = {
+  'logo.png': 'brand/logos/logo.png',
+  'emblem.png': 'brand/logos/emblem.png',
+  'mascotte.html': `${MASCOTTE}/mascotte.html`,
+}
+/** Les anciens glyphes de l'app (WebisportIcons), posés à côté des nouveaux, s'ils sont là. */
+const ANCIENNES_ICONES = join(
+  DEPOT,
+  '..',
+  'Applications',
+  'webisport',
+  'fonts',
+  'WebisportIcons.ttf',
+)
 
 interface ThemeResolu {
   id: string
@@ -462,6 +498,204 @@ ${parTheme(
   )
 }
 
+// --- Les tracés de l'identité (ticket #19) --------------------------------------------------------
+
+const A_VALIDER =
+  '<span class="arbitrer" title="tracé écrit à la main, en attente de la validation de Victor (#21)">à valider</span>'
+
+/** Une source du kit de marque, ou une mention de son absence. */
+const source = (fichier: string, rendu: string) =>
+  existsSync(join(STUDIO, SOURCES_DU_KIT[fichier] ?? fichier))
+    ? rendu
+    : `<p class="avert">Source introuvable : <code>webisport-studio/${SOURCES_DU_KIT[fichier]}</code> (variable <code>WEBISPORT_STUDIO</code>).</p>`
+
+/** Néo tel que le Studio le dessine : le SVG de `mascotte.html`, son Emblème en PNG. */
+function neoDuStudio(): string {
+  const html = readFileSync(join(STUDIO, SOURCES_DU_KIT['mascotte.html'] as string), 'utf8')
+  const svg = /<svg[\s\S]*?<\/svg>/.exec(html)?.[0] ?? ''
+  return svg
+    .replace('assets/emblem.png', './sources/emblem.png')
+    .replace(/width="700" height="640"/, 'width="100%" height="100%"')
+}
+
+/**
+ * Trois cases : la source, le tracé, et leur différence (noir là où ils coïncident). `cadre` place
+ * le tracé dans la case quand la source a une marge que le tracé n'a pas.
+ */
+function confronter(
+  titre: string,
+  src: string,
+  trace: string,
+  fond: string,
+  taille: number,
+  cadre = 'inset:0;width:100%;height:100%',
+) {
+  const boite = `width:${taille}px;height:${taille}px;position:relative;background:${fond}`
+  const calque = `position:absolute;${cadre};object-fit:contain`
+  return `<div class="panneau"><h3>${titre} ${A_VALIDER}</h3><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+<figure style="margin:0"><div style="${boite}">${src}</div><figcaption class="avert">Source</figcaption></figure>
+<figure style="margin:0"><div style="${boite}"><img src="${trace}" style="${calque}" alt=""></div><figcaption class="avert">Tracé</figcaption></figure>
+<figure style="margin:0"><div style="${boite};isolation:isolate">${src}<img src="${trace}" style="${calque};mix-blend-mode:difference" alt=""></div><figcaption class="avert">Différence : noir où ils coïncident</figcaption></figure>
+</div></div>`
+}
+
+/** L'Emblème dans le cadre de 800 px de sa source : son `viewBox` est `17 37 764 724`. */
+const CADRE_EMBLEME = `left:${17 / 8}%;top:${37 / 8}%;width:${764 / 8}%;height:${724 / 8}%`
+
+function plancheIdentite(c: Contexte): string {
+  const nuit = c.css('color.webisport.night')
+  const bleu = c.css('color.webisport.blue')
+  const clair = c.css('color.webisport.light')
+  const blanc = c.css('color.ink.light')
+  const img = (f: string, style = '') => `<img src="./identite/${f}" style="${style}" alt="">`
+  const calque = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain'
+  // L'Emblème à sa taille minimale et au-dessus, sa zone de protection (un quart de sa taille) en pointillé.
+  const zone = (t: number, fond: string, pastille = false) => {
+    const z = t / 4
+    const embleme = `<span style="display:block;outline:1px dashed ${c.css('color.neutral.500')};outline-offset:${z}px;${pastille ? `background:${blanc};border-radius:50%;box-shadow:0 0 0 ${z}px ${blanc}` : ''}">${img('embleme.svg', `display:block;width:${t}px`)}</span>`
+    return `<span style="display:inline-flex;flex-direction:column;align-items:center;gap:${z + 6}px;padding:${z + 8}px;background:${fond}"><span>${embleme}</span><span class="avert" style="margin:0;${fond === blanc ? '' : `color:${blanc}`}">${t} px</span></span>`
+  }
+  const neo = (f: string, t: number, fond: string) =>
+    `<span style="display:inline-flex;flex-direction:column;align-items:center;padding:12px;background:${fond}">${img(f, `width:${t}px`)}<span class="avert" style="margin:4px 0 0;color:${fond === nuit ? clair : 'inherit'}">${t} px</span></span>`
+  return page(
+    'Identité',
+    'publication',
+    `<p class="note">Les tracés de l'identité (ticket #19), écrits à la main en SVG (amendement de l'ADR 0010) et livrés par le paquet (<code>packages/design/identite/</code>). Chacun est posé à côté de sa source du kit de marque, puis superposé à elle. Tous sont <strong>à valider</strong> par Victor (#21) : aucun n'est validé.</p>
+<h2>Confrontation aux sources</h2>
+<div class="grille" style="grid-template-columns:1fr">
+${confronter('Logo', source('logo.png', `<img src="./sources/logo.png" style="${calque}" alt="">`), './identite/logo-fond-sombre.svg', blanc, 420)}
+${confronter('Emblème', source('emblem.png', `<img src="./sources/emblem.png" style="${calque};padding:0" alt="">`), './identite/embleme.svg', blanc, 420, CADRE_EMBLEME)}
+${confronter('Néo, membres clairs', source('mascotte.html', `<div style="${calque}">${existsSync(join(STUDIO, SOURCES_DU_KIT['mascotte.html'] as string)) ? neoDuStudio() : ''}</div>`), './identite/neo.svg', nuit, 420)}
+</div>
+<p class="note">La source de l'Emblème est l'image détourée du kit, de 800 px ; le tracé en garde le cadrage au plus près. Celle de Néo est le SVG du Studio, avec l'Emblème en PNG et l'ombre portée, que le tracé retire.</p>
+<h2>Le logo et ses déclinaisons</h2>
+<div class="grille">
+<div class="panneau"><h3>Fond clair ${A_VALIDER}</h3>${img('logo.svg', 'width:200px')}<p class="avert"><code>logo.svg</code> : sans liseré.</p></div>
+<div class="panneau" style="background:${nuit};color:${clair}"><h3>Fond sombre ${A_VALIDER}</h3>${img('logo-fond-sombre.svg', 'width:200px')}<p class="avert" style="color:${clair}"><code>logo-fond-sombre.svg</code> : le liseré blanc détache le disque.</p></div>
+<div class="panneau" style="background:${bleu};color:${blanc}"><h3>Sur le bleu ${A_VALIDER}</h3>${img('logo-fond-sombre.svg', 'width:200px')}</div>
+<div class="panneau"><h3>Mono ${A_VALIDER}</h3><div style="display:flex;gap:12px">${img('logo-mono.svg', 'width:160px')}<span style="background:${c.css('color.neutral.100')};padding:8px">${img('logo-mono.svg', 'width:144px')}</span></div><p class="avert"><code>logo-mono.svg</code> : une seule encre, les blancs évidés.</p></div>
+<div class="panneau"><h3>Logotype seul ${A_VALIDER}</h3>${img('logotype.svg', 'width:280px')}<p class="avert"><code>logotype.svg</code> : les lettres du logo, en ligne.</p></div>
+<div class="panneau"><h3>PNG des E-mails ${A_VALIDER}</h3><img src="./identite/logo-email.png" width="160" alt=""><p class="avert"><code>logo-email.png</code> : 320 px, affiché à 160 px, sans transparence.</p></div>
+</div>
+<h2>L'Emblème : taille minimale et zone de protection</h2>
+<p class="note">ADR 0010 : 24 px au moins, une zone de protection d'un quart de sa taille (en pointillé), sur fond clair ou sur une pastille blanche posée sur le bleu, le bleu nuit ou une photo.</p>
+<div class="panneau" style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end">
+${[24, 32, 48, 96].map((t) => zone(t, blanc)).join('')}
+${[24, 48].map((t) => zone(t, bleu, true)).join('')}
+${[24, 48].map((t) => zone(t, nuit, true)).join('')}
+</div>
+<h2>Néo : taille minimale, fonds foncés et fonds clairs</h2>
+<p class="note">ADR 0010 : 96 px au moins (en dessous, le visage se perd). Membres clairs sur fond foncé ; membres bleu nuit sur fond clair.</p>
+<div class="panneau" style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end">
+${[96, 144, 240].map((t) => neo('neo.svg', t, nuit)).join('')}
+${[96, 144, 240].map((t) => neo('neo-membres-bleu-nuit.svg', t, blanc)).join('')}
+${neo('neo-membres-bleu-nuit.svg', 144, c.css('color.neutral.100'))}
+</div>`,
+  )
+}
+
+/** Les glyphes métier, et pour chacun l'ancien glyphe et des voisins de Material Symbols Rounded. */
+const GLYPHES: { fichier: string; nom: string; ancien: string; voisins: string[] }[] = [
+  { fichier: 'score', nom: 'Score', ancien: '\ue800', voisins: ['scoreboard', 'timer'] },
+  {
+    fichier: 'classement',
+    nom: 'Classement',
+    ancien: '\ue807',
+    voisins: ['format_list_numbered', 'leaderboard'],
+  },
+  { fichier: 'convocation', nom: 'Convocation', ancien: '\ue81d', voisins: ['sports', 'campaign'] },
+  { fichier: 'maillot', nom: 'Maillot', ancien: '\ue815', voisins: ['apparel', 'checkroom'] },
+  { fichier: 'terrain', nom: 'Terrain', ancien: '\ue80f', voisins: ['grass', 'stadium'] },
+]
+const FAMILLE = [
+  'home',
+  'calendar_month',
+  'groups',
+  'sports_soccer',
+  'notifications',
+  'person',
+  'search',
+  'location_on',
+]
+
+function plancheIcones(c: Contexte): string {
+  const ms = (nom: string, t: number, plein = false) =>
+    `<span class="ms" style="font-size:${t}px;font-variation-settings:'FILL' ${plein ? 1 : 0},'wght' 400,'GRAD' 0,'opsz' 24">${nom}</span>`
+  const glyphe = (f: string, t: number) =>
+    `<img src="./icones/${f}.svg" width="${t}" height="${t}" alt="" style="display:block">`
+  const ancien = existsSync(ANCIENNES_ICONES)
+  /** Le glyphe dans la page, pour qu'il prenne la couleur du texte (`currentColor`). */
+  const enLigne = (f: string) =>
+    readFileSync(join(DEPOT, 'packages/design/icones', `${f}.svg`), 'utf8')
+      .replace(/<!--[\s\S]*?-->/, '')
+      .replace('<svg ', '<svg width="24" height="24" aria-hidden="true" ')
+  const lignes = GLYPHES.map(
+    (
+      g,
+    ) => `<tr><td><strong>${g.nom}</strong> ${A_VALIDER}<br><code>icones/${g.fichier}.svg</code></td>
+<td>${ancien ? `<span class="wi">${g.ancien}</span>` : '—'}</td>
+<td><span style="display:flex;gap:12px;align-items:center">${glyphe(g.fichier, 24)}${g.voisins.map((v) => ms(v, 24)).join('')}${FAMILLE.slice(
+      0,
+      3,
+    )
+      .map((v) => ms(v, 24))
+      .join('')}</span></td>
+<td><span style="display:flex;gap:12px;align-items:center">${glyphe(g.fichier, 48)}${g.voisins.map((v) => ms(v, 48)).join('')}</span></td>
+<td><span style="display:flex;gap:8px;align-items:center;background:var(--ws-chrome);color:var(--ws-on-chrome);padding:6px 8px;border-radius:4px">${enLigne(g.fichier)}${ms('home', 24)}${ms(g.voisins[0] as string, 24)}</span></td></tr>`,
+  ).join('\n')
+  // La grille de Material Symbols à 10 px par unité : 24 × 24, zone utile de 20 (cadre), trait de 2.
+  const grille = (f: string) =>
+    `<span style="position:relative;display:inline-block;width:240px;height:240px;background-image:linear-gradient(${c.css('color.neutral.200')} 1px,transparent 1px),linear-gradient(90deg,${c.css('color.neutral.200')} 1px,transparent 1px);background-size:10px 10px">
+<span style="position:absolute;left:20px;top:20px;width:200px;height:200px;outline:1px solid ${c.css('color.error')}"></span>
+<img src="./icones/${f}.svg" width="240" height="240" alt="" style="position:absolute;inset:0;opacity:.85"></span>`
+  return page(
+    'Icônes',
+    'outils',
+    `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+<style>.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;display:inline-block;white-space:nowrap;-webkit-font-feature-settings:'liga';font-feature-settings:'liga'}
+${ancien ? "@font-face{font-family:'WebisportIcons';src:url(./sources/WebisportIcons.ttf)}.wi{font-family:'WebisportIcons';font-size:32px;line-height:1}" : ''}</style>
+<p class="note">ADR 0005 : une seule famille, Material Symbols Rounded (graisse 400, contour, plein pour l'état actif). Les glyphes métier de <code>WebisportIcons</code> sont redessinés à la main sur sa grille et son trait (amendement de l'ADR 0010), et posés ici à côté de la famille, à 24 et à 48 px. Ils sont <strong>à valider</strong> par Victor (#21). Material Symbols Rounded vient de Google Fonts : sans réseau, ses glyphes s'affichent en toutes lettres.</p>
+<div class="panneau"><table><thead><tr><th>Glyphe</th><th>Ancien</th><th>À 24 px, avec la famille</th><th>À 48 px</th><th>Sur le chrome</th></tr></thead><tbody>
+${lignes}
+</tbody></table></div>
+<h2>Sur la grille</h2>
+<p class="note">Chaque glyphe à 10 px par unité : la grille de 24, la zone utile de 20 (cadre), le trait de 2 et ses bouts ronds.</p>
+<div class="panneau" style="display:flex;gap:16px;flex-wrap:wrap">${GLYPHES.map((g) => `<figure style="margin:0">${grille(g.fichier)}<figcaption class="avert">${g.nom}</figcaption></figure>`).join('')}
+<figure style="margin:0"><span style="display:inline-block;width:240px;height:240px;background-image:linear-gradient(${c.css('color.neutral.200')} 1px,transparent 1px),linear-gradient(90deg,${c.css('color.neutral.200')} 1px,transparent 1px);background-size:10px 10px;line-height:0">${ms('sports', 240)}</span><figcaption class="avert">Material : <code>sports</code>, pour le trait</figcaption></figure></div>`,
+  )
+}
+
+/** Les gabarits de l'Écusson (récit 48), sous chaque Thème de référence, avec l'Écusson fictif. */
+function plancheGabarits(c: Contexte): string {
+  const donnees = (svg: string) =>
+    `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`
+  const rendu = (t: ThemeResolu) => {
+    const crest = {
+      href: donnees(
+        ecusson(t, 400, c).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '),
+      ),
+      width: 400,
+      height: 460,
+    }
+    const theme = t.theme
+    const img = (svg: string, largeur: number, legende: string) =>
+      `<figure style="margin:0"><img src="${donnees(svg)}" width="${largeur}" alt="" style="display:block;border:1px solid var(--ws-line)"><figcaption class="avert">${legende}</figcaption></figure>`
+    return `<div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+${img(appIcon({ crest, theme }), 96, 'Icône d’app, 1024 px')}
+<figure style="margin:0"><img src="${donnees(appIcon({ crest, theme }))}" width="96" alt="" style="display:block;border-radius:50%;clip-path:circle(50%)"><figcaption class="avert">Masque rond</figcaption></figure>
+${img(splashScreen({ crest, theme, width: 1290, height: 2796 }), 70, 'Démarrage')}
+${img(storeFeatureGraphic({ crest, theme, clubName: t.name }), 220, 'Fiche Google Play')}
+<span style="background:var(--ws-chrome);padding:10px;border-radius:4px;line-height:0"><img src="${donnees(lightBadge({ crest, width: 40 }))}" alt=""></span>
+</div>`
+  }
+  return page(
+    'Gabarits de l’Écusson',
+    'outils',
+    `<p class="note">Récit 48 : <code>@webisport/design/crest-templates</code> rend, depuis l'Écusson et le Thème résolu d'un Club, l'icône d'app, l'écran de démarrage, le visuel de la fiche Google Play et la pastille claire. Ici avec l'Écusson fictif des Planches, sous chaque Thème de référence. L'Écusson y est posé tel quel, sur une pastille claire, dans la zone sûre des icônes adaptatives ; ces gabarits sont <strong>à valider</strong> (#21).</p>
+${parTheme(c, rendu)}`,
+  )
+}
+
 const PLANCHES: Record<string, (c: Contexte) => string> = {
   couleur: planchecouleur,
   typographie: plancheTypographie,
@@ -469,6 +703,9 @@ const PLANCHES: Record<string, (c: Contexte) => string> = {
   ecusson: plancheEcusson,
   'focus-et-desactive': plancheInteraction,
   'e-mails': plancheEmail,
+  identite: plancheIdentite,
+  icones: plancheIcones,
+  'gabarits-ecusson': plancheGabarits,
 }
 
 /** Les pages du site : chaque Planche, et le sommaire. */
@@ -499,6 +736,17 @@ async function principal() {
     copyFileSync(join(DEPOT, 'packages/design', f), join(SORTIE, f))
   for (const f of ['fjalla-one.woff2', 'dm-sans.woff2'])
     copyFileSync(join(DEPOT, 'packages/design/polices', f), join(SORTIE, 'polices', f))
+  for (const dossier of ['identite', 'icones'])
+    cpSync(join(DEPOT, 'packages/design', dossier), join(SORTIE, dossier), { recursive: true })
+  mkdirSync(join(SORTIE, 'sources'), { recursive: true })
+  for (const chemin of Object.values(SOURCES_DU_KIT))
+    if (existsSync(join(STUDIO, chemin)) && chemin.endsWith('.png'))
+      copyFileSync(
+        join(STUDIO, chemin),
+        join(SORTIE, 'sources', chemin.split('/').at(-1) as string),
+      )
+  if (existsSync(ANCIENNES_ICONES))
+    copyFileSync(ANCIENNES_ICONES, join(SORTIE, 'sources', 'WebisportIcons.ttf'))
   console.log(`${pages.size} pages dans ${SORTIE}`)
 
   if (!process.argv.includes('--captures')) return
@@ -513,7 +761,8 @@ async function principal() {
   if (!chrome) throw new Error('aucun Chrome dans le PATH pour les captures')
   for (const nom of pages.keys()) {
     const png = join(SORTIE, nom.replace(/\.html$/, '.png'))
-    const hauteur = nom === 'signatures.html' ? 5000 : nom === 'couleur.html' ? 2400 : 2000
+    const hauteur =
+      { 'signatures.html': 5000, 'couleur.html': 2400, 'identite.html': 3700 }[nom] ?? 2000
     execFileSync(chrome, [
       '--headless=new',
       '--disable-gpu',

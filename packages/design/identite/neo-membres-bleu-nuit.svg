@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 640">
+<!-- Néo, membres bleu nuit : la variante pour les fonds clairs (ADR 0010).
+     Tracé à la main (amendement de l'ADR 0010) : géométrie reprise du SVG écrit à la main de
+     webisport-studio/productions/2026-10-mascotte-presentation (build/mascotte.html), l'image de l'Emblème
+     remplacée par son tracé (embleme.svg), l'ombre portée retirée, l'encre du visage prise à color.ink.dark.
+     Seule différence avec neo.svg : les bras, les jambes et les mains passent de color.webisport.light à color.webisport.night.
+     Statut : à valider par Victor (#21). Taille minimale : 96 px (ADR 0010). Marque réservée (TRADEMARKS.md). -->
+<g id="ws-neo-membres-bleu-nuit-membres" fill="none" stroke="#0a286e" stroke-width="26" stroke-linecap="round">
+<path d="M120 330Q50 300 60 220"/>
+<path d="M580 340Q650 360 640 450"/>
+<path d="M280 540L270 590"/>
+<path d="M420 540L430 590"/>
+</g>
+<g id="ws-neo-membres-bleu-nuit-mains" fill="#0a286e">
+<circle cx="60" cy="210" r="30"/>
+<circle cx="640" cy="462" r="30"/>
+</g>
+<ellipse cx="258" cy="600" rx="44" ry="20" fill="#da1212"/>
+<ellipse cx="442" cy="600" rx="44" ry="20" fill="#004aad"/>
+<circle cx="350" cy="320" r="248" fill="#ffffff" stroke="#004aad" stroke-width="14"/>
+<g id="ws-neo-membres-bleu-nuit-embleme" transform="translate(135 105) scale(0.5375)">
+<g fill="#004aad">
+<path d="M337 40.5C365 33 440 38 510 64C535 73 553 80 557 92C560 104 548 110 533 106C475 84 400 48 337 40.5Z"/>
+<path d="M106 159C122 124 165 96 250 93C370 88 520 155 628 216C652 230 663 250 658 266C652 284 634 298 610 293C522 243 400 180 290 149C230 132 180 128 150 137C130 143 115 150 106 159Z"/>
+<path d="M17 346C19 305 39 276 75 250C105 228 140 224 177 225C300 234 420 285 503 328C526 342 534 364 529 384C522 408 498 428 470 425C380 386 260 322 165 303C110 293 50 290 17 346Z"/>
+<ellipse cx="630" cy="132.5" rx="28.5" ry="21.5" transform="rotate(23 630 132.5)"/>
+<ellipse cx="728" cy="322.5" rx="49" ry="37.5" transform="rotate(31 728 322.5)"/>
+<ellipse cx="621" cy="452" rx="72" ry="54.5" transform="rotate(32 621 452)"/>
+<ellipse cx="744" cy="530.5" rx="40.5" ry="30.5" transform="rotate(37.5 744 530.5)"/>
+</g>
+<g fill="#da1212">
+<path d="M37 541C27 515 25 468 46 443C68 420 110 413 150 414C260 424 400 486 497 546C522 563 531 590 521 612C511 633 486 645 461 636C370 586 240 516 152 495C105 482 65 486 50 500C42 508 38 522 37 541Z"/>
+<path d="M151 688C128 672 108 650 108 622C108 598 128 588 160 590C210 593 270 615 300 632C318 642 322 664 312 680C302 696 285 698 268 690C230 672 195 655 168 651C152 649 138 654 136 663C137 672 143 681 151 688Z"/>
+<ellipse cx="584" cy="675.5" rx="56.5" ry="43" transform="rotate(32 584 675.5)"/>
+<ellipse cx="375" cy="722.5" rx="47" ry="35.5" transform="rotate(30.5 375 722.5)"/>
+</g>
+</g>
+<!-- Le liseré blanc détache le visage des bandes. -->
+<g fill="#ffffff" stroke="#ffffff" stroke-width="22" stroke-linejoin="round">
+<ellipse cx="290" cy="300" rx="34" ry="44"/>
+<ellipse cx="410" cy="300" rx="34" ry="44"/>
+<path d="M290 382Q350 440 410 382Q350 400 290 382Z"/>
+</g>
+<g id="ws-neo-membres-bleu-nuit-visage">
+<ellipse cx="290" cy="300" rx="34" ry="44" fill="#ffffff" stroke="#15191e" stroke-width="6"/>
+<ellipse cx="410" cy="300" rx="34" ry="44" fill="#ffffff" stroke="#15191e" stroke-width="6"/>
+<circle cx="298" cy="308" r="17" fill="#15191e"/>
+<circle cx="418" cy="308" r="17" fill="#15191e"/>
+<circle cx="304" cy="301" r="6" fill="#ffffff"/>
+<circle cx="424" cy="301" r="6" fill="#ffffff"/>
+<path d="M290 382Q350 440 410 382Q350 400 290 382Z" fill="#15191e" stroke="#15191e" stroke-width="8" stroke-linejoin="round"/>
+<path d="M310 392Q350 420 390 392Q350 402 310 392Z" fill="#da1212"/>
+</g>
+</svg>
