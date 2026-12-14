@@ -79,7 +79,7 @@ Une famille de valeurs (couleur, typographie, espacement, écusson…), décrite
 _Avoid_: base, variables, style
 
 **Composant** :
-Un élément d'interface ou de contenu, avec sa Fiche, qui sert dans au moins deux Supports d'une même Gamme. Le Socle n'en a aucun.
+Un élément d'interface ou de contenu, avec sa Fiche, qui sert dans au moins deux Supports d'une même Gamme. Le Socle n'en a aucun. Sa Fiche naît au deuxième Support de sa Gamme, quelle que soit la plateforme ; son code partagé naît au deuxième Support de sa plateforme. Les apps Flutter, qui partagent un code, comptent pour un seul Support.
 _Avoid_: widget, bloc, élément partagé
 
 **Modèle** :
@@ -89,6 +89,10 @@ _Avoid_: template, gabarit, pattern
 **Fiche** :
 La page de doc d'une Fondation, d'un Composant ou d'un Modèle, au statut Brouillon, Spécifiée, Prête ou Dépréciée.
 _Avoid_: page, spec, documentation du composant
+
+**Pilote** :
+Un Support qui éprouve une Gamme sur les préversions du design system, avant la v1. Ses manques deviennent des corrections du design system, et non des contournements dans le Support.
+_Avoid_: bêta-testeur, early adopter, Support test
 
 **Rédaction** :
 La Fondation des mots : textes d'interface, E-mails, notifications push, messages de l'Assistant. Elle règle le Registre, qui parle, la typographie française et le vocabulaire.
