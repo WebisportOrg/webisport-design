@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<!-- Glyphe métier « Convocation » de WebisportIcons (convocation, U+E81D), redessiné à la main sur la grille de
+     Material Symbols Rounded (ADR 0005, amendement de l'ADR 0010) : 24 × 24, zone utile de 20, trait de 2,
+     bouts et angles ronds, contour (graisse 400). Statut : à valider par Victor sur la Planche des icônes (#21). -->
+<path d="M10 8h11v3l-5.3 1.2A6 6 0 1 1 10 8z"/>
+<path d="M7 14a3 3 0 0 0 3 3"/>
+<path d="M6.5 3.5 7.5 5M11 3v2M15.5 3.5 14.5 5"/>
+</svg>

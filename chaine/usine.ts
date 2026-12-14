@@ -15,6 +15,8 @@
 // - les Fiches de `docs/design-system/`, colonnes de valeurs réécrites entre leurs balises, et la
 //   liste des valeurs à arbitrer de `socle/README.md` ;
 // - `skills/design-system/doc/`, copie de `docs/design-system/`.
+// - `packages/design/identite/` et `icones/`, les tracés de `assets/identite/` et `assets/icones/`
+//   et les déclinaisons du logo (`chaine/identite.ts`).
 // Les polices ne sont pas produites ici : le script `polices` les écrit, avec un manifeste
 // d'empreintes que l'usine lit pour écrire les `@font-face`.
 import {
@@ -44,6 +46,7 @@ import { verifierContrastes, verifierSource } from './controles.ts'
 import { decorDart, tokensDart } from './dart.ts'
 import { valeursEmail } from './email.ts'
 import { BALISE, reecrireFiche } from './fondations.ts'
+import { ICONES, IDENTITE, identite } from './identite.ts'
 import { lireSource, RESOLVER } from './lire.ts'
 import { gammeCss, type PoliceLivree, tailwindCss } from './sorties.ts'
 
@@ -60,7 +63,7 @@ export const VECTEURS = `${PAQUET}/derivation/vecteurs.json`
  * Les dossiers dont l'usine possède tout le contenu : un fichier qu'elle ne produit plus y est
  * retiré, et le test de dérive y refuse un fichier en trop.
  */
-export const DOSSIERS_PRODUITS = [COPIE_DE_LA_DOC]
+export const DOSSIERS_PRODUITS = [COPIE_DE_LA_DOC, `${PAQUET}/${IDENTITE}`, `${PAQUET}/${ICONES}`]
 
 export type Contenu = string | Uint8Array
 
@@ -144,6 +147,9 @@ export async function produire(racine: string): Promise<Production> {
   const email = valeursEmail(source, versionDuPaquet(racine))
   fautes.push(...email.fautes)
   fichiers.set(VALEURS_EMAIL, email.json)
+  const traces = identite(racine, source)
+  fautes.push(...traces.fautes)
+  for (const [chemin, contenu] of traces.fichiers) fichiers.set(`${PAQUET}/${chemin}`, contenu)
   for (const texte of ['LICENSE', 'TRADEMARKS.md'])
     if (existsSync(join(racine, texte)))
       fichiers.set(`${PAQUET}/${texte}`, readFileSync(join(racine, texte), 'utf8'))

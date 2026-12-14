@@ -21,6 +21,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.7",
+    "@resvg/resvg-js": "2.6.2",
     "@terrazzo/parser": "2.10.0",
     "@types/node": "24.19.5",
     "rolldown": "1.4.0",

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 684 684">
+<!-- Le logo de Webisport, « Solutions digitales ». Tracé à la main (amendement de l'ADR 0010) sur le
+     relevé de webisport-studio/brand/logos/logo.png : liseré blanc, disque bleu, anneau rouge, bouclier
+     à trois contours, Emblème (copie de embleme.svg), lettrage sur deux arcs.
+     Les lettres sont les contours de Montserrat (SIL OFL 1.1), graisse 900, version 8.000 (voir SOURCES.md) ;
+     le lettrage du bas est resserré à 90 % comme dans la source.
+     Statut : à valider par Victor (#21). Marque réservée (TRADEMARKS.md).
+     L'usine en tire le logo sur fond clair (sans liseré), le logo mono, le logotype seul et le PNG des E-mails. -->
+<defs>
+<path id="lettre-A" data-avance="806" d="M-19 0 287 -700H519L825 0H581L355 -588H447L221 0ZM163 -122 223 -292H545L605 -122Z"/>
+<path id="lettre-B" data-avance="773" d="M57 0V-700H431Q576 -700 645 -648Q714 -597 714 -517Q714 -464 684 -422Q655 -381 599 -357Q543 -333 461 -333L481 -387Q563 -387 622 -364Q682 -341 714 -298Q747 -254 747 -193Q747 -102 672 -51Q596 0 451 0ZM289 -165H431Q470 -165 490 -179Q509 -193 509 -220Q509 -247 490 -261Q470 -275 431 -275H273V-431H399Q439 -431 458 -444Q476 -458 476 -483Q476 -509 458 -522Q439 -535 399 -535H289Z"/>
+<path id="lettre-D" data-avance="826" d="M57 0V-700H402Q519 -700 608 -658Q697 -615 747 -537Q797 -459 797 -350Q797 -242 747 -164Q697 -85 608 -42Q519 0 402 0ZM293 -184H392Q442 -184 480 -203Q517 -222 538 -260Q559 -297 559 -350Q559 -404 538 -441Q517 -478 480 -497Q442 -516 392 -516H293Z"/>
+<path id="lettre-E" data-avance="673" d="M273 -440H585V-270H273ZM289 -178H639V0H57V-700H626V-522H289Z"/>
+<path id="lettre-G" data-avance="769" d="M420 16Q335 16 264 -10Q192 -37 140 -86Q87 -135 58 -202Q29 -269 29 -350Q29 -431 58 -498Q87 -565 140 -614Q193 -663 266 -690Q338 -716 425 -716Q529 -716 610 -681Q692 -646 745 -581L594 -448Q561 -486 522 -506Q484 -525 437 -525Q398 -525 366 -513Q335 -501 313 -478Q291 -455 279 -423Q267 -391 267 -350Q267 -311 279 -278Q291 -246 313 -223Q335 -200 366 -188Q396 -175 434 -175Q474 -175 512 -188Q550 -202 593 -235L725 -73Q661 -30 579 -7Q497 16 420 16ZM520 -103V-369H725V-73Z"/>
+<path id="lettre-I" data-avance="350" d="M57 0V-700H293V0Z"/>
+<path id="lettre-L" data-avance="617" d="M57 0V-700H293V-183H609V0Z"/>
+<path id="lettre-N" data-avance="804" d="M57 0V-700H251L607 -274H517V-700H747V0H553L197 -426H287V0Z"/>
+<path id="lettre-O" data-avance="848" d="M424 16Q339 16 266 -11Q194 -38 141 -88Q88 -137 58 -204Q29 -271 29 -350Q29 -430 59 -496Q88 -563 141 -612Q194 -662 266 -689Q339 -716 424 -716Q510 -716 582 -689Q654 -662 707 -612Q760 -563 789 -496Q819 -430 819 -350Q819 -271 790 -204Q760 -137 707 -88Q654 -38 582 -11Q510 16 424 16ZM424 -175Q457 -175 486 -187Q514 -199 536 -222Q557 -244 569 -276Q581 -309 581 -350Q581 -391 569 -424Q557 -456 536 -478Q514 -501 486 -513Q457 -525 424 -525Q391 -525 362 -513Q334 -501 312 -478Q291 -456 279 -424Q267 -391 267 -350Q267 -309 279 -276Q291 -244 312 -222Q334 -199 362 -187Q391 -175 424 -175Z"/>
+<path id="lettre-P" data-avance="743" d="M57 0V-700H394Q492 -700 564 -668Q635 -636 674 -576Q713 -517 713 -436Q713 -355 674 -296Q635 -237 564 -204Q492 -172 394 -172H188L293 -273V0ZM293 -247 188 -354H379Q428 -354 452 -376Q475 -398 475 -436Q475 -474 452 -496Q428 -518 379 -518H188L293 -625Z"/>
+<path id="lettre-R" data-avance="745" d="M57 0V-700H394Q492 -700 564 -668Q635 -636 674 -576Q713 -517 713 -436Q713 -355 674 -296Q635 -238 564 -207Q492 -176 394 -176H188L293 -273V0ZM476 0 304 -255H554L728 0ZM293 -247 188 -354H379Q428 -354 452 -376Q475 -398 475 -436Q475 -474 452 -496Q428 -518 379 -518H188L293 -625Z"/>
+<path id="lettre-S" data-avance="657" d="M318 16Q230 16 148 -4Q66 -24 13 -56L89 -228Q139 -199 200 -182Q262 -164 320 -164Q354 -164 374 -168Q393 -173 402 -182Q411 -190 411 -202Q411 -221 390 -232Q369 -243 334 -250Q300 -258 259 -266Q218 -275 176 -289Q135 -303 100 -326Q66 -349 45 -386Q24 -424 24 -480Q24 -545 60 -598Q97 -652 170 -684Q242 -716 350 -716Q421 -716 490 -701Q559 -686 614 -655L543 -484Q491 -510 442 -523Q394 -536 348 -536Q314 -536 294 -530Q274 -524 266 -514Q257 -504 257 -492Q257 -474 278 -464Q299 -453 334 -446Q368 -439 410 -431Q451 -423 492 -409Q533 -395 568 -372Q602 -349 623 -312Q644 -275 644 -220Q644 -156 608 -102Q571 -49 499 -16Q427 16 318 16Z"/>
+<path id="lettre-T" data-avance="654" d="M209 0V-517H4V-700H650V-517H445V0Z"/>
+<path id="lettre-U" data-avance="784" d="M392 16Q231 16 141 -71Q51 -158 51 -315V-700H287V-322Q287 -242 316 -208Q345 -175 394 -175Q444 -175 472 -208Q501 -242 501 -322V-700H733V-315Q733 -158 643 -71Q553 16 392 16Z"/>
+<path id="lettre-W" data-avance="1206" d="M234 0 10 -700H253L434 -109H312L504 -700H721L900 -109H783L972 -700H1196L972 0H719L573 -484H641L487 0Z"/>
+</defs>
+<circle id="lisere" cx="342" cy="342" r="342" fill="#ffffff"/>
+<circle cx="342" cy="342" r="326" fill="#004aad"/>
+<circle cx="342" cy="342" r="203" fill="#ffffff" stroke="#da1212" stroke-width="14"/>
+<g id="lettrage" fill="#ffffff">
+<!-- « WEBISPORT », pied des lettres sur le cercle de rayon 237.5 -->
+<use href="#lettre-W" transform="rotate(-49.3 342 342) translate(299.79 104.5) scale(0.07)"/>
+<use href="#lettre-E" transform="rotate(-34.1 342 342) translate(317.64 104.5) scale(0.07)"/>
+<use href="#lettre-B" transform="rotate(-21.9 342 342) translate(313.86 104.5) scale(0.07)"/>
+<use href="#lettre-I" transform="rotate(-11.8 342 342) translate(329.75 104.5) scale(0.07)"/>
+<use href="#lettre-S" transform="rotate(-1.8 342 342) translate(319 104.5) scale(0.07)"/>
+<use href="#lettre-P" transform="rotate(11.1 342 342) translate(315.05 104.5) scale(0.07)"/>
+<use href="#lettre-O" transform="rotate(25.5 342 342) translate(312.32 104.5) scale(0.07)"/>
+<use href="#lettre-R" transform="rotate(40.7 342 342) translate(314.52 104.5) scale(0.07)"/>
+<use href="#lettre-T" transform="rotate(52.9 342 342) translate(319.11 104.5) scale(0.07)"/>
+<!-- « SOLUTIONS DIGITALES », tête des lettres vers le centre, arc centré en (342, 358) -->
+<use href="#lettre-S" transform="rotate(78.4 342 358) translate(325.68 634) scale(0.05 0.06)"/>
+<use href="#lettre-O" transform="rotate(68.1 342 358) translate(320.94 634) scale(0.05 0.06)"/>
+<use href="#lettre-L" transform="rotate(58.2 342 358) translate(325.46 634) scale(0.05 0.06)"/>
+<use href="#lettre-U" transform="rotate(49.1 342 358) translate(322.53 634) scale(0.05 0.06)"/>
+<use href="#lettre-T" transform="rotate(39.5 342 358) translate(325.75 634) scale(0.05 0.06)"/>
+<use href="#lettre-I" transform="rotate(32.2 342 358) translate(333.31 634) scale(0.05 0.06)"/>
+<use href="#lettre-O" transform="rotate(23.6 342 358) translate(320.94 634) scale(0.05 0.06)"/>
+<use href="#lettre-N" transform="rotate(12.6 342 358) translate(322.03 634) scale(0.05 0.06)"/>
+<use href="#lettre-S" transform="rotate(2.8 342 358) translate(325.68 634) scale(0.05 0.06)"/>
+<use href="#lettre-D" transform="rotate(-10.7 342 358) translate(320.79 634) scale(0.05 0.06)"/>
+<use href="#lettre-I" transform="rotate(-18.5 342 358) translate(333.31 634) scale(0.05 0.06)"/>
+<use href="#lettre-G" transform="rotate(-26.8 342 358) translate(322.77 634) scale(0.05 0.06)"/>
+<use href="#lettre-I" transform="rotate(-35.2 342 358) translate(333.31 634) scale(0.05 0.06)"/>
+<use href="#lettre-T" transform="rotate(-42.4 342 358) translate(325.75 634) scale(0.05 0.06)"/>
+<use href="#lettre-A" transform="rotate(-52.3 342 358) translate(321.98 634) scale(0.05 0.06)"/>
+<use href="#lettre-L" transform="rotate(-61.7 342 358) translate(325.46 634) scale(0.05 0.06)"/>
+<use href="#lettre-E" transform="rotate(-69.8 342 358) translate(324.71 634) scale(0.05 0.06)"/>
+<use href="#lettre-S" transform="rotate(-78.3 342 358) translate(325.68 634) scale(0.05 0.06)"/>
+</g>
+<g id="bouclier">
+<path d="M184 170H500V370C500 470 429 538 342 573C255 538 184 470 184 370Z" fill="#ffffff"/>
+<path d="M198 184H486V370C486 450 424 520 342 551C260 520 198 450 198 370Z" fill="#004aad"/>
+<path d="M212 199H472V365C472 440 412 503 342 530C272 503 212 440 212 365Z" fill="#ffffff"/>
+</g>
+<g id="embleme" transform="translate(248.9 245) scale(0.2427)">
+<g fill="#004aad">
+<path d="M337 40.5C365 33 440 38 510 64C535 73 553 80 557 92C560 104 548 110 533 106C475 84 400 48 337 40.5Z"/>
+<path d="M106 159C122 124 165 96 250 93C370 88 520 155 628 216C652 230 663 250 658 266C652 284 634 298 610 293C522 243 400 180 290 149C230 132 180 128 150 137C130 143 115 150 106 159Z"/>
+<path d="M17 346C19 305 39 276 75 250C105 228 140 224 177 225C300 234 420 285 503 328C526 342 534 364 529 384C522 408 498 428 470 425C380 386 260 322 165 303C110 293 50 290 17 346Z"/>
+<ellipse cx="630" cy="132.5" rx="28.5" ry="21.5" transform="rotate(23 630 132.5)"/>
+<ellipse cx="728" cy="322.5" rx="49" ry="37.5" transform="rotate(31 728 322.5)"/>
+<ellipse cx="621" cy="452" rx="72" ry="54.5" transform="rotate(32 621 452)"/>
+<ellipse cx="744" cy="530.5" rx="40.5" ry="30.5" transform="rotate(37.5 744 530.5)"/>
+</g>
+<g fill="#da1212">
+<path d="M37 541C27 515 25 468 46 443C68 420 110 413 150 414C260 424 400 486 497 546C522 563 531 590 521 612C511 633 486 645 461 636C370 586 240 516 152 495C105 482 65 486 50 500C42 508 38 522 37 541Z"/>
+<path d="M151 688C128 672 108 650 108 622C108 598 128 588 160 590C210 593 270 615 300 632C318 642 322 664 312 680C302 696 285 698 268 690C230 672 195 655 168 651C152 649 138 654 136 663C137 672 143 681 151 688Z"/>
+<ellipse cx="584" cy="675.5" rx="56.5" ry="43" transform="rotate(32 584 675.5)"/>
+<ellipse cx="375" cy="722.5" rx="47" ry="35.5" transform="rotate(30.5 375 722.5)"/>
+</g>
+</g>
+</svg>
