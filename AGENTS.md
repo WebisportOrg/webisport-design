@@ -1,6 +1,7 @@
 # webisport-design
 
-Le design system de Webisport : l'identité commune et ses déclinaisons pour les Supports de Webisport (applications Flutter des Clubs et apps sportives, tableau de bord et sites WordPress des Clubs, site public, contenus de `webisport-studio`). Le design system de Katalyx (`../../Katalyx/katalyx-design/`) sert de référence de méthode ; le Système de design de l'État (DSFR) et Material Design servent de références de rigueur.
+Le design system de Webisport : l'identité commune, le Thème de chaque Club et leur application aux Supports de Webisport (applications Flutter des Clubs et apps sportives, tableau de bord et sites WordPress des Clubs, site public, contenus de `webisport-studio`). Le design system de Katalyx (`../../Katalyx/katalyx-design/`) sert de référence de méthode ; le Système de design de l'État (DSFR) et Material Design servent de références de rigueur.
+Vocabulaire dans `GLOSSARY.md`.
 
 Le vocabulaire partagé de Webisport vit dans `../webisport-context/CONTEXT.md` ; le kit de marque actuel (logos, polices) dans `../webisport-studio/brand/`.
 
