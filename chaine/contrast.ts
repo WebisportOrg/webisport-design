@@ -1,6 +1,8 @@
 // Repris de Katalyx (`chaine/contraste.ts`, v0.2.1), sans changement de calcul.
 // Le contraste WCAG 2 entre deux couleurs de jetons (`#rrggbb` ou `rgba(r, g, b, a)`), un calque
-// translucide composé sur son fond.
+// translucide composé sur son fond : l'adaptateur des calques. La luminance et le rapport viennent
+// de la règle de dérivation (`packages/design/src/theme/contrast.ts`), calculés une seule fois.
+import { contrastRatio, relativeLuminance } from '../packages/design/src/theme/contrast.ts'
 
 export interface Rgba {
   r: number
@@ -36,14 +38,6 @@ export function composer(dessous: Rgba, dessus: Rgba): Rgba {
   return { r: m(dessous.r, dessus.r), g: m(dessous.g, dessus.g), b: m(dessous.b, dessus.b), a: 1 }
 }
 
-function luminance({ r, g, b }: Rgba): number {
-  const c = (v: number) => {
-    const s = v / 255
-    return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
-  }
-  return 0.2126 * c(r) + 0.7152 * c(g) + 0.0722 * c(b)
-}
-
 /** Le rapport de contraste WCAG 2 ; chaque couche translucide est composée sur la précédente. */
 export function contraste(avantPlan: string | string[], fond: string | string[]): number {
   const empiler = (couches: string | string[]) =>
@@ -52,9 +46,5 @@ export function contraste(avantPlan: string | string[], fond: string | string[])
       .reduce((dessous, dessus) => composer(dessous, dessus))
   const fondOpaque = empiler(fond)
   const devant = composer(fondOpaque, empiler(avantPlan))
-  const [l1, l2] = [luminance(devant), luminance(fondOpaque)].sort((a, b) => b - a) as [
-    number,
-    number,
-  ]
-  return (l1 + 0.05) / (l2 + 0.05)
+  return contrastRatio(relativeLuminance(devant), relativeLuminance(fondOpaque))
 }
