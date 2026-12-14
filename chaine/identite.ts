@@ -142,11 +142,13 @@ ${poses.join('\n')}
 
 /**
  * `packages/design/src/crest/socle.g.ts` : les valeurs du Socle que les gabarits de l'Écusson
- * lisent (récit 48) : la pastille claire de la Fiche Écusson, l'encre claire et la police des titres.
+ * lisent (récit 48) : la pastille claire de la Fiche Écusson, l'encre claire, la police des titres
+ * et celle du texte.
  */
 export function socleDesGabarits(source: Source): string {
-  const famille = source.appliquer({ gamme: 'outils', club: 'webisport' }).get('font.display')
-    ?.valeur as string[] | undefined
+  const jetons = source.appliquer({ gamme: 'outils', club: 'webisport' })
+  const famille = jetons.get('font.display')?.valeur as string[] | undefined
+  const texte = jetons.get('font.text')?.valeur as string[] | undefined
   return `// ${ENTETE}
 
 /** Les valeurs du Socle que les gabarits de l'Écusson lisent (Fiche Écusson). */
@@ -155,6 +157,7 @@ export const CREST_SOCLE = {
   ring: '${hexDe(source, 'color.neutral.200')}',
   inkLight: '${hexDe(source, 'color.ink.light')}',
   displayFont: '${(famille ?? []).join(', ')}',
+  textFont: '${(texte ?? []).join(', ')}',
 } as const
 `
 }

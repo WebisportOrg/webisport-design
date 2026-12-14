@@ -6,4 +6,5 @@ export const CREST_SOCLE = {
   ring: '#dde2e7',
   inkLight: '#ffffff',
   displayFont: 'Fjalla One, sans-serif',
+  textFont: 'DM Sans, sans-serif',
 } as const

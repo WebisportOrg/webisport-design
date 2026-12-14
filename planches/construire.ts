@@ -36,6 +36,7 @@ import {
   lightBadge,
   splashScreen,
   storeFeatureGraphic,
+  storeScreenshot,
 } from '../packages/design/src/crest/templates.ts'
 
 const DEPOT = join(import.meta.dirname, '..')
@@ -678,6 +679,14 @@ function plancheGabarits(c: Contexte): string {
       height: 460,
     }
     const theme = t.theme
+    // Une capture fictive de l'app, jamais celle d'un Club réel.
+    const capture = {
+      href: donnees(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1179 2556"><rect width="1179" height="2556" rx="96" fill="${c.css('color.neutral.50')}"/><rect width="1179" height="360" fill="${theme.chrome}"/><text x="589" y="1300" text-anchor="middle" font-family="sans-serif" font-size="72" fill="${c.css('color.neutral.600')}">Capture de l’app</text></svg>`,
+      ),
+      width: 1179,
+      height: 2556,
+    }
     const img = (svg: string, largeur: number, legende: string) =>
       `<figure style="margin:0"><img src="${donnees(svg)}" width="${largeur}" alt="" style="display:block;border:1px solid var(--ws-line)"><figcaption class="avert">${legende}</figcaption></figure>`
     return `<div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
@@ -685,13 +694,15 @@ ${img(appIcon({ crest, theme }), 96, 'Icône d’app, 1024 px')}
 <figure style="margin:0"><img src="${donnees(appIcon({ crest, theme }))}" width="96" alt="" style="display:block;border-radius:50%;clip-path:circle(50%)"><figcaption class="avert">Masque rond</figcaption></figure>
 ${img(splashScreen({ crest, theme, width: 1290, height: 2796 }), 70, 'Démarrage')}
 ${img(storeFeatureGraphic({ crest, theme, clubName: t.name }), 220, 'Fiche Google Play')}
+${img(storeScreenshot({ theme, screenshot: capture, caption: 'Les convocations du week-end', store: 'app-store', demo: true }), 90, 'Capture App Store')}
+${img(storeScreenshot({ theme, screenshot: capture, caption: 'Les convocations du week-end', store: 'google-play', demo: true }), 90, 'Capture Google Play')}
 <span style="background:var(--ws-chrome);padding:10px;border-radius:4px;line-height:0"><img src="${donnees(lightBadge({ crest, width: 40 }))}" alt=""></span>
 </div>`
   }
   return page(
     'Gabarits de l’Écusson',
     'outils',
-    `<p class="note">Récit 48 : <code>@webisport/design/crest-templates</code> rend, depuis l'Écusson et le Thème résolu d'un Club, l'icône d'app, l'écran de démarrage, le visuel de la fiche Google Play et la pastille claire. Ici avec l'Écusson fictif des Planches, sous chaque Thème de référence. L'Écusson y est posé tel quel, sur une pastille claire, dans la zone sûre des icônes adaptatives ; ces gabarits sont <strong>à valider</strong> (#21).</p>
+    `<p class="note">Récit 48 : <code>@webisport/design/crest-templates</code> rend, depuis l'Écusson et le Thème résolu d'un Club, l'icône d'app, l'écran de démarrage, le visuel de la fiche Google Play, les captures des fiches App Store et Google Play (ici avec une capture fictive et « Données de démonstration ») et la pastille claire. Les gabarits des stores se terminent par « Propulsé par Webisport ». Ici avec l'Écusson fictif des Planches, sous chaque Thème de référence. L'Écusson y est posé tel quel, sur une pastille claire, dans la zone sûre des icônes adaptatives ; ces gabarits sont <strong>à valider</strong> (#21).</p>
 ${parTheme(c, rendu)}`,
   )
 }

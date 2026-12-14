@@ -130,14 +130,23 @@ Ni l'Emblème ni Néo ne se posent sur un Support à l'identité d'un Club.
 
 ## Les gabarits de l'Écusson : `@webisport/design/crest-templates`
 
-Pour préparer une nouvelle version d'Application de Club depuis l'Écusson du Club et son Thème résolu, sans rien inventer (récit 48). Chaque fonction rend un SVG, à passer en PNG par l'outil de son choix ; l'Écusson y est posé tel quel, proportions gardées, sur une pastille claire.
+Pour préparer une nouvelle version d'Application de Club depuis l'Écusson du Club et son Thème résolu, sans rien inventer (récit 48). Chaque fonction rend un SVG, à passer en PNG par l'outil de son choix ; l'Écusson y est posé tel quel, proportions gardées, sur une pastille claire. Les gabarits des fiches des stores se terminent par « Propulsé par Webisport », loin de l'Écusson (ADR 0001, 0010).
 
 ```js
-import { appIcon, splashScreen, storeFeatureGraphic, lightBadge } from '@webisport/design/crest-templates'
+import {
+  appIcon,
+  splashScreen,
+  storeFeatureGraphic,
+  storeScreenshot,
+  lightBadge,
+} from '@webisport/design/crest-templates'
 
 const crest = { href: 'data:image/png;base64,…', width: 400, height: 460 }
 const icone = appIcon({ crest, theme }) // 1024 × 1024, au chrome, Écusson dans la zone sûre d'Android
 const demarrage = splashScreen({ crest, theme, width: 1290, height: 2796 })
 const fiche = storeFeatureGraphic({ crest, theme, clubName: 'US Exemple' }) // 1024 × 500, Google Play
+// Une capture des fiches : 1320 × 2868 (App Store) ou 1080 × 1920 (Google Play) ; `demo: true`
+// ajoute « Données de démonstration ».
+const capture = storeScreenshot({ theme, screenshot, caption: 'Les convocations du week-end', store: 'app-store' })
 const pastille = lightBadge({ crest, width: 40 }) // marge de 4 px jusqu'à 40 px, 8 au-delà
 ```
