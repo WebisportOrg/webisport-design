@@ -1,6 +1,6 @@
 # Inventaire des Outils
 
-La liste des Composants et des Modèles de la Gamme Outils, et leur priorité, écrite à la main : c'est sa source. Elle reprend la forme de l'ADR 0011 et les règles de l'[ADR 0012](../../adr/0012-inventaire-de-depart-des-gammes.md), décidées à la Question [Inventaire de départ des Gammes Outils et Publication](https://github.com/WebisportOrg/webisport-design/issues/13).
+La liste des Composants et des Modèles de la Gamme Outils, et leur priorité, écrite à la main : c'est sa source. Elle reprend la forme de l'ADR 0011 et les règles de l'[ADR 0012](https://github.com/WebisportOrg/webisport-design/blob/main/docs/adr/0012-inventaire-de-depart-des-gammes.md), décidées à la Question [Inventaire de départ des Gammes Outils et Publication](https://github.com/WebisportOrg/webisport-design/issues/13).
 
 ## Comment le lire
 
