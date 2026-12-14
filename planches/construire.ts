@@ -405,6 +405,10 @@ ${parTheme(
   )
 }
 
+/** L'anneau double de focus (ADR 0009, conseil du ticket #18), dessiné comme dans un Support. */
+const FOCUS =
+  'outline:var(--ws-focus-width) solid var(--ws-focus);outline-offset:var(--ws-focus-offset);box-shadow:0 0 0 var(--ws-focus-offset) var(--ws-focus-backing)'
+
 function plancheInteraction(c: Contexte): string {
   const fonds = (t: ThemeResolu) => [
     ['carte', c.css('color.neutral.0')],
@@ -415,7 +419,7 @@ function plancheInteraction(c: Contexte): string {
   return page(
     'Focus et désactivé',
     'outils',
-    `<p class="note">ADR 0009 : un anneau de focus de ${c.css('dimension.focus-width')}, décalé de ${c.css('dimension.focus-offset')}, dans un rôle fixe du Socle, jamais pris au Thème du Club, qui tient 3:1 sur chaque fond où il peut se poser. La source ne porte encore aucune couleur de focus ni de désactivé : ci-dessous, les fonds qu'elles devront tenir sous chaque Thème. Les cibles : ${c.css('dimension.target-touch')} dans les apps, ${c.css('dimension.target-pointer')} sur le web.</p>
+    `<p class="note">ADR 0009 : un anneau de focus de ${c.css('dimension.focus-width')}, décalé de ${c.css('dimension.focus-offset')}, dans un rôle fixe du Socle, jamais pris au Thème du Club : l'anneau <code>focus</code> et, dans le décalage, le contre-anneau <code>focus-backing</code> (conseil du ticket #18). Ci-dessous, les fonds où il se pose sous chaque Thème, un champ à sa bordure <code>field-border</code>, et des éléments focalisés sur la carte, le chrome et l'accent. Les cibles : ${c.css('dimension.target-touch')} dans les apps, ${c.css('dimension.target-pointer')} sur le web.</p>
 ${parTheme(
   c,
   (
@@ -428,7 +432,9 @@ ${parTheme(
         `<tr><td>${nom}</td><td><span class="pastille" style="background:${v}"></span></td><td class="hex">${v}</td><td class="num">${ratio(c.css('color.ink.light'), v ?? '')}</td><td class="num">${ratio(c.css('color.ink.dark'), v ?? '')}</td></tr>`,
     )
     .join('')}</tbody></table>
-<p style="display:flex;gap:12px;margin:12px 0 0;flex-wrap:wrap"><span style="background:var(--ws-chrome);color:var(--ws-on-chrome);padding:8px 14px;border-radius:4px" class="fj">Bouton plein</span><span class="fj" style="border:2px solid var(--ws-colored-text);color:var(--ws-colored-text);padding:6px 12px;border-radius:4px">Bouton à contour</span><span style="display:inline-flex;align-items:center;justify-content:center;width:${c.css('dimension.target-touch')};height:${c.css('dimension.target-touch')};outline:1px dashed var(--ws-line-strong)">${icone('croix', 24)}</span></p>`,
+<p style="display:flex;gap:12px;margin:12px 0 0;flex-wrap:wrap"><span style="background:var(--ws-chrome);color:var(--ws-on-chrome);padding:8px 14px;border-radius:4px" class="fj">Bouton plein</span><span class="fj" style="border:2px solid var(--ws-colored-text);color:var(--ws-colored-text);padding:6px 12px;border-radius:4px">Bouton à contour</span><span style="display:inline-flex;align-items:center;justify-content:center;width:${c.css('dimension.target-touch')};height:${c.css('dimension.target-touch')};outline:1px dashed var(--ws-line-strong)">${icone('croix', 24)}</span></p>
+<p style="display:flex;gap:16px;margin:16px 0 0;flex-wrap:wrap;align-items:center"><input aria-label="Nom" value="Dupont" style="font:inherit;padding:8px;border:1px solid var(--ws-field-border);border-radius:var(--ws-radius-control);background:var(--ws-surface);width:110px"><span class="fj" style="${FOCUS};border:2px solid var(--ws-colored-text);color:var(--ws-colored-text);padding:6px 12px;border-radius:4px">Sur la carte</span></p>
+<p style="display:flex;gap:16px;margin:12px 0 0;padding:12px;background:var(--ws-chrome);border-radius:8px;flex-wrap:wrap"><span class="fj" style="${FOCUS};color:var(--ws-on-chrome);padding:6px 12px">Sur le chrome</span><span class="fj" style="${FOCUS};background:var(--ws-accent);color:var(--ws-on-accent);padding:6px 12px;border-radius:4px">Onglet d'accent</span></p>`,
 )}`,
   )
 }

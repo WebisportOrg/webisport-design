@@ -45,7 +45,7 @@ Elle ne fixe pas : les textes de chaque Composant, dans sa Fiche, ni le catalogu
 
 ### Mots creux
 
-Une liste fermée, cherchée en minuscules et en mot entier. Graine reprise de la Fiche Rédaction de Katalyx, sans `propulser` (Webisport signe « Propulsé par Webisport »), à arbitrer par le conseil.
+Une liste fermée, cherchée en minuscules et en mot entier, l'apostrophe droite ou typographique. Graine reprise de la Fiche Rédaction de Katalyx, sans `propulser` (Webisport signe « Propulsé par Webisport ») ni `veuillez` (une règle Reflex des Outils), retenue par le conseil du ticket #18. Les ajouts restent **à arbitrer** (#21) : `incontournable` et `en un clic` (Opus) ; `découvre`, `révolutionnaires`, `boostez`, `tout-en-un`, `clé en main`, `en un clic`, `à portée de main`, `dans un contexte de`, `il est essentiel de noter`, `plongeons`, `en conclusion` (Gemini Neon) ; aucun (GPT 6.1 Sol).
 
 | Expression | Famille | Source |
 |---|---|---|

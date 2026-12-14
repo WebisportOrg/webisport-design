@@ -15,7 +15,7 @@ La Typographie fixe les familles, les graisses, les tailles et les interlignes d
 - DM Sans n'a pas l'espace fine insécable U+202F : les formats de nombre du Socle la remplacent par U+00A0 (récit 36).
 - Les polices viennent du paquet (`@webisport/design/polices/`, TTF embarqués dans `webisport_design`), jamais de Google Fonts.
 
-Elle ne fixe pas : l'interlettrage des capitales, toujours nul ([Signatures](signatures.md)), ni la composition de chaque Composant. Les tailles des Outils sont celles de l'ADR 0005 ; les interlignes des Outils et toute l'échelle de la Publication sont des **propositions** des prototypes, marquées « à arbitrer ».
+Elle ne fixe pas : l'interlettrage des capitales, toujours nul ([Signatures](signatures.md)), ni la composition de chaque Composant. Les tailles des Outils sont celles de l'ADR 0005 ; les interlignes des Outils et l'échelle du Site public, relevés dans les prototypes, ont été tranchés par le conseil d'agents du ticket #18, sauf le corps et le titre de section du Site public et les échelles de la vidéo, de l'A4 et de la diapositive, qui restent **à arbitrer** par Victor (#21).
 
 ## Règles
 
@@ -76,20 +76,28 @@ Les tailles sont celles de l'ADR 0005. Dans le tableau de bord, le corps fait au
 
 ### L'échelle de la Publication
 
-La source ne porte encore que l'échelle du Site public, relevée dans P. La spec #15 en demande une par rendu : vidéo 1080p, A4, diapositive, Site public. Les maquettes de P (640 × 360 pour la vidéo et la diapositive, soit 1080p au tiers) donnent des pistes, sans relevé pour l'A4.
+La source ne porte encore que l'échelle du Site public, relevée dans P. Sous 600 px de large, le titre du bloc en Affiche passe à 44 px (`dimension.font-size-display-44`), le titre de page à 30 px. Deux valeurs restent **à arbitrer** : le corps (15 px de P, gardé par GPT 6.1 Sol ; 16 px et 24 px d'interligne, comme les Outils, pour Opus et Gemini Neon) et le titre de section (26 px, que Gemini Neon retire parce que 30, 26 et 22 px se distinguent mal).
 
 <!-- jetons:debut typographie-publication -->
 | Jeton | Valeur | Emploi | Provenance |
 |---|---|---|---|
 | `dimension.font-size-publication-76` | 76 px | titre du bloc en Affiche (Site public) | P:l.284 |
 | `dimension.font-size-publication-52` | 52 px | titre de page | P:l.262 |
-| `dimension.font-size-publication-26` | 26 px | titre de section du Site | P:l.238 |
+| `dimension.font-size-publication-26` | 26 px | titre de section du Site (à arbitrer) | P:l.238 |
 | `dimension.font-size-publication-18` | 18 px | chapeau | P:l.267 |
-| `dimension.font-size-publication-15` | 15 px | corps de page | P:l.62 |
-| `dimension.line-height-22-5` | 22,5 px | corps de page (15 px, interligne 1,5) | P:l.62 |
+| `dimension.font-size-publication-15` | 15 px | corps de page (à arbitrer) | P:l.62 |
+| `dimension.line-height-22-5` | 22,5 px | corps de page, 15 px à l'interligne 1,5 (à arbitrer) | P:l.62 |
 <!-- jetons:fin -->
 
-Pistes relevées dans P pour les autres rendus, en pixels de maquette au tiers du 1080p : carton de titre 52 (Programme) ou 78 (Affiche), surtitre 18, nom de vignette 24 et rôle 16, chiffre clé 96 à 120, carton de fin 34 et 15, mention 12 (P:l.455-469) ; diapositive : titre 30, liste 16 à l'interligne 1,7, numéro 11 (P:l.475).
+### Vidéo 1080p, A4, diapositive : à arbitrer
+
+La spec #15 demande une échelle par rendu. Les maquettes de P (640 × 360, soit le 1080p au tiers) donnent des pistes (P:l.455-475), aucune pour l'A4. Les trois membres du conseil ont proposé des échelles différentes ; Victor tranche (#21). Aucune n'entre dans la source en attendant.
+
+| Rendu | Opus 5.5 | GPT 6.1 Sol | Gemini Neon |
+|---|---|---|---|
+| vidéo 1080p | carton 144 (Affiche) ou 120 (Programme), surtitre 48, chiffre clé 288, nom de vignette 72 et rôle 48, sous-titres 48, mention 36 | carton 192 (Affiche), 156 (Programme) ou 120 (Journal), chiffre clé 288, nom 72, rôle et sous-titres 48, surtitre 54, mention 36 | Affiche 144, carton 96, chiffre clé 192, nom 56, surtitre et rôle 40, sous-titres 44, mention 28 |
+| A4 | titre 28 pt, section 18 pt, corps 10,5 / 15 pt, légende 8,5 pt | titre 28 pt, section 18 pt, sous-section 14 pt, corps 11 / 16 pt, tableau 10 pt, légende 9 pt | en px à 96 dpi : couverture 48, titre 30, 22, 17, chapeau 16, corps 13, tableau 12, légende 11 |
+| diapositive | 1920 × 1080 : titre 72, sous-titre 40, corps 32, note 24 | 1920 × 1080 : titre 90, section 66, chiffre clé 192, corps 48, légende 36 | 1280 × 720 : section 76, titre 52, chapeau 28, corps 24, tableau 20, numéro 16 |
 
 ## Accessibilité
 

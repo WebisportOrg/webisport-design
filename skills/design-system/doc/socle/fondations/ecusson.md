@@ -15,7 +15,7 @@ L'Écusson est le logotype d'un Club, sa propriété : le design system dit seul
 - Un nouvel Écusson s'applique tout de suite sur le web, mais demande une nouvelle version de l'Application de Club : l'icône, l'écran de démarrage et les fiches des stores restent figés au build.
 - Sur un Support d'un Club, ni l'Emblème ni Néo ne l'accompagnent, et « Propulsé par Webisport » ne se pose jamais à côté de lui.
 
-Elle ne fixe pas : le dessin de l'Écusson, ni les gabarits de l'icône d'app, de l'écran de démarrage et des fiches des stores (récit 48, ticket des tracés). Les valeurs n'ont pas encore de jeton : ce sont des **propositions** relevées dans les prototypes, à arbitrer.
+Elle ne fixe pas : le dessin de l'Écusson, ni les gabarits de l'icône d'app, de l'écran de démarrage et des fiches des stores (récit 48, ticket des tracés). Ses valeurs n'ont pas de jeton ; le conseil d'agents du ticket #18 a tranché la taille minimale et la zone de protection, et la pastille reste **à arbitrer** (#21).
 
 ## Règles
 
@@ -29,16 +29,24 @@ Elle ne fixe pas : le dessin de l'Écusson, ni les gabarits de l'icône d'app, d
 
 ## Échelle ou valeurs
 
-Relevés des prototypes, à arbitrer par le conseil. L'Écusson fictif des Planches (un bouclier de rapport 1,15) sert à les juger.
+L'Écusson fictif des Planches (un bouclier de rapport 1,15) sert à les juger.
 
-| Valeur | Proposition | Provenance | Autre option |
-|---|---|---|---|
-| taille minimale à l'écran | 24 px de large (barre latérale repliée, liste) | aligné sur l'Emblème, ADR 0010 | 28 px, la taille d'un écusson d'équipe dans une liste (O:l.252-340) |
-| zone de protection | un quart de sa largeur, libre de texte et de trait | aligné sur l'Emblème, ADR 0010 | — |
-| Écusson à cheval sur le contenu (app) | 56 px, dont la moitié sur le chrome | O:l.291 | — |
-| Écusson de la barre latérale | 38 px | O:l.360 | — |
-| Écusson de l'en-tête des E-mails | 50 px | P:l.428 | — |
-| pastille claire | fond `color.neutral.0`, rayon plein, marge de 6 px, anneau de 1 px au filet décoratif | P:l.176 | fond `color.ink.light` |
+| Valeur | Décision | Provenance |
+|---|---|---|
+| taille minimale à l'écran | 24 px de large (barre latérale repliée, liste) ; 28 px dans une ligne de match | ADR 0010, aligné sur l'Emblème ; conseil #18 |
+| zone de protection | un quart de sa largeur, au moins 4 px, libre de texte, de trait et de bandes | ADR 0010, aligné sur l'Emblème ; conseil #18 |
+| Écusson à cheval sur le contenu (app) | 56 px, dont la moitié sur le chrome | O:l.291 |
+| Écusson de la barre latérale | 38 px | O:l.360 |
+| Écusson de l'en-tête des E-mails | 50 px | P:l.428 |
+
+**La pastille claire, à arbitrer.** Le conseil s'accorde sur un rayon plein et un anneau de 1 px en `color.neutral.200` ; le fond et la marge divisent :
+
+| Option | Fond | Marge |
+|---|---|---|
+| Opus 5.5 | `color.neutral.0` | 4 px jusqu'à 40 px d'Écusson, 8 px au-delà |
+| GPT 6.1 Sol | `color.neutral.0` | le plus grand de 6 px et d'un quart de la largeur (la zone de protection) |
+| Gemini Neon | `color.ink.light`, cercle parfait | 8 px, 4 px sous 36 px ; anneau seulement sur fond clair |
+| **Provisoire** | `color.neutral.0` | 4 px jusqu'à 40 px, 8 px au-delà |
 
 ## Accessibilité
 

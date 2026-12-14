@@ -18,7 +18,7 @@ Les Signatures sont cinq traits de structure, tirés des écrans de match, qui f
 
 Les Composants Bandes, Boîte de chiffres et Enveloppe de chaque Gamme se réfèrent à cette Fiche ; ils n'en redéfinissent pas la géométrie. Changer une Signature demande un nouvel ADR, ou un amendement de l'ADR 0001. L'Emblème et Néo ne sont pas des Signatures. Les E-mails du club, sans police web, n'ont pas la Signature 1 : la sobriété du gabarit et la mention de Webisport y portent la reconnaissance.
 
-Les géométries que les ADR ne chiffrent pas sont des **propositions** relevées dans les prototypes (O pour `proto/direction-outils` au commit `2f78a3e`, P pour `proto/direction-publication` au commit `eef04fe`), marquées « à arbitrer ».
+Les géométries que les ADR ne chiffrent pas ont été relevées dans les prototypes (O pour `proto/direction-outils` au commit `2f78a3e`, P pour `proto/direction-publication` au commit `eef04fe`), puis tranchées par le conseil d'agents du ticket #18 ; seul le côté du coin du contenu reste **à arbitrer** (#21).
 
 ## Règles
 
@@ -61,35 +61,37 @@ Le chrome est l'aplat du rôle `chrome` du Thème : en-tête et navigation basse
 | `dimension.radius-24` | 24 px | le coin du contenu clair sur le chrome | ADR 0005 |
 <!-- jetons:fin -->
 
-La languette de journée n'a pas encore de jeton. Relevés de O, à arbitrer :
+La languette de journée n'a pas de jeton propre ; ses valeurs viennent des échelles du Socle :
 
-| Partie | Proposition | Provenance |
+| Partie | Valeur | Provenance |
 |---|---|---|
-| filet sous la languette | 4 px de chrome (2 px en variante dense) | O:l.316-317 |
-| languette | Fjalla One 14 px, marges 5 et 16 px, coins supérieurs de 8 px | O:l.316-317 |
-| coin du contenu | à droite dans l'app (O:l.291), à gauche sur le Site public (P:l.265) | O:l.291, P:l.265 |
+| filet sous la languette | 4 px de chrome, 2 px dans le tableau de bord dense | O:l.316-317 ; conseil #18 |
+| languette | Fjalla One 13 px (l'échelle de l'ADR 0005 n'a pas de 14), marges 4 et 16 px, coins supérieurs de 8 px | O:l.316-317 ; conseil #18 |
+| coin du contenu, **à arbitrer** | provisoire : à droite partout, à l'opposé de l'Écusson posé à gauche (Opus, Gemini Neon) ; autre option : à droite dans l'app, à gauche sur le Site public, comme les prototypes (GPT 6.1 Sol) | O:l.291, P:l.265 |
 
 ### 4. Bandes diagonales et trait oblique
 
 Des traits obliques à bouts ronds, chacun suivi d'un point, aux couleurs du Thème : l'accent, et une teinte de l'encre mêlée au chrome dans le chrome ; l'accent et `on-chrome` dans le bloc en Affiche. Le prototype trace le groupe ainsi (O:l.226-235, identique en P) : pour la bande `i` de `n`, `y = h × (0,12 + 0,74 × i / (n − 1))`, `x1 = w × (0,04 + 0,10 × (i mod 2))`, `x2 = w × (0,58 + 0,06 × (2i mod 3))`, le trait va de `(x1, y)` à `(x2, y + (x2 − x1) × pente)`, et un point de rayon 0,55 fois l'épaisseur le suit.
 
 <!-- jetons:debut signatures-bandes -->
-| Jeton | Valeur | Emploi | Provenance | Autre option |
-|---|---|---|---|---|
-| `number.band-slope` | 0,3 | pente des bandes (environ 16,7°) | O:l.226-235, P:l.178-187 | la pente du trait oblique (24°, soit 0,445) |
-| `number.band-marker-skew` | -24 | inclinaison du trait oblique devant un titre, en degrés | O:l.236, P:l.76 | l'angle des bandes (−16,7°) |
-| `dimension.band-marker-width` | 16 px | largeur du trait oblique | O:l.236 | 18 px (P:l.76) |
-| `dimension.band-marker-height` | 6 px | hauteur du trait oblique | O:l.236 | 7 px (P:l.76) |
+| Jeton | Valeur | Emploi | Provenance |
+|---|---|---|---|
+| `number.band-slope` | 0,3 | pente des bandes (environ 16,7°) | O:l.226-235, P:l.178-187 ; conseil #18 |
+| `number.band-marker-skew` | -24 | inclinaison du trait oblique devant un titre, en degrés | O:l.236, P:l.76 ; conseil #18 |
+| `dimension.band-marker-width` | 16 px | largeur du trait oblique, dans les deux Gammes | O:l.236 ; conseil #18 |
+| `dimension.band-marker-height` | 6 px | hauteur du trait oblique | O:l.236 ; conseil #18 |
 <!-- jetons:fin -->
 
-Le « petit groupe » et les grandes bandes n'ont pas encore de jeton. Relevés, à arbitrer :
+La pente des bandes et l'inclinaison du trait oblique sont deux grandeurs différentes : la pente d'une longue ligne, et le cisaillement des bouts d'un trait court, qu'un angle plus franc rend lisible à 6 px de haut. Le conseil les a gardées toutes deux.
 
-| Emploi | Proposition | Provenance |
+Le petit groupe et les grandes bandes n'ont pas de jeton propre :
+
+| Emploi | Valeur | Provenance |
 |---|---|---|
-| petit groupe dans le chrome de l'app | 3 bandes, épaisseur 8, cadre 96 × 70 | O:l.279 |
-| petit groupe de la barre latérale | 3 bandes, épaisseur 10, cadre 200 × 90 | O:l.364 |
-| état vide | 3 bandes, épaisseur 8, au chrome et à l'accent | O:l.337 |
-| bloc en Affiche du Site public | 5 bandes, épaisseur 46, cadre 720 × 520 ; 300 × 220 sous 600 px de large | P:l.281, P:l.96 |
+| petit groupe dans le chrome de l'app | 3 bandes, épaisseur 8, cadre 96 × 70 | O:l.279 ; conseil #18 |
+| petit groupe de la barre latérale | 3 bandes, épaisseur 10, cadre 200 × 90 | O:l.364 ; conseil #18 |
+| état vide | 3 bandes, épaisseur 8, cadre 120 × 56, au chrome et à l'accent | O:l.337 ; conseil #18 |
+| bloc en Affiche | 5 bandes, épaisseur 46, cadre 720 × 520 ; sous 600 px de large, réduction uniforme à 300 × 220 et 20 px, dans le coin opposé au titre, jamais dessous | P:l.281, P:l.96 ; conseil #18 |
 
 ### 5. Tics interdits
 

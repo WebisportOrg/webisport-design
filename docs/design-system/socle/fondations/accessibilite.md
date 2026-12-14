@@ -14,7 +14,9 @@ resume: Le Floor WCAG 2.2 AA de tous les Supports, E-mails compris, la grille RG
 - Chaque Fiche porte un onglet Accessibilité : les critères RGAA concernés, puis les contrastes mesurés par état.
 - Un Composant interactif ne passe Prête qu'après un passage au lecteur d'écran (VoiceOver ou TalkBack, NVDA), par Victor.
 
-Elle ne fixe pas : la couleur du focus (une valeur de [Couleur](couleur.md), à proposer par le conseil), ni le détail de chaque Composant, dans sa Fiche.
+Le focus est un **anneau double**, fixe, tranché par le conseil du ticket #18 : l'anneau `color.focus` (`#15191e`) de 2 px, décalé de 2 px, et dans le décalage le contre-anneau `color.focus-backing` (`#ffffff`) de 2 px. À eux deux, ils tiennent au moins 4,20:1 sur n'importe quelle couleur, chrome ou accent de tout Thème compris ; aucune couleur unique n'y parvient. Sur le web : `outline: 2px solid var(--ws-focus); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ws-focus-backing);`.
+
+Elle ne fixe pas le détail de chaque Composant, dans sa Fiche.
 
 ## Règles
 
