@@ -1,8 +1,8 @@
 # Le paquet Dart du design system (ADR 0007), tiré par git au tag vX.Y.Z. Sa version suit celle du
 # paquet npm : `pnpm release` les aligne. Les constantes de `lib/src/*.g.dart` sont générées par
-# `pnpm design:tokens` ; le `ThemeData` (ticket #17) sera écrit à la main. Aucun widget.
+# `pnpm design:tokens` ; le `ThemeData` est écrit à la main. Aucun widget.
 name: webisport_design
-description: Le design system Webisport pour Flutter, constantes générées et formats de nombre.
+description: Le design system Webisport pour Flutter, constantes générées, ThemeData et formats de nombre.
 version: 0.0.0
 publish_to: none
 
