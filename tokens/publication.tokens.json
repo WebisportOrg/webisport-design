@@ -1,0 +1,588 @@
+{
+  "background": {
+    "$type": "color",
+    "$value": "{color.neutral.100}",
+    "$description": "Le fond de l’écran, sous le contenu.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Fond du contenu clair, sous les Cartes et les listes.",
+        "avoid": "Un fond de Carte ou de champ : employer surface.",
+        "contrast": []
+      }
+    }
+  },
+  "surface": {
+    "$type": "color",
+    "$value": "{color.neutral.0}",
+    "$description": "Le fond d’une Carte, d’un panneau, d’une table.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Cartes, panneaux, tables, champs.",
+        "avoid": "Le fond de l’écran entier.",
+        "contrast": []
+      }
+    }
+  },
+  "text": {
+    "$type": "color",
+    "$value": "{color.ink.dark}",
+    "$description": "Le texte courant, sur fond clair.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Corps, titres, libellés sur background et surface.",
+        "avoid": "Sur le chrome ou un aplat d’accent : employer on-chrome ou on-accent.",
+        "contrast": [
+          {
+            "on": "background",
+            "min": 4.5
+          },
+          {
+            "on": "surface",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "text-muted": {
+    "$type": "color",
+    "$value": "{color.neutral.600}",
+    "$description": "Le texte secondaire.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Légendes, métadonnées, en-têtes de table.",
+        "avoid": "Un texte qui porte une information décisive.",
+        "contrast": [
+          {
+            "on": "background",
+            "min": 4.5
+          },
+          {
+            "on": "surface",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "line": {
+    "$type": "color",
+    "$value": "{color.neutral.200}",
+    "$description": "Le filet décoratif, séparateur.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Séparateurs, lignes de table.",
+        "avoid": "La seule limite d’un champ ou d’un bouton (1,28:1).",
+        "contrast": []
+      }
+    }
+  },
+  "line-strong": {
+    "$type": "color",
+    "$value": "{color.neutral.300}",
+    "$description": "Le filet appuyé.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Bordure de champ et de bouton à contour, filet sous l’en-tête de table.",
+        "avoid": "Seule limite d’un champ tant que #18 n’a pas tranché le constat 3 de socle/README.md (1,77:1).",
+        "contrast": []
+      }
+    }
+  },
+  "shadow-color": {
+    "$type": "color",
+    "$value": "{color.neutral.400}",
+    "$description": "La couleur de l’ombre dure.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Ombre dure des Boîtes de chiffres.",
+        "avoid": "Un texte ou un filet.",
+        "contrast": []
+      }
+    }
+  },
+  "success": {
+    "$type": "color",
+    "$value": "{color.success}",
+    "$description": "L’état réussi d’une chose.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Statut et Avis de succès, avec un libellé et une icône.",
+        "avoid": "Un texte de marque ; la couleur seule pour porter le sens.",
+        "contrast": [
+          {
+            "on": "background",
+            "min": 4.5
+          },
+          {
+            "on": "surface",
+            "min": 4.5
+          },
+          {
+            "on": "success-tint",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "success-tint": {
+    "$type": "color",
+    "$value": "{color.success-tint}",
+    "$description": "Le lavis du succès.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Fond d’un Statut ou d’un Avis de succès.",
+        "avoid": "Un fond de page.",
+        "contrast": []
+      }
+    }
+  },
+  "warning": {
+    "$type": "color",
+    "$value": "{color.warning}",
+    "$description": "L’état en attente ou à surveiller.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Statut et Avis d’avertissement, avec un libellé et une icône.",
+        "avoid": "La couleur seule pour porter le sens.",
+        "contrast": [
+          {
+            "on": "background",
+            "min": 4.5
+          },
+          {
+            "on": "surface",
+            "min": 4.5
+          },
+          {
+            "on": "warning-tint",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "warning-tint": {
+    "$type": "color",
+    "$value": "{color.warning-tint}",
+    "$description": "Le lavis de l’avertissement.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Fond d’un Statut ou d’un Avis d’avertissement.",
+        "avoid": "Un fond de page.",
+        "contrast": []
+      }
+    }
+  },
+  "error": {
+    "$type": "color",
+    "$value": "{color.error}",
+    "$description": "L’erreur, distincte du rouge d’accent (ADR 0002).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Message d’erreur, Statut d’échec, toujours avec une icône et un texte (ADR 0009).",
+        "avoid": "L’accent d’un Club ou de Webisport ; la couleur seule.",
+        "contrast": [
+          {
+            "on": "background",
+            "min": 4.5
+          },
+          {
+            "on": "surface",
+            "min": 4.5
+          },
+          {
+            "on": "error-tint",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "error-tint": {
+    "$type": "color",
+    "$value": "{color.error-tint}",
+    "$description": "Le lavis de l’erreur.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Fond d’un Statut ou d’un Avis d’erreur.",
+        "avoid": "Un fond de page.",
+        "contrast": []
+      }
+    }
+  },
+  "font-display": {
+    "$type": "fontFamily",
+    "$value": "{font.display}",
+    "$description": "Fjalla One, en capitales par le style (Signature 1).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Titres, noms, chiffres alignés avec tnum.",
+        "avoid": "Un texte courant ; des capitales écrites dans la source."
+      }
+    }
+  },
+  "font-text": {
+    "$type": "fontFamily",
+    "$value": "{font.text}",
+    "$description": "DM Sans, la police du texte.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Corps, libellés, champs.",
+        "avoid": "Des chiffres qui s’alignent : employer font-display avec tnum."
+      }
+    }
+  },
+  "font-weight-regular": {
+    "$type": "fontWeight",
+    "$value": "{font-weight.regular}",
+    "$description": "La graisse courante.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Texte courant, Fjalla One.",
+        "avoid": "Une mise en avant."
+      }
+    }
+  },
+  "font-weight-semibold": {
+    "$type": "fontWeight",
+    "$value": "{font-weight.semibold}",
+    "$description": "La graisse appuyée de DM Sans.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Libellé de Statut, lien.",
+        "avoid": "Fjalla One, qui n’a qu’une graisse."
+      }
+    }
+  },
+  "font-weight-bold": {
+    "$type": "fontWeight",
+    "$value": "{font-weight.bold}",
+    "$description": "La graisse grasse de DM Sans.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Mise en avant rare dans un texte.",
+        "avoid": "Un titre : employer font-display."
+      }
+    }
+  },
+  "font-size-display": {
+    "$type": "dimension",
+    "$value": "{dimension.font-size-publication-76}",
+    "$description": "Fjalla One 76 px, le titre d’Affiche du Site public.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Le titre du seul bloc en Affiche d’une page.",
+        "avoid": "Plus d’un par page (ADR 0010).",
+        "unit": "rem"
+      }
+    }
+  },
+  "font-size-title-1": {
+    "$type": "dimension",
+    "$value": "{dimension.font-size-publication-52}",
+    "$description": "Fjalla One 52 px, le titre d’une page du Site public.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Titre de page.",
+        "avoid": "Un titre de section.",
+        "unit": "rem"
+      }
+    }
+  },
+  "font-size-title-2": {
+    "$type": "dimension",
+    "$value": "{dimension.font-size-display-30}",
+    "$description": "Fjalla One 30 px, titre de section.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Titre de section précédé du trait oblique.",
+        "avoid": "Un titre de page.",
+        "unit": "rem"
+      }
+    }
+  },
+  "font-size-title-3": {
+    "$type": "dimension",
+    "$value": "{dimension.font-size-publication-26}",
+    "$description": "Fjalla One 26 px.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Titre de section du Site public.",
+        "avoid": "Un corps de texte.",
+        "unit": "rem"
+      }
+    }
+  },
+  "font-size-title-4": {
+    "$type": "dimension",
+    "$value": "{dimension.font-size-display-22}",
+    "$description": "Fjalla One 22 px.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Titre d’actualité, de section du Journal.",
+        "avoid": "Un corps de texte.",
+        "unit": "rem"
+      }
+    }
+  },
+  "font-size-body": {
+    "$type": "dimension",
+    "$value": "{dimension.font-size-publication-15}",
+    "$description": "DM Sans 15 px, le corps de page du Site public.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Corps de page.",
+        "avoid": "Un titre.",
+        "unit": "rem"
+      }
+    }
+  },
+  "font-size-caption": {
+    "$type": "dimension",
+    "$value": "{dimension.font-size-text-12}",
+    "$description": "DM Sans 12 px.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Légendes, « Propulsé par Webisport ».",
+        "avoid": "Un corps de texte.",
+        "unit": "rem"
+      }
+    }
+  },
+  "line-height-body": {
+    "$type": "dimension",
+    "$value": "{dimension.line-height-22-5}",
+    "$description": "Interligne de font-size-body (1,5).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Interligne de la taille du même nom.",
+        "avoid": "Une autre taille.",
+        "unit": "rem"
+      }
+    }
+  },
+  "space-2": {
+    "$type": "dimension",
+    "$value": "{dimension.space-2}",
+    "$description": "L’espacement de 2 px, sur la base de 4 (ADR 0005).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Marges, retraits, écarts.",
+        "avoid": "Une valeur hors de l’échelle."
+      }
+    }
+  },
+  "space-4": {
+    "$type": "dimension",
+    "$value": "{dimension.space-4}",
+    "$description": "L’espacement de 4 px, sur la base de 4 (ADR 0005).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Marges, retraits, écarts.",
+        "avoid": "Une valeur hors de l’échelle."
+      }
+    }
+  },
+  "space-8": {
+    "$type": "dimension",
+    "$value": "{dimension.space-8}",
+    "$description": "L’espacement de 8 px, sur la base de 4 (ADR 0005).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Marges, retraits, écarts.",
+        "avoid": "Une valeur hors de l’échelle."
+      }
+    }
+  },
+  "space-12": {
+    "$type": "dimension",
+    "$value": "{dimension.space-12}",
+    "$description": "L’espacement de 12 px, sur la base de 4 (ADR 0005).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Marges, retraits, écarts.",
+        "avoid": "Une valeur hors de l’échelle."
+      }
+    }
+  },
+  "space-16": {
+    "$type": "dimension",
+    "$value": "{dimension.space-16}",
+    "$description": "L’espacement de 16 px, sur la base de 4 (ADR 0005).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Marges, retraits, écarts.",
+        "avoid": "Une valeur hors de l’échelle."
+      }
+    }
+  },
+  "space-24": {
+    "$type": "dimension",
+    "$value": "{dimension.space-24}",
+    "$description": "L’espacement de 24 px, sur la base de 4 (ADR 0005).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Marges, retraits, écarts.",
+        "avoid": "Une valeur hors de l’échelle."
+      }
+    }
+  },
+  "space-32": {
+    "$type": "dimension",
+    "$value": "{dimension.space-32}",
+    "$description": "L’espacement de 32 px, sur la base de 4 (ADR 0005).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Marges, retraits, écarts.",
+        "avoid": "Une valeur hors de l’échelle."
+      }
+    }
+  },
+  "space-48": {
+    "$type": "dimension",
+    "$value": "{dimension.space-48}",
+    "$description": "L’espacement de 48 px, sur la base de 4 (ADR 0005).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Marges, retraits, écarts.",
+        "avoid": "Une valeur hors de l’échelle."
+      }
+    }
+  },
+  "radius-control": {
+    "$type": "dimension",
+    "$value": "{dimension.radius-4}",
+    "$description": "Le rayon des contrôles.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Champs, pastilles, Boîtes de chiffres, boutons.",
+        "avoid": "Une Carte : employer radius-card."
+      }
+    }
+  },
+  "radius-card": {
+    "$type": "dimension",
+    "$value": "{dimension.radius-8}",
+    "$description": "Le rayon des Cartes et panneaux.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Cartes, panneaux.",
+        "avoid": "Un bouton ou un champ."
+      }
+    }
+  },
+  "radius-corner": {
+    "$type": "dimension",
+    "$value": "{dimension.radius-24}",
+    "$description": "Le coin du contenu sur le chrome (Signature 3).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Le coin du contenu clair posé sur le chrome.",
+        "avoid": "Une Carte."
+      }
+    }
+  },
+  "radius-full": {
+    "$type": "dimension",
+    "$value": "{dimension.radius-full}",
+    "$description": "Le rayon plein.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Pilules, Portraits.",
+        "avoid": "Un bouton rectangulaire."
+      }
+    }
+  },
+  "shadow-hard": {
+    "$type": "shadow",
+    "$value": "{shadow.hard}",
+    "$description": "L’ombre dure décalée de 2/3, sans flou (Signature 2).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Les Boîtes de chiffres seulement.",
+        "avoid": "Une Carte, une Fenêtre ; toute ombre floue."
+      }
+    }
+  },
+  "focus-width": {
+    "$type": "dimension",
+    "$value": "{dimension.focus-width}",
+    "$description": "L’épaisseur de l’anneau de focus (ADR 0009).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "L’anneau de focus de tout élément interactif.",
+        "avoid": "outline: none sans remplacement."
+      }
+    }
+  },
+  "focus-offset": {
+    "$type": "dimension",
+    "$value": "{dimension.focus-offset}",
+    "$description": "Le décalage de l’anneau de focus (ADR 0009).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "L’anneau de focus de tout élément interactif.",
+        "avoid": "Un anneau collé à l’élément."
+      }
+    }
+  },
+  "duration-fast": {
+    "$type": "duration",
+    "$value": "{duration.fast}",
+    "$description": "Une transition brève.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Survol, appui.",
+        "avoid": "Une apparition en fondu à l’entrée dans l’écran."
+      }
+    }
+  },
+  "duration-medium": {
+    "$type": "duration",
+    "$value": "{duration.medium}",
+    "$description": "Une transition moyenne.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Ouverture d’une Fenêtre, d’un Menu.",
+        "avoid": "Une boucle.",
+        "reducedMotion": true
+      }
+    }
+  },
+  "duration-slow": {
+    "$type": "duration",
+    "$value": "{duration.slow}",
+    "$description": "Une transition longue.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Déplacement d’un panneau.",
+        "avoid": "Une boucle.",
+        "reducedMotion": true
+      }
+    }
+  },
+  "easing-enter": {
+    "$type": "cubicBezier",
+    "$value": "{easing.enter}",
+    "$description": "La courbe d’une entrée.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Ce qui apparaît.",
+        "avoid": "Ce qui sort."
+      }
+    }
+  },
+  "easing-exit": {
+    "$type": "cubicBezier",
+    "$value": "{easing.exit}",
+    "$description": "La courbe d’une sortie.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Ce qui disparaît.",
+        "avoid": "Ce qui entre."
+      }
+    }
+  }
+}

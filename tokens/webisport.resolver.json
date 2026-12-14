@@ -1,0 +1,57 @@
+{
+  "name": "Webisport",
+  "version": "2025.10",
+  "description": "La source unique des jetons du design system Webisport (ADR 0006) : le Socle, puis la Gamme, puis le Thème de Club. Le modifier club ne porte que l’identité Webisport : les valeurs d’un Club réel n’entrent jamais dans le dépôt (ADR 0004).",
+  "sets": {
+    "socle": {
+      "sources": [
+        {
+          "$ref": "./socle.tokens.json"
+        },
+        {
+          "$ref": "./decor.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "gamme": {
+      "description": "La Gamme : Outils ou Publication (ADR 0003).",
+      "contexts": {
+        "outils": [
+          {
+            "$ref": "./outils.tokens.json"
+          }
+        ],
+        "publication": [
+          {
+            "$ref": "./publication.tokens.json"
+          }
+        ]
+      },
+      "default": "outils"
+    },
+    "club": {
+      "description": "Le Thème de Club : les rôles de marque. Seulement l’identité Webisport ; les Thèmes de référence fictifs entrent avec la règle de dérivation (ticket #17).",
+      "contexts": {
+        "webisport": [
+          {
+            "$ref": "./club-webisport.tokens.json"
+          }
+        ]
+      },
+      "default": "webisport"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/socle"
+    },
+    {
+      "$ref": "#/modifiers/gamme"
+    },
+    {
+      "$ref": "#/modifiers/club"
+    }
+  ]
+}
