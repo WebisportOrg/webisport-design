@@ -9,7 +9,7 @@ L'unique design system de Webisport, pour tous ses Supports, ceux à l'identité
 _Avoid_: charte, kit de marque (l'actuel `webisport-studio/brand/`, qu'il doit remplacer ou absorber), les design systems (au pluriel)
 
 **Support** :
-Ce qui applique le design system à un public : une app Flutter, le tableau de bord, le SaaS de gestion, un Site public du club, les E-mails du club, le site webisport.com, un contenu de `webisport-studio`. L'assistant WhatsApp n'est un Support que pour la Rédaction.
+Ce qui applique le design system à un public : une app Flutter, le tableau de bord, le SaaS de gestion, un Site public du club, les E-mails du club, le site webisport.com, un contenu de `webisport-studio`. L'Assistant n'est un Support que pour la Rédaction.
 _Avoid_: produit, canal, surface
 
 **Socle** :
@@ -31,6 +31,10 @@ _Avoid_: CRM (une seule de ses fonctions), back-office, admin (le tableau de bor
 **Publication** :
 La Gamme des Supports qu'on lit ou qu'on regarde : les Sites publics du club, webisport.com et les contenus de `webisport-studio`.
 _Avoid_: vitrine, marketing, éditorial
+
+**Assistant** :
+L'assistant conversationnel de Webisport, sur WhatsApp comme dans le tableau de bord. Il n'est un Support que pour la Rédaction : il tutoie la personne qu'il aide, par une Levée, et suit toutes les autres règles.
+_Avoid_: bot, chatbot, IA, assistant WhatsApp, assistant Webiclub (deux noms pour le même)
 
 **Thème de Club** :
 Les valeurs d'identité propres à un Club, deux couleurs et son écusson, que le design system substitue à celles de Webisport sur les Supports du Club, dans toutes les Gammes. Ce n'est pas une couche : il ne change ni la structure, ni les Composants, ni la typographie, ni les couleurs d'état, ni l'accessibilité. Un Support porte une seule identité, celle d'un Club ou celle de Webisport, fixée à sa création.
@@ -85,6 +89,14 @@ _Avoid_: template, gabarit, pattern
 **Fiche** :
 La page de doc d'une Fondation, d'un Composant ou d'un Modèle, au statut Brouillon, Spécifiée, Prête ou Dépréciée.
 _Avoid_: page, spec, documentation du composant
+
+**Rédaction** :
+La Fondation des mots : textes d'interface, E-mails, notifications push, messages de l'Assistant. Elle règle le Registre, qui parle, la typographie française et le vocabulaire.
+_Avoid_: wording, microcopie, copywriting, ton (une seule de ses parts)
+
+**Registre** :
+Le choix entre vouvoyer et tutoyer. Les Supports vouvoient ; seul l'Assistant tutoie la personne qu'il aide.
+_Avoid_: ton, tutoiement (pris seul)
 
 **Floor** :
 Le niveau des règles qui bloquent toujours, sans Levée possible : accessibilité, honnêteté, Signatures, tics interdits, emploi d'un élément Déprécié.
