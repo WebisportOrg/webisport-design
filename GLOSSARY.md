@@ -9,7 +9,7 @@ L'unique design system de Webisport, pour tous ses Supports, ceux à l'identité
 _Avoid_: charte, kit de marque (l'actuel `webisport-studio/brand/`, qu'il doit remplacer ou absorber), les design systems (au pluriel)
 
 **Support** :
-Ce qui applique le design system à un public : une app Flutter, le tableau de bord, un Site public du club, les E-mails du club, le site webisport.com, un contenu de `webisport-studio`. L'assistant WhatsApp n'est un Support que pour la Rédaction.
+Ce qui applique le design system à un public : une app Flutter, le tableau de bord, le SaaS de gestion, un Site public du club, les E-mails du club, le site webisport.com, un contenu de `webisport-studio`. L'assistant WhatsApp n'est un Support que pour la Rédaction.
 _Avoid_: produit, canal, surface
 
 **Socle** :
@@ -21,8 +21,12 @@ L'application du Socle à une famille de Supports qui partagent un usage. Une Ga
 _Avoid_: Déclinaison (mot exclu), famille (la famille d'un Membre), thème, variante
 
 **Outils** :
-La Gamme des Supports dont on se sert : les apps Flutter (apps sportives, Applications de Club, Musée compris) et le tableau de bord.
+La Gamme des Supports dont on se sert : les apps Flutter (apps sportives, Applications de Club, Musée compris), le tableau de bord et le SaaS de gestion.
 _Avoid_: Produit (le produit de la boutique), app, interne
+
+**SaaS de gestion** :
+L'outil web de l'équipe Webisport pour gérer son activité (suivi des Clubs, tâches), appelé à remplacer ClickUp. C'est un Support de la Gamme Outils, à l'identité Webisport, jamais au Thème d'un Club.
+_Avoid_: CRM (une seule de ses fonctions), back-office, admin (le tableau de bord d'un Club)
 
 **Publication** :
 La Gamme des Supports qu'on lit ou qu'on regarde : les Sites publics du club, webisport.com et les contenus de `webisport-studio`.
@@ -31,6 +35,10 @@ _Avoid_: vitrine, marketing, éditorial
 **Thème de Club** :
 Les valeurs d'identité propres à un Club, deux couleurs et son écusson, que le design system substitue à celles de Webisport sur les Supports du Club, dans toutes les Gammes. Ce n'est pas une couche : il ne change ni la structure, ni les Composants, ni la typographie, ni les couleurs d'état, ni l'accessibilité. Un Support porte une seule identité, celle d'un Club ou celle de Webisport, fixée à sa création.
 _Avoid_: marque blanche (le principe, pas l'objet), skin, couleurs du club, `ws_theme`, police du club
+
+**Thème résolu** :
+Les rôles de couleur calculés depuis les deux couleurs d'un Club par la règle de dérivation du design system, enregistrés avec elles. Les Supports du Club n'emploient que lui, jamais les couleurs brutes. Le **Thème de mise en service** est le Thème résolu figé dans l'Application de Club à sa construction, qu'elle emploie tant qu'elle n'a pas lu plus récent.
+_Avoid_: palette du club, couleurs calculées, thème généré
 
 ## Identité
 
@@ -93,6 +101,10 @@ _Avoid_: bonus, nice-to-have
 **Levée** :
 L'exception écrite et justifiée à une règle Reflex, à côté de ce qu'elle excepte.
 _Avoid_: dérogation, ignore
+
+**Cliquet** :
+Le compte, par Support, des infractions aux règles qui existaient avant qu'une règle ou une version du design system n'y entre. Il ne peut que baisser. C'est une dette, pas une Levée.
+_Avoid_: baseline, liste d'exceptions
 
 ## Mots exclus
 
