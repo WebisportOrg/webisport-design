@@ -58,6 +58,8 @@ Aucun dégradé, aucun bokeh, aucune capitale espacée, aucune image générée.
 
 Son dessin actuel a les membres clairs, et ils disparaissent sur fond clair. Tant que sa variante aux membres bleu nuit n'est pas dessinée, Néo ne se pose que sur un fond foncé. Une nouvelle pose se dessine à la main, se valide et entre dans `webisport-design` avant tout usage.
 
+**Amendement (spec du design system).** « À la main » veut dire tracé en vecteur, par une personne ou par un agent qui écrit le SVG, jamais produit par un modèle d'image. Une pose n'entre qu'après la validation de Victor dans une PR. Les glyphes métier des icônes (ADR 0005) suivent la même règle, validés sur une Planche à côté de Material Symbols Rounded.
+
 | | Taille minimale à l'écran | Zone de protection |
 |---|---|---|
 | Emblème | 24 px | un quart de sa taille |

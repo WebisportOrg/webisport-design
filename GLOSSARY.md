@@ -9,7 +9,7 @@ L'unique design system de Webisport, pour tous ses Supports, ceux à l'identité
 _Avoid_: charte, kit de marque (l'actuel `webisport-studio/brand/`, qu'il doit remplacer ou absorber), les design systems (au pluriel)
 
 **Support** :
-Ce qui applique le design system à un public : une app Flutter, le tableau de bord, le SaaS de gestion, un Site public du club, les E-mails du club, le site webisport.com, une forme de contenu de `webisport-studio` (tutoriel, film, visuel, présentation, document). Les apps Flutter, qui partagent un code, forment un seul Support. L'Assistant n'est un Support que pour la Rédaction ; wp-admin n'en est pas un.
+Ce qui applique le design system à un public : une app Flutter, le tableau de bord, Webigestion, un Site public du club, les E-mails du club, le site webisport.com, une forme de contenu de `webisport-studio` (tutoriel, film, visuel, présentation, document). Les apps Flutter, qui partagent un code, forment un seul Support. L'Assistant n'est un Support que pour la Rédaction ; wp-admin n'en est pas un.
 _Avoid_: produit, canal, surface
 
 **Socle** :
@@ -21,12 +21,12 @@ L'application du Socle à une famille de Supports qui partagent un usage. Une Ga
 _Avoid_: Déclinaison (mot exclu), famille (la famille d'un Membre), thème, variante
 
 **Outils** :
-La Gamme des Supports dont on se sert : les apps Flutter (apps sportives, Applications de Club, Musée compris), le tableau de bord et le SaaS de gestion.
+La Gamme des Supports dont on se sert : les apps Flutter (apps sportives, Applications de Club, Musée compris), le tableau de bord et Webigestion.
 _Avoid_: Produit (le produit de la boutique), app, interne
 
-**SaaS de gestion** :
+**Webigestion** :
 L'outil web de l'équipe Webisport pour gérer son activité (suivi des Clubs, tâches), appelé à remplacer ClickUp. C'est un Support de la Gamme Outils, à l'identité Webisport, jamais au Thème d'un Club.
-_Avoid_: CRM (une seule de ses fonctions), back-office, admin (le tableau de bord d'un Club)
+_Avoid_: SaaS de gestion (le nom des ADR 0003 à 0012), CRM (une seule de ses fonctions), back-office, admin (le tableau de bord d'un Club)
 
 **Publication** :
 La Gamme des Supports qu'on lit ou qu'on regarde : les Sites publics du club, webisport.com et les contenus de `webisport-studio`.
@@ -43,6 +43,10 @@ _Avoid_: marque blanche (le principe, pas l'objet), skin, couleurs du club, `ws_
 **Thème résolu** :
 Les rôles de couleur calculés depuis les deux couleurs d'un Club par la règle de dérivation du design system, enregistrés avec elles. Les Supports du Club n'emploient que lui, jamais les couleurs brutes. Le **Thème de mise en service** est le Thème résolu figé dans l'Application de Club à sa construction, qu'elle emploie tant qu'elle n'a pas lu plus récent.
 _Avoid_: palette du club, couleurs calculées, thème généré
+
+**Thème de référence** :
+Un Thème de Club fictif, choisi pour reproduire un cas difficile de la règle de dérivation (jaune et bleu nuit, jaune et ciel, vert et blanc, rouge proche de l'erreur, deux couleurs claires, deux couleurs trop proches). Le design system se vérifie et se montre sur eux, jamais sur les couleurs d'un Club réel. Les Thèmes des Applications de démonstration en font partie.
+_Avoid_: club de test, thème de démo, palette d'exemple
 
 ## Identité
 
