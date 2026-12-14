@@ -607,6 +607,7 @@ const GLYPHES: { fichier: string; nom: string; ancien: string; voisins: string[]
   { fichier: 'convocation', nom: 'Convocation', ancien: '\ue81d', voisins: ['sports', 'campaign'] },
   { fichier: 'maillot', nom: 'Maillot', ancien: '\ue815', voisins: ['apparel', 'checkroom'] },
   { fichier: 'terrain', nom: 'Terrain', ancien: '\ue80f', voisins: ['grass', 'stadium'] },
+  { fichier: 'resultats', nom: 'Résultats', ancien: '\ue808', voisins: ['article', 'summarize'] },
 ]
 const FAMILLE = [
   'home',
@@ -633,7 +634,7 @@ function plancheIcones(c: Contexte): string {
   const lignes = GLYPHES.map(
     (
       g,
-    ) => `<tr><td><strong>${g.nom}</strong> ${A_VALIDER}<br><code>icones/${g.fichier}.svg</code></td>
+    ) => `<tr><td><strong>${g.nom}</strong> ${A_VALIDER}<br><code>icones/${g.fichier}.svg</code><br><code>icones/${g.fichier}-plein.svg</code></td>
 <td>${ancien ? `<span class="wi">${g.ancien}</span>` : '—'}</td>
 <td><span style="display:flex;gap:12px;align-items:center">${glyphe(g.fichier, 24)}${g.voisins.map((v) => ms(v, 24)).join('')}${FAMILLE.slice(
       0,
@@ -642,7 +643,8 @@ function plancheIcones(c: Contexte): string {
       .map((v) => ms(v, 24))
       .join('')}</span></td>
 <td><span style="display:flex;gap:12px;align-items:center">${glyphe(g.fichier, 48)}${g.voisins.map((v) => ms(v, 48)).join('')}</span></td>
-<td><span style="display:flex;gap:8px;align-items:center;background:var(--ws-chrome);color:var(--ws-on-chrome);padding:6px 8px;border-radius:4px">${enLigne(g.fichier)}${ms('home', 24)}${ms(g.voisins[0] as string, 24)}</span></td></tr>`,
+<td><span style="display:flex;gap:12px;align-items:center">${glyphe(`${g.fichier}-plein`, 24)}${g.voisins.map((v) => ms(v, 24, true)).join('')}${glyphe(`${g.fichier}-plein`, 48)}${ms(g.voisins[0] as string, 48, true)}</span></td>
+<td><span style="display:flex;gap:8px;align-items:center;background:var(--ws-chrome);color:var(--ws-on-chrome);padding:6px 8px;border-radius:4px">${enLigne(g.fichier)}${enLigne(`${g.fichier}-plein`)}${ms('home', 24)}${ms('home', 24, true)}${ms(g.voisins[0] as string, 24, true)}</span></td></tr>`,
   ).join('\n')
   // La grille de Material Symbols à 10 px par unité : 24 × 24, zone utile de 20 (cadre), trait de 2.
   const grille = (f: string) =>
@@ -655,13 +657,13 @@ function plancheIcones(c: Contexte): string {
     `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
 <style>.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;display:inline-block;white-space:nowrap;-webkit-font-feature-settings:'liga';font-feature-settings:'liga'}
 ${ancien ? "@font-face{font-family:'WebisportIcons';src:url(./sources/WebisportIcons.ttf)}.wi{font-family:'WebisportIcons';font-size:32px;line-height:1}" : ''}</style>
-<p class="note">ADR 0005 : une seule famille, Material Symbols Rounded (graisse 400, contour, plein pour l'état actif). Les glyphes métier de <code>WebisportIcons</code> sont redessinés à la main sur sa grille et son trait (amendement de l'ADR 0010), et posés ici à côté de la famille, à 24 et à 48 px. Ils sont <strong>à valider</strong> par Victor (#21). Material Symbols Rounded vient de Google Fonts : sans réseau, ses glyphes s'affichent en toutes lettres.</p>
-<div class="panneau"><table><thead><tr><th>Glyphe</th><th>Ancien</th><th>À 24 px, avec la famille</th><th>À 48 px</th><th>Sur le chrome</th></tr></thead><tbody>
+<p class="note">ADR 0005 : une seule famille, Material Symbols Rounded (graisse 400, contour, plein pour l'état actif). Les glyphes métier de <code>WebisportIcons</code> sont redessinés à la main sur sa grille et son trait (amendement de l'ADR 0010), chacun en contour et en plein (<code>icones/&lt;nom&gt;-plein.svg</code>), et posés ici à côté de la famille, à 24 et à 48 px. Ils sont <strong>à valider</strong> par Victor (#21). Material Symbols Rounded vient de Google Fonts : sans réseau, ses glyphes s'affichent en toutes lettres.</p>
+<div class="panneau"><table><thead><tr><th>Glyphe</th><th>Ancien</th><th>À 24 px, avec la famille</th><th>À 48 px</th><th>Plein (état actif), avec la famille pleine</th><th>Sur le chrome : contour, plein</th></tr></thead><tbody>
 ${lignes}
 </tbody></table></div>
 <h2>Sur la grille</h2>
 <p class="note">Chaque glyphe à 10 px par unité : la grille de 24, la zone utile de 20 (cadre), le trait de 2 et ses bouts ronds.</p>
-<div class="panneau" style="display:flex;gap:16px;flex-wrap:wrap">${GLYPHES.map((g) => `<figure style="margin:0">${grille(g.fichier)}<figcaption class="avert">${g.nom}</figcaption></figure>`).join('')}
+<div class="panneau" style="display:flex;gap:16px;flex-wrap:wrap">${GLYPHES.flatMap((g) => [`<figure style="margin:0">${grille(g.fichier)}<figcaption class="avert">${g.nom}</figcaption></figure>`, `<figure style="margin:0">${grille(`${g.fichier}-plein`)}<figcaption class="avert">${g.nom}, plein</figcaption></figure>`]).join('')}
 <figure style="margin:0"><span style="display:inline-block;width:240px;height:240px;background-image:linear-gradient(${c.css('color.neutral.200')} 1px,transparent 1px),linear-gradient(90deg,${c.css('color.neutral.200')} 1px,transparent 1px);background-size:10px 10px;line-height:0">${ms('sports', 240)}</span><figcaption class="avert">Material : <code>sports</code>, pour le trait</figcaption></figure></div>`,
   )
 }
@@ -773,7 +775,7 @@ async function principal() {
   for (const nom of pages.keys()) {
     const png = join(SORTIE, nom.replace(/\.html$/, '.png'))
     const hauteur =
-      { 'signatures.html': 5000, 'couleur.html': 2400, 'identite.html': 3700 }[nom] ?? 2000
+      { 'signatures.html': 5000, 'couleur.html': 2400, 'identite.html': 3700, 'icones.html': 2600 }[nom] ?? 2000
     execFileSync(chrome, [
       '--headless=new',
       '--disable-gpu',

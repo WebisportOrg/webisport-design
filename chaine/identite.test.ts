@@ -160,14 +160,32 @@ describe('identite : des tracés posables ensemble', () => {
 })
 
 describe('icones : les glyphes métier', () => {
-  it('score, classement, convocation, maillot et terrain', () => {
+  it('score, classement, convocation, maillot, terrain et résultats, en contour et en plein', () => {
     expect(livres('icones')).toEqual([
+      'classement-plein.svg',
       'classement.svg',
+      'convocation-plein.svg',
       'convocation.svg',
+      'maillot-plein.svg',
       'maillot.svg',
+      'resultats-plein.svg',
+      'resultats.svg',
+      'score-plein.svg',
       'score.svg',
+      'terrain-plein.svg',
       'terrain.svg',
     ])
+  })
+
+  it('la version pleine (état actif, ADR 0005) encre au moins autant que le contour', () => {
+    const encre = (f: string) => {
+      const { rvba } = pixels(texte(`icones/${f}`).replaceAll('currentColor', '#000'), 240)
+      let n = 0
+      for (let i = 3; i < rvba.length; i += 4) n += (rvba[i] as number) / 255
+      return n
+    }
+    for (const f of livres('icones').filter((f) => !f.endsWith('-plein.svg')))
+      expect(encre(f.replace('.svg', '-plein.svg')), f).toBeGreaterThanOrEqual(encre(f))
   })
 
   it('sur la grille de Material Symbols Rounded : 24 × 24, trait de 2, bouts ronds, couleur du texte', () => {
