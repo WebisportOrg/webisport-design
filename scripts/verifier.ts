@@ -19,8 +19,8 @@ const ETAPES: Etape[] = [
   // Biome : format et organisation des imports.
   { nom: 'biome', commande: ['pnpm', 'lint'] },
   { nom: 'typecheck', commande: ['pnpm', 'typecheck'] },
-  // Vitest : la chaîne des jetons, le test de dérive, les formats de nombre, la release et les
-  // tests de la doc.
+  // Vitest : la chaîne des jetons, le test de dérive, la règle de dérivation et `deriver`, les
+  // formats de nombre, la release et les tests de la doc.
   { nom: 'vitest', commande: ['pnpm', 'test'], delaiMs: 10 * 60_000 },
   // Le paquet Dart : les constantes générées s'analysent, les formats de nombre passent leurs tests.
   { nom: 'dart', commande: ['pnpm', 'dart'], delaiMs: 10 * 60_000 },

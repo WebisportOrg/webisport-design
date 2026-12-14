@@ -15,6 +15,7 @@ Un workspace pnpm (ADR 0007) : la racine, privée, porte la source (`tokens/`), 
 - `pnpm polices` : régénère les polices depuis `assets/polices/`, seulement quand une source ou le script change.
 - `pnpm release <x.y.z>` : aligne la version, régénère, vérifie, commite et tague. Ne pousse rien.
 - Aucune couleur, capture ni donnée d'un Club réel, nulle part : seulement l'identité Webisport et des Thèmes de référence fictifs (ADR 0004).
+- La règle de dérivation du Thème de Club n'existe qu'une fois, dans `packages/design/src/theme/` (ADR 0006). Les Thèmes de référence s'écrivent dans `tokens/themes-de-reference.json` (deux couleurs chacun, plus un contexte du modifier `club` dans le resolver) ; `pnpm design:tokens` en écrit les `tokens/club-*.tokens.json` et les vecteurs du plugin, à ne jamais modifier à la main.
 - Identifiants de code en anglais ; doc, messages et commentaires en français (spec #15).
 
 ## Conventions
