@@ -9,7 +9,7 @@ L'unique design system de Webisport, pour tous ses Supports, ceux à l'identité
 _Avoid_: charte, kit de marque (l'actuel `webisport-studio/brand/`, qu'il doit remplacer ou absorber), les design systems (au pluriel)
 
 **Support** :
-Ce qui applique le design system à un public : une app Flutter, le tableau de bord, le SaaS de gestion, un Site public du club, les E-mails du club, le site webisport.com, un contenu de `webisport-studio`. L'Assistant n'est un Support que pour la Rédaction.
+Ce qui applique le design system à un public : une app Flutter, le tableau de bord, le SaaS de gestion, un Site public du club, les E-mails du club, le site webisport.com, une forme de contenu de `webisport-studio` (tutoriel, film, visuel, présentation, document). Les apps Flutter, qui partagent un code, forment un seul Support. L'Assistant n'est un Support que pour la Rédaction ; wp-admin n'en est pas un.
 _Avoid_: produit, canal, surface
 
 **Socle** :
@@ -63,7 +63,7 @@ Le logo d'un Club, sa propriété. Sur les Supports du Club, il tient la place d
 _Avoid_: logo du club, blason, emblème (réservé à Webisport)
 
 **Boîte de chiffres** :
-Le cadre qui porte un chiffre (score, date, heure, montant clé) en Fjalla One à chiffres tabulaires, sous l'ombre dure décalée de la Signature 2. Il est en aplat de chrome pour la valeur mise en avant, comme le score gagnant.
+Le cadre qui porte un chiffre (score, date, heure, montant clé) en Fjalla One à chiffres tabulaires, sous l'ombre dure décalée de la Signature 2. Il est en aplat de chrome pour la valeur mise en avant, comme le score gagnant. C'est un Composant de chaque Gamme : la Signature est dans le Socle, chaque Gamme a sa Fiche.
 _Avoid_: carte de statistique, KPI, badge
 
 **Décor** :
@@ -79,7 +79,7 @@ Une famille de valeurs (couleur, typographie, espacement, écusson…), décrite
 _Avoid_: base, variables, style
 
 **Composant** :
-Un élément d'interface ou de contenu, avec sa Fiche, qui sert dans au moins deux Supports d'une même Gamme. Le Socle n'en a aucun. Sa Fiche naît au deuxième Support de sa Gamme, quelle que soit la plateforme ; son code partagé naît au deuxième Support de sa plateforme. Les apps Flutter, qui partagent un code, comptent pour un seul Support.
+Un élément d'interface ou de contenu, avec sa Fiche, qui sert dans au moins deux Supports d'une même Gamme. Le Socle n'en a aucun. Sa Fiche naît au deuxième Support de sa Gamme, quelle que soit la plateforme ; son code partagé naît au deuxième Support de sa plateforme. Les apps Flutter comptent pour un seul Support, chaque forme de contenu du Studio pour un Support. Un élément qui ne sert qu'à un Support reste dans ce Support, même si ce Support est un Pilote. Un Composant présent dans les deux Gammes y porte le même nom, avec une Fiche dans chacune.
 _Avoid_: widget, bloc, élément partagé
 
 **Modèle** :
@@ -122,7 +122,27 @@ _Avoid_: dérogation, ignore
 Le compte, par Support, des infractions aux règles qui existaient avant qu'une règle ou une version du design system n'y entre. Il ne peut que baisser. C'est une dette, pas une Levée.
 _Avoid_: baseline, liste d'exceptions
 
+## Composants communs
+
+**Carte** :
+Un conteneur seul : fond, filet et rayon. Une carte métier (match, événement, partenaire) n'en est pas une variante : elle porte son propre nom, et se construit sur la Carte.
+_Avoid_: tuile, bloc, panneau
+
+**Statut** :
+Le Composant qui dit l'état d'une chose (payé, en attente, forfait, présent), avec une couleur d'état et toujours un libellé.
+_Avoid_: badge, pastille, puce
+
+**Étiquette** :
+Le Composant neutre qui classe une chose (secteur d'un partenaire, catégorie du wiki), sans état.
+_Avoid_: badge, tag, catégorie
+
+**Compteur** :
+Le nombre posé sur une icône (panier, entrée de navigation).
+_Avoid_: badge, pastille de notification
+
 ## Mots exclus
+
+**Badge** : recouvrait trois choses, le Statut, l'Étiquette et le Compteur. Le design system ne l'emploie plus, ni dans la doc ni dans les noms.
 
 **Déclinaison** : déjà pris par le domaine Webisport, où il désigne une variante d'un produit de la boutique (Product Variant, `webisport-context/CONTEXT.md`). Le design system ne l'emploie pas, même pour nommer ses couches : il dit Gamme.
 
