@@ -29,6 +29,9 @@
     "./polices/*": "./polices/*",
     "./package.json": "./package.json"
   },
+  "bin": {
+    "webisport-design": "dist/cli/bin.js"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "prepack": "pnpm build"
