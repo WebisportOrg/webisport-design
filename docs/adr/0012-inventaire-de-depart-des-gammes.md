@@ -1,0 +1,40 @@
+# L'inventaire de départ des Gammes : compter les Supports, fusionner les badges, garder chez soi ce qui ne sert qu'une fois
+
+L'ADR 0011 a fixé la forme des inventaires et leur critère P1 : une entrée existe dans deux Supports de sa Gamme, ou un Pilote ne peut pas migrer sans elle. Le relevé fait Support par Support a montré trois difficultés. D'abord, chaque Pilote a besoin de presque tout, et le second critère laissait entrer ce qui ne sert qu'à lui, comme les écrans de match de l'app. Ensuite, le Studio n'a aucun code partagé : ses productions recopient chacune leurs bandes, leurs cartons et leurs cadres de téléphone. Enfin, le mot « badge » recouvrait une quarantaine d'éléments qui jouent trois rôles.
+
+Les listes sont dans [`docs/design-system/outils/inventaire.md`](../design-system/outils/inventaire.md) et [`docs/design-system/publication/inventaire.md`](../design-system/publication/inventaire.md).
+
+Décidé à la Question [Inventaire de départ des Gammes Outils et Publication](https://github.com/WebisportOrg/webisport-design/issues/13).
+
+## Compter
+
+- **Le second critère P1 veut dire qu'un second Support de la Gamme l'emploiera avant la v1.** Il sert surtout au SaaS de gestion, qui n'a pas encore de code : ses premiers écrans (connexion, suivi des Clubs, tâches en liste) font entrer la Table, la Barre latérale ou le Menu. Ce qui ne sert qu'à un Support y reste, même si ce Support est un Pilote, et suit les Fondations et les Signatures.
+- **Le Studio compte pour un Support par forme de contenu** : tutoriel, film, visuel, présentation, document. Les apps Flutter comptent pour un seul Support parce qu'elles partagent un code (ADR 0011) ; les productions du Studio n'en partagent aucun. Leur code partagé vit dans `webisport-studio`, jamais dans le paquet.
+- **webisport.com** ne fait entrer aucune entrée en P1 : il migre après la v1.
+- **wp-admin n'est pas un Support.** Il garde l'interface native de WordPress, réservée à l'équipe ; les couleurs du Club le quittent pour le formulaire du Thème du tableau de bord (ADR 0006).
+
+## Nommer
+
+- **Un Composant présent dans les deux Gammes y porte le même nom, avec une Fiche dans chacune** : un agent ne charge que le Socle et sa Gamme (ADR 0003). La Boîte de chiffres, le Titre de section et la Carte de match en sont. Le trait commun, comme l'ombre dure de la Boîte de chiffres, reste dans la Fiche des Signatures du Socle.
+- **Le Statut, l'Étiquette et le Compteur remplacent le badge.** Le Statut dit un état, avec une couleur d'état fixe et toujours un libellé ; l'Étiquette classe, sans état ; le Compteur pose un nombre sur une icône. « Badge » est exclu du vocabulaire.
+- **La Carte est un conteneur seul.** Une carte métier n'en est pas une variante : elle porte son nom, et n'entre dans l'inventaire que si elle remplit la règle du deuxième Support.
+- **`StatusMessage` se partage** entre l'État vide (rien à montrer, ou chargement échoué, avec une action et un petit groupe de bandes) et l'Avis (un message au-dessus d'un contenu).
+- **Le Bouton principal est en chrome.** Secondaire en filet, discret en texte dérivé, danger aux couleurs d'état. Il n'y a aucun bouton à l'accent : un Club jaune mettrait sa couleur la plus voyante sur chaque action.
+- **Identifiant** : un nom anglais en PascalCase, décliné en `WS<Nom>` dans Flutter, `<Nom>` dans React et `.ws-<nom>` en CSS, au préfixe des jetons `--ws-*`. **Plateformes** : `flutter`, `php`, `react`, `remotion`, `html`.
+
+## Pistes écartées
+
+- **Faire entrer les besoins d'un Pilote par son seul statut** : les écrans de match, la messagerie ou le paiement de l'app deviendraient des Composants qu'un seul Support emploie, et le statut de Pilote ferait entrer des éléments dans le paquet, ce que l'ADR 0011 refuse.
+- **Le Studio comme un seul Support** : ses cartons, ses cadres et ses bandes, recodés jusqu'à cinq fois et produits par des agents, n'auraient jamais de Fiche.
+- **Une Boîte de chiffres dans le Socle** : le Socle n'a aucun Composant (ADR 0003).
+- **Garder « Badge » pour tout** : il mêle l'état, qui porte des règles d'accessibilité et de couleur, et le classement neutre.
+- **Un bouton à l'accent** : l'accent se réserve aux aplats exacts (ADR 0005), et sous un Thème jaune il domine l'écran.
+- **Garder le préfixe `.webisport-`** : il ne s'accorde pas aux jetons `--ws-*` et ne distingue plus le neuf de l'ancien.
+
+## Conséquences
+
+- Outils : 31 Composants et 4 Modèles en P1, en sept rangs, dans l'ordre des besoins du SaaS de gestion, puis des apps et du tableau de bord.
+- Publication : 12 Composants et 3 Modèles en P1, en quatre rangs. La Carte de match n'est P1 que si le Pilote Studio livre un visuel de match de FC Carros avant la v1.
+- Les E-mails du club restent hors des inventaires : leur bouton, leur bloc de code et leur filet sont dans leur Fiche du Socle.
+- Les Supports perdent à leur migration `WhiteButton`, `GreenButton`, `StatusMessage`, l'ancienne navigation de l'app, les `confirm()` et `alert()` natifs, les classes `.webisport-*` et tout « badge ».
+- La spec du design system se rédige maintenant par `/to-spec`.
