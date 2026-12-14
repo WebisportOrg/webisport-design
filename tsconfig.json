@@ -15,5 +15,5 @@
     "resolveJsonModule": true,
     "types": ["node"]
   },
-  "include": ["chaine", "coherence", "scripts", "*.config.ts"]
+  "include": ["chaine", "coherence", "planches", "scripts", "*.config.ts"]
 }

@@ -2,8 +2,8 @@
 // `usage` / `avoid`, couleurs en hex `srgb`, valeurs à arbitrer avec leur provenance, Décor isolé,
 // paires de contraste WCAG calculées sur les hex émis. Si l'un échoue, `pnpm design:tokens`
 // n'écrit rien. Copié de Katalyx (`chaine/controles.ts`, v0.2.1) puis adapté : pas de sombre ;
-// le contrôle « ni noir ni blanc purs » n'est pas repris tant que le conseil (ticket #18) n'a pas
-// tranché les encres (constat 3 des notes d'exploration).
+// le contrôle « ni noir ni blanc purs » n'est pas repris : le conseil du ticket #18 a gardé le blanc
+// pur de l'ADR 0002 en encre claire.
 import { contraste } from './contrast.ts'
 import {
   type Club,

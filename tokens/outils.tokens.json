@@ -83,9 +83,72 @@
     "$description": "Le filet appuyé.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Bordure de champ et de bouton à contour, filet sous l’en-tête de table.",
-        "avoid": "Seule limite d’un champ tant que #18 n’a pas tranché le constat 3 de socle/README.md (1,77:1).",
+        "usage": "Filet sous l’en-tête de table, filet appuyé décoratif.",
+        "avoid": "La seule limite d’un champ ou d’un bouton à contour (1,76:1) : employer field-border.",
         "contrast": []
+      }
+    }
+  },
+  "field-border": {
+    "$type": "color",
+    "$value": "{color.neutral.500}",
+    "$description": "La bordure d’un champ, d’une liste de choix, d’une case ou d’un bouton à contour.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Limite d’un contrôle sur background et surface (WCAG 1.4.11).",
+        "avoid": "Un filet décoratif ou un séparateur : employer line.",
+        "contrast": [
+          {
+            "on": "background",
+            "min": 3
+          },
+          {
+            "on": "surface",
+            "min": 3
+          }
+        ]
+      }
+    }
+  },
+  "focus": {
+    "$type": "color",
+    "$value": "{color.focus}",
+    "$description": "L’anneau de focus : 2 px, décalé de 2 px, fixe, jamais pris au Thème du Club (ADR 0009).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "L’anneau extérieur du focus de tout élément interactif, avec focus-backing dans le décalage.",
+        "avoid": "Une bordure, un texte, une couleur de sélection.",
+        "contrast": [
+          {
+            "on": "background",
+            "min": 3
+          },
+          {
+            "on": "surface",
+            "min": 3
+          },
+          {
+            "on": "focus-backing",
+            "min": 3
+          }
+        ]
+      }
+    }
+  },
+  "focus-backing": {
+    "$type": "color",
+    "$value": "{color.focus-backing}",
+    "$description": "Le contre-anneau du focus, posé dans le décalage sous l’anneau : à eux deux, ils tiennent 3:1 sur toute couleur.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Le contre-anneau de 2 px entre l’élément et l’anneau focus.",
+        "avoid": "Seul, sans l’anneau focus.",
+        "contrast": [
+          {
+            "on": "chrome",
+            "min": 3
+          }
+        ]
       }
     }
   },

@@ -35,8 +35,11 @@ export const MIN_CONTRAST_BETWEEN = 3
 export const NEAR_GRAY_CHROMA = 8
 /** À partir de ce ton HCT, une couleur est quasi blanche (moins de 1,3:1 contre le blanc). */
 export const NEAR_WHITE_TONE = 90
-/** En deçà de cet écart de teinte HCT avec l'erreur du Socle, une couleur s'y confond. */
-export const NEAR_ERROR_HUE = 15
+/**
+ * En deçà de cet écart de teinte HCT avec l'erreur du Socle, une couleur s'y confond. Porté de 15 à
+ * 20° par le conseil du ticket #18, avec l'erreur `#ad2762` (0°).
+ */
+export const NEAR_ERROR_HUE = 20
 
 /** Les valeurs du Socle que la règle lit, générées depuis `tokens/` dans `socle.g.ts`. */
 export interface Socle {
@@ -161,7 +164,7 @@ function warningsFor(color1: string, color2: string, socle: Socle): ThemeWarning
     warnings.push({
       code: 'low-contrast-between',
       colors: [color1, color2],
-      message: `Les deux couleurs se distinguent mal l’une de l’autre (${contrast(color1, color2).toFixed(2).replace('.', ',')}:1, moins de 3:1) : elles ne se posent jamais l’une sur l’autre.`,
+      message: `Les deux couleurs ont une luminosité proche (${contrast(color1, color2).toFixed(2).replace('.', ',')}:1, moins de 3:1) : un texte de l’une ne se pose jamais sur l’autre ; l’accent se pose sur le chrome en aplat, avec son encre.`,
     })
   const errorHue = hct(socle.error).hue
   for (const color of inputs) {

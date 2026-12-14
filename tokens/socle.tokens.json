@@ -1,5 +1,5 @@
 {
-  "$description": "Le Socle : les valeurs brutes (primitives), communes aux deux Gammes. Une Gamme les choisit par un rôle (ADR 0003). Une valeur marquée « à arbitrer » est une proposition relevée dans un prototype, tranchée par le conseil (ticket #18).",
+  "$description": "Le Socle : les valeurs brutes (primitives), communes aux deux Gammes. Une Gamme les choisit par un rôle (ADR 0003). Une valeur marquée « à arbitrer » est une proposition encore en désaccord après le conseil du ticket #18, à trancher par Victor (#21).",
   "color": {
     "webisport": {
       "blue": {
@@ -54,11 +54,7 @@
         },
         "$extensions": {
           "fr.webisport.design": {
-            "arbitration": {
-              "status": "à arbitrer",
-              "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:149 (WS.clair)",
-              "note": "Absent des ADR ; aussi le surface actuel de l’app et le blanc cassé du kit de marque."
-            }
+            "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:149 (WS.clair) ; arbitré par le conseil du ticket #18"
           }
         }
       }
@@ -74,11 +70,7 @@
         },
         "$extensions": {
           "fr.webisport.design": {
-            "arbitration": {
-              "status": "à arbitrer",
-              "source": "ADR 0002 (« le blanc y tient 8,1:1 et 5,2:1 »)",
-              "note": "Le prototype emploie #fcfdfe (proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:143, proto/direction-publication eef04fe, prototypes/direction-publication/index.html:138) : 7,98:1 et 5,06:1. Constat 1 de socle/README.md : le contrôle « ni noir ni blanc purs » de Katalyx n’est pas repris tant que #18 n’a pas tranché."
-            }
+            "source": "ADR 0002 (« le blanc y tient 8,1:1 et 5,2:1 ») ; arbitré par le conseil du ticket #18"
           }
         }
       },
@@ -92,10 +84,7 @@
         },
         "$extensions": {
           "fr.webisport.design": {
-            "arbitration": {
-              "status": "à arbitrer",
-              "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:143 (INK_D), proto/direction-publication eef04fe, prototypes/direction-publication/index.html:138"
-            }
+            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:143 (INK_D), proto/direction-publication eef04fe, prototypes/direction-publication/index.html:138 ; arbitré par le conseil du ticket #18"
           }
         }
       }
@@ -111,10 +100,7 @@
         },
         "$extensions": {
           "fr.webisport.design": {
-            "arbitration": {
-              "status": "à arbitrer",
-              "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:158 (card)"
-            }
+            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:158 (card) ; arbitré par le conseil du ticket #18"
           }
         }
       },
@@ -128,10 +114,7 @@
         },
         "$extensions": {
           "fr.webisport.design": {
-            "arbitration": {
-              "status": "à arbitrer",
-              "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:439 (pied de l’e-mail)"
-            }
+            "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:439 (pied de l’e-mail) ; arbitré par le conseil du ticket #18"
           }
         }
       },
@@ -145,10 +128,7 @@
         },
         "$extensions": {
           "fr.webisport.design": {
-            "arbitration": {
-              "status": "à arbitrer",
-              "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:158 (surface)"
-            }
+            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:158 (surface) ; arbitré par le conseil du ticket #18"
           }
         }
       },
@@ -162,10 +142,7 @@
         },
         "$extensions": {
           "fr.webisport.design": {
-            "arbitration": {
-              "status": "à arbitrer",
-              "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:158 (line)"
-            }
+            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:158 (line) ; arbitré par le conseil du ticket #18"
           }
         }
       },
@@ -179,11 +156,7 @@
         },
         "$extensions": {
           "fr.webisport.design": {
-            "arbitration": {
-              "status": "à arbitrer",
-              "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:158 (lineStrong)",
-              "note": "Constat 3 de socle/README.md : 1,77:1 sur la carte, sous les 3:1 de WCAG 1.4.11 si ce filet est la seule limite d’un champ."
-            }
+            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:158 (lineStrong) ; arbitré par le conseil du ticket #18"
           }
         }
       },
@@ -197,10 +170,21 @@
         },
         "$extensions": {
           "fr.webisport.design": {
-            "arbitration": {
-              "status": "à arbitrer",
-              "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:158 (shadow), proto/direction-publication eef04fe, prototypes/direction-publication/index.html:147"
-            }
+            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:158 (shadow), proto/direction-publication eef04fe, prototypes/direction-publication/index.html:147 ; arbitré par le conseil du ticket #18"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4784, 0.5294, 0.5882],
+          "alpha": 1,
+          "hex": "#7a8796"
+        },
+        "$extensions": {
+          "fr.webisport.design": {
+            "source": "conseil du ticket #18 : bordure de champ qui tient 3:1 (WCAG 1.4.11), 3,60:1 sur color.neutral.0 et 3,23:1 sur color.neutral.100"
           }
         }
       },
@@ -214,10 +198,7 @@
         },
         "$extensions": {
           "fr.webisport.design": {
-            "arbitration": {
-              "status": "à arbitrer",
-              "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:158 (muted)"
-            }
+            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:158 (muted) ; arbitré par le conseil du ticket #18"
           }
         }
       }
@@ -232,11 +213,27 @@
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:163, proto/direction-publication eef04fe, prototypes/direction-publication/index.html:148 (CHROME_NEUTRE)",
-            "note": "L’ADR 0004 dit « un neutre foncé du Socle » sans valeur."
-          }
+          "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:163, proto/direction-publication eef04fe, prototypes/direction-publication/index.html:148 (CHROME_NEUTRE) ; arbitré par le conseil du ticket #18"
+        }
+      }
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.ink.dark}",
+      "$description": "L'anneau de focus, fixe, jamais pris au Thème du Club (ADR 0009).",
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "ADR 0009 ; anneau double arbitré par le conseil du ticket #18"
+        }
+      }
+    },
+    "focus-backing": {
+      "$type": "color",
+      "$value": "{color.ink.light}",
+      "$description": "Le contre-anneau de focus, posé dans le décalage, sous l'anneau (ADR 0009).",
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "ADR 0009 ; anneau double arbitré par le conseil du ticket #18"
         }
       }
     },
@@ -250,10 +247,7 @@
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:158-161"
-          }
+          "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:158-161 ; arbitré par le conseil du ticket #18"
         }
       }
     },
@@ -267,10 +261,7 @@
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:190 (mix(état, card, 0,13))"
-          }
+          "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:190 (mix(état, card, 0,13)) ; arbitré par le conseil du ticket #18"
         }
       }
     },
@@ -278,17 +269,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.5922, 0.3529, 0.0235],
+        "components": [0.5412, 0.3098, 0.0],
         "alpha": 1,
-        "hex": "#975a06"
+        "hex": "#8a4f00"
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:158-161",
-            "note": "4,57:1 sur son lavis : marge faible."
-          }
+          "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:158-161, assombri par le conseil du ticket #18 (5,30:1 sur son lavis au lieu de 4,57:1)"
         }
       }
     },
@@ -296,16 +283,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.9373, 0.9098, 0.8706],
+        "components": [0.9294, 0.902, 0.8667],
         "alpha": 1,
-        "hex": "#efe8de"
+        "hex": "#ede6dd"
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:190 (mix(état, card, 0,13))"
-          }
+          "source": "mélange à 13 % de color.warning et color.neutral.0 (proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:190), conseil du ticket #18"
         }
       }
     },
@@ -313,17 +297,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.6902, 0.0627, 0.2824],
+        "components": [0.6784, 0.1529, 0.3843],
         "alpha": 1,
-        "hex": "#b01048"
+        "hex": "#ad2762"
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:158-161",
-            "note": "Constat 4 de socle/README.md : teinte HCT à 8°, à 15–18° seulement du rouge #da1212 (26°) ; récit 42."
-          }
+          "source": "conseil du ticket #18 (récit 42) : framboise foncé, teinte HCT 0°, à 26,3° du rouge #da1212 et 23,5° du rouge de la Démo foot"
         }
       }
     },
@@ -331,16 +311,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.949, 0.8706, 0.902],
+        "components": [0.949, 0.8824, 0.9176],
         "alpha": 1,
-        "hex": "#f2dee6"
+        "hex": "#f2e1ea"
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:190 (mix(état, card, 0,13))"
-          }
+          "source": "mélange à 13 % de color.error et color.neutral.0, conseil du ticket #18"
         }
       }
     }
@@ -389,10 +366,7 @@
       "$value": 600,
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:70 (Statut), proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:75 (Lien)"
-          }
+          "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:70 (Statut), proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:75 (Lien) ; arbitré par le conseil du ticket #18"
         }
       }
     },
@@ -401,10 +375,7 @@
       "$value": 700,
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:430 (bouton de l’e-mail)"
-          }
+          "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:430 (bouton de l’e-mail) ; arbitré par le conseil du ticket #18"
         }
       }
     }
@@ -670,11 +641,7 @@
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:284 (Affiche)",
-            "note": "Échelle de la Publication par rendu très partielle : Site public seulement, rien pour la vidéo 1080p, l’A4 ni la diapositive (constat 5 de socle/README.md)."
-          }
+          "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:284 (Affiche) ; arbitré par le conseil du ticket #18"
         }
       }
     },
@@ -686,11 +653,7 @@
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:262 (titre de page)",
-            "note": "Échelle de la Publication par rendu très partielle : Site public seulement, rien pour la vidéo 1080p, l’A4 ni la diapositive (constat 5 de socle/README.md)."
-          }
+          "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:262 (titre de page) ; arbitré par le conseil du ticket #18"
         }
       }
     },
@@ -705,7 +668,7 @@
           "arbitration": {
             "status": "à arbitrer",
             "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:238 (titre de section du Site)",
-            "note": "Échelle de la Publication par rendu très partielle : Site public seulement, rien pour la vidéo 1080p, l’A4 ni la diapositive (constat 5 de socle/README.md)."
+            "note": "Désaccord du conseil (ticket #18) : GPT 6.1 Sol et Opus gardent 26 px, Gemini Neon le retire (30, 26 et 22 px trop proches). Valeur provisoire, à trancher par Victor (#21)."
           }
         }
       }
@@ -718,11 +681,7 @@
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:267",
-            "note": "Échelle de la Publication par rendu très partielle : Site public seulement, rien pour la vidéo 1080p, l’A4 ni la diapositive (constat 5 de socle/README.md)."
-          }
+          "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:267 ; arbitré par le conseil du ticket #18"
         }
       }
     },
@@ -737,7 +696,7 @@
           "arbitration": {
             "status": "à arbitrer",
             "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:62 (corps de page)",
-            "note": "Échelle de la Publication par rendu très partielle : Site public seulement, rien pour la vidéo 1080p, l’A4 ni la diapositive (constat 5 de socle/README.md)."
+            "note": "Désaccord du conseil (ticket #18) : Opus et Gemini Neon passent le corps du Site public à 16 px (dimension.font-size-text-16), GPT 6.1 Sol garde 15 px. Valeur provisoire, à trancher par Victor (#21)."
           }
         }
       }
@@ -750,10 +709,7 @@
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:466 (Propositions de Fondations)"
-          }
+          "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:466 (Propositions de Fondations) ; arbitré par le conseil du ticket #18"
         }
       }
     },
@@ -765,10 +721,7 @@
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:466 (Propositions de Fondations)"
-          }
+          "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:466 (Propositions de Fondations) ; arbitré par le conseil du ticket #18"
         }
       }
     },
@@ -780,10 +733,7 @@
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:466 (Propositions de Fondations)"
-          }
+          "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:466 (Propositions de Fondations) ; arbitré par le conseil du ticket #18"
         }
       }
     },
@@ -795,10 +745,7 @@
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:466 (Propositions de Fondations)"
-          }
+          "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:466 (Propositions de Fondations) ; arbitré par le conseil du ticket #18"
         }
       }
     },
@@ -810,10 +757,7 @@
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:466 (Propositions de Fondations)"
-          }
+          "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:466 (Propositions de Fondations) ; arbitré par le conseil du ticket #18"
         }
       }
     },
@@ -825,10 +769,7 @@
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:466 (Propositions de Fondations)"
-          }
+          "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:466 (Propositions de Fondations) ; arbitré par le conseil du ticket #18"
         }
       }
     },
@@ -840,10 +781,7 @@
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:466 (Propositions de Fondations)"
-          }
+          "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:466 (Propositions de Fondations) ; arbitré par le conseil du ticket #18"
         }
       }
     },
@@ -855,10 +793,7 @@
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:466 (Propositions de Fondations)"
-          }
+          "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:466 (Propositions de Fondations) ; arbitré par le conseil du ticket #18"
         }
       }
     },
@@ -872,7 +807,8 @@
         "fr.webisport.design": {
           "arbitration": {
             "status": "à arbitrer",
-            "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:62 (corps 15 px, interligne 1,5)"
+            "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:62 (corps 15 px, interligne 1,5)",
+            "note": "Désaccord du conseil (ticket #18), lié au corps du Site public : 24 px (dimension.line-height-24) si le corps passe à 16 px, 22,5 px sinon. Valeur provisoire, à trancher par Victor (#21)."
           }
         }
       }
@@ -945,10 +881,7 @@
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:428 (filet de l’en-tête)"
-          }
+          "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:428 (filet de l’en-tête) ; arbitré par le conseil du ticket #18"
         }
       }
     },
@@ -984,11 +917,7 @@
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:236 (marker)",
-            "note": "La Publication emploie 18 × 7 px (proto/direction-publication eef04fe, prototypes/direction-publication/index.html:76)."
-          }
+          "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:236 (marker) ; arbitré par le conseil du ticket #18"
         }
       }
     },
@@ -1000,10 +929,7 @@
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:236 (marker)"
-          }
+          "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:236 (marker) ; arbitré par le conseil du ticket #18"
         }
       }
     }
@@ -1014,11 +940,7 @@
       "$value": 0.3,
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:226-235, proto/direction-publication eef04fe, prototypes/direction-publication/index.html:178-187 (bands())",
-            "note": "Pente d’environ 16,7° ; le trait oblique devant un titre est incliné à 24° : à harmoniser ou à justifier."
-          }
+          "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:226-235, proto/direction-publication eef04fe, prototypes/direction-publication/index.html:178-187 (bands()) ; arbitré par le conseil du ticket #18"
         }
       }
     },
@@ -1027,10 +949,7 @@
       "$value": -24,
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:236, proto/direction-publication eef04fe, prototypes/direction-publication/index.html:76 (skewX(-24deg))"
-          }
+          "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:236, proto/direction-publication eef04fe, prototypes/direction-publication/index.html:76 (skewX(-24deg)) ; arbitré par le conseil du ticket #18"
         }
       }
     }
@@ -1067,11 +986,7 @@
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "Katalyx (duree.rapide)",
-            "note": "Aucun relevé dans les prototypes (constat 5 de socle/README.md)."
-          }
+          "source": "Katalyx (duree.rapide) ; arbitré par le conseil du ticket #18"
         }
       }
     },
@@ -1083,11 +998,7 @@
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "Katalyx (duree.moyenne)",
-            "note": "Aucun relevé dans les prototypes (constat 5 de socle/README.md)."
-          }
+          "source": "Katalyx (duree.moyenne) ; arbitré par le conseil du ticket #18"
         }
       }
     },
@@ -1099,11 +1010,7 @@
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "Katalyx (duree.lente)",
-            "note": "Aucun relevé dans les prototypes (constat 5 de socle/README.md)."
-          }
+          "source": "Katalyx (duree.lente) ; arbitré par le conseil du ticket #18"
         }
       }
     }
@@ -1114,10 +1021,7 @@
       "$value": [0.2, 0, 0, 1],
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "Katalyx (courbe.entree)"
-          }
+          "source": "Katalyx (courbe.entree) ; arbitré par le conseil du ticket #18"
         }
       }
     },
@@ -1126,10 +1030,7 @@
       "$value": [0.4, 0, 1, 1],
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "Katalyx (courbe.sortie)"
-          }
+          "source": "Katalyx (courbe.sortie) ; arbitré par le conseil du ticket #18"
         }
       }
     }

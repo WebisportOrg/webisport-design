@@ -7,9 +7,22 @@ import { lireDoc, PARTIES } from './doc.ts'
 import { verifierFrontiere } from './frontiere.ts'
 import { verifierInventaires } from './inventaires.ts'
 import { verifierRegles } from './regles.ts'
+import { verifierReglesDesFiches } from './regles-des-fiches.ts'
 import { verifierRubriques } from './rubriques.ts'
+import { verifierValeurs } from './valeurs.ts'
 
 const doc = lireDoc()
+
+/** Les Fiches du premier lot du Socle (récit 30, ADR 0011), écrites au ticket #18. */
+const PREMIER_LOT = [
+  'couleur',
+  'typographie',
+  'ecusson',
+  'regles',
+  'accessibilite',
+  'redaction',
+  'signatures',
+]
 
 describe('la doc du dépôt', () => {
   it('existe, rangée en socle/, outils/ et publication/, chacun avec son regles.md', () => {
@@ -28,6 +41,16 @@ describe('la doc du dépôt', () => {
   })
   it('identifiants uniques dans les trois regles.md, niveaux et vérificateurs connus', () => {
     expect(verifierRegles(doc)).toEqual([])
+  })
+  it('les sept Fiches du premier lot du Socle existent', () => {
+    const absentes = PREMIER_LOT.filter((n) => !doc.fichiers.has(`socle/fondations/${n}.md`))
+    expect(absentes).toEqual([])
+  })
+  it('les règles écrites dans les Fiches citent leur règle, au même niveau', () => {
+    expect(verifierReglesDesFiches(doc)).toEqual([])
+  })
+  it('les tableaux de jetons vivent entre balises', () => {
+    expect(verifierValeurs(doc)).toEqual([])
   })
   it('inventaires et Fiches d’accord', () => {
     expect(verifierInventaires(doc, FICHES_A_VENIR)).toEqual([])

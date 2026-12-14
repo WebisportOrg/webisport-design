@@ -16,6 +16,12 @@ abstract final class WsTokens {
   static const Color line = Color(0xFFDDE2E7);
   /// Le filet appuyé.
   static const Color lineStrong = Color(0xFFB9C2CC);
+  /// La bordure d’un champ, d’une liste de choix, d’une case ou d’un bouton à contour.
+  static const Color fieldBorder = Color(0xFF7A8796);
+  /// L’anneau de focus : 2 px, décalé de 2 px, fixe, jamais pris au Thème du Club (ADR 0009).
+  static const Color focus = Color(0xFF15191E);
+  /// Le contre-anneau du focus, posé dans le décalage sous l’anneau : à eux deux, ils tiennent 3:1 sur toute couleur.
+  static const Color focusBacking = Color(0xFFFFFFFF);
   /// La couleur de l’ombre dure.
   static const Color shadowColor = Color(0xFFAEB8C3);
   /// L’état réussi d’une chose.
@@ -23,13 +29,13 @@ abstract final class WsTokens {
   /// Le lavis du succès.
   static const Color successTint = Color(0xFFDEEBE6);
   /// L’état en attente ou à surveiller.
-  static const Color warning = Color(0xFF975A06);
+  static const Color warning = Color(0xFF8A4F00);
   /// Le lavis de l’avertissement.
-  static const Color warningTint = Color(0xFFEFE8DE);
+  static const Color warningTint = Color(0xFFEDE6DD);
   /// L’erreur, distincte du rouge d’accent (ADR 0002).
-  static const Color error = Color(0xFFB01048);
+  static const Color error = Color(0xFFAD2762);
   /// Le lavis de l’erreur.
-  static const Color errorTint = Color(0xFFF2DEE6);
+  static const Color errorTint = Color(0xFFF2E1EA);
   /// Fjalla One, en capitales par le style (Signature 1).
   static const String fontDisplay = 'Fjalla One';
   /// DM Sans, la police du texte.
