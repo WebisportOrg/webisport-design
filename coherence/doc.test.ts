@@ -4,11 +4,14 @@
 import { describe, expect, it } from 'vitest'
 import { FICHES_A_VENIR } from './a-venir.ts'
 import { lireDoc, PARTIES } from './doc.ts'
+import { verifierFloorRecopie } from './floor.ts'
 import { verifierFrontiere } from './frontiere.ts'
 import { verifierInventaires } from './inventaires.ts'
+import { verifierParite } from './parite.ts'
 import { verifierRegles } from './regles.ts'
 import { verifierReglesDesFiches } from './regles-des-fiches.ts'
 import { verifierRubriques } from './rubriques.ts'
+import { verifierSkill } from './skill.ts'
 import { verifierValeurs } from './valeurs.ts'
 
 const doc = lireDoc()
@@ -54,5 +57,14 @@ describe('la doc du dépôt', () => {
   })
   it('inventaires et Fiches d’accord', () => {
     expect(verifierInventaires(doc, FICHES_A_VENIR)).toEqual([])
+  })
+  it('chaque règle lint a sa règle ast-grep, et l’inverse (ADR 0008)', () => {
+    expect(verifierParite(doc)).toEqual([])
+  })
+  it('le Floor du Socle et des deux Gammes est recopié tel quel dans le skill', () => {
+    expect(verifierFloorRecopie(doc)).toEqual([])
+  })
+  it('le skill design-system est à la version du paquet, et dit ce qu’il doit dire', () => {
+    expect(verifierSkill(doc)).toEqual([])
   })
 })

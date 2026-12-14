@@ -89,4 +89,4 @@ Une liste fermée, cherchée en minuscules et en mot entier, l'apostrophe droite
 
 ## Jetons
 
-Aucun jeton. La liste des mots creux vit ici et nulle part ailleurs : la règle ast-grep `empty-words` la lit (ticket #20). La liste des termes « _Avoid_ » est générée depuis `webisport-context/CONTEXT.md`, jamais recopiée (récit 60).
+Aucun jeton. La liste des mots creux vit ici et nulle part ailleurs : `pnpm design:tokens` en écrit la règle ast-grep `empty-words`. La liste des termes « _Avoid_ » est tirée de `webisport-context/CONTEXT.md` par `pnpm vocabulaire`, jamais recopiée, et `pnpm design:tokens` en écrit la règle `context-vocabulary` (récit 60) ; un terme borné à un contexte (« for … », « when … ») reste à la relecture.
