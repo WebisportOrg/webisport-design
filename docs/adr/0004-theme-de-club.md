@@ -4,7 +4,7 @@ Aujourd'hui, un Club porte trois jeux de couleurs sans lien entre eux : les para
 
 **Ce qu'un Club fixe : deux couleurs et son écusson.** Il n'a pas de police à lui, puisque Fjalla One porte une Signature. `couleur_3` (texte sur primaire) disparaît : l'encre se calcule. Les couleurs de maillot restent des données sportives. Un Club ne touche jamais aux neutres, aux couleurs d'état, au focus, au désactivé, à la typographie, aux rayons, aux espacements, aux Composants ni aux Signatures.
 
-**Les Supports concernés** sont l'Application de Club, le tableau de bord, le Site public et les E-mails du club. Les apps sportives, webisport.com et les contenus de `webisport-studio` portent l'identité Webisport. Un Support porte une seule identité, fixée à sa création.
+**Les Supports concernés** sont l'Application de Club, le tableau de bord, le Site public et les E-mails du club. Les apps sportives, webisport.com et les contenus de `webisport-studio` portent l'identité Webisport, sauf un contenu consacré à un Club (visuel de match, captures stores, vidéo du Club), qui porte le Thème de ce Club (amendement de l'ADR 0010). Un Support porte une seule identité, fixée à sa création.
 
 **Les rôles s'attribuent par luminance, pas par ordre de saisie.** La couleur la plus foncée fait le chrome (Signature 3), l'autre fait l'accent. Si aucune ne tient un texte blanc à 4,5:1, le chrome prend un neutre foncé du Socle. Pour le Club, les champs s'appellent « Couleur principale » et « Couleur secondaire », et ces libellés ne décident d'aucun rôle.
 

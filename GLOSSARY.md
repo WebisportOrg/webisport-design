@@ -55,7 +55,7 @@ Le motif à bandes bleues et rouges du logo de Webisport, employé seul. Il n'ap
 _Avoid_: logo (le logo complet porte aussi le nom), icône
 
 **Néo** :
-Le personnage de Webisport, dessiné sur l'Emblème. Comme lui, il n'apparaît que sur les Supports à l'identité Webisport.
+Le personnage de Webisport, dessiné sur l'Emblème. Comme lui, il n'apparaît que sur les Supports à l'identité Webisport. C'est un Guide : il montre et explique dans les tutoriels, l'aide et le carton de fin des vidéos, jamais en tête d'une page ni dans un état vide (ADR 0010).
 _Avoid_: mascotte, avatar
 
 **Écusson** :
