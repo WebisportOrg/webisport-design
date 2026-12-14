@@ -7,57 +7,47 @@
 // - `museum_decor.g.dart` : `WsMuseumDecor`, le Décor du Musée, sous un nom qui l'isole. C'est sa
 //   seule sortie : il n'existe pas sur le web.
 // Toutes les couleurs sortent en `Color(0xFFRRGGBB)`, depuis le hex `srgb` de la source.
-import { estDecor, estRole, type Jeton, jetonsDe, type Source } from './lire.ts'
+import { estDecor, estRole, type Jeton, jetonsDe, type Source, unhandledType } from './lire.ts'
 
 const ENTETE =
   '// Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main.'
-
-interface Mesure {
-  value: number
-  unit: string
-}
 
 /** `colored-text` → `coloredText`, `museum.oak-dark` → `oakDark` (le dernier segment). */
 const camel = (nom: string) =>
   (nom.split('.').at(-1) ?? nom).replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase())
 
-const couleur = (v: unknown) => `Color(0xFF${(v as { hex: string }).hex.slice(1).toUpperCase()})`
+const couleur = (v: { hex: string }) => `Color(0xFF${v.hex.slice(1).toUpperCase()})`
 const nombre = (n: number) => String(n)
 
 /** La déclaration Dart d'un jeton, ou `undefined` s'il n'a pas d'équivalent. */
 function constante(j: Jeton): string | undefined {
-  const v = j.valeur
   const nom = camel(j.nom)
   switch (j.type) {
     case 'color':
-      return `static const Color ${nom} = ${couleur(v)};`
+      return `static const Color ${nom} = ${couleur(j.valeur)};`
     case 'dimension':
-      return `static const double ${nom} = ${nombre((v as Mesure).value)};`
+      return `static const double ${nom} = ${nombre(j.valeur.value)};`
     case 'number':
-      return `static const double ${nom} = ${nombre(v as number)};`
+      return `static const double ${nom} = ${nombre(j.valeur)};`
     case 'fontWeight':
-      return `static const FontWeight ${nom} = FontWeight.w${v};`
+      return `static const FontWeight ${nom} = FontWeight.w${j.valeur};`
     case 'fontFamily':
-      return `static const String ${nom} = '${(v as string[])[0]}';`
+      return `static const String ${nom} = '${j.valeur[0]}';`
     case 'duration': {
-      const m = v as Mesure
+      const m = j.valeur
       const ms = m.unit === 's' ? m.value * 1000 : m.value
       return `static const Duration ${nom} = Duration(milliseconds: ${ms});`
     }
     case 'cubicBezier':
-      return `static const Cubic ${nom} = Cubic(${(v as number[]).join(', ')});`
+      return `static const Cubic ${nom} = Cubic(${j.valeur.join(', ')});`
     case 'shadow': {
-      const o = (Array.isArray(v) ? v[0] : v) as {
-        color: unknown
-        offsetX: Mesure
-        offsetY: Mesure
-        blur: Mesure
-        spread: Mesure
-      }
+      const o = Array.isArray(j.valeur) ? j.valeur[0] : j.valeur
+      // Une ombre vide n'a pas d'équivalent en Dart.
+      if (!o) return undefined
       return `static const BoxShadow ${nom} = BoxShadow(color: ${couleur(o.color)}, offset: Offset(${o.offsetX.value}, ${o.offsetY.value}), blurRadius: ${o.blur.value}, spreadRadius: ${o.spread.value});`
     }
     default:
-      return undefined
+      return unhandledType(j)
   }
 }
 

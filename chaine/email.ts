@@ -41,10 +41,10 @@ const PAIRES: [Cle, Cle][] = [
 
 /** La valeur d'un jeton telle que l'écrit un e-mail : hex, nombre de px, ou pile de polices. */
 function valeurEmail(j: Jeton): string | number {
-  if (j.type === 'color') return couleurCss(j.valeur as { hex: string })
-  if (j.type === 'dimension') return (j.valeur as { value: number }).value
-  if (j.type === 'fontWeight') return j.valeur as number
-  return valeurCss(j) ?? ''
+  if (j.type === 'color') return couleurCss(j.valeur)
+  if (j.type === 'dimension') return j.valeur.value
+  if (j.type === 'fontWeight') return j.valeur
+  return valeurCss(j)
 }
 
 export function valeursEmail(source: Source, version: string): { fautes: string[]; json: string } {

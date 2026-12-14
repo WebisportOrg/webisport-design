@@ -13,17 +13,12 @@ import { valeurCss } from './sorties.ts'
 
 export const BALISE = /<!--\s*jetons:debut\b/
 
-interface Mesure {
-  value: number
-  unit: string
-}
-
 /** Une valeur dans le format des Fiches : les mesures en clair, le reste en code. */
 export function valeurEcrite(j: Jeton): string {
   switch (j.type) {
     case 'dimension':
     case 'duration': {
-      const { value, unit } = j.valeur as Mesure
+      const { value, unit } = j.valeur
       return `${String(value).replace('.', ',')} ${unit}`
     }
     case 'number':
@@ -82,7 +77,7 @@ export function reecrireFiche(
       fautes.push(...(fonds.length === 0 ? [inconnu(c[i] ?? '')] : absents.map(inconnu)))
       return undefined
     }
-    const css = (nom: string) => valeurCss(jetons.get(nom) as Jeton) ?? ''
+    const css = (nom: string) => valeurCss(jetons.get(nom) as Jeton)
     return contraste(css(j.nom), fonds.map(css))
   }
 

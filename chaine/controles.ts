@@ -14,6 +14,7 @@ import {
   type Jeton,
   type Permutation,
   type Source,
+  TOKEN_TYPES,
 } from './lire.ts'
 
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/
@@ -40,8 +41,12 @@ export function verifierSource(source: Source): string[] {
         fautes.add(`${j.nom} : nom hors de l’anglais ASCII en kebab-case (token-source)`)
       else if (ETAT.test(j.nom))
         fautes.add(`${j.nom} : un nom de jeton ne porte pas d’état (token-source)`)
-      const v = j.valeur as { colorSpace?: string; hex?: string }
-      if (j.type === 'color' && (v.colorSpace !== 'srgb' || !/^#[0-9a-f]{6}$/.test(v.hex ?? '')))
+      if (!TOKEN_TYPES.includes(j.type))
+        fautes.add(`${j.nom} : type ${j.type}, qu’aucune sortie n’émet (token-source)`)
+      if (
+        j.type === 'color' &&
+        (j.valeur.colorSpace !== 'srgb' || !/^#[0-9a-f]{6}$/.test(j.valeur.hex ?? ''))
+      )
         fautes.add(`${j.nom} : couleur hors sRGB ou sans hex (token-source)`)
       const arbitrage = j.ext.arbitration
       if (arbitrage && (arbitrage.status !== A_ARBITRER || !arbitrage.source))
@@ -81,7 +86,7 @@ export function verifierContrastes(source: Source): string[] {
       const j = jetons.get(nom)
       if (!j || j.type !== 'color')
         throw new Error(`${nom} : jeton de couleur inconnu dans une paire`)
-      return couleurCss(j.valeur as { hex: string; alpha?: number })
+      return couleurCss(j.valeur)
     }
     const ou = `${p.gamme}, ${p.club}`
     for (const j of jetons.values() as Iterable<Jeton>) {

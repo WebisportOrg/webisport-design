@@ -132,6 +132,16 @@ describe('pnpm design:tokens : les contrôles refusent d’écrire', () => {
     )
   })
 
+  it('un jeton d’un type qu’aucune sortie n’émet', async () => {
+    await refuse(
+      'socle.tokens.json',
+      (j) => {
+        j.color['stroke-test'] = { $type: 'strokeStyle', $value: 'dashed' }
+      },
+      /color.stroke-test : type strokeStyle, qu’aucune sortie n’émet/,
+    )
+  })
+
   it('une paire déclarée sous son seuil, calculée sur les hex émis', async () => {
     await refuse(
       'socle.tokens.json',

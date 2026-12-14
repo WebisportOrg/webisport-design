@@ -50,7 +50,7 @@ const sansCommentaires = (svg: string) => svg.replace(/<!--[\s\S]*?-->/g, '')
 
 function hexDe(source: Source, nom: string): string {
   const jeton = source.appliquer({ gamme: 'outils', club: 'webisport' }).get(nom)
-  const hex = (jeton?.valeur as { hex?: string } | undefined)?.hex
+  const hex = jeton?.type === 'color' ? jeton.valeur.hex : undefined
   if (!hex) throw new Error(`${nom} : couleur absente de la source`)
   return hex.toLowerCase()
 }
@@ -147,8 +147,12 @@ ${poses.join('\n')}
  */
 export function socleDesGabarits(source: Source): string {
   const jetons = source.appliquer({ gamme: 'outils', club: 'webisport' })
-  const famille = jetons.get('font.display')?.valeur as string[] | undefined
-  const texte = jetons.get('font.text')?.valeur as string[] | undefined
+  const familleDe = (nom: string) => {
+    const j = jetons.get(nom)
+    return j?.type === 'fontFamily' ? j.valeur : undefined
+  }
+  const famille = familleDe('font.display')
+  const texte = familleDe('font.text')
   return `// ${ENTETE}
 
 /** Les valeurs du Socle que les gabarits de l'Écusson lisent (Fiche Écusson). */

@@ -36,11 +36,66 @@ export interface Arbitration {
   note?: string
 }
 
+/** Une mesure DTCG : `dimension` ou `duration`. */
+export interface Measure {
+  value: number
+  unit: string
+}
+
+/** Une couleur DTCG telle que la source l'écrit : sRGB, avec son hex (contrôle `token-source`). */
+export interface ColorValue {
+  colorSpace?: string
+  components?: number[]
+  hex: string
+  alpha?: number
+}
+
+/** Une ombre DTCG. */
+export interface ShadowLayer {
+  color: ColorValue
+  offsetX: Measure
+  offsetY: Measure
+  blur: Measure
+  spread: Measure
+  inset?: boolean
+}
+
+/**
+ * La valeur d'un jeton, discriminée par son type : un émetteur qui `switch` sur `type` sans traiter
+ * l'un d'eux ne compile pas. Un type absent d'ici est refusé par les contrôles (`TOKEN_TYPES`).
+ */
+export type TypedValue =
+  | { type: 'color'; valeur: ColorValue }
+  | { type: 'dimension'; valeur: Measure }
+  | { type: 'duration'; valeur: Measure }
+  | { type: 'number'; valeur: number }
+  | { type: 'fontWeight'; valeur: number }
+  | { type: 'fontFamily'; valeur: string[] }
+  | { type: 'cubicBezier'; valeur: number[] }
+  | { type: 'shadow'; valeur: ShadowLayer | ShadowLayer[] }
+
+export type TokenType = TypedValue['type']
+
+/** Les types de jeton que les sorties savent émettre. */
+export const TOKEN_TYPES: readonly TokenType[] = [
+  'color',
+  'dimension',
+  'duration',
+  'number',
+  'fontWeight',
+  'fontFamily',
+  'cubicBezier',
+  'shadow',
+]
+
+/** Pour le `default` d'un `switch` sur `type` : ne compile que si tous les types sont traités. */
+export function unhandledType(token: never): never {
+  throw new Error(`type de jeton non traité : ${(token as { type: string }).type}`)
+}
+
 /** Ce que les sorties et les contrôles lisent d'un jeton. */
-export interface Jeton {
+export type Jeton = TypedValue & {
   nom: string
-  type: string
-  valeur: unknown
   description?: string
   /** L'extension `fr.webisport.design`. */
   ext: {
@@ -153,6 +208,8 @@ export async function lireSource(
     const resultat = new Map(
       tries.map((t) => [
         t.id,
+        // Terrazzo a validé la valeur selon son type DTCG ; un type qu'aucune sortie n'émet passe
+        // ici tel quel et les contrôles le refusent (`verifierSource`).
         {
           nom: t.id,
           type: t.$type,
@@ -161,7 +218,7 @@ export async function lireSource(
           ext: ((t.$extensions as Record<string, unknown> | undefined)?.[EXTENSION] ??
             {}) as Jeton['ext'],
           alias: typeof t.aliasOf === 'string' ? t.aliasOf : undefined,
-        },
+        } as Jeton,
       ]),
     )
     cache.set(cle, resultat)

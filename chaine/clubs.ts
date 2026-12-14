@@ -131,7 +131,7 @@ const ROLES: Role[] = [
   },
 ]
 
-const hexDe = (j: Jeton | undefined) => (j?.valeur as { hex?: string } | undefined)?.hex
+const hexDe = (j: Jeton | undefined) => (j?.type === 'color' ? j.valeur.hex : undefined)
 
 /** Les valeurs du Socle que la règle lit, prises dans la source (le modifier `club` retiré). */
 export function socleDeLaRegle(source: Source): { socle?: Socle; fautes: string[] } {

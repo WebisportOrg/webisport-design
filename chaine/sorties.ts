@@ -4,15 +4,18 @@
 // Toutes les couleurs sortent en hex `srgb` (récit 11). Copié de Katalyx (`chaine/sorties.ts`,
 // v0.2.1) puis adapté : deux Gammes, pas de sombre, pas de `@source` (aucun Composant React).
 import { couleurCss } from './controles.ts'
-import { estRole, type Gamme, type Jeton, type Source } from './lire.ts'
+import {
+  estRole,
+  type Gamme,
+  type Jeton,
+  type Measure,
+  type ShadowLayer,
+  type Source,
+  unhandledType,
+} from './lire.ts'
 
 export const ENTETE =
   'Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main.'
-
-interface Mesure {
-  value: number
-  unit: string
-}
 
 /** Une police livrée, telle que le manifeste du script `polices` la décrit. */
 export interface PoliceLivree {
@@ -27,59 +30,47 @@ export interface PoliceLivree {
 // --- Valeurs ---------------------------------------------------------------------------------------
 
 const familles = (f: string[]) => f.map((n) => (/\s/.test(n) ? `"${n}"` : n)).join(', ')
-const mesure = (m: Mesure) => (m.value === 0 ? '0' : `${m.value}${m.unit}`)
-const duree = (m: Mesure) => (m.value === 0 ? '0s' : `${m.value}${m.unit}`)
+const mesure = (m: Measure) => (m.value === 0 ? '0' : `${m.value}${m.unit}`)
+const duree = (m: Measure) => (m.value === 0 ? '0s' : `${m.value}${m.unit}`)
 
-interface Ombre {
-  color: { hex: string; alpha?: number }
-  offsetX: Mesure
-  offsetY: Mesure
-  blur: Mesure
-  spread: Mesure
-  inset?: boolean
-}
-
-const ombreCss = (o: Ombre) =>
+const ombreCss = (o: ShadowLayer) =>
   `${o.inset ? 'inset ' : ''}${[o.offsetX, o.offsetY, o.blur, o.spread].map(mesure).join(' ')} ${couleurCss(o.color)}`
 
-/** La valeur CSS d'un jeton, ou `undefined` s'il ne sort pas en variable. */
-export function valeurCss(j: Jeton): string | undefined {
-  const v = j.valeur
+/** La valeur CSS d'un jeton. */
+export function valeurCss(j: Jeton): string {
   switch (j.type) {
     case 'color':
-      return couleurCss(v as { hex: string; alpha?: number })
+      return couleurCss(j.valeur)
     case 'dimension': {
-      const m = v as Mesure
+      const m = j.valeur
       // 16 px font 1 rem : la taille de texte de base du navigateur.
       return j.ext.unit === 'rem' && m.unit === 'px'
         ? mesure({ value: m.value / 16, unit: 'rem' })
         : mesure(m)
     }
     case 'duration':
-      return duree(v as Mesure)
+      return duree(j.valeur)
     case 'shadow': {
-      const ombres = Array.isArray(v) ? v : [v]
+      const ombres = Array.isArray(j.valeur) ? j.valeur : [j.valeur]
       return ombres.length === 0 ? 'none' : ombres.map(ombreCss).join(', ')
     }
     case 'fontWeight':
     case 'number':
-      return String(v)
+      return String(j.valeur)
     case 'cubicBezier':
-      return `cubic-bezier(${(v as number[]).join(', ')})`
+      return `cubic-bezier(${j.valeur.join(', ')})`
     case 'fontFamily':
-      return familles(v as string[])
+      return familles(j.valeur)
     default:
-      return undefined
+      return unhandledType(j)
   }
 }
 
 /** Les déclarations `--ws-*` des rôles. */
 function declarations(jetons: Map<string, Jeton>): string[] {
-  return [...jetons.values()].flatMap((j) => {
-    if (!estRole(j.nom)) return []
-    const valeur = valeurCss(j)
-    return valeur === undefined ? [] : [`--ws-${j.nom}: ${valeur};`]
-  })
+  return [...jetons.values()].flatMap((j) =>
+    estRole(j.nom) ? [`--ws-${j.nom}: ${valeurCss(j)};`] : [],
+  )
 }
 
 const regle = (selecteur: string, lignes: string[], retrait = '') =>

@@ -95,7 +95,7 @@ async function contexte(): Promise<Contexte> {
     return j
   }
   const css = (nom: string, gamme: Gamme = 'outils', club = 'webisport') =>
-    valeurCss(jeton(nom, gamme, club)) ?? ''
+    valeurCss(jeton(nom, gamme, club))
   return { source, themes: vecteurs.themes, css, jeton }
 }
 
@@ -252,7 +252,7 @@ function planchecouleur(c: Contexte): string {
   const fondEcran = c.css('color.neutral.100')
   const lignes = couleurs
     .map((j) => {
-      const v = valeurCss(j) ?? ''
+      const v = valeurCss(j)
       return `<tr><td><span class="pastille" style="background:${v}"></span></td><td><code>${j.nom}</code>${marque(j)}</td><td class="hex">${v}</td><td class="num">${ratio(v, fondClair)}</td><td class="num">${ratio(v, fondEcran)}</td><td class="num">${ratio(c.css('color.ink.light'), v)}</td><td class="num">${ratio(c.css('color.ink.dark'), v)}</td></tr>`
     })
     .join('\n')
