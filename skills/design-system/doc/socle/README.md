@@ -2,7 +2,9 @@
 
 Ce qui vaut pour tout Support, quelle que soit sa Gamme : identité, jetons primitifs, Signatures, accessibilité, règles et E-mails du club. Le Socle n'a aucun Composant (ADR 0003). Ses règles sont dans [`regles.md`](regles.md) ; ses Fiches de Fondation dans `fondations/`, écrites depuis le [gabarit](_gabarits/fiche-fondation.md).
 
-Les Fiches du premier lot (Couleur, Typographie, Écusson, Règles, Accessibilité, Rédaction, Signatures) sont écrites au ticket #18, celles du second lot avant la v1.
+Les Fiches du premier lot, Spécifiées avant tout code de Pilote : [Couleur](fondations/couleur.md), [Typographie](fondations/typographie.md), [Écusson](fondations/ecusson.md), [Règles](fondations/regles.md), [Accessibilité](fondations/accessibilite.md), [Rédaction](fondations/redaction.md) et [Signatures](fondations/signatures.md). Celles du second lot (Espacement, Rayon, Élévation, Mouvement, Icônes, E-mails du club, Emblème et Néo, Assistant) le seront avant la v1.
+
+Les **Planches** montrent ces Fiches rendues depuis les sorties de la chaîne, sous l'identité Webisport et sous chaque Thème de référence : `pnpm planches` les écrit dans `node_modules/.cache/planches/` (`--captures` ajoute une capture PNG par page). Elles servent au conseil d'agents et aux validations de Victor, et ne sont jamais comparées par capture.
 
 ## Valeurs à arbitrer
 

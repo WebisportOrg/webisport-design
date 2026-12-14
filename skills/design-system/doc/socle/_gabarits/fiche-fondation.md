@@ -31,6 +31,19 @@ Recopier ce fichier dans `socle/fondations/<nom-en-ascii>.md` (ou dans `<gamme>/
 
 Tant que la Fiche est Brouillon, une valeur qu'aucun ADR ne fixe est une **proposition**, marquée « à arbitrer » dans la source avec sa provenance (voir la liste du [Socle](../README.md)). La Fiche le dit dans une colonne **Provenance**, et une colonne **Autre option** quand un autre choix se défend. Elle passe Spécifiée une fois chaque proposition tranchée.
 
+#### Statut
+
+- **Brouillon** : la Fiche s'écrit ; une rubrique peut rester vide, une valeur peut rester une proposition « à arbitrer ».
+- **Spécifiée** : toutes les rubriques sont remplies, chaque valeur est tranchée ; le code d'un Pilote peut partir d'elle (ADR 0011).
+- **Prête** : la Fiche est éprouvée dans un Pilote ; pour un Composant interactif, après un passage au lecteur d'écran (VoiceOver ou TalkBack, NVDA).
+- **Dépréciée** : la Fiche reste lisible, mais ce qu'elle décrit ne s'emploie plus ; son emploi est Floor (récit 58).
+
+Les tests de la doc refusent une Fiche Spécifiée ou Prête à qui manque une rubrique, une ligne « Critères RGAA » ou, pour un Composant, le tableau des contrastes par état.
+
+#### Onglet Accessibilité
+
+La rubrique « Accessibilité » commence par une ligne qui cite les critères du RGAA concernés, avec la version du référentiel : `**Critères RGAA** (4.1.2) : 3.2, 3.3.` Le RGAA sert de grille, selon la méthode du DSFR, sans déclaration de conformité (ADR 0009). Suivent les contrastes mesurés, dans un tableau de paires entre balises (colonnes **Jeton**, **Sur**, **Seuil**, puis **Ratio** et **Tient** que la chaîne calcule), et les échecs connus, écrits franchement.
+
 ## Rôle
 
 <!-- Ce que la Fondation fixe, pour qui, et ce qu'elle ne fixe pas. -->
@@ -45,7 +58,7 @@ Tant que la Fiche est Brouillon, une valeur qu'aucun ADR ne fixe est une **propo
 
 ## Accessibilité
 
-<!-- Les critères RGAA concernés, et les contrastes mesurés par état, dans un tableau de paires entre balises. -->
+<!-- La ligne « **Critères RGAA** », puis les contrastes mesurés, dans un tableau de paires entre balises. -->
 
 ## À faire / À éviter
 
