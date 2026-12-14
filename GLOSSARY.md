@@ -12,9 +12,25 @@ _Avoid_: charte, kit de marque (l'actuel `webisport-studio/brand/`, qu'il doit r
 Ce qui applique le design system à un public : une app Flutter, le tableau de bord, un Site public du club, les E-mails du club, le site webisport.com, un contenu de `webisport-studio`. L'assistant WhatsApp n'est un Support que pour la Rédaction.
 _Avoid_: produit, canal, surface
 
+**Socle** :
+Ce qui vaut pour tout Support, quelle que soit sa Gamme : identité, jetons primitifs, Signatures, accessibilité, règles, et les E-mails du club. Il n'a aucun Composant.
+_Avoid_: base, noyau, core
+
+**Gamme** :
+L'application du Socle à une famille de Supports qui partagent un usage. Une Gamme ne crée aucune valeur : elle choisit parmi celles du Socle et leur donne un rôle. Il y en a deux, Outils et Publication. Leurs noms prennent une majuscule et restent invariables (« la Gamme Outils »).
+_Avoid_: Déclinaison (mot exclu), famille (la famille d'un Membre), thème, variante
+
+**Outils** :
+La Gamme des Supports dont on se sert : les apps Flutter (apps sportives, Applications de Club, Musée compris) et le tableau de bord.
+_Avoid_: Produit (le produit de la boutique), app, interne
+
+**Publication** :
+La Gamme des Supports qu'on lit ou qu'on regarde : les Sites publics du club, webisport.com et les contenus de `webisport-studio`.
+_Avoid_: vitrine, marketing, éditorial
+
 **Thème de Club** :
-Les valeurs d'identité propres à un Club (couleurs, écusson) que le design system permet de substituer à celles de Webisport sur les Supports du Club, sans toucher à la structure, aux composants ni à l'accessibilité.
-_Avoid_: marque blanche (le principe, pas l'objet), skin, couleurs du club, `ws_theme`
+Les valeurs d'identité propres à un Club, deux couleurs et son écusson, que le design system substitue à celles de Webisport sur les Supports du Club, dans toutes les Gammes. Ce n'est pas une couche : il ne change ni la structure, ni les Composants, ni la typographie, ni les couleurs d'état, ni l'accessibilité. Un Support porte une seule identité, celle d'un Club ou celle de Webisport, fixée à sa création.
+_Avoid_: marque blanche (le principe, pas l'objet), skin, couleurs du club, `ws_theme`, police du club
 
 ## Identité
 
@@ -30,6 +46,48 @@ _Avoid_: logo (le logo complet porte aussi le nom), icône
 Le personnage de Webisport, dessiné sur l'Emblème. Comme lui, il n'apparaît que sur les Supports à l'identité Webisport.
 _Avoid_: mascotte, avatar
 
+**Écusson** :
+Le logo d'un Club, sa propriété. Sur les Supports du Club, il tient la place de l'Emblème, et le design system dit seulement comment l'employer : jamais recoloré, recadré, ombré ni placé dans les bandes.
+_Avoid_: logo du club, blason, emblème (réservé à Webisport)
+
+## La doc du design system
+
+Termes repris de `katalyx-design`, avec le même sens.
+
+**Fondation** :
+Une famille de valeurs (couleur, typographie, espacement, écusson…), décrite par une Fiche et portée par des jetons. Les Fondations primitives sont du Socle, les jetons de rôle sont de chaque Gamme.
+_Avoid_: base, variables, style
+
+**Composant** :
+Un élément d'interface ou de contenu, avec sa Fiche, qui sert dans au moins deux Supports d'une même Gamme. Le Socle n'en a aucun.
+_Avoid_: widget, bloc, élément partagé
+
+**Modèle** :
+Une composition récurrente de Composants dans une Gamme, décrite par une Fiche et un exemple, jamais livrée comme du code.
+_Avoid_: template, gabarit, pattern
+
+**Fiche** :
+La page de doc d'une Fondation, d'un Composant ou d'un Modèle, au statut Brouillon, Spécifiée, Prête ou Dépréciée.
+_Avoid_: page, spec, documentation du composant
+
+**Floor** :
+Le niveau des règles qui bloquent toujours, sans Levée possible : accessibilité, honnêteté, Signatures, tics interdits, emploi d'un élément Déprécié.
+_Avoid_: règle critique, obligatoire
+
+**Reflex** :
+Le niveau des règles qui sont un bon défaut avec de vraies exceptions : elles bloquent, sauf Levée.
+_Avoid_: recommandation, convention
+
+**Finish** :
+Le niveau des règles de soin, jamais bloquantes.
+_Avoid_: bonus, nice-to-have
+
+**Levée** :
+L'exception écrite et justifiée à une règle Reflex, à côté de ce qu'elle excepte.
+_Avoid_: dérogation, ignore
+
 ## Mots exclus
 
-**Déclinaison** : déjà pris par le domaine Webisport, où il désigne une variante d'un produit de la boutique (Product Variant, `webisport-context/CONTEXT.md`). Le design system ne l'emploie pas, même pour nommer ses couches.
+**Déclinaison** : déjà pris par le domaine Webisport, où il désigne une variante d'un produit de la boutique (Product Variant, `webisport-context/CONTEXT.md`). Le design system ne l'emploie pas, même pour nommer ses couches : il dit Gamme.
+
+**Produit** : désigne dans le domaine un produit de la boutique. Le design system ne l'emploie pas pour nommer une Gamme : il dit Outils.
