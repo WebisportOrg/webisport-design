@@ -1,0 +1,17 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+<title>webisport-design</title>
+<rect width="256" height="256" rx="48" fill="#F4F8FB"/>
+<g fill="none" stroke-linecap="round">
+<path d="M66 54Q110 40 168 66" stroke="#004AAD" stroke-width="16"/>
+<path d="M40 98Q72 62 150 90" stroke="#004AAD" stroke-width="22"/>
+<path d="M36 140Q66 104 140 132" stroke="#DA1212" stroke-width="22"/>
+</g>
+<g fill="#004AAD"><circle cx="194" cy="80" r="10"/><circle cx="180" cy="110" r="13"/></g>
+<circle cx="168" cy="148" r="11" fill="#DA1212"/>
+<rect x="36" y="180" width="184" height="44" rx="10" fill="#0A286E"/>
+<rect x="48" y="190" width="24" height="24" rx="4" fill="#004AAD" stroke="#F4F8FB" stroke-width="2"/>
+<rect x="80" y="190" width="24" height="24" rx="4" fill="#DA1212"/>
+<rect x="112" y="190" width="24" height="24" rx="4" fill="#F4F8FB"/>
+<rect x="144" y="190" width="24" height="24" rx="4" fill="#35BEAE"/>
+<rect x="176" y="196" width="32" height="5" rx="2.5" fill="#F4F8FB"/><rect x="176" y="205" width="22" height="4" rx="2" fill="#F4F8FB" opacity=".7"/>
+</svg>
