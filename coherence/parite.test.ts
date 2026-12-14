@@ -48,7 +48,7 @@ describe('parite : chaque règle lint a sa règle ast-grep, et l’inverse', () 
     })
     expect(verifierParite(doc)).toEqual([
       `${RULES}/hardcoded-color.yml : id « hardcoded-colour/dart » au lieu de « hardcoded-color/<langage> »`,
-      `${RULES}/hardcoded-color.yml : langage « go » hors de dart, php, css, tsx`,
+      `${RULES}/hardcoded-color.yml : langage « go » hors de dart, php, css, tsx, html`,
       `${RULES}/hardcoded-color.yml : le message de hardcoded-color/go ne commence pas par « hardcoded-color : »`,
     ])
   })

@@ -1,9 +1,12 @@
-# outline-none (Floor) : jamais outline: none sans un anneau de remplacement dans la même règle
-# (ADR 0009 ; récit 59).
+# outline-none (Floor) : jamais outline: none sans un anneau de remplacement visible dans la même
+# règle (ADR 0009 ; récit 59). Seul compte un remplacement qui se voit : un `outline` non nul, une
+# `box-shadow` ou une bordure. `outline-offset`, `outline-color` ou `outline-width` seuls ne
+# rendent pas l'anneau retiré. En PHP, le HTML hors des balises (attributs `style`, `<style>`) est
+# lu par le document `html`, et le CSS d'un `<style>` par le document `css`.
 id: outline-none/css
 language: css
 severity: error
-message: 'outline-none : outline: none sans anneau de remplacement ; garder l’anneau de focus du Socle (2 px, décalé de 2 px, var(--ws-focus)), voir doc/socle/fondations/accessibilite.md'
+message: 'outline-none : outline: none sans anneau de remplacement visible ; garder l’anneau de focus du Socle (2 px, décalé de 2 px, var(--ws-focus)), voir doc/socle/fondations/accessibilite.md'
 rule:
   kind: declaration
   regex: '^outline\s*:\s*(?:none|0)\b'
@@ -12,22 +15,37 @@ rule:
       kind: block
       has:
         kind: declaration
-        regex: '^(?:box-shadow|outline-offset|outline-color|outline-width)\s*:|^outline\s*:\s*(?:[1-9]|var|thin|medium|thick)'
+        any:
+          - regex: '^outline\s*:\s*(?:[1-9]|var|thin|medium|thick|solid|dashed|dotted|double|auto)'
+          - regex: '^outline-style\s*:\s*(?:solid|dashed|dotted|double|auto)'
+          - all:
+              - regex: '^(?:box-shadow|border(?:-(?:top|right|bottom|left|block|inline)(?:-(?:start|end))?)?)\s*:'
+              - not: { regex: ':\s*(?:none|0)\s*;?$' }
 ---
 id: outline-none/php
 language: php
 severity: error
-message: 'outline-none : outline: none sans anneau de remplacement, voir doc/socle/fondations/accessibilite.md'
+message: 'outline-none : outline: none sans anneau de remplacement visible, voir doc/socle/fondations/accessibilite.md'
 rule:
   kind: string_content
   regex: 'outline\s*:\s*(?:none|0)\b'
-  not: { regex: 'box-shadow|outline-offset|outline-color' }
+  not: { regex: '(?:^|[;\s"''])(?:outline\s*:\s*(?:[1-9]|var|thin|medium|thick|solid|dashed|dotted|double|auto)|outline-style\s*:\s*(?:solid|dashed|dotted|double|auto)|(?:box-shadow|border(?:-[a-z-]+)?)\s*:\s*(?:[1-9]|var|inset|thin|medium|thick|solid|dashed|dotted|double))' }
+---
+id: outline-none/html
+language: html
+severity: error
+message: 'outline-none : outline: none sans anneau de remplacement visible, voir doc/socle/fondations/accessibilite.md'
+rule:
+  kind: attribute_value
+  regex: '(?:^|;)\s*outline\s*:\s*(?:none|0)\b'
+  inside: { kind: quoted_attribute_value, inside: { kind: attribute, has: { kind: attribute_name, regex: '^style$' } } }
+  not: { regex: '(?:^|;)\s*(?:outline\s*:\s*(?:[1-9]|var|thin|medium|thick|solid|dashed|dotted|double|auto)|outline-style\s*:\s*(?:solid|dashed|dotted|double|auto)|(?:box-shadow|border(?:-[a-z-]+)?)\s*:\s*(?:[1-9]|var|inset|thin|medium|thick|solid|dashed|dotted|double))' }
 ---
 id: outline-none/tsx
 language: tsx
 severity: error
-message: 'outline-none : outline-none sans anneau de remplacement ; garder l’anneau de focus du Socle (outline-focus), voir doc/socle/fondations/accessibilite.md'
+message: 'outline-none : outline-none sans anneau de remplacement visible ; garder l’anneau de focus du Socle (outline-2 outline-offset-2 outline-focus), voir doc/socle/fondations/accessibilite.md'
 rule:
   kind: string_fragment
   regex: '(?:^|\s)(?:[\w-]+:)*outline-(?:none|hidden)(?:\s|$)'
-  not: { regex: '(?:^|\s)(?:[\w-]+:)*(?:ring-|outline-(?:\d|solid|offset|focus))' }
+  not: { regex: '(?:^|\s)(?:[\w-]+:)*(?:ring(?:-\d+)?|outline(?:-(?:\d+|solid|dashed|dotted|double))?|border(?:-[trblxy])?(?:-\d+)?|shadow(?:-[\w-]+)?)(?:\s|$)' }

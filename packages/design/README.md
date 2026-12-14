@@ -57,7 +57,7 @@ Elle écrit le Thème résolu d'un Club, calculé par la même règle : c'est le
 
 ## Les garde-fous d'un Support
 
-Les garde-fous viennent tous de ce paquet, par la commande `webisport-design`, qui embarque ast-grep à une version épinglée (ADR 0008) : les mêmes règles en YAML (`rules/<règle>.yml`, un document par langage) lisent le Dart, le PHP, le JS, le CSS et le TSX. Elles montent avec le paquet et avec le skill `design-system`, dans la même PR du Support.
+Les garde-fous viennent tous de ce paquet, par la commande `webisport-design`, qui embarque ast-grep à une version épinglée (ADR 0008) : les mêmes règles en YAML (`rules/<règle>.yml`, un document par langage) lisent le Dart, le PHP (et le HTML écrit hors de ses balises), le JS, le CSS et le TSX. Elles montent avec le paquet et avec le skill `design-system`, dans la même PR du Support.
 
 ```sh
 npx webisport-design init --gamme outils --identite club   # ou --gamme publication, --identite webisport
@@ -77,7 +77,7 @@ npm run design:check                                        # webisport-design v
 
 Une Levée, pour une règle Reflex seulement, s'écrit dans un commentaire, sur la ligne au-dessus du code qu'elle excepte : `ast-grep-ignore: <règle> — <raison>`. Pour une règle jugée à la relecture : `levée: <règle> — <raison>`. Un `ast-grep-ignore` nu, ou suffixé d'un langage, est refusé : il lèverait toutes les règles.
 
-Ne sont jamais jugés : les dépendances (`node_modules/`, `vendor/`), les sorties (`build/`, `dist/`, `.dart_tool/`), le code généré (`*.g.dart`, `*.freezed.dart`), les tests, `.claude/` et la copie du paquet (`assets/vendor/webisport-design/`). Le code de la visite spatiale du Musée vit sous un dossier `museum/` : c'est le seul endroit où les jetons du Décor sont permis. En PHP, ast-grep lit le code entre `<?php` et `?>` (chaînes, heredocs) ; le HTML écrit hors des balises PHP n'est pas lu, et reste à la relecture.
+Ne sont jamais jugés : les dépendances (`node_modules/`, `vendor/`), les sorties (`build/`, `dist/`, `.dart_tool/`), le code généré (`*.g.dart`, `*.freezed.dart`), les tests, `.claude/` et la copie du paquet (`assets/vendor/webisport-design/`). Le code de la visite spatiale du Musée vit sous un dossier `museum/` : c'est le seul endroit où les jetons du Décor sont permis. Un fichier PHP est lu deux fois : son code entre `<?php` et `?>` (chaînes, heredocs) par les documents `php`, puis le HTML écrit hors des balises PHP par les documents `html` (attributs, balises) et, dans ses `<style>`, par les documents `css`. Un attribut écrit par PHP au milieu d'une balise (`<img <?php echo $attrs; ?>>`) n'y est pas vu : écrire `alt` et `style` en clair.
 
 ### Dans la CI de chaque Support
 

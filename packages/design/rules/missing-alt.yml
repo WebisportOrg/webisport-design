@@ -25,6 +25,18 @@ rule:
   regex: '<img\b'
   not: { regex: '<img\b[^>]*\balt=' }
 ---
+# Le HTML d'un fichier PHP écrit hors des balises `<?php ?>`.
+id: missing-alt/html
+language: html
+severity: error
+message: 'missing-alt : image sans attribut alt ; alt="" si elle est décorative, voir doc/socle/fondations/accessibilite.md'
+rule:
+  any:
+    - kind: start_tag
+    - kind: self_closing_tag
+  has: { kind: tag_name, regex: '^(?i)img$' }
+  not: { has: { kind: attribute, has: { kind: attribute_name, regex: '^(?i)alt$' } } }
+---
 id: missing-alt/tsx
 language: tsx
 severity: error

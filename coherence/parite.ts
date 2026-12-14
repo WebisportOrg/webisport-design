@@ -9,7 +9,8 @@ import { reglesDe } from './regles.ts'
 
 /** Le dossier des règles ast-grep, dans le paquet : un fichier par règle, un document par langage. */
 export const RULES = 'packages/design/rules'
-export const LANGAGES_AST_GREP = ['dart', 'php', 'css', 'tsx']
+// `html` : le HTML d'un fichier PHP écrit hors de ses balises (`src/guardrails/engine.ts`).
+export const LANGAGES_AST_GREP = ['dart', 'php', 'css', 'tsx', 'html']
 
 export function verifierParite(doc: Doc): string[] {
   const regles = new Map(reglesDe(doc).map((r) => [r.identifiant, r]))
