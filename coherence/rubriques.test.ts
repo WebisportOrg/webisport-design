@@ -6,12 +6,22 @@ import { verifierRubriques } from './rubriques.ts'
 const FONDATION = RUBRIQUES.socle.fondation ?? []
 const COMPOSANT_OUTILS = RUBRIQUES.outils.composant ?? []
 const COMPOSANT_PUBLICATION = RUBRIQUES.publication.composant ?? []
+const ACCESSIBILITE = '**Critères RGAA** (4.1.2) : 3.2, 3.3.'
+const ACCESSIBILITE_COMPOSANT = `${ACCESSIBILITE}
+
+<!-- jetons:debut bouton -->
+| Jeton | État | Sur | Seuil | Ratio | Tient |
+|---|---|---|---|---|---|
+| \`on-chrome\` | repos | \`chrome\` | 4,5:1 | 8,13:1 | oui |
+<!-- jetons:fin -->`
 
 describe('rubriques : la forme et le statut des Fiches et des gabarits', () => {
   it('accepte une Fiche de chaque sorte, avec les rubriques de sa Gamme', () => {
     const doc = docDe({
       'socle/fondations/rayon.md': ficheDe('nom: Rayon\nstatut: Brouillon', FONDATION),
-      'outils/composants/bouton.md': ficheDe('nom: Bouton\nstatut: Spécifiée', COMPOSANT_OUTILS),
+      'outils/composants/bouton.md': ficheDe('nom: Bouton\nstatut: Spécifiée', COMPOSANT_OUTILS, {
+        Accessibilité: ACCESSIBILITE_COMPOSANT,
+      }),
       'publication/composants/bandes.md': ficheDe(
         'nom: Bandes\nstatut: Brouillon',
         COMPOSANT_PUBLICATION,
@@ -60,10 +70,28 @@ describe('rubriques : la forme et le statut des Fiches et des gabarits', () => {
       'socle/fondations/a.md': ficheDe('nom: A\nstatut: Brouillon', FONDATION, { Jetons: '' }),
       'socle/fondations/b.md': ficheDe('nom: B\nstatut: Prête', FONDATION, {
         Jetons: '<!-- rien -->',
+        Accessibilité: ACCESSIBILITE,
       }),
     })
     expect(verifierRubriques(doc)).toEqual([
       'socle/fondations/b.md : rubrique « Jetons » vide alors que la Fiche est Prête',
+    ])
+  })
+
+  it('une Fiche Spécifiée ou Prête cite ses critères RGAA ; une Fiche de Composant mesure ses contrastes par état (récit 29)', () => {
+    const doc = docDe({
+      'socle/fondations/a.md': ficheDe('nom: A\nstatut: Brouillon', FONDATION),
+      'socle/fondations/b.md': ficheDe('nom: B\nstatut: Spécifiée', FONDATION),
+      'outils/composants/bouton.md': ficheDe('nom: Bouton\nstatut: Prête', COMPOSANT_OUTILS, {
+        Accessibilité: ACCESSIBILITE,
+      }),
+      'outils/composants/champ.md': ficheDe('nom: Champ\nstatut: Prête', COMPOSANT_OUTILS, {
+        Accessibilité: ACCESSIBILITE_COMPOSANT,
+      }),
+    })
+    expect(verifierRubriques(doc)).toEqual([
+      'outils/composants/bouton.md : Accessibilité sans tableau de contrastes par état (colonnes Jeton, État, Sur et Seuil, entre balises jetons)',
+      'socle/fondations/b.md : Accessibilité sans ligne « **Critères RGAA** » qui cite au moins un critère (3.2)',
     ])
   })
 

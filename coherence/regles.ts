@@ -15,6 +15,8 @@ import {
 } from './doc.ts'
 
 export const FICHIERS_DE_REGLES = PARTIES.map((p) => `${p}/regles.md`)
+/** La Fiche de Fondation « Règles » (ADR 0011) : elle explique les règles, sans en définir. */
+export const FICHE_REGLES = 'socle/fondations/regles.md'
 export const ENTETE_REGLES = ['Identifiant', 'Niveau', 'Vérificateur', 'Énoncé', 'Source']
 export const NIVEAUX = ['Floor', 'Reflex', 'Finish']
 /**
@@ -102,7 +104,9 @@ function tableauxFautifs(fichier: string, contenu: string): string[] {
 
 export function verifierRegles(doc: Doc): string[] {
   const fautes: string[] = [...doc.fichiers.keys()]
-    .filter((c) => /(^|\/)regles\.md$/.test(c) && !FICHIERS_DE_REGLES.includes(c))
+    .filter(
+      (c) => /(^|\/)regles\.md$/.test(c) && !FICHIERS_DE_REGLES.includes(c) && c !== FICHE_REGLES,
+    )
     .map((c) => `${c} : un fichier de règles vit dans socle/, outils/ ou publication/`)
   for (const fichier of FICHIERS_DE_REGLES) {
     const contenu = doc.fichiers.get(fichier)

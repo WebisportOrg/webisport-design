@@ -81,4 +81,15 @@ describe('regles : les trois regles.md', () => {
       'regles.md : un fichier de règles vit dans socle/, outils/ ou publication/',
     ])
   })
+
+  it('la Fiche Règles du Socle (socle/fondations/regles.md) n’est pas un fichier de règles', () => {
+    const doc = docDe({
+      'socle/regles.md': reglesMd({ Floor: [['x', 'Floor', 'lint']] }),
+      'socle/fondations/regles.md': '---\nnom: Règles\nstatut: Brouillon\n---\n',
+      'outils/fondations/regles.md': '---\nnom: Règles\nstatut: Brouillon\n---\n',
+    })
+    expect(verifierRegles(doc)).toEqual([
+      'outils/fondations/regles.md : un fichier de règles vit dans socle/, outils/ ou publication/',
+    ])
+  })
 })
