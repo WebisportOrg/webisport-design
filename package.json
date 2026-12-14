@@ -16,7 +16,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p packages/design/tsconfig.json",
     "test": "vitest run --testTimeout=15000 --hookTimeout=15000",
     "dart": "node scripts/dart.ts",
-    "secrets": "gitleaks git --no-banner --redact --log-level warn ."
+    "secrets": "gitleaks git --no-banner --redact --log-level warn .",
+    "planches": "node planches/construire.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.7",

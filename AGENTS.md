@@ -12,6 +12,7 @@ Un workspace pnpm (ADR 0007) : la racine, privée, porte la source (`tokens/`), 
 - **Node 24** (`.nvmrc`) et **pnpm 10.34.9** (champ `packageManager`), versions exactes (`save-exact`). Flutter 3.44 pour le paquet Dart, `uv` pour `pnpm polices`, `gitleaks` dans le `PATH`.
 - `pnpm verifier` : biome, typecheck, Vitest (chaîne, dérive, doc), Dart, gitleaks. **Un ticket est fini quand cette commande est verte.**
 - `pnpm design:tokens` : régénère les sorties depuis `tokens/` (rien n'est écrit si un contrôle échoue). À lancer après toute modification de la source ou d'une Fiche, puis commiter le résultat : le test de dérive refuse sinon.
+- `pnpm planches` : écrit les Planches du Socle dans `node_modules/.cache/planches/`, depuis les sorties de la chaîne (`--captures` pour des PNG). Elles ne sont jamais comparées par capture.
 - `pnpm polices` : régénère les polices depuis `assets/polices/`, seulement quand une source ou le script change.
 - `pnpm release <x.y.z>` : aligne la version, régénère, vérifie, commite et tague. Ne pousse rien.
 - Aucune couleur, capture ni donnée d'un Club réel, nulle part : seulement l'identité Webisport et des Thèmes de référence fictifs (ADR 0004).
