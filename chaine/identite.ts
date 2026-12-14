@@ -10,12 +10,15 @@ import { join } from 'node:path'
 import { deflateSync } from 'node:zlib'
 import { Resvg } from '@resvg/resvg-js'
 import type { Source } from './lire.ts'
+import { ENTETE } from './sorties.ts'
 
 export const SOURCES_IDENTITE = 'assets/identite'
 export const SOURCES_ICONES = 'assets/icones'
 /** Où le paquet reçoit les traces, relativement à `packages/design/`. */
 export const IDENTITE = 'identite'
 export const ICONES = 'icones'
+/** Les valeurs du Socle des gabarits de l'Écusson, relativement à `packages/design/`. */
+export const SOCLE_DES_GABARITS = 'src/crest/socle.g.ts'
 
 /**
  * Les seules couleurs d'un tracé de l'identité : celles de l'identité Webisport et les deux encres
@@ -137,6 +140,25 @@ ${poses.join('\n')}
 `
 }
 
+/**
+ * `packages/design/src/crest/socle.g.ts` : les valeurs du Socle que les gabarits de l'Écusson
+ * lisent (récit 48) : la pastille claire de la Fiche Écusson, l'encre claire et la police des titres.
+ */
+export function socleDesGabarits(source: Source): string {
+  const famille = source.appliquer({ gamme: 'outils', club: 'webisport' }).get('font.display')
+    ?.valeur as string[] | undefined
+  return `// ${ENTETE}
+
+/** Les valeurs du Socle que les gabarits de l'Écusson lisent (Fiche Écusson). */
+export const CREST_SOCLE = {
+  paper: '${hexDe(source, 'color.neutral.0')}',
+  ring: '${hexDe(source, 'color.neutral.200')}',
+  inkLight: '${hexDe(source, 'color.ink.light')}',
+  displayFont: '${(famille ?? []).join(', ')}',
+} as const
+`
+}
+
 /** Un PNG RVB sans transparence (type de couleur 2), encodé ici pour que la sortie soit stable. */
 function pngRvb(largeur: number, hauteur: number, rvba: Uint8Array): Uint8Array {
   const lignes = Buffer.alloc((largeur * 3 + 1) * hauteur)
@@ -219,6 +241,7 @@ export function identite(
     }).render()
     fichiers.set(`${IDENTITE}/logo-email.png`, pngRvb(rendu.width, rendu.height, rendu.pixels))
   }
+  fichiers.set(SOCLE_DES_GABARITS, socleDesGabarits(source))
   const icones = join(racine, SOURCES_ICONES)
   for (const f of svgsDe(icones)) {
     const svg = readFileSync(join(icones, f), 'utf8')

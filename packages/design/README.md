@@ -1,6 +1,6 @@
 # @webisport/design
 
-Le design system Webisport pour le web et Node : les variables `--ws-*` des Gammes Outils (`outils.css`) et Publication (`publication.css`), le pont Tailwind v4 (`tailwind.css`), la règle de dérivation du Thème de Club (`@webisport/design/theme`) et ses vecteurs (`derivation/vecteurs.json`), la commande `webisport-design`, les formats de nombre (`@webisport/design/number-format`), la table des valeurs des E-mails (`email/valeurs.json`) et les polices en woff2 (`polices/`).
+Le design system Webisport pour le web et Node : les variables `--ws-*` des Gammes Outils (`outils.css`) et Publication (`publication.css`), le pont Tailwind v4 (`tailwind.css`), la règle de dérivation du Thème de Club (`@webisport/design/theme`) et ses vecteurs (`derivation/vecteurs.json`), la commande `webisport-design`, les formats de nombre (`@webisport/design/number-format`), la table des valeurs des E-mails (`email/valeurs.json`), les polices en woff2 (`polices/`), les tracés de l'identité (`identite/`), les glyphes métier (`icones/`) et les gabarits de l'Écusson (`@webisport/design/crest-templates`).
 
 Tout ce paquet est généré depuis la source du dépôt [`webisport-design`](https://github.com/WebisportOrg/webisport-design) : ne rien y modifier à la main. Le code est sous licence MIT ; le nom, le logo, l'Emblème et Néo de Webisport sont réservés (`TRADEMARKS.md`) ; les polices sont sous OFL.
 
@@ -54,3 +54,35 @@ webisport-design deriver --couleur-1 '#eec21b' --couleur-2 '#162657' --sortie th
 ```
 
 Elle écrit le Thème résolu d'un Club, calculé par la même règle : c'est le Thème de mise en service qu'une Application de Club fige au build, et le chemin de tout ce qui écrit les couleurs d'un Club hors du formulaire (import, WP-CLI). Sans `--sortie`, le Thème résolu sort sur stdout. Sur un fichier existant, elle recalcule un Thème d'une autre version de la règle et laisse tel quel un Thème à jour. Les avertissements sortent sur stderr et ne bloquent pas ; une couleur illisible fait sortir en code 1, un appel incomplet en code 2.
+
+## Les tracés de l'identité : `identite/` et `icones/`
+
+Réservés à Webisport (`TRADEMARKS.md`) : à copier tels quels, sans les modifier ni les recolorer. Tous sont **à valider** par Victor (#21).
+
+| Fichier | Usage |
+|---|---|
+| `identite/logo.svg` | Le logo sur fond clair. |
+| `identite/logo-fond-sombre.svg` | Le logo sur fond foncé ou sur une photo : son liseré blanc détache le disque bleu. |
+| `identite/logo-mono.svg` | Le logo à une seule encre, les blancs évidés (gravure, tampon, impression à une couleur). |
+| `identite/logotype.svg` | « WEBISPORT » seul, en ligne, en bleu. |
+| `identite/logo-email.png` | Le logo des E-mails à l'identité Webisport : 320 px de large, à afficher à 160 px, sans transparence. Les E-mails du club n'en ont pas (ADR 0010). |
+| `identite/embleme.svg` | L'Emblème : 24 px au moins, zone de protection d'un quart de sa taille, sur fond clair ou sur une pastille blanche (ADR 0010). |
+| `identite/neo.svg` | Néo, membres clairs, sur fond foncé. 96 px au moins. |
+| `identite/neo-membres-bleu-nuit.svg` | Néo, membres bleu nuit, sur fond clair. 96 px au moins. |
+| `icones/*.svg` | Les glyphes métier (score, classement, convocation, maillot, terrain), sur la grille de Material Symbols Rounded : 24 × 24, trait de 2, `currentColor`. |
+
+Ni l'Emblème ni Néo ne se posent sur un Support à l'identité d'un Club.
+
+## Les gabarits de l'Écusson : `@webisport/design/crest-templates`
+
+Pour préparer une nouvelle version d'Application de Club depuis l'Écusson du Club et son Thème résolu, sans rien inventer (récit 48). Chaque fonction rend un SVG, à passer en PNG par l'outil de son choix ; l'Écusson y est posé tel quel, proportions gardées, sur une pastille claire.
+
+```js
+import { appIcon, splashScreen, storeFeatureGraphic, lightBadge } from '@webisport/design/crest-templates'
+
+const crest = { href: 'data:image/png;base64,…', width: 400, height: 460 }
+const icone = appIcon({ crest, theme }) // 1024 × 1024, au chrome, Écusson dans la zone sûre d'Android
+const demarrage = splashScreen({ crest, theme, width: 1290, height: 2796 })
+const fiche = storeFeatureGraphic({ crest, theme, clubName: 'US Exemple' }) // 1024 × 500, Google Play
+const pastille = lightBadge({ crest, width: 40 }) // marge de 4 px jusqu'à 40 px, 8 au-delà
+```

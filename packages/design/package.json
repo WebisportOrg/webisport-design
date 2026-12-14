@@ -1,7 +1,7 @@
 {
   "name": "@webisport/design",
   "version": "0.0.0",
-  "description": "Le design system Webisport : jetons des Gammes Outils et Publication, pont Tailwind, règle de dérivation du Thème de Club et ses vecteurs, formats de nombre, table des E-mails, polices, logos, Emblème, Néo et glyphes métier.",
+  "description": "Le design system Webisport : jetons des Gammes Outils et Publication, pont Tailwind, règle de dérivation du Thème de Club et ses vecteurs, formats de nombre, table des E-mails, polices, logos, Emblème, Néo, glyphes métier et gabarits de l'Écusson.",
   "license": "MIT",
   "type": "module",
   "repository": {
@@ -23,6 +23,10 @@
     "./theme": {
       "types": "./dist/theme/index.d.ts",
       "default": "./dist/theme/index.js"
+    },
+    "./crest-templates": {
+      "types": "./dist/crest/templates.d.ts",
+      "default": "./dist/crest/templates.js"
     },
     "./email/valeurs.json": "./email/valeurs.json",
     "./derivation/vecteurs.json": "./derivation/vecteurs.json",
