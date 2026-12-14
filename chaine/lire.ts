@@ -1,0 +1,169 @@
+// La source des jetons (ADR 0006) lue par Terrazzo : le resolver DTCG 2025.10 de `tokens/`, le set
+// du Socle puis les modifiers `gamme` et `club`, appliqués par permutation. Terrazzo fait la
+// lecture, la validation et la résolution des alias ; les sorties sont écrites par `sorties.ts` et
+// `dart.ts`. Copié de Katalyx (`chaine/lire.ts`, v0.2.1) puis adapté : Gamme et Club au lieu de
+// Déclinaison et thème, pas de sombre (ADR 0005), extension `fr.webisport.design`.
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { defineConfig, parse, type TokenNormalized } from '@terrazzo/parser'
+
+export const RESOLVER = 'webisport.resolver.json'
+export const EXTENSION = 'fr.webisport.design'
+
+export type Gamme = 'outils' | 'publication'
+export const GAMMES: readonly Gamme[] = ['outils', 'publication']
+/** Le contexte du modifier `club` : l'identité Webisport seulement (ADR 0004, récit 8). */
+export type Club = 'webisport'
+export interface Permutation {
+  gamme: Gamme
+  club: Club
+}
+
+export interface Pair {
+  /** Un jeton, une pile de jetons (calque sur un fond) ou un littéral `#rrggbb`. */
+  on: string | string[]
+  min: number
+}
+
+/** Une valeur encore libre, relevée dans un prototype et tranchée par le conseil (ticket #18). */
+export interface Arbitration {
+  status: string
+  source: string
+  note?: string
+}
+
+/** Ce que les sorties et les contrôles lisent d'un jeton. */
+export interface Jeton {
+  nom: string
+  type: string
+  valeur: unknown
+  description?: string
+  /** L'extension `fr.webisport.design`. */
+  ext: {
+    usage?: string
+    avoid?: string
+    contrast?: Pair[]
+    /** Une durée qui tombe à 0 en mouvement réduit (`prefers-reduced-motion: reduce`). */
+    reducedMotion?: boolean
+    /** L'unité de sortie d'un rôle : `rem` pour une taille de texte en px (WCAG 1.4.4). */
+    unit?: 'rem'
+    /** D'où vient une valeur fixée (un ADR, un fichier). */
+    source?: string
+    arbitration?: Arbitration
+  }
+  /** Le jeton dont il est l'alias (`color.neutral.100`), s'il en est un. */
+  alias?: string
+}
+
+export interface Source {
+  /** Les jetons d'une permutation, dans l'ordre de la source. */
+  appliquer: (permutation: Permutation) => Map<string, Jeton>
+  /** Les fichiers JSON de la source, par nom, tels qu'écrits (pour les contrôles de la source). */
+  fichiers: Map<string, unknown>
+  /** Les fichiers de chaque contexte des modifiers : `gamme.outils` → `['outils.tokens.json']`. */
+  contextes: Map<string, string[]>
+}
+
+/**
+ * Les chemins des jetons (les nœuds qui portent un `$value`) d'un groupe DTCG tel qu'écrit, en
+ * profondeur et dans l'ordre du fichier.
+ */
+export function jetonsDe(noeud: unknown, chemin: string[] = []): string[] {
+  if (!noeud || typeof noeud !== 'object') return []
+  if ('$value' in noeud) return [chemin.join('.')]
+  return Object.entries(noeud)
+    .filter(([cle]) => !cle.startsWith('$'))
+    .flatMap(([cle, enfant]) => jetonsDe(enfant, [...chemin, cle]))
+}
+
+const ordre = (fichiers: unknown[]): string[] => [...new Set(fichiers.flatMap((f) => jetonsDe(f)))]
+
+export async function lireSource(dossier: string): Promise<Source> {
+  const chemin = join(dossier, RESOLVER)
+  const texte = readFileSync(chemin, 'utf8')
+  const config = defineConfig({}, { cwd: pathToFileURL(`${dossier}/`) })
+  const { resolver } = await parse([{ src: texte, filename: pathToFileURL(chemin) }], { config })
+  const definition = JSON.parse(texte) as {
+    sets: Record<string, { sources: { $ref: string }[] }>
+    modifiers: Record<string, { contexts: Record<string, { $ref: string }[]> }>
+  }
+  const fichiers = new Map<string, unknown>()
+  const lire = (ref: string) => {
+    const nom = ref.replace(/^\.\//, '')
+    if (!fichiers.has(nom)) fichiers.set(nom, JSON.parse(readFileSync(join(dossier, nom), 'utf8')))
+    return nom
+  }
+  const contextes = new Map<string, string[]>()
+  const socle: string[] = Object.values(definition.sets).flatMap((s) =>
+    s.sources.map((r) => lire(r.$ref)),
+  )
+  for (const [modifier, m] of Object.entries(definition.modifiers))
+    for (const [contexte, refs] of Object.entries(m.contexts))
+      contextes.set(
+        `${modifier}.${contexte}`,
+        refs.map((r) => lire(r.$ref)),
+      )
+  const rangDe = (p: Permutation) => {
+    const noms = [
+      ...socle,
+      ...(contextes.get(`gamme.${p.gamme}`) ?? []),
+      ...(contextes.get(`club.${p.club}`) ?? []),
+    ]
+    return new Map(ordre(noms.map((n) => fichiers.get(n))).map((nom, i) => [nom, i]))
+  }
+
+  const cache = new Map<string, Map<string, Jeton>>()
+  const appliquer = (permutation: Permutation) => {
+    const entree = { gamme: permutation.gamme, club: permutation.club }
+    const cle = JSON.stringify(entree)
+    const deja = cache.get(cle)
+    if (deja) return deja
+    const jetons = resolver.apply(entree) as Record<string, TokenNormalized>
+    const rang = rangDe(permutation)
+    const tries = Object.values(jetons).sort(
+      (a, b) =>
+        (rang.get(a.id) ?? Infinity) - (rang.get(b.id) ?? Infinity) || a.id.localeCompare(b.id),
+    )
+    const resultat = new Map(
+      tries.map((t) => [
+        t.id,
+        {
+          nom: t.id,
+          type: t.$type,
+          valeur: t.$value,
+          description: t.$description,
+          ext: ((t.$extensions as Record<string, unknown> | undefined)?.[EXTENSION] ??
+            {}) as Jeton['ext'],
+          alias: typeof t.aliasOf === 'string' ? t.aliasOf : undefined,
+        },
+      ]),
+    )
+    cache.set(cle, resultat)
+    return resultat
+  }
+  return { appliquer, fichiers, contextes }
+}
+
+/**
+ * Un jeton primitif du Socle, qui ne sort jamais en variable : une Gamme le choisit par un rôle.
+ * Une famille par Fondation qui porte des valeurs brutes.
+ */
+export const FAMILLES_PRIMITIVES = [
+  'color',
+  'font',
+  'font-weight',
+  'dimension',
+  'number',
+  'shadow',
+  'duration',
+  'easing',
+] as const
+const PRIMITIF = new RegExp(`^(${FAMILLES_PRIMITIVES.join('|')})\\.`)
+export const estPrimitif = (nom: string) => PRIMITIF.test(nom)
+
+/** Un jeton du Décor (récit 17) : hors des rôles de Gamme, émis seulement en Dart. */
+export const estDecor = (nom: string) => nom.startsWith('decor.')
+
+/** Un rôle : ni primitif ni Décor. Seuls les rôles sortent en variables `--ws-*`. */
+export const estRole = (nom: string) => !estPrimitif(nom) && !estDecor(nom)

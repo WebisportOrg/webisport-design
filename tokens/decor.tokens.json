@@ -1,0 +1,189 @@
+{
+  "decor": {
+    "$description": "Le Décor du Musée (ADR 0005, récit 17) : les matières de la visite spatiale peinte, hors des rôles de Gamme. Émis seulement en Dart (WsMuseumDecor), jamais sur le web.",
+    "museum": {
+      "oak-dark": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3686, 0.2275, 0.1216],
+          "alpha": 1,
+          "hex": "#5e3a1f"
+        },
+        "$extensions": {
+          "fr.webisport.design": {
+            "source": "Applications fde481c8, webisport/lib/features/museum/widgets/spatial/museum_scene_materials.dart (MuseumSceneMaterials)"
+          }
+        }
+      },
+      "oak": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5569, 0.3529, 0.1804],
+          "alpha": 1,
+          "hex": "#8e5a2e"
+        },
+        "$extensions": {
+          "fr.webisport.design": {
+            "source": "Applications fde481c8, webisport/lib/features/museum/widgets/spatial/museum_scene_materials.dart (MuseumSceneMaterials)"
+          }
+        }
+      },
+      "oak-light": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7255, 0.5098, 0.298],
+          "alpha": 1,
+          "hex": "#b9824c"
+        },
+        "$extensions": {
+          "fr.webisport.design": {
+            "source": "Applications fde481c8, webisport/lib/features/museum/widgets/spatial/museum_scene_materials.dart (MuseumSceneMaterials)"
+          }
+        }
+      },
+      "plaster": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9451, 0.898, 0.8],
+          "alpha": 1,
+          "hex": "#f1e5cc"
+        },
+        "$extensions": {
+          "fr.webisport.design": {
+            "source": "Applications fde481c8, webisport/lib/features/museum/widgets/spatial/museum_scene_materials.dart (MuseumSceneMaterials)"
+          }
+        }
+      },
+      "plaster-shade": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8471, 0.7608, 0.6118],
+          "alpha": 1,
+          "hex": "#d8c29c"
+        },
+        "$extensions": {
+          "fr.webisport.design": {
+            "source": "Applications fde481c8, webisport/lib/features/museum/widgets/spatial/museum_scene_materials.dart (MuseumSceneMaterials)"
+          }
+        }
+      },
+      "paper": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9686, 0.9412, 0.8745],
+          "alpha": 1,
+          "hex": "#f7f0df"
+        },
+        "$extensions": {
+          "fr.webisport.design": {
+            "source": "Applications fde481c8, webisport/lib/features/museum/widgets/spatial/museum_scene_materials.dart (MuseumSceneMaterials)"
+          }
+        }
+      },
+      "ink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2275, 0.1647, 0.1098],
+          "alpha": 1,
+          "hex": "#3a2a1c"
+        },
+        "$extensions": {
+          "fr.webisport.design": {
+            "source": "Applications fde481c8, webisport/lib/features/museum/widgets/spatial/museum_scene_materials.dart (MuseumSceneMaterials)"
+          }
+        }
+      },
+      "gilt-dark": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.549, 0.4157, 0.1569],
+          "alpha": 1,
+          "hex": "#8c6a28"
+        },
+        "$extensions": {
+          "fr.webisport.design": {
+            "source": "Applications fde481c8, webisport/lib/features/museum/widgets/spatial/museum_scene_materials.dart (MuseumSceneMaterials)"
+          }
+        }
+      },
+      "gilt": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7882, 0.6275, 0.2902],
+          "alpha": 1,
+          "hex": "#c9a04a"
+        },
+        "$extensions": {
+          "fr.webisport.design": {
+            "source": "Applications fde481c8, webisport/lib/features/museum/widgets/spatial/museum_scene_materials.dart (MuseumSceneMaterials)"
+          }
+        }
+      },
+      "gilt-light": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9451, 0.851, 0.5569],
+          "alpha": 1,
+          "hex": "#f1d98e"
+        },
+        "$extensions": {
+          "fr.webisport.design": {
+            "source": "Applications fde481c8, webisport/lib/features/museum/widgets/spatial/museum_scene_materials.dart (MuseumSceneMaterials)"
+          }
+        }
+      },
+      "brass": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7216, 0.5686, 0.3059],
+          "alpha": 1,
+          "hex": "#b8914e"
+        },
+        "$extensions": {
+          "fr.webisport.design": {
+            "source": "Applications fde481c8, webisport/lib/features/museum/widgets/spatial/museum_scene_materials.dart (MuseumSceneMaterials)"
+          }
+        }
+      },
+      "lamp-light": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.8353, 0.5412],
+          "alpha": 1,
+          "hex": "#ffd58a"
+        },
+        "$extensions": {
+          "fr.webisport.design": {
+            "source": "Applications fde481c8, webisport/lib/features/museum/widgets/spatial/museum_scene_materials.dart (MuseumSceneMaterials)"
+          }
+        }
+      },
+      "iron": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2314, 0.2196, 0.2],
+          "alpha": 1,
+          "hex": "#3b3833"
+        },
+        "$extensions": {
+          "fr.webisport.design": {
+            "source": "Applications fde481c8, webisport/lib/features/museum/widgets/spatial/museum_scene_materials.dart (MuseumSceneMaterials)"
+          }
+        }
+      }
+    }
+  }
+}

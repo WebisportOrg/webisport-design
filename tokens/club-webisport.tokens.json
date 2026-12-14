@@ -1,0 +1,97 @@
+{
+  "$description": "L’identité Webisport passée par la règle des rôles (ADR 0004) : le bleu, le plus foncé, fait le chrome ; le rouge fait l’accent. Les encres et le texte coloré seront calculés par la règle de dérivation (ticket #17).",
+  "chrome": {
+    "$type": "color",
+    "$value": "{color.webisport.blue}",
+    "$description": "Le chrome : la couleur la plus foncée du Thème, en aplat exact (Signature 3).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Barre latérale, en-tête, navigation basse, bouton principal, Boîte de chiffres mise en avant.",
+        "avoid": "Un texte sur fond clair : employer colored-text.",
+        "contrast": []
+      }
+    }
+  },
+  "on-chrome": {
+    "$type": "color",
+    "$value": "{color.ink.light}",
+    "$description": "L’encre posée sur le chrome.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Texte et icônes sur le chrome.",
+        "avoid": "Un texte sur fond clair.",
+        "contrast": [
+          {
+            "on": "chrome",
+            "min": 4.5
+          }
+        ],
+        "arbitration": {
+          "status": "à arbitrer",
+          "source": "ADR 0002",
+          "note": "Constat 1 de socle/README.md (encres) : blanc pur de l’ADR 0002 ou #fcfdfe du prototype ; calculée par la règle de dérivation (#17)."
+        }
+      }
+    }
+  },
+  "accent": {
+    "$type": "color",
+    "$value": "{color.webisport.red}",
+    "$description": "L’accent : l’autre couleur du Thème, en aplat exact, rare.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Onglet actif, trait oblique, bandes, aplat d’action rare.",
+        "avoid": "Une erreur (ADR 0002) ; un texte sur fond clair ; un bouton (ADR 0012).",
+        "contrast": []
+      }
+    }
+  },
+  "on-accent": {
+    "$type": "color",
+    "$value": "{color.ink.light}",
+    "$description": "L’encre posée sur l’accent.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Texte et icônes sur un aplat d’accent.",
+        "avoid": "Un texte sur fond clair.",
+        "contrast": [
+          {
+            "on": "accent",
+            "min": 4.5
+          }
+        ],
+        "arbitration": {
+          "status": "à arbitrer",
+          "source": "ADR 0002",
+          "note": "Constat 1 de socle/README.md (encres), comme on-chrome."
+        }
+      }
+    }
+  },
+  "colored-text": {
+    "$type": "color",
+    "$value": "{color.webisport.blue}",
+    "$description": "Le texte coloré, dérivé du chrome et assombri jusqu’à l’AA (ADR 0004, 0005).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Liens, onglet actif, filets et tout texte coloré sur fond clair.",
+        "avoid": "Un dérivé de l’accent, qui tomberait sur l’olive ou le gris.",
+        "contrast": [
+          {
+            "on": "background",
+            "min": 4.5
+          },
+          {
+            "on": "surface",
+            "min": 4.5
+          }
+        ],
+        "arbitration": {
+          "status": "à arbitrer",
+          "source": "ADR 0004 (le chrome tient déjà 4,5:1 sur les fonds clairs)",
+          "note": "Constat 2 de socle/README.md (dérivation) : le prototype garde la couleur quand elle tient l’AA ; SchemeFidelity donnerait primary #00357f. La règle de #17 tranche."
+        }
+      }
+    }
+  }
+}
