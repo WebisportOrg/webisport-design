@@ -54,3 +54,58 @@ webisport-design deriver --couleur-1 '#eec21b' --couleur-2 '#162657' --sortie th
 ```
 
 Elle écrit le Thème résolu d'un Club, calculé par la même règle : c'est le Thème de mise en service qu'une Application de Club fige au build, et le chemin de tout ce qui écrit les couleurs d'un Club hors du formulaire (import, WP-CLI). Sans `--sortie`, le Thème résolu sort sur stdout. Sur un fichier existant, elle recalcule un Thème d'une autre version de la règle et laisse tel quel un Thème à jour. Les avertissements sortent sur stderr et ne bloquent pas ; une couleur illisible fait sortir en code 1, un appel incomplet en code 2.
+
+## Les garde-fous d'un Support
+
+Les garde-fous viennent tous de ce paquet, par la commande `webisport-design`, qui embarque ast-grep à une version épinglée (ADR 0008) : les mêmes règles en YAML (`rules/<règle>.yml`, un document par langage) lisent le Dart, le PHP, le JS, le CSS et le TSX. Elles montent avec le paquet et avec le skill `design-system`, dans la même PR du Support.
+
+```sh
+npx webisport-design init --gamme outils --identite club   # ou --gamme publication, --identite webisport
+npm run design:check                                        # webisport-design verifier
+```
+
+`init` est idempotent : on le relance à chaque montée du paquet. Il écrit le script `design:check` dans le `package.json` (un Support qui n'en a pas, comme une app Flutter ou le plugin, en reçoit un minimal qui épingle le paquet), les hooks Claude Code de `.claude/settings.json` (le Floor du fichier modifié, puis les fichiers de la branche à l'arrêt), le skill `design-system` dans `.claude/skills/design-system/`, à la version du paquet, et `webisport-design.json` :
+
+| Champ | Contenu |
+|---|---|
+| `range` | La Gamme du Support : `outils` ou `publication`. |
+| `identity` | `webisport`, ou `club` pour un Support qui porte le Thème d'un Club : la règle `emblem-on-club-support` n'y juge qu'alors. |
+| `rules` | Les règles lint actives à cette version du paquet. |
+| `ratchet` | Le Cliquet : par fichier et par règle, les infractions héritées tolérées. Il ne fait que baisser. |
+
+`webisport-design verifier` fait trois choses, et rien d'autre : le lint des règles Floor et Reflex à travers le Cliquet (une infraction nouvelle est refusée, Floor compris ; une baisse est acceptée et réécrite), le contrôle des Levées (refusées sur un Floor, sur un identifiant inconnu, avec une raison de moins de 24 caractères ou recopiée) et l'accord du skill et du paquet. Les options : `--absorber=<règle,…>` fait entrer l'existant d'une règle nouvelle dans le Cliquet, dans la PR qui monte le paquet ; `--modifies` ne juge que les fichiers modifiés depuis la base de la branche ; `--floor <fichier>` ne rend que les échecs Floor d'un fichier.
+
+Une Levée, pour une règle Reflex seulement, s'écrit dans un commentaire, sur la ligne au-dessus du code qu'elle excepte : `ast-grep-ignore: <règle> — <raison>`. Pour une règle jugée à la relecture : `levée: <règle> — <raison>`. Un `ast-grep-ignore` nu, ou suffixé d'un langage, est refusé : il lèverait toutes les règles.
+
+Ne sont jamais jugés : les dépendances (`node_modules/`, `vendor/`), les sorties (`build/`, `dist/`, `.dart_tool/`), le code généré (`*.g.dart`, `*.freezed.dart`), les tests, `.claude/` et la copie du paquet (`assets/vendor/webisport-design/`). Le code de la visite spatiale du Musée vit sous un dossier `museum/` : c'est le seul endroit où les jetons du Décor sont permis. En PHP, ast-grep lit le code entre `<?php` et `?>` (chaînes, heredocs) ; le HTML écrit hors des balises PHP n'est pas lu, et reste à la relecture.
+
+### Dans la CI de chaque Support
+
+`design:check` est une étape **bloquante** de la CI de chaque Support, avant tout déploiement, à côté de ses lints propres (`flutter analyze`, ESLint…), qui restent en place (récit 63). La CI a donc besoin de Node. Les Supports factices du test de la commande (`src/guardrails/fixtures/`) montrent ce que chaque règle refuse et accepte.
+
+```yaml
+- uses: actions/setup-node@v5
+  with:
+    node-version: 24
+- run: npm ci
+- run: npm run design:check            # bloque : le job de déploiement en dépend (needs:)
+- run: npx webisport-design sync --verifier   # Support PHP seulement : la copie du paquet est intacte
+```
+
+| Support | Où l'étape bloque |
+|---|---|
+| Applications (Flutter) | le workflow `store-deploy`, avant la construction des versions des stores |
+| `plugin-webisport` | le workflow de release du plugin, avant le paquet FTP ; avec `sync --verifier` |
+| Webigestion | la CI de chaque PR et le déploiement |
+| `webisport-studio` | la CI de chaque PR, avant le rendu des productions |
+
+Le relecteur sans contexte (`relecteur.md` du skill) se lance après `design:check`, avant la PR : son avis ne bloque pas.
+
+## La commande `webisport-design sync`
+
+Un Support sans bundler (le plugin, déployé par FTP) reçoit une copie commitée du paquet dans `assets/vendor/webisport-design/` : `outils.css` et `publication.css` avec leurs polices et licences, `derivation/vecteurs.json` (le contrôle serveur du Thème), `email/valeurs.php` (la table des E-mails en tableau PHP), `LICENSE` et `manifest.json` (version et empreintes).
+
+```sh
+npx webisport-design sync              # écrit la copie, à commiter
+npx webisport-design sync --verifier   # refuse une copie modifiée, incomplète, ou d'une autre version que celle épinglée
+```

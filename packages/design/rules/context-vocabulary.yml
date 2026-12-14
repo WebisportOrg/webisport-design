@@ -1,0 +1,1549 @@
+# Généré par `pnpm design:tokens` depuis vocabulaire/avoid.json (WebisportOrg/webisport-context@2fde4b7:CONTEXT.md) : ne pas modifier à la main.
+# context-vocabulary (Reflex) : un terme « _Avoid_ » de CONTEXT.md est signalé (ADR 0009 ; récit 60).
+id: context-vocabulary/tuteur/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « tuteur » est à éviter ; dire « Parent » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\btuteur\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/tuteur/php
+language: php
+severity: error
+message: 'context-vocabulary : « tuteur » est à éviter ; dire « Parent » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\btuteur\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/tuteur/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « tuteur » est à éviter ; dire « Parent » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\btuteur\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/responsable-legal/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « responsable légal » est à éviter ; dire « Parent » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bresponsable\s+légal\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/responsable-legal/php
+language: php
+severity: error
+message: 'context-vocabulary : « responsable légal » est à éviter ; dire « Parent » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bresponsable\s+légal\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/responsable-legal/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « responsable légal » est à éviter ; dire « Parent » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bresponsable\s+légal\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/team-manager/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « team manager » est à éviter ; dire « Dirigeant » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bteam\s+manager\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/team-manager/php
+language: php
+severity: error
+message: 'context-vocabulary : « team manager » est à éviter ; dire « Dirigeant » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bteam\s+manager\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/team-manager/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « team manager » est à éviter ; dire « Dirigeant » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bteam\s+manager\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/bureau-member/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « bureau member » est à éviter ; dire « Dirigeant » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bbureau\s+member\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/bureau-member/php
+language: php
+severity: error
+message: 'context-vocabulary : « bureau member » est à éviter ; dire « Dirigeant » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bbureau\s+member\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/bureau-member/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « bureau member » est à éviter ; dire « Dirigeant » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bbureau\s+member\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/visibilite/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « visibilité » est à éviter ; dire « Portée » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bvisibilité\b'
+    - not: { regex: '(?i)\b(?:Statistiques\s+de\s+visibilité\s+des\s+partenaires)\b' }
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/visibilite/php
+language: php
+severity: error
+message: 'context-vocabulary : « visibilité » est à éviter ; dire « Portée » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bvisibilité\b'
+    - not: { regex: '(?i)\b(?:Statistiques\s+de\s+visibilité\s+des\s+partenaires)\b' }
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/visibilite/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « visibilité » est à éviter ; dire « Portée » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bvisibilité\b'
+    - not: { regex: '(?i)\b(?:Statistiques\s+de\s+visibilité\s+des\s+partenaires)\b' }
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/confidentialite/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « confidentialité » est à éviter ; dire « Portée » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bconfidentialité\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/confidentialite/php
+language: php
+severity: error
+message: 'context-vocabulary : « confidentialité » est à éviter ; dire « Portée » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bconfidentialité\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/confidentialite/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « confidentialité » est à éviter ; dire « Portée » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bconfidentialité\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/article-prive/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « article privé » est à éviter ; dire « Portée » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\barticle\s+privé\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/article-prive/php
+language: php
+severity: error
+message: 'context-vocabulary : « article privé » est à éviter ; dire « Portée » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\barticle\s+privé\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/article-prive/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « article privé » est à éviter ; dire « Portée » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\barticle\s+privé\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/destinataires/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « destinataires » est à éviter ; dire « Audience » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bdestinataires\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/destinataires/php
+language: php
+severity: error
+message: 'context-vocabulary : « destinataires » est à éviter ; dire « Audience » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bdestinataires\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/destinataires/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « destinataires » est à éviter ; dire « Audience » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bdestinataires\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/cible-combinee/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « cible combinée » est à éviter ; dire « Audience » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bcible\s+combinée\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/cible-combinee/php
+language: php
+severity: error
+message: 'context-vocabulary : « cible combinée » est à éviter ; dire « Audience » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bcible\s+combinée\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/cible-combinee/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « cible combinée » est à éviter ; dire « Audience » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bcible\s+combinée\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/public-cible/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « public cible » est à éviter ; dire « Public prioritaire » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bpublic\s+cible\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/public-cible/php
+language: php
+severity: error
+message: 'context-vocabulary : « public cible » est à éviter ; dire « Public prioritaire » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bpublic\s+cible\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/public-cible/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « public cible » est à éviter ; dire « Public prioritaire » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bpublic\s+cible\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/competition/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « compétition » est à éviter ; dire « Épreuve » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bcompétition\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/competition/php
+language: php
+severity: error
+message: 'context-vocabulary : « compétition » est à éviter ; dire « Épreuve » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bcompétition\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/competition/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « compétition » est à éviter ; dire « Épreuve » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bcompétition\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/league/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « league » est à éviter ; dire « Épreuve » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bleague\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/league/php
+language: php
+severity: error
+message: 'context-vocabulary : « league » est à éviter ; dire « Épreuve » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bleague\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/league/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « league » est à éviter ; dire « Épreuve » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bleague\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/equipe-1m-2m/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « équipe 1M/2M » est à éviter ; dire « Équipe engagée » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '\béquipe\s+1M/2M\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/equipe-1m-2m/php
+language: php
+severity: error
+message: 'context-vocabulary : « équipe 1M/2M » est à éviter ; dire « Équipe engagée » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '\béquipe\s+1M/2M\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/equipe-1m-2m/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « équipe 1M/2M » est à éviter ; dire « Équipe engagée » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '\béquipe\s+1M/2M\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/sub-team/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « sub-team » est à éviter ; dire « Équipe engagée » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bsub-team\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/sub-team/php
+language: php
+severity: error
+message: 'context-vocabulary : « sub-team » est à éviter ; dire « Équipe engagée » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bsub-team\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/sub-team/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « sub-team » est à éviter ; dire « Équipe engagée » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bsub-team\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/fixture/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « fixture » est à éviter ; dire « Match » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bfixture\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/fixture/php
+language: php
+severity: error
+message: 'context-vocabulary : « fixture » est à éviter ; dire « Match » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bfixture\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/fixture/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « fixture » est à éviter ; dire « Match » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bfixture\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/fm/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « FM » est à éviter ; dire « Forfait » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '\bFM\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/fm/php
+language: php
+severity: error
+message: 'context-vocabulary : « FM » est à éviter ; dire « Forfait » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '\bFM\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/fm/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « FM » est à éviter ; dire « Forfait » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '\bFM\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/match-annule/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « match annulé » est à éviter ; dire « Forfait » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bmatch\s+annulé\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/match-annule/php
+language: php
+severity: error
+message: 'context-vocabulary : « match annulé » est à éviter ; dire « Forfait » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bmatch\s+annulé\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/match-annule/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « match annulé » est à éviter ; dire « Forfait » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bmatch\s+annulé\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/fg/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « FG » est à éviter ; dire « Forfait général » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '\bFG\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/fg/php
+language: php
+severity: error
+message: 'context-vocabulary : « FG » est à éviter ; dire « Forfait général » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '\bFG\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/fg/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « FG » est à éviter ; dire « Forfait général » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '\bFG\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/ranking/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « ranking » est à éviter ; dire « Classement » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\branking\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/ranking/php
+language: php
+severity: error
+message: 'context-vocabulary : « ranking » est à éviter ; dire « Classement » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\branking\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/ranking/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « ranking » est à éviter ; dire « Classement » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\branking\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/tableau/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « tableau » est à éviter ; dire « Classement » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\btableau\b'
+    - not: { regex: '(?i)\b(?:tableau\s+de\s+bord)\b' }
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/tableau/php
+language: php
+severity: error
+message: 'context-vocabulary : « tableau » est à éviter ; dire « Classement » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\btableau\b'
+    - not: { regex: '(?i)\b(?:tableau\s+de\s+bord)\b' }
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/tableau/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « tableau » est à éviter ; dire « Classement » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\btableau\b'
+    - not: { regex: '(?i)\b(?:tableau\s+de\s+bord)\b' }
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/site/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « site » est à éviter ; dire « Plateau » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bsite\b'
+    - not: { regex: '(?i)\b(?:Site\s+public\s+du\s+club|Rédacteur\s+du\s+site\s+public|Site\s+public)\b' }
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/site/php
+language: php
+severity: error
+message: 'context-vocabulary : « site » est à éviter ; dire « Plateau » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bsite\b'
+    - not: { regex: '(?i)\b(?:Site\s+public\s+du\s+club|Rédacteur\s+du\s+site\s+public|Site\s+public)\b' }
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/site/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « site » est à éviter ; dire « Plateau » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bsite\b'
+    - not: { regex: '(?i)\b(?:Site\s+public\s+du\s+club|Rédacteur\s+du\s+site\s+public|Site\s+public)\b' }
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/poule/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « poule » est à éviter ; dire « Plateau » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bpoule\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/poule/php
+language: php
+severity: error
+message: 'context-vocabulary : « poule » est à éviter ; dire « Plateau » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bpoule\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/poule/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « poule » est à éviter ; dire « Plateau » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bpoule\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/foot-animation-match/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « Foot animation match » est à éviter ; dire « Plateau » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '\bFoot\s+animation\s+match\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/foot-animation-match/php
+language: php
+severity: error
+message: 'context-vocabulary : « Foot animation match » est à éviter ; dire « Plateau » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '\bFoot\s+animation\s+match\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/foot-animation-match/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « Foot animation match » est à éviter ; dire « Plateau » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '\bFoot\s+animation\s+match\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/callup/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « callup » est à éviter ; dire « Convocation » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bcallup\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/callup/php
+language: php
+severity: error
+message: 'context-vocabulary : « callup » est à éviter ; dire « Convocation » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bcallup\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/callup/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « callup » est à éviter ; dire « Convocation » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bcallup\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/selection/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « sélection » est à éviter ; dire « Convocation » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bsélection\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/selection/php
+language: php
+severity: error
+message: 'context-vocabulary : « sélection » est à éviter ; dire « Convocation » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bsélection\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/selection/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « sélection » est à éviter ; dire « Convocation » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bsélection\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/club-sport/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « club sport » est à éviter ; dire « Sport de l''application » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bclub\s+sport\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/club-sport/php
+language: php
+severity: error
+message: 'context-vocabulary : « club sport » est à éviter ; dire « Sport de l''application » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bclub\s+sport\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/club-sport/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « club sport » est à éviter ; dire « Sport de l''application » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bclub\s+sport\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/sport-du-club/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « sport du club » est à éviter ; dire « Sport de l''application » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bsport\s+du\s+club\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/sport-du-club/php
+language: php
+severity: error
+message: 'context-vocabulary : « sport du club » est à éviter ; dire « Sport de l''application » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bsport\s+du\s+club\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/sport-du-club/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « sport du club » est à éviter ; dire « Sport de l''application » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bsport\s+du\s+club\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/app-vitrine/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « app vitrine » est à éviter ; dire « Application de démonstration » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bapp\s+vitrine\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/app-vitrine/php
+language: php
+severity: error
+message: 'context-vocabulary : « app vitrine » est à éviter ; dire « Application de démonstration » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bapp\s+vitrine\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/app-vitrine/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « app vitrine » est à éviter ; dire « Application de démonstration » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bapp\s+vitrine\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/template-app/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « template app » est à éviter ; dire « Application de démonstration » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\btemplate\s+app\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/template-app/php
+language: php
+severity: error
+message: 'context-vocabulary : « template app » est à éviter ; dire « Application de démonstration » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\btemplate\s+app\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/template-app/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « template app » est à éviter ; dire « Application de démonstration » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\btemplate\s+app\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/environment-variable/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « environment variable » est à éviter ; dire « Secret » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\benvironment\s+variable\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/environment-variable/php
+language: php
+severity: error
+message: 'context-vocabulary : « environment variable » est à éviter ; dire « Secret » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\benvironment\s+variable\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/environment-variable/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « environment variable » est à éviter ; dire « Secret » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\benvironment\s+variable\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/vps/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « VPS » est à éviter ; dire « Hôte de Clubs » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '\bVPS\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/vps/php
+language: php
+severity: error
+message: 'context-vocabulary : « VPS » est à éviter ; dire « Hôte de Clubs » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '\bVPS\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/vps/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « VPS » est à éviter ; dire « Hôte de Clubs » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '\bVPS\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/node/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « node » est à éviter ; dire « Hôte de Clubs » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bnode\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/node/php
+language: php
+severity: error
+message: 'context-vocabulary : « node » est à éviter ; dire « Hôte de Clubs » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bnode\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/node/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « node » est à éviter ; dire « Hôte de Clubs » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bnode\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/editeur/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « éditeur » est à éviter ; dire « Rédacteur du site public » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\béditeur\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/editeur/php
+language: php
+severity: error
+message: 'context-vocabulary : « éditeur » est à éviter ; dire « Rédacteur du site public » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\béditeur\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/editeur/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « éditeur » est à éviter ; dire « Rédacteur du site public » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\béditeur\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/editor/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « editor » est à éviter ; dire « Rédacteur du site public » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\beditor\b'
+    - not: { regex: '(?i)\b(?:Website\s+Editor)\b' }
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/editor/php
+language: php
+severity: error
+message: 'context-vocabulary : « editor » est à éviter ; dire « Rédacteur du site public » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\beditor\b'
+    - not: { regex: '(?i)\b(?:Website\s+Editor)\b' }
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/editor/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « editor » est à éviter ; dire « Rédacteur du site public » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\beditor\b'
+    - not: { regex: '(?i)\b(?:Website\s+Editor)\b' }
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/admin-du-site/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « admin du site » est à éviter ; dire « Rédacteur du site public » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\badmin\s+du\s+site\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/admin-du-site/php
+language: php
+severity: error
+message: 'context-vocabulary : « admin du site » est à éviter ; dire « Rédacteur du site public » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\badmin\s+du\s+site\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/admin-du-site/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « admin du site » est à éviter ; dire « Rédacteur du site public » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\badmin\s+du\s+site\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/impaye/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « impayé » est à éviter ; dire « Failed checkout attempt » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bimpayé\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/impaye/php
+language: php
+severity: error
+message: 'context-vocabulary : « impayé » est à éviter ; dire « Failed checkout attempt » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bimpayé\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/impaye/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « impayé » est à éviter ; dire « Failed checkout attempt » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bimpayé\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/echeance-en-echec/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « échéance en échec » est à éviter ; dire « Failed checkout attempt » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\béchéance\s+en\s+échec\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/echeance-en-echec/php
+language: php
+severity: error
+message: 'context-vocabulary : « échéance en échec » est à éviter ; dire « Failed checkout attempt » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\béchéance\s+en\s+échec\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/echeance-en-echec/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « échéance en échec » est à éviter ; dire « Failed checkout attempt » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\béchéance\s+en\s+échec\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/e-mail-webisport/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « e-mail Webisport » est à éviter ; dire « E-mail du club » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '\be-mail\s+Webisport\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/e-mail-webisport/php
+language: php
+severity: error
+message: 'context-vocabulary : « e-mail Webisport » est à éviter ; dire « E-mail du club » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '\be-mail\s+Webisport\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/e-mail-webisport/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « e-mail Webisport » est à éviter ; dire « E-mail du club » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '\be-mail\s+Webisport\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/notification-e-mail/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « notification e-mail » est à éviter ; dire « E-mail du club » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bnotification\s+e-mail\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/notification-e-mail/php
+language: php
+severity: error
+message: 'context-vocabulary : « notification e-mail » est à éviter ; dire « E-mail du club » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bnotification\s+e-mail\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/notification-e-mail/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « notification e-mail » est à éviter ; dire « E-mail du club » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bnotification\s+e-mail\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/e-mail-admin/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « e-mail admin » est à éviter ; dire « Notification au secrétariat » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\be-mail\s+admin\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/e-mail-admin/php
+language: php
+severity: error
+message: 'context-vocabulary : « e-mail admin » est à éviter ; dire « Notification au secrétariat » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\be-mail\s+admin\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/e-mail-admin/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « e-mail admin » est à éviter ; dire « Notification au secrétariat » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\be-mail\s+admin\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/mail-club/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « mail club » est à éviter ; dire « Notification au secrétariat » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bmail\s+club\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/mail-club/php
+language: php
+severity: error
+message: 'context-vocabulary : « mail club » est à éviter ; dire « Notification au secrétariat » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bmail\s+club\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/mail-club/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « mail club » est à éviter ; dire « Notification au secrétariat » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bmail\s+club\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/modele-du-club/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « modèle du club » est à éviter ; dire « Texte modifiable » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bmodèle\s+du\s+club\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/modele-du-club/php
+language: php
+severity: error
+message: 'context-vocabulary : « modèle du club » est à éviter ; dire « Texte modifiable » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bmodèle\s+du\s+club\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/modele-du-club/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « modèle du club » est à éviter ; dire « Texte modifiable » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bmodèle\s+du\s+club\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/template/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « template » est à éviter ; dire « Texte modifiable » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\btemplate\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/template/php
+language: php
+severity: error
+message: 'context-vocabulary : « template » est à éviter ; dire « Texte modifiable » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\btemplate\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/template/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « template » est à éviter ; dire « Texte modifiable » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\btemplate\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/attribut/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « attribut » est à éviter ; dire « Option de produit » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\battribut\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/attribut/php
+language: php
+severity: error
+message: 'context-vocabulary : « attribut » est à éviter ; dire « Option de produit » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\battribut\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/attribut/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « attribut » est à éviter ; dire « Option de produit » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\battribut\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/produit-variable/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « produit variable » est à éviter ; dire « Option de produit » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bproduit\s+variable\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/produit-variable/php
+language: php
+severity: error
+message: 'context-vocabulary : « produit variable » est à éviter ; dire « Option de produit » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bproduit\s+variable\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/produit-variable/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « produit variable » est à éviter ; dire « Option de produit » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bproduit\s+variable\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/valeur-d-attribut/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « valeur d''attribut » est à éviter ; dire « Choix » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bvaleur\s+d[''’]attribut\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/valeur-d-attribut/php
+language: php
+severity: error
+message: 'context-vocabulary : « valeur d''attribut » est à éviter ; dire « Choix » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bvaleur\s+d[''’]attribut\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/valeur-d-attribut/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « valeur d''attribut » est à éviter ; dire « Choix » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bvaleur\s+d[''’]attribut\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/terme/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « terme » est à éviter ; dire « Choix » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bterme\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/terme/php
+language: php
+severity: error
+message: 'context-vocabulary : « terme » est à éviter ; dire « Choix » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bterme\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/terme/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « terme » est à éviter ; dire « Choix » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bterme\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/variation/dart
+language: dart
+severity: error
+message: 'context-vocabulary : « variation » est à éviter ; dire « Déclinaison » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\bvariation\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/variation/php
+language: php
+severity: error
+message: 'context-vocabulary : « variation » est à éviter ; dire « Déclinaison » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\bvariation\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: context-vocabulary/variation/tsx
+language: tsx
+severity: error
+message: 'context-vocabulary : « variation » est à éviter ; dire « Déclinaison » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\bvariation\b'
+    - regex: '\p{L}\s+\p{L}'

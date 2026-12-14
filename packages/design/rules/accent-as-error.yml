@@ -1,0 +1,41 @@
+# accent-as-error (Floor) : l'accent ne signale jamais une erreur ; une erreur prend le rôle error
+# (ADR 0002, 0008 ; récit 42).
+id: accent-as-error/dart
+language: dart
+severity: error
+message: 'accent-as-error : l’accent employé pour une erreur ; prendre le rôle error, avec une icône et un texte, voir doc/socle/regles.md'
+rule:
+  any:
+    - kind: named_argument
+      regex: '^(?:error|onError|errorColor|errorContainer)\s*:.*\baccent\b'
+    - kind: named_argument
+      regex: '^color\s*:.*\baccent\b'
+      inside: { kind: named_argument, regex: '^error\w*\s*:', stopBy: end }
+---
+id: accent-as-error/php
+language: php
+severity: error
+message: 'accent-as-error : l’accent employé pour une erreur ; prendre var(--ws-error), avec une icône et un texte, voir doc/socle/regles.md'
+rule:
+  kind: string_content
+  regex: '(?i)(?:error|erreur|danger|invalid)[^"'']*(?:\b(?:text|bg|border)-accent\b|var\(--ws-accent\))|(?:\b(?:text|bg|border)-accent\b|var\(--ws-accent\))[^"'']*(?:error|erreur|danger|invalid)'
+---
+id: accent-as-error/css
+language: css
+severity: error
+message: 'accent-as-error : l’accent employé pour une erreur ; prendre var(--ws-error), avec une icône et un texte, voir doc/socle/regles.md'
+rule:
+  kind: declaration
+  regex: 'var\(--ws-accent\)'
+  inside:
+    kind: rule_set
+    stopBy: end
+    has: { kind: selectors, regex: '(?i)error|erreur|danger|invalid' }
+---
+id: accent-as-error/tsx
+language: tsx
+severity: error
+message: 'accent-as-error : l’accent employé pour une erreur ; prendre text-error ou bg-error-tint, avec une icône et un texte, voir doc/socle/regles.md'
+rule:
+  kind: string_fragment
+  regex: '(?i)(?:error|erreur|danger|invalid)\S*\s.*\b(?:text|bg|border|ring)-accent\b|\b(?:text|bg|border|ring)-accent\b.*\s\S*(?:error|erreur|danger|invalid)'

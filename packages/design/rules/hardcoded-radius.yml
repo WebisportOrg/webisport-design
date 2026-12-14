@@ -1,0 +1,34 @@
+# hardcoded-radius (Reflex) : un rayon prend un rôle de rayon de sa Gamme, ni valeur littérale ni
+# classe de rayon hors du pont (ADR 0005, 0008).
+id: hardcoded-radius/dart
+language: dart
+severity: error
+message: 'hardcoded-radius : rayon en dur ; prendre un rayon de WsTokens, voir doc/socle/regles.md'
+rule:
+  kind: call_expression
+  regex: '^(?:BorderRadius|Radius)\.circular\(\s*\d'
+---
+id: hardcoded-radius/php
+language: php
+severity: error
+message: 'hardcoded-radius : rayon en dur ; prendre var(--ws-radius-*), voir doc/socle/regles.md'
+rule:
+  kind: string_content
+  regex: 'border(?:-[\w-]+)?-radius\s*:\s*[\d.]'
+---
+id: hardcoded-radius/css
+language: css
+severity: error
+message: 'hardcoded-radius : rayon en dur ; prendre var(--ws-radius-control), var(--ws-radius-card), var(--ws-radius-corner) ou var(--ws-radius-full), voir doc/socle/regles.md'
+rule:
+  kind: declaration
+  has: { kind: property_name, regex: '^border(?:-[\w-]+)?-radius$' }
+  not: { regex: 'var\(--ws-|:\s*(?:0|inherit|initial|unset)\s*;?$' }
+---
+id: hardcoded-radius/tsx
+language: tsx
+severity: error
+message: 'hardcoded-radius : classe de rayon hors du pont ; prendre rounded-control, rounded-card, rounded-corner ou rounded-full, voir doc/socle/regles.md'
+rule:
+  kind: string_fragment
+  regex: '(?:^|\s)(?:[\w-]+:)*rounded(?:-(?:[tblrse]|tl|tr|bl|br|ss|se|es|ee))?(?:-(?:none|xs|sm|md|lg|xl|2xl|3xl|4xl|\[[^\]]+\]))?(?:\s|$)'

@@ -13,7 +13,7 @@ Cette Fiche fixe la forme des règles du design system, pas leur contenu : les r
 - **Où vit une règle** : une règle qui vaut pour les deux Gammes vit dans le Socle ; une règle propre à une Gamme dans son `regles.md`, sans jamais redéfinir une règle du Socle. Une règle propre à une Fondation, à un Composant ou à un Modèle, jugée seulement à la relecture, peut vivre dans sa Fiche ; une règle vérifiée par un automate a toujours sa ligne dans un `regles.md`, et la Fiche la cite par son identifiant.
 - **Les valeurs** (crans, tailles, durées) vivent dans les Fiches de Fondation, jamais dans une règle : une règle dit seulement qu'il faut passer par les jetons.
 
-Elle ne fixe pas : les règles ast-grep et la commande `webisport-design verifier` (ticket #20), ni le skill `design-system`, qui recopie les sections Floor des trois catalogues.
+Elle ne fixe pas les règles ast-grep elles-mêmes, que le paquet `@webisport/design` livre sous le nom de leur règle et que `webisport-design verifier` lance dans chaque Support, ni le skill `design-system`, qui recopie les sections Floor des trois catalogues.
 
 ## Règles
 
@@ -43,7 +43,7 @@ Elle ne fixe pas : les règles ast-grep et la commande `webisport-design verifie
 
 ### La Levée
 
-Une Levée vise une règle **Reflex**, et une seule. Elle s'écrit à côté du code qu'elle excepte : `ast-grep-ignore: <identifiant>` puis sa raison pour une règle `lint`, un commentaire `levée: <identifiant> — <raison>` pour une règle jugée à la relecture. La raison fait au moins 24 caractères et ne recopie pas celle d'une autre Levée. `webisport-design verifier` refuse une Levée sur un Floor, un identifiant inconnu, une raison trop courte ou copiée (récit 62). La seule Levée écrite dans le design system est celle de l'Assistant, qui tutoie, dans sa Fiche.
+Une Levée vise une règle **Reflex**, et une seule. Elle s'écrit à côté du code qu'elle excepte : un commentaire `ast-grep-ignore: <identifiant> — <raison>` sur la ligne au-dessus pour une règle `lint`, qui lève les diagnostics de cette règle sur sa ligne et la suivante ; un commentaire `levée: <identifiant> — <raison>` pour une règle jugée à la relecture, que le relecteur lit dans le diff. Un `ast-grep-ignore` sans identifiant, ou suffixé d'un langage, est refusé : il lèverait toutes les règles, Floor compris. La raison fait au moins 24 caractères et ne recopie pas celle d'une autre Levée. `webisport-design verifier` refuse une Levée sur un Floor, un identifiant inconnu, une raison trop courte ou copiée (récit 62). La seule Levée écrite dans le design system est celle de l'Assistant, qui tutoie, dans sa Fiche.
 
 ### Le Cliquet
 

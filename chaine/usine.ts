@@ -14,7 +14,9 @@
 //   `packages/design/derivation/vecteurs.json` ;
 // - les Fiches de `docs/design-system/`, colonnes de valeurs réécrites entre leurs balises, et la
 //   liste des valeurs à arbitrer de `socle/README.md` ;
-// - `skills/design-system/doc/`, copie de `docs/design-system/`.
+// - `skills/design-system/doc/`, copie de `docs/design-system/` ;
+// - ce que lisent les garde-fous du paquet (`chaine/garde-fous.ts`) : `packages/design/rules/`
+//   `levels.json`, `empty-words.yml` et `context-vocabulary.yml`.
 // Les polices ne sont pas produites ici : le script `polices` les écrit, avec un manifeste
 // d'empreintes que l'usine lit pour écrire les `@font-face`.
 import {
@@ -27,6 +29,7 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
+import { lireDoc } from '../coherence/doc.ts'
 import { FICHE_ARBITRAGE, reecrireArbitrage } from './arbitrage.ts'
 import {
   clubTokens,
@@ -44,8 +47,17 @@ import { verifierContrastes, verifierSource } from './controles.ts'
 import { decorDart, tokensDart } from './dart.ts'
 import { valeursEmail } from './email.ts'
 import { BALISE, reecrireFiche } from './fondations.ts'
+import {
+  CONTEXT_VOCABULARY_RULE,
+  contextVocabularyRule,
+  EMPTY_WORDS_RULE,
+  emptyWordsRule,
+  LEVELS,
+  levelsJson,
+} from './garde-fous.ts'
 import { lireSource, RESOLVER } from './lire.ts'
 import { gammeCss, type PoliceLivree, tailwindCss } from './sorties.ts'
+import { AVOID_LIST, type AvoidList } from './vocabulaire.ts'
 
 export const PAQUET = 'packages/design'
 export const PAQUET_DART = 'packages/webisport_design'
@@ -147,6 +159,21 @@ export async function produire(racine: string): Promise<Production> {
   for (const texte of ['LICENSE', 'TRADEMARKS.md'])
     if (existsSync(join(racine, texte)))
       fichiers.set(`${PAQUET}/${texte}`, readFileSync(join(racine, texte), 'utf8'))
+
+  // Les garde-fous : niveaux des règles, mots creux et vocabulaire, depuis la doc et la liste tirée
+  // de CONTEXT.md. Un dépôt d'essai sans doc n'en produit pas.
+  const doc = lireDoc(racine)
+  const niveaux = levelsJson(doc)
+  if (niveaux !== undefined) fichiers.set(LEVELS, niveaux)
+  const motsCreux = emptyWordsRule(doc)
+  if (motsCreux !== undefined) fichiers.set(EMPTY_WORDS_RULE, motsCreux)
+  if (existsSync(join(racine, AVOID_LIST)))
+    fichiers.set(
+      CONTEXT_VOCABULARY_RULE,
+      contextVocabularyRule(
+        JSON.parse(readFileSync(join(racine, AVOID_LIST), 'utf8')) as AvoidList,
+      ),
+    )
 
   // La doc : les Fiches réécrites, puis la copie de toute la doc, Fiches réécrites comprises.
   for (const chemin of fichiersDe(racine, DOC)) {

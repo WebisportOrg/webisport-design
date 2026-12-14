@@ -1,0 +1,5 @@
+.ws-score {
+  color: var(--ws-on-chrome);
+  background: var(--ws-chrome);
+  border-color: transparent;
+}

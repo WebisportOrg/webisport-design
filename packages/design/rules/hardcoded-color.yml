@@ -1,0 +1,51 @@
+# hardcoded-color (Floor) : aucune couleur hors des rôles du paquet (ADR 0002, 0008). Un fichier
+# par règle, un document par langage ; JS se lit avec la grammaire TSX.
+id: hardcoded-color/dart
+language: dart
+severity: error
+message: 'hardcoded-color : couleur en dur ; prendre un rôle du paquet (WsTokens, ThemeData de webisport_design), voir doc/socle/regles.md'
+rule:
+  any:
+    - kind: hex_integer_literal
+      regex: '^0[xX][0-9a-fA-F]{8}$'
+    - kind: call_expression
+      has: { field: function, regex: '^Color\.from(ARGB|RGBO)$' }
+    - kind: member_expression
+      has: { field: object, kind: identifier, regex: '^(Colors|CupertinoColors)$' }
+      not: { regex: '^Colors\.transparent$' }
+---
+id: hardcoded-color/php
+language: php
+severity: error
+message: 'hardcoded-color : couleur en dur ; prendre une variable --ws-* ou un hex du Thème résolu, voir doc/socle/regles.md'
+rule:
+  kind: string_content
+  regex: '(?:^|[^&\w/])#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b|\b(?:rgba?|hsla?|oklch|oklab)\('
+---
+id: hardcoded-color/css
+language: css
+severity: error
+message: 'hardcoded-color : couleur en dur ; prendre une variable --ws-*, voir doc/socle/regles.md'
+rule:
+  any:
+    - kind: color_value
+    - kind: call_expression
+      has: { kind: function_name, regex: '^(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)$' }
+    - kind: plain_value
+      regex: '(?i)^(white|black|red|green|blue|yellow|orange|purple|pink|gray|grey|silver|navy|teal|maroon|olive|lime|aqua|fuchsia|gold|brown)$'
+      inside:
+        kind: declaration
+        has: { kind: property_name, regex: '(?i)color|background|border|outline|fill|stroke|shadow' }
+---
+id: hardcoded-color/tsx
+language: tsx
+severity: error
+message: 'hardcoded-color : couleur en dur ; prendre une classe du pont Tailwind (bg-surface, text-colored-text) ou une variable --ws-*, voir doc/socle/regles.md'
+rule:
+  kind: string_fragment
+  any:
+    - regex: '(?:^|[^&\w/])#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b'
+    - regex: '\b(?:rgba?|hsla?|oklch|oklab)\('
+    - regex: '(?:^|[\s:])(?:bg|text|border|ring|fill|stroke|from|to|via|outline|decoration|divide|placeholder|accent|caret|shadow)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b'
+    - regex: '(?:^|[\s:])(?:bg|text|border|ring|fill|stroke)-(?:black|white)\b'
+    - regex: '(?:^|[\s:])(?:bg|text|border|ring|fill|stroke|from|to|via)-\[#'

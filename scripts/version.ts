@@ -1,6 +1,6 @@
 // La version unique du design system (ADR 0007) : le paquet npm `@webisport/design`, le paquet Dart
 // `webisport_design` et chaque skill qui porte une ligne `version:` ont la même. `pnpm release`
-// l'aligne ici ; un test de la doc (ticket #20) vérifiera l'accord du skill et du paquet.
+// l'aligne ici ; le test de la doc `coherence/skill.ts` vérifie l'accord du skill et du paquet.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 

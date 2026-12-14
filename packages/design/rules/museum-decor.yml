@@ -1,0 +1,11 @@
+# museum-decor (Floor) : les jetons du Décor du Musée ne s'emploient que dans la visite spatiale
+# peinte, dont le code vit sous un dossier « museum » (ADR 0005, 0006 ; récit 17).
+id: museum-decor/dart
+language: dart
+severity: error
+message: 'museum-decor : jeton du Décor du Musée hors de la visite spatiale ; ses matières ne vivent que sous un dossier museum/, ailleurs prendre un rôle de la Gamme, voir doc/socle/regles.md'
+ignores:
+  - '**/museum/**'
+rule:
+  kind: identifier
+  regex: '^WsMuseumDecor$'

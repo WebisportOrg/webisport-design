@@ -1,0 +1,614 @@
+// Point de test n° 3 de la spec #15 : la commande `webisport-design`. `init` puis `verifier` sont
+// lancés sur des Supports factices (des dépôts Git d'essai) : fichiers écrits et idempotence,
+// infractions détectées pour chaque règle lint (une fixture qui échoue et une qui passe par règle
+// et par langage, dans `fixtures/<règle>/`), Cliquet, Levées, accord du skill et du paquet, les
+// deux hooks, et `sync` sur un Support PHP. Repris de Katalyx (`katalyx-design.test.ts`).
+import { execFileSync, spawn, spawnSync } from 'node:child_process'
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+
+const BIN = join(import.meta.dirname, '../cli/bin.ts')
+const FIXTURES = join(import.meta.dirname, 'fixtures')
+const VERSION = (
+  JSON.parse(readFileSync(join(import.meta.dirname, '../../package.json'), 'utf8')) as {
+    version: string
+  }
+).version
+
+/** Le premier lot Floor de l'ADR 0008 (récit 57), les éléments retirés (récit 58) et le Décor. */
+const PREMIER_LOT = [
+  'accent-as-error',
+  'crest-altered',
+  'deprecated-element',
+  'emblem-on-club-support',
+  'emoji-as-icon',
+  'foreign-font',
+  'foreign-icon-family',
+  'gradient-or-glow',
+  'hardcoded-color',
+  'manual-role-override',
+  'museum-decor',
+  'narrow-nbsp-unreplaced',
+]
+/** Les premières règles de Rédaction et d'accessibilité (récits 59 et 60), et les Reflex lint. */
+const REDACTION_ET_ACCESSIBILITE = [
+  'context-vocabulary',
+  'email-spelling',
+  'emoji-in-text',
+  'empty-words',
+  'formal-address',
+  'french-typography',
+  'icon-button-without-name',
+  'middle-dot',
+  'missing-alt',
+  'outline-none',
+  'placeholder-published',
+  'uppercase-in-source',
+]
+const REFLEX = ['hardcoded-radius', 'hardcoded-spacing']
+/** Toutes les règles lint, dans l'ordre où `init` les écrit. */
+const REGLES_LINT = [...PREMIER_LOT, ...REDACTION_ET_ACCESSIBILITE, ...REFLEX].sort()
+/** Celles qu'un Support à l'identité Webisport n'active pas. */
+const REGLES_DE_CLUB = ['emblem-on-club-support']
+const LANGAGES = ['dart', 'php', 'css', 'tsx', 'js']
+
+const supports: string[] = []
+afterAll(() => {
+  for (const s of supports) rmSync(s, { recursive: true, force: true })
+})
+
+const git = (racine: string, ...args: string[]) =>
+  execFileSync('git', args, { cwd: racine, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
+
+function ecrire(racine: string, chemin: string, contenu: string) {
+  mkdirSync(dirname(join(racine, chemin)), { recursive: true })
+  writeFileSync(join(racine, chemin), contenu)
+}
+
+/** Un Support factice : un dépôt Git sur `main`, avec ces fichiers et, si donné, son package.json. */
+function support(fichiers: Record<string, string> = {}, paquet = true): string {
+  const racine = mkdtempSync(join(tmpdir(), 'webisport-support-'))
+  supports.push(racine)
+  git(racine, 'init', '-q', '-b', 'main')
+  git(racine, 'config', 'user.email', 'essai@exemple.fr')
+  git(racine, 'config', 'user.name', 'Essai')
+  if (paquet)
+    ecrire(
+      racine,
+      'package.json',
+      `${JSON.stringify({ name: 'support', scripts: { dev: 'vite' } }, null, 2)}\n`,
+    )
+  for (const [chemin, contenu] of Object.entries(fichiers)) ecrire(racine, chemin, contenu)
+  return racine
+}
+
+function commiter(racine: string, message = 'essai') {
+  git(racine, 'add', '-A')
+  git(racine, 'commit', '-q', '-m', message)
+}
+
+interface Resultat {
+  code: number | null
+  sortie: string
+  stdout: string
+}
+
+const ENV = (racine: string) => ({
+  ...process.env,
+  CLAUDE_PROJECT_DIR: racine,
+  WEBISPORT_DESIGN_BASE: '',
+})
+
+function lancer(racine: string, args: string[], entree?: string): Resultat {
+  const r = spawnSync(process.execPath, [BIN, ...args], {
+    cwd: racine,
+    encoding: 'utf8',
+    input: entree,
+    env: ENV(racine),
+  })
+  return { code: r.status, sortie: `${r.stdout}${r.stderr}`, stdout: r.stdout }
+}
+
+/** Comme `lancer`, sans bloquer le fil : plusieurs commandes peuvent tourner ensemble. */
+function lancerEnFond(racine: string, args: string[]): Promise<Resultat> {
+  return new Promise((resoudre, rejeter) => {
+    const enfant = spawn(process.execPath, [BIN, ...args], { cwd: racine, env: ENV(racine) })
+    let stdout = ''
+    let stderr = ''
+    enfant.stdout.setEncoding('utf8').on('data', (d: string) => {
+      stdout += d
+    })
+    enfant.stderr.setEncoding('utf8').on('data', (d: string) => {
+      stderr += d
+    })
+    enfant.on('error', rejeter)
+    enfant.on('close', (code) => resoudre({ code, sortie: `${stdout}${stderr}`, stdout }))
+  })
+}
+
+/** Un Support initialisé, avec ses fichiers commités sur `main`. */
+function supportInitialise(args: string[], fichiers: Record<string, string> = {}): string {
+  const racine = support(fichiers)
+  const r = lancer(racine, ['init', ...args])
+  expect(r.code, r.sortie).toBe(0)
+  commiter(racine)
+  return racine
+}
+
+/** Les infractions d'une sortie de `verifier`, par fichier : « fichier:ligne  règle : message ». */
+function infractions(sortie: string): Map<string, string[]> {
+  const parFichier = new Map<string, string[]>()
+  for (const [, fichier = '', regle = ''] of sortie.matchAll(/^ {2}(\S+):\d+ {2}([a-z0-9-]+) : /gm))
+    parFichier.set(fichier, [...(parFichier.get(fichier) ?? []), regle])
+  return parFichier
+}
+
+const configuration = (racine: string) =>
+  JSON.parse(readFileSync(join(racine, 'webisport-design.json'), 'utf8')) as {
+    range: string
+    identity: string
+    rules: string[]
+    ratchet: Record<string, Record<string, number>>
+  }
+
+describe('webisport-design init', () => {
+  it('écrit le script design:check, les deux hooks, le skill et webisport-design.json', () => {
+    const racine = support()
+    const r = lancer(racine, ['init', '--gamme', 'outils'])
+    expect(r.code, r.sortie).toBe(0)
+    const paquet = JSON.parse(readFileSync(join(racine, 'package.json'), 'utf8'))
+    expect(paquet.scripts).toEqual({ dev: 'vite', 'design:check': 'webisport-design verifier' })
+    const settings = JSON.parse(readFileSync(join(racine, '.claude/settings.json'), 'utf8'))
+    expect(settings.hooks.PostToolUse).toHaveLength(1)
+    expect(settings.hooks.PostToolUse[0].matcher).toBe('Edit|Write|MultiEdit')
+    expect(settings.hooks.PostToolUse[0].hooks[0].command).toMatch(
+      /node_modules\/@webisport\/design\/dist\/cli\/bin\.js" hook post-tool-use$/,
+    )
+    expect(settings.hooks.Stop[0].hooks[0].command).toMatch(/bin\.js" hook stop$/)
+    const skill = readFileSync(join(racine, '.claude/skills/design-system/SKILL.md'), 'utf8')
+    expect(skill).toContain(`version: ${VERSION}`)
+    expect(existsSync(join(racine, '.claude/skills/design-system/doc/socle/regles.md'))).toBe(true)
+    expect(configuration(racine)).toEqual({
+      range: 'outils',
+      identity: 'webisport',
+      rules: REGLES_LINT.filter((regle) => !REGLES_DE_CLUB.includes(regle)),
+      ratchet: {},
+    })
+  })
+
+  it('active la règle de l’Emblème sur un Support à l’identité d’un Club', () => {
+    const racine = support()
+    lancer(racine, ['init', '--gamme', 'publication', '--identite', 'club'])
+    expect(configuration(racine)).toMatchObject({
+      range: 'publication',
+      identity: 'club',
+      rules: REGLES_LINT,
+    })
+  })
+
+  it('écrit un package.json minimal, qui épingle le paquet, dans un Support qui n’en a pas', () => {
+    const racine = support({ 'lib/main.dart': 'void main() {}\n' }, false)
+    expect(lancer(racine, ['init', '--gamme', 'outils', '--identite', 'club']).code).toBe(0)
+    expect(JSON.parse(readFileSync(join(racine, 'package.json'), 'utf8'))).toEqual({
+      private: true,
+      scripts: { 'design:check': 'webisport-design verifier' },
+      devDependencies: { '@webisport/design': VERSION },
+    })
+  })
+
+  it('est idempotent, garde les hooks du Support, son identité et le Cliquet', () => {
+    const racine = support({
+      '.claude/settings.json': JSON.stringify(
+        {
+          permissions: { allow: ['Bash(npm test)'] },
+          hooks: {
+            PostToolUse: [{ matcher: 'Write', hooks: [{ type: 'command', command: 'prettier' }] }],
+          },
+        },
+        null,
+        2,
+      ),
+    })
+    lancer(racine, ['init', '--gamme', 'outils', '--identite', 'club'])
+    const ratchet = { 'lib/a.dart': { 'hardcoded-color': 2 } }
+    writeFileSync(
+      join(racine, 'webisport-design.json'),
+      JSON.stringify({ ...configuration(racine), ratchet }),
+    )
+    lancer(racine, ['init', '--gamme', 'outils'])
+    const lire = () =>
+      ['package.json', '.claude/settings.json', 'webisport-design.json'].map((f) =>
+        readFileSync(join(racine, f), 'utf8'),
+      )
+    const premier = lire()
+    expect(lancer(racine, ['init', '--gamme', 'outils']).code).toBe(0)
+    expect(lire()).toEqual(premier)
+    const settings = JSON.parse(premier[1] ?? '')
+    expect(settings.permissions).toEqual({ allow: ['Bash(npm test)'] })
+    expect(
+      settings.hooks.PostToolUse.map((g: { hooks: { command: string }[] }) => g.hooks[0]?.command),
+    ).toEqual(['prettier', expect.stringMatching(/hook post-tool-use$/)])
+    expect(configuration(racine)).toMatchObject({ identity: 'club', ratchet })
+  })
+
+  it('refuse une Gamme absente ou inconnue, et une identité inconnue', () => {
+    const racine = support()
+    expect(lancer(racine, ['init']).code).toBe(1)
+    expect(lancer(racine, ['init', '--gamme', 'socle']).sortie).toContain(
+      'usage : webisport-design init --gamme <outils|publication>',
+    )
+    expect(lancer(racine, ['init', '--gamme', 'outils', '--identite', 'katalyx']).code).toBe(1)
+  })
+})
+
+describe('webisport-design verifier : les règles lint, sur un Support factice par langage', () => {
+  let parFichier = new Map<string, string[]>()
+  let webisport = new Map<string, string[]>()
+  let sortie = ''
+
+  // Deux Supports jugés en parallèle, sans bloquer le fil de Vitest : l'un à l'identité d'un Club,
+  // où toutes les règles jugent, l'autre à celle de Webisport.
+  beforeAll(async () => {
+    const juger = async (identite: string) => {
+      const racine = support()
+      cpSync(FIXTURES, join(racine, 'fixtures'), { recursive: true })
+      const init = await lancerEnFond(racine, ['init', '--gamme', 'outils', '--identite', identite])
+      expect(init.code, init.sortie).toBe(0)
+      return lancerEnFond(racine, ['verifier'])
+    }
+    const [club, deWebisport] = await Promise.all([juger('club'), juger('webisport')])
+    sortie = club.sortie
+    parFichier = infractions(club.sortie)
+    webisport = infractions(deWebisport.sortie)
+  }, 240_000)
+
+  it('lance ast-grep sans autre diagnostic que ceux des règles', () => {
+    expect(sortie).not.toContain('ast-grep, hors règles du design system')
+  })
+
+  it('a une règle ast-grep pour chaque règle lint, et les cinq langages dans le lot', () => {
+    expect(readdirSync(FIXTURES).sort()).toEqual(REGLES_LINT)
+    const extensions = new Set(
+      readdirSync(FIXTURES, { recursive: true, encoding: 'utf8' }).map((f) => f.split('.').pop()),
+    )
+    for (const langage of LANGAGES) expect(extensions).toContain(langage)
+  })
+
+  for (const regle of REGLES_LINT)
+    describe(regle, () => {
+      const fichiers = readdirSync(join(FIXTURES, regle), { recursive: true, withFileTypes: true })
+        .filter((f) => f.isFile())
+        .map(
+          (f) =>
+            `fixtures/${regle}/${join(f.parentPath, f.name).slice(join(FIXTURES, regle).length + 1)}`,
+        )
+      const echoue = fichiers.filter((f) => f.slice(f.lastIndexOf('/') + 1).startsWith('fails'))
+      const passe = fichiers.filter((f) => !echoue.includes(f))
+
+      it('a une fixture qui échoue et une qui passe', () => {
+        expect(echoue.length).toBeGreaterThan(0)
+        expect(passe.length).toBeGreaterThan(0)
+      })
+      for (const f of echoue)
+        it(`refuse ${f} en nommant la règle, et elle seule`, () => {
+          const regles = parFichier.get(f) ?? []
+          expect(regles).toContain(regle)
+          expect(regles.filter((r) => r !== regle)).toEqual([])
+        })
+      for (const f of passe)
+        it(`accepte ${f}`, () => {
+          expect(parFichier.get(f) ?? []).toEqual([])
+        })
+    })
+
+  it('ne juge pas un Support à l’identité de Webisport avec la règle de l’Emblème', () => {
+    expect(webisport.get('fixtures/emblem-on-club-support/fails.dart') ?? []).toEqual([])
+    expect(new Set(webisport.get('fixtures/hardcoded-color/fails.dart'))).toEqual(
+      new Set(['hardcoded-color']),
+    )
+  })
+})
+
+const CARTE = (classes: string[]) =>
+  `export const Carte = () => (\n  <>\n${classes.map((c) => `    <div className="${c}">x</div>\n`).join('')}  </>\n)\n`
+const OUTILS = ['--gamme', 'outils']
+
+describe('webisport-design verifier : le Cliquet', () => {
+  it('passe sur un Support propre, et dit ce qu’il a jugé', () => {
+    const racine = supportInitialise(OUTILS, { 'src/a.tsx': CARTE(['bg-surface']) })
+    const r = lancer(racine, ['verifier'])
+    expect(r.code, r.sortie).toBe(0)
+    expect(r.sortie).toContain(
+      'webisport-design verifier : ok (1 fichiers, 0 infractions, 0 au Cliquet)',
+    )
+  })
+
+  it('refuse une paire nouvelle, Floor compris, absorbe l’existant, puis ne fait que baisser', () => {
+    // La PR qui installe les garde-fous : à la base, ni configuration ni règle active.
+    const racine = support({ 'src/a.tsx': CARTE(['bg-blue-500', 'bg-red-500', 'bg-surface']) })
+    commiter(racine)
+    git(racine, 'checkout', '-q', '-b', 'garde-fous')
+    lancer(racine, ['init', ...OUTILS])
+    const nouvelle = lancer(racine, ['verifier'])
+    expect(nouvelle.code).toBe(1)
+    expect(nouvelle.sortie).toContain('src/a.tsx — hardcoded-color, Floor (paire nouvelle)')
+
+    expect(lancer(racine, ['verifier', '--absorber=hardcoded-color']).code).toBe(0)
+    expect(configuration(racine).ratchet).toEqual({ 'src/a.tsx': { 'hardcoded-color': 2 } })
+
+    ecrire(racine, 'src/a.tsx', CARTE(['bg-blue-500', 'bg-red-500', 'bg-pink-500']))
+    const monte = lancer(racine, ['verifier'])
+    expect(monte.code).toBe(1)
+    expect(monte.sortie).toContain('(3 infractions pour 2 au Cliquet)')
+    expect(configuration(racine).ratchet).toEqual({ 'src/a.tsx': { 'hardcoded-color': 2 } })
+
+    ecrire(racine, 'src/a.tsx', CARTE(['bg-blue-500', 'bg-surface']))
+    const baisse = lancer(racine, ['verifier'])
+    expect(baisse.code, baisse.sortie).toBe(0)
+    expect(baisse.sortie).toContain('Cliquet à la baisse : src/a.tsx hardcoded-color 2 → 1')
+    expect(configuration(racine).ratchet).toEqual({ 'src/a.tsx': { 'hardcoded-color': 1 } })
+
+    // Fusionnée, la règle est active à la base : son existant n'entre plus au Cliquet.
+    commiter(racine)
+    git(racine, 'checkout', '-q', 'main')
+    git(racine, 'merge', '-q', 'garde-fous')
+    git(racine, 'checkout', '-q', '-b', 'suite')
+    ecrire(racine, 'src/a.tsx', CARTE(['bg-blue-500', 'bg-red-500']))
+    const encore = spawnSync(process.execPath, [BIN, 'verifier', '--absorber=hardcoded-color'], {
+      cwd: racine,
+      encoding: 'utf8',
+      env: { ...ENV(racine), WEBISPORT_DESIGN_BASE: 'main' },
+    })
+    expect(encore.status).toBe(1)
+    expect(encore.stdout).toContain('src/a.tsx hardcoded-color : 2 au Cliquet pour 1 à la base')
+  })
+
+  it('refuse une entrée écrite à la main pour une règle déjà active à la base', () => {
+    const racine = supportInitialise(OUTILS, { 'src/a.tsx': CARTE(['bg-surface']) })
+    git(racine, 'checkout', '-q', '-b', 'travail')
+    ecrire(racine, 'src/a.tsx', CARTE(['bg-blue-500']))
+    writeFileSync(
+      join(racine, 'webisport-design.json'),
+      JSON.stringify({
+        ...configuration(racine),
+        ratchet: { 'src/a.tsx': { 'hardcoded-color': 1 } },
+      }),
+    )
+    const r = spawnSync(process.execPath, [BIN, 'verifier'], {
+      cwd: racine,
+      encoding: 'utf8',
+      env: { ...ENV(racine), WEBISPORT_DESIGN_BASE: 'main' },
+    })
+    expect(r.status).toBe(1)
+    expect(r.stdout).toContain('src/a.tsx hardcoded-color : 1 au Cliquet pour 0 à la base')
+  })
+
+  it('demande de relancer init quand les règles du paquet ont changé', () => {
+    const racine = supportInitialise(OUTILS)
+    writeFileSync(
+      join(racine, 'webisport-design.json'),
+      JSON.stringify({ ...configuration(racine), rules: ['hardcoded-color'] }),
+    )
+    const r = lancer(racine, ['verifier'])
+    expect(r.code).toBe(1)
+    expect(r.sortie).toContain(
+      'relancer « npx webisport-design init --gamme outils --identite webisport »',
+    )
+  })
+
+  it('refuse un Support sans webisport-design.json', () => {
+    const r = lancer(support(), ['verifier'])
+    expect(r.code).toBe(1)
+    expect(r.sortie).toContain('webisport-design.json absent')
+  })
+})
+
+const RAISON = 'la vignette du profil reste ronde, comme la photo importée'
+
+describe('webisport-design verifier : les Levées', () => {
+  it('accepte une Levée Reflex justifiée, qui lève vraiment l’infraction', () => {
+    const racine = supportInitialise(OUTILS, {
+      'lib/a.dart': `import 'package:flutter/material.dart';\n\n// ast-grep-ignore: hardcoded-radius — ${RAISON}\nfinal shape = BorderRadius.circular(40);\n`,
+      'src/b.css': `.b {\n  /* levée: aligned-figures — le compteur de la boutique garde les chiffres du fournisseur */\n  gap: var(--ws-space-4);\n}\n`,
+    })
+    const r = lancer(racine, ['verifier'])
+    expect(r.code, r.sortie).toBe(0)
+  })
+
+  it('refuse une Levée Floor, inconnue, trop courte, recopiée, nue ou dans la mauvaise syntaxe', () => {
+    const racine = supportInitialise(OUTILS, {
+      'src/a.php': [
+        '<?php',
+        `// ast-grep-ignore: hardcoded-color — ${RAISON}`,
+        `// ast-grep-ignore: colors — ${RAISON}, ailleurs`,
+        '// ast-grep-ignore: hardcoded-radius — trop court',
+        `# ast-grep-ignore: hardcoded-spacing — ${RAISON}`,
+        `/* ast-grep-ignore: hardcoded-spacing — ${RAISON} */`,
+        `// levée: hardcoded-radius — ${RAISON} encore`,
+        `// ast-grep-ignore: aligned-figures — ${RAISON} toujours`,
+        '// ast-grep-ignore',
+        `// ast-grep-ignore: hardcoded-radius/php — ${RAISON} enfin`,
+        '$a = 1;',
+        '',
+      ].join('\n'),
+    })
+    const r = lancer(racine, ['verifier'])
+    expect(r.code).toBe(1)
+    const refus = [...r.sortie.matchAll(/^ {2}src\/a\.php:(\d+) : Levée/gm)]
+    expect(refus.map((m) => m[1])).toEqual(['2', '3', '4', '6', '7', '8', '9', '10'])
+    expect(r.sortie).toContain('src/a.php:2 : Levée refusée sur hardcoded-color, règle Floor')
+    expect(r.sortie).toContain('src/a.php:3 : Levée de colors refusée : aucune règle de ce nom')
+    expect(r.sortie).toContain(
+      'src/a.php:4 : Levée de hardcoded-radius refusée : raison de 10 caractères',
+    )
+    expect(r.sortie).toContain(
+      'src/a.php:6 : Levée de hardcoded-spacing refusée : raison recopiée de src/a.php:5',
+    )
+    expect(r.sortie).toContain(
+      'src/a.php:7 : Levée de hardcoded-radius refusée : règle vérifiée par le lint',
+    )
+    expect(r.sortie).toContain(
+      'src/a.php:8 : Levée de aligned-figures refusée : règle jugée à la relecture',
+    )
+    expect(r.sortie).toContain('src/a.php:9 : Levée sans identifiant refusée')
+    expect(r.sortie).toContain(
+      'src/a.php:10 : Levée de hardcoded-radius/php refusée : nommer la règle sans langage',
+    )
+  })
+
+  it('ne lève jamais un Floor, même sous une Levée Reflex mal placée', () => {
+    const racine = supportInitialise(OUTILS, {
+      'lib/a.dart': `import 'package:flutter/material.dart';\n\n// ast-grep-ignore: hardcoded-radius — ${RAISON}\nfinal c = Color(0xFF004AAD);\n`,
+    })
+    const r = lancer(racine, ['verifier'])
+    expect(r.code).toBe(1)
+    expect(r.sortie).toContain('lib/a.dart — hardcoded-color, Floor (paire nouvelle)')
+  })
+})
+
+describe('webisport-design verifier : l’accord du skill et du paquet', () => {
+  it('refuse un skill à une autre version que le paquet', () => {
+    const racine = supportInitialise(OUTILS)
+    const chemin = join(racine, '.claude/skills/design-system/SKILL.md')
+    writeFileSync(chemin, readFileSync(chemin, 'utf8').replace(/^version: .*$/m, 'version: 9.9.9'))
+    const r = lancer(racine, ['verifier'])
+    expect(r.code).toBe(1)
+    expect(r.sortie).toContain(
+      `le skill design-system est en 9.9.9, @webisport/design en ${VERSION}`,
+    )
+  })
+
+  it('refuse un Support sans le skill', () => {
+    const racine = supportInitialise(OUTILS)
+    rmSync(join(racine, '.claude/skills'), { recursive: true })
+    expect(lancer(racine, ['verifier']).sortie).toContain('skill design-system absent')
+  })
+})
+
+describe('webisport-design hook', () => {
+  const entree = (racine: string, fichier: string) =>
+    JSON.stringify({ tool_name: 'Write', tool_input: { file_path: join(racine, fichier) } })
+
+  it('PostToolUse : bloque le Floor du fichier touché, et lui seul', () => {
+    const racine = supportInitialise(OUTILS, {
+      'src/floor.tsx': CARTE(['bg-blue-500']),
+      'src/reflex.tsx': CARTE(['rounded-xl']),
+    })
+    const floor = lancer(racine, ['hook', 'post-tool-use'], entree(racine, 'src/floor.tsx'))
+    expect(floor.code).toBe(2)
+    expect(floor.sortie).toContain('src/floor.tsx:3  hardcoded-color : ')
+    const reflex = lancer(racine, ['hook', 'post-tool-use'], entree(racine, 'src/reflex.tsx'))
+    expect(reflex.code, reflex.sortie).toBe(0)
+    expect(reflex.sortie).toBe('')
+  })
+
+  it('Stop : refuse l’arrêt une fois sur les fichiers modifiés, puis laisse passer avec un message', () => {
+    const racine = supportInitialise(OUTILS, { 'src/a.tsx': CARTE(['bg-surface']) })
+    git(racine, 'checkout', '-q', '-b', 'travail')
+    expect(lancer(racine, ['hook', 'stop'], '{}').code).toBe(0)
+    ecrire(racine, 'src/a.tsx', CARTE(['rounded-xl']))
+    const refus = lancer(racine, ['hook', 'stop'], '{}')
+    expect(refus.code).toBe(2)
+    expect(refus.sortie).toContain('src/a.tsx:3  hardcoded-radius : ')
+    const encore = lancer(racine, ['hook', 'stop'], JSON.stringify({ stop_hook_active: true }))
+    expect(encore.code).toBe(0)
+    expect(JSON.parse(encore.stdout)).toEqual({
+      systemMessage: expect.stringContaining('design:check'),
+    })
+  })
+})
+
+describe('webisport-design sync, sur un Support PHP factice', () => {
+  const VENDOR = 'assets/vendor/webisport-design'
+  const plugin = () =>
+    support(
+      {
+        'package.json': `${JSON.stringify({ private: true, devDependencies: { '@webisport/design': VERSION } }, null, 2)}\n`,
+        'webisport.php': '<?php\n// Plugin Name: Plugin factice\n',
+      },
+      false,
+    )
+
+  it('copie les feuilles, les polices, les vecteurs et la table des E-mails en tableau PHP', () => {
+    const racine = plugin()
+    const r = lancer(racine, ['sync'])
+    expect(r.code, r.sortie).toBe(0)
+    for (const f of [
+      'outils.css',
+      'publication.css',
+      'polices/dm-sans.woff2',
+      'polices/fjalla-one.woff2',
+      'derivation/vecteurs.json',
+      'email/valeurs.php',
+      'manifest.json',
+    ])
+      expect(existsSync(join(racine, VENDOR, f)), f).toBe(true)
+    const php = readFileSync(join(racine, VENDOR, 'email/valeurs.php'), 'utf8')
+    expect(php).toMatch(/^<\?php\n/)
+    expect(php).toContain("return array(\n\t'version' => '")
+    expect(php).toContain("\t\t'paper' => '#ffffff',")
+    expect(php).toContain("\t\t'column' => 600,")
+    expect(php).toContain(
+      `'font' => '-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',`,
+    )
+    const manifeste = JSON.parse(readFileSync(join(racine, VENDOR, 'manifest.json'), 'utf8'))
+    expect(manifeste).toMatchObject({ package: '@webisport/design', version: VERSION })
+    expect(lancer(racine, ['sync', '--verifier']).code).toBe(0)
+  })
+
+  it('n’est pas jugé par design:check', () => {
+    const racine = plugin()
+    lancer(racine, ['sync'])
+    expect(lancer(racine, ['init', '--gamme', 'outils', '--identite', 'club']).code).toBe(0)
+    const r = lancer(racine, ['verifier'])
+    expect(r.code, r.sortie).toBe(0)
+  })
+
+  it('refuse une copie modifiée à la main, un fichier en trop ou manquant', () => {
+    const racine = plugin()
+    lancer(racine, ['sync'])
+    const css = join(racine, VENDOR, 'outils.css')
+    writeFileSync(css, `${readFileSync(css, 'utf8')}.x { color: red; }\n`)
+    ecrire(racine, `${VENDOR}/ajout.css`, '.y {}\n')
+    rmSync(join(racine, VENDOR, 'email/valeurs.php'))
+    const r = lancer(racine, ['sync', '--verifier'])
+    expect(r.code).toBe(1)
+    expect(r.sortie).toContain(`${VENDOR}/outils.css modifié à la main`)
+    expect(r.sortie).toContain(`${VENDOR}/ajout.css en trop`)
+    expect(r.sortie).toContain(`${VENDOR}/email/valeurs.php manquant`)
+    expect(lancer(racine, ['sync']).code).toBe(0)
+    expect(lancer(racine, ['sync', '--verifier']).code).toBe(0)
+  })
+
+  it('refuse une copie d’une autre version, ou un paquet mal épinglé', () => {
+    const racine = plugin()
+    lancer(racine, ['sync'])
+    const manifeste = join(racine, VENDOR, 'manifest.json')
+    writeFileSync(
+      manifeste,
+      readFileSync(manifeste, 'utf8').replace(`"version": "${VERSION}"`, '"version": "9.9.9"'),
+    )
+    ecrire(
+      racine,
+      'package.json',
+      JSON.stringify({ devDependencies: { '@webisport/design': '^0.1.0' } }),
+    )
+    const r = lancer(racine, ['sync', '--verifier'])
+    expect(r.code).toBe(1)
+    expect(r.sortie).toContain(
+      `est la copie de @webisport/design@9.9.9, le paquet épinglé est en ${VERSION}`,
+    )
+    expect(r.sortie).toContain('package.json épingle @webisport/design à « ^0.1.0 »')
+  })
+})

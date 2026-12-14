@@ -2,3 +2,4 @@
 *.test.ts
 tsconfig*.json
 .npmignore
+src/guardrails/fixtures/

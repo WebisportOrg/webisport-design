@@ -1,0 +1,29 @@
+# middle-dot (Floor) : aucun point médian, ni en écriture inclusive abrégée ni en séparateur (ADR 0009).
+id: middle-dot/dart
+language: dart
+severity: error
+message: 'middle-dot : point médian ; une tournure neutre le remplace (« les membres », pas « les adhérent·es »), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '[\x{00B7}\x{2027}\x{22C5}]'
+---
+id: middle-dot/php
+language: php
+severity: error
+message: 'middle-dot : point médian ; une tournure neutre le remplace (« les membres », pas « les adhérent·es »), voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '[\x{00B7}\x{2027}\x{22C5}]'
+---
+id: middle-dot/tsx
+language: tsx
+severity: error
+message: 'middle-dot : point médian ; une tournure neutre le remplace (« les membres », pas « les adhérent·es »), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '[\x{00B7}\x{2027}\x{22C5}]'

@@ -1,0 +1,599 @@
+{
+  "accent-as-error": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "active-icon-filled": {
+    "niveau": "Finish",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "outils"
+  },
+  "aligned-figures": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "auto-moving-content": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "axe-core": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "test"
+    ],
+    "partie": "outils"
+  },
+  "bands-misused": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "bounce": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "button-label": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "outils"
+  },
+  "card-kit": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "club-content-theme": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "publication"
+  },
+  "colored-text-role": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "outils"
+  },
+  "colored-title-word": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "confirmation-question": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "outils"
+  },
+  "context-vocabulary": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "contrast-pairs": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "test"
+    ],
+    "partie": "socle"
+  },
+  "crest-altered": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "crest-misplaced": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "dark-theme": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "dashboard-body-size": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "outils"
+  },
+  "decorative-not-hidden": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "demo-data-unmarked": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "deprecated-element": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "elementor-kit-unlocked": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "publication"
+  },
+  "email-images": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "email-spelling": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "email-web-font": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "test"
+    ],
+    "partie": "socle"
+  },
+  "emblem-altered": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "emblem-on-club-support": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "emoji-as-icon": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "emoji-in-text": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "empty-state-message": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "outils"
+  },
+  "empty-words": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "error-message": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "outils"
+  },
+  "exclamation-mark": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "outils"
+  },
+  "fade-in-on-entry": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "fake-success": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "feature-without-proof": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "publication"
+  },
+  "focus-ring": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "foreign-font": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "foreign-icon-family": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "formal-address": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint",
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "french-typography": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "generated-imagery": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "gradient-or-glow": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "hard-shadow-misused": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "hardcoded-color": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "hardcoded-radius": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "hardcoded-spacing": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "heading-levels": {
+    "niveau": "Finish",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "icon-button-without-name": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "icon-on-tinted-disc": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "informative-title": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "publication"
+  },
+  "journal-layout": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "publication"
+  },
+  "key-figures-band": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "outils"
+  },
+  "manual-role-override": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "meaning-by-color-alone": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "meets-guideline": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "test"
+    ],
+    "partie": "outils"
+  },
+  "middle-dot": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "missing-alt": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "missing-lang": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "test"
+    ],
+    "partie": "socle"
+  },
+  "modal-focus": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "museum-decor": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint",
+      "test"
+    ],
+    "partie": "socle"
+  },
+  "narrow-nbsp-unreplaced": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "neo-placement": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "nothing-invented": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "outline-none": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "placeholder-published": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "powered-by-misplaced": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "raw-club-color": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "reading-measure": {
+    "niveau": "Finish",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "publication"
+  },
+  "reduced-motion-ignored": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "single-poster-block": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "publication"
+  },
+  "spaced-capitals": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "studio-direction": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "publication"
+  },
+  "template-arrow": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "text-scaling-blocked": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "token-source": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "test"
+    ],
+    "partie": "socle"
+  },
+  "touch-target-too-small": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "test"
+    ],
+    "partie": "socle"
+  },
+  "transition-properties": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "two-filled-buttons": {
+    "niveau": "Finish",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "unicode-styled-text": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "uppercase-in-source": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "socle"
+  },
+  "web-page-axe": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "test"
+    ],
+    "partie": "publication"
+  },
+  "who-speaks": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "widow": {
+    "niveau": "Finish",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  }
+}
