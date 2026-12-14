@@ -5,6 +5,18 @@ Vocabulaire dans `GLOSSARY.md`.
 
 Le vocabulaire partagé de Webisport vit dans `../webisport-context/CONTEXT.md` ; le kit de marque actuel (logos, polices) dans `../webisport-studio/brand/`.
 
+## L'usine
+
+Un workspace pnpm (ADR 0007) : la racine, privée, porte la source (`tokens/`), la chaîne (`chaine/`), les assets, la doc, les skills et la CI ; `packages/design/` (`@webisport/design`, npm) et `packages/webisport_design/` (Dart, tiré par git) sont publiés sous une version unique.
+
+- **Node 24** (`.nvmrc`) et **pnpm 10.34.9** (champ `packageManager`), versions exactes (`save-exact`). Flutter 3.44 pour le paquet Dart, `uv` pour `pnpm polices`, `gitleaks` dans le `PATH`.
+- `pnpm verifier` : biome, typecheck, Vitest (chaîne, dérive, doc), Dart, gitleaks. **Un ticket est fini quand cette commande est verte.**
+- `pnpm design:tokens` : régénère les sorties depuis `tokens/` (rien n'est écrit si un contrôle échoue). À lancer après toute modification de la source ou d'une Fiche, puis commiter le résultat : le test de dérive refuse sinon.
+- `pnpm polices` : régénère les polices depuis `assets/polices/`, seulement quand une source ou le script change.
+- `pnpm release <x.y.z>` : aligne la version, régénère, vérifie, commite et tague. Ne pousse rien.
+- Aucune couleur, capture ni donnée d'un Club réel, nulle part : seulement l'identité Webisport et des Thèmes de référence fictifs (ADR 0004).
+- Identifiants de code en anglais ; doc, messages et commentaires en français (spec #15).
+
 ## Conventions
 
 ### Langue
