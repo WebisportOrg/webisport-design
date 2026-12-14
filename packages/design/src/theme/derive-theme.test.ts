@@ -57,6 +57,21 @@ describe('l’identité Webisport passe par la règle (récit 27)', () => {
     expect(theme.warnings.map((w) => w.code)).toEqual(['low-contrast-between'])
     expect(theme.warnings[0]?.message).toContain('1,58:1')
   })
+
+  it('l’avertissement à moins de 3:1 exclut un texte de l’une sur l’autre, pas l’aplat d’accent sur le chrome (conseil #18)', () => {
+    expect(theme.warnings[0]?.message).toBe(
+      'Les deux couleurs ont une luminosité proche (1,58:1, moins de 3:1) : un texte de l’une ne se pose jamais sur l’autre ; l’accent se pose sur le chrome en aplat, avec son encre.',
+    )
+  })
+})
+
+describe('la teinte proche de l’erreur (arbitrée au ticket #18)', () => {
+  it('avertit à moins de 20° de teinte HCT de l’erreur du Socle, pas au-delà', () => {
+    const codes = (couleur: string) => deriveTheme(couleur, '#ffffff').warnings.map((w) => w.code)
+    // #d81b3f est à 16,7° de l'erreur (#ad2762, 0°) ; le rouge de Webisport à 26,3°.
+    expect(codes('#d81b3f')).toContain('near-error-hue')
+    expect(codes('#da1212')).not.toContain('near-error-hue')
+  })
 })
 
 describe('les Thèmes de référence (récit 26)', () => {

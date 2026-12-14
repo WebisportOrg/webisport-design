@@ -156,9 +156,10 @@ describe('pnpm design:tokens : les contrôles refusent d’écrire', () => {
     await refuse(
       'socle.tokens.json',
       (j) => {
-        delete j.color.warning.$extensions['fr.webisport.design'].arbitration.source
+        delete j.dimension['font-size-publication-15'].$extensions['fr.webisport.design']
+          .arbitration.source
       },
-      /color.warning : une valeur libre est « à arbitrer » et donne sa provenance/,
+      /dimension.font-size-publication-15 : une valeur libre est « à arbitrer » et donne sa provenance/,
     )
   })
 
@@ -403,9 +404,11 @@ describe('pnpm design:tokens : la doc', () => {
     expect(readme).toMatch(/^# Socle\n\nTexte rédigé\.\n\n<!-- arbitrage:debut -->\n/)
     expect(readme).toMatch(/\n<!-- arbitrage:fin -->\n\nFin rédigée\.\n$/)
     expect(readme).not.toContain('ancien\n')
-    expect(readme).toContain(
-      '| `color.success` | `#136f45` | proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:158-161 | — |',
+    expect(readme).toMatch(
+      /\| `dimension.font-size-publication-15` \| 15 px \| proto\/direction-publication eef04fe, prototypes\/direction-publication\/index.html:62 \(corps de page\) \| Désaccord du conseil/,
     )
+    // Une valeur tranchée par le conseil n'y figure plus.
+    expect(readme).not.toContain('`color.success`')
     expect(readme).toMatch(
       /\| `club.demo-foot` \| `#1b32b5` et `#dd3333` \| proto\/direction-outils 2f78a3e/,
     )

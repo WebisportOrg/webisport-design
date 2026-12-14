@@ -48,7 +48,7 @@
           {
             "code": "low-contrast-between",
             "colors": ["#004aad", "#da1212"],
-            "message": "Les deux couleurs se distinguent mal l’une de l’autre (1,58:1, moins de 3:1) : elles ne se posent jamais l’une sur l’autre."
+            "message": "Les deux couleurs ont une luminosité proche (1,58:1, moins de 3:1) : un texte de l’une ne se pose jamais sur l’autre ; l’accent se pose sur le chrome en aplat, avec son encre."
           }
         ]
       }
@@ -96,7 +96,7 @@
           {
             "code": "low-contrast-between",
             "colors": ["#f7dc4a", "#63bee4"],
-            "message": "Les deux couleurs se distinguent mal l’une de l’autre (1,53:1, moins de 3:1) : elles ne se posent jamais l’une sur l’autre."
+            "message": "Les deux couleurs ont une luminosité proche (1,53:1, moins de 3:1) : un texte de l’une ne se pose jamais sur l’autre ; l’accent se pose sur le chrome en aplat, avec son encre."
           }
         ]
       }
@@ -177,7 +177,7 @@
           {
             "code": "low-contrast-between",
             "colors": ["#f5c77e", "#9fd3ee"],
-            "message": "Les deux couleurs se distinguent mal l’une de l’autre (1,03:1, moins de 3:1) : elles ne se posent jamais l’une sur l’autre."
+            "message": "Les deux couleurs ont une luminosité proche (1,03:1, moins de 3:1) : un texte de l’une ne se pose jamais sur l’autre ; l’accent se pose sur le chrome en aplat, avec son encre."
           }
         ]
       }
@@ -204,7 +204,7 @@
           {
             "code": "low-contrast-between",
             "colors": ["#2252a6", "#5b2c91"],
-            "message": "Les deux couleurs se distinguent mal l’une de l’autre (1,28:1, moins de 3:1) : elles ne se posent jamais l’une sur l’autre."
+            "message": "Les deux couleurs ont une luminosité proche (1,28:1, moins de 3:1) : un texte de l’une ne se pose jamais sur l’autre ; l’accent se pose sur le chrome en aplat, avec son encre."
           }
         ]
       }
@@ -231,7 +231,7 @@
           {
             "code": "low-contrast-between",
             "colors": ["#1b32b5", "#dd3333"],
-            "message": "Les deux couleurs se distinguent mal l’une de l’autre (2,12:1, moins de 3:1) : elles ne se posent jamais l’une sur l’autre."
+            "message": "Les deux couleurs ont une luminosité proche (2,12:1, moins de 3:1) : un texte de l’une ne se pose jamais sur l’autre ; l’accent se pose sur le chrome en aplat, avec son encre."
           }
         ]
       }

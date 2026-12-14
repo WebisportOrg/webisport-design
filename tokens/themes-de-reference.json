@@ -51,19 +51,14 @@
       "arbitration": {
         "status": "à arbitrer",
         "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:120 (FC MONCLUB, fictif)",
-        "note": "Thème de la Démo foot : valeur encore libre, tranchée par le conseil (spec #15)."
+        "note": "Désaccord du conseil (ticket #18) : Opus et GPT 6.1 Sol gardent la paire du prototype ; Gemini Neon propose #14532d et #e8b923 (trop proche de l’identité Webisport, avertissement à 2,11:1). Valeur provisoire, à trancher par Victor (#21)."
       }
     },
     "webivolley": {
       "name": "webivolley",
       "color1": "#0b4f5c",
       "color2": "#f28c28",
-      "case": "Le Thème du Club fictif de l’Application de démonstration du volley.",
-      "arbitration": {
-        "status": "à arbitrer",
-        "source": "ticket #17 (inventé : aucun relevé exploitable)",
-        "note": "Thème de webivolley : valeur encore libre, tranchée par le conseil (spec #15)."
-      }
+      "case": "Le Thème du Club fictif de l’Application de démonstration du volley. Inventé au ticket #17, retenu par le conseil du ticket #18."
     }
   }
 }
