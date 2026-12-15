@@ -1,6 +1,6 @@
 # Distribution publique et version unique
 
-Chaque Support doit recevoir les jetons, le module de dérivation, les polices, les logos et le skill du design system, puis leurs mises à jour. Les Supports sont en Dart (Applications), en PHP sans npm (`plugin-webisport`), en TS (`webisport-studio`) et bientôt en Next (le SaaS de gestion). Tous les dépôts de Webisport sont privés.
+Chaque Support doit recevoir les jetons, le module de dérivation, les polices, les logos et le skill du design system, puis leurs mises à jour. Les Supports sont en Dart (Applications), en PHP sans npm (`plugin-webisport`), en TS (`webisport-studio`) et en Vite + React (Webigestion, le SaaS de gestion ; corrigé à #25). Tous les dépôts de Webisport sont privés.
 
 On reprend l'ADR 0006 et l'ADR 0014 de Katalyx, et on fait trois choix difficiles à défaire.
 
