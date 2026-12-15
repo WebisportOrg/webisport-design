@@ -1,5 +1,5 @@
 {
-  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Vert et blanc », fictif. Un accent quasi blanc : avertissement, et le filet des E-mails passe au chrome seul. Couleurs saisies #0e7c3a et #f4f4f4, règle de dérivation v1, accent quasi blanc ; avertissements : near-gray-or-white.",
+  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Vert et blanc », fictif. Un accent quasi blanc : avertissement, et le filet des E-mails passe au chrome seul. Couleurs saisies #0e7c3a et #f4f4f4, règle de dérivation v2, accent quasi blanc ; avertissements : near-gray-or-white.",
   "chrome": {
     "$type": "color",
     "$value": {

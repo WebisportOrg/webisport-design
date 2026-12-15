@@ -91,8 +91,8 @@ describe('pnpm design:tokens : les vecteurs pour le contrôle serveur du plugin'
     const root = trial()
     await designTokens(root)
     const vectors = readJson(root, VECTORS)
-    expect(vectors.ruleVersion).toBe(1)
-    expect(vectors.knownVersions).toEqual([1])
+    expect(vectors.ruleVersion).toBe(2)
+    expect(vectors.knownVersions).toEqual([1, 2])
     expect(vectors.pairs).toContainEqual({
       foreground: 'onChrome',
       background: 'chrome',
@@ -108,7 +108,7 @@ describe('pnpm design:tokens : les vecteurs pour le contrôle serveur du plugin'
     expect(vectors.themes[0]).toMatchObject({
       id: 'webisport',
       input: { color1: '#004aad', color2: '#da1212' },
-      theme: { version: 1, chrome: '#004aad', onChrome: '#ffffff', chromeIsFallback: false },
+      theme: { version: 2, chrome: '#004aad', onChrome: '#ffffff', chromeIsFallback: false },
     })
   })
 

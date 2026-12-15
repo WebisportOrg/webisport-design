@@ -1,5 +1,5 @@
 {
-  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Démo foot », fictif. Le Thème du Club fictif de l’Application de démonstration du football. Couleurs saisies #1b32b5 et #dd3333, règle de dérivation v1 ; avertissements : low-contrast-between.",
+  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Démo foot », fictif. Le Thème du Club fictif de l’Application de démonstration du football. Couleurs saisies #1b32b5 et #dd3333, règle de dérivation v2 ; avertissements : low-contrast-between.",
   "chrome": {
     "$type": "color",
     "$value": {

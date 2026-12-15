@@ -1,5 +1,5 @@
 {
-  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Identité Webisport », fictif. L’identité passe par la même règle : le bleu fait le chrome, le rouge l’accent (récit 27). Couleurs saisies #004aad et #da1212, règle de dérivation v1 ; avertissements : low-contrast-between.",
+  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Identité Webisport », fictif. L’identité passe par la même règle : le bleu fait le chrome, le rouge l’accent (récit 27). Couleurs saisies #004aad et #da1212, règle de dérivation v2 ; avertissements : low-contrast-between.",
   "chrome": {
     "$type": "color",
     "$value": {

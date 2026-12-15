@@ -1,8 +1,8 @@
 {
   "$comment": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main.",
   "$description": "Les vecteurs de la règle de dérivation (spec #15) : pour chaque Thème de référence, les deux couleurs saisies et le Thème résolu attendu. Le contrôle serveur du plugin vérifie qu’un Thème résolu porte une version connue (knownVersions), des hex #rrggbb, et que chaque paire de pairs atteint son min par la formule WCAG 2 ; un fond en #rrggbb est un fond du Socle, sinon c’est un rôle du Thème résolu.",
-  "ruleVersion": 1,
-  "knownVersions": [1],
+  "ruleVersion": 2,
+  "knownVersions": [1, 2],
   "pairs": [
     {
       "foreground": "onChrome",
@@ -34,7 +34,7 @@
         "color2": "#da1212"
       },
       "theme": {
-        "version": 1,
+        "version": 2,
         "color1": "#004aad",
         "color2": "#da1212",
         "chrome": "#004aad",
@@ -61,7 +61,7 @@
         "color2": "#162657"
       },
       "theme": {
-        "version": 1,
+        "version": 2,
         "color1": "#eec21b",
         "color2": "#162657",
         "chrome": "#162657",
@@ -82,12 +82,12 @@
         "color2": "#63bee4"
       },
       "theme": {
-        "version": 1,
+        "version": 2,
         "color1": "#f7dc4a",
         "color2": "#63bee4",
         "chrome": "#1d2530",
         "onChrome": "#ffffff",
-        "accent": "#63bee4",
+        "accent": "#f7dc4a",
         "onAccent": "#15191e",
         "coloredText": "#1d2530",
         "chromeIsFallback": true,
@@ -109,7 +109,7 @@
         "color2": "#f4f4f4"
       },
       "theme": {
-        "version": 1,
+        "version": 2,
         "color1": "#0e7c3a",
         "color2": "#f4f4f4",
         "chrome": "#0e7c3a",
@@ -136,7 +136,7 @@
         "color2": "#f2c14e"
       },
       "theme": {
-        "version": 1,
+        "version": 2,
         "color1": "#d81b3f",
         "color2": "#f2c14e",
         "chrome": "#d81b3f",
@@ -163,12 +163,12 @@
         "color2": "#9fd3ee"
       },
       "theme": {
-        "version": 1,
+        "version": 2,
         "color1": "#f5c77e",
         "color2": "#9fd3ee",
         "chrome": "#1d2530",
         "onChrome": "#ffffff",
-        "accent": "#9fd3ee",
+        "accent": "#f5c77e",
         "onAccent": "#15191e",
         "coloredText": "#1d2530",
         "chromeIsFallback": true,
@@ -190,7 +190,7 @@
         "color2": "#5b2c91"
       },
       "theme": {
-        "version": 1,
+        "version": 2,
         "color1": "#2252a6",
         "color2": "#5b2c91",
         "chrome": "#5b2c91",
@@ -217,7 +217,7 @@
         "color2": "#dd3333"
       },
       "theme": {
-        "version": 1,
+        "version": 2,
         "color1": "#1b32b5",
         "color2": "#dd3333",
         "chrome": "#1b32b5",
@@ -244,7 +244,7 @@
         "color2": "#f28c28"
       },
       "theme": {
-        "version": 1,
+        "version": 2,
         "color1": "#0b4f5c",
         "color2": "#f28c28",
         "chrome": "#0b4f5c",
