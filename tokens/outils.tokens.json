@@ -384,7 +384,7 @@
     "$description": "Fjalla One 13 px, en capitales par le style.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Étiquettes, en-têtes de table, navigation.",
+        "usage": "En-têtes de table, titres de groupe, Compteur, numéros de Pagination, initiales du Portrait ; jamais le libellé d’un contrôle, en DM Sans à font-size-body-dense (#24).",
         "avoid": "Moins de 13 px (ADR 0005).",
         "unit": "rem"
       }
@@ -565,6 +565,28 @@
       "fr.webisport.design": {
         "usage": "Tout élément interactif du web.",
         "avoid": "Une cible plus petite."
+      }
+    }
+  },
+  "control-height": {
+    "$type": "dimension",
+    "$value": "{dimension.control-height}",
+    "$description": "La hauteur d'un contrôle du web : Bouton, Champ, Liste de choix, Puce de filtre.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Un contrôle du tableau de bord et de Webigestion ; dans l'app, la hauteur est target-touch.",
+        "avoid": "Une hauteur écrite en dur."
+      }
+    }
+  },
+  "control-height-compact": {
+    "$type": "dimension",
+    "$value": "{dimension.control-height-compact}",
+    "$description": "La hauteur d'un contrôle compact du web : Barre de filtres, ligne de Table.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Un contrôle dans une Barre de filtres ou une ligne de Table.",
+        "avoid": "Un contrôle compact hors d'une zone dense, ou dans l'app."
       }
     }
   },

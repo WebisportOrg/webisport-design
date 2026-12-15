@@ -16,9 +16,17 @@ Aucun Support ne vérifie aujourd'hui le design : la CI Flutter lance `flutter a
 2. le contrôle des Levées : un Floor, un identifiant inconnu, une raison trop courte ou copiée d'une autre sont refusés ;
 3. l'accord du skill et du paquet.
 
-**L'étape `design:check` bloque le déploiement** dans la CI de chaque Support : `store-deploy` des Applications, release du plugin, SaaS de gestion, `webisport-studio`. Les lints propres à chaque Support (`flutter_lints`, etc.) restent en place. Le relecteur sans contexte de Katalyx est repris tel quel : son verdict ne bloque pas, et Victor fusionne.
+**L'étape `design:check` bloque le déploiement** de chaque Support, dans sa CI : `store-deploy` des Applications, release du plugin, `webisport-studio` ; ou, pour un Support sans CI, dans le script qui est sa seule voie de déploiement (amendement ci-dessous) : Webigestion. Les lints propres à chaque Support (`flutter_lints`, etc.) restent en place. Le relecteur sans contexte de Katalyx est repris tel quel : son verdict ne bloque pas, et Victor fusionne.
 
 Décidé à la Question [Chaîne de génération, distribution et garde-fous](https://github.com/WebisportOrg/webisport-design/issues/8).
+
+**Amendement (#25).** Ce qui compte est que `design:check` bloque le déploiement, pas l'outil qui le lance. Un Support sans CI tient la règle par un script de déploiement, à trois conditions :
+
+- le script est la **seule voie** vers la production : il n'existe ni autre script, ni déploiement à la main, ni accès qui les contourne ;
+- il est **versionné** dans le dépôt du Support, et lance `design:check` avant toute construction ;
+- il juge **le commit déployé** : il refuse un arbre de travail modifié ou un commit qui n'est pas poussé, pour que ce qui passe le contrôle soit ce qui part en production.
+
+Webigestion, déployé depuis un poste sur son serveur (son ADR 0005), est le premier Support dans ce cas. « Seulement les hooks » reste écarté : un hook se contourne, et ne garde pas la voie de production.
 
 ## Le premier lot Floor
 
@@ -39,7 +47,7 @@ Les Reflex détectables (rayon et espacement en dur, bouton brut hors Composant�
 - **Biome et GritQL**, comme Katalyx : ce moteur ne couvre ni le Dart ni le PHP, qui sont la majorité du code des Supports.
 - **Un moteur par langage** (règles `dart analyze`, PHPCS, ESLint) : trois écritures de chaque règle, à tenir d'accord.
 - **Recopier les règles dans chaque Support** : elles ne monteraient plus avec le paquet.
-- **Pas de CI**, avec seulement les hooks : une personne ou un autre agent peut pousser sur un Support en production.
+- **Pas de CI**, avec seulement les hooks : une personne ou un autre agent peut pousser sur un Support en production. Un script de déploiement qui est la seule voie vers la production n'est pas « seulement les hooks » (amendement ci-dessus).
 - **Des captures de référence dans les Supports** : leurs écrans changent trop souvent.
 
 ## Conséquences

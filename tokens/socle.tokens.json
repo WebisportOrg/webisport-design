@@ -825,6 +825,30 @@
         }
       }
     },
+    "control-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "arbitrage de Victor (lot Outils de Webigestion, #24)"
+        }
+      }
+    },
+    "control-height-compact": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "arbitrage de Victor (lot Outils de Webigestion, #24)"
+        }
+      }
+    },
     "email-column": {
       "$type": "dimension",
       "$value": {

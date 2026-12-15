@@ -79,9 +79,9 @@ Une Levée, pour une règle Reflex seulement, s'écrit dans un commentaire, sur 
 
 Ne sont jamais jugés : les dépendances (`node_modules/`, `vendor/`), les sorties (`build/`, `dist/`, `.dart_tool/`), le code généré (`*.g.dart`, `*.freezed.dart`), les tests, `.claude/` et la copie du paquet (`assets/vendor/webisport-design/`). Le code de la visite spatiale du Musée vit sous un dossier `museum/` : c'est le seul endroit où les jetons du Décor sont permis. Un fichier PHP est lu deux fois : son code entre `<?php` et `?>` (chaînes, heredocs) par les documents `php`, puis le HTML écrit hors des balises PHP par les documents `html` (attributs, balises) et, dans ses `<style>`, par les documents `css`. Un attribut écrit par PHP au milieu d'une balise (`<img <?php echo $attrs; ?>>`) n'y est pas vu : écrire `alt` et `style` en clair.
 
-### Dans la CI de chaque Support
+### Avant le déploiement de chaque Support
 
-`design:check` est une étape **bloquante** de la CI de chaque Support, avant tout déploiement, à côté de ses lints propres (`flutter analyze`, ESLint…), qui restent en place (récit 63). La CI a donc besoin de Node. Les Supports factices du test de la commande (`src/guardrails/fixtures/`) montrent ce que chaque règle refuse et accepte.
+`design:check` est une étape **bloquante** de chaque Support, avant tout déploiement : dans sa CI, ou, pour un Support sans CI, dans le script versionné qui est sa seule voie de déploiement et qui refuse un arbre modifié (ADR 0008, amendement), à côté de ses lints propres (`flutter analyze`, ESLint…), qui restent en place (récit 63). La CI a donc besoin de Node. Les Supports factices du test de la commande (`src/guardrails/fixtures/`) montrent ce que chaque règle refuse et accepte.
 
 ```yaml
 - uses: actions/setup-node@v5
@@ -96,7 +96,7 @@ Ne sont jamais jugés : les dépendances (`node_modules/`, `vendor/`), les sorti
 |---|---|
 | Applications (Flutter) | le workflow `store-deploy`, avant la construction des versions des stores |
 | `plugin-webisport` | le workflow de release du plugin, avant le paquet FTP ; avec `sync --verifier` |
-| Webigestion | la CI de chaque PR et le déploiement |
+| Webigestion | son script de déploiement, lancé d'un poste : seule voie vers la production, il refuse un `main` modifié ou non poussé |
 | `webisport-studio` | la CI de chaque PR, avant le rendu des productions |
 
 Le relecteur sans contexte (`relecteur.md` du skill) se lance après `design:check`, avant la PR : son avis ne bloque pas.

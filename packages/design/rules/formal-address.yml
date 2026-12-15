@@ -1,5 +1,6 @@
 # formal-address (Floor) : les Supports vouvoient, notifications push comprises (ADR 0009 ; récit 59).
-# Seul l’Assistant tutoie, par la Levée écrite dans sa Fiche.
+# Seul l’Assistant tutoie, par la Levée écrite dans sa Fiche. « ton » après un déterminant est le nom
+# (« le ton du message »), pas le possessif (#27).
 id: formal-address/dart
 language: dart
 severity: error
@@ -7,7 +8,12 @@ message: 'formal-address : tutoiement ; les Supports vouvoient (« Vous êtes co
 rule:
   kind: string_literal
   all:
-    - regex: '(?i)\b(?:tu|toi|ton|ta|tes|te)\b|\bt[''’]\p{L}'
+    - any:
+        - regex: '(?i)\b(?:tu|toi|ta|tes|te)\b|\bt[''’]\p{L}'
+        # « ton » possessif : un « ton » que ne précède pas un déterminant (le, un, du, au, ce,
+        # quel, même), qui en fait le nom (« le ton du message »). Les regex d'ast-grep n'ont pas
+        # de lookbehind : le mot qui précède est décrit par tout ce qui n'est pas un déterminant.
+        - regex: '(?i)^\s*ton\b|[^\p{L}\s]\s*ton\b|(?:^|[^\p{L}])(?:\p{L}|[^ludac\P{L}]\p{L}|l[^e\P{L}]|u[^n\P{L}]|d[^u\P{L}]|a[^u\P{L}]|c[^e\P{L}]|\p{L}{3}|[^qm\P{L}]\p{L}{3}|q[^u\P{L}]\p{L}{2}|qu[^e\P{L}]\p{L}|que[^l\P{L}]|m[^ê\P{L}]\p{L}{2}|mê[^m\P{L}]\p{L}|mêm[^e\P{L}]|\p{L}{5,})\s+ton\b'
     - regex: '\p{L}\s+\p{L}'
 ---
 id: formal-address/php
@@ -17,7 +23,12 @@ message: 'formal-address : tutoiement ; les Supports vouvoient (« Vous êtes co
 rule:
   kind: string_content
   all:
-    - regex: '(?i)\b(?:tu|toi|ton|ta|tes|te)\b|\bt[''’]\p{L}'
+    - any:
+        - regex: '(?i)\b(?:tu|toi|ta|tes|te)\b|\bt[''’]\p{L}'
+        # « ton » possessif : un « ton » que ne précède pas un déterminant (le, un, du, au, ce,
+        # quel, même), qui en fait le nom (« le ton du message »). Les regex d'ast-grep n'ont pas
+        # de lookbehind : le mot qui précède est décrit par tout ce qui n'est pas un déterminant.
+        - regex: '(?i)^\s*ton\b|[^\p{L}\s]\s*ton\b|(?:^|[^\p{L}])(?:\p{L}|[^ludac\P{L}]\p{L}|l[^e\P{L}]|u[^n\P{L}]|d[^u\P{L}]|a[^u\P{L}]|c[^e\P{L}]|\p{L}{3}|[^qm\P{L}]\p{L}{3}|q[^u\P{L}]\p{L}{2}|qu[^e\P{L}]\p{L}|que[^l\P{L}]|m[^ê\P{L}]\p{L}{2}|mê[^m\P{L}]\p{L}|mêm[^e\P{L}]|\p{L}{5,})\s+ton\b'
     - regex: '\p{L}\s+\p{L}'
 ---
 id: formal-address/tsx
@@ -29,5 +40,10 @@ rule:
     - kind: string_fragment
     - kind: jsx_text
   all:
-    - regex: '(?i)\b(?:tu|toi|ton|ta|tes|te)\b|\bt[''’]\p{L}'
+    - any:
+        - regex: '(?i)\b(?:tu|toi|ta|tes|te)\b|\bt[''’]\p{L}'
+        # « ton » possessif : un « ton » que ne précède pas un déterminant (le, un, du, au, ce,
+        # quel, même), qui en fait le nom (« le ton du message »). Les regex d'ast-grep n'ont pas
+        # de lookbehind : le mot qui précède est décrit par tout ce qui n'est pas un déterminant.
+        - regex: '(?i)^\s*ton\b|[^\p{L}\s]\s*ton\b|(?:^|[^\p{L}])(?:\p{L}|[^ludac\P{L}]\p{L}|l[^e\P{L}]|u[^n\P{L}]|d[^u\P{L}]|a[^u\P{L}]|c[^e\P{L}]|\p{L}{3}|[^qm\P{L}]\p{L}{3}|q[^u\P{L}]\p{L}{2}|qu[^e\P{L}]\p{L}|que[^l\P{L}]|m[^ê\P{L}]\p{L}{2}|mê[^m\P{L}]\p{L}|mêm[^e\P{L}]|\p{L}{5,})\s+ton\b'
     - regex: '\p{L}\s+\p{L}'
