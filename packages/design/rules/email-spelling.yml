@@ -1,0 +1,32 @@
+# email-spelling (Reflex) : on écrit « e-mail », jamais « email » ni « mail » (ADR 0009).
+id: email-spelling/dart
+language: dart
+severity: error
+message: 'email-spelling : écrire « e-mail », jamais « email » ni « mail », voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)(?:^|[^\p{L}\-@./_])e?mails?\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: email-spelling/php
+language: php
+severity: error
+message: 'email-spelling : écrire « e-mail », jamais « email » ni « mail », voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)(?:^|[^\p{L}\-@./_])e?mails?\b'
+    - regex: '\p{L}\s+\p{L}'
+---
+id: email-spelling/tsx
+language: tsx
+severity: error
+message: 'email-spelling : écrire « e-mail », jamais « email » ni « mail », voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)(?:^|[^\p{L}\-@./_])e?mails?\b'
+    - regex: '\p{L}\s+\p{L}'

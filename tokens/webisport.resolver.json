@@ -1,0 +1,97 @@
+{
+  "name": "Webisport",
+  "version": "2025.10",
+  "description": "La source unique des jetons du design system Webisport (ADR 0006) : le Socle, puis la Gamme, puis le Thème de Club. Le modifier club ne porte que l’identité Webisport : les valeurs d’un Club réel n’entrent jamais dans le dépôt (ADR 0004).",
+  "sets": {
+    "socle": {
+      "sources": [
+        {
+          "$ref": "./socle.tokens.json"
+        },
+        {
+          "$ref": "./decor.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "gamme": {
+      "description": "La Gamme : Outils ou Publication (ADR 0003).",
+      "contexts": {
+        "outils": [
+          {
+            "$ref": "./outils.tokens.json"
+          }
+        ],
+        "publication": [
+          {
+            "$ref": "./publication.tokens.json"
+          }
+        ]
+      },
+      "default": "outils"
+    },
+    "club": {
+      "description": "Le Thème de Club : les rôles de marque, calculés par la règle de dérivation (ADR 0004, 0006). L’identité Webisport et les Thèmes de référence fictifs de themes-de-reference.json, un contexte chacun : les valeurs d’un Club réel n’entrent jamais dans le dépôt.",
+      "contexts": {
+        "webisport": [
+          {
+            "$ref": "./club-webisport.tokens.json"
+          }
+        ],
+        "jaune-bleu-nuit": [
+          {
+            "$ref": "./club-jaune-bleu-nuit.tokens.json"
+          }
+        ],
+        "jaune-ciel": [
+          {
+            "$ref": "./club-jaune-ciel.tokens.json"
+          }
+        ],
+        "vert-blanc": [
+          {
+            "$ref": "./club-vert-blanc.tokens.json"
+          }
+        ],
+        "rouge-erreur": [
+          {
+            "$ref": "./club-rouge-erreur.tokens.json"
+          }
+        ],
+        "deux-claires": [
+          {
+            "$ref": "./club-deux-claires.tokens.json"
+          }
+        ],
+        "trop-proches": [
+          {
+            "$ref": "./club-trop-proches.tokens.json"
+          }
+        ],
+        "demo-foot": [
+          {
+            "$ref": "./club-demo-foot.tokens.json"
+          }
+        ],
+        "webivolley": [
+          {
+            "$ref": "./club-webivolley.tokens.json"
+          }
+        ]
+      },
+      "default": "webisport"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/socle"
+    },
+    {
+      "$ref": "#/modifiers/gamme"
+    },
+    {
+      "$ref": "#/modifiers/club"
+    }
+  ]
+}

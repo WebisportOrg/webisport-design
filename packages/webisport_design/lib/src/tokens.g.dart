@@ -1,0 +1,143 @@
+// Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main.
+import 'package:flutter/animation.dart';
+import 'package:flutter/painting.dart';
+
+/// Les rôles de la Gamme Outils, communs à toutes les identités.
+abstract final class WsTokens {
+  /// Le fond de l’écran, sous le contenu.
+  static const Color background = Color(0xFFEEF1F4);
+  /// Le fond d’une Carte, d’un panneau, d’une table.
+  static const Color surface = Color(0xFFFCFDFE);
+  /// Le texte courant, sur fond clair.
+  static const Color text = Color(0xFF15191E);
+  /// Le texte secondaire.
+  static const Color textMuted = Color(0xFF56616E);
+  /// Le filet décoratif, séparateur.
+  static const Color line = Color(0xFFDDE2E7);
+  /// Le filet appuyé.
+  static const Color lineStrong = Color(0xFFB9C2CC);
+  /// La bordure d’un champ, d’une liste de choix, d’une case ou d’un bouton à contour.
+  static const Color fieldBorder = Color(0xFF7A8796);
+  /// L’anneau de focus : 2 px, décalé de 2 px, fixe, jamais pris au Thème du Club (ADR 0009).
+  static const Color focus = Color(0xFF15191E);
+  /// Le contre-anneau du focus, posé dans le décalage sous l’anneau : à eux deux, ils tiennent 3:1 sur toute couleur.
+  static const Color focusBacking = Color(0xFFFFFFFF);
+  /// La couleur de l’ombre dure.
+  static const Color shadowColor = Color(0xFFAEB8C3);
+  /// L’état réussi d’une chose.
+  static const Color success = Color(0xFF136F45);
+  /// Le lavis du succès.
+  static const Color successTint = Color(0xFFDEEBE6);
+  /// L’état en attente ou à surveiller.
+  static const Color warning = Color(0xFF8A4F00);
+  /// Le lavis de l’avertissement.
+  static const Color warningTint = Color(0xFFEDE6DD);
+  /// L’erreur, distincte du rouge d’accent (ADR 0002).
+  static const Color error = Color(0xFFAD2762);
+  /// Le lavis de l’erreur.
+  static const Color errorTint = Color(0xFFF2E1EA);
+  /// Fjalla One, en capitales par le style (Signature 1).
+  static const String fontDisplay = 'Fjalla One';
+  /// DM Sans, la police du texte.
+  static const String fontText = 'DM Sans';
+  /// La graisse courante.
+  static const FontWeight fontWeightRegular = FontWeight.w400;
+  /// La graisse appuyée de DM Sans.
+  static const FontWeight fontWeightSemibold = FontWeight.w600;
+  /// La graisse grasse de DM Sans.
+  static const FontWeight fontWeightBold = FontWeight.w700;
+  /// Fjalla One 44 px, l’Affiche d’un écran.
+  static const double fontSizeDisplay = 44;
+  /// Fjalla One 30 px.
+  static const double fontSizeTitle1 = 30;
+  /// Fjalla One 22 px.
+  static const double fontSizeTitle2 = 22;
+  /// Fjalla One 17 px.
+  static const double fontSizeTitle3 = 17;
+  /// Fjalla One 13 px, en capitales par le style.
+  static const double fontSizeLabel = 13;
+  /// DM Sans 16 px.
+  static const double fontSizeBody = 16;
+  /// DM Sans 14 px.
+  static const double fontSizeBodyDense = 14;
+  /// DM Sans 13 px, le minimum du corps dans le tableau de bord (ADR 0005).
+  static const double fontSizeTable = 13;
+  /// DM Sans 12 px, réservé aux légendes (ADR 0005).
+  static const double fontSizeCaption = 12;
+  /// Interligne de font-size-display.
+  static const double lineHeightDisplay = 48;
+  /// Interligne de font-size-title-1.
+  static const double lineHeightTitle1 = 36;
+  /// Interligne de font-size-title-2.
+  static const double lineHeightTitle2 = 28;
+  /// Interligne de font-size-title-3.
+  static const double lineHeightTitle3 = 22;
+  /// Interligne de font-size-label.
+  static const double lineHeightLabel = 16;
+  /// Interligne de font-size-body.
+  static const double lineHeightBody = 24;
+  /// Interligne de font-size-body-dense.
+  static const double lineHeightBodyDense = 20;
+  /// Interligne de font-size-table.
+  static const double lineHeightTable = 18;
+  /// Interligne de font-size-caption.
+  static const double lineHeightCaption = 16;
+  /// La cible tactile minimale des apps (ADR 0009).
+  static const double targetTouch = 48;
+  /// La cible minimale du tableau de bord et de Webigestion (ADR 0009).
+  static const double targetPointer = 24;
+  /// L’espacement de 2 px, sur la base de 4 (ADR 0005).
+  static const double space2 = 2;
+  /// L’espacement de 4 px, sur la base de 4 (ADR 0005).
+  static const double space4 = 4;
+  /// L’espacement de 8 px, sur la base de 4 (ADR 0005).
+  static const double space8 = 8;
+  /// L’espacement de 12 px, sur la base de 4 (ADR 0005).
+  static const double space12 = 12;
+  /// L’espacement de 16 px, sur la base de 4 (ADR 0005).
+  static const double space16 = 16;
+  /// L’espacement de 24 px, sur la base de 4 (ADR 0005).
+  static const double space24 = 24;
+  /// L’espacement de 32 px, sur la base de 4 (ADR 0005).
+  static const double space32 = 32;
+  /// L’espacement de 48 px, sur la base de 4 (ADR 0005).
+  static const double space48 = 48;
+  /// Le rayon des contrôles.
+  static const double radiusControl = 4;
+  /// Le rayon des Cartes et panneaux.
+  static const double radiusCard = 8;
+  /// Le coin du contenu sur le chrome (Signature 3).
+  static const double radiusCorner = 24;
+  /// Le rayon plein.
+  static const double radiusFull = 9999;
+  /// L’ombre dure décalée de 2/3, sans flou (Signature 2).
+  static const BoxShadow shadowHard = BoxShadow(color: Color(0xFFAEB8C3), offset: Offset(2, 3), blurRadius: 0, spreadRadius: 0);
+  /// L’épaisseur de l’anneau de focus (ADR 0009).
+  static const double focusWidth = 2;
+  /// Le décalage de l’anneau de focus (ADR 0009).
+  static const double focusOffset = 2;
+  /// Une transition brève.
+  static const Duration durationFast = Duration(milliseconds: 100);
+  /// Une transition moyenne.
+  static const Duration durationMedium = Duration(milliseconds: 180);
+  /// Une transition longue.
+  static const Duration durationSlow = Duration(milliseconds: 280);
+  /// La courbe d’une entrée.
+  static const Cubic easingEnter = Cubic(0.2, 0, 0, 1);
+  /// La courbe d’une sortie.
+  static const Cubic easingExit = Cubic(0.4, 0, 1, 1);
+}
+
+/// Les rôles de marque de l'identité Webisport. Un Club emploie son Thème résolu, jamais ceux-ci.
+abstract final class WsWebisportTheme {
+  /// Le chrome : la couleur la plus foncée du Thème, en aplat exact (Signature 3).
+  static const Color chrome = Color(0xFF004AAD);
+  /// L’encre posée sur le chrome, calculée par la règle de dérivation.
+  static const Color onChrome = Color(0xFFFFFFFF);
+  /// L’accent : l’autre couleur du Thème, en aplat exact, rare.
+  static const Color accent = Color(0xFFDA1212);
+  /// L’encre posée sur l’accent, calculée par la règle de dérivation.
+  static const Color onAccent = Color(0xFFFFFFFF);
+  /// Le texte coloré, dérivé du chrome et assombri jusqu’à l’AA (ADR 0004, 0005).
+  static const Color coloredText = Color(0xFF004AAD);
+}

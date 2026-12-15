@@ -1,0 +1,49 @@
+# missing-alt (Floor) : toute image publiée a un texte alternatif, vide si elle est décorative
+# (ADR 0009 ; récit 59 ; WCAG 1.1.1).
+id: missing-alt/dart
+language: dart
+severity: error
+message: 'missing-alt : image sans texte alternatif ; semanticLabel, ou excludeFromSemantics: true si elle est décorative, voir doc/socle/fondations/accessibilite.md'
+rule:
+  kind: call_expression
+  has:
+    field: function
+    regex: '^(?:Image(?:\.(?:asset|network|file|memory))?|SvgPicture\.(?:asset|network|string|file|memory))$'
+  not:
+    has:
+      kind: arguments
+      has:
+        kind: named_argument
+        regex: '^(?:semanticLabel|semanticsLabel|excludeFromSemantics)\s*:'
+---
+id: missing-alt/php
+language: php
+severity: error
+message: 'missing-alt : image sans attribut alt ; alt="" si elle est décorative, voir doc/socle/fondations/accessibilite.md'
+rule:
+  kind: string_content
+  regex: '<img\b'
+  not: { regex: '<img\b[^>]*\balt=' }
+---
+# Le HTML d'un fichier PHP écrit hors des balises `<?php ?>`.
+id: missing-alt/html
+language: html
+severity: error
+message: 'missing-alt : image sans attribut alt ; alt="" si elle est décorative, voir doc/socle/fondations/accessibilite.md'
+rule:
+  any:
+    - kind: start_tag
+    - kind: self_closing_tag
+  has: { kind: tag_name, regex: '^(?i)img$' }
+  not: { has: { kind: attribute, has: { kind: attribute_name, regex: '^(?i)alt$' } } }
+---
+id: missing-alt/tsx
+language: tsx
+severity: error
+message: 'missing-alt : image sans attribut alt ; alt="" si elle est décorative, voir doc/socle/fondations/accessibilite.md'
+rule:
+  any:
+    - kind: jsx_self_closing_element
+    - kind: jsx_opening_element
+  has: { field: name, regex: '^img$' }
+  not: { has: { kind: jsx_attribute, regex: '^alt\b' } }

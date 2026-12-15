@@ -1,0 +1,26 @@
+# emoji-in-text (Floor) : aucun émoji dans un texte, notification push comprise (ADR 0009).
+id: emoji-in-text/dart
+language: dart
+severity: error
+message: 'emoji-in-text : émoji dans un texte ; l’écrire en mots, voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  regex: '\p{L}.*[\p{Extended_Pictographic}&&[\x{2600}-\x{27BF}\x{2B00}-\x{2BFF}\x{1F000}-\x{1FAFF}]]|[\p{Extended_Pictographic}&&[\x{2600}-\x{27BF}\x{2B00}-\x{2BFF}\x{1F000}-\x{1FAFF}]].*\p{L}'
+---
+id: emoji-in-text/php
+language: php
+severity: error
+message: 'emoji-in-text : émoji dans un texte ; l’écrire en mots, voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  regex: '\p{L}.*[\p{Extended_Pictographic}&&[\x{2600}-\x{27BF}\x{2B00}-\x{2BFF}\x{1F000}-\x{1FAFF}]]|[\p{Extended_Pictographic}&&[\x{2600}-\x{27BF}\x{2B00}-\x{2BFF}\x{1F000}-\x{1FAFF}]].*\p{L}'
+---
+id: emoji-in-text/tsx
+language: tsx
+severity: error
+message: 'emoji-in-text : émoji dans un texte ; l’écrire en mots, voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  regex: '\p{L}.*[\p{Extended_Pictographic}&&[\x{2600}-\x{27BF}\x{2B00}-\x{2BFF}\x{1F000}-\x{1FAFF}]]|[\p{Extended_Pictographic}&&[\x{2600}-\x{27BF}\x{2B00}-\x{2BFF}\x{1F000}-\x{1FAFF}]].*\p{L}'

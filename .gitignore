@@ -3,3 +3,6 @@ node_modules/
 dist/
 *.tgz
 __pycache__/
+.dart_tool/
+# Le skill copié dans le paquet au `prepack` (packages/design/scripts/skill.ts).
+/packages/design/skill/

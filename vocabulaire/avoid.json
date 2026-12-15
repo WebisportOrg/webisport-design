@@ -1,0 +1,439 @@
+{
+  "$comment": "Généré par `pnpm vocabulaire` depuis webisport-context/CONTEXT.md (récit 60) : ne pas modifier à la main.",
+  "source": {
+    "repository": "WebisportOrg/webisport-context",
+    "path": "CONTEXT.md",
+    "commit": "2fde4b746a57c1636afa00223989e3c790d33343",
+    "sha256": "ae70ed69a8a259fbb2e2af982add665bbb8b0cc686a4be1896d31746e54b5ea0"
+  },
+  "terms": [
+    {
+      "avoid": "tuteur",
+      "use": "Parent",
+      "lint": true,
+      "slug": "tuteur",
+      "except": []
+    },
+    {
+      "avoid": "responsable légal",
+      "use": "Parent",
+      "qualifier": "in product copy",
+      "lint": true,
+      "slug": "responsable-legal",
+      "except": []
+    },
+    {
+      "avoid": "team manager",
+      "use": "Dirigeant",
+      "lint": true,
+      "slug": "team-manager",
+      "except": []
+    },
+    {
+      "avoid": "bureau member",
+      "use": "Dirigeant",
+      "lint": true,
+      "slug": "bureau-member",
+      "except": []
+    },
+    {
+      "avoid": "visibilité",
+      "use": "Portée",
+      "lint": true,
+      "slug": "visibilite",
+      "except": [
+        "Statistiques de visibilité des partenaires"
+      ]
+    },
+    {
+      "avoid": "confidentialité",
+      "use": "Portée",
+      "lint": true,
+      "slug": "confidentialite",
+      "except": []
+    },
+    {
+      "avoid": "article privé",
+      "use": "Portée",
+      "lint": true,
+      "slug": "article-prive",
+      "except": []
+    },
+    {
+      "avoid": "destinataires",
+      "use": "Audience",
+      "lint": true,
+      "slug": "destinataires",
+      "except": []
+    },
+    {
+      "avoid": "cible combinée",
+      "use": "Audience",
+      "qualifier": "rôle × groupe",
+      "lint": true,
+      "slug": "cible-combinee",
+      "except": []
+    },
+    {
+      "avoid": "audience",
+      "use": "Public prioritaire",
+      "qualifier": "for a Public article",
+      "lint": false,
+      "slug": "audience",
+      "except": [
+        "Priority Audience"
+      ]
+    },
+    {
+      "avoid": "public cible",
+      "use": "Public prioritaire",
+      "lint": true,
+      "slug": "public-cible",
+      "except": []
+    },
+    {
+      "avoid": "compétition",
+      "use": "Épreuve",
+      "lint": true,
+      "slug": "competition",
+      "except": []
+    },
+    {
+      "avoid": "championnat",
+      "use": "Épreuve",
+      "qualifier": "for the umbrella",
+      "lint": false,
+      "slug": "championnat",
+      "except": []
+    },
+    {
+      "avoid": "league",
+      "use": "Épreuve",
+      "lint": true,
+      "slug": "league",
+      "except": []
+    },
+    {
+      "avoid": "équipe 1M/2M",
+      "use": "Équipe engagée",
+      "lint": true,
+      "slug": "equipe-1m-2m",
+      "except": []
+    },
+    {
+      "avoid": "sub-team",
+      "use": "Équipe engagée",
+      "lint": true,
+      "slug": "sub-team",
+      "except": []
+    },
+    {
+      "avoid": "fixture",
+      "use": "Match",
+      "lint": true,
+      "slug": "fixture",
+      "except": []
+    },
+    {
+      "avoid": "rencontre",
+      "use": "Match",
+      "qualifier": "for a Match",
+      "lint": false,
+      "slug": "rencontre",
+      "except": []
+    },
+    {
+      "avoid": "FM",
+      "use": "Forfait",
+      "qualifier": "the federation's code",
+      "lint": true,
+      "slug": "fm",
+      "except": []
+    },
+    {
+      "avoid": "match annulé",
+      "use": "Forfait",
+      "lint": true,
+      "slug": "match-annule",
+      "except": []
+    },
+    {
+      "avoid": "forfait",
+      "use": "Forfait général",
+      "qualifier": "alone",
+      "lint": false,
+      "slug": "forfait",
+      "except": [
+        "Forfait général"
+      ]
+    },
+    {
+      "avoid": "FG",
+      "use": "Forfait général",
+      "lint": true,
+      "slug": "fg",
+      "except": []
+    },
+    {
+      "avoid": "équipe retirée",
+      "use": "Forfait général",
+      "qualifier": "for the federation's status",
+      "lint": false,
+      "slug": "equipe-retiree",
+      "except": []
+    },
+    {
+      "avoid": "ranking",
+      "use": "Classement",
+      "lint": true,
+      "slug": "ranking",
+      "except": []
+    },
+    {
+      "avoid": "tableau",
+      "use": "Classement",
+      "lint": true,
+      "slug": "tableau",
+      "except": [
+        "tableau de bord"
+      ]
+    },
+    {
+      "avoid": "site",
+      "use": "Plateau",
+      "lint": true,
+      "slug": "site",
+      "except": [
+        "Site public du club",
+        "Rédacteur du site public",
+        "Site public"
+      ]
+    },
+    {
+      "avoid": "poule",
+      "use": "Plateau",
+      "lint": true,
+      "slug": "poule",
+      "except": []
+    },
+    {
+      "avoid": "Foot animation match",
+      "use": "Plateau",
+      "lint": true,
+      "slug": "foot-animation-match",
+      "except": []
+    },
+    {
+      "avoid": "match",
+      "use": "Rencontre",
+      "qualifier": "for a Plateau Game",
+      "lint": false,
+      "slug": "match",
+      "except": []
+    },
+    {
+      "avoid": "callup",
+      "use": "Convocation",
+      "lint": true,
+      "slug": "callup",
+      "except": []
+    },
+    {
+      "avoid": "sélection",
+      "use": "Convocation",
+      "lint": true,
+      "slug": "selection",
+      "except": []
+    },
+    {
+      "avoid": "club sport",
+      "use": "Sport de l'application",
+      "lint": true,
+      "slug": "club-sport",
+      "except": []
+    },
+    {
+      "avoid": "sport du club",
+      "use": "Sport de l'application",
+      "lint": true,
+      "slug": "sport-du-club",
+      "except": []
+    },
+    {
+      "avoid": "app vitrine",
+      "use": "Application de démonstration",
+      "lint": true,
+      "slug": "app-vitrine",
+      "except": []
+    },
+    {
+      "avoid": "template app",
+      "use": "Application de démonstration",
+      "lint": true,
+      "slug": "template-app",
+      "except": []
+    },
+    {
+      "avoid": "environment variable",
+      "use": "Secret",
+      "lint": true,
+      "slug": "environment-variable",
+      "except": []
+    },
+    {
+      "avoid": "key",
+      "use": "Secret",
+      "qualifier": "when the value is not a Secret",
+      "lint": false,
+      "slug": "key",
+      "except": []
+    },
+    {
+      "avoid": "public key",
+      "use": "Configuration publique",
+      "qualifier": "when the value is a Secret",
+      "lint": false,
+      "slug": "public-key",
+      "except": []
+    },
+    {
+      "avoid": "VPS",
+      "use": "Hôte de Clubs",
+      "lint": true,
+      "slug": "vps",
+      "except": []
+    },
+    {
+      "avoid": "serveur",
+      "use": "Hôte de Clubs",
+      "qualifier": "when the role is meant",
+      "lint": false,
+      "slug": "serveur",
+      "except": []
+    },
+    {
+      "avoid": "node",
+      "use": "Hôte de Clubs",
+      "lint": true,
+      "slug": "node",
+      "except": []
+    },
+    {
+      "avoid": "éditeur",
+      "use": "Rédacteur du site public",
+      "lint": true,
+      "slug": "editeur",
+      "except": []
+    },
+    {
+      "avoid": "editor",
+      "use": "Rédacteur du site public",
+      "lint": true,
+      "slug": "editor",
+      "except": [
+        "Website Editor"
+      ]
+    },
+    {
+      "avoid": "admin du site",
+      "use": "Rédacteur du site public",
+      "qualifier": "WordPress roles with far wider powers",
+      "lint": true,
+      "slug": "admin-du-site",
+      "except": []
+    },
+    {
+      "avoid": "impayé",
+      "use": "Failed checkout attempt",
+      "lint": true,
+      "slug": "impaye",
+      "except": []
+    },
+    {
+      "avoid": "échéance en échec",
+      "use": "Failed checkout attempt",
+      "lint": true,
+      "slug": "echeance-en-echec",
+      "except": []
+    },
+    {
+      "avoid": "e-mail Webisport",
+      "use": "E-mail du club",
+      "lint": true,
+      "slug": "e-mail-webisport",
+      "except": []
+    },
+    {
+      "avoid": "notification e-mail",
+      "use": "E-mail du club",
+      "lint": true,
+      "slug": "notification-e-mail",
+      "except": []
+    },
+    {
+      "avoid": "e-mail admin",
+      "use": "Notification au secrétariat",
+      "lint": true,
+      "slug": "e-mail-admin",
+      "except": []
+    },
+    {
+      "avoid": "mail club",
+      "use": "Notification au secrétariat",
+      "lint": true,
+      "slug": "mail-club",
+      "except": []
+    },
+    {
+      "avoid": "modèle du club",
+      "use": "Texte modifiable",
+      "lint": true,
+      "slug": "modele-du-club",
+      "except": []
+    },
+    {
+      "avoid": "template",
+      "use": "Texte modifiable",
+      "lint": true,
+      "slug": "template",
+      "except": []
+    },
+    {
+      "avoid": "attribut",
+      "use": "Option de produit",
+      "lint": true,
+      "slug": "attribut",
+      "except": []
+    },
+    {
+      "avoid": "produit variable",
+      "use": "Option de produit",
+      "qualifier": "in Club-facing language",
+      "lint": true,
+      "slug": "produit-variable",
+      "except": []
+    },
+    {
+      "avoid": "valeur d'attribut",
+      "use": "Choix",
+      "lint": true,
+      "slug": "valeur-d-attribut",
+      "except": []
+    },
+    {
+      "avoid": "terme",
+      "use": "Choix",
+      "lint": true,
+      "slug": "terme",
+      "except": []
+    },
+    {
+      "avoid": "variation",
+      "use": "Déclinaison",
+      "qualifier": "in Club-facing language",
+      "lint": true,
+      "slug": "variation",
+      "except": []
+    }
+  ]
+}

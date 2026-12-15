@@ -1,0 +1,9 @@
+.ws-tab:focus-visible {
+  outline: 0;
+  border-bottom: var(--ws-focus-width) solid var(--ws-focus);
+}
+
+.ws-field:focus-visible {
+  outline: none;
+  outline: var(--ws-focus-width) solid var(--ws-focus);
+}

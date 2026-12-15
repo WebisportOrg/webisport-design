@@ -1,0 +1,107 @@
+{
+  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Identité Webisport », fictif. L’identité passe par la même règle : le bleu fait le chrome, le rouge l’accent (récit 27). Couleurs saisies #004aad et #da1212, règle de dérivation v1 ; avertissements : low-contrast-between.",
+  "chrome": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [0, 0.2902, 0.6784],
+      "alpha": 1,
+      "hex": "#004aad"
+    },
+    "$description": "Le chrome : la couleur la plus foncée du Thème, en aplat exact (Signature 3).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Barre latérale, en-tête, navigation basse, bouton principal, Boîte de chiffres mise en avant.",
+        "avoid": "Un texte sur fond clair : employer colored-text.",
+        "contrast": []
+      }
+    }
+  },
+  "on-chrome": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [1, 1, 1],
+      "alpha": 1,
+      "hex": "#ffffff"
+    },
+    "$description": "L’encre posée sur le chrome, calculée par la règle de dérivation.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Texte et icônes sur le chrome.",
+        "avoid": "Un texte sur fond clair.",
+        "contrast": [
+          {
+            "on": "chrome",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "accent": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [0.8549, 0.0706, 0.0706],
+      "alpha": 1,
+      "hex": "#da1212"
+    },
+    "$description": "L’accent : l’autre couleur du Thème, en aplat exact, rare.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Onglet actif, trait oblique, bandes, aplat d’action rare.",
+        "avoid": "Une erreur (ADR 0002) ; un texte sur fond clair ; un bouton (ADR 0012).",
+        "contrast": []
+      }
+    }
+  },
+  "on-accent": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [1, 1, 1],
+      "alpha": 1,
+      "hex": "#ffffff"
+    },
+    "$description": "L’encre posée sur l’accent, calculée par la règle de dérivation.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Texte et icônes sur un aplat d’accent.",
+        "avoid": "Un texte sur fond clair.",
+        "contrast": [
+          {
+            "on": "accent",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "colored-text": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [0, 0.2902, 0.6784],
+      "alpha": 1,
+      "hex": "#004aad"
+    },
+    "$description": "Le texte coloré, dérivé du chrome et assombri jusqu’à l’AA (ADR 0004, 0005).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Liens, onglet actif, filets et tout texte coloré sur fond clair.",
+        "avoid": "Un dérivé de l’accent, qui tomberait sur l’olive ou le gris.",
+        "contrast": [
+          {
+            "on": "background",
+            "min": 4.5
+          },
+          {
+            "on": "surface",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+# narrow-nbsp-unreplaced (Floor) : un format de nombre maison remplace U+202F par U+00A0, car DM
+# Sans n'a pas le glyphe (ADR 0005, 0008 ; récit 36). Un fichier qui emploie un format du système
+# sans jamais nommer U+202F l'a oublié ; le mieux reste le format du paquet.
+id: narrow-nbsp-unreplaced/dart
+language: dart
+severity: error
+message: 'narrow-nbsp-unreplaced : format de nombre maison sans remplacer U+202F par U+00A0 ; prendre les formats de nombre de webisport_design, voir doc/socle/regles.md'
+rule:
+  kind: call_expression
+  has: { field: function, regex: '^NumberFormat(?:\.\w+)?$' }
+  not:
+    inside: { kind: source_file, regex: '\\u202[fF]|\\u\{202[fF]\}|\x{202F}', stopBy: end }
+---
+id: narrow-nbsp-unreplaced/php
+language: php
+severity: error
+message: 'narrow-nbsp-unreplaced : NumberFormatter sans remplacer U+202F par U+00A0, voir doc/socle/regles.md'
+rule:
+  kind: object_creation_expression
+  regex: '^new\s+\\?NumberFormatter\b'
+  not:
+    inside: { kind: program, regex: '\\u\{202[fF]\}|\\xe2\\x80\\xaf|\x{202F}', stopBy: end }
+---
+id: narrow-nbsp-unreplaced/tsx
+language: tsx
+severity: error
+message: 'narrow-nbsp-unreplaced : format de nombre maison sans remplacer U+202F par U+00A0 ; prendre @webisport/design/number-format, voir doc/socle/regles.md'
+rule:
+  any:
+    - kind: member_expression
+      regex: '^Intl\.NumberFormat$'
+    - kind: call_expression
+      has: { field: function, kind: member_expression, regex: '\.toLocaleString$' }
+  not:
+    inside: { kind: program, regex: '\\u202[fF]|\\u\{202[fF]\}|\x{202F}', stopBy: end }

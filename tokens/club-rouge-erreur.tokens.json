@@ -1,0 +1,107 @@
+{
+  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Rouge proche de l’erreur », fictif. Un chrome rouge à la teinte de l’erreur, qui ne tient pas l’AA sur le fond de l’écran : avertissement, et texte coloré assombri. Couleurs saisies #d81b3f et #f2c14e, règle de dérivation v1 ; avertissements : near-error-hue.",
+  "chrome": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [0.8471, 0.1059, 0.2471],
+      "alpha": 1,
+      "hex": "#d81b3f"
+    },
+    "$description": "Le chrome : la couleur la plus foncée du Thème, en aplat exact (Signature 3).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Barre latérale, en-tête, navigation basse, bouton principal, Boîte de chiffres mise en avant.",
+        "avoid": "Un texte sur fond clair : employer colored-text.",
+        "contrast": []
+      }
+    }
+  },
+  "on-chrome": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [1, 1, 1],
+      "alpha": 1,
+      "hex": "#ffffff"
+    },
+    "$description": "L’encre posée sur le chrome, calculée par la règle de dérivation.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Texte et icônes sur le chrome.",
+        "avoid": "Un texte sur fond clair.",
+        "contrast": [
+          {
+            "on": "chrome",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "accent": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [0.949, 0.7569, 0.3059],
+      "alpha": 1,
+      "hex": "#f2c14e"
+    },
+    "$description": "L’accent : l’autre couleur du Thème, en aplat exact, rare.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Onglet actif, trait oblique, bandes, aplat d’action rare.",
+        "avoid": "Une erreur (ADR 0002) ; un texte sur fond clair ; un bouton (ADR 0012).",
+        "contrast": []
+      }
+    }
+  },
+  "on-accent": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [0.0824, 0.098, 0.1176],
+      "alpha": 1,
+      "hex": "#15191e"
+    },
+    "$description": "L’encre posée sur l’accent, calculée par la règle de dérivation.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Texte et icônes sur un aplat d’accent.",
+        "avoid": "Un texte sur fond clair.",
+        "contrast": [
+          {
+            "on": "accent",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "colored-text": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [0.8392, 0.098, 0.2431],
+      "alpha": 1,
+      "hex": "#d6193e"
+    },
+    "$description": "Le texte coloré, dérivé du chrome et assombri jusqu’à l’AA (ADR 0004, 0005).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Liens, onglet actif, filets et tout texte coloré sur fond clair.",
+        "avoid": "Un dérivé de l’accent, qui tomberait sur l’olive ou le gris.",
+        "contrast": [
+          {
+            "on": "background",
+            "min": 4.5
+          },
+          {
+            "on": "surface",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  }
+}

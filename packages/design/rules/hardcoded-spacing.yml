@@ -1,0 +1,36 @@
+# hardcoded-spacing (Reflex) : une marge, un écart ou un retrait prend un cran d'espacement (2, 4, 8,
+# 12, 16, 24, 32, 48) ; 1 à 3 px vivent dans le trait et le focus (ADR 0005, 0008). Une valeur
+# hors de l'échelle est signalée.
+id: hardcoded-spacing/dart
+language: dart
+severity: error
+message: 'hardcoded-spacing : espacement hors de l’échelle ; prendre un cran de WsTokens (2, 4, 8, 12, 16, 24, 32, 48), voir doc/socle/regles.md'
+rule:
+  kind: call_expression
+  has: { field: function, regex: '^EdgeInsets(?:Directional)?\.\w+$' }
+  regex: '(?:^|[^\w.])(?:[135679]|1[013-57-9]|2[0-35-9]|3[013-9]|4[0-79]|[5-9]\d|\d{3,})(?:\.\d+)?\b'
+---
+id: hardcoded-spacing/php
+language: php
+severity: error
+message: 'hardcoded-spacing : espacement hors de l’échelle ; prendre var(--ws-space-*), voir doc/socle/regles.md'
+rule:
+  kind: string_content
+  regex: '\b(?:margin|padding|gap|row-gap|column-gap)(?:-[\w-]+)?\s*:[^;]*(?:^|[\s:(-])(?:[135679]|1[013-57-9]|2[0-35-9]|3[013-9]|4[0-79]|[5-9]\d|\d{3,})(?:\.\d+)?px'
+---
+id: hardcoded-spacing/css
+language: css
+severity: error
+message: 'hardcoded-spacing : espacement hors de l’échelle ; prendre var(--ws-space-*), voir doc/socle/regles.md'
+rule:
+  kind: declaration
+  has: { kind: property_name, regex: '^(?:margin|padding|gap|row-gap|column-gap|inset)(?:-[\w-]+)?$' }
+  regex: '(?:^|[\s:(-])(?:[135679]|1[013-57-9]|2[0-35-9]|3[013-9]|4[0-79]|[5-9]\d|\d{3,})(?:\.\d+)?px'
+---
+id: hardcoded-spacing/tsx
+language: tsx
+severity: error
+message: 'hardcoded-spacing : espacement en dur ; prendre un cran du pont Tailwind (p-8, gap-16), voir doc/socle/regles.md'
+rule:
+  kind: string_fragment
+  regex: '(?:^|\s)(?:[\w-]+:)*-?(?:p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y)-\[[^\]]+\]'

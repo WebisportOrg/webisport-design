@@ -1,0 +1,65 @@
+# Le workflow `publier` (récit 6, ADR 0007), déclenché par un tag vX.Y.Z posé par `pnpm release` :
+# il relance `verifier`, contrôle que le tag est la version du paquet, publie @webisport/design sur
+# npmjs en trusted publishing (OIDC, avec provenance, sans aucun jeton npm), sous `next` en 0.x et
+# `latest` à partir de la v1, puis crée la Release. Le paquet Dart `webisport_design` est tiré par
+# git au tag : rien à publier pour lui. La première 0.x est publiée à la main (récit 108) ; le
+# paquet est ensuite relié à ce workflow sur npmjs. Repris de Katalyx (`.github/workflows/publier.yml`).
+name: publier
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    uses: ./.github/workflows/verifier.yml
+
+  publier:
+    needs: verifier
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - name: Le tag est la version des paquets
+        id: version
+        run: |
+          version=$(node -p "require('./packages/design/package.json').version")
+          dart=$(sed -n 's/^version: *//p' packages/webisport_design/pubspec.yaml)
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ] || [ "${version}" != "${dart}" ]; then
+            echo "Le tag ${GITHUB_REF_NAME} ne correspond pas aux versions des paquets (npm ${version}, Dart ${dart})." >&2
+            exit 1
+          fi
+          case "$version" in
+            0.*) echo "dist-tag=next" >> "$GITHUB_OUTPUT" ;;
+            *) echo "dist-tag=latest" >> "$GITHUB_OUTPUT" ;;
+          esac
+      # Le trusted publishing demande npm 11.5.1 ou plus récent.
+      - run: npm install --global npm@11.6.2
+      # Si la version est déjà sur npmjs (la première 0.x, publiée à la main), le workflow ne
+      # republie pas et se contente de créer la Release.
+      - name: Publier sur npmjs
+        working-directory: packages/design
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if npm view "@webisport/design@${version}" version >/dev/null 2>&1; then
+            echo "@webisport/design@${version} est déjà publiée : rien à publier."
+          else
+            npm publish --provenance --access public --tag ${{ steps.version.outputs.dist-tag }}
+          fi
+      - name: Créer la Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" --verify-tag --generate-notes ${{ steps.version.outputs.dist-tag == 'next' && '--prerelease' || '' }}

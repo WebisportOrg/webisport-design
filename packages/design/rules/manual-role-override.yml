@@ -1,0 +1,38 @@
+# manual-role-override (Floor) : aucun rôle de couleur surchargé à la main (ADR 0004, 0008). Le
+# bloc --ws-* du Thème résolu est injecté par le plugin, côté PHP : PHP n'est pas jugé ici.
+id: manual-role-override/dart
+language: dart
+severity: error
+message: 'manual-role-override : rôle de couleur surchargé à la main ; prendre le ThemeData de webisport_design construit depuis le Thème résolu, voir doc/socle/regles.md'
+rule:
+  any:
+    - kind: named_argument
+      regex: '^(?:primary|onPrimary|primaryContainer|onPrimaryContainer|secondary|onSecondary|secondaryContainer|onSecondaryContainer|tertiary|onTertiary|surface|onSurface|surfaceTint|error|onError|outline|inversePrimary)\s*:'
+      inside:
+        kind: arguments
+        inside:
+          kind: call_expression
+          has: { field: function, regex: '\.copyWith$' }
+    - kind: call_expression
+      has:
+        field: function
+        regex: '^ColorScheme(?:\.(?:fromSeed|fromSwatch|light|dark|highContrastLight|highContrastDark))?$'
+---
+id: manual-role-override/css
+language: css
+severity: error
+message: 'manual-role-override : variable --ws-* redéfinie ; le Thème résolu les injecte, voir doc/socle/regles.md'
+rule:
+  kind: declaration
+  has: { kind: property_name, regex: '^--ws-' }
+---
+id: manual-role-override/tsx
+language: tsx
+severity: error
+message: 'manual-role-override : variable --ws-* redéfinie ; le Thème résolu les injecte, voir doc/socle/regles.md'
+rule:
+  any:
+    - kind: call_expression
+      regex: '\.setProperty\(\s*[''"`]--ws-'
+    - kind: pair
+      has: { field: key, regex: '^[''"]--ws-' }

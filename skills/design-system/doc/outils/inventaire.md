@@ -1,0 +1,93 @@
+# Inventaire des Outils
+
+La liste des Composants et des Modèles de la Gamme Outils, et leur priorité, écrite à la main : c'est sa source. Elle reprend la forme de l'ADR 0011 et les règles de l'[ADR 0012](https://github.com/WebisportOrg/webisport-design/blob/main/docs/adr/0012-inventaire-de-depart-des-gammes.md), décidées à la Question [Inventaire de départ des Gammes Outils et Publication](https://github.com/WebisportOrg/webisport-design/issues/13).
+
+## Comment le lire
+
+- **Supports** : les apps Flutter (un seul Support, ADR 0011), le tableau de bord et le SaaS de gestion. wp-admin n'est pas un Support.
+- **P1** : la Fiche passe Spécifiée avant le code du Pilote qui en a besoin, et Prête à `v1.0.0`. Une entrée est P1 si elle existe déjà dans deux Supports des Outils, ou si un second Support des Outils l'emploiera avant la v1. Le **rang** donne l'ordre des Fiches et de la `0.x` qui les publie : ce dont le SaaS de gestion a besoin d'abord (connexion, suivi des Clubs, tâches en liste).
+- **P2** : listée, sans Fiche. **P3** : candidate.
+- **Identifiant** : décliné en `WS<Identifiant>` dans Flutter, `<Identifiant>` dans React, `.ws-<identifiant>` dans le CSS du plugin.
+- **Plateformes** : où l'entrée doit exister (`flutter`, `php`, `react`), pas ce que livre le paquet. `webisport_design` ne livre aucun widget, le paquet aucun Composant React (ADR 0011). Un Modèle n'est jamais livré en code.
+- **Thème** : le rôle du Thème de Club employé. `chrome` (aplat de la couleur la plus foncée), `accent` (aplat exact de l'autre couleur, avec son encre calculée), `dérivé` (texte coloré dérivé du chrome), `—` (aucun).
+
+## P1
+
+| Rang | Couche | Nom | Identifiant | Plateformes | Priorité | Thème | Remplace |
+|---|---|---|---|---|---|---|---|
+| 1 | Composant | Bouton | `Button` | flutter, php, react | P1 | chrome | `WhiteButton`, `GreenButton`, `WSTheme.filledButton*`, `textButtonLinkStype`, `.webisport-btn*`, `.wsa-btn`, `render_button`, `render_icon_button`, les `FilledButton` bruts. Principal en aplat de chrome, secondaire en filet, discret en texte dérivé, danger aux couleurs d'état. Aucun bouton à l'accent. |
+| 1 | Composant | Champ | `TextField` | flutter, php, react | P1 | — | `TextFormField` bruts, « Form Elements », `.pr-*`, `.wsa-input`, `.footclub-form-*`. Son type recherche remplace `ClubSearchField`, `WikiSearchBar`, `PartnerSearchBar`, `InscriptionsSearchField`, `VendorProductSearch`. |
+| 1 | Composant | Liste de choix | `Select` | flutter, php, react | P1 | — | `CountriesDropdown`, `GroupsDropdown`, `GroupDropdown`, les `<select>` bruts. |
+| 1 | Composant | Case à cocher | `Checkbox` | flutter, php, react | P1 | dérivé | Les cases brutes. |
+| 1 | Composant | Choix unique | `RadioGroup` | flutter, php, react | P1 | dérivé | `CustomRadio`, `LicenceYesNoChoice`. |
+| 1 | Composant | Interrupteur | `Switch` | flutter, php, react | P1 | dérivé | `.webisport-switch-*` et ses six copies (`pr-toggle-*`, `club-emails-switch`…). |
+| 2 | Composant | Statut | `Status` | flutter, php, react | P1 | — | `ForfaitBadge`, `ProjectStatusBadge`, `MarketOrderStatusBadge`, `PurchaseStatusBadge`, `HouseholdAccountStatusChip`, `ConvocationPresenceBadge` et les privés `_StatusBadge`, `_StatusPill`… ; les 9 `renderStatusBadge`, `getStatusBadgeClass`, la part état de `render_badge`. Couleur d'état fixe et toujours un libellé. |
+| 2 | Composant | Étiquette | `Tag` | flutter, php, react | P1 | — | `PartnerSectorBadge`, `WikiCategoryBadge`, `WikiInternalBadge`, `renderScopeBadge`, `getTypeBadgeClass`, la part neutre de `render_badge`, les puces de rôle. |
+| 2 | Composant | Compteur | `Counter` | flutter, php, react | P1 | — | `CartBadge`, le badge d'`AppBarAction`, `nav_badge`, « Count Badge ». |
+| 3 | Composant | Barre latérale | `Sidebar` | php, react | P1 | chrome | `render_navigation`, la barre latérale Vuexy ; avec l'Écusson ou l'Emblème. |
+| 3 | Composant | En-tête de page | `PageHeader` | php, react | P1 | — | `render_header`, « Section Header », `convocation-detail-header`, `museum-dossier-header`. |
+| 3 | Composant | Titre de section | `SectionTitle` | flutter, php, react | P1 | accent | `ChapterWidget`, `MuseumHeading` hors de la visite, le filet vertical ; trait oblique à l'accent. |
+| 3 | Composant | Onglets | `Tabs` | flutter, php, react | P1 | dérivé | `SocialTopBar` et `TopBarItem`, `render_tabs`, `Webisport_Dashboard_Tabs`, `.webisport-nav-pills`, `match-kind-tabs`, `pub-type-tabs`. |
+| 3 | Composant | Menu | `Menu` | php, react | P1 | — | `render_table_actions_menu` et `WSDashboard.renderTableActionsMenu`. |
+| 3 | Composant | Portrait | `Avatar` | flutter, php, react | P1 | — | `AvatarImage`, les `CircleAvatar` bruts, les `*-avatar-placeholder`, `renderAvatar`. |
+| 4 | Composant | Table | `Table` | php, react | P1 | dérivé | `render_table`, `render_sortable_table`, les 17 `renderTable`, les tables propres à un écran. Chiffres en Fjalla One `tnum`. |
+| 4 | Composant | Barre de filtres | `FilterBar` | php, react | P1 | — | `Webisport_Filter_Bar`, `table-toolbar.js`, `filter-multiselect.js`. Elle embarque le Champ de recherche, des Listes de choix et des Puces de filtre. |
+| 4 | Composant | Puces de filtre | `FilterChips` | flutter, php, react | P1 | chrome | `LeagueFilter`, `MyLicencesFilterChips`, `PurchaseFilterChips`, `InscriptionStatusFiltersRow`, `PartnerSectorChipBar`, `WikiCategoryFilterBar`, `MuseumChoiceChips`, `pr-chip`. |
+| 4 | Composant | Pagination | `Pagination` | php, react | P1 | — | `render_pagination`, `WSDashboard.renderPagination` et ses cinq copies locales. |
+| 4 | Composant | Liste de définitions | `DefinitionList` | flutter, php, react | P1 | — | `render_spec_panel`, `render_info_grid`, « Info List ». |
+| 4 | Composant | Carte | `Card` | flutter, php, react | P1 | — | `WSCard`, les `Card` bruts, `render_card`, `render_card_with_actions`. Un conteneur seul ; les cartes métier se bâtissent dessus. |
+| 4 | Composant | Boîte de chiffres | `NumberBox` | flutter, php, react | P1 | chrome | `NumberSquare`, `LabelSquare`, `convocation-detail-stat`. |
+| 4 | Composant | Bande de chiffres | `NumberBand` | flutter, php, react | P1 | chrome | `PresenceRow`, `render_stat_card` et `.webisport-stat-cards-row`, `memberships-stats-grid`, `partners-kpi-row`, `museum-stat-row`. |
+| 5 | Composant | Fenêtre | `Dialog` | flutter, php, react | P1 | — | `ClosableDialog`, `DialogHeader`, `Webisport_Modal`, `openModal`, les modales faites main. |
+| 5 | Composant | Confirmation | `ConfirmDialog` | flutter, php, react | P1 | — | `DeleteConfirmationDialog`, `deleteConfirmation`, les `confirm()` et `alert()` natifs. |
+| 5 | Composant | Annonce | `Toast` | flutter, php, react | P1 | — | `error_snackbar`, `success_snackbar`, `WSDashboard.showNotification`. |
+| 5 | Composant | Avis | `Notice` | flutter, php, react | P1 | — | La part bandeau de `StatusMessage`, `MessagingDisabledNotice`, `ClubUpgradeAlert`, « Info Box », `form-error-banner`, les `*-banner`. Un message posé au-dessus d'un contenu qui existe. |
+| 5 | Composant | État vide | `EmptyState` | flutter, php, react | P1 | chrome, accent | Les états vides de l'app (`CartEmptyState`, `PurchasesEmptyState`, `_EmptyState`…), les erreurs de chargement dédiées, la part vide et erreur de `StatusMessage`, `render_empty_state`, les `*-empty`. Rien à montrer ou chargement échoué ; une action ; un petit groupe de bandes, jamais Néo. |
+| 5 | Composant | Squelette | `Skeleton` | flutter, php, react | P1 | — | Les shimmers du core et de la boutique, `loadingHtml`, `.webisport-loading-placeholder`. |
+| 6 | Composant | Étapes | `Stepper` | flutter, php, react | P1 | dérivé | `WizardProgressHeader`, l'en-tête de `form-wizard.js`. |
+| 6 | Composant | Envoi d'image | `ImagePicker` | flutter, php, react | P1 | — | `MediaUploadButton`, `LicenceProfilePhotoPicker`, `openImagePicker`, `openCroppableMediaPicker`, les appels directs à `wp.media`. |
+| 7 | Modèle | Enveloppe | — | — | P1 | chrome | `WSScaffold`, les deux navigations de l'app, la coquille du tableau de bord. Grand chrome et Écusson à cheval dans l'app, Barre latérale au chrome sur le web. |
+| 7 | Modèle | Liste et sa fiche | — | — | P1 | — | La liste filtrée puis le détail de l'app, la liste puis la fiche à identité et onglets du tableau de bord, le suivi des Clubs du SaaS. |
+| 7 | Modèle | Formulaire en sections | — | — | P1 | — | `LicenceSectionCard`, `EventFormSection`, les cartes de réglages, la modale de formulaire. |
+| 7 | Modèle | Écran d'accès | — | — | P1 | chrome | `LicenceAuthShell`, `render_gate_message`, la connexion du SaaS. |
+
+## P2
+
+| Couche | Nom | Identifiant | Plateformes | Priorité | Thème | Remplace |
+|---|---|---|---|---|---|---|
+| Composant | Lien | `Link` | flutter, php, react | P2 | dérivé | Les liens stylés à la main ; un lien n'est pas un Bouton. |
+| Composant | Panneau | `Sheet` | flutter, php, react | P2 | — | Les feuilles du bas de l'app (`ReportSheet`…), les panneaux latéraux. |
+| Composant | Barre de progression | `ProgressBar` | flutter, php, react | P2 | dérivé | `.webisport-progress`. |
+| Composant | Infobulle | `Tooltip` | php, react | P2 | — | Les `title`. |
+| Composant | Choix multiple | `ChoicePicker` | flutter, php, react | P2 | dérivé | `choice-picker.js`, `group-member-picker.js`, `training-callup-picker.js`. |
+| Modèle | Assistant en étapes | — | — | P2 | — | Les assistants de licence et d'événement. |
+| Modèle | Accueil à bande de chiffres | — | — | P2 | chrome | L'accueil du tableau de bord. |
+
+## P3
+
+| Couche | Nom | Identifiant | Plateformes | Priorité | Thème | Remplace |
+|---|---|---|---|---|---|---|
+| Composant | Calendrier mensuel | `Calendar` | php | P3 | — | `Webisport_Calendar_View` ; seul le tableau de bord l'emploie. |
+| Composant | Carte de match | `MatchCard` | flutter | P3 | chrome | Seule l'app l'emploie dans les Outils ; elle monte si le tableau de bord en veut une. |
+
+## Hors inventaire
+
+Ces éléments ne servent qu'à un Support : ils y restent, et suivent les Fondations et les Signatures.
+
+- **Les apps** : les écrans de match (en-tête, score, languette de journée, sélecteurs de jours et de mois, classement), la messagerie, le fil social, le panier et le paiement, les visionneuses, le Décor du Musée.
+- **Le SaaS de gestion** : son kanban et le suivi propre au SaaS.
+- **Le tableau de bord** : le sélecteur des couleurs du Thème.
+- **wp-admin** : il garde l'interface native de WordPress.
+
+## Retirés
+
+Leur emploi est Floor (élément déprécié), vérifié par les garde-fous de chaque Support.
+
+| Élément | Remplaçant |
+|---|---|
+| `WhiteButton`, `GreenButton`, `WSTheme.filledButton*` | Bouton |
+| `StatusMessage` | Avis, ou État vide |
+| L'ancienne navigation `features/navigation/main_page` | Enveloppe |
+| `confirm()` et `alert()` natifs | Confirmation, Annonce |
+| Toute classe `.webisport-*` du tableau de bord | `.ws-*` |
+| Tout « Badge » | Statut, Étiquette ou Compteur |

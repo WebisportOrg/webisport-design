@@ -1,0 +1,35 @@
+# emblem-on-club-support (Floor) : l'Emblème et Néo ne sont jamais référencés sur un Support à
+# l'identité d'un Club (ADR 0001, 0008, 0010). Active seulement quand webisport-design.json porte
+# « "identity": "club" ».
+id: emblem-on-club-support/dart
+language: dart
+severity: error
+message: 'emblem-on-club-support : Emblème ou Néo sur un Support d’un Club ; le Club passe d’abord, Webisport n’apparaît que par « Propulsé par Webisport », voir doc/socle/regles.md'
+rule:
+  kind: string_literal
+  regex: '(?i)(?:^|[/_''"-])(?:emblem|embleme|emblème|neo|néo)(?:[\w-]*)\.(?:svg|png|webp|jpe?g)'
+---
+id: emblem-on-club-support/php
+language: php
+severity: error
+message: 'emblem-on-club-support : Emblème ou Néo sur un Support d’un Club ; le Club passe d’abord, voir doc/socle/regles.md'
+rule:
+  kind: string_content
+  regex: '(?i)(?:^|[/_-])(?:emblem|embleme|emblème|neo|néo)(?:[\w-]*)\.(?:svg|png|webp|jpe?g)'
+---
+id: emblem-on-club-support/css
+language: css
+severity: error
+message: 'emblem-on-club-support : Emblème ou Néo sur un Support d’un Club ; le Club passe d’abord, voir doc/socle/regles.md'
+rule:
+  kind: call_expression
+  has: { kind: function_name, regex: '^url$' }
+  regex: '(?i)(?:[(/_''"-])(?:emblem|embleme|emblème|neo|néo)(?:[\w-]*)\.(?:svg|png|webp|jpe?g)'
+---
+id: emblem-on-club-support/tsx
+language: tsx
+severity: error
+message: 'emblem-on-club-support : Emblème ou Néo sur un Support d’un Club ; le Club passe d’abord, voir doc/socle/regles.md'
+rule:
+  kind: string_fragment
+  regex: '(?i)(?:^|[/_-])(?:emblem|embleme|emblème|neo|néo)(?:[\w-]*)\.(?:svg|png|webp|jpe?g)'

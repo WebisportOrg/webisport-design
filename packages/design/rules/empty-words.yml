@@ -1,0 +1,30 @@
+# Généré par `pnpm design:tokens` depuis la Fiche Rédaction (docs/design-system/socle/fondations/redaction.md) : ne pas modifier à la main.
+# empty-words (Floor) : aucune expression de la liste fermée des mots creux (ADR 0009).
+id: empty-words/dart
+language: dart
+severity: error
+message: 'empty-words : mot creux de la liste fermée ; dire ce qui se passe, sans promesse ni remplissage, voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_literal
+  all:
+    - regex: '(?i)\b(?:découvrez|en\s+toute\s+simplicité|puissant|puissante|puissants|puissantes|sans\s+couture|de\s+nouvelle\s+génération|révolutionner|révolutionnaire|booster|libérer\s+le\s+potentiel|n[''’]hésitez\s+pas|il\s+convient\s+de|dans\s+le\s+paysage\s+actuel|il\s+est\s+important\s+de\s+noter|à\s+l[''’]ère\s+du\s+numérique|en\s+constante\s+évolution)\b'
+---
+id: empty-words/php
+language: php
+severity: error
+message: 'empty-words : mot creux de la liste fermée ; dire ce qui se passe, sans promesse ni remplissage, voir doc/socle/fondations/redaction.md'
+rule:
+  kind: string_content
+  all:
+    - regex: '(?i)\b(?:découvrez|en\s+toute\s+simplicité|puissant|puissante|puissants|puissantes|sans\s+couture|de\s+nouvelle\s+génération|révolutionner|révolutionnaire|booster|libérer\s+le\s+potentiel|n[''’]hésitez\s+pas|il\s+convient\s+de|dans\s+le\s+paysage\s+actuel|il\s+est\s+important\s+de\s+noter|à\s+l[''’]ère\s+du\s+numérique|en\s+constante\s+évolution)\b'
+---
+id: empty-words/tsx
+language: tsx
+severity: error
+message: 'empty-words : mot creux de la liste fermée ; dire ce qui se passe, sans promesse ni remplissage, voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: string_fragment
+    - kind: jsx_text
+  all:
+    - regex: '(?i)\b(?:découvrez|en\s+toute\s+simplicité|puissant|puissante|puissants|puissantes|sans\s+couture|de\s+nouvelle\s+génération|révolutionner|révolutionnaire|booster|libérer\s+le\s+potentiel|n[''’]hésitez\s+pas|il\s+convient\s+de|dans\s+le\s+paysage\s+actuel|il\s+est\s+important\s+de\s+noter|à\s+l[''’]ère\s+du\s+numérique|en\s+constante\s+évolution)\b'

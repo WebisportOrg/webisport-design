@@ -1,0 +1,25 @@
+{
+  // Le typage du paquet, tests compris (`pnpm typecheck`). Le build publié est `tsconfig.build.json`.
+  // Repris de Katalyx (`packages/design/tsconfig.json`), sans JSX : aucun Composant React (ADR 0007).
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    // Les sources importent en `.ts` (Node les exécute dans le workspace) ; `tsc` réécrit en `.js`.
+    "rewriteRelativeImportExtensions": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "erasableSyntaxOnly": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "rootDir": "src",
+    "outDir": "dist",
+    "noEmit": true
+  },
+  "include": ["src"],
+  // Les Supports factices imitent le code d'un Support : ils ne se typent pas ici.
+  "exclude": ["src/guardrails/fixtures"]
+}

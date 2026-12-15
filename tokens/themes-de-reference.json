@@ -1,0 +1,64 @@
+{
+  "$description": "Les Thèmes de référence (récits 26 et 27) : des Thèmes de Club fictifs, chacun choisi pour un cas difficile de la règle de dérivation, plus l’identité Webisport. Seules les deux couleurs saisies sont écrites ici ; `pnpm design:tokens` en calcule le Thème résolu, écrit `club-<id>.tokens.json` (un contexte du modifier club) et les vecteurs de `packages/design/derivation/vecteurs.json`. Aucune couleur d’un Club réel : toutes sont inventées.",
+  "themes": {
+    "webisport": {
+      "name": "Identité Webisport",
+      "color1": "{color.webisport.blue}",
+      "color2": "{color.webisport.red}",
+      "case": "L’identité passe par la même règle : le bleu fait le chrome, le rouge l’accent (récit 27)."
+    },
+    "jaune-bleu-nuit": {
+      "name": "Jaune et bleu nuit",
+      "color1": "#eec21b",
+      "color2": "#162657",
+      "case": "La Couleur principale est la plus claire : le bleu nuit fait quand même le chrome, le jaune l’accent à encre foncée."
+    },
+    "jaune-ciel": {
+      "name": "Jaune et ciel",
+      "color1": "#f7dc4a",
+      "color2": "#63bee4",
+      "case": "Aucune des deux ne tient le blanc à 4,5:1 : le chrome passe au neutre foncé du Socle."
+    },
+    "vert-blanc": {
+      "name": "Vert et blanc",
+      "color1": "#0e7c3a",
+      "color2": "#f4f4f4",
+      "case": "Un accent quasi blanc : avertissement, et le filet des E-mails passe au chrome seul."
+    },
+    "rouge-erreur": {
+      "name": "Rouge proche de l’erreur",
+      "color1": "#d81b3f",
+      "color2": "#f2c14e",
+      "case": "Un chrome rouge à la teinte de l’erreur, qui ne tient pas l’AA sur le fond de l’écran : avertissement, et texte coloré assombri."
+    },
+    "deux-claires": {
+      "name": "Deux couleurs claires",
+      "color1": "#f5c77e",
+      "color2": "#9fd3ee",
+      "case": "Deux couleurs claires et proches : chrome de repli, accent à encre foncée, avertissement à moins de 3:1."
+    },
+    "trop-proches": {
+      "name": "Deux couleurs trop proches",
+      "color1": "#2252a6",
+      "color2": "#5b2c91",
+      "case": "Deux couleurs foncées de luminance voisine : avertissement à moins de 3:1."
+    },
+    "demo-foot": {
+      "name": "Démo foot",
+      "color1": "#1b32b5",
+      "color2": "#dd3333",
+      "case": "Le Thème du Club fictif de l’Application de démonstration du football.",
+      "arbitration": {
+        "status": "à arbitrer",
+        "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:120 (FC MONCLUB, fictif)",
+        "note": "Désaccord du conseil (ticket #18) : Opus et GPT 6.1 Sol gardent la paire du prototype ; Gemini Neon propose #14532d et #e8b923 (trop proche de l’identité Webisport, avertissement à 2,11:1). Valeur provisoire, à trancher par Victor (#21)."
+      }
+    },
+    "webivolley": {
+      "name": "webivolley",
+      "color1": "#0b4f5c",
+      "color2": "#f28c28",
+      "case": "Le Thème du Club fictif de l’Application de démonstration du volley. Inventé au ticket #17, retenu par le conseil du ticket #18."
+    }
+  }
+}

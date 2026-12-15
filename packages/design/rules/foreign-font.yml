@@ -1,0 +1,53 @@
+# foreign-font (Floor) : aucune police hors de Fjalla One et DM Sans, qui viennent du paquet
+# (ADR 0002, 0008).
+id: foreign-font/dart
+language: dart
+severity: error
+message: 'foreign-font : police hors du design system ; prendre le TextTheme de webisport_design (Fjalla One, DM Sans embarquées), jamais google_fonts, voir doc/socle/regles.md'
+rule:
+  any:
+    - kind: import_specification
+      regex: 'google_fonts'
+    - kind: identifier
+      regex: '^GoogleFonts$'
+    - kind: named_argument
+      regex: '^fontFamily\s*:\s*r?[''"]'
+---
+id: foreign-font/php
+language: php
+severity: error
+message: 'foreign-font : police hors du design system ; prendre var(--ws-font-display) ou var(--ws-font-text), voir doc/socle/regles.md'
+rule:
+  kind: string_content
+  any:
+    - regex: 'fonts\.(googleapis|gstatic)\.com|use\.typekit\.net|fonts\.bunny\.net'
+    - regex: 'font-family\s*:\s*(?:[^v\s;]|v[^a])'
+---
+id: foreign-font/css
+language: css
+severity: error
+message: 'foreign-font : police hors du design system ; prendre var(--ws-font-display) ou var(--ws-font-text), voir doc/socle/regles.md'
+rule:
+  any:
+    - kind: declaration
+      has: { kind: property_name, regex: '^font(-family)?$' }
+      not: { regex: 'var\(--ws-|:\s*(inherit|initial|unset)\s*;?$' }
+    - kind: import_statement
+      regex: 'fonts\.(googleapis|gstatic)\.com|use\.typekit\.net|fonts\.bunny\.net'
+    - kind: at_rule
+      regex: '^@font-face'
+---
+id: foreign-font/tsx
+language: tsx
+severity: error
+message: 'foreign-font : police hors du design system ; prendre font-display ou font-text du pont Tailwind, voir doc/socle/regles.md'
+rule:
+  any:
+    - kind: import_statement
+      regex: '[''"](next/font/google|next/font/local|@fontsource[\w/-]*)[''"]'
+    - kind: string_fragment
+      regex: 'fonts\.(googleapis|gstatic)\.com|use\.typekit\.net|(?:^|\s)font-\['
+    - kind: pair
+      all:
+        - has: { field: key, regex: '^fontFamily$' }
+        - has: { field: value, kind: string }

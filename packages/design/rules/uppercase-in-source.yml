@@ -1,0 +1,38 @@
+# uppercase-in-source (Floor) : le texte s'écrit en casse normale dans la source ; les capitales de
+# la Signature 1 viennent du style, jamais de toUpperCase() ni de capitales tapées (ADR 0009).
+id: uppercase-in-source/dart
+language: dart
+severity: error
+message: 'uppercase-in-source : capitales tapées ou toUpperCase() ; écrire en casse normale, les capitales viennent du style du paquet, voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: call_expression
+      has: { field: function, kind: member_expression, regex: '\.toUpperCase$' }
+    - kind: string_literal
+      regex: '^[^\p{Ll}]*\p{Lu}{2,}\s+[^\p{Ll}]*\p{Lu}{2,}[^\p{Ll}]*$'
+---
+id: uppercase-in-source/php
+language: php
+severity: error
+message: 'uppercase-in-source : capitales tapées ou strtoupper() ; écrire en casse normale, les capitales viennent de text-transform, voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: function_call_expression
+      regex: '^(?:mb_)?strtoupper\s*\('
+    - kind: string_content
+      regex: '^[^\p{Ll}]*\p{Lu}{2,}\s+[^\p{Ll}]*\p{Lu}{2,}[^\p{Ll}]*$'
+      not:
+        regex: '\b(?:SELECT|FROM|WHERE|ORDER BY|GROUP BY|INSERT|UPDATE|DELETE|JOIN|LIMIT|ASC|DESC)\b'
+---
+id: uppercase-in-source/tsx
+language: tsx
+severity: error
+message: 'uppercase-in-source : capitales tapées ou toUpperCase() ; écrire en casse normale, les capitales viennent du style (uppercase), voir doc/socle/fondations/redaction.md'
+rule:
+  any:
+    - kind: call_expression
+      has: { field: function, kind: member_expression, regex: '\.(?:toUpperCase|toLocaleUpperCase)$' }
+    - kind: string_fragment
+      regex: '^[^\p{Ll}]*\p{Lu}{2,}\s+[^\p{Ll}]*\p{Lu}{2,}[^\p{Ll}]*$'
+    - kind: jsx_text
+      regex: '^[^\p{Ll}]*\p{Lu}{2,}\s+[^\p{Ll}]*\p{Lu}{2,}[^\p{Ll}]*$'
