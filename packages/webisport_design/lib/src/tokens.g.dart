@@ -86,6 +86,10 @@ abstract final class WsTokens {
   static const double targetTouch = 48;
   /// La cible minimale du tableau de bord et de Webigestion (ADR 0009).
   static const double targetPointer = 24;
+  /// La hauteur d'un contrôle du web : Bouton, Champ, Liste de choix, Puce de filtre.
+  static const double controlHeight = 40;
+  /// La hauteur d'un contrôle compact du web : Barre de filtres, ligne de Table.
+  static const double controlHeightCompact = 32;
   /// L’espacement de 2 px, sur la base de 4 (ADR 0005).
   static const double space2 = 2;
   /// L’espacement de 4 px, sur la base de 4 (ADR 0005).

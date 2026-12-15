@@ -43,6 +43,8 @@ Elle ne fixe pas le détail de chaque Composant, dans sa Fiche.
 |---|---|---|---|
 | `dimension.target-touch` | 48 px | cible minimale dans les apps, en dp | ADR 0009 |
 | `dimension.target-pointer` | 24 px | cible minimale dans le tableau de bord et sur le web | ADR 0009 ; WCAG 2.5.8 |
+| `dimension.control-height` | 40 px | hauteur d'un contrôle du web (Bouton, Champ) ; dans l'app, la cible tactile | arbitrage de Victor (#24) |
+| `dimension.control-height-compact` | 32 px | hauteur d'un contrôle compact du web (Barre de filtres, ligne de Table) | arbitrage de Victor (#24) |
 | `dimension.focus-width` | 2 px | épaisseur de l'anneau de focus | ADR 0009 |
 | `dimension.focus-offset` | 2 px | décalage de l'anneau de focus | ADR 0009 |
 | `duration.fast` | 100 ms | le plus long fondu permis sous le mouvement réduit | ADR 0009 ; Katalyx |
@@ -84,4 +86,4 @@ Les contrastes mesurés vivent dans les Fiches [Couleur](couleur.md) (primitifs)
 
 ## Jetons
 
-`dimension.target-touch`, `dimension.target-pointer`, `dimension.focus-width`, `dimension.focus-offset` et `duration.fast` vivent dans `tokens/socle.tokens.json`. Les Outils en tirent `target-touch`, `target-pointer`, `focus-width`, `focus-offset` et `duration-fast` (`--ws-*`, constantes Dart) ; la Publication `focus-width`, `focus-offset` et les durées. Sous `prefers-reduced-motion: reduce`, les durées moyenne et lente tombent à 0 dans les CSS du paquet.
+`dimension.target-touch`, `dimension.target-pointer`, `dimension.control-height`, `dimension.control-height-compact`, `dimension.focus-width`, `dimension.focus-offset` et `duration.fast` vivent dans `tokens/socle.tokens.json`. Les Outils en tirent `target-touch`, `target-pointer`, `control-height`, `control-height-compact`, `focus-width`, `focus-offset` et `duration-fast` (`--ws-*`, constantes Dart) ; la Publication `focus-width`, `focus-offset` et les durées. Sous `prefers-reduced-motion: reduce`, les durées moyenne et lente tombent à 0 dans les CSS du paquet.

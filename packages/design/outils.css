@@ -59,6 +59,8 @@
   --ws-line-height-caption: 1rem;
   --ws-target-touch: 48px;
   --ws-target-pointer: 24px;
+  --ws-control-height: 40px;
+  --ws-control-height-compact: 32px;
   --ws-space-2: 2px;
   --ws-space-4: 4px;
   --ws-space-8: 8px;

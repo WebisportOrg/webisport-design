@@ -568,6 +568,28 @@
       }
     }
   },
+  "control-height": {
+    "$type": "dimension",
+    "$value": "{dimension.control-height}",
+    "$description": "La hauteur d'un contrôle du web : Bouton, Champ, Liste de choix, Puce de filtre.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Un contrôle du tableau de bord et de Webigestion ; dans l'app, la hauteur est target-touch.",
+        "avoid": "Une hauteur écrite en dur."
+      }
+    }
+  },
+  "control-height-compact": {
+    "$type": "dimension",
+    "$value": "{dimension.control-height-compact}",
+    "$description": "La hauteur d'un contrôle compact du web : Barre de filtres, ligne de Table.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Un contrôle dans une Barre de filtres ou une ligne de Table.",
+        "avoid": "Un contrôle compact hors d'une zone dense, ou dans l'app."
+      }
+    }
+  },
   "space-2": {
     "$type": "dimension",
     "$value": "{dimension.space-2}",
