@@ -1,0 +1,132 @@
+---
+nom: Barre de filtres
+statut: Brouillon
+identifiant: [FilterBar]
+plateformes: [php, react]
+theme: []
+resume: La rangée de contrôles posée au-dessus d'une Table, qui la restreint par une recherche, des Listes de choix et des Puces de filtre.
+---
+
+# Barre de filtres
+
+## Usage
+
+La Barre de filtres restreint les lignes d'une [Table](table.md) : chercher un Club par son nom, ne garder que ceux d'un Référent ou d'un sport. Elle se pose entre la [Bande de chiffres](bande-de-chiffres.md) et la Table, dans le Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md). Elle remplace `Webisport_Filter_Bar`, `table-toolbar.js` et `filter-multiselect.js` du tableau de bord.
+
+- Elle n'embarque que trois Composants : le [Champ](champ.md) de type recherche, des [Listes de choix](liste-de-choix.md) et un groupe de [Puces de filtre](puces-de-filtre.md). Une plage de dates prend deux Champs date (« Du », « Au »).
+- Une Boîte de chiffres qui filtre (une étape du suivi des Clubs) reste dans la Bande de chiffres, au-dessus : la Barre ne la recopie pas.
+- Une recherche seule au-dessus d'une liste courte, sans autre filtre, est un Champ de type recherche, pas une Barre de filtres.
+- Ce qui n'est pas un filtre sort de la Barre : l'export et la création sont des [Boutons](bouton.md) de l'[En-tête de page](en-tete-de-page.md) ; le nombre de lignes par page va à la [Pagination](pagination.md) (à arbitrer, voir la Fiche Pagination) ; la bascule entre table et cartes de `view_toggle()` disparaît, puisque la Table passe elle-même en liste.
+- Les vues enregistrées et le choix des colonnes de `table-toolbar.js` restent dans le tableau de bord, hors du design system, jusqu'à ce qu'un second Support en ait besoin (à arbitrer : les garder hors de la Barre en v1, Webigestion n'en ayant pas l'usage).
+
+## Anatomie
+
+1. **Conteneur** : sans fond ni cadre, posé sur le `background` du contenu, au-dessus de la Table, séparé d'elle par `space-12`. Le prototype de Webigestion le pose ainsi, et le tableau de bord quitte sa carte « Filtrer la liste ».
+2. **Recherche** : un Champ de type recherche, en premier, le plus large (au moins le double d'une Liste de choix).
+3. **Filtres** : des Listes de choix, chacune avec son libellé visible au-dessus (« Référent », « Sport ») et une première option « Tous » ou « Toutes ».
+4. **Puces** : au plus un groupe de Puces de filtre, avec son libellé visible, pour un filtre de peu de valeurs qu'on bascule souvent.
+5. **Effacer les filtres** : un Bouton discret, en dernier, présent seulement quand un filtre diffère de sa valeur par défaut.
+6. **Filtres actifs** : sous la Barre, une rangée de Puces de filtre retirables qui dit les valeurs choisies dans une Liste de choix à plusieurs valeurs, dont le libellé ne les montre pas toutes (à arbitrer : la garder seulement pour ces listes, comme les puces de `table-toolbar.js`, puisque la recherche, une Liste de choix simple et les Puces montrent déjà leur valeur).
+
+Les contrôles sont alignés sur leur bas, séparés de `space-12` à l'horizontale et de `space-8` à la verticale quand ils passent à la ligne. Leur hauteur est la hauteur compacte du Bouton, 32 px (voir [Bouton](bouton.md)).
+
+## Variantes
+
+- **Complète** : recherche, Listes de choix, Puces, Effacer les filtres.
+- **Recherche et une liste** : la forme la plus courante dans le tableau de bord ; même anatomie, moins de contrôles.
+- **Étroite** : quand la largeur de la Barre passe sous 480 px, mesurée par une requête de conteneur (à arbitrer : 480 px, la largeur où la recherche et deux Listes de choix ne tiennent plus sur une ligne), chaque contrôle prend toute la largeur, la recherche en tête, comme dans le prototype sur téléphone. Les Puces restent en ligne et passent à la ligne entre elles.
+
+Un filtre à plusieurs valeurs (`filter-multiselect.js`) prend des Puces de filtre quand il a peu de valeurs (au plus six, la règle des Puces) ; au-delà, une Liste de choix à une seule valeur. Une liste à plusieurs valeurs parmi beaucoup attend le Choix multiple (P2) ou une Liste de choix à recherche multiple sur le `Combobox` de Base UI (à arbitrer : laquelle, quand Webigestion ou le tableau de bord en aura besoin).
+
+## États
+
+La Barre n'a pas d'état propre : chacun de ses contrôles a les siens, décrits dans sa Fiche (repos, survol, focus, désactivé).
+
+| Situation | Rendu |
+|---|---|
+| Aucun filtre actif | chaque contrôle à sa valeur par défaut ; pas de Bouton « Effacer les filtres » |
+| Un filtre actif ou plus | la valeur visible dans son contrôle ; « Effacer les filtres » apparaît en dernier |
+| Résultat en cours de chargement | la Barre reste utilisable ; la Table passe en chargement |
+| Aucun résultat | la Barre reste telle quelle ; l'[État vide](etat-vide.md) de la Table propose « Effacer les filtres » |
+
+## Comportement
+
+- **Application immédiate** : un filtre s'applique dès qu'il change, sans bouton « Filtrer ». La recherche s'applique après une courte pause de frappe (à arbitrer : 300 ms), et tout de suite à Entrée.
+- **Dans l'URL** : chaque filtre est un paramètre de l'URL (comme les `$_GET` de `Webisport_Filter_Bar`), pour qu'un lien partagé ou un retour arrière retrouve la même liste. Changer un filtre ramène la Table à sa première page.
+- **Sans JavaScript** : dans le tableau de bord, la Barre est un `<form method="get">` ; sans script, un Bouton « Appliquer les filtres » apparaît et l'envoie.
+- **Annonce** : après chaque changement, la zone `role="status"` de la Table dit le nombre de résultats (« 12 Clubs ») ; le focus reste dans le contrôle qu'on vient de changer.
+- **Effacer les filtres** : remet chaque contrôle à sa valeur par défaut, vide la recherche, puis donne le focus au Champ de recherche, puisque le Bouton disparaît.
+- **Mouvement** : aucun ; « Effacer les filtres » et les Filtres actifs apparaissent sans transition.
+
+## Rédaction
+
+- **Règle** · Reflex · relecture : chaque contrôle a un libellé visible qui nomme ce qu'il filtre (« Référent », « Sport »), jamais un texte d'exemple pour seul libellé.
+- **Règle** · Reflex · relecture : la recherche dit ce qu'elle cherche (« Rechercher un Club »), sans points de suspension.
+- **Règle** · Reflex · relecture : la valeur par défaut d'une Liste de choix est « Tous » ou « Toutes », accordée au nom du filtre.
+- **Règle** · Reflex · relecture `button-label` : le Bouton dit « Effacer les filtres », jamais « Réinitialiser » seul.
+- **Règle** · Reflex · relecture : l'annonce du résultat dit le nombre et l'objet (« 12 Clubs »), et « Aucun Club » plutôt que « 0 Clubs ».
+
+## Accessibilité
+
+**Critères RGAA** (4.1.2) : 11.1, 11.2 (étiquettes des champs), 11.5, 11.6 (regroupement et légende), 7.1, 7.3 (scripts et clavier), 7.5 (messages de statut), 10.7 (focus visible), 12.6 (zones de regroupement), 3.2 (contraste).
+
+- **Repère** : la Barre est un élément `<search>` qui contient son `<form>`, nommé par l'objet filtré (`aria-label="Filtrer les Clubs"`) ; c'est un repère de recherche, que le lecteur d'écran atteint d'un raccourci.
+- **Étiquettes** : chaque contrôle est lié à son libellé visible (`<label for>`) ; un groupe de Puces est nommé par son libellé (`role="group"` et `aria-labelledby`).
+- **Ordre** : l'ordre de tabulation suit l'ordre visuel, recherche d'abord, « Effacer les filtres » en dernier ; en variante étroite, il ne change pas.
+- **Changement de contexte** : changer un filtre ne déplace pas le focus et n'ouvre rien ; seul le contenu de la Table change, et la zone `role="status"` le dit.
+- **Cibles** : chaque contrôle fait au moins `target-pointer` (24 × 24 px) ; ils font 32 px de haut.
+
+| Touche | Effet |
+|---|---|
+| Tab, Maj+Tab | passe d'un contrôle à l'autre |
+| Entrée | dans la recherche, l'applique tout de suite |
+| Échap | dans la recherche, la vide |
+| Entrée, Espace | sur « Effacer les filtres », remet les filtres par défaut |
+
+<!-- jetons:debut barre-de-filtres-contrastes -->
+| Jeton | État | Sur | Seuil | Ratio | Tient |
+|---|---|---|---|---|---|
+| `text` | libellé d'un contrôle | `background` | 4,5:1 | 15,57:1 | oui |
+| `text-muted` | libellé du groupe des Filtres actifs | `background` | 4,5:1 | 5,56:1 | oui |
+| `focus` | focus d'un contrôle | `background` | 3:1 | 15,57:1 | oui |
+<!-- jetons:fin -->
+
+Les contrôles embarqués tiennent leurs paires dans leur Fiche (Champ, Liste de choix, Puces de filtre, Bouton). Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
+
+## À faire / À éviter
+
+- **À faire** · Reflex · relecture : un libellé visible au-dessus de chaque Liste de choix, et « Tous » comme première option.
+- **À éviter** · Reflex · relecture : un texte d'exemple (« Tous les types ») pour seul libellé d'une Liste de choix.
+- **À faire** · Reflex · relecture : garder chaque filtre dans l'URL, pour qu'un retour arrière retrouve la liste.
+- **À éviter** · Reflex · relecture : un bouton « Filtrer » à presser après chaque changement, quand le script est là.
+- **À faire** · Floor · test `axe-core` : une Barre de filtres dont chaque contrôle a un nom, et que la page passe sans violation.
+- **À éviter** · Floor · relecture `card-kit` : envelopper la Barre dans une Carte « Filtrer la liste » posée au-dessus d'une Table, elle-même dans une Carte.
+
+## Jetons consommés
+
+<!-- jetons:debut barre-de-filtres-jetons -->
+| Jeton | Valeur | Emploi |
+|---|---|---|
+| `background` | `#eef1f4` | le fond sur lequel la Barre se pose |
+| `text` | `#15191e` | les libellés des contrôles, posés sur `background` |
+| `text-muted` | `#56616e` | le libellé « Filtres actifs » |
+| `font-text` | `"DM Sans", sans-serif` | le libellé « Filtres actifs » |
+| `font-size-caption` | 12 px | le libellé « Filtres actifs » |
+| `line-height-caption` | 16 px | le libellé « Filtres actifs » |
+| `space-8` | 8 px | l'écart vertical entre deux rangées de contrôles |
+| `space-12` | 12 px | l'écart horizontal entre deux contrôles, l'écart avec la Table |
+| `target-pointer` | 24 px | la cible minimale de chaque contrôle |
+| `focus` | `#15191e` | l'anneau de focus |
+| `focus-backing` | `#ffffff` | le contre-anneau de focus |
+<!-- jetons:fin -->
+
+Les contrôles embarqués consomment leurs propres jetons, typographie de leur libellé comprise.
+
+## Plateformes
+
+| Plateforme | Nom | Où vit le code | Sur quoi il repose |
+|---|---|---|---|
+| React | `FilterBar` | Webigestion (le paquet ne livre aucun Composant React, ADR 0011) | `<search>` et `<form>` natifs ; le Champ sur `<input type="search">`, la Liste de choix sur `<select>`, les Puces sur `<button aria-pressed>` (ADR 0013) |
+| PHP | `.ws-filter-bar` | le plugin, à la place de `Webisport_Filter_Bar` (son constructeur fluide peut rester, réduit aux trois Composants), de `table-toolbar.js` et de `filter-multiselect.js` | le même balisage, en `<form method="get">` ; le script n'ajoute que l'application immédiate et l'annonce |
+
+La Barre de filtres n'existe pas dans Flutter : l'app filtre par des [Puces de filtre](puces-de-filtre.md) seules.
