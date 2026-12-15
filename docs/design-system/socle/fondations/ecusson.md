@@ -1,6 +1,6 @@
 ---
 nom: Écusson
-statut: Brouillon
+statut: Spécifiée
 resume: Comment employer l'Écusson d'un Club sur ses Supports (places, zone de protection, taille minimale, pastille claire, texte alternatif), sans jamais le modifier.
 ---
 
@@ -15,7 +15,7 @@ L'Écusson est le logotype d'un Club, sa propriété : le design system dit seul
 - Un nouvel Écusson s'applique tout de suite sur le web, mais demande une nouvelle version de l'Application de Club : l'icône, l'écran de démarrage et les fiches des stores restent figés au build.
 - Sur un Support d'un Club, ni l'Emblème ni Néo ne l'accompagnent, et « Propulsé par Webisport » ne se pose jamais à côté de lui.
 
-Elle ne fixe pas : le dessin de l'Écusson, ni les gabarits de l'icône d'app, de l'écran de démarrage et des fiches des stores (récit 48, ticket des tracés). Ses valeurs n'ont pas de jeton ; le conseil d'agents du ticket #18 a tranché la taille minimale et la zone de protection, et la pastille reste **à arbitrer** (#21).
+Elle ne fixe pas : le dessin de l'Écusson, ni les gabarits de l'icône d'app, de l'écran de démarrage et des fiches des stores (récit 48, ticket des tracés). Ses valeurs n'ont pas de jeton ; le conseil d'agents du ticket #18 a tranché la taille minimale et la zone de protection, et Victor la pastille, où le conseil s'est divisé (#21).
 
 ## Règles
 
@@ -39,14 +39,11 @@ L'Écusson fictif des Planches (un bouclier de rapport 1,15) sert à les juger.
 | Écusson de la barre latérale | 38 px | O:l.360 |
 | Écusson de l'en-tête des E-mails | 50 px | P:l.428 |
 
-**La pastille claire, à arbitrer.** Le conseil s'accorde sur un rayon plein et un anneau de 1 px en `color.neutral.200` ; le fond et la marge divisent :
+**La pastille claire.** Un rayon plein et un anneau de 1 px en `color.neutral.200`, sur lesquels le conseil s'accordait ; le fond et la marge, où il s'est divisé, ont été tranchés par Victor (#21) :
 
-| Option | Fond | Marge |
+| Fond | Marge | Forme |
 |---|---|---|
-| Opus 5.5 | `color.neutral.0` | 4 px jusqu'à 40 px d'Écusson, 8 px au-delà |
-| GPT 6.1 Sol | `color.neutral.0` | le plus grand de 6 px et d'un quart de la largeur (la zone de protection) |
-| Gemini Neon | `color.ink.light`, cercle parfait | 8 px, 4 px sous 36 px ; anneau seulement sur fond clair |
-| **Provisoire** | `color.neutral.0` | 4 px jusqu'à 40 px, 8 px au-delà |
+| `color.neutral.0` | 4 px jusqu'à 40 px d'Écusson, 8 px au-delà | rayon plein, anneau de 1 px en `color.neutral.200` |
 
 ## Accessibilité
 

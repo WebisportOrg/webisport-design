@@ -1,6 +1,6 @@
 ---
 nom: Accessibilité
-statut: Brouillon
+statut: Spécifiée
 resume: Le Floor WCAG 2.2 AA de tous les Supports, E-mails compris, la grille RGAA qui le décrit, les cibles, le focus, le mouvement réduit, et qui le vérifie.
 ---
 

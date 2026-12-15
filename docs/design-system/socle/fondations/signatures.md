@@ -1,6 +1,6 @@
 ---
 nom: Signatures
-statut: Brouillon
+statut: Spécifiée
 resume: Les cinq traits de structure qui font reconnaître Webisport sous le Thème de tout Club, et leur géométrie (capitales, ombre dure, chrome et languette, bandes, tics interdits).
 ---
 
@@ -18,7 +18,7 @@ Les Signatures sont cinq traits de structure, tirés des écrans de match, qui f
 
 Les Composants Bandes, Boîte de chiffres et Enveloppe de chaque Gamme se réfèrent à cette Fiche ; ils n'en redéfinissent pas la géométrie. Changer une Signature demande un nouvel ADR, ou un amendement de l'ADR 0001. L'Emblème et Néo ne sont pas des Signatures. Les E-mails du club, sans police web, n'ont pas la Signature 1 : la sobriété du gabarit et la mention de Webisport y portent la reconnaissance.
 
-Les géométries que les ADR ne chiffrent pas ont été relevées dans les prototypes (O pour `proto/direction-outils` au commit `2f78a3e`, P pour `proto/direction-publication` au commit `eef04fe`), puis tranchées par le conseil d'agents du ticket #18 ; seul le côté du coin du contenu reste **à arbitrer** (#21).
+Les géométries que les ADR ne chiffrent pas ont été relevées dans les prototypes (O pour `proto/direction-outils` au commit `2f78a3e`, P pour `proto/direction-publication` au commit `eef04fe`), puis tranchées par le conseil d'agents du ticket #18 ; le côté du coin du contenu, où le conseil s'est divisé, a été tranché par Victor (#21).
 
 ## Règles
 
@@ -67,7 +67,7 @@ La languette de journée n'a pas de jeton propre ; ses valeurs viennent des éch
 |---|---|---|
 | filet sous la languette | 4 px de chrome, 2 px dans le tableau de bord dense | O:l.316-317 ; conseil #18 |
 | languette | Fjalla One 13 px (l'échelle de l'ADR 0005 n'a pas de 14), marges 4 et 16 px, coins supérieurs de 8 px | O:l.316-317 ; conseil #18 |
-| coin du contenu, **à arbitrer** | provisoire : à droite partout, à l'opposé de l'Écusson posé à gauche (Opus, Gemini Neon) ; autre option : à droite dans l'app, à gauche sur le Site public, comme les prototypes (GPT 6.1 Sol) | O:l.291, P:l.265 |
+| coin de 24 du contenu | à droite partout, à l'opposé de l'Écusson posé à gauche, dans l'app comme sur le Site public (le prototype de la Publication le mettait à gauche) | O:l.291, P:l.265 ; tranché par Victor (#21) |
 
 ### 4. Bandes diagonales et trait oblique
 

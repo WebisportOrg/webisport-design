@@ -10,7 +10,7 @@ La doc se range **par Socle, puis par Gamme** (ADR 0003). Un agent ne charge que
 
 | Dossier | Ce qu'il contient | Qui le charge |
 |---|---|---|
-| [`socle/`](socle/README.md) | les règles communes, les Fiches des Fondations (valeurs brutes), le gabarit de Fiche de Fondation, les valeurs encore à arbitrer | tout Support |
+| [`socle/`](socle/README.md) | les règles communes, les Fiches des Fondations (valeurs brutes), le gabarit de Fiche de Fondation, les valeurs à arbitrer et leurs arbitrages | tout Support |
 | [`outils/`](outils/inventaire.md) | les règles des Outils, ses gabarits, son inventaire, ses Fiches de Composant et de Modèle | les apps Flutter, le tableau de bord, Webigestion |
 | [`publication/`](publication/inventaire.md) | les règles de la Publication, ses gabarits, son inventaire, ses Fiches de Composant et de Modèle | les Sites publics du club, webisport.com, les contenus de `webisport-studio` |
 

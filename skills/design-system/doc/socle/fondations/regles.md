@@ -1,6 +1,6 @@
 ---
 nom: Règles
-statut: Brouillon
+statut: Spécifiée
 resume: Comment s'écrit, se nomme, se vérifie et s'excepte une règle du design system (niveaux, vérificateurs, identifiants, Levées, Cliquet).
 ---
 

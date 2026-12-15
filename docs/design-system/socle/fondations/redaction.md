@@ -1,6 +1,6 @@
 ---
 nom: Rédaction
-statut: Brouillon
+statut: Spécifiée
 resume: Comment écrivent les Supports de Webisport (vouvoiement, qui parle, typographie française, mots creux, rien d'inventé) et ce qui appartient au Club.
 ---
 
