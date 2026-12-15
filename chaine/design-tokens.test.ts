@@ -65,7 +65,9 @@ describe('pnpm design:tokens : les variables --ws-* de chaque Gamme', () => {
     await designTokens(root)
     const css = block(read(root, 'packages/design/publication.css'), ':root')
     expect(css).toContain('--ws-font-size-display: 4.75rem;')
-    expect(css).toContain('--ws-font-size-body: 0.9375rem;')
+    // Le corps du Site public est celui des Outils, 16 px sur 24 (tranché par Victor, #21).
+    expect(css).toContain('--ws-font-size-body: 1rem;')
+    expect(css).toContain('--ws-line-height-body: 1.5rem;')
     expect(css).toContain('--ws-chrome: #004aad;')
   })
 
@@ -166,10 +168,11 @@ describe('pnpm design:tokens : les contrôles refusent d’écrire', () => {
     await refuses(
       'socle.tokens.json',
       (j) => {
-        delete j.dimension['font-size-publication-15'].$extensions['fr.webisport.design']
-          .arbitration.source
+        j.dimension['font-size-publication-52'].$extensions['fr.webisport.design'] = {
+          arbitration: { status: 'à arbitrer', note: 'Valeur provisoire.' },
+        }
       },
-      /dimension.font-size-publication-15 : une valeur libre est « à arbitrer » et donne sa provenance/,
+      /dimension.font-size-publication-52 : une valeur libre est « à arbitrer » et donne sa provenance/,
     )
   })
 
@@ -404,6 +407,24 @@ describe('pnpm design:tokens : la doc', () => {
 
   it('liste les valeurs à arbitrer, avec leur provenance, entre leurs balises', async () => {
     const root = trial()
+    // Une valeur du Socle et un Thème de référence encore libres, posés pour l'essai.
+    corrupt(root, 'socle.tokens.json', (j) => {
+      j.dimension['font-size-publication-52'].$extensions['fr.webisport.design'] = {
+        arbitration: {
+          status: 'à arbitrer',
+          source:
+            'proto/direction-publication eef04fe, prototypes/direction-publication/index.html:262 (titre de page)',
+          note: 'Valeur provisoire.',
+        },
+      }
+    })
+    corrupt(root, 'themes-de-reference.json', (j) => {
+      j.themes['demo-foot'].arbitration = {
+        status: 'à arbitrer',
+        source: 'proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:120',
+        note: 'Valeur provisoire.',
+      }
+    })
     write(
       root,
       'docs/design-system/socle/README.md',
@@ -415,7 +436,7 @@ describe('pnpm design:tokens : la doc', () => {
     expect(readme).toMatch(/\n<!-- arbitrage:fin -->\n\nFin rédigée\.\n$/)
     expect(readme).not.toContain('ancien\n')
     expect(readme).toMatch(
-      /\| `dimension.font-size-publication-15` \| 15 px \| proto\/direction-publication eef04fe, prototypes\/direction-publication\/index.html:62 \(corps de page\) \| Désaccord du conseil/,
+      /\| `dimension.font-size-publication-52` \| 52 px \| proto\/direction-publication eef04fe, prototypes\/direction-publication\/index.html:262 \(titre de page\) \| Valeur provisoire\. \|/,
     )
     // Une valeur tranchée par le conseil n'y figure plus.
     expect(readme).not.toContain('`color.success`')
@@ -424,5 +445,18 @@ describe('pnpm design:tokens : la doc', () => {
     )
     expect(readme).not.toContain('`on-chrome`')
     expect(readme).not.toContain('`color.webisport.blue`')
+  })
+
+  it('dit qu’aucune valeur ne reste à arbitrer quand la source n’en a plus (#21)', async () => {
+    const root = trial()
+    write(
+      root,
+      'docs/design-system/socle/README.md',
+      '# Socle\n\n<!-- arbitrage:debut -->\nancien\n<!-- arbitrage:fin -->\n',
+    )
+    await designTokens(root)
+    expect(read(root, 'docs/design-system/socle/README.md')).toBe(
+      '# Socle\n\n<!-- arbitrage:debut -->\nAucune valeur de la source ne reste à arbitrer.\n<!-- arbitrage:fin -->\n',
+    )
   })
 })

@@ -22,7 +22,10 @@ function toArbitrate(source: Source): Token[] {
   return [...seenOnes.values()]
 }
 
-/** Le tableau des valeurs à arbitrer : les jetons, puis les Thèmes de référence encore libres. */
+/**
+ * Le tableau des valeurs à arbitrer : les jetons, puis les Thèmes de référence encore libres ; une
+ * phrase qui le dit quand il n'en reste aucune.
+ */
 export function arbitrationTable(
   source: Source,
   references: ReadonlyMap<string, ReferenceTheme> = new Map(),
@@ -44,6 +47,7 @@ export function arbitrationTable(
         ),
       ),
   ]
+  if (lines.length === 0) return 'Aucune valeur de la source ne reste à arbitrer.'
   return ['| Jeton | Valeur proposée | Provenance | Note |', '|---|---|---|---|', ...lines].join(
     '\n',
   )

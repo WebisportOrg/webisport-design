@@ -665,11 +665,7 @@
       },
       "$extensions": {
         "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:238 (titre de section du Site)",
-            "note": "Désaccord du conseil (ticket #18) : GPT 6.1 Sol et Opus gardent 26 px, Gemini Neon le retire (30, 26 et 22 px trop proches). Valeur provisoire, à trancher par Victor (#21)."
-          }
+          "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:238 (titre de section du Site) ; tranché par Victor (#21)"
         }
       }
     },
@@ -682,22 +678,6 @@
       "$extensions": {
         "fr.webisport.design": {
           "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:267 ; arbitré par le conseil du ticket #18"
-        }
-      }
-    },
-    "font-size-publication-15": {
-      "$type": "dimension",
-      "$value": {
-        "value": 15,
-        "unit": "px"
-      },
-      "$extensions": {
-        "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:62 (corps de page)",
-            "note": "Désaccord du conseil (ticket #18) : Opus et Gemini Neon passent le corps du Site public à 16 px (dimension.font-size-text-16), GPT 6.1 Sol garde 15 px. Valeur provisoire, à trancher par Victor (#21)."
-          }
         }
       }
     },
@@ -794,22 +774,6 @@
       "$extensions": {
         "fr.webisport.design": {
           "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:466 (Propositions de Fondations) ; arbitré par le conseil du ticket #18"
-        }
-      }
-    },
-    "line-height-22-5": {
-      "$type": "dimension",
-      "$value": {
-        "value": 22.5,
-        "unit": "px"
-      },
-      "$extensions": {
-        "fr.webisport.design": {
-          "arbitration": {
-            "status": "à arbitrer",
-            "source": "proto/direction-publication eef04fe, prototypes/direction-publication/index.html:62 (corps 15 px, interligne 1,5)",
-            "note": "Désaccord du conseil (ticket #18), lié au corps du Site public : 24 px (dimension.line-height-24) si le corps passe à 16 px, 22,5 px sinon. Valeur provisoire, à trancher par Victor (#21)."
-          }
         }
       }
     },

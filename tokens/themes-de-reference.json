@@ -47,12 +47,7 @@
       "name": "Démo foot",
       "color1": "#1b32b5",
       "color2": "#dd3333",
-      "case": "Le Thème du Club fictif de l’Application de démonstration du football.",
-      "arbitration": {
-        "status": "à arbitrer",
-        "source": "proto/direction-outils 2f78a3e, prototypes/direction-outils/index.html:120 (FC MONCLUB, fictif)",
-        "note": "Désaccord du conseil (ticket #18) : Opus et GPT 6.1 Sol gardent la paire du prototype ; Gemini Neon propose #14532d et #e8b923 (trop proche de l’identité Webisport, avertissement à 2,11:1). Valeur provisoire, à trancher par Victor (#21)."
-      }
+      "case": "Le Thème du Club fictif de l’Application de démonstration du football, relevé dans proto/direction-outils (2f78a3e) et gardé par Victor (#21)."
     },
     "webivolley": {
       "name": "webivolley",

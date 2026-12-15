@@ -1,6 +1,6 @@
 ---
 nom: Typographie
-statut: Brouillon
+statut: Spécifiée
 resume: Les deux familles du Socle (Fjalla One, DM Sans), la pile du système des E-mails, les graisses, et les tailles et interlignes que les Gammes choisissent par rôle.
 ---
 
@@ -15,7 +15,7 @@ La Typographie fixe les familles, les graisses, les tailles et les interlignes d
 - DM Sans n'a pas l'espace fine insécable U+202F : les formats de nombre du Socle la remplacent par U+00A0 (récit 36).
 - Les polices viennent du paquet (`@webisport/design/polices/`, TTF embarqués dans `webisport_design`), jamais de Google Fonts.
 
-Elle ne fixe pas : l'interlettrage des capitales, toujours nul ([Signatures](signatures.md)), ni la composition de chaque Composant. Les tailles des Outils sont celles de l'ADR 0005 ; les interlignes des Outils et l'échelle du Site public, relevés dans les prototypes, ont été tranchés par le conseil d'agents du ticket #18, sauf le corps et le titre de section du Site public et les échelles de la vidéo, de l'A4 et de la diapositive, qui restent **à arbitrer** par Victor (#21).
+Elle ne fixe pas : l'interlettrage des capitales, toujours nul ([Signatures](signatures.md)), ni la composition de chaque Composant. Les tailles des Outils sont celles de l'ADR 0005 ; les interlignes des Outils et l'échelle du Site public, relevés dans les prototypes, ont été tranchés par le conseil d'agents du ticket #18 ; le corps et le titre de section du Site public et les échelles de la vidéo, de l'A4 et de la diapositive, où le conseil s'est divisé, ont été tranchés par Victor (#21).
 
 ## Règles
 
@@ -76,28 +76,56 @@ Les tailles sont celles de l'ADR 0005. Dans le tableau de bord, le corps fait au
 
 ### L'échelle de la Publication
 
-La source ne porte encore que l'échelle du Site public, relevée dans P. Sous 600 px de large, le titre du bloc en Affiche passe à 44 px (`dimension.font-size-display-44`), le titre de page à 30 px. Deux valeurs restent **à arbitrer** : le corps (15 px de P, gardé par GPT 6.1 Sol ; 16 px et 24 px d'interligne, comme les Outils, pour Opus et Gemini Neon) et le titre de section (26 px, que Gemini Neon retire parce que 30, 26 et 22 px se distinguent mal).
+La source ne porte encore que l'échelle du Site public, relevée dans P. Sous 600 px de large, le titre du bloc en Affiche passe à 44 px (`dimension.font-size-display-44`), le titre de page à 30 px. Le corps de page est celui des Outils, 16 px à l'interligne de 24 px (`dimension.font-size-text-16`, `dimension.line-height-24`), et non les 15 px de P ; le titre de section garde ses 26 px, que Gemini Neon retirait (30, 26 et 22 px se distinguent mal) : tranché par Victor, #21.
 
 <!-- jetons:debut typographie-publication -->
 | Jeton | Valeur | Emploi | Provenance |
 |---|---|---|---|
 | `dimension.font-size-publication-76` | 76 px | titre du bloc en Affiche (Site public) | P:l.284 |
 | `dimension.font-size-publication-52` | 52 px | titre de page | P:l.262 |
-| `dimension.font-size-publication-26` | 26 px | titre de section du Site (à arbitrer) | P:l.238 |
+| `dimension.font-size-publication-26` | 26 px | titre de section du Site | P:l.238 |
 | `dimension.font-size-publication-18` | 18 px | chapeau | P:l.267 |
-| `dimension.font-size-publication-15` | 15 px | corps de page (à arbitrer) | P:l.62 |
-| `dimension.line-height-22-5` | 22,5 px | corps de page, 15 px à l'interligne 1,5 (à arbitrer) | P:l.62 |
 <!-- jetons:fin -->
 
-### Vidéo 1080p, A4, diapositive : à arbitrer
+### Vidéo 1080p, A4, diapositive
 
-La spec #15 demande une échelle par rendu. Les maquettes de P (640 × 360, soit le 1080p au tiers) donnent des pistes (P:l.455-475), aucune pour l'A4. Les trois membres du conseil ont proposé des échelles différentes ; Victor tranche (#21). Aucune n'entre dans la source en attendant.
+La spec #15 demande une échelle par rendu. Les maquettes de P (640 × 360, soit le 1080p au tiers) donnent des pistes (P:l.455-475), aucune pour l'A4. Les trois membres du conseil ont proposé des échelles différentes ; Victor a retenu celle d'Opus pour la vidéo, celles de GPT 6.1 Sol pour l'A4 et la diapositive (#21). Elles n'entrent dans la source qu'avec le premier Support qui les rend (les contenus de `webisport-studio`) : la source n'a pas encore d'unité en points.
 
-| Rendu | Opus 5.5 | GPT 6.1 Sol | Gemini Neon |
-|---|---|---|---|
-| vidéo 1080p | carton 144 (Affiche) ou 120 (Programme), surtitre 48, chiffre clé 288, nom de vignette 72 et rôle 48, sous-titres 48, mention 36 | carton 192 (Affiche), 156 (Programme) ou 120 (Journal), chiffre clé 288, nom 72, rôle et sous-titres 48, surtitre 54, mention 36 | Affiche 144, carton 96, chiffre clé 192, nom 56, surtitre et rôle 40, sous-titres 44, mention 28 |
-| A4 | titre 28 pt, section 18 pt, corps 10,5 / 15 pt, légende 8,5 pt | titre 28 pt, section 18 pt, sous-section 14 pt, corps 11 / 16 pt, tableau 10 pt, légende 9 pt | en px à 96 dpi : couverture 48, titre 30, 22, 17, chapeau 16, corps 13, tableau 12, légende 11 |
-| diapositive | 1920 × 1080 : titre 72, sous-titre 40, corps 32, note 24 | 1920 × 1080 : titre 90, section 66, chiffre clé 192, corps 48, légende 36 | 1280 × 720 : section 76, titre 52, chapeau 28, corps 24, tableau 20, numéro 16 |
+**Vidéo 1080p** (1920 × 1080 px, Opus) : les relevés de P multipliés par 3, arrondis au cran de 12, sauf les sous-titres, tenus lisibles sur un téléphone. Fjalla One sauf mention.
+
+| Rôle | Taille |
+|---|---|
+| carton de titre, Affiche | 144 px |
+| carton de titre, Programme | 120 px |
+| surtitre | 48 px |
+| chiffre clé | 288 px, légende DM Sans 96 px |
+| bas de vignette : nom | 72 px |
+| bas de vignette : rôle | 48 px |
+| sous-titres (DM Sans, deux lignes au plus) | 48 px |
+| mention | 36 px |
+
+**A4** (210 × 297 mm, en points, GPT 6.1 Sol) : une échelle de document, sans conversion des pixels du web ; marge de page 18 mm, colonne de lecture de 60 à 75 caractères. À vérifier sur une impression à 100 % avant la Gamme Prête.
+
+| Rôle | Famille | Taille / interligne |
+|---|---|---|
+| titre | Fjalla One | 28 / 32 pt |
+| titre de section | Fjalla One | 18 / 23 pt |
+| titre de sous-section | Fjalla One | 14 / 18 pt |
+| chiffres alignés | Fjalla One, `tnum` | 12 / 16 pt |
+| corps | DM Sans | 11 / 16 pt |
+| tableau | DM Sans | 10 / 14 pt |
+| légende, pied de page | DM Sans | 9 / 12 pt |
+
+**Diapositive** (1920 × 1080 px, GPT 6.1 Sol) : la maquette 640 × 360 de P multipliée par 3, l'interligne des listes ramené de 1,7 à 1,5. Un contenu trop long se réduit avant la police ; une présentation en PDF garde ces proportions en 16:9.
+
+| Rôle | Famille | Taille / interligne |
+|---|---|---|
+| titre | Fjalla One | 90 / 108 px |
+| titre de section | Fjalla One | 66 / 84 px |
+| chiffre clé | Fjalla One | 192 / 204 px |
+| corps | DM Sans | 48 / 72 px |
+| légende | DM Sans | 36 / 48 px |
+| numéro de page | DM Sans | 33 / 42 px |
 
 ## Accessibilité
 
