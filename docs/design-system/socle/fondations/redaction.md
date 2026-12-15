@@ -45,7 +45,7 @@ Elle ne fixe pas : les textes de chaque Composant, dans sa Fiche, ni le catalogu
 
 ### Mots creux
 
-Une liste fermée, cherchée en minuscules et en mot entier, l'apostrophe droite ou typographique. Graine reprise de la Fiche Rédaction de Katalyx, sans `propulser` (Webisport signe « Propulsé par Webisport ») ni `veuillez` (une règle Reflex des Outils), retenue par le conseil du ticket #18. Les ajouts restent **à arbitrer** (#21) : `incontournable` et `en un clic` (Opus) ; `découvre`, `révolutionnaires`, `boostez`, `tout-en-un`, `clé en main`, `en un clic`, `à portée de main`, `dans un contexte de`, `il est essentiel de noter`, `plongeons`, `en conclusion` (Gemini Neon) ; aucun (GPT 6.1 Sol).
+Une liste fermée, cherchée en minuscules et en mot entier, l'apostrophe droite ou typographique. Graine reprise de la Fiche Rédaction de Katalyx, sans `propulser` (Webisport signe « Propulsé par Webisport ») ni `veuillez` (une règle Reflex des Outils), retenue par le conseil du ticket #18. Les ajouts proposés au conseil (`incontournable` et `en un clic` par Opus ; onze formes par Gemini Neon ; aucun par GPT 6.1 Sol) ont été tranchés par Victor (#21) : tous entrent, sauf `découvre`, qui peut dire ce qui se passe.
 
 | Expression | Famille | Source |
 |---|---|---|
@@ -57,12 +57,23 @@ Une liste fermée, cherchée en minuscules et en mot entier, l'apostrophe droite
 | `révolutionner`, `révolutionnaire` | promesse | hallmark |
 | `booster` | promesse | hallmark (supercharge) |
 | `libérer le potentiel` | promesse | hallmark (unlock) |
+| `incontournable` | promesse | Opus, tranché par Victor (#21) |
+| `en un clic` | promesse | Opus et Gemini Neon, tranché par Victor (#21) |
+| `révolutionnaires` | promesse | Gemini Neon, tranché par Victor (#21) |
+| `boostez` | promesse | Gemini Neon, tranché par Victor (#21) |
+| `tout-en-un` | promesse | Gemini Neon, tranché par Victor (#21) |
+| `clé en main` | promesse | Gemini Neon, tranché par Victor (#21) |
+| `à portée de main` | promesse | Gemini Neon, tranché par Victor (#21) |
 | `n'hésitez pas` | remplissage | Katalyx |
 | `il convient de` | remplissage | Katalyx |
 | `dans le paysage actuel` | registre IA | Katalyx |
 | `il est important de noter` | registre IA | Katalyx |
 | `à l'ère du numérique` | registre IA | Katalyx |
 | `en constante évolution` | registre IA | Katalyx |
+| `dans un contexte de` | registre IA | Gemini Neon, tranché par Victor (#21) |
+| `il est essentiel de noter` | registre IA | Gemini Neon, tranché par Victor (#21) |
+| `plongeons` | registre IA | Gemini Neon, tranché par Victor (#21) |
+| `en conclusion` | registre IA | Gemini Neon, tranché par Victor (#21) |
 
 ### Sections des Gammes
 

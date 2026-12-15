@@ -7,7 +7,7 @@ message: 'empty-words : mot creux de la liste fermée ; dire ce qui se passe, sa
 rule:
   kind: string_literal
   all:
-    - regex: '(?i)\b(?:découvrez|en\s+toute\s+simplicité|puissant|puissante|puissants|puissantes|sans\s+couture|de\s+nouvelle\s+génération|révolutionner|révolutionnaire|booster|libérer\s+le\s+potentiel|n[''’]hésitez\s+pas|il\s+convient\s+de|dans\s+le\s+paysage\s+actuel|il\s+est\s+important\s+de\s+noter|à\s+l[''’]ère\s+du\s+numérique|en\s+constante\s+évolution)\b'
+    - regex: '(?i)\b(?:découvrez|en\s+toute\s+simplicité|puissant|puissante|puissants|puissantes|sans\s+couture|de\s+nouvelle\s+génération|révolutionner|révolutionnaire|booster|libérer\s+le\s+potentiel|incontournable|en\s+un\s+clic|révolutionnaires|boostez|tout-en-un|clé\s+en\s+main|à\s+portée\s+de\s+main|n[''’]hésitez\s+pas|il\s+convient\s+de|dans\s+le\s+paysage\s+actuel|il\s+est\s+important\s+de\s+noter|à\s+l[''’]ère\s+du\s+numérique|en\s+constante\s+évolution|dans\s+un\s+contexte\s+de|il\s+est\s+essentiel\s+de\s+noter|plongeons|en\s+conclusion)\b'
 ---
 id: empty-words/php
 language: php
@@ -16,7 +16,7 @@ message: 'empty-words : mot creux de la liste fermée ; dire ce qui se passe, sa
 rule:
   kind: string_content
   all:
-    - regex: '(?i)\b(?:découvrez|en\s+toute\s+simplicité|puissant|puissante|puissants|puissantes|sans\s+couture|de\s+nouvelle\s+génération|révolutionner|révolutionnaire|booster|libérer\s+le\s+potentiel|n[''’]hésitez\s+pas|il\s+convient\s+de|dans\s+le\s+paysage\s+actuel|il\s+est\s+important\s+de\s+noter|à\s+l[''’]ère\s+du\s+numérique|en\s+constante\s+évolution)\b'
+    - regex: '(?i)\b(?:découvrez|en\s+toute\s+simplicité|puissant|puissante|puissants|puissantes|sans\s+couture|de\s+nouvelle\s+génération|révolutionner|révolutionnaire|booster|libérer\s+le\s+potentiel|incontournable|en\s+un\s+clic|révolutionnaires|boostez|tout-en-un|clé\s+en\s+main|à\s+portée\s+de\s+main|n[''’]hésitez\s+pas|il\s+convient\s+de|dans\s+le\s+paysage\s+actuel|il\s+est\s+important\s+de\s+noter|à\s+l[''’]ère\s+du\s+numérique|en\s+constante\s+évolution|dans\s+un\s+contexte\s+de|il\s+est\s+essentiel\s+de\s+noter|plongeons|en\s+conclusion)\b'
 ---
 id: empty-words/tsx
 language: tsx
@@ -27,4 +27,4 @@ rule:
     - kind: string_fragment
     - kind: jsx_text
   all:
-    - regex: '(?i)\b(?:découvrez|en\s+toute\s+simplicité|puissant|puissante|puissants|puissantes|sans\s+couture|de\s+nouvelle\s+génération|révolutionner|révolutionnaire|booster|libérer\s+le\s+potentiel|n[''’]hésitez\s+pas|il\s+convient\s+de|dans\s+le\s+paysage\s+actuel|il\s+est\s+important\s+de\s+noter|à\s+l[''’]ère\s+du\s+numérique|en\s+constante\s+évolution)\b'
+    - regex: '(?i)\b(?:découvrez|en\s+toute\s+simplicité|puissant|puissante|puissants|puissantes|sans\s+couture|de\s+nouvelle\s+génération|révolutionner|révolutionnaire|booster|libérer\s+le\s+potentiel|incontournable|en\s+un\s+clic|révolutionnaires|boostez|tout-en-un|clé\s+en\s+main|à\s+portée\s+de\s+main|n[''’]hésitez\s+pas|il\s+convient\s+de|dans\s+le\s+paysage\s+actuel|il\s+est\s+important\s+de\s+noter|à\s+l[''’]ère\s+du\s+numérique|en\s+constante\s+évolution|dans\s+un\s+contexte\s+de|il\s+est\s+essentiel\s+de\s+noter|plongeons|en\s+conclusion)\b'
