@@ -30,7 +30,7 @@ Le corps suit le Support : `font-size-body-dense` et `line-height-body-dense` (1
 ## Variantes
 
 - **En ligne** (défaut) : le terme à gauche, la valeur à droite. La colonne des termes prend la largeur du plus long terme, au plus 40 % de la Liste ; au-delà, le terme passe à la ligne (à arbitrer : 40 % tient « Nom d'usage » et « Licenciés » dans une Carte de 280 px comme dans la capture A2, sans écraser les valeurs).
-- **Empilée** : le terme au-dessus de sa valeur, avec un écart `space-4`. Elle s'applique d'elle-même quand la Liste dispose de moins de 320 px, par une requête de conteneur, pas d'écran, comme l'Avis (à arbitrer : 320 px, la largeur où deux colonnes laissent moins de 180 px à la valeur). Dans l'app, sur un téléphone, la Liste est en ligne tant qu'elle tient, empilée sous 320 dp.
+- **Empilée** : le terme au-dessus de sa valeur, avec un écart `space-4`. Elle s'applique d'elle-même quand la Liste dispose de moins de 480 px, par une requête de conteneur, pas d'écran, comme l'Avis : c'est le seuil de ce qui seulement s'empile (arbitrage de Victor, #24). Dans l'app, sur un téléphone, la Liste est en ligne tant qu'elle tient, empilée sous 320 dp.
 - **Code** : une valeur qui est un code ou un numéro à lire caractère par caractère (identifiant d'un Club, numéro d'affiliation) passe en Fjalla One avec `tnum`, comme dans la capture A2 (à arbitrer : ces codes ne s'alignent pas d'une ligne à l'autre, et la règle `aligned-figures` ne les exige pas ; Fjalla One les distingue du texte et rend les chiffres tabulaires). Pas de capitales forcées : le code s'écrit tel qu'il est.
 
 ## États

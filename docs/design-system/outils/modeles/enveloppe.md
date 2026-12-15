@@ -28,7 +28,7 @@ Un Modèle n'a jamais de code dans un paquet (ADR 0012) : l'Enveloppe s'assemble
 
 - Le **chrome** : un aplat de `chrome`, son texte et ses icônes en `on-chrome`.
 - L'**Écusson** du Club (Support d'un Club) ou l'**Emblème** (Support Webisport), suivant la Fondation [Écusson](../../socle/fondations/ecusson.md) et l'ADR 0010 : sur une pastille claire quand son bord se perd sur le chrome, l'Emblème toujours sur sa pastille blanche sur le bleu. Jamais Néo, jamais l'Emblème à côté d'un Écusson, jamais « Propulsé par Webisport » dans le chrome.
-- Au plus **un petit groupe de bandes**, dans le chrome (Signature 4, `bands-misused`).
+- Au plus **un petit groupe de bandes**, dans le chrome (Signature 4, `bands-misused`). Sur le web, c'est celui de la Barre latérale, le seul de l'écran : un [État vide](../composants/etat-vide.md) du contenu n'a pas de bandes, il garde son icône et son texte (arbitrage de Victor, #24).
 - Le **contenu clair** : le fond `background`, posé sur le chrome avec son coin arrondi de `radius-corner` (voir Disposition). Les blocs posés dessus (Table, Carte) sont sur `surface`.
 - Une [Annonce](../composants/annonce.md), posée une seule fois dans l'Enveloppe, pour tout le Support.
 
@@ -59,11 +59,11 @@ Un Modèle n'a jamais de code dans un paquet (ADR 0012) : l'Enveloppe s'assemble
 
 - Une grille de deux colonnes sur toute la hauteur de la fenêtre : la Barre latérale à gauche, à sa largeur (voir sa Fiche), fixe au défilement ; le contenu à droite, qui seul défile.
 - Le contenu prend toute la largeur restante, avec un retrait de `space-32` sur les côtés et de `space-24` en haut et en bas (à arbitrer : relevé sur le prototype de Webigestion, capture R1 ; le tableau de bord, plus dense, pourrait prendre `space-24` partout). Les blocs s'empilent avec un écart de `space-24`. Une page de lecture ou de formulaire limite elle-même sa colonne (voir Formulaire en sections) ; une Table prend toute la largeur.
-- Le coin du contenu : seul le coin haut gauche, celui qui touche la Barre latérale, est arrondi en `radius-corner` (à arbitrer : la Signature 3 dit « à droite partout, à l'opposé de l'Écusson posé à gauche », tranché par Victor pour l'app et le Site public (#21), mais elle dit aussi que le contenu « arrondit de 24 le seul coin qui touche le chrome » ; sur le web, le chrome est à gauche et le contenu le touche par sa gauche, si bien qu'un coin haut droit tomberait sur le bord de la fenêtre, loin de tout chrome ; le prototype de Webigestion arrondit le coin haut gauche).
+- Le coin du contenu : seul le coin haut gauche, celui qui touche la Barre latérale, est arrondi en `radius-corner` ; les trois autres sont droits. La Signature 3 le dit : « le seul coin qui touche le chrome ; à droite quand le chrome est en haut, en haut à gauche sous une barre latérale » (arbitrage de Victor, #24). Un coin haut droit tomberait sur le bord de la fenêtre, loin de tout chrome.
 
 ### Web, téléphone
 
-- Sous le point de rupture large (à arbitrer : 1024 px de fenêtre ; le tableau de bord passe aujourd'hui en tiroir sous 768 px, mais entre 768 et 1024 px une Barre latérale ouverte laisse moins de 800 px à une Table dense), la Barre latérale quitte la grille.
+- Sous le point de rupture large, **1024 px** de fenêtre (arbitrage de Victor, #24 ; le tableau de bord passe aujourd'hui en tiroir sous 768 px, mais entre 768 et 1024 px une Barre latérale ouverte laisse moins de 800 px à une Table dense), la Barre latérale quitte la grille et passe en tiroir.
 - La barre haute au chrome prend toute la largeur : le bouton menu à gauche, l'Écusson ou l'Emblème à sa taille de liste (24 px au moins, Fondation Écusson) puis le nom du Support. Elle ne porte pas de bandes : le petit groupe reste dans la Barre latérale, ouverte en tiroir. Elle défile avec la page (à arbitrer : une barre collée en haut prend une part de l'écran que l'agrandissement du texte à 200 % rend trop grande).
 - Le contenu clair se pose sous la barre haute, avec son coin haut droit en `radius-corner`, comme dans l'app (Signature 3), et un retrait de `space-16`.
 - Le tiroir : la Barre latérale entière, à sa largeur, collée au bord gauche, sur toute la hauteur, par-dessus le contenu et sur le voile de la [Fenêtre](../composants/fenetre.md).

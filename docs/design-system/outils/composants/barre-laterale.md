@@ -26,11 +26,11 @@ La Barre latérale porte la navigation principale du tableau de bord et de Webig
    - Sur un Support à l'identité Webisport : l'Emblème (au moins 24 px, avec sa zone d'un quart de sa taille), puis le nom du Support (« Webigestion »), dans le même style.
 2. **Navigation** : un `<nav>` nommé « Navigation principale », fait de groupes ; chaque groupe a un titre facultatif et une liste d'entrées. Écart de `space-24` entre deux groupes.
 3. **Titre de groupe** : Fjalla One en `font-size-label` et `line-height-label`, capitales par le style, en `on-chrome` (écrit « Sur le terrain » dans la source, jamais « SUR LE TERRAIN » comme dans `render_navigation`).
-4. **Entrée** : un lien de même hauteur que le [Bouton](bouton.md), rayon `radius-control`, retrait `space-12` ; une icône Material Symbols Rounded de 20 px au contour, l'écart `space-12`, le libellé en DM Sans `font-size-body-dense`, `on-chrome`. Écart de `space-4` entre deux entrées.
+4. **Entrée** : un lien de la hauteur du [Bouton](bouton.md), `control-height` (40 px), rayon `radius-control`, retrait `space-12` ; une icône Material Symbols Rounded de 20 px au contour, l'écart `space-12`, le libellé en DM Sans (`font-text`), `font-weight-semibold`, `font-size-body-dense` et `line-height-body-dense`, en casse normale, `on-chrome` (le libellé d'un contrôle, arbitrage de Victor, #24). Écart de `space-4` entre deux entrées.
 5. **Compteur** (facultatif) : au bout de l'entrée, aligné à droite. Son dessin et ses couleurs sont ceux du [Compteur](compteur.md) ; zéro n'affiche rien.
 6. **Pied** : la personne connectée, son [Portrait](portrait.md) et son nom, qui ouvrent un [Menu](menu.md) de ses actions (« Se déconnecter ») (à arbitrer : le tableau de bord met la personne en tête avec un lien « Déconnexion », le prototype de Webigestion au pied ; le pied laisse l'en-tête à l'identité). Sur des données fictives, la Mention de démonstration s'y pose (« Données fictives », règle `demo-data-unmarked`).
-7. **Bandes** : le petit groupe de la barre latérale (3 bandes, épaisseur 10, cadre 200 × 90, Fondation [Signatures](../../socle/fondations/signatures.md)), au pied, décoratif. C'est le groupe de bandes de l'écran : le contenu n'en porte pas d'autre (à arbitrer : la règle `bands-misused` permet un petit groupe « dans le chrome ou un état vide » ; un État vide dans le contenu ferait un second groupe sur l'écran, proposition : l'État vide d'un écran à Barre latérale ne porte pas le sien).
-8. **Limite avec le contenu** : la Barre latérale n'a ni rayon ni filet. Le contenu clair qui la touche arrondit son seul coin haut gauche en `radius-corner` (à arbitrer : la Signature 3 dit « coin de 24 à droite partout, à l'opposé de l'Écusson posé à gauche », tranché par Victor pour l'app et le Site public, alors qu'ici le contenu touche le chrome par sa gauche ; proposition : seul le coin haut gauche, celui qui touche la Barre latérale, comme dans le prototype). Le Modèle Enveloppe en décide.
+7. **Bandes** : le petit groupe de la barre latérale (3 bandes, épaisseur 10, cadre 200 × 90, Fondation [Signatures](../../socle/fondations/signatures.md)), au pied, décoratif. C'est le seul groupe de bandes de l'écran (`bands-misused`) : le contenu n'en porte pas d'autre, et un [État vide](etat-vide.md) dans le contenu n'a pas de bandes ; il garde son icône et son texte (arbitrage de Victor, #24).
+8. **Limite avec le contenu** : la Barre latérale n'a ni rayon ni filet. Le contenu clair qui la touche arrondit son seul coin haut gauche, celui qui touche la Barre latérale, en `radius-corner` ; les trois autres restent droits. C'est la Signature 3 : « le seul coin qui touche le chrome ; à droite quand le chrome est en haut, en haut à gauche sous une barre latérale » (arbitrage de Victor, #24). Le Modèle [Enveloppe](../modeles/enveloppe.md) le pose.
 
 Largeur : 240 px dépliée (à arbitrer : le prototype fait 216 px ; 240 px tient « Club des partenaires » et son Compteur sans couper le libellé).
 
@@ -42,7 +42,7 @@ Largeur : 240 px dépliée (à arbitrer : le prototype fait 216 px ; 240 px tien
 | Repliée | au-dessus du point de rupture large, au choix de la personne (le tableau de bord la propose déjà) | 64 px (à arbitrer : une icône de 20 px, son retrait et la cible) ; l'Écusson passe à 24 px, sa taille minimale ; le nom du Support, les titres de groupe et les bandes disparaissent ; chaque libellé devient le nom accessible de son entrée et s'affiche en Infobulle au survol et au focus ; le Compteur se pose sur l'icône |
 | Tiroir | sous le point de rupture large | le même contenu, dans un tiroir modal ouvert depuis une barre haute au chrome |
 
-**Le point de rupture large** est celui du Modèle Enveloppe (à arbitrer : 1024 px, sous lequel 240 px de Barre latérale laissent moins de 784 px au contenu d'une fiche à deux colonnes).
+**Le point de rupture large** est celui du Modèle Enveloppe : 1024 px de fenêtre, sous lequel 240 px de Barre latérale laisseraient moins de 784 px au contenu d'une fiche à deux colonnes ; en dessous, la Barre latérale passe en tiroir (arbitrage de Victor, #24).
 
 **La barre haute du téléphone**, au chrome, sur toute la largeur et collée en haut de l'écran : le bouton « Ouvrir la navigation » (icône `menu`, cible de 48 × 48 px, `target-touch`), l'Écusson à 24 px ou l'Emblème, et le nom du Club ou du Support en Fjalla One `font-size-title-3`, `on-chrome`. Pas de barre d'onglets en bas sur le web. Le titre de la page reste dans l'[En-tête de page](en-tete-de-page.md).
 
@@ -54,11 +54,11 @@ Largeur : 240 px dépliée (à arbitrer : le prototype fait 216 px ; 240 px tien
 |---|---|---|
 | Repos | libellé et icône `on-chrome`, sans fond | `on-chrome` sur `chrome`, 4,5:1 |
 | Survol | libellé souligné, d'un trait de 1 px (à arbitrer : aucun rôle de lavis transparent n'existe sur le chrome, et un soulignement ne demande aucune couleur) | le même |
-| Courante | fond `surface`, libellé `colored-text` en `font-weight-semibold`, icône pleine en `colored-text` ; `aria-current` (à arbitrer : le prototype et la colonne Thème de l'inventaire, « chrome » seul ; la Fondation Couleur permettrait l'aplat d'accent avec `on-accent`, comme l'onglet actif de la navigation basse de l'app, mais deux couleurs de Club proches le confondraient avec le chrome) | `colored-text` sur `surface`, 4,5:1 ; la forme `surface` sur `chrome`, 3:1 |
+| Courante | fond `surface`, libellé `colored-text`, de la même graisse que les autres entrées, icône pleine en `colored-text` ; `aria-current` (à arbitrer : le prototype et la colonne Thème de l'inventaire, « chrome » seul ; la Fondation Couleur permettrait l'aplat d'accent avec `on-accent`, comme l'onglet actif de la navigation basse de l'app, mais deux couleurs de Club proches le confondraient avec le chrome) | `colored-text` sur `surface`, 4,5:1 ; la forme `surface` sur `chrome`, 3:1 |
 | Focus | l'anneau double `focus` et `focus-backing`, instantané ; sur le chrome, c'est le contre-anneau `focus-backing` qui se voit | `focus-backing` sur `chrome`, `focus` sur `surface`, 3:1 |
 | Désactivé | aucun : une entrée que la personne ne peut pas ouvrir n'est pas montrée, comme `render_navigation` le fait déjà selon ses droits | — |
 
-La page courante ne repose jamais sur la seule couleur : la forme claire, la graisse et l'icône pleine la doublent (WCAG 1.4.1).
+La page courante ne repose jamais sur la seule couleur : la forme claire et l'icône pleine la doublent (WCAG 1.4.1). Toutes les entrées sont en `font-weight-semibold`, le libellé d'un contrôle (arbitrage de Victor, #24) : la graisse ne distingue plus la courante.
 
 ## Comportement
 
@@ -85,7 +85,7 @@ La page courante ne repose jamais sur la seule couleur : la forme claire, la gra
 - **Lien d'évitement** : « Aller au contenu » précède la Barre latérale dans l'ordre du focus ; l'Enveloppe le porte (RGAA 12.7).
 - **Nom de l'en-tête** : le lien de l'en-tête se nomme par sa destination et reprend le texte visible (« Accueil du FC Exemple »). L'Écusson à côté du nom du Club est décoratif (`alt=""`), comme l'Emblème à côté de « Webigestion ».
 - **Entrées** : les icônes sont décoratives (`aria-hidden="true"`) ; le libellé est toujours écrit, ou nom accessible dans la variante repliée. Le Compteur est lu avec le libellé (« Brouillons, 4 à relire »).
-- **Courante** : `aria-current`, doublé à l'écran par la forme, la graisse et l'icône pleine.
+- **Courante** : `aria-current`, doublé à l'écran par la forme claire et l'icône pleine.
 - **Bandes** : masquées aux technologies d'assistance (`aria-hidden="true"`).
 - **Tiroir** : un `<dialog>` modal nommé « Navigation principale », qui garde le focus, se ferme avec Échap et rend le focus à son bouton.
 
@@ -110,7 +110,7 @@ Les paires du Compteur sont mesurées dans sa Fiche. Le passage au lecteur d'éc
 
 ## À faire / À éviter
 
-- **À faire** · Floor · relecture `meaning-by-color-alone` : marquer l'entrée courante par sa forme claire, sa graisse et son icône pleine, en plus de sa couleur.
+- **À faire** · Floor · relecture `meaning-by-color-alone` : marquer l'entrée courante par sa forme claire et son icône pleine, en plus de sa couleur.
 - **À éviter** · Floor · relecture `colored-text-role` : écrire l'entrée courante à l'accent sur sa forme claire ; elle prend `colored-text`.
 - **À faire** · Floor · relecture `crest-misplaced` : poser l'Écusson sur sa pastille claire quand son bord se perd sur le chrome.
 - **À éviter** · Floor · lint `crest-altered` : passer l'Écusson en blanc par un filtre pour qu'il ressorte sur le chrome.
@@ -142,8 +142,8 @@ Les paires du Compteur sont mesurées dans sa Fiche. Le passage au lecteur d'éc
 | `font-text` | `"DM Sans", sans-serif` | les libellés des entrées |
 | `font-size-body-dense` | 14 px | les libellés des entrées |
 | `line-height-body-dense` | 20 px | les libellés des entrées |
-| `font-weight-regular` | 400 | les entrées au repos |
-| `font-weight-semibold` | 600 | l'entrée courante |
+| `font-weight-semibold` | 600 | les libellés des entrées |
+| `control-height` | 40 px | la hauteur d'une entrée |
 | `radius-control` | 4 px | la forme de l'entrée courante, le focus |
 | `radius-corner` | 24 px | le coin du contenu sur la Barre latérale, posé par l'Enveloppe |
 | `space-4` | 4 px | l'écart entre deux entrées |

@@ -21,7 +21,7 @@ La Carte regroupe un contenu qui va ensemble, à côté d'autres : les Interlocu
 ## Anatomie
 
 1. **Cadre** : fond `surface`, filet de 1 px `line`, rayon `radius-card`, retrait `space-16`. Aucune ombre.
-2. **En-tête** (facultatif) : un [Titre de section](titre-de-section.md), avec son trait oblique d'accent, à gauche ; au plus une action à droite, un [Bouton](bouton.md) secondaire (« Noter un Échange ») ou un [Lien](lien.md). Sous 320 px de large, l'action passe sous le titre, par une requête de conteneur, comme celle de l'Avis.
+2. **En-tête** (facultatif) : un [Titre de section](titre-de-section.md), avec son trait oblique d'accent, à gauche ; au plus une action à droite, un [Bouton](bouton.md) secondaire (« Noter un Échange ») ou un [Lien](lien.md). Sous 480 px de large, l'action passe sous le titre, par une requête de conteneur, comme celle de l'Avis : c'est le seuil de ce qui seulement s'empile (arbitrage de Victor, #24).
 3. **Corps** : le contenu, empilé avec un écart `space-12`.
 4. **Pied** (facultatif) : les actions qui portent sur tout le contenu de la Carte (« Marquer comme faite », « Modifier l'action »), alignées à gauche, séparées de `space-8`, après un écart `space-16`. Pas de filet au-dessus.
 

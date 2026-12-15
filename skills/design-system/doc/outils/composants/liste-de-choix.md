@@ -21,7 +21,7 @@ La Liste de choix fait choisir une valeur dans une liste fermée : un sport, un 
 ## Anatomie
 
 1. **Libellé** : relié, au-dessus, comme celui du [Champ](champ.md) ; toujours visible.
-2. **Contrôle** : un `<select>` natif sans apparence du système (`appearance: none`), sur `surface`, au filet de 1 px `field-border`, au rayon `radius-control`, de la même hauteur que le Bouton (40 px, 32 px en compact, 48 px dans l'app), avec une marge intérieure de `space-12` à gauche et la place du chevron à droite. La valeur choisie est en `text`, à la taille de la saisie du Champ.
+2. **Contrôle** : un `<select>` natif sans apparence du système (`appearance: none`), sur `surface`, au filet de 1 px `field-border`, au rayon `radius-control`, de la même hauteur que le Bouton (`control-height`, 40 px, sur le web ; `control-height-compact`, 32 px, en compact ; `target-touch`, 48 px, dans l'app), avec une marge intérieure de `space-12` à gauche et la place du chevron à droite. La valeur choisie est en `text`, à la taille de la saisie du Champ.
 3. **Chevron** : l'icône `expand_more` de 20 px, `text-muted`, à `space-8` du bord droit, décorative.
 4. **Invite** (facultative) : une première option qu'on ne peut pas choisir (« Choisir un sport »), en `text-muted` tant qu'elle est affichée.
 5. **Liste ouverte** : celle du navigateur ou du système pour la variante simple ; pour la variante à recherche, une liste dessinée (voir Variantes).
@@ -33,7 +33,7 @@ La Liste de choix fait choisir une valeur dans une liste fermée : un sport, un 
 |---|---|---|
 | **simple** (défaut) | `<select>` natif | jusqu'à une quinzaine d'options (à arbitrer : 15, le seuil de Katalyx ; au-delà, chercher une option par sa première lettre ne suffit plus) |
 | **à recherche** | un champ qui filtre une liste à la frappe (`Combobox` de Base UI en React) | au-delà : un pays, un Club parmi tous, un Membre ; `CountriesDropdown` y passe |
-| **compacte** | l'une ou l'autre, à 32 px | la Barre de filtres, une ligne de Table |
+| **compacte** | l'une ou l'autre, à `control-height-compact` (32 px) | la Barre de filtres, une ligne de Table |
 
 La **liste ouverte à recherche** se pose sous le contrôle, à sa largeur au moins, sur `surface`, au filet `field-border` et au rayon `radius-card`, sans ombre (`gradient-or-glow`, `hard-shadow-misused`) ; elle défile au-delà de huit options visibles. L'option survolée ou atteinte au clavier prend le fond `background` ; l'option choisie porte l'icône `check` à gauche et la graisse `font-weight-semibold`. Quand rien ne correspond, une ligne en `text-muted` le dit (« Aucun pays ne contient « zé » »).
 
@@ -134,6 +134,8 @@ La Liste de choix ne porte aucun rôle du Thème : ses paires sont les mêmes so
 | `space-8` | 8 px | l'écart du chevron au bord ; la marge d'une option |
 | `space-12` | 12 px | la marge intérieure gauche |
 | `duration-fast` | 100 ms | le fondu de la liste dessinée |
+| `control-height` | 40 px | la hauteur sur le web |
+| `control-height-compact` | 32 px | la hauteur en compact |
 | `target-touch` | 48 px | la hauteur et les options dans l'app |
 <!-- jetons:fin -->
 

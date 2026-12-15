@@ -22,7 +22,7 @@ Les Onglets partagent une fiche ou un écran en vues de même niveau : les Écha
 ## Anatomie
 
 1. **Liste d'onglets** : une rangée posée sur un filet `line` de 1 px, sur toute la largeur de la zone. Écart de `space-16` entre deux onglets.
-2. **Onglet** : même hauteur que le [Bouton](bouton.md), retrait de `space-4` de chaque côté ; le libellé en DM Sans `font-size-body-dense`, `font-weight-semibold`, en `text`. La graisse ne change pas au choix, pour que la rangée ne bouge pas.
+2. **Onglet** : même hauteur que le [Bouton](bouton.md), `control-height` (40 px) sur le web, retrait de `space-4` de chaque côté ; le libellé en DM Sans `font-size-body-dense` et `line-height-body-dense`, `font-weight-semibold`, en casse normale, en `text` (le libellé d'un contrôle, arbitrage de Victor, #24). La graisse ne change pas au choix, pour que la rangée ne bouge pas.
 3. **Icône** (facultative) : Material Symbols Rounded de 20 px avant le libellé, au contour, pleine sur l'onglet choisi ; écart de `space-8`.
 4. **Compteur** (facultatif) : après le libellé (« Brouillons » et 3 Brouillons à relire), écart de `space-8` ; son dessin est celui du [Compteur](compteur.md).
 5. **Soulignement** : sous l'onglet choisi, posé sur le filet, de la largeur de l'onglet, 3 px en `colored-text` (à arbitrer : 3 px relevés dans le prototype ; 2 px se perdent sous un libellé semi-gras).
@@ -127,6 +127,7 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 | `space-4` | 4 px | le retrait d'un onglet |
 | `space-8` | 8 px | entre l'icône, le libellé et le Compteur |
 | `space-16` | 16 px | entre deux onglets, entre la liste et le panneau |
+| `control-height` | 40 px | la hauteur d'un onglet sur le web |
 | `target-touch` | 48 px | la hauteur d'un onglet dans l'app |
 | `target-pointer` | 24 px | la cible minimale sur le web |
 | `duration-medium` | 180 ms | le glissement du soulignement |

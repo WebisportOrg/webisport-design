@@ -37,7 +37,7 @@ Trois cas, qui changent le texte, l'action et le dessin :
 | aucun résultat | un filtre ou une recherche ne trouve rien (« Aucun Club ne correspond à ces filtres ») | celle qui retire le filtre (« Effacer les filtres ») | les bandes |
 | chargement échoué | ce qui n'a pas pu se charger (« La liste des Clubs n'a pas pu se charger ») | celle qui recharge (« Recharger la liste ») | l'icône `error` en `error`, 24 px, sans pastille, à la place des bandes (à arbitrer : les bandes, signe de l'identité, n'accompagnent pas un échec ; l'icône est exigée par `meaning-by-color-alone`) |
 
-**Un seul petit groupe de bandes par écran** (`bands-misused`). Un État vide ne porte ses bandes que si l'écran n'en porte pas déjà un groupe : quand le chrome en a un (la Barre latérale du prototype de Webigestion en porte un), ou que l'écran montre plusieurs États vides, ceux-ci n'ont que leur titre, leur texte et leur action (à arbitrer : la règle dit « dans le chrome ou un état vide », et l'Enveloppe de Webigestion pose déjà son groupe dans la Barre latérale ; l'autre lecture permettrait un groupe dans le chrome et un dans l'État vide).
+**Un seul petit groupe de bandes par écran** (`bands-misused`). Un État vide ne porte ses bandes que si l'écran n'en porte pas déjà un groupe. Dans un Outil web dont la [Barre latérale](barre-laterale.md) porte le petit groupe (Webigestion), c'est le seul groupe de l'écran : un État vide dans le contenu n'a pas de bandes, il garde son icône quand il en a une, son titre, son texte et son action (arbitrage de Victor, #24). De même quand l'écran montre plusieurs États vides : aucun n'a de bandes.
 
 Quand la personne ne peut rien faire pour remplir le vide (un Parent sans convocation), l'État vide n'a pas d'action, et son texte dit ce qui le remplira (« Le FC Exemple vous convoquera ici. »).
 
@@ -85,7 +85,7 @@ Les bandes, décoratives, n'ont pas de seuil (WCAG 1.4.11 ne vise que l'informat
 
 - **À faire** · Reflex · relecture `empty-state-message` : « Aucun résultat pour « Briancelle » », puis « Effacer la recherche ».
 - **À éviter** · Floor · relecture `neo-placement` : Néo dans un état vide.
-- **À faire** · Floor · relecture `bands-misused` : un seul petit groupe de bandes sur l'écran, celui du chrome ou celui de l'État vide.
+- **À faire** · Floor · relecture `bands-misused` : un seul petit groupe de bandes sur l'écran, celui du chrome ou celui de l'État vide ; sous une Barre latérale qui porte le sien, l'État vide n'en a pas.
 - **À éviter** · Floor · relecture `icon-on-tinted-disc` : une icône de boîte vide sur une pastille, comme `render_empty_state`.
 - **À faire** · Reflex · relecture : une action qui fait sortir du vide, quand la personne le peut.
 - **À éviter** · Floor · relecture `generated-imagery` : une illustration produite par un modèle d'image.

@@ -28,13 +28,13 @@ La Barre de filtres restreint les lignes d'une [Table](table.md) : chercher un C
 5. **Effacer les filtres** : un Bouton discret, en dernier, présent seulement quand un filtre diffère de sa valeur par défaut.
 6. **Filtres actifs** : sous la Barre, une rangée de Puces de filtre retirables qui dit les valeurs choisies dans une Liste de choix à plusieurs valeurs, dont le libellé ne les montre pas toutes (à arbitrer : la garder seulement pour ces listes, comme les puces de `table-toolbar.js`, puisque la recherche, une Liste de choix simple et les Puces montrent déjà leur valeur).
 
-Les contrôles sont alignés sur leur bas, séparés de `space-12` à l'horizontale et de `space-8` à la verticale quand ils passent à la ligne. Leur hauteur est la hauteur compacte du Bouton, 32 px (voir [Bouton](bouton.md)).
+Les contrôles sont alignés sur leur bas, séparés de `space-12` à l'horizontale et de `space-8` à la verticale quand ils passent à la ligne. Leur hauteur est la hauteur compacte du Bouton, `control-height-compact` (32 px, voir [Bouton](bouton.md)).
 
 ## Variantes
 
 - **Complète** : recherche, Listes de choix, Puces, Effacer les filtres.
 - **Recherche et une liste** : la forme la plus courante dans le tableau de bord ; même anatomie, moins de contrôles.
-- **Étroite** : quand la largeur de la Barre passe sous 480 px, mesurée par une requête de conteneur (à arbitrer : 480 px, la largeur où la recherche et deux Listes de choix ne tiennent plus sur une ligne), chaque contrôle prend toute la largeur, la recherche en tête, comme dans le prototype sur téléphone. Les Puces restent en ligne et passent à la ligne entre elles.
+- **Étroite** : quand la largeur de la Barre passe sous 480 px, mesurée par une requête de conteneur, le seuil de ce qui seulement s'empile (arbitrage de Victor, #24 ; la largeur où la recherche et deux Listes de choix ne tiennent plus sur une ligne), chaque contrôle prend toute la largeur, la recherche en tête, comme dans le prototype sur téléphone. Les Puces restent en ligne et passent à la ligne entre elles.
 
 Un filtre à plusieurs valeurs (`filter-multiselect.js`) prend des Puces de filtre quand il a peu de valeurs (au plus six, la règle des Puces) ; au-delà, une Liste de choix à une seule valeur. Une liste à plusieurs valeurs parmi beaucoup attend le Choix multiple (P2) ou une Liste de choix à recherche multiple sur le `Combobox` de Base UI (à arbitrer : laquelle, quand Webigestion ou le tableau de bord en aura besoin).
 
@@ -74,7 +74,7 @@ La Barre n'a pas d'état propre : chacun de ses contrôles a les siens, décrits
 - **Étiquettes** : chaque contrôle est lié à son libellé visible (`<label for>`) ; un groupe de Puces est nommé par son libellé (`role="group"` et `aria-labelledby`).
 - **Ordre** : l'ordre de tabulation suit l'ordre visuel, recherche d'abord, « Effacer les filtres » en dernier ; en variante étroite, il ne change pas.
 - **Changement de contexte** : changer un filtre ne déplace pas le focus et n'ouvre rien ; seul le contenu de la Table change, et la zone `role="status"` le dit.
-- **Cibles** : chaque contrôle fait au moins `target-pointer` (24 × 24 px) ; ils font 32 px de haut.
+- **Cibles** : chaque contrôle fait au moins `target-pointer` (24 × 24 px) ; ils font `control-height-compact` (32 px) de haut.
 
 | Touche | Effet |
 |---|---|
@@ -115,6 +115,7 @@ Les contrôles embarqués tiennent leurs paires dans leur Fiche (Champ, Liste de
 | `line-height-caption` | 16 px | le libellé « Filtres actifs » |
 | `space-8` | 8 px | l'écart vertical entre deux rangées de contrôles |
 | `space-12` | 12 px | l'écart horizontal entre deux contrôles, l'écart avec la Table |
+| `control-height-compact` | 32 px | la hauteur de chaque contrôle |
 | `target-pointer` | 24 px | la cible minimale de chaque contrôle |
 | `focus` | `#15191e` | l'anneau de focus |
 | `focus-backing` | `#ffffff` | le contre-anneau de focus |

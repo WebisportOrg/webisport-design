@@ -23,7 +23,7 @@ Le Bouton déclenche une action sur l'écran où l'on est : enregistrer, ajouter
 
 1. **Conteneur** : un `<button>` natif (ou un `<a href>` pour une navigation à l'allure de Bouton), au rayon `radius-control`, d'une hauteur fixe par taille (voir ci-dessous), avec une marge intérieure horizontale de `space-16`, `space-12` en compact.
 2. **Icône** (facultative) : une icône Material Symbols Rounded de 20 px, au contour, avant le libellé, séparée de lui par `space-8` ; décorative.
-3. **Libellé** : sur une ligne, en DM Sans (`font-text`), `font-weight-semibold`, à `font-size-label` et `line-height-label`, en casse normale. Un libellé trop long pour sa place passe à la ligne plutôt que d'être tronqué.
+3. **Libellé** : sur une ligne, en DM Sans (`font-text`), `font-weight-semibold`, à `font-size-body-dense` (14 px) et `line-height-body-dense`, en casse normale. Un libellé trop long pour sa place passe à la ligne plutôt que d'être tronqué.
 4. **Indicateur de chargement** : l'icône `progress_activity`, qui tourne à la place de l'icône (ou devant le libellé s'il n'y en a pas).
 5. **Zone d'annonce** : un `role="status"` masqué, présent dès le premier rendu, qui dit le chargement au lecteur d'écran.
 
@@ -31,12 +31,12 @@ Le **Bouton d'icône** n'a que le conteneur, carré, et l'icône, centrée ; son
 
 ### Conventions communes des contrôles
 
-Les Fiches de la Gamme Outils s'y réfèrent sans les répéter. Seules les hauteurs et le corps du libellé ne viennent pas d'une source ; elles sont proposées ici, une seule fois.
+Les Fiches de la Gamme Outils s'y réfèrent sans les répéter. Les hauteurs et le libellé ont été tranchés par Victor (#24) ; ils sont écrits ici, une seule fois.
 
 | Convention | Valeur | Source |
 |---|---|---|
-| hauteur d'un contrôle (Bouton, Champ, Liste de choix, Puce de filtre) | 40 px sur le web ; 32 px en compact (Barre de filtres, ligne de Table) ; `target-touch` (48 px) dans l'app ; la cible pointeur minimale reste `target-pointer` (24 px) | (à arbitrer : 40 px s'approche des 36 px du prototype de Webigestion sur la base de 8, et laisse autour d'une icône de 20 px une marge de 10 px ; 32 px garde la Table et la Barre de filtres denses, au-dessus de la cible de 24 px ; 48 px est la cible de l'ADR 0009) |
-| libellé d'un contrôle | DM Sans, `font-weight-semibold`, `font-size-label` (13 px) | (à arbitrer : le rôle `font-size-label` est décrit comme du Fjalla One et le `ThemeData` du paquet compose aujourd'hui `labelLarge` en Fjalla One ; le prototype écrit ses boutons en DM Sans demi-gras de 14 px ; DM Sans à 13 px garde la Signature 1 aux noms, titres et chiffres et tient le corps minimal du tableau de bord) |
+| hauteur d'un contrôle (Bouton, Champ, Liste de choix, Puce de filtre, Pagination, Menu) | `control-height` (40 px) sur le web ; `control-height-compact` (32 px) en compact (Barre de filtres, ligne de Table) ; `target-touch` (48 px) dans l'app ; la cible pointeur minimale reste `target-pointer` (24 px) | arbitrage de Victor (#24) ; Accessibilité ; ADR 0009 |
+| libellé d'un contrôle ou d'un libellé court (Bouton, libellé d'un Champ, Puce de filtre, Statut, Étiquette, Barre latérale, Onglets, Menu, Précédente et Suivante de la Pagination) | DM Sans (`font-text`), `font-weight-semibold`, `font-size-body-dense` (14 px) et `line-height-body-dense`, en casse normale ; `font-size-label` (Fjalla One 13 px en capitales) reste aux en-têtes de Table, aux titres de groupe, au Compteur, aux numéros de Pagination, au titre du jour du Fil daté et aux initiales du Portrait | arbitrage de Victor (#24) ; Signature 1 |
 | rayons | `radius-control` (4 px) pour un contrôle, un Statut, une Étiquette ; `radius-card` (8 px) pour une Carte, une Fenêtre, un Avis, un Menu ; `radius-full` pour un Portrait, un Compteur, un Interrupteur ; `radius-corner` (24 px) seulement pour le coin du contenu sur le chrome | ADR 0005 ; Signatures |
 | espacements | seulement `space-2` à `space-48` (2, 4, 8, 12, 16, 24, 32, 48) | ADR 0005 |
 | typographie | les rôles `font-size-*` et `line-height-*` ; Fjalla One (`font-display`) en capitales par le style pour les titres, les noms et les chiffres | Typographie ; Signature 1 |
@@ -58,8 +58,8 @@ Les Fiches de la Gamme Outils s'y réfèrent sans les répéter. Seules les haut
 
 | Taille | Hauteur | Emploi |
 |---|---|---|
-| **standard** | 40 px sur le web, 48 px dans l'app (voir les conventions) | le cas courant |
-| **compact** | 32 px | la Barre de filtres, une ligne de Table, un pied de Carte dense ; jamais dans l'app |
+| **standard** | `control-height` (40 px) sur le web, `target-touch` (48 px) dans l'app (voir les conventions) | le cas courant |
+| **compact** | `control-height-compact` (32 px) | la Barre de filtres, une ligne de Table, un pied de Carte dense ; jamais dans l'app |
 
 Une **largeur pleine** (le Bouton occupe toute la largeur de son conteneur) sert dans l'app, en pied de formulaire, et remplace `.webisport-btn-block` ; ce n'est pas une variante, mais une mise en page.
 
@@ -83,7 +83,7 @@ Le principal reste lisible sous tout Thème : `on-chrome` est l'encre que la rè
 - **Entrée** et **Espace** déclenchent l'action (natif). Un Bouton est `type="button"` par défaut ; il n'envoie un formulaire qu'avec `type="submit"`.
 - **Chargement** : dès le clic, si l'action attend le serveur, le Bouton passe en chargement ; un second clic ne renvoie rien. Il n'affiche un succès qu'après la réponse du serveur (`fake-success`) : le résultat se dit par une [Annonce](annonce.md) ou par le changement de l'écran, jamais par le Bouton qui passerait au vert.
 - **Désactivé** : à éviter quand on peut expliquer. Un Bouton d'envoi reste actif, et l'envoi montre les erreurs des Champs ; un Bouton désactivé laisse la personne sans savoir pourquoi. Il sert quand l'action est impossible pour une raison visible à côté (« Ajouter le Club », tant que la recherche de doublons tourne).
-- **Pointeur** : la cible fait au moins `target-pointer` (24 px) ; le Bouton standard du web en fait 40, le compact 32.
+- **Pointeur** : la cible fait au moins `target-pointer` (24 px) ; le Bouton standard du web fait `control-height` (40 px), le compact `control-height-compact` (32 px).
 - **Toucher** : dans l'app, au moins `target-touch` (48 × 48 dp), par le dessin ou par une zone élargie (`touch-target-too-small`) ; jamais `shrinkWrap` avec `Size.zero`.
 - **Mouvement** : l'indicateur tourne en continu tant que l'action dure, puis s'arrête ; sous le mouvement réduit, il ne tourne pas, et seule la zone d'annonce dit le chargement. Aucune transition de taille ni d'ombre ; aucun rebond.
 
@@ -163,12 +163,14 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | `focus-offset` | 2 px | le décalage de l'anneau |
 | `font-text` | `"DM Sans", sans-serif` | le libellé |
 | `font-weight-semibold` | 600 | le libellé |
-| `font-size-label` | 13 px | le libellé |
-| `line-height-label` | 16 px | le libellé |
+| `font-size-body-dense` | 14 px | le libellé |
+| `line-height-body-dense` | 20 px | le libellé |
 | `radius-control` | 4 px | l'arrondi |
 | `space-8` | 8 px | l'écart entre l'icône et le libellé |
 | `space-12` | 12 px | la marge horizontale en compact |
 | `space-16` | 16 px | la marge horizontale en standard |
+| `control-height` | 40 px | la hauteur en standard sur le web |
+| `control-height-compact` | 32 px | la hauteur en compact |
 | `target-pointer` | 24 px | la cible minimale sur le web |
 | `target-touch` | 48 px | la hauteur et la cible dans l'app |
 <!-- jetons:fin -->
@@ -181,4 +183,4 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | PHP | `.ws-button`, avec `.ws-button--secondary`, `--quiet`, `--danger`, `--compact`, `--icon` | le plugin : le rendu dans `include/dashboard/components/` (`Webisport_Dashboard_Actions::button`, qui remplace `render_button` et `render_icon_button`), la feuille du tableau de bord pour les styles | `<button type="button">` natif, `<a href>` pour une navigation |
 | React | `<Button>` | Webigestion (le paquet ne livre aucun Composant React, ADR 0011) | `<button>` natif (ADR 0013) ; une navigation passe par la prop `render`, qui reçoit le `<a>` ou le lien du routeur |
 
-Le `ThemeData` de `webisport_design` habille déjà les trois boutons de Material en `radius-control` et `target-touch` ; il doit suivre cette Fiche pour le secondaire (filet `field-border` et libellé `text`, et non `colored-text`) et pour le libellé (voir les conventions, à arbitrer).
+Le `ThemeData` de `webisport_design` habille déjà les trois boutons de Material en `radius-control` et `target-touch` ; il doit suivre cette Fiche pour le secondaire (filet `field-border` et libellé `text`, et non `colored-text`) et pour le libellé, en DM Sans demi-gras à `font-size-body-dense`, et non en Fjalla One (voir les conventions).

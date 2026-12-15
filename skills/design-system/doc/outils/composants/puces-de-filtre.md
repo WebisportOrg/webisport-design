@@ -22,10 +22,10 @@ Les Puces de filtre restreignent une liste par les valeurs d'un seul filtre, tou
 ## Anatomie
 
 1. **Groupe** : une rangée de Puces, nommée par un libellé visible (« Statut ») ou par le titre de la liste qu'elle filtre, séparées de `space-8`.
-2. **Puce** : un bouton bascule à rayon `radius-control`, de la hauteur du Bouton (40 px sur le web, 32 px en compact dans la Barre de filtres, 48 px dans l'app : voir [Bouton](bouton.md)), retrait horizontal `space-12`.
-3. **Libellé** : DM Sans (`font-text`), `font-size-label` et `line-height-label`, `font-weight-semibold`, en casse normale.
+2. **Puce** : un bouton bascule à rayon `radius-control`, de la hauteur du Bouton (`control-height`, 40 px, sur le web ; `control-height-compact`, 32 px, en compact dans la Barre de filtres ; `target-touch`, 48 px, dans l'app : voir [Bouton](bouton.md)), retrait horizontal `space-12`.
+3. **Libellé** : DM Sans (`font-text`), `font-size-body-dense` et `line-height-body-dense`, `font-weight-semibold`, en casse normale (le libellé d'un contrôle, arbitrage de Victor, #24).
 4. **Coche** : l'icône `check` de Material Symbols Rounded, devant le libellé, sur une Puce choisie seulement. Une Puce qui a sa propre icône (au contour) la cède à la coche une fois choisie.
-5. **Compte** (facultatif) : le nombre de lignes de la valeur, après le libellé, en Fjalla One avec `tnum` (« En cours 3 »).
+5. **Compte** (facultatif) : le nombre de lignes de la valeur, après le libellé, en Fjalla One avec `tnum`, à la taille du libellé (« En cours 3 »).
 6. **Retrait** (variante retirable) : un bouton `close` à droite du libellé.
 
 ## Variantes
@@ -122,14 +122,16 @@ Le texte d'une Puce désactivée est exempt de contraste (WCAG 1.4.3) ; il tient
 | `on-chrome` | `#ffffff` | le libellé et la coche d'une Puce choisie |
 | `font-text` | `"DM Sans", sans-serif` | le libellé |
 | `font-display` | `"Fjalla One", sans-serif` | le compte, avec `tnum` |
-| `font-size-label` | 13 px | le libellé et le compte |
-| `line-height-label` | 16 px | le libellé et le compte |
+| `font-size-body-dense` | 14 px | le libellé et le compte |
+| `line-height-body-dense` | 20 px | le libellé et le compte |
 | `font-weight-semibold` | 600 | le libellé |
 | `space-4` | 4 px | l'écart entre la coche, le libellé, le compte et le retrait |
 | `space-8` | 8 px | l'écart entre deux Puces |
 | `space-12` | 12 px | le retrait horizontal d'une Puce |
 | `radius-control` | 4 px | la forme d'une Puce |
-| `target-touch` | 48 px | la cible dans l'app |
+| `control-height` | 40 px | la hauteur sur le web |
+| `control-height-compact` | 32 px | la hauteur dans la Barre de filtres |
+| `target-touch` | 48 px | la hauteur et la cible dans l'app |
 | `target-pointer` | 24 px | la cible sur le web |
 | `focus` | `#15191e` | l'anneau de focus |
 | `focus-backing` | `#ffffff` | le contre-anneau de focus |

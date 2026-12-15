@@ -67,7 +67,7 @@ La languette de journée n'a pas de jeton propre ; ses valeurs viennent des éch
 |---|---|---|
 | filet sous la languette | 4 px de chrome, 2 px dans le tableau de bord dense | O:l.316-317 ; conseil #18 |
 | languette | Fjalla One 13 px (l'échelle de l'ADR 0005 n'a pas de 14), marges 4 et 16 px, coins supérieurs de 8 px | O:l.316-317 ; conseil #18 |
-| coin de 24 du contenu | à droite partout, à l'opposé de l'Écusson posé à gauche, dans l'app comme sur le Site public (le prototype de la Publication le mettait à gauche) | O:l.291, P:l.265 ; tranché par Victor (#21) |
+| coin de 24 du contenu | le seul coin qui touche le chrome : quand le chrome est en haut, à droite partout, à l'opposé de l'Écusson posé à gauche, dans l'app comme sur le Site public (le prototype de la Publication le mettait à gauche) ; quand le chrome est une barre latérale à gauche, en haut à gauche | O:l.291, P:l.265 ; tranché par Victor (#21) ; précisé pour la barre latérale (#26) |
 
 ### 4. Bandes diagonales et trait oblique
 

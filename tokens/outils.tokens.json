@@ -384,7 +384,7 @@
     "$description": "Fjalla One 13 px, en capitales par le style.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Étiquettes, en-têtes de table, navigation.",
+        "usage": "En-têtes de table, titres de groupe, Compteur, numéros de Pagination, initiales du Portrait ; jamais le libellé d’un contrôle, en DM Sans à font-size-body-dense (#24).",
         "avoid": "Moins de 13 px (ADR 0005).",
         "unit": "rem"
       }

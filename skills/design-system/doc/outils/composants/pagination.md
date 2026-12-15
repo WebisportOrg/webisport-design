@@ -23,14 +23,14 @@ La Pagination fait passer d'une page de lignes à l'autre, sous une [Table](tabl
 1. **Navigation** : un `<nav>` nommé « Pagination », sur toute la largeur de la Table.
 2. **Étendue** : à gauche, ce que montre la page et le total (« 26 à 50 sur 146 Clubs »), en DM Sans, `font-size-body-dense`, `text-muted`.
 3. **Nombre de lignes par page** (facultatif) : une [Liste de choix](liste-de-choix.md) compacte, « Lignes par page », entre l'étendue et les pages (à arbitrer : ici, comme `renderPagination` aujourd'hui, ou dans la Barre de filtres, comme `per_page()` de `Webisport_Filter_Bar` ; la Pagination le garde parce qu'il change ce qu'elle compte).
-4. **Précédente**, **Suivante** : aux deux bouts de la liste des pages, une icône (`chevron_left`, `chevron_right`) et leur libellé visible ; le libellé se masque en variante étroite, et reste lu.
-5. **Pages** : la première, la dernière, la courante et ses deux voisines, en Fjalla One (`font-display`) avec `tnum`, `font-size-label`, dans des cases carrées de la hauteur compacte du Bouton, 32 px (voir [Bouton](bouton.md)), à rayon `radius-control`.
+4. **Précédente**, **Suivante** : aux deux bouts de la liste des pages, une icône (`chevron_left`, `chevron_right`) et leur libellé visible, en DM Sans (`font-text`), `font-weight-semibold`, `font-size-body-dense` et `line-height-body-dense`, en casse normale (le libellé d'un contrôle, arbitrage de Victor, #24) ; le libellé se masque en variante étroite, et reste lu.
+5. **Pages** : la première, la dernière, la courante et ses deux voisines, en Fjalla One (`font-display`) avec `tnum`, `font-size-label` et `line-height-label` (le rôle reste aux numéros, arbitrage de Victor, #24), dans des cases carrées de la hauteur compacte du Bouton, `control-height-compact` (32 px, voir [Bouton](bouton.md)), à rayon `radius-control`.
 6. **Élision** : « … » à la place des pages omises, en `text-muted`, masquée au lecteur d'écran.
 
 ## Variantes
 
 - **Avec pages** : l'étendue, Précédente, les pages et l'élision, Suivante. Le nombre de cases montrées est fixe (sept au plus : la première, une élision, trois pages, une élision, la dernière), pour que la largeur ne saute pas d'une page à l'autre.
-- **Étroite** : quand sa largeur passe sous 480 px, mesurée par une requête de conteneur (à arbitrer : 480 px, la même borne que la Barre de filtres), elle ne garde que Précédente et Suivante en icônes nommées, et entre elles « Page 3 sur 12 » ; l'étendue passe au-dessus, sur sa propre ligne.
+- **Étroite** : quand sa largeur passe sous 480 px, mesurée par une requête de conteneur, le seuil de ce qui seulement s'empile, le même que la Barre de filtres (arbitrage de Victor, #24), elle ne garde que Précédente et Suivante en icônes nommées, et entre elles « Page 3 sur 12 » ; l'étendue passe au-dessus, sur sa propre ligne.
 
 ## États
 
@@ -70,7 +70,7 @@ La page courante se distingue par son cadre, pas par la couleur (`meaning-by-col
 - **Page courante** : `aria-current="page"` sur la page courante, qui n'est pas un lien ; le cadre la double à l'œil.
 - **Désactivé** : Précédente sur la première page n'est pas un lien (`<a>` sans `href`, `aria-disabled="true"`), hors de l'ordre de tabulation, et reste en place pour que la largeur ne saute pas.
 - **Élision** : « … » porte `aria-hidden="true"`.
-- **Cibles** : chaque case fait 32 × 32 px, au-dessus de `target-pointer`.
+- **Cibles** : chaque case fait `control-height-compact` de côté (32 × 32 px), au-dessus de `target-pointer`.
 
 | Touche | Effet |
 |---|---|
@@ -113,15 +113,16 @@ La Pagination se pose sur le `background` du contenu, sous le cadre de la Table.
 | `field-border` | `#7a8796` | le cadre de la page courante, le tireté du désactivé |
 | `font-display` | `"Fjalla One", sans-serif` | les numéros de page, avec `tnum` |
 | `font-text` | `"DM Sans", sans-serif` | l'étendue, Précédente et Suivante |
-| `font-size-label` | 13 px | les numéros, Précédente et Suivante |
-| `line-height-label` | 16 px | les numéros, Précédente et Suivante |
+| `font-size-label` | 13 px | les numéros |
+| `line-height-label` | 16 px | les numéros |
 | `font-weight-semibold` | 600 | Précédente et Suivante |
-| `font-size-body-dense` | 14 px | l'étendue |
-| `line-height-body-dense` | 20 px | l'étendue |
+| `font-size-body-dense` | 14 px | l'étendue, Précédente et Suivante |
+| `line-height-body-dense` | 20 px | l'étendue, Précédente et Suivante |
 | `space-4` | 4 px | l'écart entre deux cases |
 | `space-8` | 8 px | l'écart entre une icône et son libellé |
 | `space-12` | 12 px | l'écart avec la Table, l'écart entre l'étendue et les pages |
 | `radius-control` | 4 px | les cases |
+| `control-height-compact` | 32 px | le côté d'une case |
 | `target-pointer` | 24 px | la cible minimale |
 | `focus` | `#15191e` | l'anneau de focus |
 | `focus-backing` | `#ffffff` | le contre-anneau de focus |

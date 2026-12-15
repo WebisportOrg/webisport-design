@@ -33,7 +33,7 @@ Un Modèle n'a jamais de code dans un paquet (ADR 0012) : il s'assemble dans le 
   - au plus trois [Champs](../composants/champ.md), chacun avec son libellé visible et son `autocomplete` ;
   - un [Bouton](../composants/bouton.md) principal, en aplat de chrome, sur toute la largeur du contenu, qui reprend le titre ;
   - les actions secondaires dessous : des [Liens](../composants/lien.md) quand elles mènent ailleurs (« Changer d'adresse »), un Bouton discret quand elles agissent sur place (« Renvoyer le code »).
-- **Connexion des Équipiers (Webigestion)** : un seul Bouton « Se connecter avec Google », qui mène à Google (à arbitrer : un Bouton principal en aplat de chrome, sans le logo de Google ; les règles d'identité de Google pour ce bouton demandent son logo et ses couleurs, que le design system n'admet que si Victor l'accepte).
+- **Connexion des Équipiers (Webigestion)** : un seul Bouton « Se connecter avec Google », qui mène à Google. C'est un Bouton **secondaire** (filet `field-border`, fond `surface`, libellé `text`), sur toute la largeur du contenu, avec le logo officiel de Google à gauche du libellé, comme le demandent les règles de marque de Google pour ce bouton (arbitrage de Victor, #24). Le logo est une marque tierce posée en image (`<img>`, `alt=""` puisque le libellé dit « Google »), à la place de l'icône du Bouton et à sa taille, 20 px ; ce n'est pas une icône, et il ne relève pas de la famille d'icônes (`foreign-icon-family`). Il garde ses couleurs et son dessin, jamais recolorés au Thème. L'écran n'a pas de Bouton principal.
 - **Connexion des Interlocuteurs (Webigestion)** : deux écrans. D'abord l'adresse e-mail et « Recevoir un code » ; puis le code, « Se connecter », et dessous « Renvoyer le code » et « Changer d'adresse ».
 - **Connexion requise, Accès refusé (tableau de bord)** : le titre, une phrase qui dit pourquoi et quoi faire, et une seule action (« Se connecter », qui mène à la connexion de WordPress ; « Se déconnecter »). Ni icône sur pastille (`icon-on-tinted-disc`), ni Champ.
 
@@ -63,6 +63,7 @@ Un Modèle n'a jamais de code dans un paquet (ADR 0012) : il s'assemble dans le 
 - **Erreurs** : l'Avis d'erreur est une alerte (`role="alert"`), lue dès qu'il arrive ; le focus reste dans le formulaire, sur le Champ en faute s'il y en a un. L'erreur d'un Champ lui est reliée par `aria-describedby`, et le Champ porte `aria-invalid`.
 - **Messages d'état** : « Si cette adresse a été invitée, un code vient de lui être envoyé. » et l'état de « Renvoyer le code » sont dans une région `role="status"` (RGAA 7.5). « Connexion requise » et « Accès refusé » sont des pages, pas des messages d'état : leur titre est le `h1`, sans `role="status"` autour du tout.
 - **Écusson et Emblème** : décoratifs à côté du nom du Club ou du Support (`alt=""`, `ExcludeSemantics`) ; seuls, « Écusson du FC Exemple » (`missing-alt`).
+- **Logo de Google** : décoratif (`alt=""`), puisque le libellé « Se connecter avec Google » nomme déjà le Bouton ; le nom accessible est le libellé seul.
 - **Ordre du focus** : le bouton de retour s'il existe, les Champs, le Bouton principal, puis les actions secondaires.
 - **Tests** : l'écran de l'app passe `meetsGuideline`, celui du web axe-core, avec et sans l'Avis d'erreur.
 
@@ -99,4 +100,5 @@ L'exemple est décrit ici ; la Fiche passera Spécifiée avec sa Planche, sous l
 - **À éviter** · Floor · relecture `generated-imagery` : une illustration ou une photo à côté du formulaire.
 - **À éviter** · Floor · lint `gradient-or-glow` : un fond en dégradé ou un halo derrière le contenu.
 - **À éviter** · Floor · lint `uppercase-in-source` : « SE CONNECTER » tapé en capitales, comme dans l'app d'aujourd'hui.
+- **À éviter** · Floor · lint `foreign-icon-family` : le logo de Google tiré d'une famille d'icônes (Font Awesome `fa-google`, un paquet d'icônes de marques) ; c'est le fichier officiel de Google, posé en `<img>`.
 - **À éviter** · Reflex · relecture : un code découpé en cases qui sont autant de champs séparés, qu'on ne peut pas coller d'un coup.

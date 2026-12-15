@@ -20,7 +20,7 @@ La Section repliable cache un contenu secondaire derrière un titre et un résum
 
 ## Anatomie
 
-1. **En-tête** (`<summary>`) : toute la rangée est la cible, de la hauteur d'un contrôle au moins (même hauteur que le [Bouton](bouton.md) : 40 px sur le web, `target-touch` dans l'app), retrait `space-12` à gauche et à droite, `space-8` en haut et en bas.
+1. **En-tête** (`<summary>`) : toute la rangée est la cible, de la hauteur d'un contrôle au moins (même hauteur que le [Bouton](bouton.md) : `control-height`, 40 px, sur le web ; `target-touch`, 48 px, dans l'app), retrait `space-12` à gauche et à droite, `space-8` en haut et en bas.
 2. **Chevron** : en tête de l'en-tête, Material Symbols Rounded `chevron_right`, 20 px, `text-muted` ; il tourne d'un quart de tour vers le bas quand la Section est dépliée. En tête, comme le marqueur natif de `<details>` et la capture A2, plutôt qu'en fin de rangée comme l'`ExpansionTile` de Material.
 3. **Titre** : DM Sans `font-size-body-dense` (14 px) sur le web, `font-size-body` (16 px) dans l'app, `font-weight-semibold`, `text`, sur une ou deux lignes.
 4. **Résumé** : une ligne sous le titre, `font-weight-regular`, `text-muted`, même taille que le titre, tronquée par des points de suspension au-delà d'une ligne ; il dit ce qu'il y a dedans ou d'où cela vient (« Agent de Farid, 14 déc., interne »). Facultatif.
@@ -120,6 +120,7 @@ Le filet `line` du cadre est décoratif : la cible est l'en-tête, nommée et an
 | `line-height-body` | 24 px | leur interligne dans l'app |
 | `space-8` | 8 px | le retrait vertical de l'en-tête, l'écart du chevron |
 | `space-12` | 12 px | le retrait horizontal, le retrait sous le contenu |
+| `control-height` | 40 px | la hauteur minimale de l'en-tête sur le web |
 | `target-touch` | 48 px | la hauteur minimale de l'en-tête dans l'app |
 | `target-pointer` | 24 px | la cible minimale sur le web |
 | `focus` | `#15191e` | l'anneau de focus |

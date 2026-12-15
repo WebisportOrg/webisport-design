@@ -31,7 +31,7 @@ Taille du texte : `font-size-body-dense` dans le tableau de bord et Webigestion,
 
 ### L'action dans une colonne étroite
 
-L'Avis est un **conteneur de requête** (`container-type: inline-size`) : il se règle sur la largeur de la colonne où il se pose, pas sur celle de l'écran. Large, l'action se pose à droite du texte, alignée en haut ; dans un conteneur de moins de 480 px (à arbitrer : 480 px, où un Bouton de 200 px laisse encore 250 px au texte), l'action passe **sous le texte**, alignée sur lui, et le texte garde toute la largeur. Dans l'app, un `LayoutBuilder` applique le même seuil.
+L'Avis est un **conteneur de requête** (`container-type: inline-size`) : il se règle sur la largeur de la colonne où il se pose, pas sur celle de l'écran. Large, l'action se pose à droite du texte, alignée en haut ; dans un conteneur de moins de 480 px, le seuil de ce qui seulement s'empile (arbitrage de Victor, #24 ; un Bouton de 200 px y laisse encore 250 px au texte), l'action passe **sous le texte**, alignée sur lui, et le texte garde toute la largeur. Dans l'app, un `LayoutBuilder` applique le même seuil.
 
 ## Variantes
 

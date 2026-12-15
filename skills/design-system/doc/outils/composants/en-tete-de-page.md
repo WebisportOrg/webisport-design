@@ -38,7 +38,7 @@ L'En-tête se pose sur `background`, sans Carte ni filet ; `space-24` le sépare
 | Page (défaut) | une page de liste ou d'accueil (« Ma journée », « Clubs ») | titre, description facultative, actions |
 | Fiche | une page qui montre une chose (un Club, un membre, une convocation) | lien de retour, identité, titre, ligne d'état, actions |
 
-**En colonne étroite**, les actions passent sous le titre, alignées à gauche, par une **requête de conteneur** sur l'En-tête et non par une requête d'écran : sa largeur dépend de la Barre latérale, dépliée, repliée ou en tiroir (à arbitrer : sous 640 px de large, où « Lancer un Agent » et « Changer l'Étape » ne tiennent plus à côté d'un nom de Club de 24 caractères). Le titre garde toute sa largeur.
+**En colonne étroite**, les actions passent sous le titre, alignées à gauche, par une **requête de conteneur** sur l'En-tête et non par une requête d'écran : sa largeur dépend de la Barre latérale, dépliée, repliée ou en tiroir. La bascule se fait sous 640 px de large, le seuil de ce qui change de disposition (arbitrage de Victor, #24) : c'est là que « Lancer un Agent » et « Changer l'Étape » ne tiennent plus à côté d'un nom de Club de 24 caractères. Le titre garde toute sa largeur.
 
 ## États
 

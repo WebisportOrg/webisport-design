@@ -20,8 +20,8 @@ Le Champ recueille une saisie : un nom, un numéro, une adresse e-mail, un messa
 
 ## Anatomie
 
-1. **Libellé** : un `<label>` relié au champ, au-dessus, en DM Sans `font-weight-semibold`, `font-size-label` (le libellé d'un contrôle, voir les conventions du [Bouton](bouton.md)), `text`. Toujours visible.
-2. **Champ** : un `<input>` natif de son type (ou un `<textarea>` pour le texte long), sur `surface`, au filet de 1 px `field-border`, au rayon `radius-control`, de la même hauteur que le Bouton (40 px sur le web, 32 px en compact, 48 px dans l'app), avec une marge intérieure horizontale de `space-12`. La saisie est en `text`, à `font-size-body-dense` sur le web, `font-size-body` dans l'app et sur téléphone (Safari sur iOS agrandit la page au focus de tout champ de moins de 16 px).
+1. **Libellé** : un `<label>` relié au champ, au-dessus, en DM Sans `font-weight-semibold`, `font-size-body-dense` et `line-height-body-dense`, en casse normale (le libellé d'un contrôle, arbitrage de Victor, #24 ; voir les conventions du [Bouton](bouton.md)), `text`. Toujours visible.
+2. **Champ** : un `<input>` natif de son type (ou un `<textarea>` pour le texte long), sur `surface`, au filet de 1 px `field-border`, au rayon `radius-control`, de la même hauteur que le Bouton (`control-height`, 40 px, sur le web ; `control-height-compact`, 32 px, en compact ; `target-touch`, 48 px, dans l'app), avec une marge intérieure horizontale de `space-12`. La saisie est en `text`, à `font-size-body-dense` sur le web, `font-size-body` dans l'app et sur téléphone (Safari sur iOS agrandit la page au focus de tout champ de moins de 16 px).
 3. **Icône de tête** (recherche, date) : une icône Material Symbols Rounded de 20 px, `text-muted`, décorative.
 4. **Bouton d'icône de queue** (facultatif) : « Effacer la recherche », « Afficher le mot de passe », « Choisir la date au calendrier » (app), un Bouton d'icône compact, nommé.
 5. **Aide** (facultative) : une phrase sous le champ, `font-size-caption`, `text-muted`, à `space-4` du champ.
@@ -155,10 +155,8 @@ Le Champ ne porte aucun rôle du Thème : ses paires sont les mêmes sous tout C
 | `focus-offset` | 2 px | le décalage de l'anneau |
 | `font-text` | `"DM Sans", sans-serif` | le libellé, la saisie, l'aide, l'erreur |
 | `font-weight-semibold` | 600 | le libellé |
-| `font-size-label` | 13 px | le libellé |
-| `line-height-label` | 16 px | le libellé |
-| `font-size-body-dense` | 14 px | la saisie sur le web |
-| `line-height-body-dense` | 20 px | la saisie sur le web, une ligne du texte long |
+| `font-size-body-dense` | 14 px | le libellé ; la saisie sur le web |
+| `line-height-body-dense` | 20 px | le libellé ; la saisie sur le web, une ligne du texte long |
 | `font-size-body` | 16 px | la saisie dans l'app et sur téléphone |
 | `line-height-body` | 24 px | la saisie dans l'app et sur téléphone |
 | `font-size-table` | 13 px | l'erreur |
@@ -169,6 +167,8 @@ Le Champ ne porte aucun rôle du Thème : ses paires sont les mêmes sous tout C
 | `space-4` | 4 px | l'écart du libellé, de l'aide et de l'erreur au champ |
 | `space-8` | 8 px | l'écart entre le champ et ses icônes, entre la pastille et la valeur, entre le mois et l'année |
 | `space-12` | 12 px | la marge intérieure horizontale |
+| `control-height` | 40 px | la hauteur sur le web |
+| `control-height-compact` | 32 px | la hauteur en compact |
 | `target-pointer` | 24 px | la cible minimale des Boutons d'icône sur le web |
 | `target-touch` | 48 px | la hauteur et la cible dans l'app |
 <!-- jetons:fin -->

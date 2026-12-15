@@ -22,7 +22,7 @@ L'Étiquette classe une chose : la catégorie d'un membre, le sport d'un Club, l
 ## Anatomie
 
 1. **Conteneur** : fond `surface`, filet de 1 px en `line-strong`, rayon `radius-control`. Marges `space-2` en haut et en bas, `space-8` à gauche et à droite, comme le Statut, pour qu'un Statut et une Étiquette posés côte à côte aient la même hauteur (à arbitrer : marges relevées dans le prototype de Webigestion, les mêmes que celles proposées au Statut).
-2. **Libellé** : DM Sans (`font-text`), `font-size-label`, `font-weight-regular`, `line-height-label`, en `text`, sur une seule ligne, en casse normale.
+2. **Libellé** : DM Sans (`font-text`), `font-size-body-dense`, `font-weight-regular`, `line-height-body-dense`, en `text`, sur une seule ligne, en casse normale. La taille est celle du libellé d'un contrôle (arbitrage de Victor, #24) ; la graisse reste normale, pour la raison qui suit.
 
 Pas d'icône : l'Étiquette n'a que son libellé. Son libellé en graisse normale et son filet la distinguent du Statut, au libellé demi-gras sur un lavis. Les conventions communes aux Composants des Outils (rayons, hauteurs, focus, désactivé) sont dans la Fiche du [Bouton](bouton.md).
 
@@ -90,9 +90,9 @@ Le filet `line-strong` ne tient pas 3:1 sur `surface` (1,76:1, Fondation Couleur
 | `line-strong` | `#b9c2cc` | le filet de 1 px |
 | `text` | `#15191e` | le libellé |
 | `font-text` | `"DM Sans", sans-serif` | le libellé |
-| `font-size-label` | 13 px | le libellé |
+| `font-size-body-dense` | 14 px | le libellé |
 | `font-weight-regular` | 400 | le libellé |
-| `line-height-label` | 16 px | le libellé |
+| `line-height-body-dense` | 20 px | le libellé |
 | `space-2` | 2 px | marge haute et basse |
 | `space-4` | 4 px | écart entre deux Étiquettes |
 | `space-8` | 8 px | marge gauche et droite |

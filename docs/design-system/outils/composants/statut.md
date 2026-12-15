@@ -49,9 +49,9 @@ Cette Fiche ne touche pas au plugin : la migration se fait dans le plugin, au Pi
 
 ## Anatomie
 
-1. **Conteneur** : le lavis du ton, rayon `radius-control`, sans bordure. Marges `space-2` en haut et en bas, `space-8` à gauche et à droite (à arbitrer : relevées dans le prototype de Webigestion, qui donnent un Statut de 20 px de haut, à la hauteur d'une Étiquette).
-2. **Icône** : Material Symbols Rounded, au contour, de 16 px, la hauteur de ligne `line-height-label`, à gauche du libellé, à `space-4` de lui, de la couleur du ton. Présente pour les tons succès, attention et erreur, et pour le neutre « en cours » ; absente du neutre simple.
-3. **Libellé** : DM Sans (`font-text`), `font-size-label`, `font-weight-semibold`, `line-height-label`, de la couleur du ton, sur une seule ligne, en casse normale.
+1. **Conteneur** : le lavis du ton, rayon `radius-control`, sans bordure. Marges `space-2` en haut et en bas, `space-8` à gauche et à droite (à arbitrer : relevées dans le prototype de Webigestion, qui donnent un Statut de 24 px de haut avec un libellé de 14 px, à la hauteur d'une Étiquette).
+2. **Icône** : Material Symbols Rounded, au contour, de 16 px, centrée sur la ligne du libellé, à gauche de lui, à `space-4` de lui, de la couleur du ton. Présente pour les tons succès, attention et erreur, et pour le neutre « en cours » ; absente du neutre simple.
+3. **Libellé** : DM Sans (`font-text`), `font-size-body-dense`, `font-weight-semibold`, `line-height-body-dense`, de la couleur du ton, sur une seule ligne, en casse normale (le libellé court d'un contrôle, arbitrage de Victor, #24).
 
 L'icône est toujours en ligne avec le libellé, jamais seule sur le lavis (`icon-on-tinted-disc`). Les conventions communes aux Composants des Outils (rayons, hauteurs, focus, désactivé) sont dans la Fiche du [Bouton](bouton.md).
 
@@ -144,9 +144,9 @@ Le lavis n'a pas de seuil contre le fond qui le porte : il n'est pas la seule ma
 | `text` | `#15191e` | libellé et icône du ton neutre |
 | `background` | `#eef1f4` | lavis du ton neutre |
 | `font-text` | `"DM Sans", sans-serif` | le libellé |
-| `font-size-label` | 13 px | le libellé |
+| `font-size-body-dense` | 14 px | le libellé |
 | `font-weight-semibold` | 600 | le libellé |
-| `line-height-label` | 16 px | le libellé, et la taille de l'icône |
+| `line-height-body-dense` | 20 px | le libellé |
 | `space-2` | 2 px | marge haute et basse |
 | `space-4` | 4 px | écart entre l'icône et le libellé |
 | `space-8` | 8 px | marge gauche et droite |

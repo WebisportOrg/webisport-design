@@ -25,7 +25,7 @@ Le Menu range des actions secondaires derrière un déclencheur : les actions d'
    - secondaire, avec son libellé et l'icône `expand_more` après lui (« Gérer la Demo ») ;
    - discret, d'icône seule `more_vert`, dans une ligne de Table, nommé par un verbe et son objet (« Gérer la convocation du 12 mai »).
 2. **Conteneur** : flottant à `space-4` sous le déclencheur, en `surface`, bord de 1 px en `field-border`, rayon `radius-card`, marge intérieure `space-4`, sans ombre (à arbitrer : `field-border` plutôt que `line-strong`, parce que sans ombre seul le bord détache le Menu d'une Carte blanche). Largeur : au moins celle du déclencheur, au plus 320 px (à arbitrer).
-3. **Ligne d'action** : au moins la hauteur du Bouton, retrait `space-12`, rayon `radius-control` ; une icône Material Symbols Rounded de 20 px au contour, en `text`, ou sa place gardée vide dans un groupe qui en a ; l'écart `space-12` ; le libellé en DM Sans `font-size-body-dense`, `text`.
+3. **Ligne d'action** : au moins la hauteur du Bouton, `control-height` (40 px), retrait `space-12`, rayon `radius-control` ; une icône Material Symbols Rounded de 20 px au contour, en `text`, ou sa place gardée vide dans un groupe qui en a ; l'écart `space-12` ; le libellé en DM Sans (`font-text`), `font-weight-semibold`, `font-size-body-dense` et `line-height-body-dense`, en casse normale, `text` (le libellé d'un contrôle, arbitrage de Victor, #24).
 4. **Détail** (facultatif) : sous le libellé, une ligne en `font-size-table`, `text-muted`, qui dit la conséquence ou la condition (« Jusqu'au 10 févr. 2027 »).
 5. **Ligne destructrice** : son icône et son libellé en `error` (« Effacer la Demo »), toujours séparée des autres par un séparateur, en dernier.
 6. **Titre de groupe** (facultatif) : Fjalla One `font-size-label`, capitales par le style, `text-muted`, retrait `space-12` ; il nomme ce qu'on choisit (« Étape »).
@@ -139,6 +139,7 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 | `focus` | `#15191e` | l'anneau de focus |
 | `focus-backing` | `#ffffff` | le contre-anneau |
 | `font-text` | `"DM Sans", sans-serif` | les libellés, le détail |
+| `font-weight-semibold` | 600 | les libellés |
 | `font-size-body-dense` | 14 px | les libellés |
 | `line-height-body-dense` | 20 px | les libellés |
 | `font-size-table` | 13 px | le détail |
@@ -150,6 +151,7 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 | `radius-control` | 4 px | la ligne en surbrillance |
 | `space-4` | 4 px | l'écart sous le déclencheur, la marge intérieure, autour du séparateur |
 | `space-12` | 12 px | le retrait d'une ligne, l'écart entre icône et libellé |
+| `control-height` | 40 px | la hauteur minimale d'une ligne |
 | `target-touch` | 48 px | la hauteur d'une ligne sous un pointeur grossier |
 | `duration-fast` | 100 ms | le fondu d'ouverture et de fermeture |
 | `easing-enter` | `cubic-bezier(0.2, 0, 0, 1)` | l'ouverture |

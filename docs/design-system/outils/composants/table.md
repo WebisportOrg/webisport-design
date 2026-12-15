@@ -25,17 +25,17 @@ La Table montre une liste de fiches à comparer en colonnes : les Clubs suivis d
 2. **Légende** : le nom de la Table (`<caption>`), visible, ou seulement lu quand l'[En-tête de page](en-tete-de-page.md) le dit déjà (« Clubs »).
 3. **En-tête** : une ligne de cellules d'en-tête en Fjalla One (`font-display`), `font-size-label` et `line-height-label`, en capitales par le style, `text-muted` ; un filet `line-strong` dessous. Un en-tête triable porte un bouton de tri (voir Comportement).
 4. **Ligne** : un filet `line` sous chaque ligne, aucun fond alterné ; sa hauteur suit son contenu, jamais fixée.
-5. **Cellule** : DM Sans (`font-text`), `font-size-table` et `line-height-table`, `text` ; retrait de `space-8` en haut et en bas, `space-12` à gauche et à droite (à arbitrer : la densité du prototype de Webigestion, où une ligne à deux lignes de texte fait environ 52 px ; une ligne qui porte un contrôle compact de 32 px en fait 48).
+5. **Cellule** : DM Sans (`font-text`), `font-size-table` et `line-height-table`, `text` ; retrait de `space-8` en haut et en bas, `space-12` à gauche et à droite (à arbitrer : la densité du prototype de Webigestion, où une ligne à deux lignes de texte fait environ 52 px ; une ligne qui porte un contrôle compact, `control-height-compact` (32 px), en fait 48).
 6. **Cellule d'identité** : la première colonne. Le nom de la fiche en [Lien](lien.md) (`colored-text`, `font-weight-semibold`), et dessous, au besoin, une ligne secondaire en `text-muted` (la commune d'un Club). Pour un Club sur un écran Webisport, son Écusson ou ses initiales à gauche, à la taille de liste de la Fondation [Écusson](../../socle/fondations/ecusson.md) (24 px), décoratifs à côté du nom.
 7. **Cellule de chiffres** : alignée à droite, en Fjalla One (`font-display`) avec `tnum`, `font-size-table` (`aligned-figures`).
-8. **Colonne d'action** : la dernière colonne, sans libellé visible (son en-tête est seulement lu : « Actions »). Elle porte le [Menu](menu.md) d'actions de la ligne, ou un seul [Bouton](bouton.md) discret quand la ligne n'a qu'une action.
+8. **Colonne d'action** : la dernière colonne, sans libellé visible (son en-tête est seulement lu : « Actions »). Elle porte le [Menu](menu.md) d'actions de la ligne, ou un seul [Bouton](bouton.md) discret quand la ligne n'a qu'une action ; les contrôles d'une ligne sont compacts, à `control-height-compact` (32 px).
 
 ## Variantes
 
 - **Simple** : des colonnes et des lignes.
 - **Triable** : certaines colonnes portent un bouton de tri dans leur en-tête. Le tri se fait chez l'appelant (côté serveur dans le tableau de bord, puisque la Table est paginée).
 - **Avec cases** : une première colonne de [Cases à cocher](case-a-cocher.md), avant la cellule d'identité, pour les actions groupées (aujourd'hui les licenciés de Footclub). La case d'en-tête coche tout ou rien parmi les lignes affichées, et passe à l'indéterminé quand une partie est cochée ; une barre au-dessus de la Table dit le compte (« 3 Clubs cochés ») et porte les Boutons des actions groupées. Cocher n'ouvre rien et ne change pas le fond de la ligne.
-- **En liste** : quand la largeur de la Table passe sous 640 px, mesurée par une requête de conteneur et non par la taille de l'écran (à arbitrer : 640 px ; le prototype bascule à 860 px de fenêtre, Barre latérale comprise), chaque ligne devient un élément d'une liste :
+- **En liste** : quand la largeur de la Table passe sous 640 px, mesurée par une requête de conteneur et non par la taille de l'écran, le seuil de ce qui change de structure (arbitrage de Victor, #24 ; le prototype basculait à 860 px de fenêtre, Barre latérale comprise), chaque ligne devient un élément d'une liste :
   - l'en-tête est masqué à l'œil, et reste lu ;
   - **la colonne d'action passe en tête de l'élément**, à droite de la cellule d'identité, sur la même ligne : l'action reste à portée sans parcourir l'élément ;
   - les autres cellules suivent, dans l'ordre des colonnes, à la ligne si elles ne tiennent pas, séparées de `space-8` à l'horizontale et de `space-4` à la verticale ;
@@ -145,6 +145,7 @@ Les filets `line` et `line-strong` sont décoratifs : ils séparent les lignes, 
 | `space-8` | 8 px | le retrait vertical d'une cellule, l'écart entre l'Écusson et le nom |
 | `space-12` | 12 px | le retrait horizontal d'une cellule et d'un élément en liste |
 | `radius-card` | 8 px | le cadre |
+| `control-height-compact` | 32 px | la hauteur des contrôles d'une ligne |
 | `target-pointer` | 24 px | la cible du bouton de tri, du Lien et de la Case |
 | `focus` | `#15191e` | l'anneau de focus |
 | `focus-backing` | `#ffffff` | le contre-anneau de focus |
