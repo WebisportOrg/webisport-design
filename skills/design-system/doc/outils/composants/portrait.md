@@ -55,7 +55,7 @@ Une seule variante, la taille. La couleur ne varie pas : ni couleur par personne
 
 (à arbitrer : quatre tailles, relevées dans le prototype de Webigestion (24 px) et dans `AvatarImage` (64 px), sans jeton de taille propre ; 64 px n'est pas un cran de l'échelle et demanderait un jeton s'il reste.)
 
-Les initiales sont en Fjalla One (`font-display`), à interlettrage nul, à la taille du rôle donné par le tableau (à arbitrer : Fjalla One comme les initiales d'un Club dans la Fondation Écusson, mais à un rôle de l'échelle des Outils plutôt qu'aux 40 % du côté que cette Fondation fixe, qui donneraient 9,6 px ou 25,6 px, hors de l'échelle).
+Les initiales sont en Fjalla One (`font-display`), à interlettrage nul, à la taille du rôle donné par le tableau ; les initiales d'un Club prennent le même rôle à côté égal (Fondation [Écusson](../../socle/fondations/ecusson.md)).
 
 ## États
 

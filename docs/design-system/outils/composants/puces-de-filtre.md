@@ -57,7 +57,7 @@ Une valeur sans ligne n'est pas désactivée : elle reste pressable et mène à 
 - **Retirable** : retirer une Puce donne le focus à la Puce suivante du groupe, ou, s'il n'y en a plus, au contrôle d'où venait la valeur.
 - **Dans l'URL** (web) : la valeur choisie est un paramètre de l'URL, comme les autres filtres de la Barre.
 - **Annonce** : le nombre de résultats est annoncé par la zone `role="status"` de la [Table](table.md) ou de la liste de l'app (`SemanticsService.announce`).
-- **Mouvement** : le passage au choisi est instantané, ou un fondu de fond de `duration-fast` ; sous le mouvement réduit, instantané. Le défilement d'un groupe de l'app ne bouge jamais seul.
+- **Mouvement** : le passage au choisi est instantané, sans fondu de fond : une transition ne porte que la position et l'opacité (`transition-properties`). Le défilement d'un groupe de l'app ne bouge jamais seul.
 
 ## Rédaction
 
@@ -137,7 +137,6 @@ Le texte d'une Puce désactivée est exempt de contraste (WCAG 1.4.3) ; il tient
 | `focus-backing` | `#ffffff` | le contre-anneau de focus |
 | `focus-width` | 2 px | l'épaisseur de l'anneau |
 | `focus-offset` | 2 px | le décalage de l'anneau |
-| `duration-fast` | 100 ms | le fondu du fond au passage au choisi |
 <!-- jetons:fin -->
 
 ## Plateformes

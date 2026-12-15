@@ -56,7 +56,7 @@ L'ombre ne bouge pas à l'appui : pas d'enfoncement simulé, pas de rebond (`bou
 - **Filtre** : un clic, Entrée ou Espace presse la Boîte et filtre la liste ; le même geste sur la Boîte pressée retire le filtre. Presser une autre Boîte de la même Bande déplace le filtre. Le Composant ne compte rien : le chiffre et le filtre vivent chez l'appelant.
 - **Toucher** : dans l'app, la cible fait au moins `target-touch` (48 dp) de haut, par le dessin ou par une zone élargie.
 - **Mise à jour** : quand un autre filtre change la liste (recherche, Référent), les chiffres se mettent à jour sans animation de comptage, et sans annonce au lecteur d'écran.
-- **Mouvement** : le passage à l'aplat est instantané ; une transition de fond, s'il y en a une, tient en `duration-fast` et disparaît sous le mouvement réduit.
+- **Mouvement** : le passage à l'aplat est instantané, sans transition de fond : une transition ne porte que la position et l'opacité (`transition-properties`).
 
 ## Rédaction
 
@@ -136,7 +136,6 @@ L'ombre `shadow-hard` est décorative et n'est pas tenue à 3:1. Le filet `line`
 | `focus-backing` | `#ffffff` | le contre-anneau |
 | `focus-width` | 2 px | l'épaisseur de l'anneau |
 | `focus-offset` | 2 px | le décalage de l'anneau |
-| `duration-fast` | 100 ms | la transition du fond, s'il y en a une |
 <!-- jetons:fin -->
 
 ## Plateformes

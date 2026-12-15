@@ -73,7 +73,7 @@ Disparaissent à la migration : les variantes `warning`, `success`, `info` et `o
 | Survol | libellé souligné (à arbitrer : aucun rôle ne fonce le chrome, et une teinte calculée serait une paire non déclarée) | fond `background`, filet `text` | libellé souligné | fond `error-tint` |
 | Appui | comme le survol | comme le survol | comme le survol | comme le survol |
 | Focus | anneau `focus` autour, contre-anneau `focus-backing` dans le décalage, au clavier seulement (`:focus-visible`), instantané | idem | idem | idem |
-| Désactivé | fond `background`, bordure tiretée de 1 px `field-border`, libellé `text-muted` ; hors de l'ordre de tabulation | idem | libellé `text-muted`, sans bordure ni fond | idem |
+| Désactivé | fond `background`, bordure tiretée de 1 px `field-border`, libellé `text-muted` ; hors de l'ordre de tabulation | idem | idem : le discret prend le fond et la bordure tiretée du désactivé, seul signe de l'état sans la couleur (Fondation Couleur) | idem |
 | Chargement | l'indicateur tourne à la place de l'icône ; libellé inchangé ; `aria-busy="true"` et `aria-disabled="true"`, clics ignorés ; le Bouton reste atteignable | idem | idem | idem |
 
 Le principal reste lisible sous tout Thème : `on-chrome` est l'encre que la règle de dérivation pose sur `chrome` (4,5:1 au moins, ADR 0004), et un Thème sans couleur foncée prend le chrome de repli. Le désactivé est exempt de contraste (WCAG 1.4.3) ; il tient quand même 4,5:1, et la bordure tiretée le distingue sans la couleur.

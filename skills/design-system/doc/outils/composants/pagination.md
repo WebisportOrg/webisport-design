@@ -49,7 +49,7 @@ La page courante se distingue par son cadre, pas par la couleur (`meaning-by-col
 ## Comportement
 
 - **Des liens** : chaque page est un lien vers l'URL de la page (`?paged=4` dans le tableau de bord, le paramètre de page de Webigestion), avec le tri et les filtres. Un retour arrière ramène à la page d'avant, et une page se partage. Avec un script, le lien recharge la Table sans recharger l'écran, et l'URL suit (`history.pushState`).
-- **Après un changement de page** : la Table est ramenée en haut si son haut est sorti de l'écran, sans défilement animé sous le mouvement réduit ; le focus va à la légende de la Table (`tabindex="-1"`), et la zone `role="status"` dit « Page 4 sur 12 ».
+- **Après un changement de page** : la Table est ramenée en haut si son haut est sorti de l'écran, sans défilement animé sous le mouvement réduit ; le focus va à la légende de la Table (`tabindex="-1"`), et la zone `role="status"` dit « Page 4 sur 12 ». C'est la seule règle du changement de page ; la [Table](table.md) et le Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md) y renvoient. Le focus ne reste pas sur le lien pressé : la page courante cesse d'être un lien, et les liens se recomposent autour d'elle, si bien que le focus se perdrait ; à la légende, la personne repart du début du nouveau contenu, comme après le rechargement d'une page sans script, et le lecteur d'écran lit la Table qu'elle vient d'ouvrir.
 - **Lignes par page** : changer le nombre ramène à la première page, et vit dans l'URL.
 - **Bornes** : une page demandée au-delà de la dernière (un filtre qui a réduit le total) ramène à la dernière.
 - **Mouvement** : aucun.

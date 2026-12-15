@@ -44,7 +44,7 @@ Largeur : 240 px dépliée (à arbitrer : le prototype fait 216 px ; 240 px tien
 
 **Le point de rupture large** est celui du Modèle Enveloppe : 1024 px de fenêtre, sous lequel 240 px de Barre latérale laisseraient moins de 784 px au contenu d'une fiche à deux colonnes ; en dessous, la Barre latérale passe en tiroir (arbitrage de Victor, #24).
 
-**La barre haute du téléphone**, au chrome, sur toute la largeur et collée en haut de l'écran : le bouton « Ouvrir la navigation » (icône `menu`, cible de 48 × 48 px, `target-touch`), l'Écusson à 24 px ou l'Emblème, et le nom du Club ou du Support en Fjalla One `font-size-title-3`, `on-chrome`. Pas de barre d'onglets en bas sur le web. Le titre de la page reste dans l'[En-tête de page](en-tete-de-page.md).
+**La barre haute du téléphone**, au chrome, sur toute la largeur (son comportement au défilement est celui du Modèle [Enveloppe](../modeles/enveloppe.md)) : le bouton « Ouvrir la navigation » (icône `menu`, cible de 48 × 48 px, `target-touch`), l'Écusson à 24 px ou l'Emblème, et le nom du Club ou du Support en Fjalla One `font-size-title-3`, `on-chrome`. Pas de barre d'onglets en bas sur le web. Le titre de la page reste dans l'[En-tête de page](en-tete-de-page.md).
 
 **Le tiroir** s'ouvre depuis la gauche, sur toute la hauteur, à la largeur de la Barre latérale dépliée (au plus la largeur de l'écran moins 48 px, pour laisser voir la page dessous). Il porte en tête le bouton « Fermer la navigation » (icône `close`), puis l'en-tête, la navigation et le pied. Il se pose sur le voile des Fenêtres (à arbitrer : le voile n'a pas encore de rôle, il vient avec la Fondation Élévation ; la Fiche [Fenêtre](fenetre.md) le fixe).
 

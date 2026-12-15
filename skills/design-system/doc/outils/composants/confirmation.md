@@ -24,7 +24,7 @@ La Confirmation est une [Fenêtre](fenetre.md) réduite : même voile, même con
 1. **Voile** et **conteneur** : ceux de la Fenêtre, sans bouton Fermer ni filet de pied ; largeur maximale 400 px (à arbitrer : 400 px comme la référence Katalyx ; la petite modale du tableau de bord faisait 360 px).
 2. **Question** : le titre (`h2`), en Fjalla One `font-size-title-3`, en capitales par le style, qui porte le verbe et son objet (« Supprimer ce match ? ») (à arbitrer : Titre 3 plutôt que le Titre 2 de la Fenêtre, parce qu'une question est plus longue qu'un nom de tâche et doit tenir sur deux lignes à 400 px).
 3. **Conséquence** : une ou deux phrases en DM Sans `font-size-body` (`font-size-body-dense` dans le tableau de bord), à l'encre `text`, qui disent ce qui sera perdu.
-4. **Actions** : Annuler (Bouton secondaire), puis le verbe de la question : Bouton danger pour une action destructrice, Bouton principal pour une action importante qui ne détruit rien (voir [Bouton](bouton.md)). Écart `space-8`, alignées à droite ; quand elles ne tiennent pas côte à côte, elles passent l'une sous l'autre, en pleine largeur, dans le même ordre.
+4. **Actions** : Annuler (Bouton secondaire), puis le verbe de la question et son objet : Bouton danger pour une action destructrice, Bouton principal pour une action importante qui ne détruit rien. La Confirmation reprend ces variantes du [Bouton](bouton.md) telles quelles, sans les redéfinir : le danger y reste en `error` sur `surface`, jamais en aplat. Écart `space-8`, alignées à droite ; quand elles ne tiennent pas côte à côte, elles passent l'une sous l'autre, en pleine largeur, dans le même ordre.
 
 Retraits `space-24` autour, écart `space-12` entre la question et la conséquence, `space-24` avant les actions.
 
@@ -59,7 +59,7 @@ Pendant une action en cours, Échap et Annuler ferment la Confirmation sans arr�
 ## Rédaction
 
 - **Règle** · Reflex · relecture `confirmation-question` : le titre est une question avec un verbe et son objet (« Supprimer ce match ? »), jamais « Êtes-vous sûr ? ».
-- **Règle** · Reflex · relecture `button-label` : l'action reprend le verbe de la question (« Supprimer »), jamais « Oui », « OK » ni « Confirmer ».
+- **Règle** · Reflex · relecture `button-label` : l'action reprend le verbe de la question avec son objet (« Supprimer le match »), jamais « Oui », « OK » ni « Confirmer ».
 - **Règle** · Reflex · relecture : la conséquence dit ce qui sera perdu, avec des noms et des nombres (« Les 14 convocations de ce match seront supprimées. »), puis « C'est irréversible. » quand ça l'est.
 - **Règle** · Reflex · relecture `exclamation-mark` : aucun point d'exclamation, ni dans la question ni dans la conséquence.
 - **Règle** · Floor · lint `french-typography` : une espace insécable avant le point d'interrogation de la question.
@@ -71,7 +71,7 @@ Pendant une action en cours, Échap et Annuler ferment la Confirmation sans arr�
 - **Nom** : rôle `alertdialog` (posé sur le `<dialog>`), modal, nommé par la question (`aria-labelledby`), décrit par la conséquence (`aria-describedby`). Dans l'app, `Semantics(scopesRoute: true, namesRoute: true)` nommé par la question.
 - **Focus** : initial sur Annuler ; rendu au déclencheur, ou à l'élément qui le suit (`modal-focus`).
 - **Chargement** : l'état en cours s'annonce par le Bouton (voir sa Fiche) ; l'échec par l'Avis d'erreur, en `role="alert"`.
-- **Couleur** : le Bouton danger porte un verbe (« Supprimer ») : la couleur d'erreur n'est jamais le seul signe du danger (`meaning-by-color-alone`).
+- **Couleur** : le Bouton danger porte un verbe et son objet (« Supprimer le match ») : la couleur d'erreur n'est jamais le seul signe du danger (`meaning-by-color-alone`).
 
 | Touche | Effet |
 |---|---|
@@ -84,17 +84,18 @@ Pendant une action en cours, Échap et Annuler ferment la Confirmation sans arr�
 |---|---|---|---|---|---|
 | `text` | ouverte, question et conséquence | `surface` | 4,5:1 | 17,33:1 | oui |
 | `on-chrome` | action importante, repos | `chrome` | 4,5:1 | 8,13:1 | oui |
-| `surface` | action destructrice, repos | `error` | 4,5:1 | 6,35:1 | oui |
+| `error` | action destructrice, repos et en cours | `surface` | 4,5:1 | 6,35:1 | oui |
+| `error` | action destructrice, survol et appui | `error-tint` | 4,5:1 | 5,15:1 | oui |
 | `error` | échec, icône de l'Avis | `error-tint` | 3:1 | 5,15:1 | oui |
 | `text` | échec, texte de l'Avis | `error-tint` | 4,5:1 | 14,06:1 | oui |
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
 <!-- jetons:fin -->
 
-Les paires des Boutons sont celles de leur Fiche ; la ligne du Bouton danger suppose un aplat `error` à l'encre claire, à reprendre de [Bouton](bouton.md) s'il en décide autrement. Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
+Les paires des Boutons sont celles de leur Fiche [Bouton](bouton.md), que la Confirmation reprend sans les redéfinir : le Bouton danger a le libellé et le filet `error` sur `surface` au repos et en cours (le chargement garde les couleurs du repos), sur `error-tint` au survol et à l'appui ; son focus est l'anneau commun. L'action d'une Confirmation n'est jamais désactivée : le désactivé du Bouton n'y sert pas. Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 
 ## À faire / À éviter
 
-- **À faire** · Reflex · relecture `confirmation-question` : « Retirer Léa Martin du groupe U13 ? », avec « Retirer » sur le bouton.
+- **À faire** · Reflex · relecture `confirmation-question` : « Retirer Léa Martin du groupe U13 ? », avec « Retirer Léa Martin » sur le bouton.
 - **À éviter** · Reflex · relecture `button-label` : « Êtes-vous sûr ? », suivi de « Annuler » et « Confirmer ».
 - **À faire** · Reflex · relecture : le Bouton danger pour une action qui détruit, le Bouton principal pour une action qui ne détruit rien.
 - **À éviter** · Reflex · relecture : une Confirmation devant une action qu'on peut défaire ; l'Annonce propose de l'annuler.
@@ -107,13 +108,13 @@ Les paires des Boutons sont celles de leur Fiche ; la ligne du Bouton danger sup
 <!-- jetons:debut confirmation-jetons -->
 | Jeton | Valeur | Emploi |
 |---|---|---|
-| `surface` | `#fcfdfe` | le fond ; l'encre du Bouton danger |
+| `surface` | `#fcfdfe` | le fond ; le fond du Bouton danger au repos |
 | `line` | `#dde2e7` | le filet du conteneur |
 | `text` | `#15191e` | la question, la conséquence ; la base du voile (à arbitrer, voir Fenêtre) |
 | `chrome` | `#004aad` | l'action importante (Bouton principal) |
 | `on-chrome` | `#ffffff` | l'encre de l'action importante |
-| `error` | `#ad2762` | l'action destructrice (Bouton danger) |
-| `error-tint` | `#f2e1ea` | le fond de l'Avis d'échec |
+| `error` | `#ad2762` | le libellé et le filet de l'action destructrice (Bouton danger) |
+| `error-tint` | `#f2e1ea` | le fond de l'Avis d'échec ; le fond du Bouton danger au survol et à l'appui |
 | `font-display` | `"Fjalla One", sans-serif` | la question |
 | `font-size-title-3` | 17 px | la question |
 | `line-height-title-3` | 22 px | la question |
