@@ -1,5 +1,6 @@
 # formal-address (Floor) : les Supports vouvoient, notifications push comprises (ADR 0009 ; récit 59).
-# Seul l’Assistant tutoie, par la Levée écrite dans sa Fiche.
+# Seul l’Assistant tutoie, par la Levée écrite dans sa Fiche. « ton » après un déterminant est le nom
+# (« le ton du message »), pas le possessif (#27).
 id: formal-address/dart
 language: dart
 severity: error
@@ -7,7 +8,15 @@ message: 'formal-address : tutoiement ; les Supports vouvoient (« Vous êtes co
 rule:
   kind: string_literal
   all:
-    - regex: '(?i)\b(?:tu|toi|ton|ta|tes|te)\b|\bt[''’]\p{L}'
+    - any:
+        - regex: '(?i)\b(?:tu|toi|ta|tes|te)\b|\bt[''’]\p{L}'
+        # « ton » possessif, mais pas le nom après un déterminant (« le ton du message ») ; une
+        # phrase qui emploie les deux reste signalée.
+        - all:
+            - regex: '(?i)\bton\b'
+            - not:
+                regex: '(?i)\b(?:le|un|du|au|ce|quel|même)\s+ton\b'
+        - regex: '(?i)\b(?:le|un|du|au|ce|quel|même)\s+ton\b[\s\S]*\bton\b|\bton\b[\s\S]*\b(?:le|un|du|au|ce|quel|même)\s+ton\b'
     - regex: '\p{L}\s+\p{L}'
 ---
 id: formal-address/php
@@ -17,7 +26,15 @@ message: 'formal-address : tutoiement ; les Supports vouvoient (« Vous êtes co
 rule:
   kind: string_content
   all:
-    - regex: '(?i)\b(?:tu|toi|ton|ta|tes|te)\b|\bt[''’]\p{L}'
+    - any:
+        - regex: '(?i)\b(?:tu|toi|ta|tes|te)\b|\bt[''’]\p{L}'
+        # « ton » possessif, mais pas le nom après un déterminant (« le ton du message ») ; une
+        # phrase qui emploie les deux reste signalée.
+        - all:
+            - regex: '(?i)\bton\b'
+            - not:
+                regex: '(?i)\b(?:le|un|du|au|ce|quel|même)\s+ton\b'
+        - regex: '(?i)\b(?:le|un|du|au|ce|quel|même)\s+ton\b[\s\S]*\bton\b|\bton\b[\s\S]*\b(?:le|un|du|au|ce|quel|même)\s+ton\b'
     - regex: '\p{L}\s+\p{L}'
 ---
 id: formal-address/tsx
@@ -29,5 +46,13 @@ rule:
     - kind: string_fragment
     - kind: jsx_text
   all:
-    - regex: '(?i)\b(?:tu|toi|ton|ta|tes|te)\b|\bt[''’]\p{L}'
+    - any:
+        - regex: '(?i)\b(?:tu|toi|ta|tes|te)\b|\bt[''’]\p{L}'
+        # « ton » possessif, mais pas le nom après un déterminant (« le ton du message ») ; une
+        # phrase qui emploie les deux reste signalée.
+        - all:
+            - regex: '(?i)\bton\b'
+            - not:
+                regex: '(?i)\b(?:le|un|du|au|ce|quel|même)\s+ton\b'
+        - regex: '(?i)\b(?:le|un|du|au|ce|quel|même)\s+ton\b[\s\S]*\bton\b|\bton\b[\s\S]*\b(?:le|un|du|au|ce|quel|même)\s+ton\b'
     - regex: '\p{L}\s+\p{L}'

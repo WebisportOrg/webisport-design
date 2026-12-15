@@ -53,6 +53,16 @@ describe('vocabulaire : la liste tirée de CONTEXT.md', () => {
     expect(list.terms.find((t) => t.avoid === 'tableau')?.except).toEqual(['tableau de bord'])
   })
 
+  it('ne signale pas le site web d’un Club, qui n’est pas un Plateau (#27)', () => {
+    const site = extractAvoid('### Plateau (Plateau)\n\nUn rassemblement.\n_Avoid_: site\n', 'abc')
+    expect(site.terms[0]?.except).toEqual([
+      'Site public',
+      'site web',
+      'site internet',
+      'site du Club',
+    ])
+  })
+
   it('porte sa provenance : dépôt, commit et empreinte du fichier lu', () => {
     expect(list.source).toEqual({
       repository: 'WebisportOrg/webisport-context',

@@ -3,7 +3,7 @@
   "source": {
     "repository": "WebisportOrg/webisport-context",
     "path": "CONTEXT.md",
-    "commit": "2fde4b746a57c1636afa00223989e3c790d33343",
+    "commit": "bdeaa336dbd8540bcb38ba8a2f8d73c519be9e0f",
     "sha256": "ae70ed69a8a259fbb2e2af982add665bbb8b0cc686a4be1896d31746e54b5ea0"
   },
   "terms": [
@@ -206,7 +206,10 @@
       "except": [
         "Site public du club",
         "Rédacteur du site public",
-        "Site public"
+        "Site public",
+        "site web",
+        "site internet",
+        "site du Club"
       ]
     },
     {

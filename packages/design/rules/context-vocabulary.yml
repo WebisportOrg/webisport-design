@@ -1,4 +1,4 @@
-# Généré par `pnpm design:tokens` depuis vocabulaire/avoid.json (WebisportOrg/webisport-context@2fde4b7:CONTEXT.md) : ne pas modifier à la main.
+# Généré par `pnpm design:tokens` depuis vocabulaire/avoid.json (WebisportOrg/webisport-context@bdeaa33:CONTEXT.md) : ne pas modifier à la main.
 # context-vocabulary (Reflex) : un terme « _Avoid_ » de CONTEXT.md est signalé (ADR 0009 ; récit 60).
 id: context-vocabulary/tuteur/dart
 language: dart
@@ -654,7 +654,7 @@ rule:
   kind: string_literal
   all:
     - regex: '(?i)\bsite\b'
-    - not: { regex: '(?i)\b(?:Site\s+public\s+du\s+club|Rédacteur\s+du\s+site\s+public|Site\s+public)\b' }
+    - not: { regex: '(?i)\b(?:Site\s+public\s+du\s+club|Rédacteur\s+du\s+site\s+public|Site\s+public|site\s+web|site\s+internet|site\s+du\s+Club)\b' }
     - regex: '\p{L}\s+\p{L}'
 ---
 id: context-vocabulary/site/php
@@ -665,7 +665,7 @@ rule:
   kind: string_content
   all:
     - regex: '(?i)\bsite\b'
-    - not: { regex: '(?i)\b(?:Site\s+public\s+du\s+club|Rédacteur\s+du\s+site\s+public|Site\s+public)\b' }
+    - not: { regex: '(?i)\b(?:Site\s+public\s+du\s+club|Rédacteur\s+du\s+site\s+public|Site\s+public|site\s+web|site\s+internet|site\s+du\s+Club)\b' }
     - regex: '\p{L}\s+\p{L}'
 ---
 id: context-vocabulary/site/tsx
@@ -678,7 +678,7 @@ rule:
     - kind: jsx_text
   all:
     - regex: '(?i)\bsite\b'
-    - not: { regex: '(?i)\b(?:Site\s+public\s+du\s+club|Rédacteur\s+du\s+site\s+public|Site\s+public)\b' }
+    - not: { regex: '(?i)\b(?:Site\s+public\s+du\s+club|Rédacteur\s+du\s+site\s+public|Site\s+public|site\s+web|site\s+internet|site\s+du\s+Club)\b' }
     - regex: '\p{L}\s+\p{L}'
 ---
 id: context-vocabulary/poule/dart

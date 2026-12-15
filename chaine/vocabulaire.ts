@@ -20,7 +20,14 @@ export const CONTEXT_REPOSITORY = 'WebisportOrg/webisport-context'
 export const CONTEXT_PATH = 'CONTEXT.md'
 
 /** Des expressions du design system que le vocabulaire partagé ne nomme pas en titre. */
-const DESIGN_SYSTEM_PHRASES = ['tableau de bord', 'Site public']
+const DESIGN_SYSTEM_PHRASES = [
+  'tableau de bord',
+  'Site public',
+  // Le site web d'un Club, qui n'est pas un Plateau (#27).
+  'site web',
+  'site internet',
+  'site du Club',
+]
 
 export interface AvoidTerm {
   /** Le terme à éviter, tel qu'écrit dans CONTEXT.md. */
