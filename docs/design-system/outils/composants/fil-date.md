@@ -1,6 +1,6 @@
 ---
 nom: Fil daté
-statut: Brouillon
+statut: Spécifiée
 identifiant: [Timeline]
 plateformes: [php, react]
 theme: []
@@ -22,14 +22,14 @@ Le Fil daté raconte ce qui s'est passé autour d'une fiche, du plus récent au 
 ## Anatomie
 
 1. **Fil** : une suite de groupes par jour, sans cadre propre.
-2. **Jour** : un titre de groupe en Fjalla One, `font-size-label` et `line-height-label`, capitales par le style, interlettrage nul, `text-muted` : « Aujourd'hui », « Hier », puis « Jeudi 11 décembre », avec l'année hors de l'année en cours (à arbitrer : Fjalla One en capitales, comme un en-tête de table, plutôt qu'un Titre de section à trait oblique, trop appuyé pour un titre qui revient à chaque jour). Écart `space-24` au-dessus d'un jour, sauf le premier ; `space-8` au-dessous.
+2. **Jour** : un titre de groupe en Fjalla One, `font-size-label` et `line-height-label`, capitales par le style, interlettrage nul, `text-muted` : « Aujourd'hui », « Hier », puis « Jeudi 11 décembre », avec l'année hors de l'année en cours (arbitrage de Victor, #24 ; Fjalla One en capitales, comme un en-tête de table : un Titre de section à trait oblique serait trop appuyé pour un titre qui revient à chaque jour). Écart `space-24` au-dessus d'un jour, sauf le premier ; `space-8` au-dessous.
 3. **Élément** : une rangée faite de deux colonnes :
    - la **gouttière**, de 24 px : l'icône du genre (Material Symbols Rounded, contour, 20 px, `text-muted`), et sous elle un trait vertical de 2 px `line` qui la relie à l'icône suivante du même jour ;
    - le **contenu**, à `space-12` de la gouttière.
 
-   (à arbitrer : la gouttière à trait vertical vient de la capture M5 et du journal du Musée ; la capture A2 sépare les Échanges par des filets, sans gouttière. La gouttière montre le genre d'un coup d'œil quand les genres se mêlent, ce que les filets ne font pas.)
+   La gouttière à trait vertical vient de la capture M5 et du journal du Musée : elle montre le genre d'un coup d'œil quand les genres se mêlent, ce que des filets entre les éléments ne font pas.
 4. **En-tête de l'élément** : le genre en `font-weight-semibold` et `text` (« Appel », « E-mail », « Préparation », « Note »), suivi de son objet en `font-weight-regular` (« avec Nadia Ferrand ») ; DM Sans `font-size-body-dense`.
-5. **Auteur et heure** : le [Portrait](portrait.md) de l'auteur en 24 px (à arbitrer : la plus petite taille du Portrait, celle de la capture A2), son nom, puis l'heure (« 14 h 30 »), en `text-muted`, `font-size-body-dense`. Un élément produit pour un Équipier par un Agent porte le Portrait de cet Équipier et dit « Agent de Farid ». Un élément sans auteur humain (un changement fait par le système) n'a pas de Portrait : son nom est celui du Support (« Webigestion »).
+5. **Auteur et heure** : le [Portrait](portrait.md) de l'auteur en 24 px (la plus petite taille du Portrait, celle de la capture A2), son nom, puis l'heure (« 14 h 30 »), en `text-muted`, `font-size-body-dense`. Un élément produit pour un Équipier par un Agent porte le Portrait de cet Équipier et dit « Agent de Farid ». Un élément sans auteur humain (un changement fait par le système) n'a pas de Portrait : son nom est celui du Support (« Webigestion »).
 6. **Corps** (facultatif) : le résumé de l'élément, DM Sans `font-size-body-dense`, `text`, en entier. Il peut porter un [Statut](statut.md) (« À relire »), une [Étiquette](etiquette.md), un [Lien](lien.md) vers ce que l'élément concerne.
 7. **Actions** (facultatif) : un [Menu](menu.md) d'actions de l'élément (« Modifier la note », « Supprimer la note »), aligné à droite de l'en-tête, comme `member-notes-item-actions`.
 8. **Suite** : en bas du Fil, un [Bouton](bouton.md) discret « Afficher les éléments plus anciens » quand il en reste à charger.
@@ -58,7 +58,7 @@ Le Fil n'a pas d'état interactif propre ; ses éléments n'en ont que par leurs
 
 - **Ordre** : du plus récent au plus ancien, par la date de l'élément (la date d'un Échange, pas celle de sa saisie). Deux éléments du même instant gardent l'ordre de leur saisie.
 - **Regroupement** : par jour civil, dans le fuseau de la personne qui lit ; un jour sans élément n'a pas de titre.
-- **Suite** : le Fil charge ses éléments par pages de 30 (à arbitrer : la taille de page du journal du Musée) ; « Afficher les éléments plus anciens » ajoute la page suivante sous la dernière, et porte le focus sur le premier élément ajouté. Pas de défilement infini : la fin du Fil doit rester atteignable, au clavier comme au pied de la page.
+- **Suite** : le Fil charge ses éléments par pages de 30, la taille de page du journal du Musée ; « Afficher les éléments plus anciens » ajoute la page suivante sous la dernière, et porte le focus sur le premier élément ajouté. Pas de défilement infini : la fin du Fil doit rester atteignable, au clavier comme au pied de la page.
 - **Ajout** : l'élément ajouté par la personne paraît en tête de son jour ; une [Annonce](annonce.md) confirme l'enregistrement après la réponse du serveur.
 - **Mouvement** : aucun. Le Fil ne s'anime ni à l'arrivée, ni à l'ajout, ni à la suite.
 

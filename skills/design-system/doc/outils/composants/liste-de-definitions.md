@@ -1,6 +1,6 @@
 ---
 nom: Liste de définitions
-statut: Brouillon
+statut: Spécifiée
 identifiant: [DefinitionList]
 plateformes: [flutter, php, react]
 theme: []
@@ -29,15 +29,15 @@ Le corps suit le Support : `font-size-body-dense` et `line-height-body-dense` (1
 
 ## Variantes
 
-- **En ligne** (défaut) : le terme à gauche, la valeur à droite. La colonne des termes prend la largeur du plus long terme, au plus 40 % de la Liste ; au-delà, le terme passe à la ligne (à arbitrer : 40 % tient « Nom d'usage » et « Licenciés » dans une Carte de 280 px comme dans la capture A2, sans écraser les valeurs).
+- **En ligne** (défaut) : le terme à gauche, la valeur à droite. La colonne des termes prend la largeur du plus long terme, au plus 40 % de la Liste ; au-delà, le terme passe à la ligne (arbitrage de Victor, #24 ; 40 % tient « Nom d'usage » et « Licenciés » dans une Carte de 280 px comme dans la capture A2, sans écraser les valeurs).
 - **Empilée** : le terme au-dessus de sa valeur, avec un écart `space-4`. Elle s'applique d'elle-même quand la Liste dispose de moins de 480 px, par une requête de conteneur, pas d'écran, comme l'Avis : c'est le seuil de ce qui seulement s'empile (arbitrage de Victor, #24). Dans l'app, sur un téléphone, la Liste est en ligne tant qu'elle tient, empilée sous 320 dp.
-- **Code** : une valeur qui est un code ou un numéro à lire caractère par caractère (identifiant d'un Club, numéro d'affiliation) passe en Fjalla One avec `tnum`, comme dans la capture A2 (à arbitrer : ces codes ne s'alignent pas d'une ligne à l'autre, et la règle `aligned-figures` ne les exige pas ; Fjalla One les distingue du texte et rend les chiffres tabulaires). Pas de capitales forcées : le code s'écrit tel qu'il est.
+- **Code** : une valeur qui est un code ou un numéro à lire caractère par caractère (identifiant d'un Club, numéro d'affiliation) passe en Fjalla One avec `tnum`, comme dans la capture A2 (arbitrage de Victor, #24 ; ces codes ne s'alignent pas d'une ligne à l'autre, et la règle `aligned-figures` ne les exige pas ; Fjalla One les distingue du texte et rend les chiffres tabulaires). Pas de capitales forcées : le code s'écrit tel qu'il est.
 
 ## États
 
 La Liste n'a pas d'état interactif. Ses valeurs gardent le leur : un Lien a son survol et son focus, un Statut son ton.
 
-- **Valeur absente** : un tiret cadratin « — » en `text-muted`, lu « Non renseigné » par les technologies d'assistance (à arbitrer : le tiret garde la colonne lisible d'un coup d'œil ; seul, un lecteur d'écran le lit « tiret » ou le tait). Jamais une case vide, ni « N/A ».
+- **Valeur absente** : un tiret cadratin « — » en `text-muted`, lu « Non renseigné » par les technologies d'assistance (arbitrage de Victor, #24 ; le tiret garde la colonne lisible d'un coup d'œil ; seul, un lecteur d'écran le lit « tiret » ou le tait). Jamais une case vide, ni « N/A ».
 - **Chargement** : la Liste prend un [Squelette](squelette.md) par valeur, les termes restent affichés.
 
 ## Comportement

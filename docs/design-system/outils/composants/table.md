@@ -1,6 +1,6 @@
 ---
 nom: Table
-statut: Brouillon
+statut: Spécifiée
 identifiant: [Table]
 plateformes: [php, react]
 theme: [dérivé]
@@ -25,7 +25,7 @@ La Table montre une liste de fiches à comparer en colonnes : les Clubs suivis d
 2. **Légende** : le nom de la Table (`<caption>`), visible, ou seulement lu quand l'[En-tête de page](en-tete-de-page.md) le dit déjà (« Clubs »).
 3. **En-tête** : une ligne de cellules d'en-tête en Fjalla One (`font-display`), `font-size-label` et `line-height-label`, en capitales par le style, `text-muted` ; un filet `line-strong` dessous. Un en-tête triable porte un bouton de tri (voir Comportement).
 4. **Ligne** : un filet `line` sous chaque ligne, aucun fond alterné ; sa hauteur suit son contenu, jamais fixée.
-5. **Cellule** : DM Sans (`font-text`), `font-size-table` et `line-height-table`, `text` ; retrait de `space-8` en haut et en bas, `space-12` à gauche et à droite (à arbitrer : la densité du prototype de Webigestion, où une ligne à deux lignes de texte fait environ 52 px ; une ligne qui porte un contrôle compact, `control-height-compact` (32 px), en fait 48).
+5. **Cellule** : DM Sans (`font-text`), `font-size-table` et `line-height-table`, `text` ; retrait de `space-8` en haut et en bas, `space-12` à gauche et à droite (la densité du prototype de Webigestion, où une ligne à deux lignes de texte fait environ 52 px ; une ligne qui porte un contrôle compact, `control-height-compact` (32 px), en fait 48).
 6. **Cellule d'identité** : la première colonne. Le nom de la fiche en [Lien](lien.md) (`colored-text`, `font-weight-semibold`), et dessous, au besoin, une ligne secondaire en `text-muted` (la commune d'un Club). Pour un Club sur un écran Webisport, son Écusson ou ses initiales à gauche, à la taille de liste de la Fondation [Écusson](../../socle/fondations/ecusson.md) (24 px), décoratifs à côté du nom.
 7. **Cellule de chiffres** : alignée à droite, en Fjalla One (`font-display`) avec `tnum`, `font-size-table` (`aligned-figures`).
 8. **Colonne d'action** : la dernière colonne, sans libellé visible (son en-tête est seulement lu : « Actions »). Elle porte le [Menu](menu.md) d'actions de la ligne, ou un seul [Bouton](bouton.md) discret quand la ligne n'a qu'une action ; les contrôles d'une ligne sont compacts, à `control-height-compact` (32 px).
@@ -65,7 +65,7 @@ Le tri ne se dit pas par la couleur seule : l'icône change de forme, et `aria-s
 
 - **Tri** : le bouton d'un en-tête triable trie dans l'ordre croissant (dates de la plus proche à la plus lointaine, noms de A à Z) ; pressé de nouveau, il inverse l'ordre. Trier une autre colonne repart dans l'ordre croissant. Une seule colonne est triée à la fois, et une Table triable l'est toujours par une colonne (l'échéance, dans le suivi des Clubs). Le tri ramène à la première page et vit dans l'URL, avec la page et les filtres (`orderby`, `order`).
 - **Annonce** : après un tri ou un filtre, une zone `role="status"` hors de la Table dit le résultat (« 146 Clubs, triés par échéance ») ; le focus reste sur le bouton pressé. Après un changement de page, le focus et l'annonce suivent la règle de la [Pagination](pagination.md).
-- **Ligne** : la ligne n'est pas une cible. On ouvre la fiche par le Lien du nom, la seule entrée de la ligne dans l'ordre de tabulation avec la colonne d'action et la Case (à arbitrer : pas de ligne cliquable entière, parce que le nom est un Lien et qu'une ligne cliquable imbrique des éléments interactifs).
+- **Ligne** : la ligne n'est pas une cible. On ouvre la fiche par le Lien du nom, la seule entrée de la ligne dans l'ordre de tabulation avec la colonne d'action et la Case (arbitrage de Victor, #24 ; le nom est un Lien, et une ligne cliquable entière imbriquerait des éléments interactifs).
 - **Défilement** : un cadre qui défile à l'horizontale est focalisable (`tabindex="0"`), nommé par la légende, pour que le clavier le fasse défiler.
 - **Passage en liste** : une requête de conteneur (`@container`) change la mise en page ; le contenu, son ordre dans le code et son ordre de tabulation ne changent pas. La colonne d'action, dernière dans le code et première à l'œil en liste, reste juste après la cellule d'identité dans l'ordre de tabulation, parce qu'aucune cellule entre les deux ne porte d'élément interactif ; si l'une en porte, la colonne d'action se place dans le code juste après la cellule d'identité.
 - **Mouvement** : aucun. Le tri et le chargement remplacent les lignes sans transition (`fade-in-on-entry`).
@@ -87,7 +87,7 @@ Le tri ne se dit pas par la couleur seule : l'icône change de forme, et `aria-s
 
 - **Structure** : une vraie `<table>`, nommée par sa `<caption>`, à en-têtes `<th scope="col">`. La cellule d'identité est l'en-tête de sa ligne (`<th scope="row">`), pour que le lecteur d'écran annonce le Club avec chaque valeur.
 - **Tri** : un `<button type="button">` dans le `<th>`, nommé par le libellé de la colonne ; la colonne triée porte `aria-sort="ascending"` ou `"descending"`, les autres rien. Les icônes de tri sont décoratives (`aria-hidden="true"`).
-- **En liste** : changer le `display` d'une table retire sa sémantique dans certains navigateurs. La Table en liste rend donc ses rôles explicites (`role="table"`, `rowgroup`, `row`, `columnheader`, `rowheader`, `cell`), et ses en-têtes restent lus, masqués à l'œil par un `clip-path` et non par `display: none` (à arbitrer : la même `<table>` mise en liste par le style, plutôt qu'une seconde structure en `<ul>` rendue à part, qui dédoublerait le contenu).
+- **En liste** : changer le `display` d'une table retire sa sémantique dans certains navigateurs. La Table en liste rend donc ses rôles explicites (`role="table"`, `rowgroup`, `row`, `columnheader`, `rowheader`, `cell`), et ses en-têtes restent lus, masqués à l'œil par un `clip-path` et non par `display: none` (arbitrage de Victor, #24 ; la même `<table>` est mise en liste par le style, et aucune seconde structure rendue à part ne dédouble le contenu).
 - **Colonne d'action** : son en-tête est lu « Actions » ; le bouton du Menu a pour nom un verbe et son objet, la ligne (« Ouvrir les actions de FC Exemple »), car un bouton fait d'une seule icône a un nom qui dit l'action (`icon-button-without-name`).
 - **Chargement** : `aria-busy="true"` sur la Table, et la zone `role="status"` dit la fin du chargement.
 - **Cibles** : le bouton de tri, le Lien du nom et la Case font au moins `target-pointer` (24 × 24 px), par leur dessin ou une zone élargie.

@@ -1,6 +1,6 @@
 ---
 nom: Titre de section
-statut: Brouillon
+statut: Spécifiée
 identifiant: [SectionTitle]
 plateformes: [flutter, php, react]
 theme: [accent]
@@ -32,7 +32,7 @@ Le Titre de section nomme une partie d'un écran (« En retard », « Cette sema
 | D'écran (défaut) | dans le contenu d'un écran, entre des Cartes ou des listes | `font-size-title-2`, `line-height-title-2` | `space-32` au-dessus, `space-12` dessous ; aucune marge au-dessus en tête du contenu |
 | De Carte | en tête d'une Carte | `font-size-title-3`, `line-height-title-3` | `space-12` dessous |
 
-(à arbitrer : 22 px dans un écran et 17 px dans une Carte, les Titres 2 et 3 de la Fondation Typographie ; le prototype les fait égaux, autour de 20 px, hors de l'échelle.)
+Le titre fait 22 px dans un écran et 17 px dans une Carte, les Titres 2 et 3 de la Fondation Typographie.
 
 Le niveau du titre ne dépend pas de la variante : l'appelant le donne (`h2` sous l'En-tête de page, `h3` dans une Carte d'une section), sans sauter de niveau.
 
@@ -60,7 +60,7 @@ Le Titre de section n'est pas interactif : il n'a qu'un état, le repos, mesuré
 
 - Un vrai titre : `h2` ou `h3` sur le web, `Semantics(header: true)` dans Flutter.
 - Le trait oblique est décoratif : `aria-hidden="true"` (ou un pseudo-élément sans texte) sur le web, `ExcludeSemantics` dans Flutter (règle `decorative-not-hidden`). Il n'est jamais un caractère tapé dans le titre (« / », « — »).
-- Le trait étant décoratif, il n'a pas de seuil de contraste (WCAG 1.4.11). Sous un Thème dont l'accent est pâle (« Jaune et ciel », « Deux couleurs claires »), il se voit à peine sur `surface` ; le titre porte seul le sens (à arbitrer : garder l'accent sous tout Thème, fidèle au Club et à la Signature, ou passer le trait au `chrome` quand l'accent ne tient pas 3:1 sur le fond ; proposition : garder l'accent, la règle de dérivation n'ayant qu'une source).
+- Le trait étant décoratif, il n'a pas de seuil de contraste (WCAG 1.4.11). Sous un Thème dont l'accent est pâle (« Jaune et ciel », « Deux couleurs claires »), il se voit à peine sur `surface` ; le titre porte seul le sens. Le trait garde l'accent sous tout Thème, fidèle au Club et à la Signature, la règle de dérivation n'ayant qu'une source (arbitrage de Victor, #24).
 - Les capitales viennent du style : un lecteur d'écran lit le texte d'origine.
 
 <!-- jetons:debut titre-de-section-contrastes -->
@@ -107,4 +107,4 @@ La géométrie du trait n'a pas de rôle de Gamme : elle se lit dans les primiti
 | React | `SectionTitle` | un `<h2>` ou `<h3>` (prop de niveau) et le trait en `<span aria-hidden="true">` ; aucune primitive de Base UI (ADR 0013) | Webigestion |
 | PHP | `.ws-section-title` | le même HTML, le trait en pseudo-élément, à la place des filets verticaux du tableau de bord | `plugin-webisport` |
 
-(à arbitrer : la géométrie du trait n'est exportée qu'en Dart ; le web n'a pas de variable `--ws-*` pour sa largeur, sa hauteur et son inclinaison, et devrait les écrire en dur, ce que `hardcoded-spacing` refuse. Proposition : ajouter ces trois primitifs aux sorties CSS des Outils.)
+La géométrie du trait n'est exportée aujourd'hui qu'en Dart. Sa largeur, sa hauteur et son inclinaison deviennent trois primitifs des sorties CSS des Outils, en variables `--ws-*`, que le web écrirait sinon en dur, ce que `hardcoded-spacing` refuse : ils entrent dans la source (`tokens/`) au code du premier Support web qui pose le trait (arbitrage de Victor, #24).

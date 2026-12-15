@@ -1,6 +1,6 @@
 ---
 nom: Squelette
-statut: Brouillon
+statut: Spécifiée
 identifiant: [Skeleton]
 plateformes: [flutter, php, react]
 theme: []
@@ -14,7 +14,7 @@ resume: La place immobile d'un contenu qui charge, à sa forme, masquée au lect
 Le Squelette tient la place d'un contenu qui charge, à sa forme et à sa taille, pour que l'écran ne saute pas à son arrivée. Il remplace les shimmers du code partagé et de la boutique (`LineShimmer`, `SquareShimmer`, `RoundShimmer`, `GridShimmer`, `ConversationShimmer`), `loadingHtml` et `.webisport-loading-placeholder` du tableau de bord.
 
 - Il se pose à la place des lignes d'une Table, des éléments d'une liste, d'une Liste de définitions, d'une Boîte de chiffres, d'un Portrait.
-- Un chargement court n'en a pas besoin : rien ne s'affiche pendant les 500 premières millisecondes (à arbitrer : 500 ms comme la référence Katalyx ; un Squelette qui clignote le temps d'une réponse rapide gêne plus qu'il n'aide).
+- Un chargement court n'en a pas besoin : rien ne s'affiche pendant les 500 premières millisecondes (500 ms, comme la référence Katalyx : un Squelette qui clignote le temps d'une réponse rapide gêne plus qu'il n'aide).
 - Une action en cours sur un bouton prend l'état chargement du [Bouton](bouton.md), jamais un Squelette.
 - Après le chargement viennent le contenu, ou l'[État vide](etat-vide.md) s'il n'y a rien, ou son cas « chargement échoué ».
 
@@ -28,7 +28,7 @@ Un bloc plein, sans texte ni icône, de la forme de ce qu'il remplace :
 | bloc | de la taille de l'élément ; rayon de l'élément (`radius-control` pour un contrôle ou une Boîte de chiffres, `radius-card` pour une Carte) | une image, une Boîte de chiffres, une Carte |
 | rond | de la taille du Portrait ; rayon `radius-full` | un Portrait |
 
-Le bloc prend la couleur `line`, sur `surface` comme sur `background` (à arbitrer : `line`, le filet décoratif, assez visible sans être lu comme un contrôle ; aucun rôle de la Gamme n'est fait pour un remplissage).
+Le bloc prend la couleur `line`, sur `surface` comme sur `background` (arbitrage de Victor, #24 ; `line`, le filet décoratif, est assez visible sans être lu comme un contrôle, et aucun rôle de la Gamme n'est fait pour un remplissage).
 
 ## Variantes
 
@@ -80,7 +80,7 @@ Ces deux paires ne tiennent pas 3:1, et n'ont pas à le faire : le Squelette est
 <!-- jetons:debut squelette-jetons -->
 | Jeton | Valeur | Emploi |
 |---|---|---|
-| `line` | `#dde2e7` | le bloc (à arbitrer) |
+| `line` | `#dde2e7` | le bloc |
 | `radius-control` | 4 px | la ligne, le bloc d'un contrôle |
 | `radius-card` | 8 px | le bloc d'une Carte |
 | `radius-full` | 9999 px | le rond d'un Portrait |

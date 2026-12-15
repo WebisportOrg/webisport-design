@@ -1,6 +1,6 @@
 ---
 nom: Écran d'accès
-statut: Brouillon
+statut: Spécifiée
 theme: [chrome]
 resume: L'écran qui précède un Outil (connexion, code reçu par e-mail, accès refusé), une seule tâche sur un contenu clair posé sur le chrome, hors de l'Enveloppe.
 ---
@@ -40,7 +40,7 @@ Un Modèle n'a jamais de code dans un paquet (ADR 0012) : il s'assemble dans le 
 ## Disposition
 
 - **Téléphone, et l'app** : le chrome occupe le haut de l'écran, avec le bouton de retour à gauche quand l'écran en a un (un Bouton d'icône seule nommé par sa destination) et le petit groupe de bandes à droite. Le contenu clair monte du bas jusque sous le chrome, sur toute la largeur, avec son coin haut droit en `radius-corner` et ses autres coins droits, comme dans l'Enveloppe de l'app (Signature 3). L'Écusson ou l'Emblème se pose à cheval sur la limite, à gauche, à 56 px dont la moitié sur le chrome (Fondation Écusson) ; le nom du Support se lit dans le chrome.
-- **Grand écran (web)** : le chrome remplit la fenêtre. Le contenu clair se centre, en largeur de lecture (à arbitrer : 400 px au plus ; `LicenceAuthShell` limite ses formulaires à 600 px sur tablette, ce qui étire un champ d'adresse ou de code au-delà de ce qu'on lit d'un coup d'œil), l'Écusson ou l'Emblème à cheval sur son bord haut, à gauche, le nom du Support au-dessus, dans le chrome. Son coin haut droit est en `radius-corner`, ses trois autres en `radius-card` (à arbitrer : la Signature 3 arrondit « le seul coin qui touche le chrome » ; un contenu centré touche le chrome par ses quatre côtés, et des coins droits sur trois d'entre eux le feraient paraître coupé).
+- **Grand écran (web)** : le chrome remplit la fenêtre. Le contenu clair se centre, en largeur de lecture, 400 px au plus (arbitrage de Victor, #24 ; les 600 px auxquels `LicenceAuthShell` limite ses formulaires sur tablette étirent un champ d'adresse ou de code au-delà de ce qu'on lit d'un coup d'œil), l'Écusson ou l'Emblème à cheval sur son bord haut, à gauche, le nom du Support au-dessus, dans le chrome. Son coin haut droit est en `radius-corner`, ses trois autres en `radius-card` (arbitrage de Victor, #24 ; la Signature 3 arrondit « le seul coin qui touche le chrome » ; un contenu centré touche le chrome par ses quatre côtés, et des coins droits sur trois d'entre eux le feraient paraître coupé).
 - Dans le contenu : un retrait de `space-24` (`space-16` sur téléphone), un écart de `space-16` entre les Champs, de `space-24` entre le formulaire et les actions secondaires. Les actions secondaires se centrent sous le Bouton.
 - Le contenu ne défile que s'il le faut (clavier ouvert, texte agrandi) ; le Bouton principal ne se colle jamais au bas de l'écran au-dessus du clavier.
 

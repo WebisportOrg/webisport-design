@@ -1,6 +1,6 @@
 ---
 nom: Choix unique
-statut: Brouillon
+statut: Spécifiée
 identifiant: [RadioGroup]
 plateformes: [flutter, php, react]
 theme: [dérivé]
@@ -13,7 +13,7 @@ resume: Fait choisir une seule option parmi quelques-unes, toutes visibles, sous
 
 Le Choix unique fait choisir une option, une seule, parmi deux à cinq options qu'on gagne à voir ensemble : Oui ou Non, un mode de paiement, le format d'un entraînement. Il remplace `CustomRadio`, `LicenceYesNoChoice`, les `RadioListTile` bruts de l'app et les `.webisport-radio-item` du tableau de bord.
 
-- **Plus de cinq options**, ou des options longues, prennent la [Liste de choix](liste-de-choix.md) (à arbitrer : cinq, au-delà desquelles le groupe prend plus de place qu'il n'aide à comparer).
+- **Plus de cinq options**, ou des options longues, prennent la [Liste de choix](liste-de-choix.md) (arbitrage de Victor, #24 ; au-delà de cinq, le groupe prend plus de place qu'il n'aide à comparer).
 - **Plusieurs options à la fois** prennent des [Cases à cocher](case-a-cocher.md).
 - **Un oui ou non qui prend effet tout de suite** est un [Interrupteur](interrupteur.md) ; un oui ou non qui est une réponse (« Le Membre a-t-il déjà été licencié ? ») est un Choix unique Oui et Non, jamais une Case à cocher, qui ne distingue pas « non » de « pas répondu ».
 - **Des onglets** (changer de vue) sont des [Onglets](onglets.md), pas un Choix unique.

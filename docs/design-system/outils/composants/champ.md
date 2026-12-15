@@ -1,6 +1,6 @@
 ---
 nom: Champ
-statut: Brouillon
+statut: Spécifiée
 identifiant: [TextField]
 plateformes: [flutter, php, react]
 theme: []
@@ -25,7 +25,7 @@ Le Champ recueille une saisie : un nom, un numéro, une adresse e-mail, un messa
 3. **Icône de tête** (recherche, date) : une icône Material Symbols Rounded de 20 px, `text-muted`, décorative.
 4. **Bouton d'icône de queue** (facultatif) : « Effacer la recherche », « Afficher le mot de passe », « Choisir la date au calendrier » (app), un Bouton d'icône compact, nommé.
 5. **Aide** (facultative) : une phrase sous le champ, `font-size-caption`, `text-muted`, à `space-4` du champ.
-6. **Erreur** (facultative) : sous l'aide, l'icône `error` de 16 px et une phrase en `error`, `font-size-table` ; elle remplace l'aide tant qu'elle dure (à arbitrer : la garder sous l'aide plutôt qu'à sa place, comme Katalyx ; la remplacer évite deux lignes sous un champ étroit).
+6. **Erreur** (facultative) : l'icône `error` de 16 px et une phrase en `error`, `font-size-table`, à la place de l'aide tant qu'elle dure (arbitrage de Victor, #24 ; remplacer l'aide évite deux lignes sous un champ étroit).
 
 ## Variantes
 
@@ -39,7 +39,7 @@ Le type natif dit le clavier et l'aide à la saisie : `text`, `email`, `tel`, `u
 
 ### Texte long
 
-Un `<textarea>` qui grandit avec son contenu, de trois lignes au départ jusqu'à dix, puis défile (à arbitrer : trois lignes montrent qu'on peut écrire long sans prendre la place d'une Fenêtre ; dix tiennent un message à un Dirigeant dans un écran de portable). Il n'a pas de poignée de redimensionnement. Sur le web, il prend `field-sizing: content` là où le navigateur le connaît, avec une hauteur minimale et maximale ; sinon un script recalcule sa hauteur à la saisie. Entrée y passe à la ligne : il n'envoie jamais le formulaire.
+Un `<textarea>` qui grandit avec son contenu, de trois lignes au départ jusqu'à dix, puis défile (arbitrage de Victor, #24 ; trois lignes montrent qu'on peut écrire long sans prendre la place d'une Fenêtre ; dix tiennent un message à un Dirigeant dans un écran de portable). Il n'a pas de poignée de redimensionnement. Sur le web, il prend `field-sizing: content` là où le navigateur le connaît, avec une hauteur minimale et maximale ; sinon un script recalcule sa hauteur à la saisie. Entrée y passe à la ligne : il n'envoie jamais le formulaire.
 
 ### Date
 
@@ -47,7 +47,7 @@ Le sélecteur natif : `<input type="date">` sur le web, qui affiche la date au f
 
 ### Mois
 
-Une date connue au mois seulement (« AG en juin ») : deux [Listes de choix](liste-de-choix.md) côte à côte, le mois puis l'année, dans un `<fieldset>` dont la `<legend>` est le libellé du Champ (« Date de l'AG »). Chaque liste a son libellé, « Mois » et « Année », et une invite (« Choisir un mois ») ; les mois s'écrivent en toutes lettres et en minuscules (« juin »). Les années vont de l'année précédente à deux ans après l'année en cours, plus l'année déjà enregistrée si elle sort de cette plage (à arbitrer : la plage ; elle couvre une AG passée à rattraper et une échéance de saison). La valeur stockée est `AAAA-MM`. Les deux listes se remplissent ensemble ou restent vides ensemble. `<input type="month">` n'est pas employé : Firefox et Safari pour ordinateur ne le connaissent pas, et l'affichent en texte libre.
+Une date connue au mois seulement (« AG en juin ») : deux [Listes de choix](liste-de-choix.md) côte à côte, le mois puis l'année, dans un `<fieldset>` dont la `<legend>` est le libellé du Champ (« Date de l'AG »). Chaque liste a son libellé, « Mois » et « Année », et une invite (« Choisir un mois ») ; les mois s'écrivent en toutes lettres et en minuscules (« juin »). Les années vont de l'année précédente à deux ans après l'année en cours, plus l'année déjà enregistrée si elle sort de cette plage (arbitrage de Victor, #24 ; la plage couvre une AG passée à rattraper et une échéance de saison). La valeur stockée est `AAAA-MM`. Les deux listes se remplissent ensemble ou restent vides ensemble. `<input type="month">` n'est pas employé : Firefox et Safari pour ordinateur ne le connaissent pas, et l'affichent en texte libre.
 
 ### Couleur
 
@@ -82,7 +82,7 @@ L'erreur n'est jamais dite par le seul filet : l'icône et la phrase l'accompagn
 ## Rédaction
 
 - **Règle** · Reflex · relecture : le libellé nomme la donnée (« Nom officiel », « Adresse e-mail »), sans deux-points ni astérisque.
-- **Règle** · Reflex · relecture : un champ facultatif le dit à la fin de son libellé, « (facultatif) » ; un champ obligatoire ne porte aucune marque (à arbitrer : la plupart des champs des Outils sont obligatoires, et marquer l'exception allège l'écran).
+- **Règle** · Reflex · relecture : un champ facultatif le dit à la fin de son libellé, « (facultatif) » ; un champ obligatoire ne porte aucune marque (arbitrage de Victor, #24 ; la plupart des champs des Outils sont obligatoires, et marquer l'exception allège l'écran).
 - **Règle** · Reflex · relecture : l'invite (`placeholder`) donne un exemple (« U.S. de Valbourg »), jamais la consigne, qui va dans l'aide (« Comme l'écrit la fédération »).
 - **Règle** · Reflex · relecture `error-message` : l'erreur dit ce qui s'est passé, puis quoi faire (« Cette adresse n'a pas de @ : ajoutez-le. »), sans « Veuillez » ni « Champ invalide ».
 - **Règle** · Reflex · relecture : l'erreur d'une couleur montre la forme attendue (« Cette couleur n'est pas un code hexadécimal : écrivez-la sous la forme #1a2b3c. »).
@@ -94,7 +94,7 @@ L'erreur n'est jamais dite par le seul filet : l'icône et la phrase l'accompagn
 **Critères RGAA** (4.1.2) : 3.1, 3.2, 3.3, 7.1, 10.7, 11.1, 11.2, 11.5, 11.6, 11.10, 11.11, 11.13.
 
 - **Nom** : le `<label for>` (web), `labelText` relié par `InputDecoration` ou `Semantics(label:)` (Flutter). Un Champ n'est jamais nommé par sa seule invite, qui disparaît à la saisie.
-- **Description** : l'aide et l'erreur sont reliées par `aria-describedby`, dans cet ordre ; l'erreur pose `aria-invalid="true"` (WCAG 1.3.1, 3.3.1). Un champ obligatoire porte `required` (`aria-required`).
+- **Description** : l'aide, ou l'erreur qui prend sa place, est reliée par `aria-describedby` ; l'erreur pose `aria-invalid="true"` (WCAG 1.3.1, 3.3.1). Un champ obligatoire porte `required` (`aria-required`).
 - **Identifiant** : l'`id` vient de `useId` (React) ou d'un compteur du rendu (PHP), jamais du libellé : deux Champs « Nom » d'un même écran restent distincts.
 - **Finalité** : un champ qui demande une donnée de la personne porte son `autocomplete` (`name`, `email`, `tel`, `organization`, `postal-code`), WCAG 1.3.5.
 - **Mois** : le `<fieldset>` et sa `<legend>` donnent le contexte, chaque liste garde son libellé ; le lecteur d'écran lit « Date de l'AG, Mois ».

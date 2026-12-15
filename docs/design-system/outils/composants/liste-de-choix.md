@@ -1,6 +1,6 @@
 ---
 nom: Liste de choix
-statut: Brouillon
+statut: Spécifiée
 identifiant: [Select]
 plateformes: [flutter, php, react]
 theme: []
@@ -31,7 +31,7 @@ La Liste de choix fait choisir une valeur dans une liste fermée : un sport, un 
 
 | Variante | Élément | Emploi |
 |---|---|---|
-| **simple** (défaut) | `<select>` natif | jusqu'à une quinzaine d'options (à arbitrer : 15, le seuil de Katalyx ; au-delà, chercher une option par sa première lettre ne suffit plus) |
+| **simple** (défaut) | `<select>` natif | jusqu'à 15 options, le seuil de Katalyx (au-delà, chercher une option par sa première lettre ne suffit plus) |
 | **à recherche** | un champ qui filtre une liste à la frappe (`Combobox` de Base UI en React) | au-delà : un pays, un Club parmi tous, un Membre ; `CountriesDropdown` y passe |
 | **compacte** | l'une ou l'autre, à `control-height-compact` (32 px) | la Barre de filtres, une ligne de Table |
 

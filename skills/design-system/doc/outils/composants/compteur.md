@@ -1,6 +1,6 @@
 ---
 nom: Compteur
-statut: Brouillon
+statut: Spécifiée
 identifiant: [Counter]
 plateformes: [flutter, php, react]
 theme: []
@@ -35,7 +35,7 @@ Les couleurs de la pilule et du nombre dépendent du fond qui porte le Compteur 
 | clair (`surface`, `background`) | `text` | `surface` | un Onglet, une entrée active de la Barre latérale, un bouton d'icône sur le contenu |
 | le chrome | `surface` | `text` | une entrée au repos de la Barre latérale, un bouton d'icône dans le chrome de l'app |
 
-(à arbitrer : pilule neutre, à l'encre `text` sur fond clair et inversée en `surface` sur le chrome. Le prototype de Webigestion pose le Compteur en rouge, l'accent de Webisport ; or l'inventaire ne donne au Compteur aucun rôle du Thème, l'accent d'un Club peut être n'importe quelle couleur, et l'`error` ferait d'un nombre de Brouillons une erreur. Le chrome tient toujours le blanc à 4,5:1 (ADR 0004), donc la pilule `surface` s'y détache sous tout Thème.)
+La pilule est neutre, à l'encre `text` sur fond clair et inversée en `surface` sur le chrome (arbitrage de Victor, #24) : l'inventaire ne donne au Compteur aucun rôle du Thème, l'accent d'un Club peut être n'importe quelle couleur, et l'`error` ferait d'un nombre de Brouillons une erreur. Le chrome tient toujours le blanc à 4,5:1 (ADR 0004), donc la pilule `surface` s'y détache sous tout Thème.
 
 ### Selon la place
 

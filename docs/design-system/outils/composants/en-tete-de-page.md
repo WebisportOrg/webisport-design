@@ -1,6 +1,6 @@
 ---
 nom: En-tête de page
-statut: Brouillon
+statut: Spécifiée
 identifiant: [PageHeader]
 plateformes: [php, react]
 theme: []
@@ -21,8 +21,8 @@ L'En-tête de page ouvre le contenu de chaque page du tableau de bord et de Webi
 
 ## Anatomie
 
-1. **Lien de retour** (facultatif) : un [Lien](lien.md) précédé de l'icône `arrow_back`, qui nomme la page d'où l'on vient dans l'arborescence (« Tous les Clubs »), quand la page est sous une autre (à arbitrer : un lien de retour plutôt qu'un fil d'Ariane, parce que ni Webigestion ni le tableau de bord n'ont plus de deux niveaux ; un fil d'Ariane entrera avec la première page à trois niveaux). Écart de `space-12` sous lui.
-2. **Identité** (variante Fiche) : à gauche du titre, l'Écusson du Club, ou ses initiales sur un écran à l'identité Webisport (Fondation [Écusson](../../socle/fondations/ecusson.md)), ou le [Portrait](portrait.md) d'une personne, à 48 px (à arbitrer : relevé dans le prototype, la hauteur du titre et de la ligne qui le suit). Écart de `space-12` avec le titre.
+1. **Lien de retour** (facultatif) : un [Lien](lien.md) précédé de l'icône `arrow_back`, qui nomme la page d'où l'on vient dans l'arborescence (« Tous les Clubs »), quand la page est sous une autre (arbitrage de Victor, #24 ; ni Webigestion ni le tableau de bord n'ont plus de deux niveaux, et un fil d'Ariane entrera avec la première page à trois niveaux). Écart de `space-12` sous lui.
+2. **Identité** (variante Fiche) : à gauche du titre, l'Écusson du Club, ou ses initiales sur un écran à l'identité Webisport (Fondation [Écusson](../../socle/fondations/ecusson.md)), ou le [Portrait](portrait.md) d'une personne, à 48 px (relevé dans le prototype : la hauteur du titre et de la ligne qui le suit). Écart de `space-12` avec le titre.
 3. **Titre** : le `h1`, en Fjalla One (`font-display`), `font-size-title-1` et `line-height-title-1`, capitales par le style, en `text`. Il passe à la ligne, jamais coupé par des points de suspension.
 4. **Ligne sous le titre** (facultative), à `space-4` sous lui, l'un ou l'autre :
    - **description** : une phrase en DM Sans `font-size-body-dense`, `text-muted` ;
@@ -48,7 +48,7 @@ L'En-tête n'a pas d'état propre. Son lien de retour et ses actions gardent les
 
 - L'appelant fixe le titre, la ligne d'état et les actions d'après la route et la chose montrée.
 - Le titre du document (`<title>`) reprend le `h1` puis le nom du Support, séparés par un tiret demi-cadratin (« U.S. de Valbourg – Webigestion »), jamais par un point médian.
-- L'En-tête défile avec la page ; il ne reste pas collé en haut (à arbitrer : une fiche longue perd alors ses actions de vue ; proposition : les garder dans le contenu là où elles servent, comme « Marquer comme faite » dans la Carte de la prochaine action).
+- L'En-tête défile avec la page ; il ne reste pas collé en haut. Une fiche longue perd alors ses actions de vue : elles se gardent dans le contenu, là où elles servent, comme « Marquer comme faite » dans la Carte de la prochaine action (arbitrage de Victor, #24).
 - À 200 % de zoom, les actions passent sous le titre par la même requête de conteneur.
 
 ## Rédaction

@@ -1,6 +1,6 @@
 ---
 nom: Carte
-statut: Brouillon
+statut: Spécifiée
 identifiant: [Card]
 plateformes: [flutter, php, react]
 theme: []
@@ -30,7 +30,7 @@ Dans l'app, la Carte se pose sur `background`, sous le coin du contenu clair ; l
 ## Variantes
 
 - **Simple** (défaut) : le cadre ci-dessus.
-- **Mise en avant** : le filet passe à 1 px `colored-text`, pour la seule Carte qui porte ce qu'il faut faire maintenant sur l'écran (la Prochaine action d'un Club, capture A2) ; une par écran au plus (à arbitrer : le filet est un des emplois de `colored-text` que nomme `colored-text-role`, et il ne prend pas l'accent, rare ; l'autre voie serait de n'avoir aucune Carte mise en avant).
+- **Mise en avant** : le filet passe à 1 px `colored-text`, pour la seule Carte qui porte ce qu'il faut faire maintenant sur l'écran (la Prochaine action d'un Club, capture A2) ; une par écran au plus (arbitrage de Victor, #24 ; le filet est un des emplois de `colored-text` que nomme `colored-text-role`, et il ne prend pas l'accent, rare).
 - **Élément rendu** : `div` (défaut), `section` (avec un titre, nommée par lui), `article` (un contenu qui se lit seul, un Brouillon), `li` (dans une liste de Cartes). Le dessin ne change pas.
 
 Pas de Carte tiretée : le filet tireté est le motif du désactivé (Fondation Couleur). Un Brouillon à relire, que le prototype entoure de tirets (capture R3), se dit par son [Statut](statut.md) « À relire ».

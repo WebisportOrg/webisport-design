@@ -1,6 +1,6 @@
 ---
 nom: État vide
-statut: Brouillon
+statut: Spécifiée
 identifiant: [EmptyState]
 plateformes: [flutter, php, react]
 theme: [chrome, accent]
@@ -35,7 +35,7 @@ Trois cas, qui changent le texte, l'action et le dessin :
 |---|---|---|---|
 | premier usage | rien n'existe encore (« Aucun Club pour l'instant ») | celle qui crée (« Ajouter un Club ») | les bandes |
 | aucun résultat | un filtre ou une recherche ne trouve rien (« Aucun Club ne correspond à ces filtres ») | celle qui retire le filtre (« Effacer les filtres ») | les bandes |
-| chargement échoué | ce qui n'a pas pu se charger (« La liste des Clubs n'a pas pu se charger ») | celle qui recharge (« Recharger la liste ») | l'icône `error` en `error`, 24 px, sans pastille, à la place des bandes (à arbitrer : les bandes, signe de l'identité, n'accompagnent pas un échec ; l'icône est exigée par `meaning-by-color-alone`) |
+| chargement échoué | ce qui n'a pas pu se charger (« La liste des Clubs n'a pas pu se charger ») | celle qui recharge (« Recharger la liste ») | l'icône `error` en `error`, 24 px, sans pastille, à la place des bandes (arbitrage de Victor, #24 ; les bandes, signe de l'identité, n'accompagnent pas un échec ; l'icône est exigée par `meaning-by-color-alone`) |
 
 **Un seul petit groupe de bandes par écran** (`bands-misused`). Un État vide ne porte ses bandes que si l'écran n'en porte pas déjà un groupe. Dans un Outil web dont la [Barre latérale](barre-laterale.md) porte le petit groupe (Webigestion), c'est le seul groupe de l'écran : un État vide dans le contenu n'a pas de bandes, il garde son icône quand il en a une, son titre, son texte et son action (arbitrage de Victor, #24). De même quand l'écran montre plusieurs États vides : aucun n'a de bandes.
 

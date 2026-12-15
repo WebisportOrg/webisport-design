@@ -1,6 +1,6 @@
 ---
 nom: Onglets
-statut: Brouillon
+statut: Spécifiée
 identifiant: [Tabs]
 plateformes: [flutter, php, react]
 theme: [dérivé]
@@ -25,7 +25,7 @@ Les Onglets partagent une fiche ou un écran en vues de même niveau : les Écha
 2. **Onglet** : même hauteur que le [Bouton](bouton.md), `control-height` (40 px) sur le web, retrait de `space-4` de chaque côté ; le libellé en DM Sans `font-size-body-dense` et `line-height-body-dense`, `font-weight-semibold`, en casse normale, en `text` (le libellé d'un contrôle, arbitrage de Victor, #24). La graisse ne change pas au choix, pour que la rangée ne bouge pas.
 3. **Icône** (facultative) : Material Symbols Rounded de 20 px avant le libellé, au contour, pleine sur l'onglet choisi ; écart de `space-8`.
 4. **Compteur** (facultatif) : après le libellé (« Brouillons » et 3 Brouillons à relire), écart de `space-8` ; son dessin est celui du [Compteur](compteur.md).
-5. **Soulignement** : sous l'onglet choisi, posé sur le filet, de la largeur de l'onglet, 3 px en `colored-text` (à arbitrer : 3 px relevés dans le prototype ; 2 px se perdent sous un libellé semi-gras).
+5. **Soulignement** : sous l'onglet choisi, posé sur le filet, de la largeur de l'onglet, 3 px en `colored-text` (relevés dans le prototype ; 2 px se perdent sous un libellé semi-gras).
 6. **Panneau** : le contenu de l'onglet choisi, seul rendu ; `space-16` le sépare de la liste.
 
 ## Variantes
@@ -33,9 +33,9 @@ Les Onglets partagent une fiche ou un écran en vues de même niveau : les Écha
 | Variante | Pour | Ce qui change |
 |---|---|---|
 | Vue (défaut) | des vues d'une même page, sans changer de page (`render_tabs` en mode client, la fiche d'un Club dans Webigestion, le fil social de l'app) | patron ARIA `tablist`, un panneau par onglet |
-| Navigation | des onglets dont chacun est une page à son adresse (`Webisport_Dashboard_Tabs` en mode serveur) | même dessin ; des liens dans un `<nav>`, l'onglet de la page courante porte `aria-current="page"` ; pas de panneau ni de flèches (à arbitrer : garder cette variante, ou passer les onglets serveur du tableau de bord en Vue ; proposition : la garder, le tableau de bord recharge la page à chaque onglet) |
+| Navigation | des onglets dont chacun est une page à son adresse (`Webisport_Dashboard_Tabs` en mode serveur) | même dessin ; des liens dans un `<nav>`, l'onglet de la page courante porte `aria-current="page"` ; pas de panneau ni de flèches (arbitrage de Victor, #24 ; le tableau de bord recharge la page à chaque onglet) |
 
-La navigation verticale d'une fiche de membre (`Webisport_Dashboard_Tabs::sidebar`) n'est pas reprise : la fiche passe aux Onglets horizontaux du Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md) (à arbitrer).
+La navigation verticale d'une fiche de membre (`Webisport_Dashboard_Tabs::sidebar`) n'est pas reprise : la fiche passe aux Onglets horizontaux du Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md) (arbitrage de Victor, #24).
 
 Dans l'app, les Onglets ont la hauteur `target-touch` (48 px), comme toute cible.
 
@@ -48,7 +48,7 @@ Dans l'app, les Onglets ont la hauteur `target-touch` (48 px), comme toute cible
 | Choisi | libellé et icône `colored-text`, icône pleine, soulignement `colored-text` ; `aria-selected="true"` | `colored-text` sur `background` ou `surface`, 4,5:1 pour le libellé, 3:1 pour le soulignement |
 | Focus | l'anneau double `focus` et `focus-backing` autour de l'onglet, instantané | `focus` sur `background` ou `surface`, 3:1 |
 | Appui (app) | comme le choix, sans éclaboussure d'encre | le même |
-| Désactivé | aucun : un onglet sans contenu reste choisissable et montre son [État vide](etat-vide.md) (à arbitrer : un onglet désactivé ne dit pas pourquoi ; l'État vide, si) | — |
+| Désactivé | aucun : un onglet sans contenu reste choisissable et montre son [État vide](etat-vide.md) (arbitrage de Victor, #24 ; un onglet désactivé ne dit pas pourquoi ; l'État vide, si) | — |
 
 Le choix ne repose pas sur la seule couleur : le soulignement et l'icône pleine le doublent (WCAG 1.4.1).
 
@@ -59,7 +59,7 @@ Le choix ne repose pas sur la seule couleur : le soulignement et l'icône pleine
 - **Adresse** : l'appelant peut refléter l'onglet choisi dans l'adresse (`?onglet=brouillons`), pour qu'un lien ouvre la fiche sur cet onglet ; les Onglets restent une `tablist`.
 - **Largeur** : en colonne étroite, la liste défile à l'horizontale, sans flèches ni fondu sur les bords ; l'onglet choisi est ramené dans la vue.
 - **Mouvement** : le soulignement glisse d'un onglet à l'autre par sa position, en `duration-medium` et `easing-enter` ; sous le mouvement réduit, il change de place sans glisser.
-- **App** : un toucher choisit l'onglet ; le panneau change sans glissement latéral (à arbitrer : `TabBarView` permet de glisser d'un panneau à l'autre, ce qui entre en conflit avec les listes qui défilent à l'horizontale).
+- **App** : un toucher choisit l'onglet ; le panneau change sans glissement latéral (arbitrage de Victor, #24 ; glisser d'un panneau à l'autre, comme le permet `TabBarView`, entrerait en conflit avec les listes qui défilent à l'horizontale).
 
 ## Rédaction
 

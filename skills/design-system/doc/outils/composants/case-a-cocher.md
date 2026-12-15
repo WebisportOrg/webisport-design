@@ -1,6 +1,6 @@
 ---
 nom: Case à cocher
-statut: Brouillon
+statut: Spécifiée
 identifiant: [Checkbox]
 plateformes: [flutter, php, react]
 theme: [dérivé]
@@ -21,7 +21,7 @@ La Case à cocher dit oui ou non à une option qui prendra effet à l'envoi d'un
 ## Anatomie
 
 1. **Cible** : un `<input type="checkbox">` natif, sans apparence du système (`appearance: none`), dessiné par le Support ; avec son libellé, il couvre au moins `target-pointer` (24 px) sur le web et `target-touch` (48 dp) dans l'app.
-2. **Case** : un carré de 18 px (à arbitrer : 18 px, celui du prototype de Webigestion et de Material, lisible à côté d'un libellé de 14 à 16 px ; Katalyx dessine 16 px), au rayon `radius-control`, sur `surface`, au filet de 1 px `field-border`.
+2. **Case** : un carré de 18 px (celui du prototype de Webigestion et de Material, lisible à côté d'un libellé de 14 à 16 px), au rayon `radius-control`, sur `surface`, au filet de 1 px `field-border`.
 3. **Coche** ou **trait** : l'icône `check` (cochée) ou `remove` (indéterminée) de Material Symbols Rounded, en `surface`, sur la case pleine de `colored-text`.
 4. **Libellé** : un `<label>` à droite, à `space-8` de la case, en `text`, à la taille du corps de l'écran (`font-size-body-dense` sur le web, `font-size-body` dans l'app) ; tout le libellé est cliquable.
 5. **Aide** et **erreur** : sous le libellé, alignées sur lui, comme celles du [Champ](champ.md).

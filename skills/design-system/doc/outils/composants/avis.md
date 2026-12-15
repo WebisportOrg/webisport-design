@@ -1,6 +1,6 @@
 ---
 nom: Avis
-statut: Brouillon
+statut: Spécifiée
 identifiant: [Notice]
 plateformes: [flutter, php, react]
 theme: []

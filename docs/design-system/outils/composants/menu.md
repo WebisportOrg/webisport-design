@@ -1,6 +1,6 @@
 ---
 nom: Menu
-statut: Brouillon
+statut: Spécifiée
 identifiant: [Menu]
 plateformes: [php, react]
 theme: []
@@ -24,7 +24,7 @@ Le Menu range des actions secondaires derrière un déclencheur : les actions d'
 1. **Déclencheur** : un [Bouton](bouton.md) qui porte `aria-haspopup="menu"` et `aria-expanded` :
    - secondaire, avec son libellé et l'icône `expand_more` après lui (« Gérer la Demo ») ;
    - discret, d'icône seule `more_vert`, dans une ligne de Table, nommé par un verbe et son objet, la ligne (« Ouvrir les actions de FC Exemple », « Gérer la convocation du 12 mai »).
-2. **Conteneur** : flottant à `space-4` sous le déclencheur, en `surface`, bord de 1 px en `field-border`, rayon `radius-card`, marge intérieure `space-4`, sans ombre (à arbitrer : `field-border` plutôt que `line-strong`, parce que sans ombre seul le bord détache le Menu d'une Carte blanche). Largeur : au moins celle du déclencheur, au plus 320 px (à arbitrer).
+2. **Conteneur** : flottant à `space-4` sous le déclencheur, en `surface`, bord de 1 px en `field-border`, rayon `radius-card`, marge intérieure `space-4`, sans ombre (arbitrage de Victor, #24 ; sans ombre, seul un bord `field-border` détache le Menu d'une Carte blanche). Largeur : au moins celle du déclencheur, au plus 320 px (arbitrage de Victor, #24).
 3. **Ligne d'action** : au moins la hauteur du Bouton, `control-height` (40 px), retrait `space-12`, rayon `radius-control` ; une icône Material Symbols Rounded de 20 px au contour, en `text`, ou sa place gardée vide dans un groupe qui en a ; l'écart `space-12` ; le libellé en DM Sans (`font-text`), `font-weight-semibold`, `font-size-body-dense` et `line-height-body-dense`, en casse normale, `text` (le libellé d'un contrôle, arbitrage de Victor, #24).
 4. **Détail** (facultatif) : sous le libellé, une ligne en `font-size-table`, `text-muted`, qui dit la conséquence ou la condition (« Jusqu'au 10 févr. 2027 »).
 5. **Ligne destructrice** : son icône et son libellé en `error` (« Effacer la Demo »), toujours séparée des autres par un séparateur, en dernier.
@@ -65,7 +65,7 @@ Le Menu s'aligne au bord de début du déclencheur, ou au bord de fin quand le d
 - **Choisir** : Entrée ou un clic choisit la ligne ; une action et un choix unique ferment le Menu, une ligne à cocher le laisse ouvert.
 - **Fermer** : Échap ferme sans rien choisir et rend le focus au déclencheur ; Tab ferme et suit l'ordre de la page ; un clic hors du Menu le ferme.
 - **Place** : le Menu se retourne au-dessus du déclencheur, ou se décale, quand il manque de place ; trop long pour l'écran, il défile seul.
-- **Toucher** : sous un pointeur grossier (`pointer: coarse`), chaque ligne fait au moins 48 px (`target-touch`) (à arbitrer : le web n'exige que 24 px, mais Webigestion et le tableau de bord s'ouvrent aussi sur téléphone).
+- **Toucher** : sous un pointeur grossier (`pointer: coarse`), chaque ligne fait au moins 48 px (`target-touch`) (arbitrage de Victor, #24 ; le web n'exige que 24 px, mais Webigestion et le tableau de bord s'ouvrent aussi sur téléphone).
 - **Mouvement** : seulement l'opacité, en `duration-fast` ; sous le mouvement réduit, le Menu apparaît sans fondu, ou en fondu de 100 ms au plus.
 
 ## Rédaction

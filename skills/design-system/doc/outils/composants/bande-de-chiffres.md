@@ -1,6 +1,6 @@
 ---
 nom: Bande de chiffres
-statut: Brouillon
+statut: Spécifiée
 identifiant: [NumberBand]
 plateformes: [flutter, php, react]
 theme: [chrome]
@@ -24,8 +24,8 @@ Elle a deux emplois :
 
 ## Anatomie
 
-1. **Bande** : une rangée de Boîtes de même largeur, séparées par `space-12`, de la largeur du contenu, sans cadre ni fond propres : chaque Boîte porte son cadre et son ombre dure (à arbitrer : la capture R2 dessine un seul cadre découpé en cellules, sans ombre ; la Signature 2 met l'ombre sous chaque Boîte, et un cadre autour de Boîtes ombrées ferait une carte dans une carte).
-2. **Boîtes** : de deux à huit, dans l'ordre du critère (l'ordre des Étapes, des Statuts), jamais trié par le chiffre (à arbitrer : huit couvre les huit Étapes de Webigestion ; au-delà, les chiffres ne se lisent plus d'un coup d'œil et vont dans une Table).
+1. **Bande** : une rangée de Boîtes de même largeur, séparées par `space-12`, de la largeur du contenu, sans cadre ni fond propres : chaque Boîte porte son cadre et son ombre dure (arbitrage de Victor, #24 ; la Signature 2 met l'ombre sous chaque Boîte, et un cadre autour de Boîtes ombrées ferait une carte dans une carte).
+2. **Boîtes** : de deux à huit, dans l'ordre du critère (l'ordre des Étapes, des Statuts), jamais trié par le chiffre (arbitrage de Victor, #24 ; huit couvre les huit Étapes de Webigestion ; au-delà, les chiffres ne se lisent plus d'un coup d'œil et vont dans une Table).
 3. **Nom** : un nom accessible qui dit ce que la Bande compte (« Clubs par Étape ») ; il n'est pas affiché, l'En-tête de page le dit déjà. S'il ne le dit pas, un [Titre de section](titre-de-section.md) le précède.
 
 Dans l'app, une Bande de trois ou quatre Boîtes tient sur la largeur ; elle se centre sous un en-tête de match, comme `PresenceRow`.
@@ -35,7 +35,7 @@ Dans l'app, une Bande de trois ou quatre Boîtes tient sur la largeur ; elle se 
 - **Lecture** : des Boîtes simples ; l'une peut être mise en avant (aplat de chrome) si l'écran le justifie, une seule.
 - **Filtre** : des Boîtes filtre ; aucune pressée au départ (la liste entière), au plus une pressée ensuite.
 
-**Largeur étroite** : quand chaque Boîte ne peut plus tenir 96 px, la Bande passe à la ligne en une grille de deux, trois ou quatre colonnes de même largeur, par une requête de conteneur ; l'écart reste `space-12` (à arbitrer : la capture R7 fait défiler la Bande de côté sur un téléphone ; le défilement cache des chiffres et oblige à rendre la zone atteignable au clavier, alors que la grille montre tous les chiffres, en un seul groupe).
+**Largeur étroite** : quand chaque Boîte ne peut plus tenir 96 px, la Bande passe à la ligne en une grille de deux, trois ou quatre colonnes de même largeur, par une requête de conteneur ; l'écart reste `space-12` (arbitrage de Victor, #24 ; la grille montre tous les chiffres, en un seul groupe, là où un défilement de côté en cacherait et obligerait à rendre la zone atteignable au clavier).
 
 ## États
 

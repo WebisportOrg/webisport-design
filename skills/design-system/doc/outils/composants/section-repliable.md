@@ -1,6 +1,6 @@
 ---
 nom: Section repliable
-statut: Brouillon
+statut: Spécifiée
 identifiant: [Disclosure]
 plateformes: [flutter, php, react]
 theme: []
@@ -31,9 +31,9 @@ La Section repliable cache un contenu secondaire derrière un titre et un résum
 - **Encadrée** (défaut) : un cadre `surface`, filet de 1 px `line`, rayon `radius-card`, comme une [Carte](carte.md) ; pour une Section posée à même la page ou dans un Fil daté (capture A2).
 - **Simple** : sans cadre ni fond, dans une Carte ou un formulaire, pour ne pas faire une carte dans une carte. Plusieurs Sections simples empilées sont séparées par un filet `line`.
 
-Le **résumé** reste affiché quand la Section est dépliée (à arbitrer : il porte souvent l'auteur et la date, qui servent encore une fois le contenu ouvert ; l'autre voie le retire à l'ouverture, puisque le contenu le dit).
+Le **résumé** reste affiché quand la Section est dépliée (arbitrage de Victor, #24 ; il porte souvent l'auteur et la date, qui servent encore une fois le contenu ouvert).
 
-Pas d'accordéon exclusif en v1 : ouvrir une Section ne ferme pas sa voisine, et l'attribut `name` de `<details>` ne s'emploie pas (à arbitrer : fermer une Section que la personne n'a pas touchée déplace le contenu sous ses yeux ; un accordéon exclusif reste possible si un écran le demande).
+Pas d'accordéon exclusif en v1 : ouvrir une Section ne ferme pas sa voisine, et l'attribut `name` de `<details>` ne s'emploie pas (arbitrage de Victor, #24 ; fermer une Section que la personne n'a pas touchée déplace le contenu sous ses yeux ; un accordéon exclusif reste possible si un écran le demande).
 
 ## États
 

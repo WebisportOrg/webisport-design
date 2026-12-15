@@ -1,6 +1,6 @@
 ---
 nom: Fenêtre
-statut: Brouillon
+statut: Spécifiée
 identifiant: [Dialog]
 plateformes: [flutter, php, react]
 theme: []
@@ -20,7 +20,7 @@ La Fenêtre isole une tâche courte sans quitter l'écran : ajouter un Club, dir
 
 ## Anatomie
 
-1. **Voile** : il couvre l'écran derrière la Fenêtre (le `::backdrop` du `<dialog>`, la barrière de `showDialog` dans l'app). Aucun jeton ne le décrit encore : la Fiche Couleur renvoie le voile des dialogues à la Fiche Élévation, au second lot (à arbitrer : `text` à 55 % d'opacité, comme le prototype de Webigestion, jusqu'à cette Fiche).
+1. **Voile** : il couvre l'écran derrière la Fenêtre (le `::backdrop` du `<dialog>`, la barrière de `showDialog` dans l'app). Aucun jeton ne le décrit encore : la Fiche Couleur renvoie le voile des dialogues à la Fiche Élévation, au second lot. Jusqu'à cette Fiche, le voile est `text` à 55 % d'opacité, comme dans le prototype de Webigestion.
 2. **Conteneur** : sur `surface`, un filet de 1 px en `line` (ADR 0005 : « les dialogues se posent sur un voile, avec un filet »), rayon `radius-card`, **aucune ombre** (`hard-shadow-misused`, `gradient-or-glow`).
 3. **En-tête** : le titre (`h2`), en Fjalla One `font-size-title-2` et `line-height-title-2`, en capitales par le style ; à sa droite, le bouton Fermer, un [Bouton](bouton.md) discret à icône seule `close`. Retraits `space-16` en haut, `space-24` sur les côtés, `space-8` en bas.
 4. **Corps** : le contenu, en colonne, écart `space-16`, retraits `space-8` en haut, `space-24` sur les côtés, `space-16` en bas. Lui seul défile quand la Fenêtre dépasse la hauteur de l'écran ; l'en-tête et le pied restent en place.
@@ -35,7 +35,7 @@ Les hauteurs des Boutons et des Champs sont celles de leur Fiche (voir [Bouton](
 | défaut | 560 px | un formulaire court : ajouter un Club, modifier une action |
 | large | 800 px | un contenu à deux colonnes ou un aperçu : relire un brouillon de message |
 
-Les largeurs n'ont pas de jeton (à arbitrer : 560 et 800 px, ceux du prototype de Webigestion ; le tableau de bord avait 360, défaut et 800). Sous ces largeurs, la Fenêtre garde `space-16` de chaque côté de l'écran, et sa hauteur maximale laisse `space-24` en haut et en bas. La [Confirmation](confirmation.md) a sa propre largeur.
+Les largeurs, 560 et 800 px, sont celles du prototype de Webigestion ; elles n'ont pas de jeton. Sous ces largeurs, la Fenêtre garde `space-16` de chaque côté de l'écran, et sa hauteur maximale laisse `space-24` en haut et en bas. La [Confirmation](confirmation.md) a sa propre largeur.
 
 Il n'y a **pas de Fenêtre sans échappatoire** : la règle Floor `modal-focus` veut qu'une modale se ferme toujours avec Échap. La modale de mise à jour du tableau de bord, qui ne se fermait pas, devient un Avis en tête de l'écran.
 
@@ -50,7 +50,7 @@ Dans l'app, la Fenêtre est la même, avec les retraits de l'app et des Boutons 
 | Envoi en cours | l'action du pied passe à l'état chargement du Bouton ; les Champs restent lisibles, Annuler et Échap ferment toujours |
 | Erreur d'envoi | un Avis d'erreur en tête du corps dit ce qui s'est passé, et le focus y va ; les erreurs de champ restent sous leur Champ |
 
-L'ouverture et la fermeture sont un fondu d'opacité de `duration-fast`, sans glissement ni agrandissement (à arbitrer : la durée permise même sous le mouvement réduit, pour un seul comportement ; le tableau de bord fondait en 200 ms).
+L'ouverture et la fermeture sont un fondu d'opacité de `duration-fast`, sans glissement ni agrandissement (arbitrage de Victor, #24 ; une durée permise même sous le mouvement réduit, pour un seul comportement).
 
 ## Comportement
 
@@ -58,7 +58,7 @@ L'ouverture et la fermeture sont un fondu d'opacité de `duration-fast`, sans gl
 - **Fermeture** : par Annuler, le bouton Fermer ou Échap (l'événement `cancel` du `<dialog>`, confié à l'appelant qui tient l'état). Le focus revient au déclencheur ; si le déclencheur a disparu (la ligne supprimée), l'appelant le pose sur l'élément qui le suit, ou sur le titre de la zone.
 - **Le voile ne ferme pas la Fenêtre** : c'est le comportement par défaut du `<dialog>` modal (`closedby="closerequest"`), et un clic de travers ne perd pas une saisie. Dans l'app, `barrierDismissible: false`.
 - **Tab** reste dans la Fenêtre : le reste de l'écran est inerte.
-- **Pas de Fenêtre dans une Fenêtre** ; seule une Confirmation peut se poser sur une Fenêtre ouverte, et la referme en rendant le focus à la Fenêtre (à arbitrer : le tableau de bord empilait ses modales, `webisport-modal-stacked`).
+- **Pas de Fenêtre dans une Fenêtre** ; seule une Confirmation peut se poser sur une Fenêtre ouverte, et la referme en rendant le focus à la Fenêtre (arbitrage de Victor, #24 ; l'empilement des modales du tableau de bord, `webisport-modal-stacked`, n'est pas repris).
 - **Entrée** dans un Champ envoie le formulaire, dont l'action du pied est le bouton d'envoi (`form` et `type="submit"`).
 
 ## Rédaction
@@ -114,7 +114,7 @@ Le filet `line` du conteneur et du pied est décoratif : le voile et le changeme
 |---|---|---|
 | `surface` | `#fcfdfe` | le fond de la Fenêtre |
 | `line` | `#dde2e7` | le filet du conteneur et du pied |
-| `text` | `#15191e` | le titre, le corps, l'icône Fermer ; la base du voile (à arbitrer) |
+| `text` | `#15191e` | le titre, le corps, l'icône Fermer ; la base du voile, à 55 % d'opacité |
 | `text-muted` | `#56616e` | les aides des Champs, un texte d'introduction |
 | `font-display` | `"Fjalla One", sans-serif` | le titre |
 | `font-size-title-2` | 22 px | le titre |

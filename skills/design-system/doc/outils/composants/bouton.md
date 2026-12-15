@@ -1,6 +1,6 @@
 ---
 nom: Bouton
-statut: Brouillon
+statut: Spécifiée
 identifiant: [Button]
 plateformes: [flutter, php, react]
 theme: [chrome]
@@ -70,7 +70,7 @@ Disparaissent à la migration : les variantes `warning`, `success`, `info` et `o
 | État | Principal | Secondaire | Discret | Danger |
 |---|---|---|---|---|
 | Repos | fond `chrome`, libellé `on-chrome` | fond `surface`, filet `field-border`, libellé `text` | libellé `colored-text` | fond `surface`, filet et libellé `error` |
-| Survol | libellé souligné (à arbitrer : aucun rôle ne fonce le chrome, et une teinte calculée serait une paire non déclarée) | fond `background`, filet `text` | libellé souligné | fond `error-tint` |
+| Survol | libellé souligné (arbitrage de Victor, #24 ; aucun rôle ne fonce le chrome, et une teinte calculée serait une paire non déclarée) | fond `background`, filet `text` | libellé souligné | fond `error-tint` |
 | Appui | comme le survol | comme le survol | comme le survol | comme le survol |
 | Focus | anneau `focus` autour, contre-anneau `focus-backing` dans le décalage, au clavier seulement (`:focus-visible`), instantané | idem | idem | idem |
 | Désactivé | fond `background`, bordure tiretée de 1 px `field-border`, libellé `text-muted` ; hors de l'ordre de tabulation | idem | idem : le discret prend le fond et la bordure tiretée du désactivé, seul signe de l'état sans la couleur (Fondation Couleur) | idem |

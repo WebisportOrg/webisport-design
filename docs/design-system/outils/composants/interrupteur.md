@@ -1,6 +1,6 @@
 ---
 nom: Interrupteur
-statut: Brouillon
+statut: Spécifiée
 identifiant: [Switch]
 plateformes: [flutter, php, react]
 theme: [dérivé]
@@ -21,7 +21,7 @@ L'Interrupteur active ou désactive un réglage qui prend effet dès qu'on le to
 ## Anatomie
 
 1. **Libellé** : avant l'Interrupteur, sur la même ligne, en `text`, à la taille du corps de l'écran ; il nomme le réglage, et ne change pas avec l'état.
-2. **Rail** : une pilule au rayon `radius-full`, de 40 × 24 px sur le web et de 52 × 32 dp dans l'app (à arbitrer : 24 px tient la cible pointeur par le dessin ; 52 × 32 dp sont les mesures de Material 3, que le `Switch` de Flutter dessine déjà).
+2. **Rail** : une pilule au rayon `radius-full`, de 40 × 24 px sur le web et de 52 × 32 dp dans l'app (arbitrage de Victor, #24 ; 24 px tiennent la cible pointeur par le dessin ; 52 × 32 dp sont les mesures de Material 3, que le `Switch` de Flutter dessine déjà).
 3. **Bouton du rail** : un rond au rayon `radius-full`, de 16 px sur le web et de 24 dp dans l'app, à `space-4` du bord du rail ; à gauche inactif, à droite actif.
 4. **Icône du bouton** (app) : actif, l'icône `check` en `colored-text` dans le bouton.
 5. **Aide** et **erreur** : sous le libellé, comme celles du [Champ](champ.md).

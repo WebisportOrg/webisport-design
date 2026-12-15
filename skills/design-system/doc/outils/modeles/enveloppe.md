@@ -1,6 +1,6 @@
 ---
 nom: Enveloppe
-statut: Brouillon
+statut: Spécifiée
 theme: [chrome]
 resume: La coquille d'un Outil, chrome foncé et contenu clair posé dessus, qui porte l'Écusson ou l'Emblème et la navigation, dans l'app comme sur le web.
 ---
@@ -58,13 +58,13 @@ Un Modèle n'a jamais de code dans un paquet (ADR 0012) : l'Enveloppe s'assemble
 ### Web, grand écran
 
 - Une grille de deux colonnes sur toute la hauteur de la fenêtre : la Barre latérale à gauche, à sa largeur (voir sa Fiche), fixe au défilement ; le contenu à droite, qui seul défile.
-- Le contenu prend toute la largeur restante, avec un retrait de `space-32` sur les côtés et de `space-24` en haut et en bas (à arbitrer : relevé sur le prototype de Webigestion, capture R1 ; le tableau de bord, plus dense, pourrait prendre `space-24` partout). Les blocs s'empilent avec un écart de `space-24`. Une page de lecture ou de formulaire limite elle-même sa colonne (voir Formulaire en sections) ; une Table prend toute la largeur.
+- Le contenu prend toute la largeur restante, avec un retrait de `space-32` sur les côtés et de `space-24` en haut et en bas (relevé sur le prototype de Webigestion, capture R1). Les blocs s'empilent avec un écart de `space-24`. Une page de lecture ou de formulaire limite elle-même sa colonne (voir Formulaire en sections) ; une Table prend toute la largeur.
 - Le coin du contenu : seul le coin haut gauche, celui qui touche la Barre latérale, est arrondi en `radius-corner` ; les trois autres sont droits. La Signature 3 le dit : « le seul coin qui touche le chrome ; à droite quand le chrome est en haut, en haut à gauche sous une barre latérale » (arbitrage de Victor, #24). Un coin haut droit tomberait sur le bord de la fenêtre, loin de tout chrome.
 
 ### Web, téléphone
 
 - Sous le point de rupture large, **1024 px** de fenêtre (arbitrage de Victor, #24 ; le tableau de bord passe aujourd'hui en tiroir sous 768 px, mais entre 768 et 1024 px une Barre latérale ouverte laisse moins de 800 px à une Table dense), la Barre latérale quitte la grille et passe en tiroir.
-- La barre haute au chrome prend toute la largeur : le bouton menu à gauche, l'Écusson ou l'Emblème à sa taille de liste (24 px au moins, Fondation Écusson) puis le nom du Support. Elle ne porte pas de bandes : le petit groupe reste dans la Barre latérale, ouverte en tiroir. Elle défile avec la page (à arbitrer : une barre collée en haut prend une part de l'écran que l'agrandissement du texte à 200 % rend trop grande).
+- La barre haute au chrome prend toute la largeur : le bouton menu à gauche, l'Écusson ou l'Emblème à sa taille de liste (24 px au moins, Fondation Écusson) puis le nom du Support. Elle ne porte pas de bandes : le petit groupe reste dans la Barre latérale, ouverte en tiroir. Elle défile avec la page (arbitrage de Victor, #24 ; une barre collée en haut prend une part de l'écran que l'agrandissement du texte à 200 % rend trop grande).
 - Le contenu clair se pose sous la barre haute, avec son coin haut droit en `radius-corner`, comme dans l'app (Signature 3), et un retrait de `space-16`.
 - Le tiroir : la Barre latérale entière, à sa largeur, collée au bord gauche, sur toute la hauteur, par-dessus le contenu et sur le voile de la [Fenêtre](../composants/fenetre.md).
 
@@ -75,14 +75,14 @@ Un Modèle n'a jamais de code dans un paquet (ADR 0012) : l'Enveloppe s'assemble
 - **Tiroir (web, téléphone)** : le bouton menu ouvre la Barre latérale en tiroir modal. Le tiroir glisse depuis la gauche (`translate`, `duration-medium`, `easing-enter` ; à la fermeture `easing-exit`) ; sous `prefers-reduced-motion`, il apparaît sans mouvement (`reduced-motion-ignored`). Il se ferme par Échap, par son bouton « Fermer le menu », par un clic sur le voile, et dès qu'on choisit une entrée. Il garde le focus tant qu'il est ouvert et le rend au bouton menu à sa fermeture (`modal-focus`). Au passage au-dessus du point de rupture, un tiroir ouvert se ferme et la Barre latérale reprend sa place.
 - **Navigation basse (app)** : toucher la destination courante ramène à sa racine, comme le fait l'app aujourd'hui (`goBranch` avec `initialLocation`). La navigation basse reste visible sur les écrans de ses destinations.
 - **Retour (app)** : le bouton de retour du chrome remonte d'un écran ; le geste et le bouton retour du système font de même.
-- **Défilement** : dans l'app, le chrome reste en haut et le contenu clair défile dessous ; l'Écusson à cheval appartient au haut du contenu et part avec lui (à arbitrer : `WSScaffold` garde aujourd'hui sa barre fixe ; un Écusson fixe resterait posé sur les lignes du contenu). Rien n'apparaît en fondu à l'entrée d'un écran (`fade-in-on-entry`).
+- **Défilement** : dans l'app, le chrome reste en haut et le contenu clair défile dessous ; l'Écusson à cheval appartient au haut du contenu et part avec lui (arbitrage de Victor, #24 ; `WSScaffold` garde aujourd'hui sa barre fixe, mais un Écusson fixe resterait posé sur les lignes du contenu). Rien n'apparaît en fondu à l'entrée d'un écran (`fade-in-on-entry`).
 - **Annonce** : l'Annonce de l'Enveloppe porte les messages de tous les écrans ; un écran n'en pose pas une seconde.
 
 ## Accessibilité
 
 **Critères RGAA** (4.1.2) : 1.2, 7.1, 7.3, 8.3, 8.5, 8.6, 9.1, 10.4, 10.7, 10.11, 12.6, 12.7, 12.8, 12.9, 13.8.
 
-- **Repères (web)** : la navigation est un `<nav aria-label="Navigation principale">`, dans la Barre latérale ; le contenu est dans `<main id="contenu" tabindex="-1">`, cible du lien d'évitement ; l'Annonce est sa propre région `aria-live`, hors de `<main>`. La page déclare `lang="fr"` (`missing-lang`) et un `<title>` qui donne le titre de la page puis le nom du Support, séparés par un tiret (« Clubs - Webigestion »).
+- **Repères (web)** : la Barre latérale est le `<header>` (repère `banner`) de la page, et sur téléphone la barre haute est ce même `<header>`, qui porte le bouton du tiroir ; la navigation est un `<nav aria-label="Navigation principale">`, dans la Barre latérale ; le contenu est dans `<main id="contenu" tabindex="-1">`, cible du lien d'évitement ; l'Annonce est sa propre région `aria-live`, hors de `<main>`. La page déclare `lang="fr"` (`missing-lang`) et un `<title>` qui donne le titre de la page puis le nom du Support, séparés par un tiret (« Clubs - Webigestion »).
 - **Titres** : un seul `h1` par page, porté par l'En-tête de page ; le nom du Support dans la Barre latérale n'est pas un titre. Dans l'app, le titre de l'écran est l'en-tête sémantique de l'écran (`Semantics(header: true)`).
 - **Ordre du focus (web)** : le lien d'évitement, puis la Barre latérale (Écusson s'il mène à l'accueil, entrées de navigation, personne connectée, « Se déconnecter »), puis le contenu. Sur téléphone : le lien d'évitement, le bouton menu, puis le contenu ; le tiroir ouvert piège le focus et le rend au bouton menu.
 - **Entrée courante** : `aria-current="page"` sur le web ; dans l'app, l'état sélectionné de la destination (`Semantics(selected: true)`), lu avec son libellé et son rang (« Clubs, onglet 2 sur 4 »).

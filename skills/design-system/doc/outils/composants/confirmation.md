@@ -1,6 +1,6 @@
 ---
 nom: Confirmation
-statut: Brouillon
+statut: Spécifiée
 identifiant: [ConfirmDialog]
 plateformes: [flutter, php, react]
 theme: []
@@ -21,8 +21,8 @@ La Confirmation demande un accord avant une action qu'on ne défait pas : suppri
 
 La Confirmation est une [Fenêtre](fenetre.md) réduite : même voile, même conteneur, même anneau de focus.
 
-1. **Voile** et **conteneur** : ceux de la Fenêtre, sans bouton Fermer ni filet de pied ; largeur maximale 400 px (à arbitrer : 400 px comme la référence Katalyx ; la petite modale du tableau de bord faisait 360 px).
-2. **Question** : le titre (`h2`), en Fjalla One `font-size-title-3`, en capitales par le style, qui porte le verbe et son objet (« Supprimer ce match ? ») (à arbitrer : Titre 3 plutôt que le Titre 2 de la Fenêtre, parce qu'une question est plus longue qu'un nom de tâche et doit tenir sur deux lignes à 400 px).
+1. **Voile** et **conteneur** : ceux de la Fenêtre, sans bouton Fermer ni filet de pied ; largeur maximale 400 px, comme la référence Katalyx.
+2. **Question** : le titre (`h2`), en Fjalla One `font-size-title-3`, en capitales par le style, qui porte le verbe et son objet (« Supprimer ce match ? ») (arbitrage de Victor, #24 ; Titre 3 plutôt que le Titre 2 de la Fenêtre, parce qu'une question est plus longue qu'un nom de tâche et doit tenir sur deux lignes à 400 px).
 3. **Conséquence** : une ou deux phrases en DM Sans `font-size-body` (`font-size-body-dense` dans le tableau de bord), à l'encre `text`, qui disent ce qui sera perdu.
 4. **Actions** : Annuler (Bouton secondaire), puis le verbe de la question et son objet : Bouton danger pour une action destructrice, Bouton principal pour une action importante qui ne détruit rien. La Confirmation reprend ces variantes du [Bouton](bouton.md) telles quelles, sans les redéfinir : le danger y reste en `error` sur `surface`, jamais en aplat. Écart `space-8`, alignées à droite ; quand elles ne tiennent pas côte à côte, elles passent l'une sous l'autre, en pleine largeur, dans le même ordre.
 
@@ -46,7 +46,7 @@ Aucune action n'est à l'accent (`accent-as-error`, et aucun bouton à l'accent 
 | Échec | l'action redevient active ; un Avis d'erreur se pose entre la conséquence et les actions, et le focus y va ; la Confirmation reste ouverte |
 | Réussite | la Confirmation se ferme ; l'écran montre le résultat, ou une Annonce le dit |
 
-Pendant une action en cours, Échap et Annuler ferment la Confirmation sans arrêter l'action, dont le résultat arrive alors par une Annonce, et l'appelant désactive le déclencheur jusqu'à la réponse (à arbitrer : la règle Floor `modal-focus` veut qu'une modale se ferme toujours avec Échap ; Katalyx, lui, bloquait Échap pendant l'action pour qu'on ne la relance pas).
+Pendant une action en cours, Échap et Annuler ferment la Confirmation sans arrêter l'action, dont le résultat arrive alors par une Annonce, et l'appelant désactive le déclencheur jusqu'à la réponse (la règle Floor `modal-focus` veut qu'une modale se ferme toujours avec Échap).
 
 ## Comportement
 
@@ -77,7 +77,7 @@ Pendant une action en cours, Échap et Annuler ferment la Confirmation sans arr�
 |---|---|
 | Tab, Maj + Tab | passent d'Annuler à l'action, sans sortir |
 | Entrée, Espace | activent le Bouton qui a le focus |
-| Échap | renonce et rend le focus ; pendant l'action, ferme sans l'arrêter (à arbitrer, voir États) |
+| Échap | renonce et rend le focus ; pendant l'action, ferme sans l'arrêter (voir États) |
 
 <!-- jetons:debut confirmation-contrastes -->
 | Jeton | État | Sur | Seuil | Ratio | Tient |
@@ -110,7 +110,7 @@ Les paires des Boutons sont celles de leur Fiche [Bouton](bouton.md), que la Con
 |---|---|---|
 | `surface` | `#fcfdfe` | le fond ; le fond du Bouton danger au repos |
 | `line` | `#dde2e7` | le filet du conteneur |
-| `text` | `#15191e` | la question, la conséquence ; la base du voile (à arbitrer, voir Fenêtre) |
+| `text` | `#15191e` | la question, la conséquence ; la base du voile (voir Fenêtre) |
 | `chrome` | `#004aad` | l'action importante (Bouton principal) |
 | `on-chrome` | `#ffffff` | l'encre de l'action importante |
 | `error` | `#ad2762` | le libellé et le filet de l'action destructrice (Bouton danger) |

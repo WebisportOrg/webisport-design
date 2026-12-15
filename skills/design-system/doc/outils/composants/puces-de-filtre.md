@@ -1,6 +1,6 @@
 ---
 nom: Puces de filtre
-statut: Brouillon
+statut: Spécifiée
 identifiant: [FilterChips]
 plateformes: [flutter, php, react]
 theme: [chrome]
@@ -13,8 +13,8 @@ resume: Un groupe de boutons bascule qui restreint une liste à une ou plusieurs
 
 Les Puces de filtre restreignent une liste par les valeurs d'un seul filtre, toutes visibles d'un coup : les licences payées ou en cours, les secteurs des partenaires, les statuts des inscriptions. On les bascule souvent, d'un doigt ou d'un clic. Elles remplacent `LeagueFilter`, `MyLicencesFilterChips`, `PurchaseFilterChips`, `InscriptionStatusFiltersRow`, `PartnerSectorChipBar`, `WikiCategoryFilterBar`, `MuseumChoiceChips` dans l'app, et `pr-chip` dans le tableau de bord.
 
-- Peu de valeurs, au plus six (à arbitrer : six, ce qui tient sur une ligne de téléphone et reste court au clavier, où chaque Puce est un arrêt de tabulation) ; au-delà, une [Liste de choix](liste-de-choix.md).
-- Elles filtrent ce qui est affiché. Un choix qui s'enregistre dans un formulaire (une réponse dans la contribution au Musée) est un [Choix unique](choix-unique.md) ou une [Case à cocher](case-a-cocher.md), pas une Puce : `MuseumChoiceChips` y passe à sa migration (à arbitrer : il figure dans « Remplace », mais c'est une réponse de formulaire).
+- Peu de valeurs, au plus six (arbitrage de Victor, #24 ; six Puces tiennent sur une ligne de téléphone et restent courtes au clavier, où chaque Puce est un arrêt de tabulation) ; au-delà, une [Liste de choix](liste-de-choix.md).
+- Elles filtrent ce qui est affiché. Un choix qui s'enregistre dans un formulaire (une réponse dans la contribution au Musée) est un [Choix unique](choix-unique.md) ou une [Case à cocher](case-a-cocher.md), pas une Puce : `MuseumChoiceChips` y passe à sa migration (arbitrage de Victor, #24 ; il figure dans « Remplace », mais c'est une réponse de formulaire).
 - Dans le web, elles vivent dans la [Barre de filtres](barre-de-filtres.md) ; dans l'app, au-dessus de la liste qu'elles filtrent.
 - Une Puce ne dit pas un état (c'est un [Statut](statut.md)) et ne classe pas (c'est une [Étiquette](etiquette.md)) : elle se presse.
 - Les chiffres clés qui filtrent une liste sont une [Bande de chiffres](bande-de-chiffres.md), pas des Puces portant un compte.
@@ -145,4 +145,4 @@ Le texte d'une Puce désactivée est exempt de contraste (WCAG 1.4.3) ; il tient
 |---|---|---|---|
 | Flutter | `WSFilterChips` | le code partagé des Applications (`webisport/lib/core/widgets/`), pas `webisport_design`, qui ne livre aucun widget (ADR 0011) | `FilterChip` de Material, habillé par le `ThemeData` du paquet (`chipTheme`), en `ListView` horizontale |
 | React | `FilterChips` | Webigestion (le paquet ne livre aucun Composant React, ADR 0011) | `<button type="button" aria-pressed>` natifs dans un `role="group"` (ADR 0013) |
-| PHP | `.ws-filter-chips` | le plugin, rendu par la Barre de filtres, à la place de `pr-chip` et des puces de `table-toolbar.js` | le même balisage ; sans script, chaque Puce est un lien qui pose sa valeur dans l'URL (à arbitrer : lien sans script, bouton bascule avec script) |
+| PHP | `.ws-filter-chips` | le plugin, rendu par la Barre de filtres, à la place de `pr-chip` et des puces de `table-toolbar.js` | le même balisage ; sans script, chaque Puce est un lien qui pose sa valeur dans l'URL ; avec script, un bouton bascule (arbitrage de Victor, #24) |

@@ -1,6 +1,6 @@
 ---
 nom: Lien
-statut: Brouillon
+statut: Spécifiée
 identifiant: [Link]
 plateformes: [flutter, php, react]
 theme: [dérivé]
@@ -34,7 +34,7 @@ Le Lien mène ailleurs : à la fiche d'un Club, à un autre écran, à un site w
 
 Un Lien posé sur un nom en Fjalla One (le nom d'un Club en tête de sa carte) garde Fjalla One, ses capitales par le style et sa graisse unique ; il ne prend que la couleur et le soulignement de sa variante. Un Lien posé sur le lavis d'un Avis suit la Fiche [Avis](avis.md).
 
-Un Lien n'a pas de couleur de lien visité (à arbitrer : dans un outil, on revient chaque jour aux mêmes fiches, et une seconde couleur dirait moins que le Statut ou la date de la ligne). Il n'a pas non plus de flèche : « Revenir à la liste » se lit sans l'icône `arrow_back` du prototype (`template-arrow`).
+Un Lien n'a pas de couleur de lien visité (arbitrage de Victor, #24 ; dans un outil, on revient chaque jour aux mêmes fiches, et une seconde couleur dirait moins que le Statut ou la date de la ligne). Il n'a pas non plus de flèche : « Revenir à la liste » se lit sans l'icône `arrow_back` du prototype (`template-arrow`).
 
 ## États
 

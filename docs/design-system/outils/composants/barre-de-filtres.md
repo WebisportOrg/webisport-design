@@ -1,6 +1,6 @@
 ---
 nom: Barre de filtres
-statut: Brouillon
+statut: Spécifiée
 identifiant: [FilterBar]
 plateformes: [php, react]
 theme: []
@@ -16,8 +16,8 @@ La Barre de filtres restreint les lignes d'une [Table](table.md) : chercher un C
 - Elle n'embarque que trois Composants : le [Champ](champ.md) de type recherche, des [Listes de choix](liste-de-choix.md) et un groupe de [Puces de filtre](puces-de-filtre.md). Une plage de dates prend deux Champs date (« Du », « Au »).
 - Une Boîte de chiffres qui filtre (une étape du suivi des Clubs) reste dans la Bande de chiffres, au-dessus : la Barre ne la recopie pas.
 - Une recherche seule au-dessus d'une liste courte, sans autre filtre, est un Champ de type recherche, pas une Barre de filtres.
-- Ce qui n'est pas un filtre sort de la Barre : l'export et la création sont des [Boutons](bouton.md) de l'[En-tête de page](en-tete-de-page.md) ; le nombre de lignes par page va à la [Pagination](pagination.md) (à arbitrer, voir la Fiche Pagination) ; la bascule entre table et cartes de `view_toggle()` disparaît, puisque la Table passe elle-même en liste.
-- Les vues enregistrées et le choix des colonnes de `table-toolbar.js` restent dans le tableau de bord, hors du design system, jusqu'à ce qu'un second Support en ait besoin (à arbitrer : les garder hors de la Barre en v1, Webigestion n'en ayant pas l'usage).
+- Ce qui n'est pas un filtre sort de la Barre : l'export et la création sont des [Boutons](bouton.md) de l'[En-tête de page](en-tete-de-page.md) ; le nombre de lignes par page va à la [Pagination](pagination.md), qui le garde parce qu'il change ce qu'elle compte ; la bascule entre table et cartes de `view_toggle()` disparaît, puisque la Table passe elle-même en liste.
+- Les vues enregistrées et le choix des colonnes de `table-toolbar.js` restent dans le tableau de bord, hors du design system, jusqu'à ce qu'un second Support en ait besoin : Webigestion n'en a pas l'usage en v1 (arbitrage de Victor, #24).
 
 ## Anatomie
 
@@ -26,7 +26,7 @@ La Barre de filtres restreint les lignes d'une [Table](table.md) : chercher un C
 3. **Filtres** : des Listes de choix, chacune avec son libellé visible au-dessus (« Référent », « Sport ») et une première option « Tous » ou « Toutes ».
 4. **Puces** : au plus un groupe de Puces de filtre, avec son libellé visible, pour un filtre de peu de valeurs qu'on bascule souvent.
 5. **Effacer les filtres** : un Bouton discret, en dernier, présent seulement quand un filtre diffère de sa valeur par défaut.
-6. **Filtres actifs** : sous la Barre, une rangée de Puces de filtre retirables qui dit les valeurs choisies dans une Liste de choix à plusieurs valeurs, dont le libellé ne les montre pas toutes (à arbitrer : la garder seulement pour ces listes, comme les puces de `table-toolbar.js`, puisque la recherche, une Liste de choix simple et les Puces montrent déjà leur valeur).
+6. **Filtres actifs** : sous la Barre, une rangée de Puces de filtre retirables qui dit les valeurs choisies dans une Liste de choix à plusieurs valeurs, dont le libellé ne les montre pas toutes. Elle ne sert qu'à ces listes, comme les puces de `table-toolbar.js` : la recherche, une Liste de choix simple et les Puces montrent déjà leur valeur (arbitrage de Victor, #24).
 
 Les contrôles sont alignés sur leur bas, séparés de `space-12` à l'horizontale et de `space-8` à la verticale quand ils passent à la ligne. Leur hauteur est la hauteur compacte du Bouton, `control-height-compact` (32 px, voir [Bouton](bouton.md)).
 
@@ -36,7 +36,7 @@ Les contrôles sont alignés sur leur bas, séparés de `space-12` à l'horizont
 - **Recherche et une liste** : la forme la plus courante dans le tableau de bord ; même anatomie, moins de contrôles.
 - **Étroite** : quand la largeur de la Barre passe sous 480 px, mesurée par une requête de conteneur, le seuil de ce qui seulement s'empile (arbitrage de Victor, #24 ; la largeur où la recherche et deux Listes de choix ne tiennent plus sur une ligne), chaque contrôle prend toute la largeur, la recherche en tête, comme dans le prototype sur téléphone. Les Puces restent en ligne et passent à la ligne entre elles.
 
-Un filtre à plusieurs valeurs (`filter-multiselect.js`) prend des Puces de filtre quand il a peu de valeurs (au plus six, la règle des Puces) ; au-delà, une Liste de choix à une seule valeur. Une liste à plusieurs valeurs parmi beaucoup attend le Choix multiple (P2) ou une Liste de choix à recherche multiple sur le `Combobox` de Base UI (à arbitrer : laquelle, quand Webigestion ou le tableau de bord en aura besoin).
+Un filtre à plusieurs valeurs (`filter-multiselect.js`) prend des Puces de filtre quand il a peu de valeurs (au plus six, la règle des Puces) ; au-delà, une Liste de choix à une seule valeur. Une liste à plusieurs valeurs parmi beaucoup attend le Choix multiple (P2) ou une Liste de choix à recherche multiple sur le `Combobox` de Base UI ; le choix entre les deux se fait quand Webigestion ou le tableau de bord en a besoin (arbitrage de Victor, #24).
 
 ## États
 
@@ -51,7 +51,7 @@ La Barre n'a pas d'état propre : chacun de ses contrôles a les siens, décrits
 
 ## Comportement
 
-- **Application immédiate** : un filtre s'applique dès qu'il change, sans bouton « Filtrer ». La recherche s'applique après une courte pause de frappe (à arbitrer : 300 ms), et tout de suite à Entrée.
+- **Application immédiate** : un filtre s'applique dès qu'il change, sans bouton « Filtrer ». La recherche s'applique après une courte pause de frappe, 300 ms (arbitrage de Victor, #24), et tout de suite à Entrée.
 - **Dans l'URL** : chaque filtre est un paramètre de l'URL (comme les `$_GET` de `Webisport_Filter_Bar`), pour qu'un lien partagé ou un retour arrière retrouve la même liste. Changer un filtre ramène la Table à sa première page.
 - **Sans JavaScript** : dans le tableau de bord, la Barre est un `<form method="get">` ; sans script, un Bouton « Appliquer les filtres » apparaît et l'envoie.
 - **Annonce** : après chaque changement, la zone `role="status"` de la Table dit le nombre de résultats (« 12 Clubs ») ; le focus reste dans le contrôle qu'on vient de changer.

@@ -1,6 +1,6 @@
 ---
 nom: Annonce
-statut: Brouillon
+statut: Spécifiée
 identifiant: [Toast]
 plateformes: [flutter, php, react]
 theme: []
@@ -20,10 +20,10 @@ L'Annonce dit le résultat d'une action quand l'écran ne le montre pas de lui-m
 ## Anatomie
 
 1. **Zone** : une zone vivante, posée une fois par écran et vide au chargement, en bas à droite (`space-24` des bords) sur le web large ; sur téléphone, en bas, sur toute la largeur moins `space-16` de chaque côté. Dans l'app, au-dessus de la barre de navigation basse.
-2. **Annonce** : un aplat `text` à l'encre `surface`, rayon `radius-control`, retraits `space-8` et `space-12`, largeur maximale 440 px, **sans ombre** (à arbitrer : l'aplat foncé du prototype de Webigestion et de Material ; il se détache du contenu clair sans l'ombre que `hard-shadow-misused` interdit, là où une Annonce claire bordée se perdrait sur une Carte).
+2. **Annonce** : un aplat `text` à l'encre `surface`, rayon `radius-control`, retraits `space-8` et `space-12`, largeur maximale 440 px, **sans ombre** (l'aplat foncé du prototype de Webigestion et de Material : il se détache du contenu clair sans l'ombre que `hard-shadow-misused` interdit, là où une Annonce claire bordée se perdrait sur une Carte).
 3. **Icône** : à gauche, 20 px, à l'encre `surface`, selon le ton ; décorative, puisque le texte dit le résultat.
 4. **Texte** : une phrase, DM Sans `font-size-body-dense` (`line-height-body-dense`), à l'encre `surface`.
-5. **Action** facultative, une seule : « Annuler » après une action qu'on peut défaire ; un bouton texte à l'encre `surface`, en `font-weight-semibold`, souligné (à arbitrer : le Bouton discret prend `colored-text`, qui ne tient pas sur l'aplat `text`).
+5. **Action** facultative, une seule : « Annuler » après une action qu'on peut défaire ; un bouton texte à l'encre `surface`, en `font-weight-semibold`, souligné (arbitrage de Victor, #24 ; le Bouton discret prend `colored-text`, qui ne tient pas sur l'aplat `text`).
 6. **Fermer** : un bouton d'icône `close`, nommé « Fermer l'annonce », à droite.
 
 Les icônes et les capitales suivent les conventions de [Bouton](bouton.md) ; l'Annonce n'a pas de titre en Fjalla One.
@@ -42,13 +42,13 @@ Les couleurs d'état ne se posent pas sur l'aplat foncé : le ton se dit par l'i
 
 | État | Rendu |
 |---|---|
-| Affichée | l'Annonce, 6 secondes (à arbitrer : 6 s comme le prototype de Webigestion ; le tableau de bord en donnait 5) |
+| Affichée | l'Annonce, 6 secondes, comme dans le prototype de Webigestion |
 | Survolée ou focalisée | le décompte s'arrête, et reprend à la sortie |
 | Avec action | elle reste jusqu'à ce qu'on la ferme ou qu'on agisse (WCAG 2.2.1) |
-| Erreur | elle reste jusqu'à ce qu'on la ferme, le temps de lire quoi faire (à arbitrer) |
+| Erreur | elle reste jusqu'à ce qu'on la ferme, le temps de lire quoi faire (arbitrage de Victor, #24) |
 | Remplacée | une nouvelle Annonce remplace celle qui est affichée : il n'y en a qu'une à la fois, comme dans le prototype et le tableau de bord |
 
-L'apparition et la disparition sont un fondu d'opacité de `duration-fast`, sans glissement (même mouvement que la [Fenêtre](fenetre.md), à arbitrer avec elle).
+L'apparition et la disparition sont un fondu d'opacité de `duration-fast`, sans glissement (même mouvement que la [Fenêtre](fenetre.md)).
 
 ## Comportement
 

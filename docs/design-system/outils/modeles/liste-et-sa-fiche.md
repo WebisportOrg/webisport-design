@@ -1,6 +1,6 @@
 ---
 nom: Liste et sa fiche
-statut: Brouillon
+statut: Spécifiée
 theme: []
 resume: Une liste dense filtrée par une Bande de chiffres, puis la fiche de l'élément choisi, son identité à gauche et ses onglets à droite.
 ---
@@ -55,8 +55,8 @@ L'app n'a pas de Table (voir sa Fiche) : la liste est une colonne de lignes, fil
 
 ### La fiche
 
-- **Grand écran** : sous l'En-tête de page, deux colonnes alignées en haut : la colonne d'identité, étroite (à arbitrer : 320 px, de quoi tenir une Liste de définitions sans couper ses libellés ; le prototype R3 en fait environ 290), et la colonne de travail dans le reste, avec un écart de `space-24`. Les Cartes de la colonne d'identité s'empilent avec un écart de `space-16`.
-- **Téléphone** (sous le point de rupture large de l'[Enveloppe](enveloppe.md)) : une seule colonne. L'ordre du code ne change pas : l'en-tête, puis la colonne d'identité, puis la colonne de travail. Pour que ce qui est à faire reste dans le premier écran, chaque Carte de la colonne d'identité devient une [Section repliable](../composants/section-repliable.md) fermée, son Titre de section pour résumé (à arbitrer : le prototype R8 remet la colonne de travail avant l'identité, ce qui fait différer l'ordre de lecture d'une largeur à l'autre ; des Sections repliables gardent le même ordre partout). Les actions de l'en-tête passent sous le nom, à la ligne.
+- **Grand écran** : sous l'En-tête de page, deux colonnes alignées en haut : la colonne d'identité, étroite, 320 px (arbitrage de Victor, #24 ; de quoi tenir une Liste de définitions sans couper ses libellés), et la colonne de travail dans le reste, avec un écart de `space-24`. Les Cartes de la colonne d'identité s'empilent avec un écart de `space-16`.
+- **Téléphone** (sous le point de rupture large de l'[Enveloppe](enveloppe.md)) : une seule colonne. L'ordre du code ne change pas : l'en-tête, puis la colonne d'identité, puis la colonne de travail. Pour que ce qui est à faire reste dans le premier écran, chaque Carte de la colonne d'identité devient une [Section repliable](../composants/section-repliable.md) fermée, son Titre de section pour résumé (arbitrage de Victor, #24 ; des Sections repliables gardent le même ordre de lecture à toutes les largeurs). Les actions de l'en-tête passent sous le nom, à la ligne.
 
 ## Comportement
 

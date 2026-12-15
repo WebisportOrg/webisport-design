@@ -1,6 +1,6 @@
 ---
 nom: Pagination
-statut: Brouillon
+statut: Spécifiée
 identifiant: [Pagination]
 plateformes: [php, react]
 theme: []
@@ -22,7 +22,7 @@ La Pagination fait passer d'une page de lignes à l'autre, sous une [Table](tabl
 
 1. **Navigation** : un `<nav>` nommé « Pagination », sur toute la largeur de la Table.
 2. **Étendue** : à gauche, ce que montre la page et le total (« 26 à 50 sur 146 Clubs »), en DM Sans, `font-size-body-dense`, `text-muted`.
-3. **Nombre de lignes par page** (facultatif) : une [Liste de choix](liste-de-choix.md) compacte, « Lignes par page », entre l'étendue et les pages (à arbitrer : ici, comme `renderPagination` aujourd'hui, ou dans la Barre de filtres, comme `per_page()` de `Webisport_Filter_Bar` ; la Pagination le garde parce qu'il change ce qu'elle compte).
+3. **Nombre de lignes par page** (facultatif) : une [Liste de choix](liste-de-choix.md) compacte, « Lignes par page », entre l'étendue et les pages (arbitrage de Victor, #24 ; comme `renderPagination` aujourd'hui, la Pagination le garde parce qu'il change ce qu'elle compte).
 4. **Précédente**, **Suivante** : aux deux bouts de la liste des pages, une icône (`chevron_left`, `chevron_right`) et leur libellé visible, en DM Sans (`font-text`), `font-weight-semibold`, `font-size-body-dense` et `line-height-body-dense`, en casse normale (le libellé d'un contrôle, arbitrage de Victor, #24) ; le libellé se masque en variante étroite, et reste lu.
 5. **Pages** : la première, la dernière, la courante et ses deux voisines, en Fjalla One (`font-display`) avec `tnum`, `font-size-label` et `line-height-label` (le rôle reste aux numéros, arbitrage de Victor, #24), dans des cases carrées de la hauteur compacte du Bouton, `control-height-compact` (32 px, voir [Bouton](bouton.md)), à rayon `radius-control`.
 6. **Élision** : « … » à la place des pages omises, en `text-muted`, masquée au lecteur d'écran.

@@ -1,6 +1,6 @@
 ---
 nom: Portrait
-statut: Brouillon
+statut: Spécifiée
 identifiant: [Avatar]
 plateformes: [flutter, php, react]
 theme: []
@@ -35,12 +35,12 @@ Les conventions communes aux Composants des Outils (rayons, hauteurs, focus) son
 | un prénom et un nom | l'initiale du prénom et celle du nom | « Nadia Ferrand » → « NF » ; « Gilles Aubry » → « GA » |
 | un prénom composé | l'initiale du premier prénom | « Jean-Marc Aubry » → « JA » |
 | un seul mot (prénom seul, nom seul, pseudonyme) | ses deux premières lettres, la seconde en minuscule | « Nadia » → « Na » ; « Ferrand » → « Fe » |
-| un nom à particule | la particule ne compte pas (à arbitrer : règle reprise des initiales d'un Club, où les articles et « de » ne comptent pas) | « Sonia de Keller » → « SK » |
+| un nom à particule | la particule ne compte pas (règle reprise des initiales d'un Club, où les articles et « de » ne comptent pas) | « Sonia de Keller » → « SK » |
 | rien, ou aucune lettre | l'icône `person` | — |
 
 Les lettres gardent leurs accents (« Élodie » → « Él »). La première lettre est une capitale, la seconde une capitale si elle est l'initiale du nom, une minuscule sinon : la casse vient de la règle, jamais du style. Le Portrait ne prend donc pas de `text-transform`, qui ferait « NA » d'un prénom seul.
 
-(à arbitrer : la règle des deux lettres pourrait vivre une seule fois dans le paquet, en TypeScript et en Dart, comme la règle de dérivation du Thème ; sinon chaque Support l'écrit, et les exemples de ce tableau deviennent ses tests.)
+La règle des deux lettres vit une seule fois dans le paquet, en TypeScript et en Dart, comme la règle de dérivation du Thème ; elle y entre au code du premier Support qui pose un Portrait, et les exemples de ce tableau deviennent ses tests (arbitrage de Victor, #24).
 
 ## Variantes
 
@@ -53,7 +53,7 @@ Une seule variante, la taille. La couleur ne varie pas : ni couleur par personne
 | 48 px (`target-touch`) | l'en-tête d'une fiche, une liste de l'app | `font-size-title-3` |
 | 64 px | le profil d'une personne dans l'app | `font-size-title-2` |
 
-(à arbitrer : quatre tailles, relevées dans le prototype de Webigestion (24 px) et dans `AvatarImage` (64 px), sans jeton de taille propre ; 64 px n'est pas un cran de l'échelle et demanderait un jeton s'il reste.)
+Les quatre tailles sont relevées dans le prototype de Webigestion (24 px) et dans `AvatarImage` (64 px) (arbitrage de Victor, #24). 64 px n'est pas un cran de l'échelle : cette taille demande un jeton, à ajouter à la source au code du Pilote des apps.
 
 Les initiales sont en Fjalla One (`font-display`), à interlettrage nul, à la taille du rôle donné par le tableau ; les initiales d'un Club prennent le même rôle à côté égal (Fondation [Écusson](../../socle/fondations/ecusson.md)).
 

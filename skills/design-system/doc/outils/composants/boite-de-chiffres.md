@@ -1,6 +1,6 @@
 ---
 nom: Boîte de chiffres
-statut: Brouillon
+statut: Spécifiée
 identifiant: [NumberBox]
 plateformes: [flutter, php, react]
 theme: [chrome]
@@ -24,18 +24,18 @@ La géométrie de l'ombre dure n'est pas redéfinie ici : elle est dans la Fonda
 
 1. **Cadre** : fond `surface`, filet de 1 px `line`, rayon `radius-control`, ombre `shadow-hard` (2 px, 3 px, sans flou), retrait `space-8` en haut et en bas, `space-12` sur les côtés.
 2. **Chiffre** : Fjalla One (`font-display`), chiffres tabulaires (`tnum`), `font-size-title-2` et `line-height-title-2`, `text`. Un chiffre peut porter une unité courte (« 412 », « 1 280 € », « 18 h 30 »).
-3. **Libellé** : sous le chiffre, aligné à gauche avec lui ; DM Sans `font-size-body-dense` et `line-height-body-dense`, `text-muted`, sur une ligne, puis à la ligne s'il le faut, jamais tronqué (à arbitrer : la capture R2 met le libellé sous le chiffre en DM Sans ; `NumberSquare` le met en capitales de Fjalla One ; DM Sans se lit mieux à 14 px et garde les capitales pour le chiffre).
+3. **Libellé** : sous le chiffre, aligné à gauche avec lui ; DM Sans `font-size-body-dense` et `line-height-body-dense`, `text-muted`, sur une ligne, puis à la ligne s'il le faut, jamais tronqué (comme dans la capture R2 ; DM Sans se lit mieux à 14 px et garde les capitales pour le chiffre).
 
-Le chiffre et le libellé sont alignés à gauche dans le tableau de bord et Webigestion (capture R2), centrés dans l'app comme `NumberSquare` (à arbitrer : l'app range ses Boîtes en petites rangées centrées sous un en-tête de match ; le web les range en bande de la largeur du contenu, où l'alignement à gauche suit la lecture).
+Le chiffre et le libellé sont alignés à gauche dans le tableau de bord et Webigestion (capture R2), centrés dans l'app comme `NumberSquare` (arbitrage de Victor, #24 ; l'app range ses Boîtes en petites rangées centrées sous un en-tête de match, le web les range en bande de la largeur du contenu, où l'alignement à gauche suit la lecture).
 
 ## Variantes
 
 - **Simple** (défaut) : le cadre sur `surface`.
 - **Mise en avant** : aplat de `chrome`, chiffre et libellé en `on-chrome`, filet de la couleur du chrome ; elle garde son ombre (Signature 2). Pour une valeur qui se distingue des autres et ne filtre rien : le jour sélectionné d'un sélecteur de l'app, le total d'une commande.
 - **Filtre** : un bouton bascule (`aria-pressed`), dans une Bande. Au repos, le cadre simple au filet `field-border`, comme un Bouton secondaire, pour qu'on le reconnaisse comme un contrôle ; pressée, l'aplat de la Mise en avant. Une seule Boîte pressée à la fois dans sa Bande.
-- **Taille** : `font-size-title-2` (22 px) par défaut ; `font-size-title-1` (30 px) pour une Boîte seule qui porte le chiffre principal d'un écran de l'app (à arbitrer : `NumberSquare` emploie `headlineSmall`, 24 px, qui n'est pas dans l'échelle ; 22 px garde la Bande compacte dans le tableau de bord).
+- **Taille** : `font-size-title-2` (22 px) par défaut ; `font-size-title-1` (30 px) pour une Boîte seule qui porte le chiffre principal d'un écran de l'app (arbitrage de Victor, #24 ; 22 px gardent la Bande compacte dans le tableau de bord, et les 24 px de `headlineSmall`, qu'employait `NumberSquare`, ne sont pas dans l'échelle).
 
-Pas de ton d'état : le chiffre ne prend ni `success`, ni `warning`, ni `error`, comme le faisait `NumberSquare` pour les présents et les absents. L'état se dit par le libellé (« Présents », « Absents »), et, si l'écran le demande, par l'icône du [Statut](statut.md) devant le libellé, en `text-muted` (à arbitrer : un chiffre coloré se lit plus vite, mais le vert et le rouge de part et d'autre d'une Bande portent un sens par la couleur, et la Signature 2 n'a que le chrome comme couleur ; la voie inverse serait le chiffre au ton d'état, doublé de l'icône).
+Pas de ton d'état : le chiffre ne prend ni `success`, ni `warning`, ni `error`, comme le faisait `NumberSquare` pour les présents et les absents. L'état se dit par le libellé (« Présents », « Absents »), et, si l'écran le demande, par l'icône du [Statut](statut.md) devant le libellé, en `text-muted` (arbitrage de Victor, #24 ; le vert et le rouge de part et d'autre d'une Bande porteraient un sens par la couleur, et la Signature 2 n'a que le chrome comme couleur).
 
 ## États
 

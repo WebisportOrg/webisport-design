@@ -1,6 +1,6 @@
 ---
 nom: Statut
-statut: Brouillon
+statut: Spécifiée
 identifiant: [Status]
 plateformes: [flutter, php, react]
 theme: []
@@ -49,7 +49,7 @@ Cette Fiche ne touche pas au plugin : la migration se fait dans le plugin, au Pi
 
 ## Anatomie
 
-1. **Conteneur** : le lavis du ton, rayon `radius-control`, sans bordure. Marges `space-2` en haut et en bas, `space-8` à gauche et à droite (à arbitrer : relevées dans le prototype de Webigestion, qui donnent un Statut de 24 px de haut avec un libellé de 14 px, à la hauteur d'une Étiquette).
+1. **Conteneur** : le lavis du ton, rayon `radius-control`, sans bordure. Marges `space-2` en haut et en bas, `space-8` à gauche et à droite (relevées dans le prototype de Webigestion, qui donnent un Statut de 24 px de haut avec un libellé de 14 px, à la hauteur d'une Étiquette).
 2. **Icône** : Material Symbols Rounded, au contour, de 16 px, centrée sur la ligne du libellé, à gauche de lui, à `space-4` de lui, de la couleur du ton. Présente pour les tons succès, attention et erreur, et pour le neutre « en cours » ; absente du neutre simple.
 3. **Libellé** : DM Sans (`font-text`), `font-size-body-dense`, `font-weight-semibold`, `line-height-body-dense`, de la couleur du ton, sur une seule ligne, en casse normale (le libellé court d'un contrôle, arbitrage de Victor, #24).
 
@@ -65,7 +65,7 @@ Un seul paramètre, le ton. L'icône suit le ton ; l'appelant ne la choisit pas,
 | `warning` | `warning` | `warning-tint` | `warning` |
 | `error` | `error` | `error-tint` | `error` |
 | `neutral` | `text` | `background` | aucune |
-| `neutral` « en cours » (`pending`) | `text` | `background` | `schedule` (à arbitrer : `schedule` plutôt que `progress_activity`, dont le dessin de chargement appelle une rotation que le Statut n'a pas) |
+| `neutral` « en cours » (`pending`) | `text` | `background` | `schedule` (arbitrage de Victor, #24 ; le dessin de chargement de `progress_activity` appelle une rotation que le Statut n'a pas) |
 
 Le neutre prend `text`, pas `text-muted` : le rôle `text-muted` ne porte jamais une information décisive, et un état en est une. Son lavis est `background`, le lavis neutre de la Fondation Couleur (celui de l'Avis d'information). Posé sur `background` (fond de l'écran), le lavis neutre se confond avec le fond : le libellé suffit, et le Statut se pose d'ordinaire sur `surface` (Carte, Table).
 

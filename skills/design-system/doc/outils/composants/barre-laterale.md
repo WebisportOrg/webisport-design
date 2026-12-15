@@ -1,6 +1,6 @@
 ---
 nom: Barre latérale
-statut: Brouillon
+statut: Spécifiée
 identifiant: [Sidebar]
 plateformes: [php, react]
 theme: [chrome]
@@ -28,33 +28,33 @@ La Barre latérale porte la navigation principale du tableau de bord et de Webig
 3. **Titre de groupe** : Fjalla One en `font-size-label` et `line-height-label`, capitales par le style, en `on-chrome` (écrit « Sur le terrain » dans la source, jamais « SUR LE TERRAIN » comme dans `render_navigation`).
 4. **Entrée** : un lien de la hauteur du [Bouton](bouton.md), `control-height` (40 px), rayon `radius-control`, retrait `space-12` ; une icône Material Symbols Rounded de 20 px au contour, l'écart `space-12`, le libellé en DM Sans (`font-text`), `font-weight-semibold`, `font-size-body-dense` et `line-height-body-dense`, en casse normale, `on-chrome` (le libellé d'un contrôle, arbitrage de Victor, #24). Écart de `space-4` entre deux entrées.
 5. **Compteur** (facultatif) : au bout de l'entrée, aligné à droite. Son dessin et ses couleurs sont ceux du [Compteur](compteur.md) ; zéro n'affiche rien.
-6. **Pied** : la personne connectée, son [Portrait](portrait.md) et son nom, qui ouvrent un [Menu](menu.md) de ses actions (« Se déconnecter ») (à arbitrer : le tableau de bord met la personne en tête avec un lien « Déconnexion », le prototype de Webigestion au pied ; le pied laisse l'en-tête à l'identité). Sur des données fictives, la Mention de démonstration s'y pose (« Données fictives », règle `demo-data-unmarked`).
+6. **Pied** : la personne connectée, son [Portrait](portrait.md) et son nom, qui ouvrent un [Menu](menu.md) de ses actions (« Se déconnecter ») ; au pied, comme dans le prototype de Webigestion, elle laisse l'en-tête à l'identité (arbitrage de Victor, #24). Sur des données fictives, la Mention de démonstration s'y pose (« Données fictives », règle `demo-data-unmarked`).
 7. **Bandes** : le petit groupe de la barre latérale (3 bandes, épaisseur 10, cadre 200 × 90, Fondation [Signatures](../../socle/fondations/signatures.md)), au pied, décoratif. C'est le seul groupe de bandes de l'écran (`bands-misused`) : le contenu n'en porte pas d'autre, et un [État vide](etat-vide.md) dans le contenu n'a pas de bandes ; il garde son icône et son texte (arbitrage de Victor, #24).
 8. **Limite avec le contenu** : la Barre latérale n'a ni rayon ni filet. Le contenu clair qui la touche arrondit son seul coin haut gauche, celui qui touche la Barre latérale, en `radius-corner` ; les trois autres restent droits. C'est la Signature 3 : « le seul coin qui touche le chrome ; à droite quand le chrome est en haut, en haut à gauche sous une barre latérale » (arbitrage de Victor, #24). Le Modèle [Enveloppe](../modeles/enveloppe.md) le pose.
 
-Largeur : 240 px dépliée (à arbitrer : le prototype fait 216 px ; 240 px tient « Club des partenaires » et son Compteur sans couper le libellé).
+Largeur : 240 px dépliée, de quoi tenir « Club des partenaires » et son Compteur sans couper le libellé (arbitrage de Victor, #24).
 
 ## Variantes
 
 | Variante | Où | Ce qui change |
 |---|---|---|
 | Dépliée (défaut) | au-dessus du point de rupture large | 240 px, icône et libellé de chaque entrée |
-| Repliée | au-dessus du point de rupture large, au choix de la personne (le tableau de bord la propose déjà) | 64 px (à arbitrer : une icône de 20 px, son retrait et la cible) ; l'Écusson passe à 24 px, sa taille minimale ; le nom du Support, les titres de groupe et les bandes disparaissent ; chaque libellé devient le nom accessible de son entrée et s'affiche en Infobulle au survol et au focus ; le Compteur se pose sur l'icône |
+| Repliée | au-dessus du point de rupture large, au choix de la personne (le tableau de bord la propose déjà) | 64 px (arbitrage de Victor, #24 ; une icône de 20 px, son retrait et la cible) ; l'Écusson passe à 24 px, sa taille minimale ; le nom du Support, les titres de groupe et les bandes disparaissent ; chaque libellé devient le nom accessible de son entrée et s'affiche en Infobulle au survol et au focus ; le Compteur se pose sur l'icône |
 | Tiroir | sous le point de rupture large | le même contenu, dans un tiroir modal ouvert depuis une barre haute au chrome |
 
 **Le point de rupture large** est celui du Modèle Enveloppe : 1024 px de fenêtre, sous lequel 240 px de Barre latérale laisseraient moins de 784 px au contenu d'une fiche à deux colonnes ; en dessous, la Barre latérale passe en tiroir (arbitrage de Victor, #24).
 
 **La barre haute du téléphone**, au chrome, sur toute la largeur (son comportement au défilement est celui du Modèle [Enveloppe](../modeles/enveloppe.md)) : le bouton « Ouvrir la navigation » (icône `menu`, cible de 48 × 48 px, `target-touch`), l'Écusson à 24 px ou l'Emblème, et le nom du Club ou du Support en Fjalla One `font-size-title-3`, `on-chrome`. Pas de barre d'onglets en bas sur le web. Le titre de la page reste dans l'[En-tête de page](en-tete-de-page.md).
 
-**Le tiroir** s'ouvre depuis la gauche, sur toute la hauteur, à la largeur de la Barre latérale dépliée (au plus la largeur de l'écran moins 48 px, pour laisser voir la page dessous). Il porte en tête le bouton « Fermer la navigation » (icône `close`), puis l'en-tête, la navigation et le pied. Il se pose sur le voile des Fenêtres (à arbitrer : le voile n'a pas encore de rôle, il vient avec la Fondation Élévation ; la Fiche [Fenêtre](fenetre.md) le fixe).
+**Le tiroir** s'ouvre depuis la gauche, sur toute la hauteur, à la largeur de la Barre latérale dépliée (au plus la largeur de l'écran moins 48 px, pour laisser voir la page dessous). Il porte en tête le bouton « Fermer la navigation » (icône `close`), puis l'en-tête, la navigation et le pied. Il se pose sur le voile des Fenêtres, que la Fiche [Fenêtre](fenetre.md) fixe jusqu'à la Fondation Élévation.
 
 ## États
 
 | État | Rendu | Contraste mesuré |
 |---|---|---|
 | Repos | libellé et icône `on-chrome`, sans fond | `on-chrome` sur `chrome`, 4,5:1 |
-| Survol | libellé souligné, d'un trait de 1 px (à arbitrer : aucun rôle de lavis transparent n'existe sur le chrome, et un soulignement ne demande aucune couleur) | le même |
-| Courante | fond `surface`, libellé `colored-text`, de la même graisse que les autres entrées, icône pleine en `colored-text` ; `aria-current` (à arbitrer : le prototype et la colonne Thème de l'inventaire, « chrome » seul ; la Fondation Couleur permettrait l'aplat d'accent avec `on-accent`, comme l'onglet actif de la navigation basse de l'app, mais deux couleurs de Club proches le confondraient avec le chrome) | `colored-text` sur `surface`, 4,5:1 ; la forme `surface` sur `chrome`, 3:1 |
+| Survol | libellé souligné, d'un trait de 1 px (arbitrage de Victor, #24 ; aucun rôle de lavis transparent n'existe sur le chrome, et un soulignement ne demande aucune couleur) | le même |
+| Courante | fond `surface`, libellé `colored-text`, de la même graisse que les autres entrées, icône pleine en `colored-text` ; `aria-current` (comme le prototype et la colonne Thème de l'inventaire, « chrome » seul ; pas d'aplat d'accent, que deux couleurs de Club proches confondraient avec le chrome) | `colored-text` sur `surface`, 4,5:1 ; la forme `surface` sur `chrome`, 3:1 |
 | Focus | l'anneau double `focus` et `focus-backing`, instantané ; sur le chrome, c'est le contre-anneau `focus-backing` qui se voit | `focus-backing` sur `chrome`, `focus` sur `surface`, 3:1 |
 | Désactivé | aucun : une entrée que la personne ne peut pas ouvrir n'est pas montrée, comme `render_navigation` le fait déjà selon ses droits | — |
 
@@ -81,7 +81,7 @@ La page courante ne repose jamais sur la seule couleur : la forme claire et l'ic
 
 **Critères RGAA** (4.1.2) : 1.1, 1.2, 3.1, 3.2, 3.3, 7.1, 7.3, 10.7, 12.1, 12.6, 12.7, 12.8.
 
-- **Structure** : la Barre latérale est un `<header>` (repère `banner`) qui porte l'en-tête du Support et le `<nav aria-label="Navigation principale">` ; sur téléphone, la barre haute est ce `<header>` (à arbitrer avec le Modèle Enveloppe, qui fixe les repères de la page). Chaque titre de groupe nomme sa liste (`aria-labelledby`) ; ce n'est pas un titre de la page.
+- **Structure** : la Barre latérale est un `<header>` (repère `banner`) qui porte l'en-tête du Support et le `<nav aria-label="Navigation principale">` ; sur téléphone, la barre haute est ce `<header>` (arbitrage de Victor, #24 ; le Modèle [Enveloppe](../modeles/enveloppe.md) fixe les repères de la page). Chaque titre de groupe nomme sa liste (`aria-labelledby`) ; ce n'est pas un titre de la page.
 - **Lien d'évitement** : « Aller au contenu » précède la Barre latérale dans l'ordre du focus ; l'Enveloppe le porte (RGAA 12.7).
 - **Nom de l'en-tête** : le lien de l'en-tête se nomme par sa destination et reprend le texte visible (« Accueil du FC Exemple »). L'Écusson à côté du nom du Club est décoratif (`alt=""`), comme l'Emblème à côté de « Webigestion ».
 - **Entrées** : les icônes sont décoratives (`aria-hidden="true"`) ; le libellé est toujours écrit, ou nom accessible dans la variante repliée. Le Compteur est lu avec le libellé (« Brouillons, 4 à relire »).
