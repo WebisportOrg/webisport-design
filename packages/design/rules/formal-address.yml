@@ -10,13 +10,10 @@ rule:
   all:
     - any:
         - regex: '(?i)\b(?:tu|toi|ta|tes|te)\b|\bt[''’]\p{L}'
-        # « ton » possessif, mais pas le nom après un déterminant (« le ton du message ») ; une
-        # phrase qui emploie les deux reste signalée.
-        - all:
-            - regex: '(?i)\bton\b'
-            - not:
-                regex: '(?i)\b(?:le|un|du|au|ce|quel|même)\s+ton\b'
-        - regex: '(?i)\b(?:le|un|du|au|ce|quel|même)\s+ton\b[\s\S]*\bton\b|\bton\b[\s\S]*\b(?:le|un|du|au|ce|quel|même)\s+ton\b'
+        # « ton » possessif : un « ton » que ne précède pas un déterminant (le, un, du, au, ce,
+        # quel, même), qui en fait le nom (« le ton du message »). Les regex d'ast-grep n'ont pas
+        # de lookbehind : le mot qui précède est décrit par tout ce qui n'est pas un déterminant.
+        - regex: '(?i)^\s*ton\b|[^\p{L}\s]\s*ton\b|(?:^|[^\p{L}])(?:\p{L}|[^ludac\P{L}]\p{L}|l[^e\P{L}]|u[^n\P{L}]|d[^u\P{L}]|a[^u\P{L}]|c[^e\P{L}]|\p{L}{3}|[^qm\P{L}]\p{L}{3}|q[^u\P{L}]\p{L}{2}|qu[^e\P{L}]\p{L}|que[^l\P{L}]|m[^ê\P{L}]\p{L}{2}|mê[^m\P{L}]\p{L}|mêm[^e\P{L}]|\p{L}{5,})\s+ton\b'
     - regex: '\p{L}\s+\p{L}'
 ---
 id: formal-address/php
@@ -28,13 +25,10 @@ rule:
   all:
     - any:
         - regex: '(?i)\b(?:tu|toi|ta|tes|te)\b|\bt[''’]\p{L}'
-        # « ton » possessif, mais pas le nom après un déterminant (« le ton du message ») ; une
-        # phrase qui emploie les deux reste signalée.
-        - all:
-            - regex: '(?i)\bton\b'
-            - not:
-                regex: '(?i)\b(?:le|un|du|au|ce|quel|même)\s+ton\b'
-        - regex: '(?i)\b(?:le|un|du|au|ce|quel|même)\s+ton\b[\s\S]*\bton\b|\bton\b[\s\S]*\b(?:le|un|du|au|ce|quel|même)\s+ton\b'
+        # « ton » possessif : un « ton » que ne précède pas un déterminant (le, un, du, au, ce,
+        # quel, même), qui en fait le nom (« le ton du message »). Les regex d'ast-grep n'ont pas
+        # de lookbehind : le mot qui précède est décrit par tout ce qui n'est pas un déterminant.
+        - regex: '(?i)^\s*ton\b|[^\p{L}\s]\s*ton\b|(?:^|[^\p{L}])(?:\p{L}|[^ludac\P{L}]\p{L}|l[^e\P{L}]|u[^n\P{L}]|d[^u\P{L}]|a[^u\P{L}]|c[^e\P{L}]|\p{L}{3}|[^qm\P{L}]\p{L}{3}|q[^u\P{L}]\p{L}{2}|qu[^e\P{L}]\p{L}|que[^l\P{L}]|m[^ê\P{L}]\p{L}{2}|mê[^m\P{L}]\p{L}|mêm[^e\P{L}]|\p{L}{5,})\s+ton\b'
     - regex: '\p{L}\s+\p{L}'
 ---
 id: formal-address/tsx
@@ -48,11 +42,8 @@ rule:
   all:
     - any:
         - regex: '(?i)\b(?:tu|toi|ta|tes|te)\b|\bt[''’]\p{L}'
-        # « ton » possessif, mais pas le nom après un déterminant (« le ton du message ») ; une
-        # phrase qui emploie les deux reste signalée.
-        - all:
-            - regex: '(?i)\bton\b'
-            - not:
-                regex: '(?i)\b(?:le|un|du|au|ce|quel|même)\s+ton\b'
-        - regex: '(?i)\b(?:le|un|du|au|ce|quel|même)\s+ton\b[\s\S]*\bton\b|\bton\b[\s\S]*\b(?:le|un|du|au|ce|quel|même)\s+ton\b'
+        # « ton » possessif : un « ton » que ne précède pas un déterminant (le, un, du, au, ce,
+        # quel, même), qui en fait le nom (« le ton du message »). Les regex d'ast-grep n'ont pas
+        # de lookbehind : le mot qui précède est décrit par tout ce qui n'est pas un déterminant.
+        - regex: '(?i)^\s*ton\b|[^\p{L}\s]\s*ton\b|(?:^|[^\p{L}])(?:\p{L}|[^ludac\P{L}]\p{L}|l[^e\P{L}]|u[^n\P{L}]|d[^u\P{L}]|a[^u\P{L}]|c[^e\P{L}]|\p{L}{3}|[^qm\P{L}]\p{L}{3}|q[^u\P{L}]\p{L}{2}|qu[^e\P{L}]\p{L}|que[^l\P{L}]|m[^ê\P{L}]\p{L}{2}|mê[^m\P{L}]\p{L}|mêm[^e\P{L}]|\p{L}{5,})\s+ton\b'
     - regex: '\p{L}\s+\p{L}'
