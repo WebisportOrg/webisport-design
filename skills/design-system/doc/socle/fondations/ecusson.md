@@ -14,7 +14,7 @@ L'Écusson est le logotype d'un Club, sa propriété : le design system dit seul
 - Il se pose sur une **pastille claire** quand son fond ne le porte pas.
 - Un nouvel Écusson s'applique tout de suite sur le web, mais demande une nouvelle version de l'Application de Club : l'icône, l'écran de démarrage et les fiches des stores restent figés au build.
 - Sur un Support d'un Club, ni l'Emblème ni Néo ne l'accompagnent, et « Propulsé par Webisport » ne se pose jamais à côté de lui.
-- Sur un **écran à l'identité Webisport** qui montre des Clubs (la liste des Clubs de Webigestion, le choix d'un adversaire), l'Écusson s'affiche tel quel, comme une image, et l'écran ne prend jamais le Thème du Club. À défaut d'Écusson, ses **initiales** se posent sur le chrome du Thème résolu du Club : c'est la seule place où les couleurs d'un Club entrent dans un écran Webisport (#26).
+- Sur un **écran à l'identité Webisport** qui montre des Clubs (la liste des Clubs de Webigestion, le choix d'un adversaire), l'Écusson s'affiche tel quel, comme une image, et l'écran ne prend jamais le Thème du Club. À défaut d'Écusson, ses **initiales** se posent sur le chrome du Thème résolu du Club : avec l'aperçu du Champ couleur qui les saisit, c'est la seule place où les couleurs d'un Club entrent dans un écran Webisport (#26).
 
 Elle ne fixe pas : le dessin de l'Écusson, ni les gabarits de l'icône d'app, de l'écran de démarrage et des fiches des stores (récit 48, ticket des tracés). Ses valeurs n'ont pas de jeton ; le conseil d'agents du ticket #18 a tranché la taille minimale et la zone de protection, et Victor la pastille, où le conseil s'est divisé (#21).
 
@@ -27,7 +27,7 @@ Elle ne fixe pas : le dessin de l'Écusson, ni les gabarits de l'icône d'app, d
 - **Règle** · Floor · lint `missing-alt` : l'Écusson se dit « Écusson du <Club> », et il est décoratif à côté du nom du Club.
 - **Règle** · Reflex · relecture : l'Écusson prend la pastille claire dès que son bord se perd sur le fond (un Écusson foncé sur le chrome, un Écusson blanc sur le fond clair).
 - **Règle** · Reflex · relecture : dans l'en-tête blanc des E-mails, l'Écusson tient sans pastille (ADR 0010).
-- **Règle** · Floor · relecture `raw-club-color` : sur un écran à l'identité Webisport, les couleurs d'un Club n'apparaissent que dans les initiales qui remplacent son Écusson, prises à son Thème résolu.
+- **Règle** · Floor · relecture `raw-club-color` : sur un écran à l'identité Webisport, les couleurs d'un Club n'apparaissent que dans les initiales qui remplacent son Écusson, prises à son Thème résolu, et dans l'aperçu du Champ où on les saisit.
 
 ## Échelle ou valeurs
 
@@ -54,7 +54,7 @@ L'Écusson fictif des Planches (un bouclier de rapport 1,15) sert à les juger.
 | initiales | deux lettres : les initiales des deux premiers mots significatifs du nom court du Club (« FC Exemple » → « FE »), ou les deux premières lettres d'un nom d'un seul mot (« Exemple » → « Ex ») ; les articles et « de » ne comptent pas | règle du Portrait (#24), adaptée |
 | fond et encre | `chrome` et `on-chrome` du Thème résolu du Club, calculés par la règle de dérivation (ADR 0006), jamais une couleur saisie | ADR 0004 et 0006 |
 | forme | carré à rayon `radius-control`, pour ne pas se confondre avec un Portrait, qui est rond | #26 |
-| police | Fjalla One, à 40 % du côté de la boîte | Typographie |
+| police | Fjalla One, au rôle de l'échelle typographique de la Gamme que prennent les initiales d'un Portrait de même côté : jamais une taille hors de l'échelle | Typographie ; #26 |
 
 Un Club sans Thème résolu (fiche en cours de création) prend le chrome de repli `color.fallback-chrome` et l'encre claire.
 
