@@ -392,8 +392,8 @@
   },
   "font-size-body": {
     "$type": "dimension",
-    "$value": "{dimension.font-size-publication-15}",
-    "$description": "DM Sans 15 px, le corps de page du Site public.",
+    "$value": "{dimension.font-size-text-16}",
+    "$description": "DM Sans 16 px, le corps de page, comme les Outils (tranché par Victor, #21).",
     "$extensions": {
       "fr.webisport.design": {
         "usage": "Corps de page.",
@@ -416,8 +416,8 @@
   },
   "line-height-body": {
     "$type": "dimension",
-    "$value": "{dimension.line-height-22-5}",
-    "$description": "Interligne de font-size-body (1,5).",
+    "$value": "{dimension.line-height-24}",
+    "$description": "Interligne de font-size-body (24 px, comme les Outils).",
     "$extensions": {
       "fr.webisport.design": {
         "usage": "Interligne de la taille du même nom.",

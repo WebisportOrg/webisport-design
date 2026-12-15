@@ -1,5 +1,5 @@
 {
-  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Deux couleurs claires », fictif. Deux couleurs claires et proches : chrome de repli, accent à encre foncée, avertissement à moins de 3:1. Couleurs saisies #f5c77e et #9fd3ee, règle de dérivation v1, chrome de repli ; avertissements : low-contrast-between.",
+  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Deux couleurs claires », fictif. Deux couleurs claires et proches : chrome de repli, accent à encre foncée, avertissement à moins de 3:1. Couleurs saisies #f5c77e et #9fd3ee, règle de dérivation v2, chrome de repli ; avertissements : low-contrast-between.",
   "chrome": {
     "$type": "color",
     "$value": {
@@ -43,9 +43,9 @@
     "$type": "color",
     "$value": {
       "colorSpace": "srgb",
-      "components": [0.6235, 0.8275, 0.9333],
+      "components": [0.9608, 0.7804, 0.4941],
       "alpha": 1,
-      "hex": "#9fd3ee"
+      "hex": "#f5c77e"
     },
     "$description": "L’accent : l’autre couleur du Thème, en aplat exact, rare.",
     "$extensions": {

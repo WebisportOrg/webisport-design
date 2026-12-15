@@ -372,7 +372,9 @@ describe('webisport-design verifier : le Cliquet', () => {
     })
     expect(encore.status).toBe(1)
     expect(encore.stdout).toContain('src/a.tsx hardcoded-color : 2 au Cliquet pour 1 à la base')
-  })
+    // Sept lancements de la commande à la suite, chacun avec ast-grep sur toutes les règles : 3 s
+    // seul, mais plus de 15 s mesurés quand toute la suite se partage la machine.
+  }, 60_000)
 
   it('refuse une entrée écrite à la main pour une règle déjà active à la base', () => {
     const racine = supportInitialise(OUTILS, { 'src/a.tsx': CARTE(['bg-surface']) })

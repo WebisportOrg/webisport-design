@@ -1,5 +1,5 @@
 {
-  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Deux couleurs trop proches », fictif. Deux couleurs foncées de luminance voisine : avertissement à moins de 3:1. Couleurs saisies #2252a6 et #5b2c91, règle de dérivation v1 ; avertissements : low-contrast-between.",
+  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Deux couleurs trop proches », fictif. Deux couleurs foncées de luminance voisine : avertissement à moins de 3:1. Couleurs saisies #2252a6 et #5b2c91, règle de dérivation v2 ; avertissements : low-contrast-between.",
   "chrome": {
     "$type": "color",
     "$value": {

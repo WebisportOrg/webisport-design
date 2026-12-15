@@ -21,7 +21,7 @@ class WsResolvedTheme {
 
   /// L'identité Webisport, passée par la même règle (récit 27).
   static const WsResolvedTheme webisport = WsResolvedTheme(
-    version: 1,
+    version: 2,
     chrome: WsWebisportTheme.chrome,
     onChrome: WsWebisportTheme.onChrome,
     accent: WsWebisportTheme.accent,

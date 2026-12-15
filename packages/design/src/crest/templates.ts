@@ -5,7 +5,7 @@
 // l'outil de son choix. Un contenu des stores est consacré au Club : il porte son Thème, sans
 // Emblème ni Néo, et se termine par « Propulsé par Webisport », loin de l'Écusson (ADR 0001, 0010). L'Écusson n'est jamais
 // recoloré, recadré ni déformé (Fiche Écusson) : il est posé tel quel, proportions gardées, sur une
-// pastille claire. Les valeurs de la pastille viennent du Socle (`socle.g.ts`), à arbitrer (#21).
+// pastille claire. Les valeurs de la pastille viennent du Socle (`socle.g.ts`), tranchées par Victor (#21).
 // Sans module de Node : il tourne dans le navigateur comme dans Node.
 import { CREST_SOCLE } from './socle.g.ts'
 
@@ -199,7 +199,7 @@ ${demo ? `${note(footer - small * 1.5, 'Données de démonstration')}\n` : ''}${
 
 /**
  * La pastille claire d'un Écusson posé sur un fond qui ne le porte pas : fond clair, rayon plein,
- * anneau de 1 px ; marge de 4 px jusqu'à 40 px d'Écusson, de 8 au-delà (Fiche Écusson, provisoire).
+ * anneau de 1 px ; marge de 4 px jusqu’à 40 px d’Écusson, de 8 au-delà (Fiche Écusson, tranché par Victor, #21).
  */
 export function lightBadge({ crest, width }: { crest: Crest; width: number }): string {
   const margin = width <= 40 ? 4 : 8

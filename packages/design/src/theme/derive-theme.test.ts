@@ -88,7 +88,9 @@ describe('les Thèmes de référence (récit 26)', () => {
     },
     'jaune-ciel': {
       chrome: FALLBACK_CHROME,
-      accent: '#63bee4',
+      // Au repli, l'accent est la couleur qui contraste le plus avec le chrome de repli (#21) :
+      // le jaune (11,25:1), pas le ciel (7,37:1).
+      accent: '#f7dc4a',
       onAccent: INK_DARK,
       chromeIsFallback: true,
       warningCodes: ['low-contrast-between'],
@@ -109,7 +111,7 @@ describe('les Thèmes de référence (récit 26)', () => {
     },
     'deux-claires': {
       chrome: FALLBACK_CHROME,
-      accent: '#9fd3ee',
+      accent: '#f5c77e',
       chromeIsFallback: true,
       warningCodes: ['low-contrast-between'],
     },
@@ -162,7 +164,7 @@ describe('les Thèmes de référence (récit 26)', () => {
     })
 
     it('garde les deux couleurs saisies et porte la version de la règle (récit 24)', () => {
-      expect(theme).toMatchObject({ color1, color2, version: 1 })
+      expect(theme).toMatchObject({ color1, color2, version: 2 })
     })
 
     it('dérive le texte coloré du chrome, jamais de l’accent (récit 22)', () => {
@@ -178,6 +180,14 @@ describe('les Thèmes de référence (récit 26)', () => {
     const theme = deriveTheme('#d81b3f', '#f2c14e')
     expect(contrast(theme.chrome, '#eef1f4')).toBeLessThan(4.5)
     expect(theme.coloredText).not.toBe(theme.chrome)
+  })
+})
+
+describe('l’accent au repli du chrome (tranché par Victor, #21)', () => {
+  it('est la couleur qui contraste le plus avec le chrome de repli, quel que soit l’ordre', () => {
+    // #63bee4 : 7,37:1 sur #1d2530 ; #f7dc4a : 11,25:1.
+    expect(deriveTheme('#63bee4', '#f7dc4a').accent).toBe('#f7dc4a')
+    expect(deriveTheme('#f7dc4a', '#63bee4').accent).toBe('#f7dc4a')
   })
 })
 

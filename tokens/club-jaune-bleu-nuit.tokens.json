@@ -1,5 +1,5 @@
 {
-  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Jaune et bleu nuit », fictif. La Couleur principale est la plus claire : le bleu nuit fait quand même le chrome, le jaune l’accent à encre foncée. Couleurs saisies #eec21b et #162657, règle de dérivation v1.",
+  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Jaune et bleu nuit », fictif. La Couleur principale est la plus claire : le bleu nuit fait quand même le chrome, le jaune l’accent à encre foncée. Couleurs saisies #eec21b et #162657, règle de dérivation v2.",
   "chrome": {
     "$type": "color",
     "$value": {

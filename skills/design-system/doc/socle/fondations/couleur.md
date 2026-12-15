@@ -1,6 +1,6 @@
 ---
 nom: Couleur
-statut: Brouillon
+statut: Spécifiée
 resume: Les couleurs primitives du Socle (identité Webisport, encres, neutres, chrome de repli, états), le Thème de Club qu'elles accueillent, et les paires de contraste qu'elles tiennent.
 ---
 
@@ -12,11 +12,11 @@ La Couleur fixe toutes les valeurs brutes de couleur de Webisport : les deux cou
 
 Le **Thème de Club** n'est pas une valeur du Socle : un Club fixe deux couleurs, et la règle de dérivation (ADR 0004 et 0006, `packages/design/src/theme/`) en calcule le Thème résolu : `chrome` et `accent` en aplats exacts, leurs encres `on-chrome` et `on-accent`, et `colored-text`, le texte coloré dérivé du chrome. Un Club ne touche jamais aux neutres, aux états, au focus ni au désactivé. L'identité Webisport passe par la même règle : le bleu fait le chrome, le rouge l'accent.
 
-Deux points de la règle de dérivation restent **à arbitrer** par Victor (#21) : la borne du « quasi blanc » (un ton HCT de 90 suffit aujourd'hui ; Gemini Neon y ajoute un chroma sous 20, pour qu'un jaune vif ne perde pas son filet dans les E-mails), et la couleur qui fait l'accent quand le chrome passe au repli (aujourd'hui la plus foncée des deux, que GPT 6.1 Sol et Gemini Neon confirment ; Opus propose celle qui contraste le plus avec le chrome de repli, où l'accent se pose en aplat).
+Deux points de la règle de dérivation, où le conseil s'est divisé, ont été tranchés par Victor (#21) : une couleur est quasi blanche à partir d'un ton HCT de 90, sans borne de chroma (Gemini Neon en ajoutait une sous 20) ; et quand le chrome passe au repli, l'accent est celle des deux couleurs qui contraste le plus avec le chrome de repli, où il se pose en aplat, et non plus la plus foncée (proposition d'Opus). Ce second point change les rôles : la règle passe en version 2.
 
 Elle ne fixe pas : l'ombre dure ([Signatures](signatures.md)), le voile des dialogues (Élévation, second lot), ni les rôles de chaque Gamme, qui vivent dans `tokens/outils.tokens.json` et `tokens/publication.tokens.json`. Il n'y a pas de thème sombre en v1 (ADR 0005).
 
-Les valeurs de l'identité sont celles de l'ADR 0002. Les autres ont été relevées dans les prototypes (`proto/direction-outils` au commit `2f78a3e`, noté O, et `proto/direction-publication` au commit `eef04fe`, noté P), puis tranchées par le conseil d'agents du ticket #18 (Opus 5.5, GPT 6.1 Sol, Gemini Neon) ; la colonne Provenance donne leur origine. Aucune valeur de cette Fiche ne reste « à arbitrer », hors le désactivé (voir plus bas).
+Les valeurs de l'identité sont celles de l'ADR 0002. Les autres ont été relevées dans les prototypes (`proto/direction-outils` au commit `2f78a3e`, noté O, et `proto/direction-publication` au commit `eef04fe`, noté P), puis tranchées par le conseil d'agents du ticket #18 (Opus 5.5, GPT 6.1 Sol, Gemini Neon) ; la colonne Provenance donne leur origine. Le désactivé, où le conseil s'est divisé, a été tranché par Victor (#21) : aucune valeur de cette Fiche ne reste « à arbitrer ».
 
 ## Règles
 
@@ -75,7 +75,7 @@ Des gris à la teinte voisine de 210°, comme le bleu de l'identité, du fond de
 
 ### Le chrome de repli
 
-Quand aucune des deux couleurs d'un Club ne tient le blanc à 4,5:1, le chrome prend ce neutre foncé (ADR 0004), et la Signature 3 tient sous tout Thème.
+Quand aucune des deux couleurs d'un Club ne tient le blanc à 4,5:1, le chrome prend ce neutre foncé (ADR 0004), et la Signature 3 tient sous tout Thème. L'accent est alors celle des deux couleurs qui contraste le plus avec lui (tranché par Victor, #21) : pour « Jaune et ciel », le jaune (11,25:1) plutôt que le ciel (7,37:1).
 
 <!-- jetons:debut couleur-repli -->
 | Jeton | Valeur | Emploi | Provenance |
@@ -109,16 +109,13 @@ Fixes, communes aux deux Gammes, jamais prises au Thème du Club. Chacune a un l
 | `color.error-tint` | `#f2e1ea` | le lavis de l'erreur | O:l.190 ; conseil #18 |
 <!-- jetons:fin -->
 
-### Le désactivé, à arbitrer
+### Le désactivé
 
-Le conseil s'accorde sur le principe : pas d'opacité globale, l'aplat retiré, un fond neutre clair et un motif qui distingue l'état sans la couleur (WCAG 1.4.1), même si un composant inactif est exempt de contraste (WCAG 1.4.3). Les valeurs divisent, et reviennent à Victor (#21) :
+Pas d'opacité globale, l'aplat retiré, un fond neutre clair et un motif qui distingue l'état sans la couleur (WCAG 1.4.1), même si un composant inactif est exempt de contraste (WCAG 1.4.3). Le conseil s'accordait sur ce principe et s'est divisé sur les valeurs, tranchées par Victor (#21) :
 
-| Option | Texte | Fond | Motif |
-|---|---|---|---|
-| Opus 5.5 | `#79828d` | `color.neutral.100` | aplat retiré |
-| GPT 6.1 Sol | `color.neutral.600` | `color.neutral.100` | bordure pointillée de 1 px, `#7d8997` |
-| Gemini Neon | `#6e7987` | `#e6eaef` | bordure tiretée de 1 px, `color.neutral.200` |
-| **Provisoire** | `color.neutral.600` | `color.neutral.100` | bordure tiretée de 1 px, `color.neutral.500` |
+| Texte | Fond | Motif |
+|---|---|---|
+| `color.neutral.600` | `color.neutral.100` | bordure tiretée de 1 px, `color.neutral.500` |
 
 ## Accessibilité
 

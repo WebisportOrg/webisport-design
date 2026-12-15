@@ -7,7 +7,8 @@
 // 1. Attribution par luminance WCAG : la couleur la plus foncée fait le chrome, l'autre l'accent,
 //    quel que soit l'ordre de saisie.
 // 2. Repli : si la plus foncée ne tient pas l'encre claire du Socle à 4,5:1, le chrome prend le
-//    neutre foncé du Socle, et la plus foncée des deux fait l'accent.
+//    neutre foncé du Socle, et celle des deux qui contraste le plus avec lui fait l'accent, posé en
+//    aplat sur le chrome (onglet actif) ; à contraste égal, l'ordre des hex départage.
 // 3. Chrome et accent restent exacts en aplat ; leur encre est celle des deux encres du Socle qui
 //    contraste le plus, ou le noir ou le blanc purs si aucune n'atteint 4,5:1.
 // 4. Le texte coloré dérive du chrome, jamais de l'accent : le chrome tel quel s'il tient 4,5:1 sur
@@ -19,16 +20,27 @@
 // 5. Trois avertissements, qui ne bloquent jamais : couleur quasi grise ou blanche, deux couleurs à
 //    moins de 3:1, teinte proche de l'erreur.
 //
-// Les seuils des avertissements et le repli de l'accent sont des propositions « à arbitrer » par le
-// conseil du ticket #18 (`docs/design-system/socle/README.md`). Changer la règle, c'est changer
-// `RULE_VERSION` : les Thèmes résolus d'une autre version sont à recalculer par `deriver`.
+// Les seuils des avertissements ont été tranchés par le conseil du ticket #18, le repli de l'accent
+// et la borne du « quasi blanc » (ton HCT seul, sans borne de chroma) par Victor (#21). Changer la
+// règle, c'est changer `RULE_VERSION` : les Thèmes résolus d'une autre version sont à recalculer
+// par `deriver`.
+//
+// Les versions :
+// 1. La règle du ticket #17. Le conseil du ticket #18 en a porté l'écart « proche de l'erreur » de
+//    15 à 20° et reformulé l'avertissement « moins de 3:1 », sans changer de version : ces deux
+//    changements ne touchent que les avertissements, pas les rôles, et sont comptés dans la 2.
+// 2. Au repli du chrome, l'accent est la couleur qui contraste le plus avec le chrome de repli, et
+//    non plus la plus foncée des deux (#21) ; avec les deux changements du ticket #18.
 import { argbFromHex, Hct, hexFromArgb } from '@material/material-color-utilities'
 import { contrast, isHex, luminance } from './contrast.ts'
 
 /** La version de la règle, portée par chaque Thème résolu (récit 24). */
-export const RULE_VERSION = 1
-/** Les versions dont le contrôle serveur accepte un Thème résolu (ADR 0006). */
-export const KNOWN_RULE_VERSIONS: readonly number[] = [1]
+export const RULE_VERSION = 2
+/**
+ * Les versions dont le contrôle serveur accepte un Thème résolu (ADR 0006). Un Thème de la
+ * version 1 tient encore ses paires déclarées : il est accepté, et recalculé par `deriver`.
+ */
+export const KNOWN_RULE_VERSIONS: readonly number[] = [1, 2]
 
 /** Le niveau visé pour chaque paire déclarée : l'AA, pour un texte courant (WCAG 1.4.3). */
 export const AA = 4.5
@@ -36,7 +48,10 @@ export const AA = 4.5
 export const MIN_CONTRAST_BETWEEN = 3
 /** Sous ce chroma HCT, une couleur est quasi grise (le chroma de Material pour ses neutres). */
 export const NEAR_GRAY_CHROMA = 8
-/** À partir de ce ton HCT, une couleur est quasi blanche (moins de 1,3:1 contre le blanc). */
+/**
+ * À partir de ce ton HCT, une couleur est quasi blanche (moins de 1,3:1 contre le blanc), quel que
+ * soit son chroma : pas de borne de chroma (tranché par Victor, #21).
+ */
 export const NEAR_WHITE_TONE = 90
 /**
  * En deçà de cet écart de teinte HCT avec l'erreur du Socle, une couleur s'y confond. Porté de 15 à
@@ -197,7 +212,13 @@ export function deriveThemeWith(socle: Socle, color1: string, color2: string): R
   ) as [string, string]
   const chromeIsFallback = contrast(dark, socle.inkLight) < AA
   const chrome = chromeIsFallback ? socle.fallbackChrome : dark
-  const accent = chromeIsFallback ? dark : light
+  // Au repli, l'accent se pose en aplat sur le chrome de repli : celle qui en contraste le plus ;
+  // à contraste égal, la première par luminance puis par hex, jamais par saisie.
+  const accent = chromeIsFallback
+    ? contrast(light, chrome) > contrast(dark, chrome)
+      ? light
+      : dark
+    : light
   return {
     version: RULE_VERSION,
     color1: c1,

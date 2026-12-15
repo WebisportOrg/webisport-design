@@ -1,5 +1,5 @@
 {
-  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Rouge proche de l’erreur », fictif. Un chrome rouge à la teinte de l’erreur, qui ne tient pas l’AA sur le fond de l’écran : avertissement, et texte coloré assombri. Couleurs saisies #d81b3f et #f2c14e, règle de dérivation v1 ; avertissements : near-error-hue.",
+  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Rouge proche de l’erreur », fictif. Un chrome rouge à la teinte de l’erreur, qui ne tient pas l’AA sur le fond de l’écran : avertissement, et texte coloré assombri. Couleurs saisies #d81b3f et #f2c14e, règle de dérivation v2 ; avertissements : near-error-hue.",
   "chrome": {
     "$type": "color",
     "$value": {
