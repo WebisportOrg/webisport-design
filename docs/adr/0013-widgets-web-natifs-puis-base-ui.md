@@ -10,7 +10,7 @@ Décidé à la session de cadrage du lot Outils de Webigestion ([#24](https://gi
 
 ## Ce qui en découle
 
-- **Les widgets concernés en v1** : le Menu (`Menu` de Base UI), l'Infobulle (`Tooltip`, P2) et la Liste de choix à recherche (`Combobox`), quand une Fiche en décrit une. Une autre primitive n'entre que par la Fiche qui en a besoin.
+- **Les widgets concernés en v1** : le Menu (`Menu` de Base UI), les Onglets (`Tabs`, le HTML n'ayant pas d'onglets natifs), l'Infobulle (`Tooltip`, P2) et la Liste de choix à recherche (`Combobox`), quand une Fiche en décrit une. L'Annonce reste une région live native, sans `Toast`. Une autre primitive n'entre que par la Fiche qui en a besoin.
 - **Le style reste celui du design system** : les rôles `--ws-*` et le pont Tailwind, jamais le style par défaut d'une bibliothèque. Les garde-fous jugent le code du Support comme le reste (ADR 0008).
 - **Le paquet ne dépend pas de Base UI** : c'est une dépendance du Support React, épinglée par lui. Si un deuxième Support React apparaît, la question d'un export `@webisport/design/react` se rouvre (ADR 0011).
 - **Flutter garde ses widgets Material**, habillés par `webisport_design`, sans bibliothèque de plus.
