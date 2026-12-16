@@ -23,10 +23,9 @@ export const CONTEXT_PATH = 'CONTEXT.md'
 const DESIGN_SYSTEM_PHRASES = [
   'tableau de bord',
   'Site public',
-  // Le site web d'un Club, qui n'est pas un Plateau (#27).
-  'site web',
-  'site internet',
-  'site du Club',
+  // Un document légal du site d'un Club, qui n'est pas une Portée (#31).
+  'politique de confidentialité',
+  'politiques de confidentialité',
 ]
 
 export interface AvoidTerm {

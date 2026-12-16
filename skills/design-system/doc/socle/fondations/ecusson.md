@@ -51,7 +51,7 @@ L'Écusson fictif des Planches (un bouclier de rapport 1,15) sert à les juger.
 
 | Valeur | Décision | Provenance |
 |---|---|---|
-| initiales | deux lettres : les initiales des deux premiers mots significatifs du nom court du Club (« FC Exemple » → « FE »), ou les deux premières lettres d'un nom d'un seul mot (« Exemple » → « Ex ») ; les articles et « de » ne comptent pas | règle du Portrait (#24), adaptée |
+| initiales | deux lettres : les initiales des deux premiers mots significatifs du nom court du Club (« FC Exemple » → « FE »), ou les deux premières lettres d'un nom d'un seul mot (« Exemple » → « Ex ») ; les articles et « de » ne comptent pas ; `clubInitials` de `@webisport/design/initials` et de `webisport_design` | règle du Portrait (#24), adaptée ; #31 |
 | fond et encre | `chrome` et `on-chrome` du Thème résolu du Club, calculés par la règle de dérivation (ADR 0006), jamais une couleur saisie | ADR 0004 et 0006 |
 | forme | carré à rayon `radius-control`, pour ne pas se confondre avec un Portrait, qui est rond | #26 |
 | police | Fjalla One, au rôle de l'échelle typographique de la Gamme que prennent les initiales d'un Portrait de même côté : jamais une taille hors de l'échelle | Typographie ; #26 |

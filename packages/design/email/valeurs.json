@@ -1,6 +1,6 @@
 {
   "$comment": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "tokens": {
     "paper": "color.ink.light",
     "ink": "color.ink.dark",

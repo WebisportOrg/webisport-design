@@ -18,6 +18,8 @@ Elle a deux formes :
 - **App** (Flutter) : un grand chrome en haut, l'Écusson à cheval sur le contenu, et la navigation basse au chrome.
 - **Web** (tableau de bord, Webigestion) : la [Barre latérale](../composants/barre-laterale.md) au chrome sur toute la hauteur, et le contenu clair à côté ; sur téléphone, une barre haute au chrome et la Barre latérale en tiroir.
 
+La forme web a une variante, **page seule**, pour un Outil qui n'a qu'une page et ses écrans de détail, sans navigation : le Portail Club de Webigestion, où les Dirigeants d'un Club suivent leur Intégration (#30). Une barre haute au chrome remplace la Barre latérale, à toutes les largeurs, et le contenu clair se pose dessous, centré. C'est une variante de l'Enveloppe et non un autre Modèle : le même chrome, la même identité, les mêmes repères ; seule la navigation manque, parce qu'il n'y a nulle part où aller (arbitrage de Victor, #30). Dès qu'un tel Outil a deux destinations, il prend la forme web entière.
+
 Le chrome est l'aplat du rôle `chrome` du Thème résolu : celui du Club dans l'app d'un Club et dans le tableau de bord, celui de l'identité Webisport (le bleu) dans Webigestion et les apps sportives. L'Enveloppe ne change rien d'autre selon l'identité : un Support d'un Club porte son Écusson, un Support Webisport l'Emblème.
 
 Un Modèle n'a jamais de code dans un paquet (ADR 0012) : l'Enveloppe s'assemble dans le code partagé des Applications (`webisport/lib`) pour Flutter, dans le plugin pour le tableau de bord, et dans le layout de Webigestion pour React, avec les Composants que chaque Support écrit d'après leurs Fiches. Elle remplace `WSScaffold`, les deux navigations de l'app et la coquille du tableau de bord ; l'ancienne navigation `features/navigation/main_page` est retirée (section « Retirés » de l'[inventaire](../inventaire.md)).
@@ -43,6 +45,7 @@ Un Modèle n'a jamais de code dans un paquet (ADR 0012) : l'Enveloppe s'assemble
 - La [Barre latérale](../composants/barre-laterale.md) au chrome : l'Écusson ou l'Emblème et le nom du Support en tête, la navigation, le petit groupe de bandes, et au pied la personne connectée ([Portrait](../composants/portrait.md) et nom) avec « Se déconnecter » ; dans un Support à données fictives, la Mention de démonstration (`demo-data-unmarked`). Le détail de ses parties, de son repli et de ses entrées est dans sa Fiche.
 - Un lien d'évitement « Aller au contenu », le premier élément focalisable de la page, visible à son focus.
 - Le contenu : l'[En-tête de page](../composants/en-tete-de-page.md) en haut, qui porte le seul `h1` de la page et son action principale, puis les blocs de la page.
+- **Page seule** : la barre haute au chrome, à toutes les largeurs : l'Emblème sur sa pastille blanche et le nom de l'identité (« Webisport ») à gauche, la personne connectée à droite (son nom, qui ouvre un [Menu](../composants/menu.md) avec « Se déconnecter »). Sur un Support Webisport qui montre un Club, comme le Portail Club, la barre reste à l'identité Webisport, jamais au Thème du Club : le Club se montre dans le contenu, par son Écusson ou ses initiales dans l'En-tête de page (Fondation [Écusson](../../socle/fondations/ecusson.md)). Ni Barre latérale, ni bouton menu, ni bandes. Le lien d'évitement reste.
 - **Sur téléphone** : la barre haute au chrome, qui porte le bouton menu (un Bouton d'icône seule `menu`, nommé « Ouvrir le menu »), l'Écusson ou l'Emblème et le titre du Support ; la Barre latérale s'ouvre en tiroir par ce bouton. Il n'y a pas de barre d'onglets en bas sur le web.
 
 ## Disposition
@@ -68,6 +71,13 @@ Un Modèle n'a jamais de code dans un paquet (ADR 0012) : l'Enveloppe s'assemble
 - Le contenu clair se pose sous la barre haute, avec son coin haut droit en `radius-corner`, comme dans l'app (Signature 3), et un retrait de `space-16`.
 - Le tiroir : la Barre latérale entière, à sa largeur, collée au bord gauche, sur toute la hauteur, par-dessus le contenu et sur le voile de la [Fenêtre](../composants/fenetre.md).
 
+### Web, page seule
+
+- La barre haute au chrome prend toute la largeur, à la hauteur `control-height` augmentée de `space-12` en haut et en bas, avec un retrait de `space-32` (`space-16` sur téléphone). Elle défile avec la page, comme la barre haute du téléphone.
+- Le contenu clair se pose dessous, centré, sur 880 px au plus (de quoi tenir la colonne de 720 px du [Formulaire en sections](formulaire-en-sections.md) et ses retraits), avec un retrait de `space-32` (`space-16` sur téléphone) ; le chrome l'entoure de part et d'autre sur un grand écran.
+- Le coin du contenu : seul le coin haut droit est arrondi en `radius-corner`, comme sous toute barre haute (Signature 3) ; sur un grand écran, le contenu centré laisse le chrome à sa gauche et à sa droite, et le coin reste le seul arrondi.
+- Sur téléphone, le contenu prend toute la largeur sous la barre, comme dans la forme web.
+
 ## Comportement
 
 - **Destination courante** : la route désigne l'entrée courante de la navigation (Barre latérale ou navigation basse) et le titre de l'écran. Une page de détail garde active l'entrée de sa liste (la fiche d'un Club garde « Clubs » actif).
@@ -76,6 +86,7 @@ Un Modèle n'a jamais de code dans un paquet (ADR 0012) : l'Enveloppe s'assemble
 - **Navigation basse (app)** : toucher la destination courante ramène à sa racine, comme le fait l'app aujourd'hui (`goBranch` avec `initialLocation`). La navigation basse reste visible sur les écrans de ses destinations.
 - **Retour (app)** : le bouton de retour du chrome remonte d'un écran ; le geste et le bouton retour du système font de même.
 - **Défilement** : dans l'app, le chrome reste en haut et le contenu clair défile dessous ; l'Écusson à cheval appartient au haut du contenu et part avec lui (arbitrage de Victor, #24 ; `WSScaffold` garde aujourd'hui sa barre fixe, mais un Écusson fixe resterait posé sur les lignes du contenu). Rien n'apparaît en fondu à l'entrée d'un écran (`fade-in-on-entry`).
+- **Page seule** : l'Emblème mène à l'accueil de l'Outil (la page de suivi du Portail Club) ; les écrans de détail y reviennent par le lien de retour de leur [En-tête de page](../composants/en-tete-de-page.md).
 - **Annonce** : l'Annonce de l'Enveloppe porte les messages de tous les écrans ; un écran n'en pose pas une seconde.
 
 ## Accessibilité
@@ -98,6 +109,7 @@ L'exemple est décrit ici ; aucune Planche des Outils n'existe encore, et la Fic
 
 - **App du FC Exemple, sous « Jaune et bleu nuit »** : le chrome bleu nuit porte le titre « Convocations » en Fjalla One capitales, blanc ; l'Écusson fictif des Planches, à cheval à gauche, sur sa pastille claire parce que son bord se perd sur le bleu nuit ; trois bandes à droite du chrome, l'une à l'accent jaune, les autres d'une teinte claire mêlée au bleu nuit (Signature 4). Le contenu clair arrondit son coin haut droit. En bas, la navigation au chrome : « Accueil », « Matchs », « Convocations », « Messages » ; « Convocations » en aplat jaune à encre foncée, son icône pleine ; un Compteur « 2 » sur « Messages ».
 - **Webigestion, sous l'identité Webisport** : la Barre latérale bleue porte l'Emblème sur sa pastille blanche et « Webigestion » en Fjalla One capitales ; les entrées « Ma journée », « Clubs », « Brouillons » (avec un Compteur « 4 ») ; trois bandes en bas ; au pied, la Mention de démonstration et le Portrait « Fa » de l'Équipier connecté. Le contenu clair arrondit son coin haut gauche ; l'En-tête de page « Ma journée » porte le Bouton principal « Ajouter un Club ».
+- **Le Portail Club de Webigestion, page seule** : la barre haute bleue porte l'Emblème sur sa pastille blanche et « Webisport » à gauche, « Nadia Ferrand » à droite ; dessous, le contenu clair centré, son coin haut droit arrondi, porte l'En-tête de page du FC Exemple, ses initiales « FE » sur le chrome de son Thème résolu, et la Barre de progression « Ce que le Club a terminé, 3 sur 17 ».
 - **Webigestion sur téléphone** : la barre haute bleue porte le bouton menu, l'Emblème et « Webigestion » ; le contenu clair arrondit son coin haut droit ; le menu ouvre la Barre latérale en tiroir sur le voile.
 
 ```html
@@ -124,3 +136,5 @@ L'exemple est décrit ici ; aucune Planche des Outils n'existe encore, et la Fic
 - **À éviter** · Floor · lint `gradient-or-glow` : une ombre floue sous la navigation basse, comme celle de la barre de l'app d'aujourd'hui.
 - **À éviter** · Floor · lint `deprecated-element` : l'ancienne navigation `features/navigation/main_page`.
 - **À éviter** · Reflex · relecture : une barre d'onglets en bas d'un Outil web sur téléphone.
+- **À faire** · Reflex · relecture : la variante page seule pour un Outil sans navigation ; la forme web entière dès qu'il a deux destinations.
+- **À éviter** · Reflex · relecture : la barre haute de la page seule au Thème du Club que montre le Portail ; elle reste à l'identité Webisport.

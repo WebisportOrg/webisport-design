@@ -48,10 +48,12 @@ La liste des Composants et des Modèles de la Gamme Outils, et leur priorité, �
 | 5 | Composant | État vide | `EmptyState` | flutter, php, react | P1 | chrome, accent | Les états vides de l'app (`CartEmptyState`, `PurchasesEmptyState`, `_EmptyState`…), les erreurs de chargement dédiées, la part vide et erreur de `StatusMessage`, `render_empty_state`, les `*-empty`. Rien à montrer ou chargement échoué ; une action ; un petit groupe de bandes, jamais Néo. |
 | 5 | Composant | Squelette | `Skeleton` | flutter, php, react | P1 | — | Les shimmers du core et de la boutique, `loadingHtml`, `.webisport-loading-placeholder`. |
 | 6 | Composant | Étapes | `Stepper` | flutter, php, react | P1 | dérivé | `WizardProgressHeader`, l'en-tête de `form-wizard.js`. |
-| 6 | Composant | Envoi d'image | `ImagePicker` | flutter, php, react | P1 | — | `MediaUploadButton`, `LicenceProfilePhotoPicker`, `openImagePicker`, `openCroppableMediaPicker`, les appels directs à `wp.media`. |
-| 7 | Modèle | Enveloppe | — | — | P1 | chrome | `WSScaffold`, les deux navigations de l'app, la coquille du tableau de bord. Grand chrome et Écusson à cheval dans l'app, Barre latérale au chrome sur le web. |
+| 6 | Composant | Envoi de fichier | `FileUpload` | flutter, php, react | P1 | dérivé | `MediaUploadButton`, `LicenceProfilePhotoPicker`, `openImagePicker`, `openCroppableMediaPicker`, les appels directs à `wp.media`, les `<input type="file">` bruts. Élargi de l'Envoi d'image aux documents (PDF), pour les documents d'inscription du Portail Club (#30) : une variante image (aperçu, recadrage) et une variante document. |
+| 6 | Composant | Barre de progression | `ProgressBar` | flutter, php, react | P1 | dérivé | `.webisport-progress`. Passée de P2 à P1 : Webigestion dit où en est une Intégration, sur le Portail Club et dans la fiche du Club (#30). |
+| 7 | Composant | Grille de saisie | `EditableGrid` | php, react | P1 | dérivé | Les grilles saisies à la main d'un formulaire : la grille des cotisations et les groupes du Portail Club (#30). Une ligne par élément, une cellule par Champ ou Liste de choix, des lignes qu'on ajoute et retire. |
+| 7 | Modèle | Enveloppe | — | — | P1 | chrome | `WSScaffold`, les deux navigations de l'app, la coquille du tableau de bord. Grand chrome et Écusson à cheval dans l'app, Barre latérale au chrome sur le web ; une variante page seule, sans navigation, pour le Portail Club de Webigestion (#30). |
 | 7 | Modèle | Liste et sa fiche | — | — | P1 | — | La liste filtrée puis le détail de l'app, la liste puis la fiche à identité et onglets du tableau de bord, le suivi des Clubs du SaaS. |
-| 7 | Modèle | Formulaire en sections | — | — | P1 | — | `LicenceSectionCard`, `EventFormSection`, les cartes de réglages, la modale de formulaire. |
+| 7 | Modèle | Formulaire en sections | — | — | P1 | — | `LicenceSectionCard`, `EventFormSection`, les cartes de réglages, la modale de formulaire. Enregistré au fil de la saisie, envoyé une fois complet, repris « À corriger » : les formulaires du Portail Club (#30). |
 | 7 | Modèle | Écran d'accès | — | — | P1 | chrome | `LicenceAuthShell`, `render_gate_message`, la connexion du SaaS. |
 
 ## P2
@@ -59,7 +61,6 @@ La liste des Composants et des Modèles de la Gamme Outils, et leur priorité, �
 | Couche | Nom | Identifiant | Plateformes | Priorité | Thème | Remplace |
 |---|---|---|---|---|---|---|
 | Composant | Panneau | `Sheet` | flutter, php, react | P2 | — | Les feuilles du bas de l'app (`ReportSheet`…), les panneaux latéraux. |
-| Composant | Barre de progression | `ProgressBar` | flutter, php, react | P2 | dérivé | `.webisport-progress`. |
 | Composant | Infobulle | `Tooltip` | php, react | P2 | — | Les `title`. |
 | Composant | Choix multiple | `ChoicePicker` | flutter, php, react | P2 | dérivé | `choice-picker.js`, `group-member-picker.js`, `training-callup-picker.js`. |
 | Modèle | Assistant en étapes | — | — | P2 | — | Les assistants de licence et d'événement. |
@@ -77,7 +78,7 @@ La liste des Composants et des Modèles de la Gamme Outils, et leur priorité, �
 Ces éléments ne servent qu'à un Support : ils y restent, et suivent les Fondations et les Signatures.
 
 - **Les apps** : les écrans de match (en-tête, score, languette de journée, sélecteurs de jours et de mois, classement), la messagerie, le fil social, le panier et le paiement, les visionneuses, le Décor du Musée.
-- **Le SaaS de gestion** : son kanban et le suivi propre au SaaS ; la comparaison avant/après d'une fiche (changement proposé, doublons à fusionner), qui n'existe dans aucun autre Support (#26).
+- **Le SaaS de gestion** : son kanban et le suivi propre au SaaS ; la comparaison avant/après d'une fiche (changement proposé, doublons à fusionner), qui n'existe dans aucun autre Support (#26). Relue face aux Fondations (#31) : composée d'un groupe de [Cases à cocher](composants/case-a-cocher.md) à légende, dont chaque case nomme un champ, et d'une [Liste de définitions](composants/liste-de-definitions.md) par champ, elle est conforme ; le barré et le gras de la valeur reprise ne sont jamais seuls à le dire, la case cochée le dit aussi. Elle monte dans l'inventaire si un second Support en a besoin.
 - **Le tableau de bord** : le sélecteur des couleurs du Thème.
 - **wp-admin** : il garde l'interface native de WordPress.
 

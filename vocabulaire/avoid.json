@@ -3,8 +3,8 @@
   "source": {
     "repository": "WebisportOrg/webisport-context",
     "path": "CONTEXT.md",
-    "commit": "bdeaa336dbd8540bcb38ba8a2f8d73c519be9e0f",
-    "sha256": "ae70ed69a8a259fbb2e2af982add665bbb8b0cc686a4be1896d31746e54b5ea0"
+    "commit": "79d62481437838c8d885692720737194d425826e",
+    "sha256": "dbb75cc0f9744287d0abec1a4a6a325d6fa636fb5f86985f9920f4cc7d6bd17b"
   },
   "terms": [
     {
@@ -50,7 +50,10 @@
       "use": "Portée",
       "lint": true,
       "slug": "confidentialite",
-      "except": []
+      "except": [
+        "politique de confidentialité",
+        "politiques de confidentialité"
+      ]
     },
     {
       "avoid": "article privé",
@@ -201,15 +204,13 @@
     {
       "avoid": "site",
       "use": "Plateau",
-      "lint": true,
+      "qualifier": "for the gathering; a Club's website stays « site »",
+      "lint": false,
       "slug": "site",
       "except": [
         "Site public du club",
         "Rédacteur du site public",
-        "Site public",
-        "site web",
-        "site internet",
-        "site du Club"
+        "Site public"
       ]
     },
     {

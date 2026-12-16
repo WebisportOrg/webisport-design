@@ -21,7 +21,7 @@ L'En-tête de page ouvre le contenu de chaque page du tableau de bord et de Webi
 
 ## Anatomie
 
-1. **Lien de retour** (facultatif) : un [Lien](lien.md) précédé de l'icône `arrow_back`, qui nomme la page d'où l'on vient dans l'arborescence (« Tous les Clubs »), quand la page est sous une autre (arbitrage de Victor, #24 ; ni Webigestion ni le tableau de bord n'ont plus de deux niveaux, et un fil d'Ariane entrera avec la première page à trois niveaux). Écart de `space-12` sous lui.
+1. **Lien de retour** (facultatif) : un [Lien](lien.md) isolé précédé de l'icône `arrow_back`, décorative, à la taille et à la couleur du texte du Lien (le seul Lien qui porte une flèche, arbitrage de Victor, #31), qui nomme la page d'où l'on vient dans l'arborescence (« Tous les Clubs »), quand la page est sous une autre (arbitrage de Victor, #24 ; ni Webigestion ni le tableau de bord n'ont plus de deux niveaux, et un fil d'Ariane entrera avec la première page à trois niveaux). Écart de `space-12` sous lui.
 2. **Identité** (variante Fiche) : à gauche du titre, l'Écusson du Club, ou ses initiales sur un écran à l'identité Webisport (Fondation [Écusson](../../socle/fondations/ecusson.md)), ou le [Portrait](portrait.md) d'une personne, à 48 px (relevé dans le prototype : la hauteur du titre et de la ligne qui le suit). Écart de `space-12` avec le titre.
 3. **Titre** : le `h1`, en Fjalla One (`font-display`), `font-size-title-1` et `line-height-title-1`, capitales par le style, en `text`. Il passe à la ligne, jamais coupé par des points de suspension.
 4. **Ligne sous le titre** (facultative), à `space-4` sous lui, l'un ou l'autre :

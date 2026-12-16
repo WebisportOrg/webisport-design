@@ -53,13 +53,23 @@ describe('vocabulaire : la liste tirée de CONTEXT.md', () => {
     expect(list.terms.find((t) => t.avoid === 'tableau')?.except).toEqual(['tableau de bord'])
   })
 
-  it('ne signale pas le site web d’un Club, qui n’est pas un Plateau (#27)', () => {
-    const site = extractAvoid('### Plateau (Plateau)\n\nUn rassemblement.\n_Avoid_: site\n', 'abc')
-    expect(site.terms[0]?.except).toEqual([
-      'Site public',
-      'site web',
-      'site internet',
-      'site du Club',
+  it('laisse le site web d’un Club : « site » n’est borné qu’au rassemblement (#27, #31)', () => {
+    const site = extractAvoid(
+      "### Plateau (Plateau)\n\nUn rassemblement.\n_Avoid_: site (for the gathering; a Club's website stays « site »)\n",
+      'abc',
+    )
+    expect(site.terms[0]?.lint).toBe(false)
+  })
+
+  it('ne signale pas la politique de confidentialité, un document légal (#31)', () => {
+    const portee = extractAvoid(
+      '### Article Scope (Portée)\n\nQui lit.\n_Avoid_: confidentialité\n',
+      'abc',
+    )
+    expect(portee.terms[0]?.lint).toBe(true)
+    expect(portee.terms[0]?.except).toEqual([
+      'politique de confidentialité',
+      'politiques de confidentialité',
     ])
   })
 

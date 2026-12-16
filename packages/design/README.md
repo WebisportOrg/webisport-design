@@ -1,6 +1,6 @@
 # @webisport/design
 
-Le design system Webisport pour le web et Node : les variables `--ws-*` des Gammes Outils (`outils.css`) et Publication (`publication.css`), le pont Tailwind v4 (`tailwind.css`), la règle de dérivation du Thème de Club (`@webisport/design/theme`) et ses vecteurs (`derivation/vecteurs.json`), la commande `webisport-design`, les formats de nombre (`@webisport/design/number-format`), la table des valeurs des E-mails (`email/valeurs.json`), les polices en woff2 (`polices/`), les tracés de l'identité (`identite/`), les glyphes métier (`icones/`) et les gabarits de l'Écusson (`@webisport/design/crest-templates`).
+Le design system Webisport pour le web et Node : les variables `--ws-*` des Gammes Outils (`outils.css`) et Publication (`publication.css`), le pont Tailwind v4 (`tailwind.css`), la règle de dérivation du Thème de Club (`@webisport/design/theme`) et ses vecteurs (`derivation/vecteurs.json`), la commande `webisport-design`, les formats de nombre (`@webisport/design/number-format`), la règle des deux lettres (`@webisport/design/initials`) et ses vecteurs (`initiales/vecteurs.json`), la table des valeurs des E-mails (`email/valeurs.json`), les polices en woff2 (`polices/`), les tracés de l'identité (`identite/`), les glyphes métier (`icones/`) et les gabarits de l'Écusson (`@webisport/design/crest-templates`).
 
 Tout ce paquet est généré depuis la source du dépôt [`webisport-design`](https://github.com/WebisportOrg/webisport-design) : ne rien y modifier à la main. Le code est sous licence MIT ; le nom, le logo, l'Emblème et Néo de Webisport sont réservés (`TRADEMARKS.md`) ; les polices sont sous OFL.
 
@@ -127,6 +127,21 @@ Réservés à Webisport (`TRADEMARKS.md`) : à copier tels quels, sans les modif
 | `icones/*.svg` | Les glyphes métier (score, classement, convocation, maillot, terrain, résultats), sur la grille de Material Symbols Rounded : 24 × 24, trait de 2, `currentColor` ; `<nom>.svg` en contour, `<nom>-plein.svg` pour l'état actif (ADR 0005). |
 
 Ni l'Emblème ni Néo ne se posent sur un Support à l'identité d'un Club.
+
+## La règle des deux lettres : `@webisport/design/initials`
+
+Les initiales qui remplacent la photo d'une personne dans un Portrait, et celles qui remplacent l'Écusson d'un Club sur un écran à l'identité Webisport (Fiche Portrait, Fondation Écusson). Écrite une seule fois, ici et dans `webisport_design` ; un Support ne la recode pas. La casse vient de la règle : n'ajoutez pas de `text-transform`. Une chaîne vide dit qu'aucune lettre n'est trouvée, et le Portrait prend l'icône `person`.
+
+```js
+import { clubInitials, personInitials } from '@webisport/design/initials'
+
+personInitials('Jean-Marc Aubry') // « JA » : le premier prénom, puis le dernier mot du nom
+personInitials('Sonia de Keller') // « SK » : la particule ne compte pas
+personInitials('Nadia') // « Na » : un seul mot donne ses deux premières lettres
+clubInitials('Racing Club de la Plaine') // « RC » : les articles et « de » ne comptent pas
+```
+
+Les cas de la règle sont dans `initiales/vecteurs.json` (`person` et `club`, chacun `{ name, initials }`) : une autre implémentation, comme celle du plugin, s'y vérifie.
 
 ## Les gabarits de l'Écusson : `@webisport/design/crest-templates`
 
