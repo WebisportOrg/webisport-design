@@ -13,7 +13,7 @@ resume: La grille d'un mois, du lundi au dimanche, dont chaque jour porte des é
 
 Le Calendrier mensuel montre des éléments datés dans le mois qui les contient : les Publications de l'équipe dans le Calendrier éditorial de Webigestion (#33), les entraînements, convocations et événements dans le tableau de bord. Il remplace `Webisport_Calendar_View` et `WSDashboard.Calendar` (`calendar.js`) du tableau de bord, et l'ébauche du Calendrier éditorial du prototype de Webigestion.
 
-- Le Calendrier est une **seconde lecture** d'une liste : il montre les mêmes éléments que la [Table](table.md) ou la liste de l'écran, sous la même [Barre de filtres](barre-de-filtres.md). Il ne crée rien seul ; créer un élément est un [Bouton](bouton.md) de l'[En-tête de page](en-tete-de-page.md), pas un clic sur un jour.
+- Le Calendrier peut être la **seconde lecture** d'une liste de l'écran (la [Table](table.md) des entraînements du tableau de bord), sous la même [Barre de filtres](barre-de-filtres.md) ; il peut aussi être la seule vue, comme le Calendrier éditorial de Webigestion. Il ne crée rien seul ; créer un élément est un [Bouton](bouton.md) de l'[En-tête de page](en-tete-de-page.md), pas un clic sur un jour.
 - **Choisir une date** dans un formulaire est le [Champ](champ.md) de type date, jamais ce Composant.
 - **Une seule journée** ou une heure précise à placer ne se montrent pas ici : le Calendrier ne connaît que les jours, pas les heures. Un élément porte son heure dans son titre court s'il le faut.
 - Les sélecteurs de jours et de mois des écrans de match de l'app restent hors inventaire.
@@ -23,10 +23,10 @@ Le Calendrier mensuel montre des éléments datés dans le mois qui les contient
 1. **En-tête** : le nom du mois et l'année en titre (« Décembre 2026 »), en Fjalla One `font-size-title-2`, entre deux [Boutons](bouton.md) d'icône seule, discrets : `chevron_left` (« Afficher le mois précédent ») avant le titre, `chevron_right` (« Afficher le mois suivant ») après. Le titre et les flèches sont groupés à gauche ; à droite, la place des actions du Support (une Liste de choix de vue, par exemple).
 2. **En-tête des jours** : « lun. », « mar. », « mer. », « jeu. », « ven. », « sam. », « dim. », en `text-muted`, `font-size-label`, sur un filet `line-strong`. La semaine commence le lundi.
 3. **Grille** : cinq ou six semaines de sept jours, sur `surface`, séparées par des filets `line` de 1 px. Les jours des mois voisins complètent la première et la dernière semaine : leur numéro est en `text-muted`, leur fond en `background`, et ils ne portent aucun élément.
-4. **Jour** : une cellule de hauteur minimale de 112 px, retrait de `space-4`. En haut à gauche, son numéro en `font-size-label`, `font-weight-semibold`, en `text`. Le jour n'est pas une cible : seuls ses éléments le sont.
+4. **Jour** : une cellule de hauteur minimale de 112 px, retrait de `space-4`. En haut à gauche, son numéro en Fjalla One à chiffres tabulaires (`tnum`), `font-size-label`, en `text` : les numéros s'alignent d'une semaine à l'autre. Le jour n'est pas une cible : seuls ses éléments le sont.
 5. **Jour courant** : son numéro dans un disque de 24 px en aplat de `chrome`, en `on-chrome` (le chrome du Thème, seul emploi du Thème en aplat dans le Composant). Sa cellule ne change pas de fond.
-6. **Élément** : un [Bouton](bouton.md) ou un [Lien](lien.md) sur toute la largeur du jour, de hauteur `target-pointer` (24 px), au rayon `radius-control`, retrait horizontal de `space-4`. Une ou deux icônes de 16 px (Material Symbols Rounded, au contour) puis le titre court en `font-size-label`, `text`, sur une seule ligne, coupé d'une ellipse au besoin. Écart de `space-2` entre deux éléments d'un jour.
-7. **Débord** : au-delà de trois éléments, les deux premiers restent, puis un [Lien](lien.md) « + 3 autres » en `colored-text`, `font-size-label`, qui ouvre la liste du jour dans une [Fenêtre](fenetre.md) titrée par la date (« Mardi 15 décembre »).
+6. **Élément** : une pastille propre au Calendrier, ni [Bouton](bouton.md) ni [Lien](lien.md) (leurs hauteurs et leurs libellés ne tiennent pas dans un jour) : un `<button>` natif sur toute la largeur du jour, d'au moins `target-pointer` (24 px) de haut, le minimum d'une cible au pointeur, au rayon `radius-control`, retrait horizontal de `space-4`. Une ou deux icônes de 16 px (Material Symbols Rounded, au contour) puis le titre court en `font-size-label`, `text`, sur une seule ligne, coupé d'une ellipse au besoin ; le titre entier reste dans son nom accessible. Ouvrir l'élément est l'action du Support (une Fenêtre, ou sa page par le routeur) : la pastille n'est jamais un lien dans le texte. Écart de `space-2` entre deux éléments d'un jour.
+7. **Débord** : au-delà de trois éléments, les deux premiers restent, puis un [Bouton](bouton.md) discret compact « + 3 autres », en `colored-text`, qui ouvre la liste du jour dans une [Fenêtre](fenetre.md) titrée par la date (« Mardi 15 décembre »).
 8. **Région d'annonce** : une région `role="status"`, masquée à l'œil, qui dit le mois affiché après un changement.
 
 Le Calendrier se pose dans une [Carte](carte.md), sur toute sa largeur.
@@ -71,10 +71,10 @@ Le dessin n'est jamais seul à dire l'état : le nom accessible de l'élément l
 ## Comportement
 
 - **Changer de mois** : les flèches passent au mois précédent ou suivant ; le titre change, la région `status` annonce « Janvier 2027 », et le focus reste sur la flèche employée. Le mois affiché se lit dans l'adresse de la page (`?mois=2027-01`), pour qu'un retour arrière ou un lien partagé rouvre le même mois.
-- **Clavier dans la grille** : la grille est une grille ARIA (`role="grid"`) à un seul arrêt de tabulation, le jour qui a le focus (le jour courant au départ, ou le premier du mois affiché). Les flèches passent d'un jour à l'autre ; Début et Fin vont au lundi et au dimanche de la semaine ; Page précédente et Page suivante changent de mois en gardant le numéro du jour (ou le dernier jour du mois s'il manque). Sortir du mois par une flèche change de mois.
+- **Clavier dans la grille** : la grille est une grille ARIA (`role="grid"`) à un seul arrêt de tabulation, le jour qui a le focus (le jour courant au départ, ou le premier du mois affiché). Les flèches passent d'un jour à l'autre ; Début et Fin vont au lundi et au dimanche de la semaine ; Page précédente et Page suivante changent de mois en gardant le numéro du jour (ou le dernier jour du mois s'il manque). Une flèche qui sort du mois change de mois et pose le focus sur le jour atteint, dans le nouveau mois : le focus ne se pose jamais sur un jour d'un mois voisin.
 - **Entrer dans un jour** : Entrée ou F2 sur un jour qui porte des éléments met le focus sur son premier élément ; Tab et Maj + Tab passent alors d'un élément à l'autre du jour, « + N autres » compris ; Échap rend le focus au jour. C'est le patron « grille à contenu interactif » de l'APG.
 - **Pointeur et toucher** : un clic sur un élément l'ouvre ; un clic sur le jour lui-même ne fait rien, sinon y poser le focus.
-- **Débord** : « + N autres » ouvre la Fenêtre de la journée, qui liste tous ses éléments au dessin de l'agenda ; sa fermeture rend le focus au lien.
+- **Débord** : « + N autres » ouvre la Fenêtre de la journée, qui liste tous ses éléments au dessin de l'agenda ; sa fermeture rend le focus à ce Bouton.
 - **Agenda** : sous 768 px de conteneur (requête de conteneur, comme la [Table](table.md)), sans grille ARIA : une liste ordinaire, parcourue par Tab, élément après élément. Jamais de défilement horizontal, à 390 px comme à 200 % du texte.
 - **Mouvement** : le changement de mois est immédiat, sans glissement ni fondu.
 
@@ -94,7 +94,7 @@ Le dessin n'est jamais seul à dire l'état : le nom accessible de l'élément l
 - **Structure** : `role="grid"`, une `role="row"` par semaine, l'en-tête des jours en `role="columnheader"` nommé en entier (« lundi ») ; les éléments d'un jour sont une liste (`<ul>`). En agenda, des `<section>` titrées par semaine et des listes, sans rôle de grille.
 - **Annonce** : le changement de mois est annoncé par la région `role="status"` (RGAA 7.5), une seule fois.
 - **Ordre du focus** : la flèche « Afficher le mois précédent », la flèche « Afficher le mois suivant », les actions du Support, puis la grille (un seul arrêt), et les éléments d'un jour quand on y entre.
-- **Jours voisins** : les jours d'un autre mois portent `aria-disabled="true"` et restent atteignables aux flèches, pour que le déplacement ne saute pas.
+- **Jours voisins** : les jours d'un autre mois portent `aria-disabled="true"` et ne reçoivent jamais le focus ; une flèche qui y mènerait change de mois (voir Comportement).
 
 | Touche | Effet |
 |---|---|
@@ -147,19 +147,19 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | `colored-text` | `#004aad` | les flèches, le débord, le filet d'un élément survolé |
 | `chrome` | `#004aad` | le disque du jour courant |
 | `on-chrome` | `#ffffff` | le numéro du jour courant |
-| `font-display` | `"Fjalla One", sans-serif` | le titre du mois, le numéro d'un jour en agenda |
-| `font-text` | `"DM Sans", sans-serif` | les jours, les éléments |
+| `font-display` | `"Fjalla One", sans-serif` | le titre du mois, le numéro d'un jour |
+| `font-text` | `"DM Sans", sans-serif` | l'en-tête des jours, les éléments, les sous-titres de l'agenda |
 | `font-size-title-2` | 22 px | le titre du mois |
 | `line-height-title-2` | 28 px | le titre du mois |
 | `font-size-title-3` | 17 px | le numéro d'un jour en agenda |
 | `line-height-title-3` | 22 px | le numéro d'un jour en agenda |
-| `font-size-label` | 13 px | l'en-tête des jours, le numéro d'un jour, le titre d'un élément, le débord |
+| `font-size-label` | 13 px | l'en-tête des jours, le numéro d'un jour, le titre d'un élément |
 | `line-height-label` | 16 px | l'en-tête des jours, le titre d'un élément |
 | `font-size-caption` | 12 px | l'abréviation du jour en agenda |
 | `line-height-caption` | 16 px | l'abréviation du jour en agenda |
 | `font-size-body-dense` | 14 px | « Rien cette semaine. » |
 | `line-height-body-dense` | 20 px | « Rien cette semaine. » |
-| `font-weight-semibold` | 600 | le numéro d'un jour, les sous-titres de l'agenda |
+| `font-weight-semibold` | 600 | les sous-titres de l'agenda |
 | `radius-control` | 4 px | le coin d'un élément |
 | `radius-full` | 9999 px | le disque du jour courant |
 | `space-2` | 2 px | l'écart entre deux éléments d'un jour |

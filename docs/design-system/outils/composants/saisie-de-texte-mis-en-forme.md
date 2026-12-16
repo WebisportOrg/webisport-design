@@ -34,9 +34,9 @@ Toute autre syntaxe (`#` seul, italique, image, tableau, citation, code, HTML) e
 ## Anatomie
 
 1. **Libellé** : celui du [Champ](champ.md), au-dessus (« Ligne éditoriale »), et son aide dessous s'il en faut une.
-2. **Onglets** « Écrire » et « Aperçu » : les [Onglets](onglets.md), variante Vue, au-dessus de la zone ; seulement en forme étroite (voir Variantes).
-3. **Barre de commandes** : une rangée de [Boutons](bouton.md) d'icône seule, discrets, de `target-pointer` (24 px) de cible minimale sur `control-height-compact` (32 px) de haut, sur un filet `line` sous elle : `title` (Titre), `text_fields` (Sous-titre), `format_bold` (Gras), `format_list_bulleted` (Liste à puces), `format_list_numbered` (Liste numérotée), `link` (Lien). Trois groupes séparés d'un filet vertical `line` : titres, gras, listes et lien. À son bout, un [Lien](lien.md) « Mise en forme » qui ouvre l'aide.
-4. **Zone de saisie** : le `<textarea>` du Champ de texte long, en `font-text` à `font-size-body-dense` sur le web (`font-size-body` sur téléphone), qui grandit avec son contenu de 8 lignes à 24 lignes, puis défile. La syntaxe y reste visible : la zone n'est pas un éditeur visuel.
+2. **Onglets** « Saisie » et « Aperçu » : les [Onglets](onglets.md), variante Vue, au-dessus de la zone ; seulement en forme étroite (voir Variantes).
+3. **Barre de commandes** : une rangée de [Boutons](bouton.md) d'icône seule, discrets, de `target-pointer` (24 px) de cible minimale sur `control-height-compact` (32 px) de haut, sur un filet `line` sous elle : `title` (« Mettre en titre »), `text_fields` (« Mettre en sous-titre »), `format_bold` (« Mettre en gras »), `format_list_bulleted` (« Faire une liste à puces »), `format_list_numbered` (« Faire une liste numérotée »), `link` (« Insérer un lien »). Trois groupes séparés d'un filet vertical `line` : titres, gras, listes et lien.
+4. **Zone de saisie** : le `<textarea>` du Champ de texte long, en `font-text` à `font-size-body-dense` sur le web (`font-size-body` sur téléphone), qui grandit avec son contenu de 8 lignes à 24 lignes, puis défile ; c'est plus que les 3 à 10 lignes du texte long du Champ, parce qu'une Page est un document et non un message. Le reste (pas de poignée, Entrée qui passe à la ligne) est celui du Champ. La syntaxe y reste visible : la zone n'est pas un éditeur visuel.
 5. **Aperçu** : le texte rendu comme en Lecture, sur `background`, au rayon `radius-control`, retrait de `space-16`, titré pour le lecteur d'écran (« Aperçu de Ligne éditoriale »).
 6. **Aide** : une [Section repliable](section-repliable.md) sous la zone, fermée au départ, qui liste chaque mise en forme, sa syntaxe et son raccourci clavier.
 7. **Erreur** : celle du Champ, sous la zone.
@@ -46,7 +46,7 @@ Toute autre syntaxe (`#` seul, italique, image, tableau, citation, code, HTML) e
 | Variante | Pour | Ce qui change |
 |---|---|---|
 | Saisie, large (défaut) | un conteneur d'au moins 768 px | la barre de commandes au-dessus, la zone de saisie à gauche et l'aperçu à droite, en deux colonnes égales séparées de `space-16` ; pas d'Onglets |
-| Saisie, étroite | un conteneur de moins de 768 px, le téléphone | les Onglets « Écrire » et « Aperçu » ; la barre de commandes et la zone sous « Écrire », l'aperçu seul sous « Aperçu » |
+| Saisie, étroite | un conteneur de moins de 768 px, le téléphone | les Onglets « Saisie » et « Aperçu » ; la barre de commandes et la zone sous « Saisie », l'aperçu seul sous « Aperçu » |
 | Lecture | un texte qu'on lit, hors saisie (une Page d'un Chantier ouverte, ce que lit un Agent dans l'écran) | le rendu seul, sur le fond de son conteneur, sans cadre, sans libellé ni barre ; le premier niveau de titre suit le niveau que fixe le Support (`h2` par défaut, sous le titre de la page) |
 
 La forme large ou étroite suit la largeur du conteneur (requête de conteneur), pas celle de l'écran : une Saisie dans une [Fenêtre](fenetre.md) étroite d'un grand écran prend la forme étroite.
@@ -72,22 +72,22 @@ La forme large ou étroite suit la largeur du conteneur (requête de conteneur),
 - **Listes** : Entrée au bout d'une ligne de liste continue la liste (`- ` ou le numéro suivant) ; Entrée sur un élément vide termine la liste.
 - **Tabulation** : Tab sort de la zone, comme d'un Champ : il n'indente jamais, pour que le clavier ne s'y piège pas.
 - **Coller** : un texte collé est inséré tel quel, en texte brut ; une adresse collée sur une sélection en fait un lien.
-- **Onglets** : en forme étroite, « Aperçu » montre le rendu à jour ; revenir à « Écrire » rend le curseur où il était.
+- **Onglets** : en forme étroite, « Aperçu » montre le rendu à jour ; revenir à « Saisie » rend le curseur où il était.
 - **Mouvement** : l'aperçu se met à jour sans transition.
 
 ## Rédaction
 
-- **Règle** · Reflex · relecture : chaque commande est nommée par la mise en forme qu'elle pose (« Gras », « Liste à puces »), jamais par son icône ni sa syntaxe ; c'est l'usage d'une barre de mise en forme, où un verbe s'ajouterait à chaque nom sans rien dire de plus.
+- **Règle** · Reflex · relecture : chaque commande est nommée par un verbe et la mise en forme qu'elle pose (« Mettre en gras », « Faire une liste à puces »), jamais par son icône ni sa syntaxe.
 - **Règle** · Reflex · relecture : l'aide donne pour chaque mise en forme sa syntaxe et son raccourci, dans une phrase courte (« Gras : **texte**, ou Ctrl + B »).
 - **Règle** · Reflex · relecture : le texte d'un lien dit où il mène (« la charte du Club »), jamais « ici » ni l'adresse seule.
 - **Règle** · Reflex · relecture `error-message` : une erreur dit ce qui manque et quoi faire (« La ligne éditoriale est vide. Écrivez au moins un paragraphe. »).
-- **Règle** · Reflex · relecture : les Onglets disent « Écrire » et « Aperçu », sans autre libellé.
+- **Règle** · Reflex · relecture : les Onglets disent « Saisie » et « Aperçu », deux noms courts de même nature (Fiche Onglets).
 
 ## Accessibilité
 
 **Critères RGAA** (4.1.2) : 1.2, 3.2, 3.3, 6.1, 7.1, 7.3, 7.5, 9.1, 9.3, 10.7, 11.1, 11.2, 11.10, 12.8, 12.9.
 
-- **Nom accessible** : la zone est nommée par le libellé (`<label for>`), et décrite par l'aide et l'erreur (`aria-describedby`). Chaque commande est un `<button>` nommé (« Gras »), qui annonce son raccourci par `aria-keyshortcuts` (`Control+B`, et `Meta+B` sur Mac) ; le même raccourci est écrit dans l'aide, visible.
+- **Nom accessible** : la zone est nommée par le libellé (`<label for>`), et décrite par l'aide et l'erreur (`aria-describedby`). Chaque commande est un `<button>` nommé (« Mettre en gras »), qui annonce son raccourci par `aria-keyshortcuts` (`Control+B`, et `Meta+B` sur Mac) ; le même raccourci est écrit dans l'aide, visible.
 - **Barre de commandes** : `role="toolbar"`, nommée « Mise en forme », liée à la zone (`aria-controls`) ; un seul arrêt de tabulation, les flèches gauche et droite passent d'une commande à l'autre, Début et Fin vont à la première et à la dernière. La barre précède la zone dans l'ordre du focus.
 - **Aperçu** : une région nommée (`role="region"`, « Aperçu de Ligne éditoriale ») qui n'est pas une région live : il ne s'annonce pas à chaque frappe. Sa structure est réelle : titres `h2` et `h3` (ou le niveau que fixe le Support), `<ul>`, `<ol>`, `<strong>`, `<a>`.
 - **Lecture** : la même structure ; les titres suivent la hiérarchie de la page, sans saut de niveau.
@@ -121,9 +121,10 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 
 - **À faire** · Reflex · relecture : enregistrer le texte en Markdown restreint, et le rendre par la variante Lecture.
 - **À éviter** · Reflex · relecture : rendre du HTML saisi, ou une mise en forme hors de la liste admise (image, tableau, couleur).
-- **À faire** · Floor · lint `icon-button-without-name` : nommer chaque commande par sa mise en forme, et annoncer son raccourci (`aria-keyshortcuts`).
+- **À faire** · Floor · lint `icon-button-without-name` : nommer chaque commande d'un verbe et de sa mise en forme (« Mettre en gras »).
+- **À faire** · Reflex · relecture : annoncer le raccourci de chaque commande par `aria-keyshortcuts`, et l'écrire dans l'aide.
 - **À éviter** · Reflex · relecture : faire de Tab une indentation dans la zone.
-- **À faire** · Reflex · relecture : passer en Onglets « Écrire » et « Aperçu » sous 768 px de conteneur.
+- **À faire** · Reflex · relecture : passer en Onglets « Saisie » et « Aperçu » sous 768 px de conteneur.
 - **À éviter** · Floor · relecture `text-scaling-blocked` : une barre de commandes ou un aperçu qui défile à l'horizontale sur téléphone ou à 200 % du texte ; la barre passe à la ligne.
 
 ## Jetons consommés
