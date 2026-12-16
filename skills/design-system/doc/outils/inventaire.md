@@ -55,6 +55,8 @@ La liste des Composants et des Modèles de la Gamme Outils, et leur priorité, �
 | 7 | Modèle | Liste et sa fiche | — | — | P1 | — | La liste filtrée puis le détail de l'app, la liste puis la fiche à identité et onglets du tableau de bord, le suivi des Clubs du SaaS. |
 | 7 | Modèle | Formulaire en sections | — | — | P1 | — | `LicenceSectionCard`, `EventFormSection`, les cartes de réglages, la modale de formulaire. Enregistré au fil de la saisie, envoyé une fois complet, repris « À corriger » : les formulaires du Portail Club (#30). |
 | 7 | Modèle | Écran d'accès | — | — | P1 | chrome | `LicenceAuthShell`, `render_gate_message`, la connexion du SaaS. |
+| 8 | Composant | Calendrier mensuel | `Calendar` | php, react | P1 | chrome, dérivé | `Webisport_Calendar_View` et `WSDashboard.Calendar` (`calendar.js`) du tableau de bord. Passé de P3 à P1 : le Calendrier éditorial de Webigestion montre les Publications d'un mois (#33). La grille du mois, et l'agenda par semaine sous 768 px. |
+| 8 | Composant | Saisie de texte mis en forme | `RichTextField` | php, react | P1 | dérivé | L'éditeur TinyMCE des projets du tableau de bord ; les Pages d'un Chantier de Webigestion (#34). Markdown restreint (titres, listes, gras, liens), saisi avec son aperçu, et sa variante Lecture. |
 
 ## P2
 
@@ -70,7 +72,6 @@ La liste des Composants et des Modèles de la Gamme Outils, et leur priorité, �
 
 | Couche | Nom | Identifiant | Plateformes | Priorité | Thème | Remplace |
 |---|---|---|---|---|---|---|
-| Composant | Calendrier mensuel | `Calendar` | php | P3 | — | `Webisport_Calendar_View` ; seul le tableau de bord l'emploie. |
 | Composant | Carte de match | `MatchCard` | flutter | P3 | chrome | Seule l'app l'emploie dans les Outils ; elle monte si le tableau de bord en veut une. |
 
 ## Hors inventaire
