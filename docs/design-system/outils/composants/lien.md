@@ -29,12 +29,12 @@ Le Lien mène ailleurs : à la fiche d'un Club, à un autre écran, à un site w
 | Variante | Rendu | Emploi |
 |---|---|---|
 | **dans le texte** | `colored-text`, souligné au repos comme au survol, à la graisse du texte | un lien dans une phrase, une aide, un Avis |
-| **isolé** | `colored-text`, `font-weight-semibold`, souligné au survol et au focus seulement | un lien seul sur sa ligne : le nom d'un Club dans une liste, « Revenir à la liste », un numéro de téléphone ou une adresse e-mail dans une fiche |
+| **isolé** | `colored-text`, `font-weight-semibold`, souligné au survol et au focus seulement | un lien seul sur sa ligne : le nom d'un Club dans une liste, le lien de retour de l'En-tête de page, un numéro de téléphone ou une adresse e-mail dans une fiche |
 | **sur le chrome** | `on-chrome`, toujours souligné | un lien posé sur le chrome (pied de la Barre latérale, barre haute) ; jamais `colored-text`, qui ne tient pas sur le chrome |
 
 Un Lien posé sur un nom en Fjalla One (le nom d'un Club en tête de sa carte) garde Fjalla One, ses capitales par le style et sa graisse unique ; il ne prend que la couleur et le soulignement de sa variante. Un Lien posé sur le lavis d'un Avis suit la Fiche [Avis](avis.md).
 
-Un Lien n'a pas de couleur de lien visité (arbitrage de Victor, #24 ; dans un outil, on revient chaque jour aux mêmes fiches, et une seconde couleur dirait moins que le Statut ou la date de la ligne). Il n'a pas non plus de flèche : « Revenir à la liste » se lit sans l'icône `arrow_back` du prototype (`template-arrow`).
+Un Lien n'a pas de couleur de lien visité (arbitrage de Victor, #24 ; dans un outil, on revient chaque jour aux mêmes fiches, et une seconde couleur dirait moins que le Statut ou la date de la ligne). Il n'a pas non plus de flèche, ni tapée dans le texte (`template-arrow`), ni en icône, à une exception : le lien de retour de l'[En-tête de page](en-tete-de-page.md), que précède l'icône `arrow_back`, décorative (arbitrage de Victor, #31 ; une convention attendue pour remonter d'un niveau).
 
 ## États
 

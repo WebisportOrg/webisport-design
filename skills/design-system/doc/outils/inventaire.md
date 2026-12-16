@@ -77,7 +77,7 @@ La liste des Composants et des Modèles de la Gamme Outils, et leur priorité, �
 Ces éléments ne servent qu'à un Support : ils y restent, et suivent les Fondations et les Signatures.
 
 - **Les apps** : les écrans de match (en-tête, score, languette de journée, sélecteurs de jours et de mois, classement), la messagerie, le fil social, le panier et le paiement, les visionneuses, le Décor du Musée.
-- **Le SaaS de gestion** : son kanban et le suivi propre au SaaS ; la comparaison avant/après d'une fiche (changement proposé, doublons à fusionner), qui n'existe dans aucun autre Support (#26).
+- **Le SaaS de gestion** : son kanban et le suivi propre au SaaS ; la comparaison avant/après d'une fiche (changement proposé, doublons à fusionner), qui n'existe dans aucun autre Support (#26). Relue face aux Fondations (#31) : composée d'un groupe de [Cases à cocher](composants/case-a-cocher.md) à légende, dont chaque case nomme un champ, et d'une [Liste de définitions](composants/liste-de-definitions.md) par champ, elle est conforme ; le barré et le gras de la valeur reprise ne sont jamais seuls à le dire, la case cochée le dit aussi. Elle monte dans l'inventaire si un second Support en a besoin.
 - **Le tableau de bord** : le sélecteur des couleurs du Thème.
 - **wp-admin** : il garde l'interface native de WordPress.
 
