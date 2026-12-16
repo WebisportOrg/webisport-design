@@ -99,11 +99,16 @@ String _pair(String first, String second) =>
     _letters(first).first.toUpperCase() + _letters(second).first.toUpperCase();
 
 /// Les initiales d'une personne : celle du prénom (le premier d'un prénom composé) et celle du
-/// dernier mot du nom ; d'un seul mot, ses deux premières lettres. « Jean-Marc Aubry » → « JA ».
+/// dernier mot du nom ; d'un seul mot, ses deux premières lettres, ou les initiales des deux
+/// premières parties d'un prénom composé. « Jean-Marc Aubry » → « JA », « Jean-Marc » → « JM ».
 String personInitials(String name) {
   final words = _words(name, _particles);
   if (words.isEmpty) return '';
-  if (words.length == 1) return _singleWord(words.first);
+  if (words.length == 1) {
+    // Un prénom composé seul donne les initiales de ses deux premières parties (« Jean-Marc » → « JM »).
+    final parts = words.first.split('-').where((p) => _letters(p).isNotEmpty).toList();
+    return parts.length > 1 ? _pair(parts[0], parts[1]) : _singleWord(words.first);
+  }
   return _pair(words.first, words.last);
 }
 

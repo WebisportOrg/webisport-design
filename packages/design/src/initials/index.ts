@@ -45,13 +45,18 @@ function singleWord(word: string): string {
 
 /**
  * Les initiales d'une personne : celle du prénom (le premier d'un prénom composé) et celle du
- * dernier mot du nom ; d'un seul mot, ses deux premières lettres. « Jean-Marc Aubry » → « JA ».
+ * dernier mot du nom ; d'un seul mot, ses deux premières lettres, ou les initiales des deux premières
+ * parties d'un prénom composé. « Jean-Marc Aubry » → « JA », « Jean-Marc » → « JM ».
  */
 export function personInitials(name: string): string {
   const all = words(name, PARTICLES)
   const [first] = all
   if (!first) return ''
-  if (all.length === 1) return singleWord(first)
+  if (all.length === 1) {
+    // Un prénom composé seul donne les initiales de ses deux premières parties (« Jean-Marc » → « JM »).
+    const [part, next] = first.split('-').filter((p) => letters(p).length > 0)
+    return part && next ? pair(part, next) : singleWord(first)
+  }
   return pair(first, all[all.length - 1] ?? '')
 }
 

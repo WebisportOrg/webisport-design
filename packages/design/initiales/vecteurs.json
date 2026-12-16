@@ -26,7 +26,10 @@
     { "name": "E\u0301lodie", "initials": "Él" },
     { "name": "Paul Le", "initials": "PL" },
     { "name": "Da", "initials": "Da" },
-    { "name": "Marie L'Huillier", "initials": "MH" }
+    { "name": "Marie L'Huillier", "initials": "MH" },
+    { "name": "Jean-Marc", "initials": "JM" },
+    { "name": "jean-marc", "initials": "JM" },
+    { "name": "Marie-Claire-Anne", "initials": "MC" }
   ],
   "club": [
     { "name": "FC Exemple", "initials": "FE" },

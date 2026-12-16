@@ -34,6 +34,7 @@ Les conventions communes aux Composants des Outils (rayons, hauteurs, focus) son
 |---|---|---|
 | un prénom et un nom | l'initiale du prénom et celle du nom | « Nadia Ferrand » → « NF » ; « Gilles Aubry » → « GA » |
 | un prénom composé | l'initiale du premier prénom | « Jean-Marc Aubry » → « JA » |
+| un prénom composé seul | les initiales de ses deux premières parties (arbitrage de Victor, #31) | « Jean-Marc » → « JM » |
 | un seul mot (prénom seul, nom seul, pseudonyme) | ses deux premières lettres, la seconde en minuscule | « Nadia » → « Na » ; « Ferrand » → « Fe » |
 | un nom à particule | la particule ne compte pas quand un autre mot la suit (de, du, des, le, la, van, von, der, di, da, et les élisions « d' » et « l' ») ; seule en dernier, elle est le nom (« Paul Le » → « PL ») ; règle reprise des initiales d'un Club, où les articles et « de » ne comptent pas | « Sonia de Keller » → « SK » ; « Sonia d'Alembert » → « SA » |
 | plus de deux mots | l'initiale du premier et celle du dernier | « Marie Claire Dupont » → « MD » |
