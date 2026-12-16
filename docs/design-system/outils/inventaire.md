@@ -48,10 +48,12 @@ La liste des Composants et des Modèles de la Gamme Outils, et leur priorité, �
 | 5 | Composant | État vide | `EmptyState` | flutter, php, react | P1 | chrome, accent | Les états vides de l'app (`CartEmptyState`, `PurchasesEmptyState`, `_EmptyState`…), les erreurs de chargement dédiées, la part vide et erreur de `StatusMessage`, `render_empty_state`, les `*-empty`. Rien à montrer ou chargement échoué ; une action ; un petit groupe de bandes, jamais Néo. |
 | 5 | Composant | Squelette | `Skeleton` | flutter, php, react | P1 | — | Les shimmers du core et de la boutique, `loadingHtml`, `.webisport-loading-placeholder`. |
 | 6 | Composant | Étapes | `Stepper` | flutter, php, react | P1 | dérivé | `WizardProgressHeader`, l'en-tête de `form-wizard.js`. |
-| 6 | Composant | Envoi d'image | `ImagePicker` | flutter, php, react | P1 | — | `MediaUploadButton`, `LicenceProfilePhotoPicker`, `openImagePicker`, `openCroppableMediaPicker`, les appels directs à `wp.media`. |
-| 7 | Modèle | Enveloppe | — | — | P1 | chrome | `WSScaffold`, les deux navigations de l'app, la coquille du tableau de bord. Grand chrome et Écusson à cheval dans l'app, Barre latérale au chrome sur le web. |
+| 6 | Composant | Envoi de fichier | `FileUpload` | flutter, php, react | P1 | — | `MediaUploadButton`, `LicenceProfilePhotoPicker`, `openImagePicker`, `openCroppableMediaPicker`, les appels directs à `wp.media`, les `<input type="file">` bruts. Élargi de l'Envoi d'image aux documents (PDF), pour les documents d'inscription du Portail Club (#30) : une variante image (aperçu, recadrage) et une variante document. |
+| 6 | Composant | Barre de progression | `ProgressBar` | flutter, php, react | P1 | dérivé | `.webisport-progress`. Passée de P2 à P1 : Webigestion dit où en est une Intégration, sur le Portail Club et dans la fiche du Club (#30). |
+| 7 | Composant | Grille de saisie | `EditableGrid` | php, react | P1 | — | Les grilles saisies à la main d'un formulaire : la grille des cotisations et les groupes du Portail Club (#30). Une ligne par élément, une cellule par Champ ou Liste de choix, des lignes qu'on ajoute et retire. |
+| 7 | Modèle | Enveloppe | — | — | P1 | chrome | `WSScaffold`, les deux navigations de l'app, la coquille du tableau de bord. Grand chrome et Écusson à cheval dans l'app, Barre latérale au chrome sur le web ; une variante page seule, sans navigation, pour le Portail Club de Webigestion (#30). |
 | 7 | Modèle | Liste et sa fiche | — | — | P1 | — | La liste filtrée puis le détail de l'app, la liste puis la fiche à identité et onglets du tableau de bord, le suivi des Clubs du SaaS. |
-| 7 | Modèle | Formulaire en sections | — | — | P1 | — | `LicenceSectionCard`, `EventFormSection`, les cartes de réglages, la modale de formulaire. |
+| 7 | Modèle | Formulaire en sections | — | — | P1 | — | `LicenceSectionCard`, `EventFormSection`, les cartes de réglages, la modale de formulaire. Enregistré au fil de la saisie, envoyé une fois complet, repris « À corriger » : les formulaires du Portail Club (#30). |
 | 7 | Modèle | Écran d'accès | — | — | P1 | chrome | `LicenceAuthShell`, `render_gate_message`, la connexion du SaaS. |
 
 ## P2
@@ -59,7 +61,6 @@ La liste des Composants et des Modèles de la Gamme Outils, et leur priorité, �
 | Couche | Nom | Identifiant | Plateformes | Priorité | Thème | Remplace |
 |---|---|---|---|---|---|---|
 | Composant | Panneau | `Sheet` | flutter, php, react | P2 | — | Les feuilles du bas de l'app (`ReportSheet`…), les panneaux latéraux. |
-| Composant | Barre de progression | `ProgressBar` | flutter, php, react | P2 | dérivé | `.webisport-progress`. |
 | Composant | Infobulle | `Tooltip` | php, react | P2 | — | Les `title`. |
 | Composant | Choix multiple | `ChoicePicker` | flutter, php, react | P2 | dérivé | `choice-picker.js`, `group-member-picker.js`, `training-callup-picker.js`. |
 | Modèle | Assistant en étapes | — | — | P2 | — | Les assistants de licence et d'événement. |

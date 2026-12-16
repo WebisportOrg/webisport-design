@@ -16,7 +16,7 @@ Le Portrait montre une personne : un membre, un Parent, un Dirigeant, un interlo
 - Il montre **une personne**, jamais un Club : un Club prend son Écusson, ou ses initiales sur un carré au chrome de son Thème résolu (Fondation [Écusson](../../socle/fondations/ecusson.md)). Le Portrait est rond, les initiales d'un Club sont carrées : les deux ne se confondent pas.
 - Un Agent de Webigestion n'est pas une personne : il n'a pas de Portrait, mais une icône.
 - Le Portrait **n'est jamais le seul moyen d'identifier une personne** : son nom est écrit à côté, ou, quand la place manque, il est le nom accessible du Portrait.
-- Il ne se clique pas lui-même. Ouvrir la fiche d'une personne passe par un Lien ou un Bouton qui le contient ; changer sa photo passe par l'Envoi d'image, qui reprend la part envoi d'`AvatarImage`.
+- Il ne se clique pas lui-même. Ouvrir la fiche d'une personne passe par un Lien ou un Bouton qui le contient ; changer sa photo passe par l'[Envoi de fichier](envoi-de-fichier.md), variante image, qui reprend la part envoi d'`AvatarImage`.
 
 ## Anatomie
 
