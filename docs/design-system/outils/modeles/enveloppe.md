@@ -137,4 +137,4 @@ L'exemple est décrit ici ; aucune Planche des Outils n'existe encore, et la Fic
 - **À éviter** · Floor · lint `deprecated-element` : l'ancienne navigation `features/navigation/main_page`.
 - **À éviter** · Reflex · relecture : une barre d'onglets en bas d'un Outil web sur téléphone.
 - **À faire** · Reflex · relecture : la variante page seule pour un Outil sans navigation ; la forme web entière dès qu'il a deux destinations.
-- **À éviter** · Floor · relecture `raw-club-color` : la barre haute de la page seule au Thème du Club que montre le Portail.
+- **À éviter** · Reflex · relecture : la barre haute de la page seule au Thème du Club que montre le Portail ; elle reste à l'identité Webisport.

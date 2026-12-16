@@ -3,7 +3,7 @@ nom: Grille de saisie
 statut: Brouillon
 identifiant: [EditableGrid]
 plateformes: [php, react]
-theme: []
+theme: [dérivé]
 resume: Une table dont on saisit les cellules et à laquelle on ajoute ou retire des lignes, qui passe en blocs empilés quand la place manque.
 ---
 
@@ -23,7 +23,7 @@ La Grille de saisie fait saisir plusieurs éléments de même forme d'un coup, u
 1. **Légende** : le nom de la grille (« Grille des cotisations, saison 2026-2027 »), qui la nomme pour le lecteur d'écran ; masquée quand le Titre de section au-dessus la dit déjà.
 2. **En-tête** : le libellé de chaque colonne (« Catégorie », « Années de naissance », « Tarif (€) », « Paiement en »), en `text-muted`, `font-size-label`, sur un filet `line-strong`. Une colonne obligatoire le dit par sa légende commune (voir Rédaction), pas par une étoile.
 3. **Lignes** : une par élément, séparées d'un filet `line`. Chaque cellule porte un [Champ](champ.md) ou une [Liste de choix](liste-de-choix.md) à la hauteur `control-height-compact`, sans libellé visible : l'en-tête de sa colonne le nomme.
-4. **Retrait de ligne** : en bout de ligne, un [Bouton](bouton.md) d'icône seule `delete`, discret, nommé par la ligne (« Retirer la ligne U11 – U13 »).
+4. **Retrait de ligne** : en bout de ligne, un [Bouton](bouton.md) d'icône seule `delete`, discret (en `colored-text`, Fiche Bouton), nommé par la ligne (« Retirer la ligne U11 – U13 »).
 5. **Ajout** : sous la grille, un Bouton secondaire « Ajouter une ligne », précédé de l'icône `add`.
 6. **Erreurs** : l'erreur d'une cellule se pose sous son Champ, comme celle d'un Champ ; un [Avis](avis.md) en tête du formulaire résume les erreurs de la grille à l'envoi.
 
@@ -37,7 +37,7 @@ Une seule variante. Ce qui change d'une grille à l'autre est la liste des colon
 
 | État | Ce qui change |
 |---|---|
-| Repos | les Champs au repos ; le Bouton de retrait en `text-muted` |
+| Repos | les Champs au repos ; le Bouton de retrait discret, en `colored-text` |
 | Survol d'une ligne | rien : la ligne n'est pas une cible, seuls ses Champs le sont |
 | Focus | l'anneau `focus` du Champ ou du Bouton qui a le focus (Fiche [Champ](champ.md)) |
 | Cellule en erreur | le Champ en erreur, son message dessous, `aria-invalid="true"` |
@@ -49,7 +49,7 @@ Une seule variante. Ce qui change d'une grille à l'autre est la liste des colon
 
 - **Saisie** : chaque cellule se saisit comme son Champ ; la grille n'ajoute aucune navigation au clavier propre (pas de grille ARIA aux flèches) : Tab passe d'une cellule à la suivante, ligne après ligne, comme dans un formulaire. Les flèches restent aux Champs (curseur, Liste de choix).
 - **Ajouter** : « Ajouter une ligne » ajoute une ligne vide à la fin et y met le focus. Une région `role="status"` dit « Ligne 5 ajoutée ».
-- **Retirer** : le Bouton de retrait ôte la ligne sans Confirmation, et une [Annonce](annonce.md) propose « Annuler » pendant sa durée ; le focus passe au Bouton de retrait de la ligne suivante, ou de la précédente pour la dernière, ou à « Ajouter une ligne » s'il n'en reste pas.
+- **Retirer** : le Bouton de retrait ôte la ligne sans Confirmation, et une [Annonce](annonce.md) le dit et propose « Annuler » pendant sa durée ; c'est elle qui l'annonce au lecteur d'écran, pas la région `status` de la grille. Le focus passe au Bouton de retrait de la ligne suivante, ou de la précédente pour la dernière. Retirer la seule ligne la vide sans l'ôter, et le focus va à sa première cellule.
 - **Enregistrer** : la grille n'enregistre rien seule ; elle suit l'enregistrement de son formulaire (au fil de la saisie dans un [Formulaire en sections](../modeles/formulaire-en-sections.md), à la sortie de chaque cellule modifiée).
 - **Validation** : celle du Champ : à l'envoi, ou à la sortie d'une cellule déjà remplie, jamais pendant la première frappe. Une ligne entièrement vide n'est pas une erreur : elle est ignorée à l'envoi.
 - **Largeur étroite** : quand le conteneur passe sous 640 px (requête de conteneur, comme la [Table](table.md)), chaque ligne devient un bloc empilé : ses Champs l'un sous l'autre, chacun avec son libellé visible (celui de sa colonne), le Bouton de retrait en tête du bloc, à droite de la valeur de la première cellule ; les blocs se séparent d'un filet `line` et d'un écart de `space-16`. Jamais de défilement horizontal, à 390 px comme à 200 % du texte.
@@ -69,7 +69,7 @@ Une seule variante. Ce qui change d'une grille à l'autre est la liste des colon
 
 - **Structure** : un `<table>` nommé par sa `<caption>` (légende), ses en-têtes `<th scope="col">` ; chaque Champ d'une cellule est nommé par l'en-tête de sa colonne et la valeur de la première cellule de sa ligne (`aria-labelledby`, « Tarif (€), U11 – U13 »), ou son rang quand elle est vide. La grille n'emploie pas le rôle `grid` d'ARIA : ses cellules sont des contrôles de formulaire, atteints par Tab.
 - **Largeur étroite** : en blocs empilés, la sémantique de table reste lue ; les libellés visibles de chaque Champ sont masqués aux technologies d'assistance pour ne pas doubler le nom (`aria-hidden="true"`).
-- **Résultat** : l'ajout et le retrait d'une ligne sont annoncés dans la région `role="status"` de la grille (RGAA 7.5).
+- **Résultat** : l'ajout d'une ligne est annoncé dans la région `role="status"` de la grille, son retrait par l'Annonce qui propose « Annuler » (RGAA 7.5) ; jamais les deux.
 - **Ordre du focus** : ligne après ligne, les cellules de gauche à droite puis le Bouton de retrait ; enfin « Ajouter une ligne ».
 - **Erreur** : chaque Champ en erreur porte `aria-invalid="true"` et son message par `aria-describedby` ; l'Avis de résumé lie chaque erreur à son Champ.
 
@@ -82,8 +82,7 @@ Une seule variante. Ce qui change d'une grille à l'autre est la liste des colon
 | Jeton | État | Sur | Seuil | Ratio | Tient |
 |---|---|---|---|---|---|
 | `text-muted` | en-tête | `surface` | 4,5:1 | 6,19:1 | oui |
-| `text-muted` | repos, Bouton de retrait | `surface` | 3:1 | 6,19:1 | oui |
-| `text` | survol et focus, Bouton de retrait | `surface` | 3:1 | 17,33:1 | oui |
+| `colored-text` | repos, Bouton de retrait | `surface` | 3:1 | 7,98:1 | oui |
 | `text` | lecture, valeurs | `surface` | 4,5:1 | 17,33:1 | oui |
 | `error` | cellule en erreur, message | `surface` | 4,5:1 | 6,35:1 | oui |
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
@@ -108,8 +107,9 @@ Les contrastes des Champs, des Listes de choix et des Boutons sont dans leurs Fi
 | `surface` | `#fcfdfe` | le fond de la grille et des lignes |
 | `line` | `#dde2e7` | le filet sous chaque ligne, entre deux blocs |
 | `line-strong` | `#b9c2cc` | le filet sous l'en-tête |
-| `text` | `#15191e` | les valeurs en lecture ; le Bouton de retrait au survol |
-| `text-muted` | `#56616e` | l'en-tête ; le Bouton de retrait au repos |
+| `text` | `#15191e` | les valeurs en lecture |
+| `text-muted` | `#56616e` | l'en-tête |
+| `colored-text` | `#004aad` | le Bouton de retrait |
 | `error` | `#ad2762` | le message d'une cellule en erreur |
 | `font-text` | `"DM Sans", sans-serif` | l'en-tête et les valeurs |
 | `font-size-label` | 13 px | l'en-tête |

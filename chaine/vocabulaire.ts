@@ -25,6 +25,7 @@ const DESIGN_SYSTEM_PHRASES = [
   'Site public',
   // Un document légal du site d'un Club, qui n'est pas une Portée (#31).
   'politique de confidentialité',
+  'politiques de confidentialité',
 ]
 
 export interface AvoidTerm {

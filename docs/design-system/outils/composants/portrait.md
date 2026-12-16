@@ -35,12 +35,12 @@ Les conventions communes aux Composants des Outils (rayons, hauteurs, focus) son
 | un prénom et un nom | l'initiale du prénom et celle du nom | « Nadia Ferrand » → « NF » ; « Gilles Aubry » → « GA » |
 | un prénom composé | l'initiale du premier prénom | « Jean-Marc Aubry » → « JA » |
 | un seul mot (prénom seul, nom seul, pseudonyme) | ses deux premières lettres, la seconde en minuscule | « Nadia » → « Na » ; « Ferrand » → « Fe » |
-| un nom à particule | la particule ne compte pas (de, du, des, le, la, van, von, der, di, da, et l'élision « d' ») ; règle reprise des initiales d'un Club, où les articles et « de » ne comptent pas | « Sonia de Keller » → « SK » ; « Sonia d'Alembert » → « SA » |
+| un nom à particule | la particule ne compte pas quand un autre mot la suit (de, du, des, le, la, van, von, der, di, da, et les élisions « d' » et « l' ») ; seule en dernier, elle est le nom (« Paul Le » → « PL ») ; règle reprise des initiales d'un Club, où les articles et « de » ne comptent pas | « Sonia de Keller » → « SK » ; « Sonia d'Alembert » → « SA » |
 | plus de deux mots | l'initiale du premier et celle du dernier | « Marie Claire Dupont » → « MD » |
 | un nom composé | l'initiale de sa première partie | « Nadia Ferrand-Aubry » → « NF » |
 | rien, ou aucune lettre | l'icône `person` | — |
 
-Les lettres gardent leurs accents (« Élodie » → « Él »). La première lettre est une capitale, la seconde une capitale si elle est l'initiale du nom, une minuscule sinon : la casse vient de la règle, jamais du style ni de la saisie (« nadia ferrand » → « NF »). Le Portrait ne prend donc pas de `text-transform`, qui ferait « NA » d'un prénom seul.
+Les lettres gardent leurs accents (« Élodie » → « Él »). La première lettre est une capitale, la seconde une capitale si elle est l'initiale du nom, une minuscule sinon : la casse vient de la règle, jamais du style ni de la saisie (« nadia ferrand » → « NF »). Un accent saisi en deux signes, comme le font macOS et iOS, compte comme sa lettre accentuée. Le Portrait ne prend donc pas de `text-transform`, qui ferait « NA » d'un prénom seul.
 
 La règle des deux lettres vit une seule fois dans les paquets, comme la règle de dérivation du Thème (arbitrage de Victor, #24 ; #31) : `personInitials` de `@webisport/design/initials` et de `webisport_design`, avec `clubInitials` pour les initiales d'un Club. Un Support ne la recode pas. Ses cas sont dans `initiales/vecteurs.json` du paquet npm, sur lequel le TypeScript et le Dart se vérifient, et où le PHP du plugin se vérifiera ; chaque exemple de ce tableau y figure (test de la doc).
 

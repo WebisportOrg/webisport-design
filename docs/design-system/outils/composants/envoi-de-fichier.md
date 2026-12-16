@@ -3,7 +3,7 @@ nom: Envoi de fichier
 statut: Brouillon
 identifiant: [FileUpload]
 plateformes: [flutter, php, react]
-theme: []
+theme: [dérivé]
 resume: Choisit ou dépose un ou plusieurs fichiers, une image à recadrer ou des documents, montre chacun avec son état, et dit avant l'envoi ce qui est accepté.
 ---
 
@@ -21,7 +21,7 @@ L'Envoi de fichier fait choisir, ou déposer, un fichier à envoyer : la photo d
 
 1. **Libellé** : ce qu'on envoie (« Documents d'inscription », « Photo du membre »), comme celui d'un [Champ](champ.md).
 2. **Zone de dépôt** : un cadre au filet tireté de 1 px `field-border`, au rayon `radius-card`, sur `surface`, qui porte une icône (`upload_file` pour un document, `add_photo_alternate` pour une image), la phrase de dépôt (« Déposez des PDF ou des images ici ») et le Bouton secondaire « Choisir des fichiers ». Sur téléphone et dans l'app, la phrase de dépôt disparaît : le Bouton seul.
-3. **Aide** : ce qui est accepté, toujours visible avant l'envoi (« PDF ou images, 20 Mo au plus par fichier »).
+3. **Aide** : ce qui est accepté, toujours visible avant l'envoi (« PDF ou images, 20 Mo au plus par fichier »), en `font-size-caption` et `text-muted`, comme l'aide d'un [Champ](champ.md).
 4. **Liste des fichiers** : sous la zone, une ligne par fichier, séparées d'un filet `line` : l'icône du type (`description` pour un PDF) ou la vignette de l'image, le nom du fichier, sa taille (« 1,2 Mo »), son état, et un Bouton d'icône seule `close` nommé « Retirer reglement-interieur.pdf ».
 5. **Erreur** : sous la ligne du fichier refusé, l'icône `error` et une phrase en `error`, comme l'erreur d'un Champ.
 
@@ -55,8 +55,8 @@ Un refus se dit par l'icône, la phrase et le filet, jamais par la couleur seule
 - **Déposer** (web, pointeur) : glisser des fichiers sur la zone les ajoute, comme le Bouton. Le dépôt est un raccourci : tout se fait aussi par le Bouton, au clavier.
 - **Vérifier avant d'envoyer** : un fichier d'un type refusé ou trop lourd est refusé tout de suite, sans être envoyé ; les autres partent. Le serveur vérifie de nouveau, et son refus prend la même forme.
 - **Envoyer** : chaque fichier part dès qu'il est choisi, et sa ligne montre sa progression ; « Envoyé » ne paraît qu'après la réponse du serveur (`fake-success`). Dans un [Formulaire en sections](../modeles/formulaire-en-sections.md), un fichier envoyé compte comme enregistré.
-- **Retirer** : le Bouton de retrait enlève le fichier de la liste ; un fichier déjà envoyé est retiré du serveur aussi, sans Confirmation (on le renvoie s'il le faut). Le focus passe à la ligne suivante, ou au Bouton « Choisir des fichiers » s'il n'en reste pas.
-- **Recadrer** (variante image) : le recadrage s'ouvre dans une [Fenêtre](fenetre.md), au rapport fixé, avec « Valider » et « Annuler » ; il se règle au pointeur, au toucher, et au clavier par les flèches (déplacer) et + et − (agrandir).
+- **Retirer** : le Bouton de retrait enlève le fichier de la liste ; un fichier déjà envoyé est retiré du serveur aussi, sans Confirmation : une [Annonce](annonce.md) propose « Annuler » pendant sa durée, comme le retrait d'une ligne d'une [Grille de saisie](grille-de-saisie.md). Le focus passe à la ligne suivante, ou au Bouton « Choisir des fichiers » s'il n'en reste pas.
+- **Recadrer** (variante image) : le recadrage s'ouvre dans une [Fenêtre](fenetre.md), au rapport fixé, avec « Recadrer l'image » et « Annuler » ; il se règle au pointeur, au toucher, et au clavier par les flèches (déplacer) et + et − (agrandir).
 - **Mouvement** : la Barre de progression d'une ligne suit sa propre Fiche ; rien n'apparaît en fondu (`fade-in-on-entry`).
 
 ## Rédaction
@@ -123,7 +123,8 @@ Les contrastes du Bouton et de la Barre de progression sont dans leurs Fiches. L
 | `font-text` | `"DM Sans", sans-serif` | les textes |
 | `font-size-body-dense` | 14 px | la phrase de dépôt et le nom sur le web |
 | `line-height-body-dense` | 20 px | la phrase de dépôt et le nom sur le web |
-| `font-size-table` | 13 px | l'aide, la taille et le message d'erreur |
+| `font-size-caption` | 12 px | l'aide |
+| `font-size-table` | 13 px | la taille et le message d'erreur |
 | `radius-card` | 8 px | le cadre de la zone |
 | `space-8` | 8 px | l'écart entre l'icône, la phrase et le Bouton ; le retrait vertical d'une ligne |
 | `space-12` | 12 px | le retrait horizontal d'une ligne |

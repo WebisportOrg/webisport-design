@@ -171,7 +171,7 @@ rule:
   kind: string_literal
   all:
     - regex: '(?i)\bconfidentialité\b'
-    - not: { regex: '(?i)\b(?:politique\s+de\s+confidentialité)\b' }
+    - not: { regex: '(?i)\b(?:politique\s+de\s+confidentialité|politiques\s+de\s+confidentialité)\b' }
     - regex: '\p{L}\s+\p{L}'
 ---
 id: context-vocabulary/confidentialite/php
@@ -182,7 +182,7 @@ rule:
   kind: string_content
   all:
     - regex: '(?i)\bconfidentialité\b'
-    - not: { regex: '(?i)\b(?:politique\s+de\s+confidentialité)\b' }
+    - not: { regex: '(?i)\b(?:politique\s+de\s+confidentialité|politiques\s+de\s+confidentialité)\b' }
     - regex: '\p{L}\s+\p{L}'
 ---
 id: context-vocabulary/confidentialite/tsx
@@ -195,7 +195,7 @@ rule:
     - kind: jsx_text
   all:
     - regex: '(?i)\bconfidentialité\b'
-    - not: { regex: '(?i)\b(?:politique\s+de\s+confidentialité)\b' }
+    - not: { regex: '(?i)\b(?:politique\s+de\s+confidentialité|politiques\s+de\s+confidentialité)\b' }
     - regex: '\p{L}\s+\p{L}'
 ---
 id: context-vocabulary/article-prive/dart

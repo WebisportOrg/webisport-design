@@ -1,5 +1,5 @@
 {
-  "$comment": "Écrit à la main : les cas de la règle des deux lettres (#24, #31). Chaque exemple des Fiches Portrait et Écusson y figure (test de la doc) ; le TypeScript, le Dart et le PHP du plugin s'y vérifient.",
+  "$comment": "Écrit à la main : les cas de la règle des deux lettres (#24, #31). Chaque exemple des Fiches Portrait et Écusson y figure (test de la doc) ; le TypeScript et le Dart s'y vérifient, le PHP du plugin s'y vérifiera.",
   "person": [
     { "name": "Nadia Ferrand", "initials": "NF" },
     { "name": "Gilles Aubry", "initials": "GA" },
@@ -21,7 +21,12 @@
     { "name": "X", "initials": "X" },
     { "name": "", "initials": "" },
     { "name": "   ", "initials": "" },
-    { "name": "42", "initials": "" }
+    { "name": "42", "initials": "" },
+    { "name": "E\u0301lodie Ferrand", "initials": "ÉF" },
+    { "name": "E\u0301lodie", "initials": "Él" },
+    { "name": "Paul Le", "initials": "PL" },
+    { "name": "Da", "initials": "Da" },
+    { "name": "Marie L'Huillier", "initials": "MH" }
   ],
   "club": [
     { "name": "FC Exemple", "initials": "FE" },
@@ -34,6 +39,7 @@
     { "name": "Entente d’Arcy", "initials": "EA" },
     { "name": "Stade 1920", "initials": "St" },
     { "name": "fc exemple", "initials": "FE" },
+    { "name": "E\u0301toile de Valbourg", "initials": "ÉV" },
     { "name": "", "initials": "" }
   ]
 }

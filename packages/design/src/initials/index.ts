@@ -18,15 +18,21 @@ const ELISION = /^[dl]['’]/iu
 const LETTER = /\p{L}/u
 
 const upper = (letter: string) => letter.toLocaleUpperCase('fr')
+/** Les initiales de deux mots, en capitales. */
+const pair = (first: string, second: string) =>
+  upper(letters(first)[0] ?? '') + upper(letters(second)[0] ?? '')
 const lower = (letter: string) => letter.toLocaleLowerCase('fr')
 const letters = (word: string) => [...word].filter((c) => LETTER.test(c))
 
-/** Les mots d'un nom, élision ôtée, sans ceux de `ignored` ni ceux qui n'ont aucune lettre. */
+/**
+ * Les mots d'un nom, en forme composée (NFC : un « É » saisi en deux signes reste une lettre),
+ * élision ôtée, sans ceux qui n'ont aucune lettre. Un mot de `ignored` n'est ôté que suivi d'un
+ * autre : « Paul Le » garde « Le », qui est alors le nom.
+ */
 function words(name: string, ignored: Set<string>): string[] {
-  return name
-    .trim()
-    .split(/\s+/u)
-    .filter((word) => !ignored.has(lower(word)))
+  const all = name.normalize('NFC').trim().split(/\s+/u)
+  return all
+    .filter((word, i) => i === all.length - 1 || !ignored.has(lower(word)))
     .map((word) => word.replace(ELISION, ''))
     .filter((word) => letters(word).length > 0)
 }
@@ -43,11 +49,10 @@ function singleWord(word: string): string {
  */
 export function personInitials(name: string): string {
   const all = words(name, PARTICLES)
-  const first = all[0]
+  const [first] = all
   if (!first) return ''
-  const last = all.length > 1 ? all[all.length - 1] : undefined
-  if (!last) return singleWord(first)
-  return upper(letters(first)[0] ?? '') + upper(letters(last)[0] ?? '')
+  if (all.length === 1) return singleWord(first)
+  return pair(first, all[all.length - 1] ?? '')
 }
 
 /**
@@ -58,5 +63,5 @@ export function clubInitials(shortName: string): string {
   const [first, second] = words(shortName, CLUB_ARTICLES)
   if (!first) return ''
   if (!second) return singleWord(first)
-  return upper(letters(first)[0] ?? '') + upper(letters(second)[0] ?? '')
+  return pair(first, second)
 }

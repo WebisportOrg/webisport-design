@@ -67,7 +67,10 @@ describe('vocabulaire : la liste tirée de CONTEXT.md', () => {
       'abc',
     )
     expect(portee.terms[0]?.lint).toBe(true)
-    expect(portee.terms[0]?.except).toEqual(['politique de confidentialité'])
+    expect(portee.terms[0]?.except).toEqual([
+      'politique de confidentialité',
+      'politiques de confidentialité',
+    ])
   })
 
   it('porte sa provenance : dépôt, commit et empreinte du fichier lu', () => {
