@@ -1,6 +1,6 @@
 ---
 nom: Barre de progression
-statut: Brouillon
+statut: Spécifiée
 identifiant: [ProgressBar]
 plateformes: [flutter, php, react]
 theme: [dérivé]

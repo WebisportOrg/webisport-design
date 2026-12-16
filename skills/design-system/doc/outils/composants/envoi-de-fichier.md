@@ -1,6 +1,6 @@
 ---
 nom: Envoi de fichier
-statut: Brouillon
+statut: Spécifiée
 identifiant: [FileUpload]
 plateformes: [flutter, php, react]
 theme: [dérivé]

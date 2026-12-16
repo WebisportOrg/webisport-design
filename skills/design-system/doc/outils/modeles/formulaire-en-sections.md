@@ -1,6 +1,6 @@
 ---
 nom: Formulaire en sections
-statut: Brouillon
+statut: Spécifiée
 theme: []
 resume: Un formulaire long découpé en sections titrées, sur une colonne de lecture, enregistré au fil de la saisie ou à l'envoi, et repris avec la remarque de l'équipe quand il est à corriger.
 ---

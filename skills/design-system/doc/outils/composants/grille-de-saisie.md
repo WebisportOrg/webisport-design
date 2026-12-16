@@ -1,6 +1,6 @@
 ---
 nom: Grille de saisie
-statut: Brouillon
+statut: Spécifiée
 identifiant: [EditableGrid]
 plateformes: [php, react]
 theme: [dérivé]
