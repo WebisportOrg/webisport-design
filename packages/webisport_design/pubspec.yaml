@@ -2,7 +2,7 @@
 # paquet npm : `pnpm release` les aligne. Les constantes de `lib/src/*.g.dart` sont générées par
 # `pnpm design:tokens` ; le `ThemeData` est écrit à la main. Aucun widget.
 name: webisport_design
-description: Le design system Webisport pour Flutter, constantes générées, ThemeData et formats de nombre.
+description: Le design system Webisport pour Flutter, constantes générées, ThemeData, formats de nombre et règle des deux lettres.
 version: 0.3.0
 publish_to: none
 
