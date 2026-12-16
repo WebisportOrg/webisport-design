@@ -1,4 +1,4 @@
-# Généré par `pnpm design:tokens` depuis vocabulaire/avoid.json (WebisportOrg/webisport-context@bdeaa33:CONTEXT.md) : ne pas modifier à la main.
+# Généré par `pnpm design:tokens` depuis vocabulaire/avoid.json (WebisportOrg/webisport-context@79d6248:CONTEXT.md) : ne pas modifier à la main.
 # context-vocabulary (Reflex) : un terme « _Avoid_ » de CONTEXT.md est signalé (ADR 0009 ; récit 60).
 id: context-vocabulary/tuteur/dart
 language: dart
@@ -171,6 +171,7 @@ rule:
   kind: string_literal
   all:
     - regex: '(?i)\bconfidentialité\b'
+    - not: { regex: '(?i)\b(?:politique\s+de\s+confidentialité)\b' }
     - regex: '\p{L}\s+\p{L}'
 ---
 id: context-vocabulary/confidentialite/php
@@ -181,6 +182,7 @@ rule:
   kind: string_content
   all:
     - regex: '(?i)\bconfidentialité\b'
+    - not: { regex: '(?i)\b(?:politique\s+de\s+confidentialité)\b' }
     - regex: '\p{L}\s+\p{L}'
 ---
 id: context-vocabulary/confidentialite/tsx
@@ -193,6 +195,7 @@ rule:
     - kind: jsx_text
   all:
     - regex: '(?i)\bconfidentialité\b'
+    - not: { regex: '(?i)\b(?:politique\s+de\s+confidentialité)\b' }
     - regex: '\p{L}\s+\p{L}'
 ---
 id: context-vocabulary/article-prive/dart
@@ -644,41 +647,6 @@ rule:
   all:
     - regex: '(?i)\btableau\b'
     - not: { regex: '(?i)\b(?:tableau\s+de\s+bord)\b' }
-    - regex: '\p{L}\s+\p{L}'
----
-id: context-vocabulary/site/dart
-language: dart
-severity: error
-message: 'context-vocabulary : « site » est à éviter ; dire « Plateau » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
-rule:
-  kind: string_literal
-  all:
-    - regex: '(?i)\bsite\b'
-    - not: { regex: '(?i)\b(?:Site\s+public\s+du\s+club|Rédacteur\s+du\s+site\s+public|Site\s+public|site\s+web|site\s+internet|site\s+du\s+Club)\b' }
-    - regex: '\p{L}\s+\p{L}'
----
-id: context-vocabulary/site/php
-language: php
-severity: error
-message: 'context-vocabulary : « site » est à éviter ; dire « Plateau » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
-rule:
-  kind: string_content
-  all:
-    - regex: '(?i)\bsite\b'
-    - not: { regex: '(?i)\b(?:Site\s+public\s+du\s+club|Rédacteur\s+du\s+site\s+public|Site\s+public|site\s+web|site\s+internet|site\s+du\s+Club)\b' }
-    - regex: '\p{L}\s+\p{L}'
----
-id: context-vocabulary/site/tsx
-language: tsx
-severity: error
-message: 'context-vocabulary : « site » est à éviter ; dire « Plateau » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md'
-rule:
-  any:
-    - kind: string_fragment
-    - kind: jsx_text
-  all:
-    - regex: '(?i)\bsite\b'
-    - not: { regex: '(?i)\b(?:Site\s+public\s+du\s+club|Rédacteur\s+du\s+site\s+public|Site\s+public|site\s+web|site\s+internet|site\s+du\s+Club)\b' }
     - regex: '\p{L}\s+\p{L}'
 ---
 id: context-vocabulary/poule/dart
