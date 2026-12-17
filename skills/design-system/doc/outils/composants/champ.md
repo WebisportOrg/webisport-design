@@ -15,7 +15,7 @@ Le Champ recueille une saisie : un nom, un numéro, une adresse e-mail, un messa
 
 - **Un choix dans une liste fermée** prend la [Liste de choix](liste-de-choix.md) ; un oui ou non, la [Case à cocher](case-a-cocher.md) ; un choix exclusif parmi quelques options visibles, le [Choix unique](choix-unique.md).
 - **Une recherche** prend toujours le type recherche, seul au-dessus d'une liste courte, ou en tête d'une [Barre de filtres](barre-de-filtres.md).
-- **Une valeur qu'on ne peut pas modifier** ne s'affiche pas dans un Champ désactivé : elle s'écrit en texte, dans une [Liste de définitions](liste-de-definitions.md).
+- **Une valeur qu'on ne peut pas modifier** ne s'affiche pas dans un Champ désactivé : elle s'écrit en texte, dans une [Liste de définitions](liste-de-definitions.md) ; un texte à coller ailleurs prend le [Texte à copier](texte-a-copier.md).
 - **Une image ou un document** prend l'[Envoi de fichier](envoi-de-fichier.md).
 
 ## Anatomie

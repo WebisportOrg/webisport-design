@@ -5,7 +5,7 @@ La liste des Composants et des Modèles de la Gamme Outils, et leur priorité, �
 ## Comment le lire
 
 - **Supports** : les apps Flutter (un seul Support, ADR 0011), le tableau de bord et le SaaS de gestion. wp-admin n'est pas un Support.
-- **P1** : la Fiche passe Spécifiée avant le code du Pilote qui en a besoin, et Prête à `v1.0.0`. Une entrée est P1 si elle existe déjà dans deux Supports des Outils, ou si un second Support des Outils l'emploiera avant la v1. Le **rang** donne l'ordre des Fiches et de la `0.x` qui les publie : ce dont le SaaS de gestion a besoin d'abord (connexion, suivi des Clubs, tâches en liste).
+- **P1** : la Fiche passe Spécifiée avant le code du Pilote qui en a besoin, et Prête à `v1.0.0`. Une entrée est P1 si elle existe déjà dans deux Supports des Outils, ou si un second Support des Outils l'emploiera avant la v1. Le **rang** donne l'ordre des Fiches et de la `0.x` qui les publie : ce dont le SaaS de gestion a besoin d'abord (connexion, suivi des Clubs, tâches en liste). Un Composant dont seul Webigestion a besoin entre aussi en P1, avec les plateformes `react` seules, parce que Webigestion ne code aucun écran sans Fiche Spécifiée (amendement de l'ADR 0012, #36).
 - **P2** : listée, sans Fiche. **P3** : candidate.
 - **Identifiant** : décliné en `WS<Identifiant>` dans Flutter, `<Identifiant>` dans React, `.ws-<identifiant>` dans le CSS du plugin.
 - **Plateformes** : où l'entrée doit exister (`flutter`, `php`, `react`), pas ce que livre le paquet. `webisport_design` ne livre aucun widget, le paquet aucun Composant React (ADR 0011). Un Modèle n'est jamais livré en code.
@@ -57,6 +57,10 @@ La liste des Composants et des Modèles de la Gamme Outils, et leur priorité, �
 | 7 | Modèle | Écran d'accès | — | — | P1 | chrome | `LicenceAuthShell`, `render_gate_message`, la connexion du SaaS. |
 | 8 | Composant | Calendrier mensuel | `Calendar` | php, react | P1 | chrome, dérivé | `Webisport_Calendar_View` et `WSDashboard.Calendar` (`calendar.js`) du tableau de bord. Passé de P3 à P1 : le Calendrier éditorial de Webigestion montre les Publications d'un mois (#33). La grille du mois, et l'agenda par semaine sous 768 px. |
 | 8 | Composant | Saisie de texte mis en forme | `RichTextField` | php, react | P1 | dérivé | L'éditeur TinyMCE des projets du tableau de bord ; les Pages d'un Chantier de Webigestion (#34). Markdown restreint (titres, listes, gras, liens), saisi avec son aperçu, et sa variante Lecture. |
+| 9 | Composant | Choix de la vue | `ViewSwitch` | php, react | P1 | dérivé | `.webisport-view-toggle` et `render_view_toggle` de la Barre de filtres du tableau de bord ; l'onglet Tâches d'un Chantier de Webigestion, de la Table au Graphe des blocages (#36). Des segments accolés, icône et libellé toujours visibles. |
+| 9 | Composant | Texte à copier | `CopyableText` | php, react | P1 | — | « Copier le message » d'`assistant.js` dans le tableau de bord ; l'invite pour un Agent des points d'entrée d'un Chantier de Webigestion (#36). Un texte en lecture seule et son Bouton « Copier », jamais un Champ désactivé. |
+| 9 | Composant | Graphe des blocages | `BlockingGraph` | react | P1 | dérivé | Les Tâches d'un Chantier de Webigestion par vagues, avec les flèches de leurs blocages (#36). Webigestion seul : entré par l'amendement de l'ADR 0012. Toujours au choix à côté de la Table. |
+| 9 | Composant | Liste de lignes | `LineList` | react | P1 | dérivé | Les listes « Pas encore précisé » et « Hors du Chantier » de l'Aperçu d'un Chantier de Webigestion (#36). Webigestion seul : entrée par l'amendement de l'ADR 0012. Des lignes qu'on ajoute et retire une à une, chaque geste pour sa seule ligne. |
 
 ## P2
 

@@ -27,6 +27,7 @@ La Barre de filtres restreint les lignes d'une [Table](table.md) : chercher un C
 4. **Puces** : au plus un groupe de Puces de filtre, avec son libellé visible, pour un filtre de peu de valeurs qu'on bascule souvent.
 5. **Effacer les filtres** : un Bouton discret, en dernier, présent seulement quand un filtre diffère de sa valeur par défaut.
 6. **Filtres actifs** : sous la Barre, une rangée de Puces de filtre retirables qui dit les valeurs choisies dans une Liste de choix à plusieurs valeurs, dont le libellé ne les montre pas toutes. Elle ne sert qu'à ces listes, comme les puces de `table-toolbar.js` : la recherche, une Liste de choix simple et les Puces montrent déjà leur valeur (arbitrage de Victor, #24).
+7. **Choix de la vue** (facultatif) : quand la liste a plusieurs présentations (Table, Calendrier), un [Choix de la vue](choix-de-la-vue.md) compact, poussé à droite de la Barre ; il remplace `.webisport-view-toggle`. Il ne filtre rien, et « Effacer les filtres » ne le remet pas à sa valeur par défaut.
 
 Les contrôles sont alignés sur leur bas, séparés de `space-12` à l'horizontale et de `space-8` à la verticale quand ils passent à la ligne. Leur hauteur est la hauteur compacte du Bouton, `control-height-compact` (32 px, voir [Bouton](bouton.md)).
 
