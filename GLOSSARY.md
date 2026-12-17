@@ -83,7 +83,7 @@ Une famille de valeurs (couleur, typographie, espacement, écusson…), décrite
 _Avoid_: base, variables, style
 
 **Composant** :
-Un élément d'interface ou de contenu, avec sa Fiche, qui sert dans au moins deux Supports d'une même Gamme. Le Socle n'en a aucun. Sa Fiche naît au deuxième Support de sa Gamme, quelle que soit la plateforme ; son code partagé naît au deuxième Support de sa plateforme. Les apps Flutter comptent pour un seul Support, chaque forme de contenu du Studio pour un Support. Un élément qui ne sert qu'à un Support reste dans ce Support, même si ce Support est un Pilote. Un Composant présent dans les deux Gammes y porte le même nom, avec une Fiche dans chacune.
+Un élément d'interface ou de contenu, avec sa Fiche, qui sert dans au moins deux Supports d'une même Gamme. Le Socle n'en a aucun. Sa Fiche naît au deuxième Support de sa Gamme, quelle que soit la plateforme ; son code partagé naît au deuxième Support de sa plateforme. Les apps Flutter comptent pour un seul Support, chaque forme de contenu du Studio pour un Support. Un élément qui ne sert qu'à un Support reste dans ce Support, même si ce Support est un Pilote ; seule exception, un Composant dont seul Webigestion a besoin a sa Fiche dès le premier écran qui l'emploie, sans code partagé, parce que Webigestion ne code aucun écran sans Fiche Spécifiée (amendement de l'ADR 0012). Un Composant présent dans les deux Gammes y porte le même nom, avec une Fiche dans chacune.
 _Avoid_: widget, bloc, élément partagé
 
 **Modèle** :

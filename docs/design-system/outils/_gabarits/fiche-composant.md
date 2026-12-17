@@ -11,7 +11,7 @@ resume: Une phrase qui dit ce que fait le Composant.
 
 ### Consignes du gabarit
 
-Recopier ce fichier dans `outils/composants/<nom-en-ascii>.md`, au statut **Brouillon**. Le front-matter suit la ligne du Composant dans [l'inventaire](../inventaire.md) : même nom, même identifiant, mêmes plateformes (`flutter`, `php`, `react`), même rôle du Thème. Retirer ces consignes, puis remplir chaque rubrique sans en changer ni le titre ni l'ordre. La Fiche d'un Composant de la Gamme Outils naît au deuxième Support de la Gamme (ADR 0003).
+Recopier ce fichier dans `outils/composants/<nom-en-ascii>.md`, au statut **Brouillon**. Le front-matter suit la ligne du Composant dans [l'inventaire](../inventaire.md) : même nom, même identifiant, mêmes plateformes (`flutter`, `php`, `react`), même rôle du Thème. Retirer ces consignes, puis remplir chaque rubrique sans en changer ni le titre ni l'ordre. La Fiche d'un Composant de la Gamme Outils naît au deuxième Support de la Gamme (ADR 0003), ou au premier écran de Webigestion qui en a besoin quand nul autre Support ne l'emploie (amendement de l'ADR 0012).
 
 #### Statut
 

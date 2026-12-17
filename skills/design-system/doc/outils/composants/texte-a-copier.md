@@ -16,7 +16,7 @@ Le Texte à copier montre un texte préparé pour être collé ailleurs : l'invi
 - **Une valeur qu'on modifie** est un [Champ](champ.md). Le Texte à copier n'est jamais un Champ désactivé ou en lecture seule : sa Fiche l'interdit, et un champ grisé se lit comme indisponible.
 - **Une valeur qu'on lit sans la copier** s'écrit en texte, dans une [Liste de définitions](liste-de-definitions.md).
 - **Un code ou une commande** à chasse fixe n'a pas de variante dans les Outils en v1 : le texte reste en DM Sans.
-- Il ne s'appelle pas « Invite » : dans les Outils, l'invite est le texte d'exemple d'un Champ vide. L'invite pour un Agent est un emploi du Texte à copier.
+- Le Composant ne s'appelle pas « Invite » : dans les Outils, l'invite est le texte d'exemple d'un Champ vide. L'invite pour un Agent est un emploi du Texte à copier, que Webigestion libelle « Invite » dans ses écrans.
 
 Dans une [Fenêtre](fenetre.md), le Texte à copier est dans le corps, avec son Bouton ; le pied de la Fenêtre garde ses propres actions (« Annuler », « Ouvrir dans Kather »), et « Copier » n'y va jamais.
 
@@ -26,7 +26,7 @@ Dans une [Fenêtre](fenetre.md), le Texte à copier est dans le corps, avec son 
 2. **Bloc** : le texte, en `text`, DM Sans `font-size-body-dense` et `line-height-body-dense`, sur `background`, au rayon `radius-control`, retrait de `space-12`. Le texte se replie à la ligne, une adresse longue comprise (`overflow-wrap: anywhere`), et garde ses sauts de ligne ; il n'y a jamais de défilement horizontal. Il s'affiche en entier jusqu'à 12 lignes, puis le bloc défile à la verticale.
 3. **Pied** : sous le bloc, à `space-8`, une rangée qui porte l'aide à gauche et le Bouton à droite.
 4. **Aide** (facultative) : où coller le texte (« Dans T3 Code, Claude Code ou Codex, collez-la dans une nouvelle session. »), en `text-muted`, `font-size-caption`.
-5. **Bouton « Copier »** : un [Bouton](bouton.md) secondaire compact, précédé de l'icône `content_copy`. Son libellé dit l'objet quand l'appelant le donne (« Copier l'invite », « Copier le message ») ; sinon « Copier ».
+5. **Bouton « Copier »** : un [Bouton](bouton.md) secondaire, en taille compacte, précédé de l'icône `content_copy`. Son libellé dit l'objet quand l'appelant le donne (« Copier l'invite », « Copier le message ») ; sinon « Copier ».
 
 En colonne étroite, l'aide passe au-dessus du Bouton, qui reste aligné à droite.
 
@@ -68,7 +68,7 @@ Une seule. L'appelant fixe le libellé, l'aide, le libellé du Bouton et le text
 
 - **Bloc** : un texte de la page, nommé par son libellé (`aria-labelledby`) ; quand il défile, il prend `role="region"` et `tabindex="0"`, pour qu'on l'atteigne au clavier et qu'il soit annoncé avec son nom.
 - **Bouton** : un `<button>` natif, nommé par son libellé ; l'icône est décorative.
-- **Résultat** : annoncé par l'Annonce (`role="status"` pour le succès, `role="alert"` pour l'échec, Fiche [Annonce](annonce.md)) ; le focus ne bouge pas.
+- **Résultat** : annoncé par l'Annonce, dans sa zone `role="status"` (Fiche [Annonce](annonce.md)) ; le focus ne bouge pas.
 - **Agrandissement** : à 200 % du texte et à 320 px de large, le texte se replie et le pied passe en colonne, sans défilement horizontal.
 
 | Touche | Effet |

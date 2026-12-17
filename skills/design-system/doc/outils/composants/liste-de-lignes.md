@@ -11,7 +11,7 @@ resume: Une liste de lignes courtes de texte libre, qu'on ajoute par un Champ au
 
 ## Usage
 
-La Liste de lignes tient des lignes courtes de texte libre, que l'équipe ajoute et retire une à une : les listes « Pas encore précisé » et « Hors du Chantier » de l'Aperçu d'un Chantier de Webigestion (#36). Chaque ligne est une phrase ; elle peut porter une mention (la Tâche écartée qui y a conduit) et un ou deux gestes (« En faire une Tâche », « Retirer »). Elle n'est employée que par Webigestion : elle entre en P1 par l'amendement de l'ADR 0012.
+La Liste de lignes tient des lignes courtes de texte libre, que l'équipe ajoute et retire une à une : les listes « Pas encore précisé » et « Hors du Chantier » de l'Aperçu d'un Chantier de Webigestion (#36). Chaque ligne est une phrase ; elle peut porter une mention (la Tâche Écartée qui y a conduit) et un ou deux gestes (« En faire une Tâche », « Retirer »). Elle n'est employée que par Webigestion : elle entre en P1 par l'amendement de l'ADR 0012.
 
 - **Des éléments de plusieurs champs** (une catégorie, un tarif) se saisissent dans une [Grille de saisie](grille-de-saisie.md), qui suit l'enregistrement de son formulaire ; la Liste de lignes enregistre chaque geste seul.
 - **Un texte long** ou mis en forme est un [Champ](champ.md) de texte long, ou une [Saisie de texte mis en forme](saisie-de-texte-mis-en-forme.md).
@@ -25,7 +25,7 @@ La Liste de lignes se pose dans une [Carte](carte.md), sous un [Titre de section
 
 1. **Liste** : un `<ul>` nommé par le Titre de section, sans puces visibles.
 2. **Ligne** : son texte, en `text`, DM Sans `font-size-body-dense` et `line-height-body-dense` ; retrait vertical de `space-12` ; un filet `line` de 1 px sépare deux lignes.
-3. **Mention** (facultative) : à la suite du texte, entre parenthèses, en `text-muted` (« (Tâche écartée « Choisir un outil de programmation des posts ») »).
+3. **Mention** (facultative) : à la suite du texte, entre parenthèses, en `text-muted` (« (Tâche Écartée « Choisir un outil de programmation des posts ») »).
 4. **Gestes** : un ou deux [Boutons](bouton.md) discrets compacts, en `colored-text`, chacun avec son icône et son libellé visible (`add_task` « En faire une Tâche », `close` « Retirer »), à droite du texte, alignés en haut, à `space-16` du texte et à `space-8` l'un de l'autre.
 5. **Ajout** : au pied de la liste, à `space-16` sous la dernière ligne, un [Champ](champ.md) de texte court, à libellé visible (« Ajouter une question »), et à sa droite un Bouton secondaire « Ajouter », précédé de l'icône `add`. Pas de Fenêtre.
 6. **Vide** : une phrase en `text-muted` à la place de la liste, donnée par l'appelant (« Rien d'écarté pour l'instant. »), au-dessus de l'Ajout.
@@ -50,15 +50,15 @@ Le Support fixe les gestes d'une liste : « Retirer » seul, ou « Retirer » et
 | Focus | l'anneau `focus` du geste, du Champ ou du Bouton qui a le focus |
 | Ajout en cours | le Bouton « Ajouter » en cours (Fiche Bouton), le Champ garde sa saisie |
 | Ajout échoué | l'erreur du Champ, la saisie gardée |
-| Ligne retirée | la ligne ôtée, et une [Annonce](annonce.md) « Ligne retirée » qui propose « Annuler » |
+| Ligne retirée | la ligne ôtée, et une [Annonce](annonce.md) « Ligne retirée » qui propose « Annuler » jusqu'à ce qu'on la ferme |
 | Retrait échoué | la ligne reste, et une Annonce au ton erreur dit quoi faire |
 | Vide | la phrase de l'appelant, et l'Ajout |
 | Lecture | le texte et les mentions, sans gestes |
 
 ## Comportement
 
-- **Ajouter** : Entrée dans le Champ, ou le Bouton « Ajouter ». La saisie est rognée de ses espaces ; vide, elle est refusée par l'erreur du Champ (« La ligne est vide : écrivez-la avant de l'ajouter. »). Au plus 200 caractères : une ligne tient en une phrase. La ligne paraît en bas de la liste à la réponse du serveur ; le Champ se vide et garde le focus, pour en ajouter une autre. Une région `role="status"` dit « Ligne ajoutée ».
-- **Retirer** : sans [Confirmation](confirmation.md). La ligne est ôtée à la réponse du serveur, et l'Annonce « Ligne retirée » propose « Annuler » pendant sa durée (Fiche Annonce) ; « Annuler » la rétablit à sa place, avec sa mention. Le focus passe au premier geste de la ligne suivante, ou de la précédente pour la dernière ; au Champ d'ajout si la liste est vide.
+- **Ajouter** : Entrée dans le Champ, ou le Bouton « Ajouter ». La saisie est rognée de ses espaces ; vide, elle est refusée par l'erreur du Champ (« La ligne est vide : écrivez-la avant de l'ajouter. »). Le Support fixe une longueur maximale, au-delà de laquelle le Champ refuse la saisie par son erreur : une ligne tient en une phrase. La ligne paraît en bas de la liste à la réponse du serveur ; le Champ se vide et garde le focus, pour en ajouter une autre. Une région `role="status"` dit « Ligne ajoutée ».
+- **Retirer** : tout de suite, sans [Confirmation](confirmation.md) ; la ligne est ôtée dès la réponse du serveur, sans autre attente. L'Annonce « Ligne retirée » propose « Annuler », et reste jusqu'à ce qu'on la ferme ou qu'on agisse (Fiche Annonce) ; « Annuler » rétablit la ligne avec son identifiant, donc à son rang dans l'ordre d'ajout, et sa mention. Le focus passe au premier geste de la ligne suivante, ou de la précédente pour la dernière ; au Champ d'ajout si la liste est vide.
 - **Autre geste** : un geste métier (« En faire une Tâche ») est défini par le Support ; s'il ôte la ligne, il suit les règles du retrait (Annonce, focus).
 - **Une ligne par geste** : chaque ajout et chaque retrait est enregistré pour sa seule ligne, désignée par son identifiant ; la liste n'est jamais réécrite en entier. Deux personnes qui ajoutent en même temps gardent toutes deux leur ligne.
 - **Ordre** : celui de l'ajout ; une nouvelle ligne arrive en bas. Les lignes ne se réordonnent pas.
