@@ -59,7 +59,7 @@ Les Fiches de la Gamme Outils s'y réfèrent sans les répéter. Les hauteurs et
 | Taille | Hauteur | Emploi |
 |---|---|---|
 | **standard** | `control-height` (40 px) sur le web, `target-touch` (48 px) dans l'app (voir les conventions) | le cas courant |
-| **compact** | `control-height-compact` (32 px) | la Barre de filtres, une ligne de Table, un pied de Carte dense ; jamais dans l'app |
+| **compact** | `control-height-compact` (32 px) | la Barre de filtres, une ligne de Table, un pied de Carte dense, les gestes d'une [Liste de lignes](liste-de-lignes.md), « Copier » d'un [Texte à copier](texte-a-copier.md) ; jamais dans l'app |
 
 Une **largeur pleine** (le Bouton occupe toute la largeur de son conteneur) sert dans l'app, en pied de formulaire, et remplace `.webisport-btn-block` ; ce n'est pas une variante, mais une mise en page.
 

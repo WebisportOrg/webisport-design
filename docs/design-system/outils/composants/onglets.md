@@ -15,6 +15,7 @@ Les Onglets partagent une fiche ou un écran en vues de même niveau : les Écha
 
 - Une vue par onglet ; l'onglet ne change que ce qui est dessous. Le titre de la page et ses actions restent.
 - Pour filtrer une liste, prendre les [Puces de filtre](puces-de-filtre.md) : un onglet n'est pas un filtre.
+- Pour changer la présentation des mêmes données sous un onglet (la Table ou le Graphe des Tâches), prendre le [Choix de la vue](choix-de-la-vue.md), jamais des Onglets imbriqués.
 - Pour aller d'une page à une autre, prendre la [Barre latérale](barre-laterale.md), ou la variante Navigation ci-dessous.
 - De deux à six onglets ; au-delà, la fiche se découpe.
 - Les Onglets se posent sur le contenu clair. La navigation sur le chrome (la navigation basse de l'app, son onglet actif en aplat d'accent) appartient au Modèle Enveloppe, pas à ce Composant.

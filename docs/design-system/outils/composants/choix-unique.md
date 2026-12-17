@@ -16,7 +16,7 @@ Le Choix unique fait choisir une option, une seule, parmi deux à cinq options q
 - **Plus de cinq options**, ou des options longues, prennent la [Liste de choix](liste-de-choix.md) (arbitrage de Victor, #24 ; au-delà de cinq, le groupe prend plus de place qu'il n'aide à comparer).
 - **Plusieurs options à la fois** prennent des [Cases à cocher](case-a-cocher.md).
 - **Un oui ou non qui prend effet tout de suite** est un [Interrupteur](interrupteur.md) ; un oui ou non qui est une réponse (« Le Membre a-t-il déjà été licencié ? ») est un Choix unique Oui et Non, jamais une Case à cocher, qui ne distingue pas « non » de « pas répondu ».
-- **Des onglets** (changer de vue) sont des [Onglets](onglets.md), pas un Choix unique.
+- **Des onglets** (changer de contenu) sont des [Onglets](onglets.md), et changer la présentation des mêmes données (Table ou Graphe) est un [Choix de la vue](choix-de-la-vue.md), pas un Choix unique.
 
 ## Anatomie
 
