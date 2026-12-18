@@ -20,10 +20,10 @@ La Fenêtre isole une tâche courte sans quitter l'écran : ajouter un Club, dir
 
 ## Anatomie
 
-1. **Voile** : il couvre l'écran derrière la Fenêtre (le `::backdrop` du `<dialog>`, la barrière de `showDialog` dans l'app). Aucun jeton ne le décrit encore : la Fiche Couleur renvoie le voile des dialogues à la Fiche Élévation, au second lot. Jusqu'à cette Fiche, le voile est `text` à 55 % d'opacité, comme dans le prototype de Webigestion.
-2. **Conteneur** : sur `surface`, un filet de 1 px en `line` (ADR 0005 : « les dialogues se posent sur un voile, avec un filet »), rayon `radius-card`, **aucune ombre** (`hard-shadow-misused`, `gradient-or-glow`).
+1. **Voile** : il couvre l'écran derrière la Fenêtre (le `::backdrop` du `<dialog>`, la barrière de `showDialog` dans l'app), en `scrim`, l'encre foncée à 55 % d'opacité (Fondation [Élévation](../fondations/elevation.md)).
+2. **Conteneur** : sur `surface`, un filet de 1 px en `line` (ADR 0005 : « les dialogues se posent sur un voile, avec un filet »), rayon `radius-card`, **aucune ombre** (`hard-shadow-misused`, `gradient-or-glow`). Le voile suffit à le détacher de l'écran (Fondation [Élévation](../fondations/elevation.md)).
 3. **En-tête** : le titre (`h2`), en Fjalla One `font-size-title-2` et `line-height-title-2`, en capitales par le style ; à sa droite, le bouton Fermer, un [Bouton](bouton.md) discret à icône seule `close`. Retraits `space-16` en haut, `space-24` sur les côtés, `space-8` en bas.
-4. **Corps** : le contenu, en colonne, écart `space-16`, retraits `space-8` en haut, `space-24` sur les côtés, `space-16` en bas. Lui seul défile quand la Fenêtre dépasse la hauteur de l'écran ; l'en-tête et le pied restent en place.
+4. **Corps** : le contenu, en colonne, sur `surface`, uniforme et sans Cartes (`card-kit` : une Carte y serait une surface sur une surface), écart `space-16`, retraits `space-8` en haut, `space-24` sur les côtés, `space-16` en bas. Lui seul défile quand la Fenêtre dépasse la hauteur de l'écran ; l'en-tête et le pied restent en place.
 5. **Pied** : un filet `line` en haut, retraits `space-12` et `space-24`, les actions alignées à droite, écart `space-8` : Annuler (Bouton secondaire), puis l'action de la tâche (Bouton principal). Une action secondaire de la tâche (« Supprimer l'action ») se pose seule à gauche du pied.
 
 Les hauteurs des Boutons et des Champs sont celles de leur Fiche (voir [Bouton](bouton.md)).
@@ -114,7 +114,8 @@ Le filet `line` du conteneur et du pied est décoratif : le voile et le changeme
 |---|---|---|
 | `surface` | `#fcfdfe` | le fond de la Fenêtre |
 | `line` | `#dde2e7` | le filet du conteneur et du pied |
-| `text` | `#15191e` | le titre, le corps, l'icône Fermer ; la base du voile, à 55 % d'opacité |
+| `text` | `#15191e` | le titre, le corps, l'icône Fermer |
+| `scrim` | `rgba(21, 25, 30, 0.55)` | le voile |
 | `text-muted` | `#56616e` | les aides des Champs, un texte d'introduction |
 | `font-display` | `"Fjalla One", sans-serif` | le titre |
 | `font-size-title-2` | 22 px | le titre |

@@ -17,7 +17,7 @@ La Hiérarchie fixe le **critère** qui ordonne un écran ou une page, quels que
 
 **Ce qui revient au design system et ce qui revient au Support.** Le design system donne le critère et les moyens de marquer. Chaque Support décide ce qui est principal sur ses propres écrans, parce que lui seul connaît son métier. Un Modèle de Gamme peut donner un exemple de contenu, mais aucune Fiche ne décide pour un Support quel contenu est principal sur un écran précis.
 
-Elle ne fixe pas les moyens de marquer, qui restent dans leurs Fiches : les plans et le point focal (Élévation), les tailles des titres ([Typographie](typographie.md)), les écarts entre les Blocs (Espacement, au second lot). Elle ne fixe pas non plus les Composants de chaque Gamme qui portent un Bloc, comme le Titre de section, la Carte ou la Section repliable.
+Elle ne fixe pas les moyens de marquer, qui restent dans leurs Fiches : les plans et le point focal ([Élévation](elevation.md)), les tailles des titres ([Typographie](typographie.md)), les écarts entre les Blocs (Espacement, au second lot). Elle ne fixe pas non plus les Composants de chaque Gamme qui portent un Bloc, comme le Titre de section, la Carte ou la Section repliable.
 
 ## Règles
 
@@ -67,4 +67,4 @@ Cette Fondation n'a pas de paire de contraste : les contrastes des moyens de mar
 
 ## Jetons
 
-La Hiérarchie ne définit aucun jeton. Elle emploie ceux des Fiches qui fournissent les moyens de marquer : les plans et le filet de l'Élévation, les tailles de titre de la [Typographie](typographie.md) et les crans d'espacement (`dimension.space-*`).
+La Hiérarchie ne définit aucun jeton. Elle emploie ceux des Fiches qui fournissent les moyens de marquer : les plans et le filet de l'[Élévation](elevation.md), les tailles de titre de la [Typographie](typographie.md) et les crans d'espacement (`dimension.space-*`).

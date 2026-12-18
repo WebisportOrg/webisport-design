@@ -50,6 +50,13 @@ describe('pnpm design:tokens : les variables --ws-* de chaque Gamme', () => {
     expect(rootCss).toContain('--ws-shadow-hard: 2px 3px 0 0 #aeb8c3;')
   })
 
+  it('outils.css : le voile, seul rôle translucide, en rgba()', async () => {
+    const root = trial()
+    expect((await designTokens(root)).fautes).toEqual([])
+    const rootCss = block(read(root, 'packages/design/outils.css'), ':root')
+    expect(rootCss).toContain('--ws-scrim: rgba(21, 25, 30, 0.55);')
+  })
+
   it('aucun primitif, aucun jeton du Décor ne sort sur le web', async () => {
     const root = trial()
     await designTokens(root)
@@ -268,6 +275,14 @@ describe('pnpm design:tokens : les constantes Dart', () => {
     expect(dart).toContain('abstract final class WsWebisportTheme {')
     expect(dart).toContain('static const Color chrome = Color(0xFF004AAD);')
     expect(dart).toContain('static const Color accent = Color(0xFFDA1212);')
+  })
+
+  it('tokens.g.dart : une couleur translucide garde son opacité dans l’octet alpha', async () => {
+    const root = trial()
+    await designTokens(root)
+    const dart = read(root, `${DART}/tokens.g.dart`)
+    // 0,55 × 255 = 140,25, arrondi à 140 : 0x8C.
+    expect(dart).toContain('static const Color scrim = Color(0x8C15191E);')
   })
 
   it('le Décor du Musée sort seulement en Dart, dans sa propre classe', async () => {

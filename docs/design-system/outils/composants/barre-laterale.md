@@ -46,7 +46,7 @@ Largeur : 240 px dépliée, de quoi tenir « Club des partenaires » et son Comp
 
 **La barre haute du téléphone**, au chrome, sur toute la largeur (son comportement au défilement est celui du Modèle [Enveloppe](../modeles/enveloppe.md)) : le bouton « Ouvrir la navigation » (icône `menu`, cible de 48 × 48 px, `target-touch`), l'Écusson à 24 px ou l'Emblème, et le nom du Club ou du Support en Fjalla One `font-size-title-3`, `on-chrome`. Pas de barre d'onglets en bas sur le web. Le titre de la page reste dans l'[En-tête de page](en-tete-de-page.md).
 
-**Le tiroir** s'ouvre depuis la gauche, sur toute la hauteur, à la largeur de la Barre latérale dépliée (au plus la largeur de l'écran moins 48 px, pour laisser voir la page dessous). Il porte en tête le bouton « Fermer la navigation » (icône `close`), puis l'en-tête, la navigation et le pied. Il se pose sur le voile des Fenêtres, que la Fiche [Fenêtre](fenetre.md) fixe jusqu'à la Fondation Élévation.
+**Le tiroir** s'ouvre depuis la gauche, sur toute la hauteur, à la largeur de la Barre latérale dépliée (au plus la largeur de l'écran moins 48 px, pour laisser voir la page dessous). Il porte en tête le bouton « Fermer la navigation » (icône `close`), puis l'en-tête, la navigation et le pied. Il se pose sur le voile `scrim` (Fondation [Élévation](../fondations/elevation.md)), comme la [Fenêtre](fenetre.md).
 
 ## États
 
@@ -155,6 +155,7 @@ Les paires du Compteur sont mesurées dans sa Fiche. Le passage au lecteur d'éc
 | `duration-fast` | 100 ms | la fermeture du tiroir |
 | `easing-enter` | `cubic-bezier(0.2, 0, 0, 1)` | l'ouverture du tiroir |
 | `easing-exit` | `cubic-bezier(0.4, 0, 1, 1)` | la fermeture du tiroir |
+| `scrim` | `rgba(21, 25, 30, 0.55)` | le voile sous le tiroir |
 <!-- jetons:fin -->
 
 ## Plateformes

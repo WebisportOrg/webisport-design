@@ -20,7 +20,7 @@ La Carte regroupe un contenu qui va ensemble, à côté d'autres : les Interlocu
 
 ## Anatomie
 
-1. **Cadre** : fond `surface`, filet de 1 px `line`, rayon `radius-card`, retrait `space-16`. Aucune ombre.
+1. **Cadre** : fond `surface`, filet de 1 px `line`, rayon `radius-card`, retrait `space-16`. Aucune ombre : le relief naît du contraste de la Carte sur le fond `background` et de son filet (Fondation [Élévation](../fondations/elevation.md)). Une Carte se pose donc sur `background`, jamais sur une `surface` (le corps d'une Fenêtre, une autre Carte).
 2. **En-tête** (facultatif) : un [Titre de section](titre-de-section.md), avec son trait oblique d'accent, à gauche ; au plus une action à droite, un [Bouton](bouton.md) secondaire (« Noter un Échange ») ou un [Lien](lien.md). Sous 480 px de large, l'action passe sous le titre, par une requête de conteneur, comme celle de l'Avis : c'est le seuil de ce qui seulement s'empile (arbitrage de Victor, #24).
 3. **Corps** : le contenu, empilé avec un écart `space-12`.
 4. **Pied** (facultatif) : les actions qui portent sur tout le contenu de la Carte (« Marquer comme faite », « Modifier l'action »), alignées à gauche, séparées de `space-8`, après un écart `space-16`. Pas de filet au-dessus.
@@ -30,7 +30,7 @@ Dans l'app, la Carte se pose sur `background`, sous le coin du contenu clair ; l
 ## Variantes
 
 - **Simple** (défaut) : le cadre ci-dessus.
-- **Mise en avant** : le filet passe à 1 px `colored-text`, pour la seule Carte qui porte ce qu'il faut faire maintenant sur l'écran (la Prochaine action d'un Club, capture A2) ; une par écran au plus (arbitrage de Victor, #24 ; le filet est un des emplois de `colored-text` que nomme `colored-text-role`, et il ne prend pas l'accent, rare).
+- **Mise en avant** : le filet passe à 1 px `colored-text`, pour la seule Carte qui porte l'information principale de l'écran (Fondation [Hiérarchie](../../socle/fondations/hierarchie.md), ADR 0014) : la Prochaine action d'un Club (capture A2), la description d'une Tâche dans son Panneau. C'est le point focal de l'écran (Fondation [Élévation](../fondations/elevation.md)) ; une par écran au plus, Panneau compris (arbitrage de Victor, #24 ; le filet est un des emplois de `colored-text` que nomme `colored-text-role`, et il ne prend pas l'accent, rare).
 - **Élément rendu** : `div` (défaut), `section` (avec un titre, nommée par lui), `article` (un contenu qui se lit seul, un Brouillon), `li` (dans une liste de Cartes). Le dessin ne change pas.
 
 Pas de Carte tiretée : le filet tireté est le motif du désactivé (Fondation Couleur). Un Brouillon à relire, que le prototype entoure de tirets (capture R3), se dit par son [Statut](statut.md) « À relire ».

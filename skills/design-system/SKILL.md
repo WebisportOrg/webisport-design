@@ -47,6 +47,8 @@ Charger seulement ce que la tâche demande. Les chemins partent du dossier de ce
 | Capitales, ombre dure, chrome, bandes | [Signatures](doc/socle/fondations/signatures.md) |
 | Texte d'interface, notification, e-mail | [Rédaction](doc/socle/fondations/redaction.md) |
 | Focus, clavier, lecteur d'écran, cible, mouvement | [Accessibilité](doc/socle/fondations/accessibilite.md) |
+| Ordre d'un écran ou d'une fiche, information principale, Blocs titrés | [Hiérarchie](doc/socle/fondations/hierarchie.md) |
+| Relief, plans, filet, point focal, voile, ombre | [Élévation](doc/socle/fondations/elevation.md), puis celle de la Gamme ([Outils](doc/outils/fondations/elevation.md)) |
 | Un garde-fou qui échoue, une Levée, le Cliquet | [Règles](doc/socle/fondations/regles.md) |
 | Il manque un Composant ou une variante | [le README de la doc](doc/README.md), puis l'inventaire et les gabarits de la Gamme |
 | Relecture avant PR | [relecteur.md](relecteur.md) |
