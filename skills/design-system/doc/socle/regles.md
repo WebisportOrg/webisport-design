@@ -120,6 +120,8 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 | `transition-properties` | Reflex | relecture | Une transition ne porte que la position et l'opacité, avec un jeton de durée et de courbe : jamais `transition: all`, ni la taille. | hallmark 2 |
 | `bounce` | Reflex | relecture | Pas de rebond ni de dépassement sur un état d'interface. | hallmark 12 |
 | `dark-theme` | Reflex | relecture | Pas de thème sombre en v1 : les apps, le tableau de bord et la Publication restent clairs. | ADR 0005 |
+| `one-main-information` | Reflex | relecture | Un écran a une seule information principale, en tête de son contenu, marquée par le moyen de sa Gamme (dans les Outils, la Carte Mise en avant) ; jamais un écran où tout a le même poids. | ADR 0014 ; Fondation Hiérarchie |
+| `block-opens-with-heading` | Reflex | relecture | Un Bloc d'un écran s'ouvre par un vrai titre, au style de titre de sa Gamme, jamais par un texte en gras ou au corps de texte. | ADR 0014 ; Fondation Hiérarchie |
 
 ## Finish
 
@@ -128,3 +130,4 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 | `two-filled-buttons` | Finish | relecture | Deux boutons pleins ne se côtoient pas : une seule action principale par vue. | hallmark F |
 | `widow` | Finish | relecture | Pas de mot seul sur la dernière ligne d'un titre ou d'un paragraphe court. | hallmark F |
 | `heading-levels` | Finish | relecture | Les titres ne sautent pas de niveau. | hallmark F |
+| `block-order` | Finish | relecture | Les Blocs d'un écran suivent l'ordre agir, contexte, relations, historique : l'information principale en tête, l'historique en dernier. | ADR 0014 ; Fondation Hiérarchie |

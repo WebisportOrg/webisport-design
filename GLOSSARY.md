@@ -94,6 +94,18 @@ _Avoid_: template, gabarit, pattern
 La page de doc d'une Fondation, d'un Composant ou d'un Modèle, au statut Brouillon, Spécifiée, Prête ou Dépréciée.
 _Avoid_: page, spec, documentation du composant
 
+**Hiérarchie** :
+La Fondation du Socle qui ordonne un écran : une seule Information principale, marquée ; des Blocs titrés, dans l'ordre agir, contexte, relations, historique ; le contenu rare replié. Elle donne le critère, et chaque Support choisit ce qui est principal sur ses écrans (ADR 0014).
+_Avoid_: mise en page, layout
+
+**Information principale** :
+Ce que la personne vient chercher ou traiter sur un écran : la description d'une Tâche, la prochaine action d'un Club. Il y en a une par écran, en tête du contenu et marquée (dans les Outils, par la Carte Mise en avant). Le Support la choisit.
+_Avoid_: contenu principal, information clé
+
+**Bloc** :
+Une partie titrée d'un écran, qui regroupe ce qui va ensemble (la description, ce qui bloque, le journal). Dans les Outils, une Carte ou une Section repliable porte un Bloc. Un Bloc n'est ni un Composant ni un synonyme de Carte.
+_Avoid_: encart
+
 **Pilote** :
 Un Support qui éprouve une Gamme sur les préversions du design system, avant la v1. Ses manques deviennent des corrections du design system, et non des contournements dans le Support.
 _Avoid_: bêta-testeur, early adopter, Support test
@@ -131,6 +143,10 @@ _Avoid_: baseline, liste d'exceptions
 **Carte** :
 Un conteneur seul : fond, filet et rayon. Une carte métier (match, événement, partenaire) n'en est pas une variante : elle porte son propre nom, et se construit sur la Carte.
 _Avoid_: tuile, bloc, panneau
+
+**Panneau** :
+Le Composant qui montre une fiche le long du bord droit de l'écran : non modal, à côté d'une liste qu'il pousse ; modal, sur le voile, pour une tâche longue. Ce n'est pas une Carte, ni le tiroir de la Barre latérale, ni une Feuille du bas.
+_Avoid_: tiroir, drawer, volet, sheet
 
 **Statut** :
 Le Composant qui dit l'état d'une chose (payé, en attente, forfait, présent), avec une couleur d'état et toujours un libellé.
