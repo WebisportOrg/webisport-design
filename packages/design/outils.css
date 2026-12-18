@@ -23,6 +23,7 @@
   --ws-text: #15191e;
   --ws-text-muted: #56616e;
   --ws-line: #dde2e7;
+  --ws-scrim: rgba(21, 25, 30, 0.55);
   --ws-line-strong: #b9c2cc;
   --ws-field-border: #7a8796;
   --ws-focus: #15191e;

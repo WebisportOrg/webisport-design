@@ -6,7 +6,8 @@
 //   Thème résolu, jamais par ce fichier ;
 // - `museum_decor.g.dart` : `WsMuseumDecor`, le Décor du Musée, sous un nom qui l'isole. C'est sa
 //   seule sortie : il n'existe pas sur le web.
-// Toutes les couleurs sortent en `Color(0xFFRRGGBB)`, depuis le hex `srgb` de la source.
+// Toutes les couleurs sortent en `Color(0xAARRGGBB)`, depuis le hex `srgb` de la source et son
+// alpha : `FF` pour une couleur opaque, l'alpha arrondi sur 255 pour un calque translucide (le voile).
 import { isDecor, isRole, type Source, type Token, tokensOf, unhandledType } from './lire.ts'
 
 const HEADER =
@@ -16,7 +17,12 @@ const HEADER =
 const camel = (name: string) =>
   (name.split('.').at(-1) ?? name).replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase())
 
-const color = (v: { hex: string }) => `Color(0xFF${v.hex.slice(1).toUpperCase()})`
+const color = ({ hex, alpha = 1 }: { hex: string; alpha?: number }) => {
+  const a = Math.round(alpha * 255)
+    .toString(16)
+    .padStart(2, '0')
+  return `Color(0x${`${a}${hex.slice(1)}`.toUpperCase()})`
+}
 const numberText = (n: number) => String(n)
 
 /** La déclaration Dart d'un jeton, ou `undefined` s'il n'a pas d'équivalent. */

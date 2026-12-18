@@ -12,7 +12,7 @@ Des chemins, jamais un résumé de la session :
 
 - **le diff** : la sortie de `git diff main...HEAD`, ou le chemin d'un fichier qui la contient ;
 - **la Gamme et l'identité** du Support, lues dans `webisport-design.json` (`range`, `identity`) ;
-- **les Fiches touchées** : celle de chaque Fondation, Composant et Modèle que le diff emploie ou modifie, dans `doc/socle/fondations/`, `doc/<gamme>/composants/` et `doc/<gamme>/modeles/` de ce skill ;
+- **les Fiches touchées** : celle de chaque Fondation, Composant et Modèle que le diff emploie ou modifie, dans `doc/socle/fondations/`, `doc/<gamme>/fondations/`, `doc/<gamme>/composants/` et `doc/<gamme>/modeles/` de ce skill ;
 - **les règles qu'il juge**, dans [doc/socle/regles.md](doc/socle/regles.md) et le `regles.md` de la Gamme : les sections Reflex et Finish, et les règles Floor dont le vérificateur est `relecture` ou `capture` ;
 - **les captures** des écrans touchés, jointes à la PR (un Support n'a ni Planche ni capture de référence).
 

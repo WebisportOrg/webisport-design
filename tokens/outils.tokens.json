@@ -77,6 +77,18 @@
       }
     }
   },
+  "scrim": {
+    "$type": "color",
+    "$value": "{color.ink.scrim}",
+    "$description": "Le voile posé sous une Fenêtre ou un Panneau modal, sur l’écran rendu inerte.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Le voile d’une Fenêtre, d’une Confirmation, d’un Panneau modal et du tiroir de la Barre latérale.",
+        "avoid": "Un fond de Carte, d’écran ou de texte ; un relief : le voile ne marque qu’un plan modal.",
+        "contrast": []
+      }
+    }
+  },
   "line-strong": {
     "$type": "color",
     "$value": "{color.neutral.300}",

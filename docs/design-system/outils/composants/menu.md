@@ -17,7 +17,7 @@ Le Menu range des actions secondaires derrière un déclencheur : les actions d'
 - Choisir une valeur dans un formulaire, qu'on enregistre ensuite, revient à la [Liste de choix](liste-de-choix.md).
 - Aller vers une page revient à un [Lien](lien.md) ou à la [Barre latérale](barre-laterale.md). Une ligne du Menu peut ouvrir une page quand c'est une action de la chose (« Ouvrir la fiche du membre »).
 - Au-delà d'une dizaine de lignes, le Menu se découpe en groupes, ou devient un écran.
-- Il n'existe que sur le web. L'app garde ses propres menus et ses feuilles du bas (le Panneau, P2).
+- Il n'existe que sur le web. L'app garde ses propres menus et ses feuilles du bas (la Feuille du bas, P2).
 
 ## Anatomie
 

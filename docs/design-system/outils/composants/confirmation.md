@@ -110,7 +110,8 @@ Les paires des Boutons sont celles de leur Fiche [Bouton](bouton.md), que la Con
 |---|---|---|
 | `surface` | `#fcfdfe` | le fond ; le fond du Bouton danger au repos |
 | `line` | `#dde2e7` | le filet du conteneur |
-| `text` | `#15191e` | la question, la conséquence ; la base du voile (voir Fenêtre) |
+| `text` | `#15191e` | la question, la conséquence |
+| `scrim` | `rgba(21, 25, 30, 0.55)` | le voile (voir Fenêtre) |
 | `chrome` | `#004aad` | l'action importante (Bouton principal) |
 | `on-chrome` | `#ffffff` | l'encre de l'action importante |
 | `error` | `#ad2762` | le libellé et le filet de l'action destructrice (Bouton danger) |

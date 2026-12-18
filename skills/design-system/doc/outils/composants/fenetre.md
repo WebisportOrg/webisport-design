@@ -14,16 +14,16 @@ resume: Une tâche courte posée au-dessus de l'écran, sur un voile, qui garde 
 La Fenêtre isole une tâche courte sans quitter l'écran : ajouter un Club, dire ce qui suit une action faite, modifier la prochaine action. Elle remplace `ClosableDialog` et `DialogHeader` de l'app, `Webisport_Modal` et `openModal` du tableau de bord, et les modales faites main.
 
 - Une question avant une action qu'on ne défait pas prend la [Confirmation](confirmation.md), qui repose sur la Fenêtre.
-- Une fiche qu'on consulte à côté d'une liste prend la fiche du Modèle « Liste et sa fiche », ou le Panneau (P2).
-- Une tâche longue (plusieurs étapes, plusieurs sections) mérite un écran : un formulaire qui dépasse deux hauteurs d'écran sort de la Fenêtre.
+- Une fiche qu'on consulte ou traite à côté d'une liste (une Tâche, une Publication) prend le [Panneau](panneau.md) non modal, ou la fiche en page du Modèle « Liste et sa fiche ». Jamais une Fenêtre large : son corps reste uniforme, sans Cartes, et une fiche a besoin de Blocs (ADR 0014).
+- Une tâche longue (plusieurs étapes, plusieurs sections) mérite un écran, ou le [Panneau](panneau.md) modal quand on veut la faire sans quitter la liste : un formulaire qui dépasse deux hauteurs d'écran sort de la Fenêtre.
 - Un message qui doit rester lisible est un [Avis](avis.md), dans la page ; jamais une Fenêtre ouverte d'office, comme la modale « Nouvelle version disponible » du tableau de bord.
 
 ## Anatomie
 
-1. **Voile** : il couvre l'écran derrière la Fenêtre (le `::backdrop` du `<dialog>`, la barrière de `showDialog` dans l'app). Aucun jeton ne le décrit encore : la Fiche Couleur renvoie le voile des dialogues à la Fiche Élévation, au second lot. Jusqu'à cette Fiche, le voile est `text` à 55 % d'opacité, comme dans le prototype de Webigestion.
-2. **Conteneur** : sur `surface`, un filet de 1 px en `line` (ADR 0005 : « les dialogues se posent sur un voile, avec un filet »), rayon `radius-card`, **aucune ombre** (`hard-shadow-misused`, `gradient-or-glow`).
+1. **Voile** : il couvre l'écran derrière la Fenêtre (le `::backdrop` du `<dialog>`, la barrière de `showDialog` dans l'app), en `scrim`, l'encre foncée à 55 % d'opacité (Fondation [Élévation](../fondations/elevation.md)).
+2. **Conteneur** : sur `surface`, un filet de 1 px en `line` (ADR 0005 : « les dialogues se posent sur un voile, avec un filet »), rayon `radius-card`, **aucune ombre** (`hard-shadow-misused`, `gradient-or-glow`). Le voile suffit à le détacher de l'écran (Fondation [Élévation](../fondations/elevation.md)).
 3. **En-tête** : le titre (`h2`), en Fjalla One `font-size-title-2` et `line-height-title-2`, en capitales par le style ; à sa droite, le bouton Fermer, un [Bouton](bouton.md) discret à icône seule `close`. Retraits `space-16` en haut, `space-24` sur les côtés, `space-8` en bas.
-4. **Corps** : le contenu, en colonne, écart `space-16`, retraits `space-8` en haut, `space-24` sur les côtés, `space-16` en bas. Lui seul défile quand la Fenêtre dépasse la hauteur de l'écran ; l'en-tête et le pied restent en place.
+4. **Corps** : le contenu, en colonne, sur `surface`, uniforme et sans Cartes (`card-kit` : une Carte y serait une surface sur une surface), écart `space-16`, retraits `space-8` en haut, `space-24` sur les côtés, `space-16` en bas. Lui seul défile quand la Fenêtre dépasse la hauteur de l'écran ; l'en-tête et le pied restent en place.
 5. **Pied** : un filet `line` en haut, retraits `space-12` et `space-24`, les actions alignées à droite, écart `space-8` : Annuler (Bouton secondaire), puis l'action de la tâche (Bouton principal). Une action secondaire de la tâche (« Supprimer l'action ») se pose seule à gauche du pied.
 
 Les hauteurs des Boutons et des Champs sont celles de leur Fiche (voir [Bouton](bouton.md)).
@@ -94,7 +94,7 @@ L'ouverture et la fermeture sont un fondu d'opacité de `duration-fast`, sans gl
 | `error` | erreur d'envoi, icône de l'Avis | `error-tint` | 3:1 | 5,15:1 | oui |
 <!-- jetons:fin -->
 
-Le filet `line` du conteneur et du pied est décoratif : le voile et le changement de fond détachent la Fenêtre, comme pour les filets de la Fiche Couleur (« Échecs connus »). Le voile n'a pas de paire tant qu'il n'a pas de jeton. Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
+Le filet `line` du conteneur et du pied est décoratif : le voile et le changement de fond détachent la Fenêtre, comme pour les filets de la Fiche Couleur (« Échecs connus »). Le voile `scrim` est décoratif et n'a pas de paire. Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 
 ## À faire / À éviter
 
@@ -114,7 +114,8 @@ Le filet `line` du conteneur et du pied est décoratif : le voile et le changeme
 |---|---|---|
 | `surface` | `#fcfdfe` | le fond de la Fenêtre |
 | `line` | `#dde2e7` | le filet du conteneur et du pied |
-| `text` | `#15191e` | le titre, le corps, l'icône Fermer ; la base du voile, à 55 % d'opacité |
+| `text` | `#15191e` | le titre, le corps, l'icône Fermer |
+| `scrim` | `rgba(21, 25, 30, 0.55)` | le voile |
 | `text-muted` | `#56616e` | les aides des Champs, un texte d'introduction |
 | `font-display` | `"Fjalla One", sans-serif` | le titre |
 | `font-size-title-2` | 22 px | le titre |

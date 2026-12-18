@@ -27,6 +27,7 @@
   --color-text: var(--ws-text);
   --color-text-muted: var(--ws-text-muted);
   --color-line: var(--ws-line);
+  --color-scrim: var(--ws-scrim);
   --color-line-strong: var(--ws-line-strong);
   --color-field-border: var(--ws-field-border);
   --color-focus: var(--ws-focus);

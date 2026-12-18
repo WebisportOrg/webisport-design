@@ -41,6 +41,20 @@
     ],
     "partie": "socle"
   },
+  "block-opens-with-heading": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "block-order": {
+    "niveau": "Finish",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
   "bounce": {
     "niveau": "Reflex",
     "verificateurs": [
@@ -451,6 +465,13 @@
   },
   "nothing-invented": {
     "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
+  "one-main-information": {
+    "niveau": "Reflex",
     "verificateurs": [
       "relecture"
     ],
