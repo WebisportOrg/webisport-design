@@ -16,7 +16,7 @@ Cette Fiche décline pour les Outils l'Élévation du Socle : deux plans, un fil
 | Une [Carte](../composants/carte.md), une [Table](../composants/table.md), un [Champ](../composants/champ.md), un [Menu](../composants/menu.md) ouvert | surface | `surface`, filet `line` |
 | La [Fenêtre](../composants/fenetre.md), la [Confirmation](../composants/confirmation.md) | modal | `scrim` dessous, puis `surface` et filet `line` ; un corps uniforme, sans Cartes |
 | Le [Panneau](../composants/panneau.md) non modal | surface pour l'en-tête, fond pour le corps | en-tête sur `surface`, corps sur `background` avec ses Cartes sur `surface`, filet `line` au bord |
-| Le Panneau modal | modal | `scrim` dessous, puis le même Panneau |
+| Le Panneau modal | modal | `scrim` dessous, puis en-tête et corps sur `surface`, filet `line` au bord ; un corps uniforme, sans Cartes, comme la Fenêtre |
 | Le tiroir de la [Barre latérale](../composants/barre-laterale.md) | modal | `scrim` dessous |
 | La Carte Mise en avant | point focal | `surface`, filet `colored-text` |
 

@@ -80,7 +80,7 @@ Le Panneau modal glisse depuis la droite à l'ouverture (`translate`, `duration-
 - **Fermeture** : par Annuler, le bouton Fermer ou Échap. Le focus revient au déclencheur, ou à l'élément qui le suit si le déclencheur a disparu (`modal-focus`).
 - **Le voile ne ferme pas le Panneau modal**, comme pour la Fenêtre (`closedby="closerequest"`, `barrierDismissible: false` dans l'app) : un clic de travers ne perd pas une saisie.
 - **Tab** reste dans le Panneau. Seule une Confirmation peut se poser dessus. On n'ouvre ni Fenêtre ni autre Panneau par-dessus.
-- **Entrée** dans un Champ envoie le formulaire, dont l'action du pied est le bouton d'envoi.
+- **Entrée** dans un Champ de texte court envoie le formulaire, dont l'action du pied est le bouton d'envoi. Dans un Champ de texte long, Entrée va à la ligne (voir la Fiche du [Champ](champ.md)).
 
 **Pas de Panneau dans un Panneau**, et un seul Panneau non modal par écran.
 
@@ -106,7 +106,7 @@ Le Panneau modal glisse depuis la droite à l'ouverture (`translate`, `duration-
 |---|---|
 | Tab, Maj + Tab | parcourent le Panneau ; non modal, en sortent vers l'écran |
 | Échap | ferme le Panneau quand le focus y est, et rend le focus |
-| Entrée | active le Lien ou le Bouton qui a le focus ; modal, envoie le formulaire depuis un Champ |
+| Entrée | active le Lien ou le Bouton qui a le focus ; modal, envoie le formulaire depuis un Champ de texte court |
 
 <!-- jetons:debut panneau-contrastes -->
 | Jeton | État | Sur | Seuil | Ratio | Tient |

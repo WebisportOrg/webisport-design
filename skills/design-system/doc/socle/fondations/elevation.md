@@ -49,7 +49,7 @@ Elle ne fixe pas : les rôles de chaque Gamme, qui déclinent ces primitifs (la 
 <!-- jetons:fin -->
 
 - **Le voile** est l'encre foncée `color.ink.dark` à 55 % d'opacité. C'était le voile provisoire de la Fiche Fenêtre, repris du prototype de Webigestion. Il devient un jeton tranché, et la Fenêtre n'a plus de valeur provisoire.
-- **Le point focal** n'a pas de primitif propre : chaque Gamme le marque avec un rôle de texte coloré (dans les Outils, `colored-text`).
+- **Le point focal** n'a pas de primitif propre : chaque Gamme le marque avec un de ses rôles de texte coloré, nommé dans sa Fiche Élévation.
 
 ## Accessibilité
 
@@ -70,4 +70,4 @@ Elle ne fixe pas : les rôles de chaque Gamme, qui déclinent ces primitifs (la 
 
 ## Jetons
 
-L'Élévation définit le primitif `color.ink.scrim` et emploie les neutres de la Fondation [Couleur](couleur.md). Les Supports ne consomment pas ces primitifs : ils consomment les rôles de leur Gamme (dans les Outils `background`, `surface`, `line`, `colored-text` et `scrim`), en variables `--ws-*`, par le pont Tailwind ou en constantes Dart (`WsTokens.scrim`).
+L'Élévation définit le primitif `color.ink.scrim` et emploie les neutres de la Fondation [Couleur](couleur.md). Les Supports ne consomment pas ces primitifs : ils consomment les rôles de leur Gamme, nommés dans la Fiche Élévation de la Gamme.

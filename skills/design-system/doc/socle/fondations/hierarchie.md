@@ -25,7 +25,7 @@ Elle ne fixe pas les moyens de marquer, qui restent dans leurs Fiches : les plan
 - **Règle** · Reflex · relecture `block-opens-with-heading` : un Bloc s'ouvre par un vrai titre, au style de titre de sa Gamme, jamais par un texte en gras ou au corps de texte.
 - **Règle** · Finish · relecture `block-order` : les Blocs suivent l'ordre agir, contexte, relations, historique.
 - **Règle** · Reflex · relecture : ce qu'il faut lire pour agir reste déplié ; seul le contenu rare se replie.
-- **Règle** · Reflex · relecture : la place des Blocs ne change pas leur ordre de lecture ; à toutes les largeurs, l'ordre du code reste celui de l'échelle.
+- **Règle** · Reflex · relecture : la disposition ne change pas l'ordre de lecture ; à toutes les largeurs, l'ordre visuel des Blocs reste celui du code.
 
 ## Échelle ou valeurs
 
@@ -41,7 +41,7 @@ La Hiérarchie n'a pas de valeur en jetons. Son échelle est un ordre de lecture
 
 - L'échelle est un **défaut**. Elle a de vraies exceptions, c'est pourquoi l'ordre est Finish. Une relation peut ainsi monter avant le contexte quand c'est elle qui bloque l'action.
 - L'en-tête ne compte pas comme un Bloc. Il ne porte pas l'information principale, il nomme l'objet.
-- Quand une fiche a une colonne d'identité à côté de sa colonne de travail (Modèle « Liste et sa fiche » des Outils), l'ordre de l'échelle vaut pour l'ordre du code et pour la lecture sur téléphone.
+- Quand une fiche a une colonne d'identité à côté de sa colonne de travail (la fiche en page des Outils), c'est une exception admise : la colonne d'identité, du contexte, vient d'abord dans le code, parce qu'elle dit qui est la fiche. Pour que l'information principale reste dans le premier écran sur téléphone, les Blocs d'identité s'y replient (voir le Modèle de la Gamme).
 - Dans la Publication, l'information principale d'un visuel ou d'une page est son message. L'ordre des Blocs vaut pour les pages qui présentent un objet (un match, un événement).
 
 ## Accessibilité
