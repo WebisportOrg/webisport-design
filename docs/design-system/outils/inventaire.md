@@ -61,12 +61,13 @@ La liste des Composants et des Modèles de la Gamme Outils, et leur priorité, �
 | 9 | Composant | Texte à copier | `CopyableText` | php, react | P1 | — | « Copier le message » d'`assistant.js` dans le tableau de bord ; l'invite pour un Agent des points d'entrée d'un Chantier de Webigestion (#36). Un texte en lecture seule et son Bouton « Copier », jamais un Champ désactivé. |
 | 9 | Composant | Graphe des blocages | `BlockingGraph` | react | P1 | dérivé | Les Tâches d'un Chantier de Webigestion par vagues, avec les flèches de leurs blocages (#36). Webigestion seul : entré par l'amendement de l'ADR 0012. Toujours au choix à côté de la Table. |
 | 9 | Composant | Liste de lignes | `LineList` | react | P1 | dérivé | Les listes « Pas encore précisé » et « Hors du Chantier » de l'Aperçu d'un Chantier de Webigestion (#36). Webigestion seul : entrée par l'amendement de l'ADR 0012. Des lignes qu'on ajoute et retire une à une, chaque geste pour sa seule ligne. |
+| 10 | Composant | Panneau | `Sheet` | flutter, php, react | P1 | — | La Fenêtre large qui sert de fiche dans Webigestion (la Tâche, `TaskDialogs.tsx` ; la Publication, `PublicationDialog.tsx`), les panneaux latéraux faits main du tableau de bord. Non modal, à côté de la liste, avec son adresse ; modal, sur le voile, pour une tâche longue. Passé de P2 à P1 par l'ADR 0014 (#40). |
 
 ## P2
 
 | Couche | Nom | Identifiant | Plateformes | Priorité | Thème | Remplace |
 |---|---|---|---|---|---|---|
-| Composant | Panneau | `Sheet` | flutter, php, react | P2 | — | Les feuilles du bas de l'app (`ReportSheet`…), les panneaux latéraux. |
+| Composant | Feuille du bas | `BottomSheet` | flutter | P2 | — | Les feuilles du bas de l'app (`ReportSheet`…), séparées du Panneau par l'ADR 0014. |
 | Composant | Infobulle | `Tooltip` | php, react | P2 | — | Les `title`. |
 | Composant | Choix multiple | `ChoicePicker` | flutter, php, react | P2 | dérivé | `choice-picker.js`, `group-member-picker.js`, `training-callup-picker.js`. |
 | Modèle | Assistant en étapes | — | — | P2 | — | Les assistants de licence et d'événement. |

@@ -14,8 +14,8 @@ resume: Une tâche courte posée au-dessus de l'écran, sur un voile, qui garde 
 La Fenêtre isole une tâche courte sans quitter l'écran : ajouter un Club, dire ce qui suit une action faite, modifier la prochaine action. Elle remplace `ClosableDialog` et `DialogHeader` de l'app, `Webisport_Modal` et `openModal` du tableau de bord, et les modales faites main.
 
 - Une question avant une action qu'on ne défait pas prend la [Confirmation](confirmation.md), qui repose sur la Fenêtre.
-- Une fiche qu'on consulte à côté d'une liste prend la fiche du Modèle « Liste et sa fiche », ou le Panneau (P2).
-- Une tâche longue (plusieurs étapes, plusieurs sections) mérite un écran : un formulaire qui dépasse deux hauteurs d'écran sort de la Fenêtre.
+- Une fiche qu'on consulte ou traite à côté d'une liste (une Tâche, une Publication) prend le [Panneau](panneau.md) non modal, ou la fiche en page du Modèle « Liste et sa fiche ». Jamais une Fenêtre large : son corps reste uniforme, sans Cartes, et une fiche a besoin de Blocs (ADR 0014).
+- Une tâche longue (plusieurs étapes, plusieurs sections) mérite un écran, ou le [Panneau](panneau.md) modal quand on veut la faire sans quitter la liste : un formulaire qui dépasse deux hauteurs d'écran sort de la Fenêtre.
 - Un message qui doit rester lisible est un [Avis](avis.md), dans la page ; jamais une Fenêtre ouverte d'office, comme la modale « Nouvelle version disponible » du tableau de bord.
 
 ## Anatomie
@@ -94,7 +94,7 @@ L'ouverture et la fermeture sont un fondu d'opacité de `duration-fast`, sans gl
 | `error` | erreur d'envoi, icône de l'Avis | `error-tint` | 3:1 | 5,15:1 | oui |
 <!-- jetons:fin -->
 
-Le filet `line` du conteneur et du pied est décoratif : le voile et le changement de fond détachent la Fenêtre, comme pour les filets de la Fiche Couleur (« Échecs connus »). Le voile n'a pas de paire tant qu'il n'a pas de jeton. Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
+Le filet `line` du conteneur et du pied est décoratif : le voile et le changement de fond détachent la Fenêtre, comme pour les filets de la Fiche Couleur (« Échecs connus »). Le voile `scrim` est décoratif et n'a pas de paire. Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 
 ## À faire / À éviter
 
