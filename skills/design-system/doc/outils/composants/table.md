@@ -28,7 +28,7 @@ La Table montre une liste de fiches à comparer en colonnes : les Clubs suivis d
 5. **Cellule** : DM Sans (`font-text`), `font-size-table` et `line-height-table`, `text` ; retrait de `space-8` en haut et en bas, `space-12` à gauche et à droite (la densité du prototype de Webigestion, où une ligne à deux lignes de texte fait environ 52 px ; une ligne qui porte un contrôle compact, `control-height-compact` (32 px), en fait 48).
 6. **Cellule d'identité** : la première colonne. Le nom de la fiche en [Lien](lien.md) (`colored-text`, `font-weight-semibold`), et dessous, au besoin, une ligne secondaire en `text-muted` (la commune d'un Club). Pour un Club sur un écran Webisport, son Écusson ou ses initiales à gauche, à la taille de liste de la Fondation [Écusson](../../socle/fondations/ecusson.md) (24 px), décoratifs à côté du nom.
 7. **Cellule de chiffres** : alignée à droite, en Fjalla One (`font-display`) avec `tnum`, `font-size-table` (`aligned-figures`).
-8. **Colonne d'action** : la dernière colonne, sans libellé visible (son en-tête est seulement lu : « Actions »). Elle porte le [Menu](menu.md) d'actions de la ligne, ou un seul [Bouton](bouton.md) discret quand la ligne n'a qu'une action ; les contrôles d'une ligne sont compacts, à `control-height-compact` (32 px).
+8. **Colonne d'action** : la dernière colonne, sans libellé visible (son en-tête est seulement lu : « Actions »). Elle porte le [Menu](menu.md) d'actions de la ligne, ouvert par un Bouton secondaire compact libellé « Actions », suivi de l'icône `expand_more`, à la place d'un Bouton d'icône seule « ⋮ » qui passait inaperçu (Repères de clic, arbitrage de Victor, [#45](https://github.com/WebisportOrg/webisport-design/issues/45)) ; ou un seul [Bouton](bouton.md) discret, nommé par son verbe, quand la ligne n'a qu'une action ; les contrôles d'une ligne sont compacts, à `control-height-compact` (32 px).
 
 ## Variantes
 
@@ -88,7 +88,7 @@ Le tri ne se dit pas par la couleur seule : l'icône change de forme, et `aria-s
 - **Structure** : une vraie `<table>`, nommée par sa `<caption>`, à en-têtes `<th scope="col">`. La cellule d'identité est l'en-tête de sa ligne (`<th scope="row">`), pour que le lecteur d'écran annonce le Club avec chaque valeur.
 - **Tri** : un `<button type="button">` dans le `<th>`, nommé par le libellé de la colonne ; la colonne triée porte `aria-sort="ascending"` ou `"descending"`, les autres rien. Les icônes de tri sont décoratives (`aria-hidden="true"`).
 - **En liste** : changer le `display` d'une table retire sa sémantique dans certains navigateurs. La Table en liste rend donc ses rôles explicites (`role="table"`, `rowgroup`, `row`, `columnheader`, `rowheader`, `cell`), et ses en-têtes restent lus, masqués à l'œil par un `clip-path` et non par `display: none` (arbitrage de Victor, #24 ; la même `<table>` est mise en liste par le style, et aucune seconde structure rendue à part ne dédouble le contenu).
-- **Colonne d'action** : son en-tête est lu « Actions » ; le bouton du Menu a pour nom un verbe et son objet, la ligne (« Ouvrir les actions de FC Exemple »), car un bouton fait d'une seule icône a un nom qui dit l'action (`icon-button-without-name`).
+- **Colonne d'action** : son en-tête est lu « Actions » ; le bouton « Actions » du Menu garde son texte visible en tête de son nom et y ajoute la ligne (« Actions pour FC Exemple », par `aria-label`, WCAG 2.5.3), pour que vingt boutons « Actions » ne se confondent pas dans la liste des boutons d'un lecteur d'écran.
 - **Chargement** : `aria-busy="true"` sur la Table, et la zone `role="status"` dit la fin du chargement.
 - **Cibles** : le bouton de tri, le Lien du nom et la Case font au moins `target-pointer` (24 × 24 px), par leur dessin ou une zone élargie.
 
@@ -119,6 +119,7 @@ Les filets `line` et `line-strong` sont décoratifs : ils séparent les lignes, 
 - **À faire** · Floor · relecture `colored-text-role` : écrire le nom du Club en Lien `colored-text`, jamais à l'accent du Thème.
 - **À éviter** · Reflex · relecture : un tri posé sur tout le `<th>` par un `onClick`, sans bouton ni `aria-sort`.
 - **À faire** · Reflex · relecture : mettre la colonne d'action en tête de chaque élément quand la Table passe en liste.
+- **À éviter** · Reflex · relecture `click-cue` : un Bouton d'icône seule « ⋮ » (`more_vert`) pour ouvrir le Menu d'une ligne ; il prend le Bouton secondaire compact « Actions ».
 - **À éviter** · Reflex · relecture : une ligne entière cliquable qui contient déjà un Lien, une Case ou un Menu.
 - **À faire** · Reflex · relecture : une hauteur de ligne qui suit son contenu, pour que le texte agrandi tienne.
 - **À éviter** · Floor · lint `deprecated-element` : garder `.webisport-table` ou `render_badge` dans une cellule au lieu de `.ws-table` et d'un Statut.

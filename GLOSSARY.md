@@ -102,6 +102,10 @@ _Avoid_: mise en page, layout
 Ce que la personne vient chercher ou traiter sur un écran : la description d'une Tâche, la prochaine action d'un Club. Il y en a une par écran, en tête du contenu et marquée (dans les Outils, par la Carte Mise en avant). Le Support la choisit.
 _Avoid_: contenu principal, information clé
 
+**Repères de clic** :
+Ce qui fait voir, sans le deviner, qu'un élément d'un Outil web se clique : le soulignement d'un Lien du contenu, l'indication d'une Boîte de chiffres pressable (« Filtrer », « Filtre actif », « Voir »), le Bouton « Actions » d'une ligne de Table. Les entrées de la Barre latérale, les Onglets et les Boutons ont déjà la leur, par leur forme. Règle `click-cue` (#45).
+_Avoid_: affordance, call-to-action, indices de clic
+
 **Bloc** :
 Une partie titrée d'un écran, qui regroupe ce qui va ensemble (la description, ce qui bloque, le journal). Dans les Outils, une Carte ou une Section repliable porte un Bloc. Un Bloc n'est ni un Composant ni un synonyme de Carte.
 _Avoid_: encart

@@ -20,7 +20,7 @@ Il ne s'applique pas :
 
 - à un formulaire de deux à six Champs, qui tient dans une [Fenêtre](../composants/fenetre.md) ;
 - à un réglage pris dès qu'on le touche, qui est un [Interrupteur](../composants/interrupteur.md) dans une liste de réglages ;
-- à un parcours dont chaque écran dépend du précédent, qui est l'Assistant en étapes (P2).
+- à une création dont chaque étape dépend des précédentes, qui est l'[Assistant en étapes](assistant-en-etapes.md) ; ce que l'assistant a créé se modifie ensuite ici, avec les mêmes Champs, une section par étape.
 
 Un Modèle n'a jamais de code dans un paquet (ADR 0012) : le formulaire, ses données et son enregistrement restent dans chaque Support.
 

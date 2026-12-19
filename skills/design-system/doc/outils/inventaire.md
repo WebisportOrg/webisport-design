@@ -55,6 +55,7 @@ La liste des Composants et des Modèles de la Gamme Outils, et leur priorité, �
 | 7 | Modèle | Liste et sa fiche | — | — | P1 | — | La liste filtrée puis le détail de l'app, la liste puis la fiche à identité et onglets du tableau de bord, le suivi des Clubs du SaaS. |
 | 7 | Modèle | Formulaire en sections | — | — | P1 | — | `LicenceSectionCard`, `EventFormSection`, les cartes de réglages, la modale de formulaire. Enregistré au fil de la saisie, envoyé une fois complet, repris « À corriger » : les formulaires du Portail Club (#30). |
 | 7 | Modèle | Écran d'accès | — | — | P1 | chrome | `LicenceAuthShell`, `render_gate_message`, la connexion du SaaS. |
+| 7 | Modèle | Assistant en étapes | — | — | P1 | — | `event-wizard.js`, `form-wizard.js` : les assistants d'événement et de licence du tableau de bord, en page plutôt qu'en Fenêtre. Passé de P2 à P1 : le tableau de bord en a besoin dès ses premières tranches (amendement de l'ADR 0012, #47). Les assistants de licence de l'app gardent leur forme. |
 | 8 | Composant | Calendrier mensuel | `Calendar` | php, react | P1 | chrome, dérivé | `Webisport_Calendar_View` et `WSDashboard.Calendar` (`calendar.js`) du tableau de bord. Passé de P3 à P1 : le Calendrier éditorial de Webigestion montre les Publications d'un mois (#33). La grille du mois, et l'agenda par semaine sous 768 px. |
 | 8 | Composant | Saisie de texte mis en forme | `RichTextField` | php, react | P1 | dérivé | L'éditeur TinyMCE des projets du tableau de bord ; les Pages d'un Chantier de Webigestion (#34). Markdown restreint (titres, listes, gras, liens), saisi avec son aperçu, et sa variante Lecture. |
 | 9 | Composant | Choix de la vue | `ViewSwitch` | php, react | P1 | dérivé | `.webisport-view-toggle` et `render_view_toggle` de la Barre de filtres du tableau de bord ; l'onglet Tâches d'un Chantier de Webigestion, de la Table au Graphe des blocages (#36). Des segments accolés, icône et libellé toujours visibles. |
@@ -70,7 +71,6 @@ La liste des Composants et des Modèles de la Gamme Outils, et leur priorité, �
 | Composant | Feuille du bas | `BottomSheet` | flutter | P2 | — | Les feuilles du bas de l'app (`ReportSheet`…), séparées du Panneau par l'ADR 0014. |
 | Composant | Infobulle | `Tooltip` | php, react | P2 | — | Les `title`. |
 | Composant | Choix multiple | `ChoicePicker` | flutter, php, react | P2 | dérivé | `choice-picker.js`, `group-member-picker.js`, `training-callup-picker.js`. |
-| Modèle | Assistant en étapes | — | — | P2 | — | Les assistants de licence et d'événement. |
 | Modèle | Accueil à bande de chiffres | — | — | P2 | chrome | L'accueil du tableau de bord. |
 
 ## P3

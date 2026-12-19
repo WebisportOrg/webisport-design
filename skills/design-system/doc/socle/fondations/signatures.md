@@ -89,7 +89,7 @@ Le petit groupe et les grandes bandes n'ont pas de jeton propre :
 | Emploi | Valeur | Provenance |
 |---|---|---|
 | petit groupe dans le chrome de l'app | 3 bandes, épaisseur 8, cadre 96 × 70 | O:l.279 ; conseil #18 |
-| petit groupe de la barre latérale | 3 bandes, épaisseur 10, cadre 200 × 90 | O:l.364 ; conseil #18 |
+| petit groupe de l'en-tête de la barre latérale | 3 bandes, épaisseur 4, cadre 84 × 38, à droite du nom, jamais sur l'Écusson ni sur le nom | prototype de la coquille du tableau de bord (plugin-webisport#142) ; #44, qui remplace le groupe de 200 × 90 au pied (O:l.364) |
 | état vide | 3 bandes, épaisseur 8, cadre 120 × 56, au chrome et à l'accent | O:l.337 ; conseil #18 |
 | bloc en Affiche | 5 bandes, épaisseur 46, cadre 720 × 520 ; sous 600 px de large, réduction uniforme à 300 × 220 et 20 px, dans le coin opposé au titre, jamais dessous | P:l.281, P:l.96 ; conseil #18 |
 

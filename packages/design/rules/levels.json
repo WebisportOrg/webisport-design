@@ -76,6 +76,13 @@
     ],
     "partie": "socle"
   },
+  "click-cue": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "outils"
+  },
   "club-content-theme": {
     "niveau": "Floor",
     "verificateurs": [
