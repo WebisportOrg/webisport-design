@@ -24,12 +24,13 @@ La Barre latérale porte la navigation principale du tableau de bord et de Webig
 1. **En-tête** : l'identité du Support, en lien vers son accueil.
    - Sur un Support d'un Club : l'Écusson à 38 px (Fondation Écusson), sur sa pastille claire quand son bord se perd sur le chrome, puis le nom court du Club en Fjalla One (`font-display`, `font-size-title-3`, capitales par le style), en `on-chrome`.
    - Sur un Support à l'identité Webisport : l'Emblème (au moins 24 px, avec sa zone d'un quart de sa taille), puis le nom du Support (« Webigestion »), dans le même style.
+   - À droite du nom, le petit groupe de bandes (7).
 2. **Navigation** : un `<nav>` nommé « Navigation principale », fait de groupes ; chaque groupe a un titre facultatif et une liste d'entrées. Écart de `space-24` entre deux groupes.
 3. **Titre de groupe** : Fjalla One en `font-size-label` et `line-height-label`, capitales par le style, en `on-chrome` (écrit « Sur le terrain » dans la source, jamais « SUR LE TERRAIN » comme dans `render_navigation`).
 4. **Entrée** : un lien de la hauteur du [Bouton](bouton.md), `control-height` (40 px), rayon `radius-control`, retrait `space-12` ; une icône Material Symbols Rounded de 20 px au contour, l'écart `space-12`, le libellé en DM Sans (`font-text`), `font-weight-semibold`, `font-size-body-dense` et `line-height-body-dense`, en casse normale, `on-chrome` (le libellé d'un contrôle, arbitrage de Victor, #24). Écart de `space-4` entre deux entrées.
 5. **Compteur** (facultatif) : au bout de l'entrée, aligné à droite. Son dessin et ses couleurs sont ceux du [Compteur](compteur.md) ; zéro n'affiche rien.
 6. **Pied** : la personne connectée, son [Portrait](portrait.md) et son nom, qui ouvrent un [Menu](menu.md) de ses actions (« Se déconnecter ») ; au pied, comme dans le prototype de Webigestion, elle laisse l'en-tête à l'identité (arbitrage de Victor, #24). Sur des données fictives, la Mention de démonstration s'y pose (« Données fictives », règle `demo-data-unmarked`).
-7. **Bandes** : le petit groupe de la barre latérale (3 bandes, épaisseur 10, cadre 200 × 90, Fondation [Signatures](../../socle/fondations/signatures.md)), au pied, décoratif. C'est le seul groupe de bandes de l'écran (`bands-misused`) : le contenu n'en porte pas d'autre, et un [État vide](etat-vide.md) dans le contenu n'a pas de bandes ; il garde son icône et son texte (arbitrage de Victor, #24).
+7. **Bandes** : le petit groupe de l'en-tête de la barre latérale (3 bandes, épaisseur 4, cadre 84 × 38, Fondation [Signatures](../../socle/fondations/signatures.md)), décoratif, **dans l'en-tête**, à droite du nom du Club ou du Support, calé sur le bord droit de la Barre latérale. Il ne recouvre jamais l'Écusson, l'Emblème ni le nom : un nom long passe à la ligne avant de toucher les bandes. Il n'est pas au pied : une navigation de vingt entrées et plus n'y laisse pas la hauteur qu'il prendrait, et il recouvrirait les dernières entrées sur un écran bas (arbitrage de Victor, [#44](https://github.com/WebisportOrg/webisport-design/issues/44), d'après le prototype de la coquille du tableau de bord, plugin-webisport#142). C'est le seul groupe de bandes de l'écran (`bands-misused`) : le contenu n'en porte pas d'autre, et un [État vide](etat-vide.md) dans le contenu n'a pas de bandes ; il garde son icône et son texte (arbitrage de Victor, #24).
 8. **Limite avec le contenu** : la Barre latérale n'a ni rayon ni filet. Le contenu clair qui la touche arrondit son seul coin haut gauche, celui qui touche la Barre latérale, en `radius-corner` ; les trois autres restent droits. C'est la Signature 3 : « le seul coin qui touche le chrome ; à droite quand le chrome est en haut, en haut à gauche sous une barre latérale » (arbitrage de Victor, #24). Le Modèle [Enveloppe](../modeles/enveloppe.md) le pose.
 
 Largeur : 240 px dépliée, de quoi tenir « Club des partenaires » et son Compteur sans couper le libellé (arbitrage de Victor, #24).
@@ -39,8 +40,8 @@ Largeur : 240 px dépliée, de quoi tenir « Club des partenaires » et son Comp
 | Variante | Où | Ce qui change |
 |---|---|---|
 | Dépliée (défaut) | au-dessus du point de rupture large | 240 px, icône et libellé de chaque entrée |
-| Repliée | au-dessus du point de rupture large, au choix de la personne (le tableau de bord la propose déjà) | 64 px (arbitrage de Victor, #24 ; une icône de 20 px, son retrait et la cible) ; l'Écusson passe à 24 px, sa taille minimale ; le nom du Support, les titres de groupe et les bandes disparaissent ; chaque libellé devient le nom accessible de son entrée et s'affiche en Infobulle au survol et au focus ; le Compteur se pose sur l'icône |
-| Tiroir | sous le point de rupture large | le même contenu, dans un tiroir modal ouvert depuis une barre haute au chrome |
+| Repliée | au-dessus du point de rupture large, au choix de la personne (le tableau de bord la propose déjà) | 64 px (arbitrage de Victor, #24 ; une icône de 20 px, son retrait et la cible) ; l'Écusson passe à 24 px, sa taille minimale ; le nom du Support, les titres de groupe et les bandes de l'en-tête disparaissent ; chaque libellé devient le nom accessible de son entrée et s'affiche en Infobulle au survol et au focus ; le Compteur se pose sur l'icône |
+| Tiroir | sous le point de rupture large | le même contenu, bandes de l'en-tête comprises, dans un tiroir modal ouvert depuis une barre haute au chrome |
 
 **Le point de rupture large** est celui du Modèle Enveloppe : 1024 px de fenêtre, sous lequel 240 px de Barre latérale laisseraient moins de 784 px au contenu d'une fiche à deux colonnes ; en dessous, la Barre latérale passe en tiroir (arbitrage de Victor, #24).
 
@@ -118,6 +119,7 @@ Les paires du Compteur sont mesurées dans sa Fiche. Le passage au lecteur d'éc
 - **À éviter** · Floor · relecture `powered-by-misplaced` : « Propulsé par Webisport » au pied de la Barre latérale d'un Club.
 - **À faire** · Floor · relecture `modal-focus` : rendre le focus au bouton « Ouvrir la navigation » quand le tiroir se ferme.
 - **À éviter** · Floor · relecture `bands-misused` : un second groupe de bandes dans le contenu d'un écran dont la Barre latérale porte déjà le sien.
+- **À éviter** · Floor · relecture `bands-misused` : les bandes au pied de la Barre latérale, ou posées sur l'Écusson ou le nom du Support.
 - **À faire** · Reflex · relecture : dire ce qui attend la personne par le Compteur de l'entrée, plutôt que dans son libellé (« Brouillons (4) »).
 - **À éviter** · Finish · relecture `active-icon-filled` : des icônes pleines sur toutes les entrées.
 
