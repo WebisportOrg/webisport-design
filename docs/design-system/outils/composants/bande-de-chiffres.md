@@ -77,7 +77,8 @@ La Bande n'a pas d'état propre ; ses Boîtes ont les leurs (repos, survol, pres
 | Touche | Effet |
 |---|---|
 | Tab, Maj + Tab | passe d'une Boîte filtre ou lien à l'autre |
-| Entrée, Espace | presse la Boîte, ou retire le filtre si elle est pressée |
+| Entrée, Espace sur une Boîte filtre | presse la Boîte, ou retire le filtre si elle est pressée |
+| Entrée sur une Boîte lien | suit le lien |
 
 <!-- jetons:debut bande-de-chiffres-contrastes -->
 | Jeton | État | Sur | Seuil | Ratio | Tient |

@@ -118,7 +118,7 @@ L'ombre `shadow-hard` est décorative et n'est pas tenue à 3:1. Le filet `line`
 - **À éviter** · Reflex · relecture `click-cue` : une Boîte qui se clique sans indication, qu'on ne distingue d'une Boîte qu'on lit qu'au survol.
 - **À éviter** · Floor · lint `gradient-or-glow` : une ombre floue, ou un décalage d'ombre qui n'est pas celui de la Signature 2.
 - **À éviter** · Floor · relecture `icon-on-tinted-disc` : une icône sur pastille colorée à côté du chiffre, comme `render_stat_card`.
-- **À faire** · Reflex · relecture : dans une Bande, une icône sur toutes les Boîtes ou sur aucune, au contour, en `colored-text`.
+- **À faire** · Reflex · relecture : dans une Bande, une icône sur toutes les Boîtes ou sur aucune, au contour, en `colored-text` sur fond clair, en `on-chrome` sur l'aplat.
 - **À éviter** · Floor · relecture `meaning-by-color-alone` : l'icône facultative au ton d'état (une flèche rouge sous « Reste à encaisser ») ; l'état se dit par le libellé.
 - **À éviter** · Floor · relecture `meaning-by-color-alone` : un chiffre vert ou rouge sans libellé qui dise l'état.
 - **À éviter** · Floor · relecture `spaced-capitals` : un libellé en capitales espacées.
