@@ -1,7 +1,7 @@
 ---
 name: design-system
 description: "Applique le design system Webisport à toute tâche qui touche un Support (écran d'une app Flutter, du tableau de bord ou de Webigestion, page d'un Site public ou de webisport.com, E-mail du club, contenu de webisport-studio, texte d'interface, couleur, police, icône, Écusson) : quoi charger selon le Support et sa Gamme, le Floor qui bloque, la commande design:check et le relecteur. À charger avant d'écrire ou de modifier un écran, un Composant, un texte d'interface, un jeton, une icône ou une animation."
-version: 0.7.0
+version: 0.8.0
 ---
 
 <!--
