@@ -23,6 +23,7 @@ Ces règles bloquent, et aucune Levée ne les autorise.
 | `exclamation-mark` | Reflex | relecture | Pas de point d'exclamation dans un texte d'interface (« Inscription enregistrée », pas « Inscription validée ! »). | ADR 0009 |
 | `dashboard-body-size` | Reflex | relecture | Dans le tableau de bord, le corps de texte fait au moins 13 px ; le 12 px est réservé aux légendes. | ADR 0005 |
 | `key-figures-band` | Reflex | relecture | Les chiffres clés d'un écran tiennent dans une seule bande de Boîtes de chiffres. | ADR 0005 |
+| `click-cue` | Reflex | relecture | Ce qui se clique se voit sans le deviner (les Repères de clic) : un Lien du contenu est souligné au repos, une Boîte de chiffres pressable porte son indication (« Filtrer », « Filtre actif », « Voir »), le Menu d'une ligne de Table s'ouvre par un Bouton « Actions ». Les entrées de la Barre latérale, les Onglets et les Boutons gardent leur forme. | #45 |
 
 ## Finish
 

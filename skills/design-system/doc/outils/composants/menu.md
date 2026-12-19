@@ -23,7 +23,7 @@ Le Menu range des actions secondaires derrière un déclencheur : les actions d'
 
 1. **Déclencheur** : un [Bouton](bouton.md) qui porte `aria-haspopup="menu"` et `aria-expanded` :
    - secondaire, avec son libellé et l'icône `expand_more` après lui (« Gérer la Demo ») ;
-   - discret, d'icône seule `more_vert`, dans une ligne de Table, nommé par un verbe et son objet, la ligne (« Ouvrir les actions de FC Exemple », « Gérer la convocation du 12 mai »).
+   - secondaire compact, libellé « Actions » et icône `expand_more`, dans une ligne de [Table](table.md), nommé par son texte puis la ligne (« Actions pour FC Exemple ») ; il remplace le Bouton d'icône seule `more_vert`, qui passait inaperçu (Repères de clic, arbitrage de Victor, [#45](https://github.com/WebisportOrg/webisport-design/issues/45)).
 2. **Conteneur** : flottant à `space-4` sous le déclencheur, en `surface`, bord de 1 px en `field-border`, rayon `radius-card`, marge intérieure `space-4`, sans ombre (arbitrage de Victor, #24 ; sans ombre, seul un bord `field-border` détache le Menu d'une Carte blanche). Largeur : au moins celle du déclencheur, au plus 320 px (arbitrage de Victor, #24).
 3. **Ligne d'action** : au moins la hauteur du Bouton, `control-height` (40 px), retrait `space-12`, rayon `radius-control` ; une icône Material Symbols Rounded de 20 px au contour, en `text`, ou sa place gardée vide dans un groupe qui en a ; l'écart `space-12` ; le libellé en DM Sans (`font-text`), `font-weight-semibold`, `font-size-body-dense` et `line-height-body-dense`, en casse normale, `text` (le libellé d'un contrôle, arbitrage de Victor, #24).
 4. **Détail** (facultatif) : sous le libellé, une ligne en `font-size-table`, `text-muted`, qui dit la conséquence ou la condition (« Jusqu'au 10 févr. 2027 »).
@@ -74,7 +74,8 @@ Le Menu s'aligne au bord de début du déclencheur, ou au bord de fin quand le d
 - **Règle** · Reflex · relecture : le détail d'une ligne dit sa conséquence ou sa condition en une ligne, sans répéter le libellé.
 - **Règle** · Reflex · relecture : le déclencheur d'un choix dit le verbe (« Changer l'Étape ») ; le titre du groupe nomme ce qu'on choisit (« Étape »).
 - **Règle** · Reflex · relecture : une ligne à cocher dit ce qui est vrai quand elle est cochée (« Montrer les archivés »).
-- **Règle** · Floor · lint `icon-button-without-name` : un déclencheur d'icône seule a pour nom un verbe et son objet (« Ouvrir les actions de FC Exemple », « Gérer la convocation du 12 mai »), jamais « Actions » ni « Actions pour FC Exemple ».
+- **Règle** · Floor · lint `icon-button-without-name` : un déclencheur d'icône seule a pour nom un verbe et son objet (« Gérer la convocation du 12 mai »), jamais « Actions » seul.
+- **Règle** · Reflex · relecture `click-cue` : le déclencheur d'une ligne de Table montre « Actions » et son `expand_more` ; son nom commence par ce texte et nomme la ligne (« Actions pour FC Exemple »).
 
 ## Accessibilité
 
@@ -118,7 +119,7 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 - **À faire** · Reflex · relecture : garder l'action principale hors du Menu, en Bouton visible.
 - **À faire** · Reflex · relecture : faire suivre une ligne destructrice d'une Confirmation quand l'action ne se défait pas.
 - **À faire** · Floor · relecture `meaning-by-color-alone` : une ligne destructrice dite par son verbe et son icône, en plus de la couleur `error`.
-- **À faire** · Floor · lint `icon-button-without-name` : « Gérer la convocation du 12 mai » sur le déclencheur `more_vert` d'une ligne.
+- **À faire** · Reflex · relecture `click-cue` : le Bouton secondaire compact « Actions » sur une ligne de Table, nommé « Actions pour la convocation du 12 mai ».
 - **À éviter** · Floor · relecture `hard-shadow-misused` : une ombre, floue ou dure, sous le Menu ; son bord le détache.
 - **À éviter** · Floor · lint `accent-as-error` : une ligne destructrice à l'accent du Club.
 - **À éviter** · Floor · lint `foreign-icon-family` : l'icône Tabler `dots-vertical` du déclencheur d'aujourd'hui.

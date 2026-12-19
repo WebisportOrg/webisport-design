@@ -4,7 +4,7 @@ statut: Spécifiée
 identifiant: [Link]
 plateformes: [flutter, php, react]
 theme: [dérivé]
-resume: Mène ailleurs (une fiche, un écran, un site web, un numéro à appeler), en texte dérivé du chrome ; souligné dans une phrase.
+resume: Mène ailleurs (une fiche, un écran, un site web, un numéro à appeler), en texte dérivé du chrome, toujours souligné.
 ---
 
 # Lien
@@ -29,7 +29,7 @@ Le Lien mène ailleurs : à la fiche d'un Club, à un autre écran, à un site w
 | Variante | Rendu | Emploi |
 |---|---|---|
 | **dans le texte** | `colored-text`, souligné au repos comme au survol, à la graisse du texte | un lien dans une phrase, une aide, un Avis |
-| **isolé** | `colored-text`, `font-weight-semibold`, souligné au survol et au focus seulement | un lien seul sur sa ligne : le nom d'un Club dans une liste, le lien de retour de l'En-tête de page, un numéro de téléphone ou une adresse e-mail dans une fiche |
+| **isolé** | `colored-text`, `font-weight-semibold`, toujours souligné (Repères de clic, arbitrage de Victor, [#45](https://github.com/WebisportOrg/webisport-design/issues/45) ; seul sur sa ligne, un nom en `colored-text` se confondait avec du texte) | un lien seul sur sa ligne : le nom d'un Club dans une liste, le lien de retour de l'En-tête de page, un numéro de téléphone ou une adresse e-mail dans une fiche |
 | **sur le chrome** | `on-chrome`, toujours souligné | un lien posé sur le chrome (pied de la Barre latérale, barre haute) ; jamais `colored-text`, qui ne tient pas sur le chrome |
 
 Un Lien posé sur un nom en Fjalla One (le nom d'un Club en tête de sa carte) garde Fjalla One, ses capitales par le style et sa graisse unique ; il ne prend que la couleur et le soulignement de sa variante. Un Lien posé sur le lavis d'un Avis suit la Fiche [Avis](avis.md).
@@ -40,10 +40,10 @@ Un Lien n'a pas de couleur de lien visité (arbitrage de Victor, #24 ; dans un o
 
 | État | Dans le texte | Isolé | Sur le chrome |
 |---|---|---|---|
-| Repos | `colored-text`, souligné | `colored-text`, demi-gras, sans soulignement | `on-chrome`, souligné |
-| Survol | inchangé | souligné | inchangé |
+| Repos | `colored-text`, souligné | `colored-text`, demi-gras, souligné | `on-chrome`, souligné |
+| Survol | inchangé | inchangé | inchangé |
 | Appui | comme le survol | comme le survol | comme le survol |
-| Focus | anneau `focus` et contre-anneau `focus-backing` autour du texte, instantané ; sur plusieurs lignes, l'anneau entoure chaque morceau | idem, et souligné | idem |
+| Focus | anneau `focus` et contre-anneau `focus-backing` autour du texte, instantané ; sur plusieurs lignes, l'anneau entoure chaque morceau | idem | idem |
 
 Un Lien n'a pas d'état désactivé : une destination qui n'existe pas encore s'écrit en texte, sans lien. Un Lien n'a pas d'état de chargement : la page ou l'écran qu'il ouvre montre le sien.
 
@@ -70,7 +70,7 @@ Un Lien n'a pas d'état désactivé : une destination qui n'existe pas encore s'
 **Critères RGAA** (4.1.2) : 3.2, 6.1, 6.2, 7.1, 10.6, 10.7, 13.2 ; pour la cible, le critère 2.5.8 de WCAG 2.2.
 
 - **Rôle et nom** : `link` natif du `<a href>`, nommé par son texte ; deux Liens de même texte mènent au même endroit (RGAA 6.1). Un Lien dont le texte ne suffit pas hors contexte (un numéro dans une ligne) prend un nom complet par `aria-label` qui commence par son texte visible (« 06 00 00 00 41, appeler Nadia Ferrand »), WCAG 2.5.3.
-- **Distinction** : dans une phrase, `colored-text` ne tient pas 3:1 contre `text` (voir le tableau) : le soulignement est donc obligatoire, et il est le motif qui distingue le Lien sans la couleur (WCAG 1.4.1, RGAA 10.6).
+- **Distinction** : dans une phrase, `colored-text` ne tient pas 3:1 contre `text` (voir le tableau) : le soulignement est donc obligatoire, et il est le motif qui distingue le Lien sans la couleur (WCAG 1.4.1, RGAA 10.6). Le Lien isolé est souligné lui aussi, au repos : c'est un des Repères de clic des Outils (`click-cue`), pour que ce qui se clique se voie sans le deviner.
 - **Icônes** : décoratives (`aria-hidden="true"`) ; l'ouverture d'un nouvel onglet est dite dans le nom, pas par la seule icône.
 - **Jamais un faux lien** : ni `<a href="#">` qui lance une action, ni `<span>` cliquable ; le premier est un Bouton, le second n'est atteint ni au clavier ni par le lecteur d'écran.
 - **Flutter** : `Semantics(link: true)` sur le Lien isolé ; le `Link` de `url_launcher` sur le web.
@@ -91,12 +91,13 @@ Un Lien n'a pas d'état désactivé : une destination qui n'existe pas encore s'
 | `focus-backing` | focus, sur le chrome | `chrome` | 3:1 | 8,13:1 | oui |
 <!-- jetons:fin -->
 
-Échec connu : `colored-text` ne se distingue pas de `text` à 3:1, sous le Thème Webisport comme sous les autres (les deux sont foncés). Le soulignement du Lien dans le texte n'est donc jamais retiré. Sous le Thème d'un Club, `colored-text` sur `surface` et `background`, et `on-chrome` sur `chrome`, sont des paires déclarées de la source, vérifiées sur chaque Thème de référence (`contrast-pairs`). Le passage au lecteur d'écran (VoiceOver ou TalkBack, NVDA) est exigé pour que la Fiche passe Prête.
+Échec connu : `colored-text` ne se distingue pas de `text` à 3:1, sous le Thème Webisport comme sous les autres (les deux sont foncés). Le soulignement d'un Lien n'est donc jamais retiré, dans le texte comme isolé. Sous le Thème d'un Club, `colored-text` sur `surface` et `background`, et `on-chrome` sur `chrome`, sont des paires déclarées de la source, vérifiées sur chaque Thème de référence (`contrast-pairs`). Le passage au lecteur d'écran (VoiceOver ou TalkBack, NVDA) est exigé pour que la Fiche passe Prête.
 
 ## À faire / À éviter
 
 - **À faire** · Floor · relecture `colored-text-role` : le nom d'un Club en `colored-text`, jamais à l'accent.
 - **À éviter** · Floor · relecture `meaning-by-color-alone` : un Lien dans une phrase qu'on ne reconnaît qu'à sa couleur, sans soulignement.
+- **À éviter** · Reflex · relecture `click-cue` : un Lien isolé sans soulignement au repos, comme le nom d'un Club dans une Table qui ne se souligne qu'au survol.
 - **À faire** · Reflex · relecture : un `<a href>` avec une vraie adresse, que Ctrl et un clic ouvrent dans un nouvel onglet.
 - **À éviter** · Reflex · relecture : un `<a href="#">` qui lance une action, comme « Voir le groupe » de `groups.js` ; c'est un Bouton, ou un Lien vers la fiche du groupe.
 - **À éviter** · Reflex · relecture : un nouvel onglet pour une fiche de l'outil ; il se réserve aux sites web extérieurs et aux documents.
