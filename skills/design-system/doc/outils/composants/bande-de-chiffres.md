@@ -28,6 +28,8 @@ Elle a deux emplois :
 2. **Boîtes** : de deux à huit, dans l'ordre du critère (l'ordre des Étapes, des Statuts), jamais trié par le chiffre (arbitrage de Victor, #24 ; huit couvre les huit Étapes de Webigestion ; au-delà, les chiffres ne se lisent plus d'un coup d'œil et vont dans une Table).
 3. **Nom** : un nom accessible qui dit ce que la Bande compte (« Clubs par Étape ») ; il n'est pas affiché, l'En-tête de page le dit déjà. S'il ne le dit pas, un [Titre de section](titre-de-section.md) le précède.
 
+**Icônes** : si une Boîte porte l'icône facultative de la [Boîte de chiffres](boite-de-chiffres.md), toutes celles de la Bande en portent une ; sinon, aucune (arbitrage de Victor, #46 ; une icône sur une Boîte et pas sur sa voisine les ferait lire comme deux rangs).
+
 Dans l'app, une Bande de trois ou quatre Boîtes tient sur la largeur ; elle se centre sous un en-tête de match, comme `PresenceRow`.
 
 ## Variantes
@@ -88,6 +90,7 @@ Les contrastes de chaque état de Boîte sont mesurés dans la Fiche [Boîte de 
 
 - **À faire** · Reflex · relecture `key-figures-band` : les chiffres clés de l'accueil du tableau de bord dans une seule Bande.
 - **À faire** · Reflex · relecture : une Bande filtre au-dessus de la liste qu'elle compte, une seule Boîte pressée à la fois.
+- **À éviter** · Reflex · relecture : une Bande dont une partie des Boîtes seulement porte une icône.
 - **À éviter** · Floor · relecture `card-kit` : une rangée de cartes égales à icône au-dessus d'un titre et d'un chiffre, comme `.webisport-stat-cards-row`.
 - **À éviter** · Floor · relecture `hard-shadow-misused` : une ombre sous la Bande entière, ou sous un cadre qui l'entoure.
 - **À éviter** · Reflex · relecture : deux Bandes sur le même écran, ou une Bande qui mêle des chiffres qui filtrent et d'autres qui ne filtrent pas.

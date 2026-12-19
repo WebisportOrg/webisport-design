@@ -25,6 +25,7 @@ La géométrie de l'ombre dure n'est pas redéfinie ici : elle est dans la Fonda
 1. **Cadre** : fond `surface`, filet de 1 px `line`, rayon `radius-control`, ombre `shadow-hard` (2 px, 3 px, sans flou), retrait `space-8` en haut et en bas, `space-12` sur les côtés.
 2. **Chiffre** : Fjalla One (`font-display`), chiffres tabulaires (`tnum`), `font-size-title-2` et `line-height-title-2`, `text`. Un chiffre peut porter une unité courte (« 412 », « 1 280 € », « 18 h 30 »).
 3. **Libellé** : sous le chiffre, aligné à gauche avec lui ; DM Sans `font-size-body-dense` et `line-height-body-dense`, `text-muted`, sur une ligne, puis à la ligne s'il le faut, jamais tronqué (comme dans la capture R2 ; DM Sans se lit mieux à 14 px et garde les capitales pour le chiffre).
+4. **Icône** (facultative) : une icône Material Symbols Rounded de 20 px, au contour, en `colored-text`, en haut à droite du cadre, centrée sur la ligne du chiffre ; décorative. Elle aide à reconnaître un chiffre d'un coup d'œil dans une Bande qui en compte plusieurs de natures différentes (l'accueil du tableau de bord : licenciés, comptes app, encaissé, reste à encaisser). Sur l'aplat (Mise en avant, Filtre pressé), elle passe en `on-chrome`. Elle nomme ce que compte le chiffre, jamais son état : jamais sur une pastille (`icon-on-tinted-disc`), jamais au ton d'état (`success`, `warning`, `error`), jamais au plein. Dans une Bande, toutes les Boîtes en portent une, ou aucune (arbitrage de Victor, [#46](https://github.com/WebisportOrg/webisport-design/issues/46), d'après le prototype de la coquille du tableau de bord, plugin-webisport#142). Dans l'app, où le chiffre est centré, l'icône reste en haut à droite du cadre.
 
 Le chiffre et le libellé sont alignés à gauche dans le tableau de bord et Webigestion (capture R2), centrés dans l'app comme `NumberSquare` (arbitrage de Victor, #24 ; l'app range ses Boîtes en petites rangées centrées sous un en-tête de match, le web les range en bande de la largeur du contenu, où l'alignement à gauche suit la lecture).
 
@@ -34,6 +35,8 @@ Le chiffre et le libellé sont alignés à gauche dans le tableau de bord et Web
 - **Mise en avant** : aplat de `chrome`, chiffre et libellé en `on-chrome`, filet de la couleur du chrome ; elle garde son ombre (Signature 2). Pour une valeur qui se distingue des autres et ne filtre rien : le jour sélectionné d'un sélecteur de l'app, le total d'une commande.
 - **Filtre** : un bouton bascule (`aria-pressed`), dans une Bande. Au repos, le cadre simple au filet `field-border`, comme un Bouton secondaire, pour qu'on le reconnaisse comme un contrôle ; pressée, l'aplat de la Mise en avant. Une seule Boîte pressée à la fois dans sa Bande.
 - **Taille** : `font-size-title-2` (22 px) par défaut ; `font-size-title-1` (30 px) pour une Boîte seule qui porte le chiffre principal d'un écran de l'app (arbitrage de Victor, #24 ; 22 px gardent la Bande compacte dans le tableau de bord, et les 24 px de `headlineSmall`, qu'employait `NumberSquare`, ne sont pas dans l'échelle).
+
+L'icône facultative (4) s'ajoute à chacune de ces variantes ; elle ne fait pas une variante à elle seule.
 
 Pas de ton d'état : le chiffre ne prend ni `success`, ni `warning`, ni `error`, comme le faisait `NumberSquare` pour les présents et les absents. L'état se dit par le libellé (« Présents », « Absents »), et, si l'écran le demande, par l'icône du [Statut](statut.md) devant le libellé, en `text-muted` (arbitrage de Victor, #24 ; le vert et le rouge de part et d'autre d'une Bande porteraient un sens par la couleur, et la Signature 2 n'a que le chrome comme couleur).
 
@@ -72,6 +75,7 @@ L'ombre ne bouge pas à l'appui : pas d'enfoncement simulé, pas de rebond (`bou
 
 - **Nom** : le chiffre puis le libellé, lus d'un seul tenant (« 6 À contacter »). Sur le web, le texte visible porte le nom ; dans l'app, `MergeSemantics` réunit chiffre et libellé.
 - **Filtre** : un `<button type="button" aria-pressed="true|false">` ; dans l'app, `Semantics(button: true, toggled: …)`. Le lecteur d'écran annonce « 6 À contacter, bouton bascule, enfoncé ». L'état pressé est doublé à l'écran par l'aplat et par l'état annoncé, jamais par la seule couleur : le passage de la surface claire à l'aplat change toute la Boîte.
+- **Icône** : décorative, masquée aux technologies d'assistance (`aria-hidden="true"` sur le web, `ExcludeSemantics` dans l'app) ; le libellé dit déjà ce que compte le chiffre.
 - **Ombre** : décorative, posée par le style (`box-shadow`, `BoxShadow` sans flou), jamais par un élément du DOM ; rien à masquer de plus (`decorative-not-hidden`).
 - **Clavier** :
 
@@ -88,6 +92,7 @@ L'ombre ne bouge pas à l'appui : pas d'enfoncement simulé, pas de rebond (`bou
 | `text` | chiffre, survol | `background` | 4,5:1 | 15,57:1 | oui |
 | `text-muted` | libellé, survol | `background` | 4,5:1 | 5,56:1 | oui |
 | `on-chrome` | chiffre et libellé, pressée ou mise en avant | `chrome` | 4,5:1 | 8,13:1 | oui |
+| `colored-text` | icône facultative, repos | `surface` | 3:1 | 7,98:1 | oui |
 | `field-border` | filet du filtre, repos | `surface` | 3:1 | 3,59:1 | oui |
 | `field-border` | filet du filtre, survol | `background` | 3:1 | 3,23:1 | oui |
 | `chrome` | aplat, pressée ou mise en avant | `background` | 3:1 | 7,17:1 | oui |
@@ -103,6 +108,8 @@ L'ombre `shadow-hard` est décorative et n'est pas tenue à 3:1. Le filet `line`
 - **À faire** · Reflex · relecture : une Boîte qui filtre en bouton bascule `aria-pressed`, pressée en aplat de chrome.
 - **À éviter** · Floor · lint `gradient-or-glow` : une ombre floue, ou un décalage d'ombre qui n'est pas celui de la Signature 2.
 - **À éviter** · Floor · relecture `icon-on-tinted-disc` : une icône sur pastille colorée à côté du chiffre, comme `render_stat_card`.
+- **À faire** · Reflex · relecture : dans une Bande, une icône sur toutes les Boîtes ou sur aucune, au contour, en `colored-text`.
+- **À éviter** · Floor · relecture `meaning-by-color-alone` : l'icône facultative au ton d'état (une flèche rouge sous « Reste à encaisser ») ; l'état se dit par le libellé.
 - **À éviter** · Floor · relecture `meaning-by-color-alone` : un chiffre vert ou rouge sans libellé qui dise l'état.
 - **À éviter** · Floor · relecture `spaced-capitals` : un libellé en capitales espacées.
 
@@ -119,6 +126,7 @@ L'ombre `shadow-hard` est décorative et n'est pas tenue à 3:1. Le filet `line`
 | `on-chrome` | `#ffffff` | le chiffre et le libellé sur l'aplat |
 | `text` | `#15191e` | le chiffre |
 | `text-muted` | `#56616e` | le libellé |
+| `colored-text` | `#004aad` | l'icône facultative |
 | `shadow-hard` | `2px 3px 0 0 #aeb8c3` | l'ombre dure (Signature 2) |
 | `radius-control` | 4 px | le rayon |
 | `font-display` | `"Fjalla One", sans-serif` | le chiffre |
