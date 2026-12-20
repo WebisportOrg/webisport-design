@@ -14,8 +14,11 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs'
+import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { rolldown } from 'rolldown'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 const BIN = join(import.meta.dirname, '../cli/bin.ts')
@@ -533,6 +536,20 @@ describe('webisport-design hook', () => {
 
 describe('webisport-design sync, sur un Support PHP factice', () => {
   const VENDOR = 'assets/vendor/webisport-design'
+  // `sync` copie le module de dérivation tel que le paquet le publie : `dist/`, construit au
+  // `prepack` et non versionné, doit exister.
+  beforeAll(() => {
+    const paquet = join(import.meta.dirname, '../..')
+    execFileSync(
+      process.execPath,
+      [
+        createRequire(import.meta.url).resolve('typescript/bin/tsc'),
+        '-p',
+        join(paquet, 'tsconfig.build.json'),
+      ],
+      { stdio: 'inherit' },
+    )
+  }, 60_000)
   const plugin = () =>
     support(
       {
@@ -567,6 +584,40 @@ describe('webisport-design sync, sur un Support PHP factice', () => {
     const manifeste = JSON.parse(readFileSync(join(racine, VENDOR, 'manifest.json'), 'utf8'))
     expect(manifeste).toMatchObject({ package: '@webisport/design', version: VERSION })
     expect(lancer(racine, ['sync', '--verifier']).code).toBe(0)
+  })
+
+  it('copie le module de dérivation et sa dépendance, qui dérivent hors de node_modules', async () => {
+    const racine = plugin()
+    expect(lancer(racine, ['sync']).code).toBe(0)
+    const copie = join(racine, VENDOR)
+    for (const f of ['index.js', 'derive-theme.js', 'contrast.js', 'socle.g.js'])
+      expect(existsSync(join(copie, 'theme', f)), f).toBe(true)
+    expect(existsSync(join(copie, 'theme/index.d.ts'))).toBe(false)
+    const mcu = join(copie, 'material-color-utilities')
+    expect(readFileSync(join(mcu, 'LICENSE'), 'utf8')).toContain('Apache License')
+    // En entier : les 41 modules du paquet, pas seulement ceux que la dérivation atteint.
+    const modules = readdirSync(mcu, { recursive: true, encoding: 'utf8' })
+    expect(modules.filter((f) => f.endsWith('.js'))).toHaveLength(41)
+    expect(modules.filter((f) => /\.(d\.ts|map)$/.test(f))).toEqual([])
+    // Comme l'import map du plugin : le spécificateur nu pointe sur la copie, rien d'autre n'est lu.
+    const paquet = await rolldown({
+      input: join(copie, 'theme/index.js'),
+      platform: 'browser',
+      logLevel: 'silent',
+      resolve: { alias: { '@material/material-color-utilities': join(mcu, 'index.js') } },
+    })
+    const { output } = await paquet.generate({ format: 'esm' })
+    const [morceau] = output
+    expect(morceau.imports).toEqual([])
+    for (const id of morceau.moduleIds) expect(id.startsWith(copie), id).toBe(true)
+    const fichier = join(racine, 'theme.mjs')
+    writeFileSync(fichier, morceau.code)
+    const { deriveTheme } = await import(pathToFileURL(fichier).href)
+    expect(deriveTheme('#da1212', '#004aad').chrome).toBe('#004aad')
+    const manifeste = JSON.parse(readFileSync(join(copie, 'manifest.json'), 'utf8'))
+    expect(manifeste.dependencies).toEqual({ '@material/material-color-utilities': '0.3.0' })
+    expect(manifeste.files).toHaveProperty('theme/derive-theme.js')
+    expect(manifeste.files).toHaveProperty('material-color-utilities/hct/hct.js')
   })
 
   it('n’est pas jugé par design:check', () => {

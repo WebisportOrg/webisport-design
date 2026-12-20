@@ -5,7 +5,12 @@
 //   - `derivation/vecteurs.json`, d'où le contrôle serveur du Thème lit les paires et les versions
 //     connues de la règle ;
 //   - `email/valeurs.php`, la table des valeurs des E-mails transformée en tableau PHP ;
-//   - `LICENSE`, et `manifest.json` : la version du paquet et l'empreinte de chaque fichier.
+//   - `theme/`, le module de dérivation tel que le paquet le publie (`dist/theme/*.js`), que le
+//     formulaire « Couleurs et Écusson » du tableau de bord charge sans bundler, par une import map
+//     (#49) ; et `material-color-utilities/`, sa dépendance, en entier (tous ses modules `.js`, à la
+//     version que le paquet épingle) avec sa licence Apache-2.0 : aucune cale écrite à la main ;
+//   - `LICENSE`, et `manifest.json` : la version du paquet, celle de sa dépendance copiée et
+//     l'empreinte de chaque fichier.
 // `sync` écrit la copie et retire ce qui n'y est plus produit. `sync --verifier` ne touche à rien :
 // il refuse une copie qui n'est pas celle de la version épinglée par le `package.json` du Support,
 // ou qu'une main a modifiée. La CI du Support le lance à côté de `design:check`.
@@ -19,6 +24,7 @@ import {
   statSync,
   writeFileSync,
 } from 'node:fs'
+import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { PACKAGE_ROOT, PACKAGE_VERSION } from './rules.ts'
@@ -30,6 +36,37 @@ const PACKAGE = '@webisport/design'
 
 /** Les fichiers copiés tels quels, par chemin dans le paquet. */
 const COPIED = ['outils.css', 'publication.css', 'derivation/vecteurs.json', 'LICENSE']
+
+/** La dépendance du module de dérivation, copiée en entier à côté de lui. */
+const MCU = '@material/material-color-utilities'
+const MCU_DIR = 'material-color-utilities'
+
+/** Les fichiers `.js` d'un dossier, récursivement, par chemin relatif trié. */
+function jsFiles(dir: string): string[] {
+  return readdirSync(dir, { recursive: true, encoding: 'utf8' })
+    .map((f) => f.split('\\').join('/'))
+    .filter((f) => f.endsWith('.js'))
+    .sort()
+}
+
+/** Le dossier de la dépendance installée à côté du paquet, et sa version, ou ce qui ne va pas. */
+function materialColorUtilities(): { dir: string; version: string } {
+  const wanted = (
+    JSON.parse(readFileSync(join(PACKAGE_ROOT, 'package.json'), 'utf8')) as {
+      dependencies: Record<string, string>
+    }
+  ).dependencies[MCU]
+  // Son `exports` n'expose que « . » : on remonte de `index.js` à la racine du paquet.
+  const dir = dirname(createRequire(join(PACKAGE_ROOT, 'package.json')).resolve(MCU))
+  const { version } = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as {
+    version: string
+  }
+  if (version !== wanted)
+    throw new Error(
+      `${MCU}@${version} est installé, ${PACKAGE}@${PACKAGE_VERSION} épingle ${wanted} : réinstaller sans le forcer (overrides, resolutions)`,
+    )
+  return { dir, version }
+}
 
 /** Une valeur JSON écrite en PHP, avec un retrait de tabulations (WordPress). */
 function php(value: unknown, depth = 1): string {
@@ -65,10 +102,18 @@ export function vendorFiles(): Map<string, Buffer> {
     'email/valeurs.php',
     Buffer.from(emailValuesPhp(read('email/valeurs.json').toString('utf8'))),
   )
+  const theme = join(PACKAGE_ROOT, 'dist/theme')
+  if (!existsSync(theme))
+    throw new Error(`${theme} absent : le paquet n’est pas construit (pnpm build)`)
+  for (const f of jsFiles(theme)) files.set(`theme/${f}`, readFileSync(join(theme, f)))
+  const mcu = materialColorUtilities()
+  for (const f of [...jsFiles(mcu.dir), 'LICENSE'])
+    files.set(`${MCU_DIR}/${f}`, readFileSync(join(mcu.dir, f)))
   const manifest = {
     $comment: `Généré par \`webisport-design sync\` : la copie de ${PACKAGE}, vérifiée par \`webisport-design sync --verifier\`. Ne rien modifier à la main.`,
     package: PACKAGE,
     version: PACKAGE_VERSION,
+    dependencies: { [MCU]: mcu.version },
     files: Object.fromEntries([...files].map(([path, content]) => [path, sha256(content)])),
   }
   files.set(MANIFEST, Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`))
@@ -144,8 +189,16 @@ export function sync(
     write(`usage : ${USAGE_SYNC}`)
     return false
   }
-  const dir = values.dossier ?? VENDOR
-  if (values.verifier) {
+  try {
+    return run(root, values.dossier ?? VENDOR, values.verifier === true, write)
+  } catch (error) {
+    write(`webisport-design sync : ÉCHEC\n  ${(error as Error).message}`)
+    return false
+  }
+}
+
+function run(root: string, dir: string, verifier: boolean, write: (line: string) => void): boolean {
+  if (verifier) {
     const faults = checkVendor(root, dir)
     if (faults.length === 0) {
       write(
