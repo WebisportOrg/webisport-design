@@ -44,9 +44,13 @@ Il n'y a donc aucun widget dans `webisport_design`, qui livre le `ThemeData` et 
 3. **En parallèle** :
    - le **SaaS de gestion**, qui naît sur le paquet ;
    - le **Thème résolu** : formulaire des couleurs du tableau de bord, `webisport-design deriver` sur tout le parc, et les **E-mails du club**, qui ne font plus que lire des hex. Dès cette étape, personne n'écrit plus les couleurs d'un Club hors du formulaire.
-4. **Les apps**, validées sur la Démo foot (avec son Thème fictif) puis sur **FC Carros**, le premier Club réel. FC Carros a le cas le plus dur (jaune et bleu) et n'est pas encore en production sur les stores. Ses fiches stores, qui promettent du « temps réel », sont refaites dans la direction. AS Fontonne, AS Vence et FC Mougins suivent ensemble, à la version suivante du code partagé.
-5. **Le tableau de bord**, puis **le Site public** (Démo foot, puis FC Carros), puis **le Studio**, avec les captures stores de FC Carros comme preuve.
+4. **En parallèle** :
+   - **les apps**, validées sur la Démo foot (avec son Thème fictif) puis sur **FC Carros**, le premier Club réel. FC Carros a le cas le plus dur (jaune et bleu) et n'est pas encore en production sur les stores. Ses fiches stores, qui promettent du « temps réel », sont refaites dans la direction. AS Fontonne, AS Vence et FC Mougins suivent ensemble, à la version suivante du code partagé ;
+   - **le tableau de bord**, qui n'attend que le Thème résolu (amendement ci-dessous).
+5. **Le Site public** (Démo foot, puis FC Carros), puis **le Studio**, avec les captures stores de FC Carros comme preuve.
 6. **`v1.0.0`**.
+
+**Amendement ([#43](https://github.com/WebisportOrg/webisport-design/issues/43), décembre 2026).** Le tableau de bord passe de l'étape 5 à l'étape 4, en parallèle des apps. Sa seule dépendance technique est le Thème résolu (étape 3) ; les apps ne lui apportaient que l'expérience d'un premier Pilote et la validation sur FC Carros. Avec la règle « un Support qui n'a pas encore migré migre la prochaine fois qu'on y travaille, avant tout autre travail » (Après la v1), l'ordre d'origine gelait tout travail sur le tableau de bord jusqu'à la fin du Pilote apps. Le Site public et le Studio gardent leur place. Décidé par Victor en ouvrant la carte de migration du plugin vers le design system (plugin-webisport).
 
 Les trois jeux de couleurs d'un Club (ADR 0004) disparaissent un à un :
 
