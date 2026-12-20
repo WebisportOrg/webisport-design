@@ -103,7 +103,15 @@ Le relecteur sans contexte (`relecteur.md` du skill) se lance après `design:che
 
 ## La commande `webisport-design sync`
 
-Un Support sans bundler (le plugin, déployé par FTP) reçoit une copie commitée du paquet dans `assets/vendor/webisport-design/` : `outils.css` et `publication.css` avec leurs polices et licences, `derivation/vecteurs.json` (le contrôle serveur du Thème), `email/valeurs.php` (la table des E-mails en tableau PHP), `LICENSE` et `manifest.json` (version et empreintes).
+Un Support sans bundler (le plugin, déployé par FTP) reçoit une copie commitée du paquet dans `assets/vendor/webisport-design/` : `outils.css` et `publication.css` avec leurs polices et licences, `derivation/vecteurs.json` (le contrôle serveur du Thème), `email/valeurs.php` (la table des E-mails en tableau PHP), `theme/` (le module de dérivation, tel que le paquet le publie), `material-color-utilities/` (sa dépendance, en entier, à la version épinglée, avec sa licence Apache-2.0), `LICENSE` et `manifest.json` (versions et empreintes).
+
+Le module se charge sans bundler, par une import map (en WordPress ≥ 6.5, `wp_register_script_module`) qui résout les deux identifiants nus vers la copie :
+
+```html
+<script type="importmap">{"imports":{
+  "@webisport/design/theme": ".../assets/vendor/webisport-design/theme/index.js",
+  "@material/material-color-utilities": ".../assets/vendor/webisport-design/material-color-utilities/index.js"}}</script>
+```
 
 ```sh
 npx webisport-design sync              # écrit la copie, à commiter
