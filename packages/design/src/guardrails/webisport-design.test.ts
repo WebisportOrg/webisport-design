@@ -12,6 +12,7 @@ import {
   readdirSync,
   readFileSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -113,8 +114,8 @@ const ENV = (racine: string) => ({
   WEBISPORT_DESIGN_BASE: '',
 })
 
-function lancer(racine: string, args: string[], entree?: string): Resultat {
-  const r = spawnSync(process.execPath, [BIN, ...args], {
+function lancer(racine: string, args: string[], entree?: string, bin = BIN): Resultat {
+  const r = spawnSync(process.execPath, [bin, ...args], {
     cwd: racine,
     encoding: 'utf8',
     input: entree,
@@ -538,14 +539,14 @@ describe('webisport-design sync, sur un Support PHP factice', () => {
   const VENDOR = 'assets/vendor/webisport-design'
   // `sync` copie le module de dérivation tel que le paquet le publie : `dist/`, construit au
   // `prepack` et non versionné, doit exister.
+  const PAQUET = join(import.meta.dirname, '../..')
   beforeAll(() => {
-    const paquet = join(import.meta.dirname, '../..')
     execFileSync(
       process.execPath,
       [
         createRequire(import.meta.url).resolve('typescript/bin/tsc'),
         '-p',
-        join(paquet, 'tsconfig.build.json'),
+        join(PAQUET, 'tsconfig.build.json'),
       ],
       { stdio: 'inherit' },
     )
@@ -595,10 +596,23 @@ describe('webisport-design sync, sur un Support PHP factice', () => {
     expect(existsSync(join(copie, 'theme/index.d.ts'))).toBe(false)
     const mcu = join(copie, 'material-color-utilities')
     expect(readFileSync(join(mcu, 'LICENSE'), 'utf8')).toContain('Apache License')
-    // En entier : les 41 modules du paquet, pas seulement ceux que la dérivation atteint.
-    const modules = readdirSync(mcu, { recursive: true, encoding: 'utf8' })
-    expect(modules.filter((f) => f.endsWith('.js'))).toHaveLength(41)
-    expect(modules.filter((f) => /\.(d\.ts|map)$/.test(f))).toEqual([])
+    // En entier : chaque module installé, octet pour octet, pas seulement ceux que la dérivation
+    // atteint ; ni ses types, ni ses cartes de sources.
+    const installe = dirname(
+      createRequire(join(PAQUET, 'package.json')).resolve('@material/material-color-utilities'),
+    )
+    const js = (dossier: string) =>
+      readdirSync(dossier, { recursive: true, encoding: 'utf8' })
+        .map((f) => f.split('\\').join('/'))
+        .filter((f) => f.endsWith('.js'))
+        .sort()
+    const modules = js(installe)
+    expect(modules).toContain('scheme/scheme_fidelity.js')
+    expect(js(mcu)).toEqual(modules)
+    for (const f of modules)
+      expect(readFileSync(join(mcu, f)).equals(readFileSync(join(installe, f))), f).toBe(true)
+    const copies = readdirSync(mcu, { recursive: true, encoding: 'utf8' })
+    expect(copies.filter((f) => /\.(d\.ts|map)$|package\.json$/.test(f))).toEqual([])
     // Comme l'import map du plugin : le spécificateur nu pointe sur la copie, rien d'autre n'est lu.
     const paquet = await rolldown({
       input: join(copie, 'theme/index.js'),
@@ -618,6 +632,73 @@ describe('webisport-design sync, sur un Support PHP factice', () => {
     expect(manifeste.dependencies).toEqual({ '@material/material-color-utilities': '0.3.0' })
     expect(manifeste.files).toHaveProperty('theme/derive-theme.js')
     expect(manifeste.files).toHaveProperty('material-color-utilities/hct/hct.js')
+  })
+
+  /** Une installation isolée du paquet, sans `dist/`, avec cette dépendance de dérivation. */
+  function paquetInstalle(versionMcu?: string): string {
+    const racine = mkdtempSync(join(tmpdir(), 'webisport-paquet-'))
+    supports.push(racine)
+    cpSync(PAQUET, racine, {
+      recursive: true,
+      filter: (f) => !/[/\\](node_modules|dist)$/.test(f),
+    })
+    const modules = join(racine, 'node_modules')
+    mkdirSync(join(modules, '@material'), { recursive: true })
+    symlinkSync(join(PAQUET, 'node_modules/@ast-grep'), join(modules, '@ast-grep'))
+    const mcu = join(modules, '@material/material-color-utilities')
+    if (versionMcu === undefined)
+      symlinkSync(join(PAQUET, 'node_modules/@material/material-color-utilities'), mcu)
+    else {
+      ecrire(
+        mcu,
+        'package.json',
+        JSON.stringify({
+          name: '@material/material-color-utilities',
+          version: versionMcu,
+          type: 'module',
+          exports: { '.': './index.js' },
+        }),
+      )
+      // `bin.ts` charge la dérivation : la fausse version réexporte la vraie.
+      ecrire(
+        mcu,
+        'index.js',
+        `export * from ${JSON.stringify(pathToFileURL(join(PAQUET, 'node_modules/@material/material-color-utilities/index.js')).href)}\n`,
+      )
+      ecrire(mcu, 'LICENSE', 'Apache License\n')
+      // Le paquet construit : seule la version de la dépendance est en cause.
+      cpSync(join(PAQUET, 'dist'), join(racine, 'dist'), { recursive: true })
+    }
+    return join(racine, 'src/cli/bin.ts')
+  }
+
+  it('refuse une dépendance d’une autre version que celle épinglée, sans toucher à la copie', () => {
+    const racine = plugin()
+    expect(lancer(racine, ['sync']).code).toBe(0)
+    const manifeste = readFileSync(join(racine, VENDOR, 'manifest.json'), 'utf8')
+    const bin = paquetInstalle('9.9.9')
+    for (const args of [['sync'], ['sync', '--verifier']]) {
+      const r = lancer(racine, args, undefined, bin)
+      expect(r.code, args.join(' ')).toBe(1)
+      expect(r.sortie).toContain(
+        '@material/material-color-utilities@9.9.9 est installé, @webisport/design@',
+      )
+      expect(r.sortie).toContain('épingle 0.3.0')
+    }
+    expect(readFileSync(join(racine, VENDOR, 'manifest.json'), 'utf8')).toBe(manifeste)
+  })
+
+  it('refuse un paquet non construit, sans toucher à la copie', () => {
+    const racine = plugin()
+    expect(lancer(racine, ['sync']).code).toBe(0)
+    const manifeste = readFileSync(join(racine, VENDOR, 'manifest.json'), 'utf8')
+    const bin = paquetInstalle()
+    for (const args of [['sync'], ['sync', '--verifier']]) {
+      const r = lancer(racine, args, undefined, bin)
+      expect(r.code, args.join(' ')).toBe(1)
+      expect(r.sortie).toContain('le paquet n’est pas construit (pnpm build)')
+    }
+    expect(readFileSync(join(racine, VENDOR, 'manifest.json'), 'utf8')).toBe(manifeste)
   })
 
   it('n’est pas jugé par design:check', () => {
