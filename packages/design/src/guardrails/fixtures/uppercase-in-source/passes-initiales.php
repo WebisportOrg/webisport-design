@@ -15,3 +15,7 @@ final class Ws_Avatar {
 function ws_club_initials( string $short_name ): string {
 	return mb_strtoupper( mb_substr( trim( $short_name ), 0, 1 ), 'UTF-8' );
 }
+
+function ws_title_case( string $label ): string {
+	return mb_convert_case( $label, MB_CASE_TITLE, 'UTF-8' );
+}

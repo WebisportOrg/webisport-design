@@ -149,7 +149,7 @@ personInitials('Nadia') // « Na » : un seul mot donne ses deux premières lett
 clubInitials('Racing Club de la Plaine') // « RC » : les articles et « de » ne comptent pas
 ```
 
-Les cas de la règle sont dans `initiales/vecteurs.json` (`person` et `club`, chacun `{ name, initials }`) : une autre implémentation, comme celle du plugin, s'y vérifie. Le portage PHP du plugin, qui calcule les initiales côté serveur, est la seule exception nommée de `uppercase-in-source` : il met la première lettre en capitale dans une fonction ou une méthode dont le nom dit « initial » (#54).
+Les cas de la règle sont dans `initiales/vecteurs.json` (`person` et `club`, chacun `{ name, initials }`) : une autre implémentation, comme celle du plugin, s'y vérifie. Le portage PHP du plugin, qui calcule les initiales côté serveur, est la seule exception nommée de `uppercase-in-source` : il met la première lettre en capitale dans la fonction ou la méthode qui la porte, nommée `initial`, `initials`, `…_initials` ou `…Initials` (#54).
 
 ## Les gabarits de l'Écusson : `@webisport/design/crest-templates`
 
