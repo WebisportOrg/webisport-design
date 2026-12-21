@@ -71,8 +71,17 @@ export function checkContexts(resolver: string, references: Map<string, Referenc
 
 // --- Les rôles d'un Thème résolu en jetons ---------------------------------------------------------
 
-/** Les fonds où le texte coloré tient l'AA : ses paires déclarées, dans chaque Gamme. */
-const COLORED_TEXT_BACKGROUNDS = ['background', 'surface']
+/**
+ * Les fonds où le texte coloré tient l'AA : ses paires déclarées, dans chaque Gamme. Les trois
+ * lavis portent le Lien d'un Avis (#55, règle de dérivation v3).
+ */
+const COLORED_TEXT_BACKGROUNDS = [
+  'background',
+  'surface',
+  'success-tint',
+  'warning-tint',
+  'error-tint',
+]
 
 interface RoleName {
   nom: string

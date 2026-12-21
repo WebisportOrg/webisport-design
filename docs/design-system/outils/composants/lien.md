@@ -71,7 +71,7 @@ Un Lien n'a pas d'état désactivé : une destination qui n'existe pas encore s'
 
 - **Rôle et nom** : `link` natif du `<a href>`, nommé par son texte ; deux Liens de même texte mènent au même endroit (RGAA 6.1). Un Lien dont le texte ne suffit pas hors contexte (un numéro dans une ligne) prend un nom complet par `aria-label` qui commence par son texte visible (« 06 00 00 00 41, appeler Nadia Ferrand »), WCAG 2.5.3.
 - **Distinction** : dans une phrase, `colored-text` ne tient pas 3:1 contre `text` (voir le tableau) : le soulignement est donc obligatoire, et il est le motif qui distingue le Lien sans la couleur (WCAG 1.4.1, RGAA 10.6). Le Lien isolé est souligné lui aussi, au repos : c'est un des Repères de clic des Outils (`click-cue`), pour que ce qui se clique se voie sans le deviner.
-- **Icônes** : décoratives (`aria-hidden="true"`) ; l'ouverture d'un nouvel onglet est dite dans le nom, pas par la seule icône.
+- **Icônes** : décoratives (`aria-hidden="true"`) ; l'ouverture d'un nouvel onglet est dite dans le nom, pas par la seule icône. Sur le web, ce nom est un seul texte masqué visuellement (« Demo du FC Exemple (nouvel onglet) »), et le texte visible est masqué aux technologies d'assistance (`aria-hidden="true"`) : un suffixe masqué « (nouvel onglet) » posé après le texte visible peut être lu avec une espace de trop (`composed-accessible-name`, Fondation [Accessibilité](../../socle/fondations/accessibilite.md)). Un Lien dans une phrase qui ouvre un nouvel onglet suit la même technique.
 - **Jamais un faux lien** : ni `<a href="#">` qui lance une action, ni `<span>` cliquable ; le premier est un Bouton, le second n'est atteint ni au clavier ni par le lecteur d'écran.
 - **Flutter** : `Semantics(link: true)` sur le Lien isolé ; le `Link` de `url_launcher` sur le web.
 
@@ -91,7 +91,7 @@ Un Lien n'a pas d'état désactivé : une destination qui n'existe pas encore s'
 | `focus-backing` | focus, sur le chrome | `chrome` | 3:1 | 8,13:1 | oui |
 <!-- jetons:fin -->
 
-Échec connu : `colored-text` ne se distingue pas de `text` à 3:1, sous le Thème Webisport comme sous les autres (les deux sont foncés). Le soulignement d'un Lien n'est donc jamais retiré, dans le texte comme isolé. Sous le Thème d'un Club, `colored-text` sur `surface` et `background`, et `on-chrome` sur `chrome`, sont des paires déclarées de la source, vérifiées sur chaque Thème de référence (`contrast-pairs`). Le passage au lecteur d'écran (VoiceOver ou TalkBack, NVDA) est exigé pour que la Fiche passe Prête.
+Échec connu : `colored-text` ne se distingue pas de `text` à 3:1, sous le Thème Webisport comme sous les autres (les deux sont foncés). Le soulignement d'un Lien n'est donc jamais retiré, dans le texte comme isolé. Sous le Thème d'un Club, `colored-text` sur `surface`, `background` et les trois lavis des Avis, et `on-chrome` sur `chrome`, sont des paires déclarées de la source, vérifiées sur chaque Thème de référence (`contrast-pairs`). Le passage au lecteur d'écran (VoiceOver ou TalkBack, NVDA) est exigé pour que la Fiche passe Prête.
 
 ## À faire / À éviter
 

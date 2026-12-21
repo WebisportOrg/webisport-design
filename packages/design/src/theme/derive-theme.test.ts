@@ -10,8 +10,11 @@ import { describe, expect, it } from 'vitest'
 import { contrast } from './contrast.ts'
 import { deriveTheme, type ResolvedTheme } from './index.ts'
 
-/** Les fonds clairs du Socle où le texte coloré doit tenir l'AA (`background` et `surface`). */
-const LIGHT_BACKGROUNDS = ['#eef1f4', '#fcfdfe']
+/**
+ * Les fonds clairs du Socle où le texte coloré doit tenir l'AA : `background`, `surface`, et les
+ * lavis `success-tint`, `warning-tint` et `error-tint`, où se pose le Lien d'un Avis (#55).
+ */
+const LIGHT_BACKGROUNDS = ['#eef1f4', '#fcfdfe', '#deebe6', '#ede6dd', '#f2e1ea']
 const FALLBACK_CHROME = '#1d2530'
 const INK_DARK = '#15191e'
 
@@ -164,7 +167,7 @@ describe('les Thèmes de référence (récit 26)', () => {
     })
 
     it('garde les deux couleurs saisies et porte la version de la règle (récit 24)', () => {
-      expect(theme).toMatchObject({ color1, color2, version: 2 })
+      expect(theme).toMatchObject({ color1, color2, version: 3 })
     })
 
     it('dérive le texte coloré du chrome, jamais de l’accent (récit 22)', () => {
@@ -174,6 +177,15 @@ describe('les Thèmes de référence (récit 26)', () => {
         contrast(theme.chrome, '#ffffff'),
       )
     })
+  })
+
+  it('le texte coloré tient l’AA sur le lavis d’erreur, où se pose le Lien d’un Avis (#55)', () => {
+    // Avant la version 3, #d6193e ne tenait que 4,11:1 sur error-tint (#f2e1ea).
+    const theme = deriveTheme('#d81b3f', '#f2c14e')
+    expect(contrast(theme.coloredText, '#f2e1ea')).toBeGreaterThanOrEqual(4.5)
+    expect(
+      contrast(deriveTheme('#0e7c3a', '#f4f4f4').coloredText, '#deebe6'),
+    ).toBeGreaterThanOrEqual(4.5)
   })
 
   it('un chrome qui ne tient pas l’AA sur le fond de l’écran est assombri, à sa teinte', () => {

@@ -91,7 +91,7 @@ L'Avis n'a pas d'état interactif : son action garde ceux du Bouton ou du Lien, 
 | `focus` | focus de l'action, erreur | `error-tint` | 3:1 | 14,06:1 | oui |
 <!-- jetons:fin -->
 
-Le ratio du Lien est calculé ici sous le Thème Webisport ; sous le Thème d'un Club, `colored-text` sur un lavis doit entrer dans les paires déclarées de la source (`contrast-pairs`) avant que l'Avis porte un Lien dans le tableau de bord. Le bord `line-strong` de l'Avis neutre est décoratif : l'icône et le titre le distinguent. Le Bouton secondaire de l'action garde les paires de sa Fiche.
+Le ratio du Lien est calculé ici sous le Thème Webisport ; sous le Thème d'un Club, `colored-text` sur `background` et sur chacun des trois lavis est une paire déclarée de la source, vérifiée sur chaque Thème de référence (`contrast-pairs`) : la règle de dérivation l'assombrit jusqu'à l'AA sur les lavis aussi, depuis sa version 3 (#55). Le Lien d'un Avis garde donc `colored-text` sous tout Thème, sans exception à `colored-text-role`. Le bord `line-strong` de l'Avis neutre est décoratif : l'icône et le titre le distinguent. Le Bouton secondaire de l'action garde les paires de sa Fiche.
 
 ## À faire / À éviter
 

@@ -104,6 +104,13 @@
     ],
     "partie": "socle"
   },
+  "composed-accessible-name": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
   "confirmation-question": {
     "niveau": "Reflex",
     "verificateurs": [
