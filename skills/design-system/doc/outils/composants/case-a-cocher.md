@@ -16,7 +16,7 @@ La Case à cocher dit oui ou non à une option qui prendra effet à l'envoi d'un
 - **Un réglage qui prend effet tout de suite**, sans bouton d'envoi, est un [Interrupteur](interrupteur.md).
 - **Un choix exclusif** (une option parmi plusieurs) est un [Choix unique](choix-unique.md), même entre deux options.
 - **Une partie des lignes cochée** (« Tout sélectionner » quand une partie des lignes l'est) prend l'état indéterminé.
-- **Un filtre** d'une Barre de filtres prend les [Puces de filtre](puces-de-filtre.md).
+- **Un filtre** d'une Barre de filtres prend les [Puces de filtre](puces-de-filtre.md), ou un [Choix multiple](choix-multiple.md), fait de Cases à cocher, au-delà du seul groupe de Puces de la Barre.
 
 ## Anatomie
 
@@ -53,7 +53,7 @@ La coche se distingue sans la couleur : cochée, la case est pleine et porte son
 
 - **Espace** coche et décoche (natif) ; un clic ou un toucher sur le libellé aussi.
 - **Indéterminée** : l'état se pose par la propriété DOM `indeterminate` (web) ou `tristate` (Flutter) ; il ne se retire pas seul. Activer « Tout sélectionner » indéterminé coche toutes les lignes.
-- **Effet** : la Case ne déclenche rien ; sa valeur part avec le formulaire. Une case de ligne de Table fait apparaître les actions des lignes cochées, sans déplacer le focus.
+- **Effet** : la Case ne déclenche rien ; sa valeur part avec le formulaire. Seule exception : dans le Choix multiple d'une Barre de filtres, chaque case filtre la liste tout de suite, comme le reste de la Barre (voir [Choix multiple](choix-multiple.md)). Une case de ligne de Table fait apparaître les actions des lignes cochées, sans déplacer le focus.
 - **Contrôlée ou non** : `checked` et `onChange`, ou `defaultChecked`.
 - **Toucher** : dans l'app, la ligne entière (case et libellé) est la cible, d'au moins 48 dp de haut.
 - **Mouvement** : la coche paraît sans animation ; au plus un fondu de `duration-fast`, coupé sous le mouvement réduit.

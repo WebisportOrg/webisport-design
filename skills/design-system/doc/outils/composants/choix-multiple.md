@@ -39,7 +39,7 @@ Le Choix multiple fait choisir plusieurs valeurs d'une même liste fermée, trop
 | **formulaire** | l'invite, en `text-muted` : aucune valeur choisie veut dire aucune | un champ de formulaire (les catégories d'un stage) ; la valeur s'enregistre avec le formulaire |
 | **compacte** | — | l'une ou l'autre, à `control-height-compact` (32 px) : la Barre de filtres, une ligne de Table |
 
-Dans l'app, le résumé ouvre une page plein écran plutôt qu'un panneau : son titre est le libellé, ses cases sont des lignes de `target-touch`, « Tout choisir » en tête, et un Bouton principal « Valider » la referme en gardant le choix ; le retour la referme sans le garder. C'est la forme de `CategorySelectionPage` aujourd'hui.
+Dans l'app, le résumé ouvre une page plein écran plutôt qu'un panneau : son titre est le libellé, ses cases sont des lignes de `target-touch`, « Tout choisir » en tête, et un Bouton principal « Garder ce choix » la referme en gardant les cases cochées ; le retour la referme sans le garder. C'est la forme de `CategorySelectionPage` aujourd'hui.
 
 ## États
 
@@ -164,6 +164,6 @@ Les cases consomment les jetons de la [Case à cocher](case-a-cocher.md), la rec
 
 | Plateforme | Nom | Où vit le code | Sur quoi il repose |
 |---|---|---|---|
-| Flutter | `WSChoicePicker` | le code partagé des Applications (`webisport/lib/core/widgets/`) ; `webisport_design` ne livre aucun widget (ADR 0011) | un champ qui ouvre une page de `WSCheckbox` en lignes, avec « Tout choisir » et un Bouton « Valider », à la place de `CategorySelectionPage` |
-| PHP | `.ws-choice-picker`, avec `--compact` | le plugin (`Webisport_Outils_Choice_Picker` et son rendu JS au même balisage), à la place de `choice-picker.js` et de `filter-multiselect.js` ; la Barre de filtres en tire les Filtres actifs | `<details>` et `<summary>` natifs, un `<fieldset>` de Cases à cocher (`name[]`), un champ caché pour la valeur jointe (ADR 0013) |
+| Flutter | `WSChoicePicker` | le code partagé des Applications (`webisport/lib/core/widgets/`) ; `webisport_design` ne livre aucun widget (ADR 0011) | un champ qui ouvre une page de `WSCheckbox` en lignes, avec « Tout choisir » et un Bouton « Garder ce choix », à la place de `CategorySelectionPage` |
+| PHP | `.ws-choice-picker`, avec `--compact` | le plugin (`Webisport_Outils_Choice_Picker` et son rendu JS au même balisage), à la place de `choice-picker.js` et de `filter-multiselect.js` ; la Barre de filtres en tire les Filtres actifs | `<details>` et `<summary>` natifs, un `<fieldset>` de Cases à cocher (`name[]`), un champ caché pour la valeur jointe (ADR 0013). Le rendu de plugin-webisport#160 couvre la variante filtre compacte ; la recherche, les familles, « Tout choisir », l'erreur et les options désactivées y entrent avec le premier écran qui en a besoin |
 | React | `ChoicePicker` | Webigestion (le paquet ne livre aucun Composant React, ADR 0011) | le même balisage natif, `<details>` et `<fieldset>` de `<input type="checkbox">` (ADR 0013) |
