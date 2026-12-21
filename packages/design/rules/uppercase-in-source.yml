@@ -14,11 +14,36 @@ rule:
 id: uppercase-in-source/php
 language: php
 severity: error
-message: 'uppercase-in-source : capitales tapées ou strtoupper() ; écrire en casse normale, les capitales viennent de text-transform, voir doc/socle/fondations/redaction.md'
+message: 'uppercase-in-source : capitales tapées, strtoupper() ou mb_convert_case() en capitales ; écrire en casse normale, les capitales viennent de text-transform, voir doc/socle/fondations/redaction.md'
+# Exception nommée (#54) : le portage PHP de la règle des deux lettres (Fiche Portrait, Fondation
+# Écusson), que le plugin calcule côté serveur sans pouvoir appeler `@webisport/design/initials`,
+# met la première lettre en capitale dans la fonction ou la méthode qui la porte, nommée
+# `initial`, `initials`, `…_initials` ou `…Initials` (pas `initialize`), et se vérifie sur
+# `initiales/vecteurs.json`, que `sync` copie dans le Support. Seule la fonction qui contient
+# l'appel compte : une closure qu'elle renferme n'en hérite pas.
 rule:
   any:
     - kind: function_call_expression
-      regex: '^(?:mb_)?strtoupper\s*\('
+      any:
+        - has: { field: function, regex: '(?i)^\\?(?:mb_)?strtoupper$' }
+        - all:
+            - has: { field: function, regex: '(?i)^\\?mb_convert_case$' }
+            - has:
+                field: arguments
+                has: { kind: argument, nthChild: 2, regex: '^\\?MB_CASE_UPPER(?:_SIMPLE)?$' }
+      not:
+        inside:
+          stopBy:
+            any:
+              - kind: method_declaration
+              - kind: function_definition
+              - kind: anonymous_function
+              - kind: arrow_function
+          any:
+            - kind: method_declaration
+              has: { field: name, regex: '^(?:\w*_)?[iI]nitials?$|^\w*[a-z]Initials?$' }
+            - kind: function_definition
+              has: { field: name, regex: '^(?:\w*_)?[iI]nitials?$|^\w*[a-z]Initials?$' }
     - kind: string_content
       regex: '^[^\p{Ll}]*\p{Lu}{2,}\s+[^\p{Ll}]*\p{Lu}{2,}[^\p{Ll}]*$'
       not:

@@ -570,6 +570,7 @@ describe('webisport-design sync, sur un Support PHP factice', () => {
       'polices/dm-sans.woff2',
       'polices/fjalla-one.woff2',
       'derivation/vecteurs.json',
+      'initiales/vecteurs.json',
       'email/valeurs.php',
       'manifest.json',
     ])

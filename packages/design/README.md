@@ -103,7 +103,7 @@ Le relecteur sans contexte (`relecteur.md` du skill) se lance après `design:che
 
 ## La commande `webisport-design sync`
 
-Un Support sans bundler (le plugin, déployé par FTP) reçoit une copie commitée du paquet dans `assets/vendor/webisport-design/` : `outils.css` et `publication.css` avec leurs polices et licences, `derivation/vecteurs.json` (le contrôle serveur du Thème), `email/valeurs.php` (la table des E-mails en tableau PHP), `theme/` (le module de dérivation, tel que le paquet le publie), `material-color-utilities/` (sa dépendance, en entier, à la version épinglée, avec sa licence Apache-2.0), `LICENSE` et `manifest.json` (versions et empreintes).
+Un Support sans bundler (le plugin, déployé par FTP) reçoit une copie commitée du paquet dans `assets/vendor/webisport-design/` : `outils.css` et `publication.css` avec leurs polices et licences, `derivation/vecteurs.json` (le contrôle serveur du Thème), `initiales/vecteurs.json` (les cas sur lesquels se vérifie le portage PHP des initiales), `email/valeurs.php` (la table des E-mails en tableau PHP), `theme/` (le module de dérivation, tel que le paquet le publie), `material-color-utilities/` (sa dépendance, en entier, à la version épinglée, avec sa licence Apache-2.0), `LICENSE` et `manifest.json` (versions et empreintes).
 
 Le module se charge sans bundler, par une import map (en WordPress ≥ 6.5, `wp_register_script_module`) qui résout les deux identifiants nus vers la copie :
 
@@ -149,7 +149,7 @@ personInitials('Nadia') // « Na » : un seul mot donne ses deux premières lett
 clubInitials('Racing Club de la Plaine') // « RC » : les articles et « de » ne comptent pas
 ```
 
-Les cas de la règle sont dans `initiales/vecteurs.json` (`person` et `club`, chacun `{ name, initials }`) : une autre implémentation, comme celle du plugin, s'y vérifie.
+Les cas de la règle sont dans `initiales/vecteurs.json` (`person` et `club`, chacun `{ name, initials }`) : une autre implémentation, comme celle du plugin, s'y vérifie. Le portage PHP du plugin, qui calcule les initiales côté serveur, est la seule exception nommée de `uppercase-in-source` : il met la première lettre en capitale dans la fonction ou la méthode qui la porte, nommée `initial`, `initials`, `…_initials` ou `…Initials` (#54).
 
 ## Les gabarits de l'Écusson : `@webisport/design/crest-templates`
 

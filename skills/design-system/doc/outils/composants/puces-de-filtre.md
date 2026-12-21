@@ -13,9 +13,9 @@ resume: Un groupe de boutons bascule qui restreint une liste à une ou plusieurs
 
 Les Puces de filtre restreignent une liste par les valeurs d'un seul filtre, toutes visibles d'un coup : les licences payées ou en cours, les secteurs des partenaires, les statuts des inscriptions. On les bascule souvent, d'un doigt ou d'un clic. Elles remplacent `LeagueFilter`, `MyLicencesFilterChips`, `PurchaseFilterChips`, `InscriptionStatusFiltersRow`, `PartnerSectorChipBar`, `WikiCategoryFilterBar`, `MuseumChoiceChips` dans l'app, et `pr-chip` dans le tableau de bord.
 
-- Peu de valeurs, au plus six (arbitrage de Victor, #24 ; six Puces tiennent sur une ligne de téléphone et restent courtes au clavier, où chaque Puce est un arrêt de tabulation) ; au-delà, une [Liste de choix](liste-de-choix.md).
+- Peu de valeurs, au plus six (arbitrage de Victor, #24 ; six Puces tiennent sur une ligne de téléphone et restent courtes au clavier, où chaque Puce est un arrêt de tabulation) ; au-delà, une [Liste de choix](liste-de-choix.md) pour une valeur, un [Choix multiple](choix-multiple.md) pour plusieurs.
 - Elles filtrent ce qui est affiché. Un choix qui s'enregistre dans un formulaire (une réponse dans la contribution au Musée) est un [Choix unique](choix-unique.md) ou une [Case à cocher](case-a-cocher.md), pas une Puce : `MuseumChoiceChips` y passe à sa migration (arbitrage de Victor, #24 ; il figure dans « Remplace », mais c'est une réponse de formulaire).
-- Dans le web, elles vivent dans la [Barre de filtres](barre-de-filtres.md) ; dans l'app, au-dessus de la liste qu'elles filtrent.
+- Dans le web, elles vivent dans la [Barre de filtres](barre-de-filtres.md), un seul groupe par Barre : les autres filtres à plusieurs valeurs y prennent un Choix multiple ; dans l'app, au-dessus de la liste qu'elles filtrent.
 - Une Puce ne dit pas un état (c'est un [Statut](statut.md)) et ne classe pas (c'est une [Étiquette](etiquette.md)) : elle se presse.
 - Les chiffres clés qui filtrent une liste sont une [Bande de chiffres](bande-de-chiffres.md), pas des Puces portant un compte.
 
@@ -32,7 +32,7 @@ Les Puces de filtre restreignent une liste par les valeurs d'un seul filtre, tou
 
 - **Choix unique** : une seule valeur à la fois. La première Puce est « Tous » ou « Toutes », choisie par défaut ; choisir une valeur retire la précédente ; presser la Puce choisie la laisse choisie (c'est le cas des six groupes de l'app aujourd'hui).
 - **Choix multiple** : plusieurs valeurs à la fois, sans Puce « Tous » : aucune Puce choisie veut dire toutes les valeurs. Presser une Puce choisie la retire.
-- **Retirable** : une valeur déjà choisie ailleurs (les Filtres actifs de la Barre de filtres) ou saisie (les codes postaux de `pr-chip`), qu'on retire par son bouton `close`. Elle n'est pas un bouton bascule : elle a un fond `surface` et un filet `field-border`, et seul son bouton de retrait est interactif.
+- **Retirable** : une valeur déjà choisie ailleurs (les Filtres actifs de la Barre de filtres, choisis dans un Choix multiple) ou saisie (les codes postaux de `pr-chip`), qu'on retire par son bouton `close`. Elle n'est pas un bouton bascule : elle a un fond `surface` et un filet `field-border`, et seul son bouton de retrait est interactif.
 
 Dans l'app, un groupe plus large que l'écran défile à l'horizontale sur une ligne, la dernière Puce coupée au bord pour dire qu'il y en a d'autres, comme aujourd'hui. Sur le web, les Puces passent à la ligne.
 
@@ -105,7 +105,7 @@ Le texte d'une Puce désactivée est exempt de contraste (WCAG 1.4.3) ; il tient
 - **À éviter** · Floor · relecture `meaning-by-color-alone` : une Puce choisie qui ne se distingue que par sa couleur, sans coche ni `aria-pressed`.
 - **À faire** · Floor · test `touch-target-too-small` : une Puce de l'app de 48 × 48 dp au moins, par son dessin ou sa zone de toucher.
 - **À éviter** · Reflex · relecture : colorer une Puce choisie à l'accent du Thème ou à la couleur d'un secteur ; elle prend l'aplat de `chrome`.
-- **À faire** · Reflex · relecture : passer à une Liste de choix au-delà de six valeurs.
+- **À faire** · Reflex · relecture : passer à une Liste de choix ou à un Choix multiple au-delà de six valeurs.
 - **À éviter** · Floor · relecture `card-kit` : des Puces faites d'une icône au-dessus d'un libellé, rangées comme des cartes égales.
 
 ## Jetons consommés

@@ -4,6 +4,8 @@
 //   - `outils.css` et `publication.css`, avec leurs polices woff2 et leurs licences OFL ;
 //   - `derivation/vecteurs.json`, d'où le contrôle serveur du Thème lit les paires et les versions
 //     connues de la règle ;
+//   - `initiales/vecteurs.json`, les cas de la règle des deux lettres, sur lesquels le portage PHP
+//     des initiales se vérifie (#54) ;
 //   - `email/valeurs.php`, la table des valeurs des E-mails transformée en tableau PHP ;
 //   - `theme/`, le module de dérivation tel que le paquet le publie (`dist/theme/*.js`), que le
 //     formulaire « Couleurs et Écusson » du tableau de bord charge sans bundler, par une import map
@@ -35,7 +37,13 @@ const MANIFEST = 'manifest.json'
 const PACKAGE = '@webisport/design'
 
 /** Les fichiers copiés tels quels, par chemin dans le paquet. */
-const COPIED = ['outils.css', 'publication.css', 'derivation/vecteurs.json', 'LICENSE']
+const COPIED = [
+  'outils.css',
+  'publication.css',
+  'derivation/vecteurs.json',
+  'initiales/vecteurs.json',
+  'LICENSE',
+]
 
 /** La dépendance du module de dérivation, copiée en entier à côté de lui. */
 const MCU = '@material/material-color-utilities'

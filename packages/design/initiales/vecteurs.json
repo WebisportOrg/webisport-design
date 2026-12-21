@@ -1,5 +1,5 @@
 {
-  "$comment": "Écrit à la main : les cas de la règle des deux lettres (#24, #31). Chaque exemple des Fiches Portrait et Écusson y figure (test de la doc) ; le TypeScript et le Dart s'y vérifient, le PHP du plugin s'y vérifiera.",
+  "$comment": "Écrit à la main : les cas de la règle des deux lettres (#24, #31). Chaque exemple des Fiches Portrait et Écusson y figure (test de la doc) ; le TypeScript et le Dart s'y vérifient, et le portage PHP du plugin, qui le reçoit par webisport-design sync (#54).",
   "person": [
     { "name": "Nadia Ferrand", "initials": "NF" },
     { "name": "Gilles Aubry", "initials": "GA" },
