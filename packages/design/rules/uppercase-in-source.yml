@@ -14,11 +14,25 @@ rule:
 id: uppercase-in-source/php
 language: php
 severity: error
-message: 'uppercase-in-source : capitales tapées ou strtoupper() ; écrire en casse normale, les capitales viennent de text-transform, voir doc/socle/fondations/redaction.md'
+message: 'uppercase-in-source : capitales tapées, strtoupper() ou mb_convert_case() en capitales ; écrire en casse normale, les capitales viennent de text-transform, voir doc/socle/fondations/redaction.md'
+# Exception nommée (#54) : le portage PHP de la règle des deux lettres (Fiche Portrait, Fondation
+# Écusson), que le plugin calcule côté serveur sans pouvoir appeler `@webisport/design/initials`,
+# met la première lettre en capitale dans une fonction ou une méthode dont le nom dit « initial »,
+# et se vérifie sur `initiales/vecteurs.json`, que `sync` copie dans le Support.
 rule:
   any:
     - kind: function_call_expression
-      regex: '^(?:mb_)?strtoupper\s*\('
+      any:
+        - regex: '^(?:mb_)?strtoupper\s*\('
+        - regex: '^mb_convert_case\s*\([\s\S]*\bMB_CASE_UPPER(?:_SIMPLE)?\b'
+      not:
+        inside:
+          stopBy: end
+          any:
+            - kind: method_declaration
+              has: { field: name, regex: '(?i)initial' }
+            - kind: function_definition
+              has: { field: name, regex: '(?i)initial' }
     - kind: string_content
       regex: '^[^\p{Ll}]*\p{Lu}{2,}\s+[^\p{Ll}]*\p{Lu}{2,}[^\p{Ll}]*$'
       not:

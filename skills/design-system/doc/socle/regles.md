@@ -98,7 +98,7 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 | `middle-dot` | Floor | lint | Aucun point médian, ni en écriture inclusive abrégée ni en séparateur : une tournure neutre le remplace. | ADR 0009 ; hallmark 63 |
 | `empty-words` | Floor | lint | Aucune expression de la liste fermée des mots creux, tenue dans [Rédaction](fondations/redaction.md). | ADR 0009 ; hallmark 19 |
 | `emoji-in-text` | Floor | lint | Aucun émoji dans un texte, notification push comprise. | ADR 0009 ; récit 59 |
-| `uppercase-in-source` | Floor | lint | Le texte s'écrit en casse normale dans la source ; les capitales de la Signature 1 viennent du style (`text-transform`), jamais de `toUpperCase()` ni de capitales tapées. | ADR 0009 ; récit 59 |
+| `uppercase-in-source` | Floor | lint | Le texte s'écrit en casse normale dans la source ; les capitales de la Signature 1 viennent du style (`text-transform`), jamais de `toUpperCase()`, `strtoupper()`, `mb_convert_case()` en capitales ni de capitales tapées. Seule exception, nommée : le portage PHP de la règle des deux lettres (Fiche Portrait), dans une fonction ou une méthode dont le nom dit « initial », vérifié sur `initiales/vecteurs.json`. | ADR 0009 ; récit 59 ; #54 |
 
 ### E-mails du club
 
