@@ -27,7 +27,7 @@ Le Thème résolu est un objet JSON, enregistré tel quel à côté des deux cou
 | `color1`, `color2` | Les deux couleurs saisies, en `#rrggbb` minuscule. Elles ne décident d'aucun rôle. |
 | `chrome`, `onChrome` | Le chrome en aplat exact (la couleur la plus foncée, ou le neutre foncé du Socle) et son encre. |
 | `accent`, `onAccent` | L'accent en aplat exact (l'autre couleur ; au repli du chrome, celle des deux qui contraste le plus avec le neutre foncé, depuis la version 2 de la règle) et son encre. |
-| `coloredText` | Le texte coloré, dérivé du chrome et tenu à 4,5:1 sur les fonds clairs du Socle. |
+| `coloredText` | Le texte coloré, dérivé du chrome et tenu à 4,5:1 sur les fonds clairs du Socle : `background`, `surface` et, depuis la version 3 de la règle, les lavis `success-tint`, `warning-tint` et `error-tint` des Avis. |
 | `chromeIsFallback` | Le chrome a pris le neutre foncé du Socle : aucune couleur ne tient le blanc à 4,5:1. |
 | `accentNearWhite` | L'accent est quasi blanc : le filet des E-mails passe au chrome seul. |
 | `warnings` | Les avertissements de la saisie, qui ne bloquent jamais : `code` (`near-gray-or-white`, `low-contrast-between`, `near-error-hue`), `colors` (les couleurs saisies en cause) et `message` (en français, pour le formulaire). |

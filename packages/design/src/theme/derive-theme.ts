@@ -12,8 +12,9 @@
 // 3. Chrome et accent restent exacts en aplat ; leur encre est celle des deux encres du Socle qui
 //    contraste le plus, ou le noir ou le blanc purs si aucune n'atteint 4,5:1.
 // 4. Le texte coloré dérive du chrome, jamais de l'accent : le chrome tel quel s'il tient 4,5:1 sur
-//    chaque fond clair, sinon le ton HCT du chrome descendu par demi-ton, à teinte et chroma HCT
-//    constants, jusqu'au premier hex émis qui tient 4,5:1 sur chaque fond clair. Ce n'est pas le
+//    chaque fond clair (`background`, `surface` et les trois lavis des Avis), sinon le ton HCT du
+//    chrome descendu par demi-ton, à teinte et chroma HCT constants, jusqu'au premier hex émis qui
+//    tient 4,5:1 sur chaque fond clair. Ce n'est pas le
 //    `primary` de `SchemeFidelity` (ton 40 fixe), que le récit 22 nomme : le conseil du ticket #18
 //    l'a écarté à l'unanimité (`constat.2`), parce qu'il assombrit un chrome déjà lisible ; l'écart
 //    est soumis à Victor (#21, `docs/design-system/socle/README.md`).
@@ -31,16 +32,21 @@
 //    changements ne touchent que les avertissements, pas les rôles, et sont comptés dans la 2.
 // 2. Au repli du chrome, l'accent est la couleur qui contraste le plus avec le chrome de repli, et
 //    non plus la plus foncée des deux (#21) ; avec les deux changements du ticket #18.
+// 3. Les fonds clairs du texte coloré comptent aussi les lavis `success-tint`, `warning-tint` et
+//    `error-tint`, où se pose le Lien d'un Avis (#55) : un chrome proche de l'AA s'assombrit un peu
+//    plus, et un Lien sur un lavis prend `colored-text` sans exception à `colored-text-role`.
 import { argbFromHex, Hct, hexFromArgb } from '@material/material-color-utilities'
 import { contrast, isHex, luminance } from './contrast.ts'
 
 /** La version de la règle, portée par chaque Thème résolu (récit 24). */
-export const RULE_VERSION = 2
+export const RULE_VERSION = 3
 /**
- * Les versions dont le contrôle serveur accepte un Thème résolu (ADR 0006). Un Thème de la
- * version 1 tient encore ses paires déclarées : il est accepté, et recalculé par `deriver`.
+ * Les versions dont le contrôle serveur accepte un Thème résolu (ADR 0006), s'il tient aussi
+ * chaque paire déclarée. Un Thème des versions 1 ou 2 tient les paires de `background` et
+ * `surface`, pas forcément celles des lavis (#55) : il est recalculé par `deriver`, et le contrôle
+ * refuse celui qui ne les tient pas.
  */
-export const KNOWN_RULE_VERSIONS: readonly number[] = [1, 2]
+export const KNOWN_RULE_VERSIONS: readonly number[] = [1, 2, 3]
 
 /** Le niveau visé pour chaque paire déclarée : l'AA, pour un texte courant (WCAG 1.4.3). */
 export const AA = 4.5
@@ -67,7 +73,7 @@ export interface Socle {
   fallbackChrome: string
   /** La couleur d'erreur du Socle, dont un Club doit s'écarter (ADR 0002). */
   error: string
-  /** Les fonds clairs où le texte coloré doit tenir l'AA. */
+  /** Les fonds clairs où le texte coloré doit tenir l'AA : `background`, `surface` et les lavis. */
   coloredTextBackgrounds: readonly string[]
 }
 
@@ -97,7 +103,7 @@ export interface ResolvedTheme {
   onChrome: string
   accent: string
   onAccent: string
-  /** Le texte coloré, dérivé du chrome et tenu à l'AA sur les fonds clairs. */
+  /** Le texte coloré, dérivé du chrome et tenu à l'AA sur les fonds clairs et les lavis des Avis. */
   coloredText: string
   /** Le chrome a pris le neutre foncé du Socle. */
   chromeIsFallback: boolean

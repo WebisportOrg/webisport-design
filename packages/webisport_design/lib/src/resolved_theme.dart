@@ -21,7 +21,7 @@ class WsResolvedTheme {
 
   /// L'identité Webisport, passée par la même règle (récit 27).
   static const WsResolvedTheme webisport = WsResolvedTheme(
-    version: 2,
+    version: 3,
     chrome: WsWebisportTheme.chrome,
     onChrome: WsWebisportTheme.onChrome,
     accent: WsWebisportTheme.accent,
@@ -77,7 +77,7 @@ class WsResolvedTheme {
   /// L'encre sur l'accent.
   final Color onAccent;
 
-  /// Le texte coloré, dérivé du chrome et tenu à l'AA sur les fonds clairs.
+  /// Le texte coloré, dérivé du chrome et tenu à l'AA sur les fonds clairs et les lavis des Avis.
   final Color coloredText;
 
   /// Le chrome a pris le neutre foncé du Socle.

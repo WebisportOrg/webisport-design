@@ -1,5 +1,5 @@
 {
-  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Rouge proche de l’erreur », fictif. Un chrome rouge à la teinte de l’erreur, qui ne tient pas l’AA sur le fond de l’écran : avertissement, et texte coloré assombri. Couleurs saisies #d81b3f et #f2c14e, règle de dérivation v2 ; avertissements : near-error-hue.",
+  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Rouge proche de l’erreur », fictif. Un chrome rouge à la teinte de l’erreur, qui ne tient pas l’AA sur le fond de l’écran : avertissement, et texte coloré assombri. Couleurs saisies #d81b3f et #f2c14e, règle de dérivation v3 ; avertissements : near-error-hue.",
   "chrome": {
     "$type": "color",
     "$value": {
@@ -82,9 +82,9 @@
     "$type": "color",
     "$value": {
       "colorSpace": "srgb",
-      "components": [0.8392, 0.098, 0.2431],
+      "components": [0.8039, 0.051, 0.2196],
       "alpha": 1,
-      "hex": "#d6193e"
+      "hex": "#cd0d38"
     },
     "$description": "Le texte coloré, dérivé du chrome et assombri jusqu’à l’AA (ADR 0004, 0005).",
     "$extensions": {
@@ -98,6 +98,18 @@
           },
           {
             "on": "surface",
+            "min": 4.5
+          },
+          {
+            "on": "success-tint",
+            "min": 4.5
+          },
+          {
+            "on": "warning-tint",
+            "min": 4.5
+          },
+          {
+            "on": "error-tint",
             "min": 4.5
           }
         ]

@@ -14,6 +14,8 @@ Le **Thème de Club** n'est pas une valeur du Socle : un Club fixe deux couleurs
 
 Deux points de la règle de dérivation, où le conseil s'est divisé, ont été tranchés par Victor (#21) : une couleur est quasi blanche à partir d'un ton HCT de 90, sans borne de chroma (Gemini Neon en ajoutait une sous 20) ; et quand le chrome passe au repli, l'accent est celle des deux couleurs qui contraste le plus avec le chrome de repli, où il se pose en aplat, et non plus la plus foncée (proposition d'Opus). Ce second point change les rôles : la règle passe en version 2.
 
+Le texte coloré tient 4,5:1 sur chaque fond clair où il se pose : `background` et `surface`, et depuis la version 3 de la règle les trois lavis `success-tint`, `warning-tint` et `error-tint`, où se pose le Lien d'un Avis des Outils (#55). Sous un chrome proche de l'erreur, il tombait à 4,11:1 sur le lavis d'erreur ; il s'assombrit désormais un peu plus, à sa teinte, plutôt que de faire d'un Lien sur un lavis une exception à `colored-text-role`.
+
 Elle ne fixe pas : l'ombre dure ([Signatures](signatures.md)), le voile des dialogues ([Élévation](elevation.md)), ni les rôles de chaque Gamme, qui vivent dans `tokens/outils.tokens.json` et `tokens/publication.tokens.json`. Il n'y a pas de thème sombre en v1 (ADR 0005).
 
 Les valeurs de l'identité sont celles de l'ADR 0002. Les autres ont été relevées dans les prototypes (`proto/direction-outils` au commit `2f78a3e`, noté O, et `proto/direction-publication` au commit `eef04fe`, noté P), puis tranchées par le conseil d'agents du ticket #18 (Opus 5.5, GPT 6.1 Sol, Gemini Neon) ; la colonne Provenance donne leur origine. Le désactivé, où le conseil s'est divisé, a été tranché par Victor (#21) : aucune valeur de cette Fiche ne reste « à arbitrer ».

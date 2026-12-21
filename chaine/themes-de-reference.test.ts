@@ -91,8 +91,8 @@ describe('pnpm design:tokens : les vecteurs pour le contrôle serveur du plugin'
     const root = trial()
     await designTokens(root)
     const vectors = readJson(root, VECTORS)
-    expect(vectors.ruleVersion).toBe(2)
-    expect(vectors.knownVersions).toEqual([1, 2])
+    expect(vectors.ruleVersion).toBe(3)
+    expect(vectors.knownVersions).toEqual([1, 2, 3])
     expect(vectors.pairs).toContainEqual({
       foreground: 'onChrome',
       background: 'chrome',
@@ -103,12 +103,18 @@ describe('pnpm design:tokens : les vecteurs pour le contrôle serveur du plugin'
       background: '#eef1f4',
       min: 4.5,
     })
+    // Le lavis d'erreur, où se pose le Lien d'un Avis (#55).
+    expect(vectors.pairs).toContainEqual({
+      foreground: 'coloredText',
+      background: '#f2e1ea',
+      min: 4.5,
+    })
     const ids = vectors.themes.map((t: { id: string }) => t.id)
     expect(ids).toEqual(Object.keys(readJson(root, 'tokens/themes-de-reference.json').themes))
     expect(vectors.themes[0]).toMatchObject({
       id: 'webisport',
       input: { color1: '#004aad', color2: '#da1212' },
-      theme: { version: 2, chrome: '#004aad', onChrome: '#ffffff', chromeIsFallback: false },
+      theme: { version: 3, chrome: '#004aad', onChrome: '#ffffff', chromeIsFallback: false },
     })
   })
 

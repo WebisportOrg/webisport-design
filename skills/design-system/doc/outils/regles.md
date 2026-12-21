@@ -10,7 +10,7 @@ Ces règles bloquent, et aucune Levée ne les autorise.
 |---|---|---|---|---|
 | `meets-guideline` | Floor | test | Les tests de widgets d'une app passent `meetsGuideline` : taille des cibles (`androidTapTargetGuideline`, `iOSTapTargetGuideline`), cibles nommées (`labeledTapTargetGuideline`) et contraste du texte (`textContrastGuideline`). | ADR 0009 ; récit 84 |
 | `axe-core` | Floor | test | Une page web des Outils (tableau de bord, Webigestion) passe axe-core sans violation. | ADR 0009 ; récit 97 |
-| `colored-text-role` | Floor | relecture | Un lien, un onglet actif, un filet ou un texte coloré sur fond clair prend `colored-text`, dérivé du chrome, jamais l'accent ni une teinte de l'accent. | ADR 0005 |
+| `colored-text-role` | Floor | relecture | Un lien, un onglet actif, un filet ou un texte coloré sur fond clair, lavis d'un Avis compris, prend `colored-text`, dérivé du chrome, jamais l'accent ni une teinte de l'accent. | ADR 0005 ; #55 |
 
 ## Reflex
 

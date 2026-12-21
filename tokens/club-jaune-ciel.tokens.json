@@ -1,5 +1,5 @@
 {
-  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Jaune et ciel », fictif. Aucune des deux ne tient le blanc à 4,5:1 : le chrome passe au neutre foncé du Socle. Couleurs saisies #f7dc4a et #63bee4, règle de dérivation v2, chrome de repli ; avertissements : low-contrast-between.",
+  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Jaune et ciel », fictif. Aucune des deux ne tient le blanc à 4,5:1 : le chrome passe au neutre foncé du Socle. Couleurs saisies #f7dc4a et #63bee4, règle de dérivation v3, chrome de repli ; avertissements : low-contrast-between.",
   "chrome": {
     "$type": "color",
     "$value": {
@@ -98,6 +98,18 @@
           },
           {
             "on": "surface",
+            "min": 4.5
+          },
+          {
+            "on": "success-tint",
+            "min": 4.5
+          },
+          {
+            "on": "warning-tint",
+            "min": 4.5
+          },
+          {
+            "on": "error-tint",
             "min": 4.5
           }
         ]
