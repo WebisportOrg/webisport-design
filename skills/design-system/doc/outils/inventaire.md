@@ -34,6 +34,7 @@ La liste des Composants et des Modèles de la Gamme Outils, et leur priorité, �
 | 4 | Composant | Table | `Table` | php, react | P1 | dérivé | `render_table`, `render_sortable_table`, les 17 `renderTable`, les tables propres à un écran. Chiffres en Fjalla One `tnum`. |
 | 4 | Composant | Barre de filtres | `FilterBar` | php, react | P1 | — | `Webisport_Filter_Bar`, `table-toolbar.js`, `filter-multiselect.js`. Elle embarque le Champ de recherche, des Listes de choix et des Puces de filtre. |
 | 4 | Composant | Puces de filtre | `FilterChips` | flutter, php, react | P1 | chrome | `LeagueFilter`, `MyLicencesFilterChips`, `PurchaseFilterChips`, `InscriptionStatusFiltersRow`, `PartnerSectorChipBar`, `WikiCategoryFilterBar`, `MuseumChoiceChips`, `pr-chip`. |
+| 4 | Composant | Choix multiple | `ChoicePicker` | flutter, php, react | P1 | dérivé | `choice-picker.js`, `filter-multiselect.js` au-delà de six valeurs ou à côté d'un groupe de Puces de filtre, `CategorySelectionPage` de l'app. Passé de P2 à P1 : les Inscriptions du tableau de bord filtrent sur plusieurs valeurs de cinq filtres (plugin-webisport#160, amendement de l'ADR 0012, #53). Un résumé qui ouvre des Cases à cocher ; les personnes parmi des centaines (`group-member-picker.js`, `training-callup-picker.js`) n'en sont pas. |
 | 4 | Composant | Pagination | `Pagination` | php, react | P1 | — | `render_pagination`, `WSDashboard.renderPagination` et ses cinq copies locales. |
 | 4 | Composant | Liste de définitions | `DefinitionList` | flutter, php, react | P1 | — | `render_spec_panel`, `render_info_grid`, « Info List ». |
 | 4 | Composant | Carte | `Card` | flutter, php, react | P1 | — | `WSCard`, les `Card` bruts, `render_card`, `render_card_with_actions`. Un conteneur seul ; les cartes métier se bâtissent dessus. |
@@ -70,7 +71,6 @@ La liste des Composants et des Modèles de la Gamme Outils, et leur priorité, �
 |---|---|---|---|---|---|---|
 | Composant | Feuille du bas | `BottomSheet` | flutter | P2 | — | Les feuilles du bas de l'app (`ReportSheet`…), séparées du Panneau par l'ADR 0014. |
 | Composant | Infobulle | `Tooltip` | php, react | P2 | — | Les `title`. |
-| Composant | Choix multiple | `ChoicePicker` | flutter, php, react | P2 | dérivé | `choice-picker.js`, `group-member-picker.js`, `training-callup-picker.js`. |
 | Modèle | Accueil à bande de chiffres | — | — | P2 | chrome | L'accueil du tableau de bord. |
 
 ## P3

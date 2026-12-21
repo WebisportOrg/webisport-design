@@ -14,7 +14,7 @@ resume: Fait choisir une seule valeur dans une liste fermée, repliée dans un c
 La Liste de choix fait choisir une valeur dans une liste fermée : un sport, un Équipier, une origine, un pays, un groupe. Elle part du `<select>` natif (ADR 0013), qui tient seul le clavier, la recherche par lettre et le lecteur d'écran. Elle remplace `CountriesDropdown`, `GroupsDropdown`, `GroupDropdown` et les `<select>` bruts.
 
 - **Deux à cinq options qu'on gagne à voir toutes** (Oui ou Non, un mode de paiement) prennent le [Choix unique](choix-unique.md) : une Liste de choix les cache derrière un clic.
-- **Plusieurs valeurs** : des [Cases à cocher](case-a-cocher.md) pour quelques options, des [Puces de filtre](puces-de-filtre.md) dans une Barre de filtres, le Choix multiple (P2) au-delà. La Liste de choix n'a jamais de `multiple`.
+- **Plusieurs valeurs** : des [Cases à cocher](case-a-cocher.md) pour quelques options, des [Puces de filtre](puces-de-filtre.md) dans une Barre de filtres, le [Choix multiple](choix-multiple.md) au-delà. La Liste de choix n'a jamais de `multiple`.
 - **Une action** (« Changer l'Étape », « Lancer un Agent ») n'est pas un choix : elle va dans un [Menu](menu.md), derrière un Bouton.
 - **Une date connue au mois** prend la variante mois du [Champ](champ.md), faite de deux Listes de choix.
 

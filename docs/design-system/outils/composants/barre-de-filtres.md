@@ -4,7 +4,7 @@ statut: Spécifiée
 identifiant: [FilterBar]
 plateformes: [php, react]
 theme: []
-resume: La rangée de contrôles posée au-dessus d'une Table, qui la restreint par une recherche, des Listes de choix et des Puces de filtre.
+resume: La rangée de contrôles posée au-dessus d'une Table, qui la restreint par une recherche, des Listes de choix, des Choix multiples et des Puces de filtre.
 ---
 
 # Barre de filtres
@@ -13,7 +13,7 @@ resume: La rangée de contrôles posée au-dessus d'une Table, qui la restreint 
 
 La Barre de filtres restreint les lignes d'une [Table](table.md) : chercher un Club par son nom, ne garder que ceux d'un Référent ou d'un sport. Elle se pose entre la [Bande de chiffres](bande-de-chiffres.md) et la Table, dans le Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md). Elle remplace `Webisport_Filter_Bar`, `table-toolbar.js` et `filter-multiselect.js` du tableau de bord.
 
-- Elle n'embarque que trois Composants : le [Champ](champ.md) de type recherche, des [Listes de choix](liste-de-choix.md) et un groupe de [Puces de filtre](puces-de-filtre.md). Une plage de dates prend deux Champs date (« Du », « Au »).
+- Elle n'embarque que quatre Composants de filtre : le [Champ](champ.md) de type recherche, des [Listes de choix](liste-de-choix.md), des [Choix multiples](choix-multiple.md) et un groupe de [Puces de filtre](puces-de-filtre.md). Une plage de dates prend deux Champs date (« Du », « Au »).
 - Une Boîte de chiffres qui filtre (une étape du suivi des Clubs) reste dans la Bande de chiffres, au-dessus : la Barre ne la recopie pas.
 - Une recherche seule au-dessus d'une liste courte, sans autre filtre, est un Champ de type recherche, pas une Barre de filtres.
 - Ce qui n'est pas un filtre sort de la Barre : l'export et la création sont des [Boutons](bouton.md) de l'[En-tête de page](en-tete-de-page.md) ; le nombre de lignes par page va à la [Pagination](pagination.md), qui le garde parce qu'il change ce qu'elle compte ; la bascule entre table et cartes de `view_toggle()` disparaît, puisque la Table passe elle-même en liste.
@@ -23,21 +23,21 @@ La Barre de filtres restreint les lignes d'une [Table](table.md) : chercher un C
 
 1. **Conteneur** : sans fond ni cadre, posé sur le `background` du contenu, au-dessus de la Table, séparé d'elle par `space-12`. Le prototype de Webigestion le pose ainsi, et le tableau de bord quitte sa carte « Filtrer la liste ».
 2. **Recherche** : un Champ de type recherche, en premier, le plus large (au moins le double d'une Liste de choix).
-3. **Filtres** : des Listes de choix, chacune avec son libellé visible au-dessus (« Référent », « Sport ») et une première option « Tous » ou « Toutes ».
-4. **Puces** : au plus un groupe de Puces de filtre, avec son libellé visible, pour un filtre de peu de valeurs qu'on bascule souvent.
+3. **Filtres** : des Listes de choix pour un filtre à une valeur, des Choix multiples compacts pour un filtre à plusieurs valeurs, chacun avec son libellé visible au-dessus (« Référent », « Catégorie ») et sa valeur par défaut « Tous » ou « Toutes ».
+4. **Puces** : au plus un groupe de Puces de filtre bascule, avec son libellé visible, pour le filtre de peu de valeurs qu'on bascule le plus souvent. Les autres filtres à plusieurs valeurs prennent un Choix multiple, même s'ils ont peu de valeurs : deux groupes de Puces côte à côte ne se distinguent plus l'un de l'autre, et chaque Puce est un arrêt de tabulation. La rangée des Filtres actifs, faite de Puces retirables, n'est pas un groupe de Puces bascule et ne compte pas.
 5. **Effacer les filtres** : un Bouton discret, en dernier, présent seulement quand un filtre diffère de sa valeur par défaut.
-6. **Filtres actifs** : sous la Barre, une rangée de Puces de filtre retirables qui dit les valeurs choisies dans une Liste de choix à plusieurs valeurs, dont le libellé ne les montre pas toutes. Elle ne sert qu'à ces listes, comme les puces de `table-toolbar.js` : la recherche, une Liste de choix simple et les Puces montrent déjà leur valeur (arbitrage de Victor, #24).
+6. **Filtres actifs** : sous les contrôles, à `space-8`, une rangée de Puces de filtre retirables, précédée du libellé « Filtres actifs » en `text-muted`, qui dit chaque valeur choisie dans un Choix multiple, dont le résumé ne les montre pas toutes : les Choix multiples dans leur ordre dans la Barre, puis leurs valeurs dans l'ordre des options. Elle ne sert qu'aux Choix multiples, comme les puces de `table-toolbar.js` : la recherche, une Liste de choix et les Puces montrent déjà leur valeur (arbitrage de Victor, #24). Sans valeur choisie, la rangée disparaît.
 7. **Choix de la vue** (facultatif) : quand la liste a plusieurs présentations (Table, Calendrier), un [Choix de la vue](choix-de-la-vue.md) compact, poussé à droite de la Barre ; il remplace `.webisport-view-toggle`. Il ne filtre rien, et « Effacer les filtres » ne le remet pas à sa valeur par défaut.
 
 Les contrôles sont alignés sur leur bas, séparés de `space-12` à l'horizontale et de `space-8` à la verticale quand ils passent à la ligne. Leur hauteur est la hauteur compacte du Bouton, `control-height-compact` (32 px, voir [Bouton](bouton.md)).
 
 ## Variantes
 
-- **Complète** : recherche, Listes de choix, Puces, Effacer les filtres.
+- **Complète** : recherche, Listes de choix, Choix multiples et leurs Filtres actifs, Puces, Effacer les filtres.
 - **Recherche et une liste** : la forme la plus courante dans le tableau de bord ; même anatomie, moins de contrôles.
 - **Étroite** : quand la largeur de la Barre passe sous 480 px, mesurée par une requête de conteneur, le seuil de ce qui seulement s'empile (arbitrage de Victor, #24 ; la largeur où la recherche et deux Listes de choix ne tiennent plus sur une ligne), chaque contrôle prend toute la largeur, la recherche en tête, comme dans le prototype sur téléphone. Les Puces restent en ligne et passent à la ligne entre elles.
 
-Un filtre à plusieurs valeurs (`filter-multiselect.js`) prend des Puces de filtre quand il a peu de valeurs (au plus six, la règle des Puces) ; au-delà, une Liste de choix à une seule valeur. Une liste à plusieurs valeurs parmi beaucoup attend le Choix multiple (P2) ou une Liste de choix à recherche multiple sur le `Combobox` de Base UI ; le choix entre les deux se fait quand Webigestion ou le tableau de bord en a besoin (arbitrage de Victor, #24).
+Un filtre à plusieurs valeurs (`filter-multiselect.js`) prend des Puces de filtre quand il a peu de valeurs (au plus six, la règle des Puces) et que la Barre n'a pas déjà son groupe de Puces ; sinon, un [Choix multiple](choix-multiple.md) compact. Le tableau de bord, qui en a eu besoin le premier pour les Inscriptions, a retenu le Choix multiple plutôt qu'une Liste de choix à recherche multiple sur le `Combobox` de Base UI (décision du propriétaire du produit, plugin-webisport#160, #53) : il s'ouvre sans script et reprend les Cases à cocher.
 
 ## États
 
@@ -47,6 +47,7 @@ La Barre n'a pas d'état propre : chacun de ses contrôles a les siens, décrits
 |---|---|
 | Aucun filtre actif | chaque contrôle à sa valeur par défaut ; pas de Bouton « Effacer les filtres » |
 | Un filtre actif ou plus | la valeur visible dans son contrôle ; « Effacer les filtres » apparaît en dernier |
+| Une valeur choisie dans un Choix multiple | sa Puce retirable dans les Filtres actifs, sous les contrôles |
 | Résultat en cours de chargement | la Barre reste utilisable ; la Table passe en chargement |
 | Aucun résultat | la Barre reste telle quelle ; l'[État vide](etat-vide.md) de la Table propose « Effacer les filtres » |
 
@@ -56,7 +57,8 @@ La Barre n'a pas d'état propre : chacun de ses contrôles a les siens, décrits
 - **Dans l'URL** : chaque filtre est un paramètre de l'URL (comme les `$_GET` de `Webisport_Filter_Bar`), pour qu'un lien partagé ou un retour arrière retrouve la même liste. Changer un filtre ramène la Table à sa première page.
 - **Sans JavaScript** : dans le tableau de bord, la Barre est un `<form method="get">` ; sans script, un Bouton « Appliquer les filtres » apparaît et l'envoie.
 - **Annonce** : après chaque changement, la zone `role="status"` de la Table dit le nombre de résultats (« 12 Clubs ») ; le focus reste dans le contrôle qu'on vient de changer.
-- **Effacer les filtres** : remet chaque contrôle à sa valeur par défaut, vide la recherche, puis donne le focus au Champ de recherche, puisque le Bouton disparaît.
+- **Filtres actifs** : retirer une Puce décoche sa valeur dans son Choix multiple et filtre tout de suite ; le focus va à la Puce suivante de la rangée, sinon au résumé du Choix multiple d'où venait la valeur. Cocher ou décocher une case réécrit la rangée.
+- **Effacer les filtres** : remet chaque contrôle à sa valeur par défaut, vide la recherche et les Choix multiples (la rangée des Filtres actifs disparaît), puis donne le focus au Champ de recherche, puisque le Bouton disparaît.
 - **Mouvement** : aucun ; « Effacer les filtres » et les Filtres actifs apparaissent sans transition.
 
 ## Rédaction
@@ -72,8 +74,8 @@ La Barre n'a pas d'état propre : chacun de ses contrôles a les siens, décrits
 **Critères RGAA** (4.1.2) : 11.1, 11.2 (étiquettes des champs), 11.5, 11.6 (regroupement et légende), 7.1, 7.3 (scripts et clavier), 7.5 (messages de statut), 10.7 (focus visible), 12.6 (zones de regroupement), 3.2 (contraste).
 
 - **Repère** : la Barre est un élément `<search>` qui contient son `<form>`, nommé par l'objet filtré (`aria-label="Filtrer les Clubs"`) ; c'est un repère de recherche, que le lecteur d'écran atteint d'un raccourci.
-- **Étiquettes** : chaque contrôle est lié à son libellé visible (`<label for>`) ; un groupe de Puces est nommé par son libellé (`role="group"` et `aria-labelledby`).
-- **Ordre** : l'ordre de tabulation suit l'ordre visuel, recherche d'abord, « Effacer les filtres » en dernier ; en variante étroite, il ne change pas.
+- **Étiquettes** : chaque contrôle est lié à son libellé visible (`<label for>`, ou `aria-labelledby` pour le résumé d'un Choix multiple) ; un groupe de Puces, et la rangée des Filtres actifs, sont nommés par leur libellé (`role="group"` et `aria-labelledby`). Le bouton de retrait d'une Puce active se nomme par sa valeur (« Retirer le filtre U13 »).
+- **Ordre** : l'ordre de tabulation suit l'ordre visuel, recherche d'abord, puis les contrôles, les Filtres actifs et « Effacer les filtres » en dernier ; en variante étroite, il ne change pas.
 - **Changement de contexte** : changer un filtre ne déplace pas le focus et n'ouvre rien ; seul le contenu de la Table change, et la zone `role="status"` le dit.
 - **Cibles** : chaque contrôle fait au moins `target-pointer` (24 × 24 px) ; ils font `control-height-compact` (32 px) de haut.
 
@@ -82,6 +84,7 @@ La Barre n'a pas d'état propre : chacun de ses contrôles a les siens, décrits
 | Tab, Maj+Tab | passe d'un contrôle à l'autre |
 | Entrée | dans la recherche, l'applique tout de suite |
 | Échap | dans la recherche, la vide |
+| Entrée, Espace | sur le retrait d'une Puce active, retire sa valeur |
 | Entrée, Espace | sur « Effacer les filtres », remet les filtres par défaut |
 
 <!-- jetons:debut barre-de-filtres-contrastes -->
@@ -92,7 +95,7 @@ La Barre n'a pas d'état propre : chacun de ses contrôles a les siens, décrits
 | `focus` | focus d'un contrôle | `background` | 3:1 | 15,57:1 | oui |
 <!-- jetons:fin -->
 
-Les contrôles embarqués tiennent leurs paires dans leur Fiche (Champ, Liste de choix, Puces de filtre, Bouton). Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
+Les contrôles embarqués tiennent leurs paires dans leur Fiche (Champ, Liste de choix, Choix multiple, Puces de filtre, Bouton). Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 
 ## À faire / À éviter
 
@@ -100,6 +103,8 @@ Les contrôles embarqués tiennent leurs paires dans leur Fiche (Champ, Liste de
 - **À éviter** · Reflex · relecture : un texte d'exemple (« Tous les types ») pour seul libellé d'une Liste de choix.
 - **À faire** · Reflex · relecture : garder chaque filtre dans l'URL, pour qu'un retour arrière retrouve la liste.
 - **À éviter** · Reflex · relecture : un bouton « Filtrer » à presser après chaque changement, quand le script est là.
+- **À faire** · Reflex · relecture : un Choix multiple compact pour chaque filtre à plusieurs valeurs au-delà du seul groupe de Puces de la Barre.
+- **À éviter** · Reflex · relecture : deux groupes de Puces de filtre bascule dans une même Barre, ou un filtre à plusieurs valeurs ramené à une seule pour leur faire place.
 - **À faire** · Floor · test `axe-core` : une Barre de filtres dont chaque contrôle a un nom, et que la page passe sans violation.
 - **À éviter** · Floor · relecture `card-kit` : envelopper la Barre dans une Carte « Filtrer la liste » posée au-dessus d'une Table, elle-même dans une Carte.
 
@@ -114,7 +119,7 @@ Les contrôles embarqués tiennent leurs paires dans leur Fiche (Champ, Liste de
 | `font-text` | `"DM Sans", sans-serif` | le libellé « Filtres actifs » |
 | `font-size-caption` | 12 px | le libellé « Filtres actifs » |
 | `line-height-caption` | 16 px | le libellé « Filtres actifs » |
-| `space-8` | 8 px | l'écart vertical entre deux rangées de contrôles |
+| `space-8` | 8 px | l'écart vertical entre deux rangées de contrôles, l'écart des Filtres actifs aux contrôles |
 | `space-12` | 12 px | l'écart horizontal entre deux contrôles, l'écart avec la Table |
 | `control-height-compact` | 32 px | la hauteur de chaque contrôle |
 | `target-pointer` | 24 px | la cible minimale de chaque contrôle |
@@ -128,7 +133,7 @@ Les contrôles embarqués consomment leurs propres jetons, typographie de leur l
 
 | Plateforme | Nom | Où vit le code | Sur quoi il repose |
 |---|---|---|---|
-| React | `FilterBar` | Webigestion (le paquet ne livre aucun Composant React, ADR 0011) | `<search>` et `<form>` natifs ; le Champ sur `<input type="search">`, la Liste de choix sur `<select>`, les Puces sur `<button aria-pressed>` (ADR 0013) |
-| PHP | `.ws-filter-bar` | le plugin, à la place de `Webisport_Filter_Bar` (son constructeur fluide peut rester, réduit aux trois Composants), de `table-toolbar.js` et de `filter-multiselect.js` | le même balisage, en `<form method="get">` ; le script n'ajoute que l'application immédiate et l'annonce |
+| React | `FilterBar` | Webigestion (le paquet ne livre aucun Composant React, ADR 0011) | `<search>` et `<form>` natifs ; le Champ sur `<input type="search">`, la Liste de choix sur `<select>`, le Choix multiple sur `<details>` et des cases, les Puces sur `<button aria-pressed>` (ADR 0013) |
+| PHP | `.ws-filter-bar` | le plugin, à la place de `Webisport_Filter_Bar` (son constructeur fluide peut rester, réduit aux quatre Composants), de `table-toolbar.js` et de `filter-multiselect.js` | le même balisage, en `<form method="get">` ; le script n'ajoute que l'application immédiate, l'annonce et la réécriture des Filtres actifs |
 
 La Barre de filtres n'existe pas dans Flutter : l'app filtre par des [Puces de filtre](puces-de-filtre.md) seules.
