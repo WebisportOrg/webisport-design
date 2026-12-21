@@ -74,7 +74,7 @@ Aucun : le Compteur ne prend pas le focus et ne réagit ni au pointeur ni au tou
 
 **Critères RGAA** (4.1.2) : 3.2 (contraste du texte), 3.3 (contraste des éléments graphiques), 6.1 (liens explicites), 11.9 (intitulé des boutons), 10.4 (texte agrandi à 200 %).
 
-- **Nom** : le Compteur n'a pas de nom propre ; son nombre entre dans le nom accessible de l'entrée qui le porte. Sur le web, le chiffre visible est masqué (`aria-hidden="true"`) et un texte masqué visuellement le suit dans le lien ou le bouton (« , 4 à relire »). Pas d'`aria-label` sur le `<span>` du Compteur : un élément sans rôle ne le porte pas. Dans Flutter, le Compteur est exclu (`ExcludeSemantics`) et l'entrée porte le libellé complet dans son `Semantics`.
+- **Nom** : le Compteur n'a pas de nom propre ; son nombre entre dans le nom accessible de l'entrée qui le porte. Sur le web, l'entrée porte son nom entier en **un seul texte masqué visuellement** (« Brouillons, 4 à relire »), et son libellé visible comme le chiffre du Compteur sont masqués aux technologies d'assistance (`aria-hidden="true"`) : un texte masqué « , 4 à relire » posé après le libellé serait lu « Brouillons , 4 à relire », Chromium insérant une espace avant chaque bloc (`composed-accessible-name`, Fondation [Accessibilité](../../socle/fondations/accessibilite.md)). Pas d'`aria-label` sur le `<span>` du Compteur : un élément sans rôle ne le porte pas. Dans Flutter, le Compteur est exclu (`ExcludeSemantics`) et l'entrée porte le libellé complet dans son `Semantics`.
 - **Changement** : un Compteur qui change n'est pas une région live ; c'est l'Annonce de l'action (« Article ajouté au panier ») qui informe.
 - **Clavier** : aucune touche ; le Compteur n'est pas interactif.
 
@@ -95,6 +95,7 @@ La pilule `surface` sur le chrome est mesurée ici sur le Thème de Webisport ; 
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : nommer l'entrée avec le nombre et ce qu'il compte (« Brouillons, 4 à relire »).
+- **À éviter** · Reflex · relecture `composed-accessible-name` : un texte masqué « , 4 à relire » collé au libellé visible, que Chromium lit « Brouillons , 4 à relire ».
 - **À éviter** · Floor · lint `icon-button-without-name` : un bouton d'icône qui porte un Compteur sans nom accessible.
 - **À faire** · Reflex · relecture `aligned-figures` : le nombre en Fjalla One avec `tnum`.
 - **À éviter** · Reflex · relecture : un Compteur à l'accent du Thème ou en `error` ; il dit un nombre, pas une marque ni une erreur.
@@ -124,6 +125,6 @@ La pilule `surface` sur le chrome est mesurée ici sur le Thème de Webisport ; 
 |---|---|---|---|
 | Flutter | `WSCounter`, avec `count`, `onChrome` et `placement` | un `Container` décoré et un `Text` ; pas le `Badge` de Material, que le garde-fou `deprecated-element` refuse ; `AppBarAction` le pose en `overlay` | le code partagé des Applications (`webisport/lib`) ; `webisport_design` ne livre aucun widget (ADR 0011) |
 | PHP (tableau de bord) | `.ws-counter`, modificateur `.ws-counter--on-chrome` | un `<span>` dans le lien de navigation ; le rendu de la Barre latérale remplace `nav_badge` | le plugin |
-| React (Webigestion) | `<Counter count={4} label="à relire" />`, avec `onChrome` dans la Barre latérale et `placement` | un `<span>` natif et un texte masqué visuellement ; aucune primitive de Base UI (ADR 0013) | Webigestion ; le paquet ne livre aucun Composant React (ADR 0011) |
+| React (Webigestion) | `<Counter count={4} label="à relire" />`, avec `onChrome` dans la Barre latérale et `placement` | un `<span>` natif masqué aux technologies d'assistance ; l'entrée qui le porte lit son `label` pour composer son nom en un seul texte masqué visuellement (`composed-accessible-name`) ; aucune primitive de Base UI (ADR 0013) | Webigestion ; le paquet ne livre aucun Composant React (ADR 0011) |
 
 Le Compteur ne s'affiche pas quand `count` vaut zéro : c'est le Composant qui le décide, pas l'appelant.

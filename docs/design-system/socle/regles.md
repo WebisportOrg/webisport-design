@@ -121,6 +121,7 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 | `bounce` | Reflex | relecture | Pas de rebond ni de dépassement sur un état d'interface. | hallmark 12 |
 | `dark-theme` | Reflex | relecture | Pas de thème sombre en v1 : les apps, le tableau de bord et la Publication restent clairs. | ADR 0005 |
 | `one-main-information` | Reflex | relecture | Un écran a une seule information principale, en tête de son contenu, marquée par le moyen de sa Gamme (dans les Outils, la Carte Mise en avant) ; jamais un écran où tout a le même poids. | ADR 0014 ; Fondation Hiérarchie |
+| `composed-accessible-name` | Reflex | relecture | Sur le web, un nom accessible fait de plusieurs morceaux (un chiffre et son libellé, une entrée et son Compteur, une étape et son état) s'écrit en un seul texte masqué visuellement, et les morceaux visibles sont masqués aux technologies d'assistance (`aria-hidden="true"`) : Chromium insère une espace avant tout morceau rendu comme un bloc (« 3 Inscriptions non démarrées , Voir »). Le texte masqué reprend tout le texte visible, dans son ordre (WCAG 2.5.3). | ADR 0009 ; #55 |
 | `block-opens-with-heading` | Reflex | relecture | Un Bloc d'un écran s'ouvre par un vrai titre, au style de titre de sa Gamme, jamais par un texte en gras ou au corps de texte. | ADR 0014 ; Fondation Hiérarchie |
 
 ## Finish

@@ -75,7 +75,7 @@ Le choix ne repose pas sur la seule couleur : le soulignement et l'icône pleine
 - **Variante Vue** : patron ARIA `tablist`, nommé (« Fiche du Club ») ; chaque `tab` porte `aria-selected` et `aria-controls` ; chaque `tabpanel` est nommé par son onglet et prend le focus (`tabindex="0"`) s'il n'a pas de contrôle.
 - **Variante Navigation** : un `<nav>` nommé, des liens, `aria-current="page"` sur la page courante.
 - **Flutter** : `TabBar` annonce l'onglet et sa position ; le Compteur est ajouté au libellé sémantique.
-- Les icônes sont décoratives ; le Compteur se lit avec le libellé (« Brouillons, 3 à relire »).
+- Les icônes sont décoratives ; le Compteur se lit avec le libellé (« Brouillons, 3 à relire »). Sur le web, ce nom est un seul texte masqué visuellement dans l'onglet, et le libellé et le Compteur visibles sont masqués aux technologies d'assistance (`aria-hidden="true"`), pour que Chromium ne lise pas « Brouillons , 3 à relire » (`composed-accessible-name`, Fondation [Accessibilité](../../socle/fondations/accessibilite.md)). Un onglet sans Compteur garde son libellé visible pour nom.
 - Un onglet est une cible d'au moins 24 × 24 px sur le web, 48 × 48 dp dans l'app (`touch-target-too-small`).
 
 | Touche | Effet |
