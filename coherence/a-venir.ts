@@ -7,7 +7,7 @@
  * promue en P1 s'y inscrit le temps d'écrire sa Fiche.
  */
 export const UPCOMING_SHEETS: Record<'outils' | 'publication', string[]> = {
-  outils: ['Étapes'],
+  outils: [],
   publication: [
     'Bandes',
     'Boîte de chiffres',

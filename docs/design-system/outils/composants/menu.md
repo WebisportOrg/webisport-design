@@ -24,9 +24,9 @@ Le Menu range des actions secondaires derrière un déclencheur : les actions d'
 1. **Déclencheur** : un [Bouton](bouton.md) qui porte `aria-haspopup="menu"` et `aria-expanded` :
    - secondaire, avec son libellé et l'icône `expand_more` après lui (« Gérer la Demo ») ;
    - secondaire compact, libellé « Actions » et icône `expand_more`, dans une ligne de [Table](table.md), nommé par son texte puis la ligne (« Actions pour FC Exemple ») ; il remplace le Bouton d'icône seule `more_vert`, qui passait inaperçu (Repères de clic, arbitrage de Victor, [#45](https://github.com/WebisportOrg/webisport-design/issues/45)).
-2. **Conteneur** : flottant à `space-4` sous le déclencheur, en `surface`, bord de 1 px en `field-border`, rayon `radius-card`, marge intérieure `space-4`, sans ombre (arbitrage de Victor, #24 ; sans ombre, seul un bord `field-border` détache le Menu d'une Carte blanche). Largeur : au moins celle du déclencheur, au plus 320 px (arbitrage de Victor, #24).
+2. **Conteneur** : flottant à `space-4` sous le déclencheur, en `surface`, relief `shadow-soft` et filet de 1 px en `line`, rayon `radius-card`, marge intérieure `space-4`. Le relief dit qu'il flotte ; le filet le détache d'une Carte blanche, où le relief seul se perdrait (#63). Largeur : au moins celle du déclencheur, au plus 320 px (arbitrage de Victor, #24).
 3. **Ligne d'action** : au moins la hauteur du Bouton, `control-height` (40 px), retrait `space-12`, rayon `radius-control` ; une icône Material Symbols Rounded de 20 px au contour, en `text`, ou sa place gardée vide dans un groupe qui en a ; l'écart `space-12` ; le libellé en DM Sans (`font-text`), `font-weight-semibold`, `font-size-body-dense` et `line-height-body-dense`, en casse normale, `text` (le libellé d'un contrôle, arbitrage de Victor, #24).
-4. **Détail** (facultatif) : sous le libellé, une ligne en `font-size-table`, `text-muted`, qui dit la conséquence ou la condition (« Jusqu'au 10 févr. 2027 »).
+4. **Détail** (facultatif) : sous le libellé, une ligne en `font-size-detail` et `line-height-detail` (13/18 px), `text-muted`, qui dit la conséquence ou la condition (« Jusqu'au 10 févr. 2027 »).
 5. **Ligne destructrice** : son icône et son libellé en `error` (« Effacer la Demo »), toujours séparée des autres par un séparateur, en dernier.
 6. **Titre de groupe** (facultatif) : Fjalla One `font-size-label`, capitales par le style, `text-muted`, retrait `space-12` ; il nomme ce qu'on choisit (« Étape »).
 7. **Ligne à choix** : la ligne choisie d'un groupe à choix unique porte l'icône `check` à la place de son icône ; une ligne à cocher, de même, quand elle est cochée.
@@ -50,7 +50,7 @@ Le Menu s'aligne au bord de début du déclencheur, ou au bord de fin quand le d
 | État | Rendu | Contraste mesuré |
 |---|---|---|
 | Fermé | seul le déclencheur, `aria-expanded="false"` | celui du Bouton |
-| Ouvert | le Menu sous le déclencheur, ou au-dessus s'il manque de place ; fondu d'opacité en `duration-fast` et `easing-enter` | bord `field-border` sur `surface` et `background`, 3:1 |
+| Ouvert | le Menu sous le déclencheur, ou au-dessus s'il manque de place ; fondu d'opacité en `duration-fast` et `easing-enter` | relief et filet décoratifs, sans seuil |
 | Ligne au repos | libellé et icône `text` sur `surface` | 4,5:1 |
 | Ligne en surbrillance (survol ou flèches) | fond `background` | `text` sur `background`, 4,5:1 |
 | Ligne au focus | fond `background` et l'anneau double `focus` et `focus-backing`, que la marge intérieure du conteneur laisse voir | `focus` sur `surface`, 3:1 |
@@ -109,10 +109,10 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 | `text-muted` | détail, en surbrillance | `background` | 4,5:1 | 5,56:1 | oui |
 | `error` | ligne destructrice, au repos | `surface` | 4,5:1 | 8,11:1 | oui |
 | `error` | ligne destructrice, en surbrillance | `background` | 4,5:1 | 7,29:1 | oui |
-| `field-border` | ouvert, bord sur une Carte | `surface` | 3:1 | 3,59:1 | oui |
-| `field-border` | ouvert, bord sur le fond | `background` | 3:1 | 3,23:1 | oui |
 | `focus` | ligne au focus | `surface` | 3:1 | 17,33:1 | oui |
 <!-- jetons:fin -->
+
+Le relief et le filet `line` sont décoratifs : le Menu se lit sans eux, et le contraste forcé (`forced-colors`) garde le filet.
 
 ## À faire / À éviter
 
@@ -120,6 +120,7 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 - **À faire** · Reflex · relecture : faire suivre une ligne destructrice d'une Confirmation quand l'action ne se défait pas.
 - **À faire** · Floor · relecture `meaning-by-color-alone` : une ligne destructrice dite par son verbe et son icône, en plus de la couleur `error`.
 - **À faire** · Reflex · relecture `click-cue` : le Bouton secondaire compact « Actions » sur une ligne de Table, nommé « Actions pour la convocation du 12 mai ».
+- **À faire** · Reflex · relecture `soft-relief-misused` : le relief doux par son jeton, avec le filet `line`.
 - **À éviter** · Reflex · relecture `hard-shadow-misused` : une ombre dure sous le Menu.
 - **À éviter** · Floor · lint `accent-as-error` : une ligne destructrice à l'accent du Club.
 - **À éviter** · Floor · lint `foreign-icon-family` : l'icône Tabler `dots-vertical` du déclencheur d'aujourd'hui.
@@ -132,8 +133,8 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 |---|---|---|
 | `surface` | `#fcfdfe` | le fond du Menu |
 | `background` | `#eef1f4` | la ligne en surbrillance |
-| `field-border` | `#7a8796` | le bord du Menu |
-| `line` | `#dde2e7` | le séparateur |
+| `shadow-soft` | `0 1px 2px 0 rgba(21, 25, 30, 0.05), 0 3px 10px 0 rgba(21, 25, 30, 0.07)` | le relief du Menu |
+| `line` | `#dde2e7` | le filet du Menu, le séparateur |
 | `text` | `#15191e` | les libellés et les icônes |
 | `text-muted` | `#56616e` | le détail, le titre de groupe, la ligne désactivée |
 | `error` | `#96184f` | l'icône et le libellé d'une ligne destructrice |
@@ -143,8 +144,8 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 | `font-weight-semibold` | 600 | les libellés |
 | `font-size-body-dense` | 14 px | les libellés |
 | `line-height-body-dense` | 20 px | les libellés |
-| `font-size-table` | 14 px | le détail |
-| `line-height-table` | 20 px | le détail |
+| `font-size-detail` | 13 px | le détail |
+| `line-height-detail` | 18 px | le détail |
 | `font-display` | `"Fjalla One", sans-serif` | le titre de groupe |
 | `font-size-label` | 13 px | le titre de groupe |
 | `line-height-label` | 16 px | le titre de groupe |

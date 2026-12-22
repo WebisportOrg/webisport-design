@@ -14,7 +14,7 @@ resume: Mène ailleurs (une fiche, un écran, un site web, un numéro à appeler
 Le Lien mène ailleurs : à la fiche d'un Club, à un autre écran, à un site web, à une adresse e-mail ou à un numéro à appeler. Il remplace `.webisport-link`, les liens stylés à la main du tableau de bord et `textButtonLinkStype` quand il mène ailleurs. Il est passé en P1 parce que le tableau de bord l'emploie et que Webigestion en a besoin dès « Ma journée » (#26).
 
 - **Le nom d'une chose qui a sa fiche est un Lien** : le nom d'un Club dans « Ma journée », dans la Table ou dans une carte du suivi des Clubs ; le nom d'un Membre dans une liste.
-- **Un Lien n'est pas un [Bouton](bouton.md).** Ce qui agit ici (enregistrer, ouvrir une Fenêtre, marquer comme faite) est un Bouton, même s'il a l'allure d'un texte : c'est alors un Bouton discret. Ce qui mène ailleurs est un Lien, même quand il doit avoir l'allure d'un Bouton : le Bouton se rend alors sur un `<a href>` et garde le rôle `link`.
+- **Un Lien n'est pas un [Bouton](bouton.md).** Ce qui agit ici (enregistrer, ouvrir une Fenêtre, marquer comme faite) est un Bouton, même s'il a l'allure d'un texte : c'est alors un Bouton discret. Ce qui mène ailleurs est un Lien (`button-or-link`). Seule l'ouverture de la page où une action commence (« Ajouter un licencié ») prend l'allure d'un Bouton, rendu alors sur un `<a href>`.
 - **Une entrée de navigation** de la Barre latérale ou un onglet ne sont pas des Liens de cette Fiche : ils ont la leur ([Barre latérale](barre-laterale.md), [Onglets](onglets.md)).
 
 ## Anatomie
@@ -32,7 +32,7 @@ Le Lien mène ailleurs : à la fiche d'un Club, à un autre écran, à un site w
 | **isolé** | `colored-text`, `font-weight-semibold`, toujours souligné (Repères de clic, arbitrage de Victor, [#45](https://github.com/WebisportOrg/webisport-design/issues/45) ; seul sur sa ligne, un nom en `colored-text` se confondait avec du texte) | un lien seul sur sa ligne : le nom d'un Club dans une liste, le lien de retour de l'En-tête de page, un numéro de téléphone ou une adresse e-mail dans une fiche |
 | **sur le chrome** | `on-chrome`, toujours souligné | un lien posé sur le chrome (pied de la Barre latérale, barre haute) ; jamais `colored-text`, qui ne tient pas sur le chrome |
 
-Un Lien posé sur un nom en Fjalla One (le nom d'un Club en tête de sa carte) garde Fjalla One, ses capitales par le style et sa graisse unique ; il ne prend que la couleur et le soulignement de sa variante. Un Lien posé sur le lavis d'un Avis suit la Fiche [Avis](avis.md).
+Un Lien posé sur un nom en Fjalla One (le nom d'un Club en tête de sa carte) garde Fjalla One, ses capitales par le style et sa graisse unique ; il ne prend que la couleur et le soulignement de sa variante. Un Lien posé dans un [Avis](avis.md) est sur `surface`, comme dans toute Carte.
 
 Un Lien n'a pas de couleur de lien visité (arbitrage de Victor, #24 ; dans un outil, on revient chaque jour aux mêmes fiches, et une seconde couleur dirait moins que le Statut ou la date de la ligne). Il n'a pas non plus de flèche, ni tapée dans le texte (`template-arrow`), ni en icône, à une exception : le lien de retour de l'[En-tête de page](en-tete-de-page.md), que précède l'icône `arrow_back`, décorative (arbitrage de Victor, #31 ; une convention attendue pour remonter d'un niveau).
 

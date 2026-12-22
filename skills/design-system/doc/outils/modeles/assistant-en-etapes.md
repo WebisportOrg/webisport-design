@@ -1,7 +1,7 @@
 ---
 nom: Assistant en étapes
 statut: Spécifiée
-theme: []
+theme: [chrome, dérivé]
 resume: Une création longue dont chaque étape dépend des précédentes, menée en page, à sa propre adresse, ses étapes listées à gauche, son brouillon enregistré au fil de la saisie, vérifiée étape par étape puis à la Confirmation.
 ---
 
@@ -25,27 +25,22 @@ Le tableau de bord est le premier Support à l'employer. Les assistants de licen
 
 - Dans l'[Enveloppe](enveloppe.md).
 - **L'[En-tête de page](../composants/en-tete-de-page.md)** : le Lien de retour (« Revenir aux événements »), le nom de la tâche (`h1`, « Créer un loto ») et, dessous, le [Statut](../composants/statut.md) neutre « Brouillon » et « Étape 3 sur 8 » en `text-muted`. À droite, un Bouton discret danger « Supprimer le brouillon », qui ouvre une [Confirmation](../composants/confirmation.md) (« Supprimer ce brouillon ? »). Il n'existe qu'une fois le brouillon enregistré.
-- **La liste des étapes** : une liste ordonnée, dans un `<nav>` nommé « Étapes ». Chaque étape a un repère, son numéro ou son icône, devant son nom. Le repère est un disque de 24 px : numéro en Fjalla One (`font-display`, `tnum`) ou icône Material Symbols Rounded de 18 px. Le nom est en DM Sans `font-size-body-dense` et `line-height-body-dense`. Ses états sont décrits plus bas.
-- **L'étape courante** : une [Carte](../composants/carte.md) ouverte par un [Titre de section](../composants/titre-de-section.md) (`h2`), le nom de l'étape (« Date et heure »). Elle porte ses [Champs](../composants/champ.md), [Listes de choix](../composants/liste-de-choix.md), [Choix uniques](../composants/choix-unique.md), [Cases à cocher](../composants/case-a-cocher.md), [Grilles de saisie](../composants/grille-de-saisie.md) (la Tarification) et [Envois de fichier](../composants/envoi-de-fichier.md). Une étape est une seule Carte, jamais une Carte dans une Carte (`card-kit`).
-- **Le résumé des erreurs de l'étape** : un [Avis](../composants/avis.md) d'erreur en tête de la Carte de l'étape. Il paraît quand « Suivant » trouve une erreur, et liste chaque erreur en [Lien](../composants/lien.md) vers son Champ.
-- **Le pied de l'étape**, sous la Carte : à gauche, le [Bouton](../composants/bouton.md) secondaire « Précédent » (icône `chevron_left`), absent à la première étape ; à droite, l'état du brouillon, puis le Bouton principal « Suivant : Date et heure » (icône `chevron_right` après le libellé). À la dernière étape, le Bouton principal dit le verbe de la tâche et son objet (« Créer le loto », `button-label`).
+- **Les [Étapes](../composants/etapes.md)**, dans leur variante « dans l'ordre » : leur dessin, leurs repères et leurs états sont dans leur Fiche.
+- **L'étape courante** : une [Carte](../composants/carte.md), au relief doux et au retrait de `space-24`, ouverte par un [Titre de section](../composants/titre-de-section.md) (`h2`) à 19 px, le nom de l'étape (« Date et heure »). Elle porte ses [Champs](../composants/champ.md), [Listes de choix](../composants/liste-de-choix.md), [Choix uniques](../composants/choix-unique.md), [Cases à cocher](../composants/case-a-cocher.md), [Grilles de saisie](../composants/grille-de-saisie.md) (la Tarification) et [Envois de fichier](../composants/envoi-de-fichier.md). Une étape est une seule Carte, jamais une Carte dans une Carte (`card-kit`).
+- **Le résumé des erreurs de l'étape** : un [Avis](../composants/avis.md) d'erreur en tête de la Carte de l'étape, au filet et à l'icône d'erreur, sans relief puisqu'il est dans une Carte. Il paraît quand « Suivant » trouve une erreur, et liste chaque erreur en [Lien](../composants/lien.md) vers son Champ.
+- **Le pied de l'étape**, sous la Carte : à gauche, le [Bouton](../composants/bouton.md) secondaire, à la Teinte du Thème, « Précédent » (icône `chevron_left`), absent à la première étape ; à droite, l'état du brouillon, puis le Bouton principal « Suivant : Date et heure » (icône `chevron_right` après le libellé). À la dernière étape, le Bouton principal dit le verbe de la tâche et son objet (« Créer le loto », `button-label`).
 - **L'état du brouillon** : une ligne courte en `text-muted`, à gauche du Bouton principal (« Brouillon enregistré à 14 h 32 »). Ses états sont ceux du Formulaire en sections.
 - **La Confirmation**, dernière étape : un récapitulatif, une [Liste de définitions](../composants/liste-de-definitions.md) par étape, chacune sous un Titre de section (`h3`) suivi d'un Lien « Modifier : Date et heure » qui ramène à l'étape. En tête de la Confirmation, au besoin, le résumé des erreurs qui restent (voir Comportement).
 
-### Les états d'une étape dans la liste
+### Quand une étape change d'état
 
-| État | Repère | Nom | Élément |
-|---|---|---|---|
-| Faite | `check`, en `colored-text`, dans un disque au filet `line-strong` | en [Lien](../composants/lien.md) isolé, `colored-text`, demi-gras, souligné (Repères de clic, `click-cue`) | un lien vers l'étape |
-| Courante | son numéro, en `on-chrome`, sur un disque en aplat de `chrome` | en `text`, `font-weight-semibold` | un texte, `aria-current="step"` |
-| À venir | son numéro, en `text-muted`, dans un disque au filet `line-strong` | en `text-muted` | un texte, sans lien |
-| À corriger | `error`, en `error`, dans un disque au filet `error` | en Lien isolé, suivi de « à corriger » en `error` | un lien vers l'étape |
+Une étape faite ou à corriger est un lien ; l'étape courante et une étape à venir sont des textes.
 
-Une étape est **faite** dès que « Suivant » l'a passée sans erreur. Elle passe **à corriger** quand une donnée qu'elle porte n'est plus valable : on a changé une étape précédente (le Type), ou une vérification du serveur l'a refusée. L'état ne repose jamais sur la seule couleur : le repère change de forme (coche, numéro, disque plein, icône d'erreur), et le texte dit « à corriger ». Le disque plein de l'étape courante porte un numéro, jamais une icône : ce n'est pas une icône sur pastille (`icon-on-tinted-disc`).
+Une étape est **faite** dès que « Suivant » l'a passée sans erreur. Elle passe **à corriger** quand une donnée qu'elle porte n'est plus valable : on a changé une étape précédente (le Type), ou une vérification du serveur l'a refusée.
 
 ## Disposition
 
-- **Grand écran** (au-dessus du point de rupture large de l'[Enveloppe](enveloppe.md), 1024 px) : deux colonnes. À gauche, la liste des étapes, sur 240 px, de quoi tenir « Date et heure » et « à corriger » sur une ligne. À droite, à `space-24`, l'étape courante, sur une colonne de lecture de 720 px au plus, comme le Formulaire en sections. Les étapes s'empilent avec un écart de `space-4`, chaque ligne d'au moins `target-pointer` (24 px) de haut. La liste ne colle pas au haut de l'écran et défile avec la page, comme le pied du Formulaire en sections : un élément collé prend une part de l'écran que l'agrandissement du texte rend trop grande.
+- **Grand écran** (au-dessus du point de rupture large de l'[Enveloppe](enveloppe.md), 1024 px) : deux colonnes. À gauche, la liste des étapes, sur 240 px, dans leur Carte. À droite, à `space-24`, l'étape courante, sur une colonne de lecture de 720 px au plus, comme le Formulaire en sections. La liste ne colle pas au haut de l'écran et défile avec la page, comme le pied du Formulaire en sections : un élément collé prend une part de l'écran que l'agrandissement du texte rend trop grande.
 - **Le pied** suit la Carte de l'étape, dans le flux de la page : « Précédent » à gauche, l'état du brouillon et le Bouton principal à droite. Au-dessous de 640 px de colonne, l'état du brouillon passe sous les Boutons.
 - **Téléphone** (sous le point de rupture large) : une seule colonne. Les étapes passent au-dessus de l'étape courante, repliées dans une [Section repliable](../composants/section-repliable.md) fermée, dont le résumé dit l'étape courante (« Étape 3 sur 8 : Date et heure »). Dépliée, elle montre la même liste. Les Boutons du pied passent en largeur pleine, empilés dans l'ordre du code, « Précédent » puis le Bouton principal, et l'état du brouillon passe dessous. L'ordre du code ne change pas d'une largeur à l'autre.
 
@@ -116,7 +111,7 @@ L'exemple est décrit ici ; la Fiche passera Prête avec sa Planche, sous un Th�
 **Créer un loto, dans le tableau de bord du FC Exemple** (Thème de référence fictif, données fictives) :
 
 - le Lien « Revenir aux événements », « Créer un loto » en `h1`, le Statut « Brouillon » et « Étape 5 sur 8 » ; à droite, « Supprimer le brouillon » ;
-- à gauche, la liste : « Type », « Informations », « Date et heure », « Visibilité » faites, en Liens soulignés ; « Tarification » courante, sur son disque de chrome ; « Galerie », « Contact », « Confirmation » à venir ;
+- à gauche, la liste : « Type », « Informations », « Date et heure », « Visibilité » faites, soulignées, une coche sur leur disque à la Teinte du Thème ; « Tarification » courante, sa ligne à la Teinte du Thème et son numéro sur un disque de chrome ; « Galerie », « Contact », « Confirmation » à venir ;
 - l'étape « Tarification » : la Grille de saisie des tarifs (« Carton simple », « 5 », « 3 € » ; « Plaque de 6 », « 25 », le prix vide) et « Ajouter un tarif » ;
 - le pied : « Précédent », « Brouillon enregistré à 14 h 32 », « Suivant : Galerie » ; pressé, ce dernier pose en tête de la Carte l'Avis « Il manque 1 prix : Plaque de 6. », en Lien vers la cellule ;
 - sur téléphone, à 390 px, la Section repliable « Étape 5 sur 8 : Tarification » au-dessus de la Carte, chaque tarif empilé avec ses Champs, les Boutons en largeur pleine.
