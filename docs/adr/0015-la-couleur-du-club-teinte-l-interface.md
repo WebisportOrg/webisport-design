@@ -33,6 +33,7 @@ Décidé à la Question [Les rôles de couleur du Club dans l'interface](https:/
 | Violet | `online` | app et paiement en ligne | `#f1d6fe` | `#662493` | `#8d49c8` |
 
 - Le nom nu est l'encre, `-tint` le lavis, `-solid` l'aplat (filet, barre, anneau). **L'aplat ne porte jamais de texte**, et se pose sur `surface`, où il tient 3:1.
+- **Amendement (Question [Fixer les valeurs des Fondations et la liste des Composants à reprendre](https://github.com/WebisportOrg/webisport-design/issues/63), décembre 2026).** Le lavis va sous un Statut ou une pastille, jamais sous un Avis : si vif, il écrase la page sur toute la largeur. L'Avis est une Carte blanche, au filet (`-solid`) et à l'icône de son sujet ; dans une Carte ou une Fenêtre, il perd son relief, pour ne pas faire une Carte dans une Carte.
 - Les valeurs vivent dans le Socle. Les trois états changent donc aussi dans la Publication et les E-mails du club ; `upcoming` et `online` n'ont de rôle que dans les Outils.
 - Un Support n'attribue pas un autre sujet à une couleur. S'il n'a pas ce sujet, il n'emploie pas la couleur. Un nouveau sujet se décide dans le design system.
 

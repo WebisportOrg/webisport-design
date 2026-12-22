@@ -57,11 +57,11 @@ Une couleur fixe qui désigne le même sujet sur tous les écrans des Outils : v
 _Avoid_: couleur de catégorie, couleur de carte, palette, arc-en-ciel
 
 **Lavis** :
-Le fond clair d'une Couleur de sujet, sous le texte d'un Statut ou d'un Avis. Il est plus vif que la Teinte du Thème, pour que les deux ne se confondent pas.
+Le fond clair d'une Couleur de sujet, sous le texte d'un Statut ou l'icône d'une pastille, jamais sous un Avis. Il est plus vif que la Teinte du Thème, pour que les deux ne se confondent pas.
 _Avoid_: teinte (réservé au Thème et aux Étiquettes), fond pastel
 
 **Relief doux** :
-L'ombre légère et neutre, la même partout, qui détache du fond une Carte ou ce qui flotte sur la page (un Menu, une Annonce). Elle n'est jamais colorée, et ne va jamais sous un Bouton.
+L'ombre légère et neutre, la même partout, qui détache du fond une Carte, sans filet, ou ce qui flotte sur la page (un Menu, une Annonce), avec un filet si le fond est clair. Elle n'est jamais colorée, et ne va jamais sous un Bouton.
 _Avoid_: ombre portée, ombre dure (celle d'une Boîte de chiffres), halo, élévation (la Fondation)
 
 **Club-house** :
@@ -91,12 +91,16 @@ Le logo d'un Club, sa propriété. Sur les Supports du Club, il tient la place d
 _Avoid_: logo du club, blason, emblème (réservé à Webisport)
 
 **Boîte de chiffres** :
-Le cadre qui porte un chiffre d'un match (score, date, heure) ou le seul chiffre qu'un écran met en avant, en Fjalla One à chiffres tabulaires. Elle peut porter l'ombre dure décalée, qui ne va nulle part ailleurs, et passe en aplat de chrome pour la valeur mise en avant, comme le score gagnant. C'est un Composant de chaque Gamme, avec sa Fiche dans chacune.
+Le cadre qui porte un chiffre d'un match (score, date, heure) ou le seul chiffre qu'un écran met en avant, en Fjalla One à chiffres tabulaires. Elle ne filtre rien et ne mène nulle part. Elle peut porter l'ombre dure décalée, qui ne va nulle part ailleurs (dans l'app, sous le score seulement), et passe en aplat de chrome pour la valeur mise en avant, comme le score gagnant. C'est un Composant de chaque Gamme, avec sa Fiche dans chacune.
 _Avoid_: carte de statistique, KPI, badge, Carte de chiffres (un chiffre parmi les chiffres clés)
 
 **Carte de chiffres** :
-Une des Cartes égales qui montrent les chiffres clés d'un écran d'ensemble, avec sa pastille, son libellé et le filet de la couleur de son sujet. Elle porte toujours une vraie information. Il y a une seule rangée de Cartes de chiffres par écran.
+Une des Cartes égales qui montrent les chiffres clés d'un écran d'ensemble, avec sa pastille, son libellé et le filet de la couleur de son sujet. Elle porte toujours une vraie information. C'est un Composant à part de la Boîte de chiffres.
 _Avoid_: carte de statistique, KPI, Boîte de chiffres (un chiffre de match ou mis en avant)
+
+**Bande de chiffres** :
+La seule rangée de Cartes de chiffres d'un écran. On la lit, elle filtre la liste qu'elle compte, ou chaque Carte ouvre sa page. Pour filtrer, ses Cartes sont compactes, sans pastille, et la choisie passe à la Teinte du Thème.
+_Avoid_: rangée de Boîtes de chiffres, bandeau de statistiques, Bandes (les bandes diagonales)
 
 **Décor** :
 Un jeu de jetons propre à un lieu d'un Support, hors des rôles de sa Gamme, comme les matières de la visite spatiale du Musée (chêne, plâtre, papier, encre, dorure). Il ne sort jamais de ce lieu.
@@ -191,6 +195,18 @@ _Avoid_: badge, tag, catégorie
 **Compteur** :
 Le nombre posé sur une icône (panier, entrée de navigation).
 _Avoid_: badge, pastille de notification
+
+**Avis** :
+Un message qui reste dans la page, au-dessus du contenu qu'il concerne : une Carte blanche au filet et à l'icône de la Couleur de son sujet. Dans une Carte ou une Fenêtre, il perd son relief.
+_Avoid_: alerte, bandeau, Annonce (le message bref qui s'efface)
+
+**Étapes** :
+Le Composant qui montre où l'on en est dans un formulaire ou un assistant. Dans un formulaire en sections, toutes les étapes se cliquent ; dans un assistant, on avance dans l'ordre.
+_Avoid_: stepper, fil d'Ariane, Étape (celle d'un Club dans Webigestion)
+
+**Anneau** :
+La forme ronde de la Barre de progression, pour la même information (« 1 sur 3 », « 91 % »). Ce n'est pas un Composant.
+_Avoid_: donut, camembert, jauge
 
 ## Mots exclus
 

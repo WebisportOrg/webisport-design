@@ -41,6 +41,12 @@ Les adjectifs ne changent pas : lisible, fiable, fier. Pour tous les Supports :
 - **Les tics interdits ne sont plus une Signature** : une liste d'interdits ne fait reconnaître personne. Ils restent des règles, chacune à son niveau.
 - **L'ombre dure est un moyen de « Club-house », jamais une obligation.** Elle va sous une Boîte de chiffres, dans deux cas : les chiffres d'un match (score, date, heure), sur tout Support ; ou le seul chiffre qu'un écran met en avant. Elle ne va ni sous une Carte, ni sous la rangée des chiffres clés, et ne se cumule pas avec le relief doux. Le tableau de bord n'en a pas aujourd'hui.
 
+**Amendement (Question [Fixer les valeurs des Fondations et la liste des Composants à reprendre](https://github.com/WebisportOrg/webisport-design/issues/63), décembre 2026).** Trois précisions, prises sur planche (`proto/valeurs-des-fondations`) :
+
+- **Dans l'app, l'ombre dure va sous le score seulement.** Les jours et les dates sont en aplat, sans ombre : une dizaine d'ombres dures à côté du relief doux brouillaient la liste.
+- **Un état vide porte une pastille**, dans les apps aussi. Les bandes n'y restent possibles que si l'en-tête n'en porte pas, puisqu'un écran n'en a qu'un groupe.
+- **Le trait oblique est debout** (5 × 16 px, incliné de 18°), et non plus couché (16 × 6 px), dans les deux Gammes : une Signature n'a pas deux formes. Le Site public change donc aussi sur ce point, sans attendre son passage à « Club-house ».
+
 ## Le crible
 
 Une règle de style est **Floor** seulement si le tri l'a classée en dérive, si aucun écran retenu n'en a besoin et si on ne lui trouve pas d'exception légitime. Elle est **Reflex** si son abus défigure l'écran, et Finish ou retirée sinon.
