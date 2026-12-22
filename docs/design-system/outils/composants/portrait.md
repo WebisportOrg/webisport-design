@@ -3,8 +3,8 @@ nom: Portrait
 statut: Spécifiée
 identifiant: [Avatar]
 plateformes: [flutter, php, react]
-theme: []
-resume: La photo d'une personne dans un rond, ou à défaut ses deux initiales, toujours à côté de son nom ou nommée pour le lecteur d'écran.
+theme: [dérivé]
+resume: La photo d'une personne dans un rond, ou à défaut ses deux initiales sur la Teinte du Thème, toujours à côté de son nom ou nommée pour le lecteur d'écran.
 ---
 
 # Portrait
@@ -23,8 +23,8 @@ Le Portrait montre une personne : un membre, un Parent, un Dirigeant, un interlo
 1. **Rond** : rayon `radius-full`, à la taille choisie (Variantes), avec un anneau de 1 px en `line`, à l'intérieur du rond, pour qu'une photo claire ne se perde pas sur une Carte.
 2. **Contenu**, l'un des trois, dans cet ordre de préférence :
    - **la photo** de la personne, recadrée au centre pour remplir le rond (`object-fit: cover`), jamais déformée ;
-   - **ses initiales**, deux lettres en `text` sur un fond `background`, centrées ;
-   - **l'icône `person`** de Material Symbols Rounded, au contour, en `text-muted` sur `background`, quand le nom ne donne aucune lettre.
+   - **ses initiales**, deux lettres en `colored-text` sur la Teinte du Thème, `theme-tint`, centrées ;
+   - **l'icône `person`** de Material Symbols Rounded, au contour, en `colored-text` sur `theme-tint`, quand le nom ne donne aucune lettre.
 
 Les conventions communes aux Composants des Outils (rayons, hauteurs, focus) sont dans la Fiche du [Bouton](bouton.md).
 
@@ -47,14 +47,14 @@ La règle des deux lettres vit une seule fois dans les paquets, comme la règle 
 
 ## Variantes
 
-Une seule variante, la taille. La couleur ne varie pas : ni couleur par personne, ni couleur du Club.
+Une seule variante, la taille. La couleur ne varie pas d'une personne à l'autre : la même Teinte du Thème pour toutes, sur `surface`, sur `background` comme sur le chrome.
 
 | Taille (`size`) | Pour | Initiales |
 |---|---|---|
 | 24 px (`target-pointer`) | le fil daté, la prochaine action, une ligne dense | `font-size-label` |
 | 32 px (`space-32`) | une ligne de Table, une liste du tableau de bord | `font-size-label` |
-| 48 px (`target-touch`) | l'en-tête d'une fiche, une liste de l'app | `font-size-title-3` |
-| 64 px | le profil d'une personne dans l'app | `font-size-title-2` |
+| 48 px (`target-touch`) | une fiche en Panneau, une liste de l'app | `font-size-title-3` |
+| 64 px | le profil d'une personne dans l'app ; la Carte d'identité d'une fiche en page | `font-size-title-2` |
 
 Les quatre tailles sont relevées dans le prototype de Webigestion (24 px) et dans `AvatarImage` (64 px) (arbitrage de Victor, #24). 64 px n'est pas un cran de l'échelle : cette taille demande un jeton, à ajouter à la source au code du Pilote des apps.
 
@@ -94,11 +94,11 @@ Contrastes par état. Le Portrait n'a que l'état de repos ; une photo n'a pas d
 <!-- jetons:debut portrait-contrastes -->
 | Jeton | État | Sur | Seuil | Ratio | Tient |
 |---|---|---|---|---|---|
-| `text` | repos, initiales | `background` | 4,5:1 | 15,57:1 | oui |
-| `text-muted` | repos, icône `person` | `background` | 3:1 | 5,56:1 | oui |
+| `colored-text` | repos, initiales | `theme-tint` | 4,5:1 | 6,61:1 | oui |
+| `colored-text` | repos, icône `person` | `theme-tint` | 3:1 | 6,61:1 | oui |
 <!-- jetons:fin -->
 
-L'anneau `line` est décoratif et ne tient pas 3:1 (Fondation Couleur) : le rond ne porte aucune information par sa limite. Il n'y a pas d'état désactivé.
+`colored-text` sur `theme-tint` est une paire déclarée de la source, vérifiée sur chaque Thème de référence (`contrast-pairs`). L'anneau `line` est décoratif et ne tient pas 3:1 (Fondation Couleur) : le rond ne porte aucune information par sa limite. Il n'y a pas d'état désactivé.
 
 ## À faire / À éviter
 
@@ -107,6 +107,7 @@ L'anneau `line` est décoratif et ne tient pas 3:1 (Fondation Couleur) : le rond
 - **À faire** · Reflex · relecture : « NF » pour Nadia Ferrand, « Na » quand seul le prénom est connu.
 - **À éviter** · Reflex · relecture : mettre les initiales en capitales par le style, qui ferait « NA » d'un prénom seul.
 - **À éviter** · Floor · lint `hardcoded-color` : une couleur de fond calculée pour chaque personne.
+- **À éviter** · Floor · relecture `one-color-one-subject` : un Portrait à une Couleur de sujet, pour dire un rôle ou un retard ; un Statut le dit à côté du nom.
 - **À éviter** · Floor · relecture `generated-imagery` : une image générée, ou une silhouette illustrée, à la place d'une photo absente ; les initiales la remplacent.
 - **À éviter** · Floor · relecture `crest-misplaced` : l'Écusson d'un Club recadré dans le rond d'un Portrait.
 
@@ -115,9 +116,8 @@ L'anneau `line` est décoratif et ne tient pas 3:1 (Fondation Couleur) : le rond
 <!-- jetons:debut portrait-jetons -->
 | Jeton | Valeur | Emploi |
 |---|---|---|
-| `background` | `#eef1f4` | le fond des initiales et de l'icône |
-| `text` | `#15191e` | les initiales |
-| `text-muted` | `#56616e` | l'icône `person` |
+| `theme-tint` | `#e1e7ff` | le fond des initiales et de l'icône |
+| `colored-text` | `#004aad` | les initiales, l'icône `person` |
 | `line` | `#dde2e7` | l'anneau de 1 px |
 | `font-display` | `"Fjalla One", sans-serif` | les initiales |
 | `font-size-label` | 13 px | les initiales à 24 et 32 px |

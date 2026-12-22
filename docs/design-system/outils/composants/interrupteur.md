@@ -16,7 +16,7 @@ L'Interrupteur active ou désactive un réglage qui prend effet dès qu'on le to
 - **Une option qui part avec un formulaire**, à l'envoi, est une [Case à cocher](case-a-cocher.md) : un Interrupteur dans un formulaire laisse croire que le réglage est déjà pris.
 - **Une réponse Oui ou Non** à une question est un [Choix unique](choix-unique.md).
 - **Une action** (« Archiver ») est un [Bouton](bouton.md), même si elle se défait.
-- **Un filtre** qui s'active est une Puce de filtre ou une Boîte de chiffres pressée, pas un Interrupteur.
+- **Un filtre** qui s'active est une Puce de filtre ou une Carte de chiffres choisie, pas un Interrupteur.
 
 ## Anatomie
 
