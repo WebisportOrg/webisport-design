@@ -2,13 +2,13 @@
 
 Les règles qui valent pour tout Support Webisport, quelle que soit sa Gamme. Chacune a un identifiant stable, un niveau, un ou plusieurs vérificateurs, un énoncé et sa source. Un garde-fou qui échoue donne l'identifiant de sa règle : on la retrouve ici, ou dans `outils/regles.md` ou `publication/regles.md`, en cherchant ce nom. La [Fiche Règles](fondations/regles.md) explique les niveaux, les Levées et le Cliquet.
 
-Ce fichier reprend le crible hallmark tel que Katalyx l'a déjà analysé (`docs/research/hallmark.md` du dépôt `katalyx-design`, numéros de `skills/hallmark/references/gates.md` du dépôt [Nutlope/hallmark](https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92)), limité à ce qui vaut pour Webisport, et y ajoute les tics nommés par les ADR. Les ADR sont dans [docs/adr/](https://github.com/WebisportOrg/webisport-design/tree/main/docs/adr).
+Ce fichier reprend le crible hallmark tel que Katalyx l'a déjà analysé (`docs/research/hallmark.md` du dépôt `katalyx-design`, numéros de `skills/hallmark/references/gates.md` du dépôt [Nutlope/hallmark](https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92)), limité à ce qui vaut pour Webisport, et y ajoute les dérives nommées par les ADR. L'ADR 0016 a rejugé ce crible pour « Club-house ». Les ADR sont dans [docs/adr/](https://github.com/WebisportOrg/webisport-design/tree/main/docs/adr).
 
 ### Lire ce fichier
 
 - **Niveaux** (voir le [glossaire](https://github.com/WebisportOrg/webisport-design/blob/main/GLOSSARY.md)) :
-  - **Floor** : l'accessibilité WCAG 2.2 AA, l'honnêteté, les Signatures, les tics interdits, la Rédaction de l'ADR 0009, l'emploi d'un élément retiré. Une règle Floor bloque, et **aucune Levée ne l'autorise**.
-  - **Reflex** : un bon défaut qui a de vraies exceptions. Il bloque, sauf Levée.
+  - **Floor** : l'accessibilité WCAG 2.2 AA, l'honnêteté, l'identité, la Rédaction de l'ADR 0009, l'emploi d'une Couleur de sujet, les dérives sans exception légitime, l'emploi d'un élément retiré. Une règle Floor bloque, et **aucune Levée ne l'autorise**. Une règle de style n'y entre que si aucun écran retenu n'en a besoin et si on ne lui trouve pas d'exception légitime (ADR 0016).
+  - **Reflex** : un bon défaut qui a de vraies exceptions. Il bloque, sauf Levée. Une règle de style y est quand son abus défigure l'écran.
   - **Finish** : du soin. Il ne bloque jamais, et aucun automate ne le vérifie.
 - **Vérificateurs**, un ou plusieurs par règle, séparés par une virgule :
   - `lint` : une règle ast-grep que `webisport-design verifier` lance dans un Support (ADR 0008) ;
@@ -67,26 +67,19 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 | `emblem-altered` | Floor | relecture | L'Emblème et Néo ne sont ni recolorés, ni mis en dégradé, ni répétés en motif, ni placés dans les bandes ou à côté d'un Écusson, ni redessinés à la volée ; l'Emblème fait au moins 24 px avec une zone d'un quart de sa taille, Néo au moins 96 px. | ADR 0010 |
 | `neo-placement` | Floor | relecture | Néo est un Guide : tutoriels, aide, carton de fin. Jamais en tête d'une page, dans un état vide ni dans une bulle de promesse ; sur fond foncé tant que sa variante aux membres bleu nuit n'est pas validée. | ADR 0010 |
 | `powered-by-misplaced` | Floor | relecture | Sur un Support d'un Club, Webisport n'apparaît que par « Propulsé par Webisport », à ses places fixes (écran « À propos », pied du Site public, pied des E-mails, fiches des stores), jamais dans le chrome ni à côté de l'Écusson. | ADR 0001 |
-| `hard-shadow-misused` | Floor | relecture | L'ombre dure décalée (Signature 2) ne se pose que sous une Boîte de chiffres ; aucune autre surface n'a d'ombre. | ADR 0001, 0005 |
-| `bands-misused` | Floor | relecture | Un écran des Outils porte au plus un petit groupe de bandes, dans le chrome ou un état vide ; les grandes bandes ne vivent que dans le bloc en Affiche, les contenus du Studio et l'écran de démarrage, et ne passent jamais sous un titre (voir [Signatures](fondations/signatures.md)). | ADR 0005, 0010 |
 | `token-source` | Floor | test | Un jeton de la source a un nom en anglais ASCII en kebab-case sans mot d'état, une couleur en hex `srgb`, et un rôle a sa `$description`, son usage et ce qu'il faut éviter. Une valeur libre est marquée « à arbitrer » avec sa provenance. | ADR 0006 ; récits 9 à 11 |
 | `museum-decor` | Floor | lint, test | Les jetons du Décor du Musée ne vivent que dans `decor.tokens.json`, ne sortent qu'en Dart, et ne s'emploient que dans la visite spatiale peinte. | ADR 0005, 0006 ; récit 17 |
 | `narrow-nbsp-unreplaced` | Floor | lint | Un format de nombre maison remplace l'espace fine insécable U+202F par l'insécable U+00A0 : DM Sans n'a pas le glyphe. | ADR 0005, 0008 ; récit 36 |
 | `deprecated-element` | Floor | lint | Aucun élément retiré d'un inventaire (sections « Retirés » de `outils/inventaire.md` et `publication/inventaire.md`) : `WhiteButton`, `GreenButton`, `StatusMessage`, l'ancienne navigation, `confirm()` et `alert()` natifs, `.webisport-*`, tout « Badge ». | ADR 0012 ; récit 58 |
 
-### Tics
+### Dérives
 
 | Identifiant | Niveau | Vérificateur | Énoncé | Source |
 |---|---|---|---|---|
-| `gradient-or-glow` | Floor | lint | Ni dégradé, ni ombre floue, ni halo, ni bokeh, ni lueur colorée, ni flou d'arrière-plan. | ADR 0001, 0005, 0008 ; hallmark 2a, 29 |
+| `gradient-or-glow` | Floor | lint | Ni dégradé, ni halo, ni bokeh, ni flou d'arrière-plan, ni ombre colorée. Le relief doux passe par son jeton seulement. Le remplissage sous une courbe est un aplat léger. | ADR 0001, 0008, 0016 ; hallmark 2a, 29 |
 | `emoji-as-icon` | Floor | lint | Aucun émoji en guise d'icône. | ADR 0008 ; hallmark 30a |
 | `foreign-icon-family` | Floor | lint | Une seule famille d'icônes, Material Symbols Rounded (graisse 400, contour, plein pour l'état actif), et les glyphes métier redessinés sur sa grille : ni Tabler, ni Dashicons, ni Lucide, ni Octicons, ni `Icons.` classique, ni `Webi2`. | ADR 0005, 0008 ; hallmark 30b |
 | `spaced-capitals` | Floor | relecture | Aucun libellé en capitales espacées : les capitales de Fjalla One gardent un interlettrage nul. | hallmark 54, 67 |
-| `card-kit` | Floor | relecture | Ni carte dans une carte, ni rangée de cartes égales faites d'une icône au-dessus d'un titre : les chiffres clés tiennent dans une seule bande de Boîtes de chiffres, la liste et le tableau à filets portent le reste. | ADR 0005, 0010 ; hallmark 3, 4 |
-| `icon-on-tinted-disc` | Floor | relecture | Aucune icône posée sur une pastille colorée, ronde ou carrée. | ADR 0005 ; hallmark F |
-| `template-arrow` | Floor | relecture | Pas de flèche collée à un libellé (« Ouvrir → », « Suite → ») : un lien se nomme par ce qu'il ouvre. | hallmark 10, 63 |
-| `colored-title-word` | Floor | relecture | Aucun mot d'un titre mis en valeur par la couleur, la graisse, l'italique ou un surlignage. | hallmark 3, 38iii |
-| `fade-in-on-entry` | Floor | relecture | Aucun bloc qui apparaît en fondu ou en glissant à son entrée dans l'écran : le contenu est là. | hallmark 12 |
 | `unicode-styled-text` | Floor | relecture | Aucun texte en lettres stylées d'Unicode (« gras mathématique ») : un lecteur d'écran le lit lettre à lettre. | ADR 0009 ; état des lieux |
 
 ### Rédaction
@@ -117,10 +110,19 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 | `aligned-figures` | Reflex | relecture | Tout chiffre qui s'aligne (montant, score, colonne, Boîte de chiffres) est en Fjalla One avec `tnum` ; DM Sans n'a pas de chiffres tabulaires. | ADR 0005 |
 | `hardcoded-radius` | Reflex | lint | Un rayon prend un rôle de rayon de sa Gamme : ni valeur littérale, ni classe de rayon hors du pont. | ADR 0005, 0008 |
 | `hardcoded-spacing` | Reflex | lint | Une marge, un écart ou un retrait prend un cran d'espacement (2, 4, 8, 12, 16, 24, 32, 48) ; 1 à 3 px vivent dans le trait et le focus. | ADR 0005, 0008 ; hallmark 24a |
-| `transition-properties` | Reflex | relecture | Une transition ne porte que la position et l'opacité, avec un jeton de durée et de courbe : jamais `transition: all`, ni la taille. | hallmark 2 |
+| `hard-shadow-misused` | Reflex | relecture | L'ombre dure ne va que sous une Boîte de chiffres : chiffres d'un match, ou seul chiffre mis en avant d'un écran. | ADR 0001, 0005, 0016 |
+| `card-kit` | Reflex | relecture | Pas de Carte dans une Carte. Une rangée de Cartes égales porte des chiffres ou des étapes, jamais de simples arguments. | ADR 0005, 0010, 0016 ; hallmark 3, 4 |
+| `icon-on-tinted-disc` | Reflex | relecture | Une pastille à trois endroits seulement : chiffres clés, étapes, états vides ; à la Teinte du Thème ou au Lavis de son sujet. | ADR 0005, 0016 ; hallmark F |
+| `bands-misused` | Reflex | relecture | Un petit groupe de bandes au plus par écran des Outils, aux lieux que donne la Fiche [Signatures](fondations/signatures.md), jamais sous un titre. Les grandes bandes restent au bloc en Affiche, au Studio et à l'écran de démarrage. | ADR 0005, 0010, 0016 |
+| `fade-in-on-entry` | Reflex | relecture | Aucun contenu ne se met en scène à son arrivée. | ADR 0016 ; hallmark 12 |
+| `template-arrow` | Reflex | relecture | Pas de flèche collée à un libellé (« Ouvrir → », « Suite → ») : un lien se nomme par ce qu'il ouvre. | ADR 0016 ; hallmark 10, 63 |
+| `colored-title-word` | Reflex | relecture | Aucun mot d'un titre mis en valeur par la couleur, la graisse, l'italique ou un surlignage. | ADR 0016 ; hallmark 3, 38iii |
+| `soft-relief-misused` | Reflex | relecture | Le relief doux va sous les Cartes et sous ce qui flotte sur la page (Menu, liste ouverte, Annonce) ; jamais sous un Bouton, un Champ, un Statut ou une Étiquette. La Fenêtre et le Panneau modal gardent leur voile. | ADR 0016 |
+| `accent-is-rare` | Reflex | relecture | L'accent se limite au filet de l'entrée active, au trait oblique, aux bandes et à l'onglet actif de la navigation basse des apps. Le Bouton principal est au chrome. Un accent quasi blanc ne sert que sur le chrome. | ADR 0015, 0016 |
+| `transition-properties` | Reflex | relecture | Une transition porte la position, l'opacité ou la couleur, jamais la taille ni `all`. | ADR 0016 ; hallmark 2 |
 | `bounce` | Reflex | relecture | Pas de rebond ni de dépassement sur un état d'interface. | hallmark 12 |
 | `dark-theme` | Reflex | relecture | Pas de thème sombre en v1 : les apps, le tableau de bord et la Publication restent clairs. | ADR 0005 |
-| `one-main-information` | Reflex | relecture | Un écran a une seule information principale, en tête de son contenu, marquée par le moyen de sa Gamme (dans les Outils, la Carte Mise en avant) ; jamais un écran où tout a le même poids. | ADR 0014 ; Fondation Hiérarchie |
+| `one-main-information` | Reflex | relecture | Un écran a une seule information principale, en tête de son contenu, marquée par le moyen de sa Gamme (dans les Outils, la Carte Mise en avant). Vaut pour un écran où l'on traite une chose (une Tâche, un match à préparer). Un écran d'ensemble (accueil, liste, statistiques, fiche à Onglets) en est dispensé. | ADR 0014, 0016 ; Fondation Hiérarchie |
 | `composed-accessible-name` | Reflex | relecture | Sur le web, un nom accessible fait de plusieurs morceaux (un chiffre et son libellé, une entrée et son Compteur, une étape et son état) s'écrit en un seul texte masqué visuellement, et les morceaux visibles sont masqués aux technologies d'assistance (`aria-hidden="true"`) : Chromium insère une espace avant tout morceau rendu comme un bloc (« 3 Inscriptions non démarrées , Voir »). Le texte masqué reprend tout le texte visible, dans son ordre (WCAG 2.5.3). | ADR 0009 ; #55 |
 | `block-opens-with-heading` | Reflex | relecture | Un Bloc d'un écran s'ouvre par un vrai titre, au style de titre de sa Gamme, jamais par un texte en gras ou au corps de texte. | ADR 0014 ; Fondation Hiérarchie |
 

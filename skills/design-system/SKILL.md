@@ -21,6 +21,9 @@ Le design system dit ce qui fait qu'un écran, une page, un e-mail ou une vidéo
 
 - **Ne jamais choisir une couleur, une police, une taille, un espacement, un rayon, une ombre ou une durée soi-même** : prendre un rôle de la Gamme, par les variables `--ws-*`, les classes du pont Tailwind (`bg-surface`, `text-colored-text`, `rounded-card`), ou les constantes et le `ThemeData` de `webisport_design` en Dart.
 - **Savoir sa Gamme et son identité** : elles sont écrites dans `webisport-design.json`, à la racine du Support (`range`, `identity`). Ne charger que le Socle et sa Gamme.
+- **Savoir sa direction**, que la Gamme décide. Ne jamais mélanger les deux :
+  - **Outils : « Club-house »** (ADR 0016), claire, colorée et aérée. La couleur du Club est partout (chrome, Teinte du Thème, touches d'accent) ; toute autre couleur désigne un sujet, le même sur tous les écrans ; un relief doux unique sous les Cartes ; de l'air ; les chiffres clés en Cartes égales en tête d'un écran d'ensemble ; un mouvement qui répond à un geste, rien au chargement.
+  - **Publication : « Programme »** (ADR 0010), celle des écrans de match d'origine : chrome en haut, coin de 24 px, un seul bloc en Affiche, « Journal » pour lire. Elle ne vaut plus pour les Outils. Les règles du Socle, assouplies par l'ADR 0016, s'appliquent aussi ici.
 - **Sur un Support d'un Club** (`identity: club`) : n'employer que le **Thème résolu** du Club, jamais une des deux couleurs qu'il a saisies, jamais un hex recopié ; ni l'Emblème ni Néo, qui sont à Webisport ; Webisport n'y apparaît que par « Propulsé par Webisport », à ses places fixes. L'Écusson du Club s'emploie tel quel, sans filtre, sans ombre, sur une pastille claire si son fond ne le porte pas.
 - **Lire le statut** d'une Fiche : **Brouillon** veut dire que ses valeurs peuvent changer ; **Spécifiée**, que la Fiche est complète mais le code peut manquer ; seule **Prête** garantit un Composant éprouvé.
 - **Un fait manquant** s'écrit `[À compléter]` dans un brouillon, jamais une valeur plausible : rien n'est inventé, et `[À compléter]` n'est jamais publié.
@@ -29,26 +32,29 @@ Le design system dit ce qui fait qu'un écran, une page, un e-mail ou une vidéo
 
 Charger seulement ce que la tâche demande. Les chemins partent du dossier de ce skill.
 
-| Support | Gamme | Identité | Charger d'abord |
+| Support | Gamme et direction | Identité | Charger d'abord |
 |---|---|---|---|
-| Une Application de Club (Flutter, dépôt des Applications) | Outils | club | [règles du Socle](doc/socle/regles.md), [règles des Outils](doc/outils/regles.md), puis [l'inventaire des Outils](doc/outils/inventaire.md) ; le `ThemeData` de `webisport_design`, construit depuis le Thème résolu en cache ou le Thème de mise en service |
-| Le tableau de bord d'un Club (plugin WordPress) | Outils | club | idem ; les variables `--ws-*` injectées depuis le Thème résolu, et la copie du paquet dans `assets/vendor/webisport-design/` (`webisport-design sync`) |
-| Webigestion | Outils | webisport | idem ; `@webisport/design/tailwind.css` et l'identité Webisport, sans Thème de Club |
-| Le Site public d'un Club (plugin, Elementor) | Publication | club | [règles du Socle](doc/socle/regles.md), [règles de la Publication](doc/publication/regles.md), puis [l'inventaire de la Publication](doc/publication/inventaire.md) ; le kit Elementor reçoit ses couleurs et ses polices du Thème résolu |
-| webisport.com | Publication | webisport | idem, à l'identité Webisport |
-| Un contenu de `webisport-studio` (vidéo, visuel, présentation) | Publication | webisport, ou club pour un contenu consacré à un Club | idem ; un contenu consacré à un Club porte son Thème, sans Emblème ni Néo, et finit par « Propulsé par Webisport » |
+| Une Application de Club (Flutter, dépôt des Applications) | Outils, « Club-house » | club | [règles du Socle](doc/socle/regles.md), [règles des Outils](doc/outils/regles.md), puis [l'inventaire des Outils](doc/outils/inventaire.md) ; le `ThemeData` de `webisport_design`, construit depuis le Thème résolu en cache ou le Thème de mise en service |
+| Le tableau de bord d'un Club (plugin WordPress) | Outils, « Club-house » | club | idem ; les variables `--ws-*` injectées depuis le Thème résolu, et la copie du paquet dans `assets/vendor/webisport-design/` (`webisport-design sync`) |
+| Webigestion | Outils, « Club-house » | webisport | idem ; `@webisport/design/tailwind.css` et l'identité Webisport, sans Thème de Club |
+| Le Site public d'un Club (plugin, Elementor) | Publication, « Programme » | club | [règles du Socle](doc/socle/regles.md), [règles de la Publication](doc/publication/regles.md), puis [l'inventaire de la Publication](doc/publication/inventaire.md) ; le kit Elementor reçoit ses couleurs et ses polices du Thème résolu |
+| webisport.com | Publication, « Programme » | webisport | idem, à l'identité Webisport |
+| Un contenu de `webisport-studio` (vidéo, visuel, présentation) | Publication, « Programme » | webisport, ou club pour un contenu consacré à un Club | idem ; un contenu consacré à un Club porte son Thème, sans Emblème ni Néo, et finit par « Propulsé par Webisport » |
 | Un E-mail du club (plugin) | Socle | club | [Rédaction](doc/socle/fondations/redaction.md) et la table des valeurs des E-mails du paquet (`email/valeurs.json`, copiée en `email/valeurs.php`) : le gabarit n'inline que ces valeurs et les hex du Thème résolu |
 
 | Tâche | Charger |
 |---|---|
-| Couleur, contraste, Thème du Club | [Couleur](doc/socle/fondations/couleur.md) |
+| Couleur, contraste, Thème du Club, couleur d'un sujet, teinte d'une Étiquette | [Couleur](doc/socle/fondations/couleur.md) |
 | Police, taille, titre, chiffres | [Typographie](doc/socle/fondations/typographie.md) |
 | Écusson du Club | [Écusson](doc/socle/fondations/ecusson.md) |
-| Capitales, ombre dure, chrome, bandes | [Signatures](doc/socle/fondations/signatures.md) |
+| Capitales, chrome, trait oblique, coin, bandes, ombre dure | [Signatures](doc/socle/fondations/signatures.md) |
 | Texte d'interface, notification, e-mail | [Rédaction](doc/socle/fondations/redaction.md) |
 | Focus, clavier, lecteur d'écran, cible, mouvement | [Accessibilité](doc/socle/fondations/accessibilite.md) |
 | Ordre d'un écran ou d'une fiche, information principale, Blocs titrés | [Hiérarchie](doc/socle/fondations/hierarchie.md) |
-| Relief, plans, filet, point focal, voile, ombre | [Élévation](doc/socle/fondations/elevation.md), puis celle de la Gamme ([Outils](doc/outils/fondations/elevation.md)) |
+| Relief doux, plans, filet, point focal, voile | [Élévation](doc/socle/fondations/elevation.md), puis celle de la Gamme ([Outils](doc/outils/fondations/elevation.md)) |
+| Air d'une Carte, d'une ligne, d'une Table, écarts entre les blocs | [Espacement](doc/socle/fondations/espacement.md) |
+| Survol, ouverture, glissement, animation | [Mouvement](doc/socle/fondations/mouvement.md) |
+| Courbe, barres, anneau de répartition, séries (Outils) | [Graphiques](doc/outils/fondations/graphiques.md) |
 | Un garde-fou qui échoue, une Levée, le Cliquet | [Règles](doc/socle/fondations/regles.md) |
 | Il manque un Composant ou une variante | [le README de la doc](doc/README.md), puis l'inventaire et les gabarits de la Gamme |
 | Relecture avant PR | [relecteur.md](relecteur.md) |
@@ -65,7 +71,7 @@ Pour une règle qui échoue, chercher son identifiant dans les trois `regles.md`
 
 Deux hooks de Claude Code, écrits par `init`, tiennent la boucle en cours de route : après chaque `Edit` ou `Write`, le Floor du fichier touché est vérifié ; à la fin du tour, les fichiers modifiés de la branche le sont, et l'arrêt est refusé une première fois tant qu'ils échouent. Ils ne remplacent pas `design:check`. Quand le Cliquet baisse un compte de `webisport-design.json`, la réécriture du fichier fait partie du diff : la garder.
 
-Pour monter le paquet : épingler la nouvelle version exacte de `@webisport/design`, relancer `npx webisport-design init --gamme <gamme>` (qui recopie ce skill à la même version), `npx webisport-design sync` dans un Support PHP, puis absorber l'existant des règles nouvelles avec `npx webisport-design verifier --absorber=<règle>`, le tout dans la même PR. Une règle déjà active n'absorbe plus rien : son infraction se corrige.
+Pour monter le paquet : épingler la nouvelle version exacte de `@webisport/design`, relancer `npx webisport-design init --gamme <gamme>` (qui recopie ce skill à la même version et liste les règles nouvelles, retirées, reformulées ou passées à un autre niveau), `npx webisport-design sync` dans un Support PHP, puis absorber l'existant des règles nouvelles avec `npx webisport-design verifier --absorber=<règle>`, le tout dans la même PR. Une règle déjà active n'absorbe plus rien : son infraction se corrige.
 
 ## Quand une règle bloque
 
@@ -122,26 +128,19 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 | `emblem-altered` | Floor | relecture | L'Emblème et Néo ne sont ni recolorés, ni mis en dégradé, ni répétés en motif, ni placés dans les bandes ou à côté d'un Écusson, ni redessinés à la volée ; l'Emblème fait au moins 24 px avec une zone d'un quart de sa taille, Néo au moins 96 px. | ADR 0010 |
 | `neo-placement` | Floor | relecture | Néo est un Guide : tutoriels, aide, carton de fin. Jamais en tête d'une page, dans un état vide ni dans une bulle de promesse ; sur fond foncé tant que sa variante aux membres bleu nuit n'est pas validée. | ADR 0010 |
 | `powered-by-misplaced` | Floor | relecture | Sur un Support d'un Club, Webisport n'apparaît que par « Propulsé par Webisport », à ses places fixes (écran « À propos », pied du Site public, pied des E-mails, fiches des stores), jamais dans le chrome ni à côté de l'Écusson. | ADR 0001 |
-| `hard-shadow-misused` | Floor | relecture | L'ombre dure décalée (Signature 2) ne se pose que sous une Boîte de chiffres ; aucune autre surface n'a d'ombre. | ADR 0001, 0005 |
-| `bands-misused` | Floor | relecture | Un écran des Outils porte au plus un petit groupe de bandes, dans le chrome ou un état vide ; les grandes bandes ne vivent que dans le bloc en Affiche, les contenus du Studio et l'écran de démarrage, et ne passent jamais sous un titre (voir [Signatures](doc/socle/fondations/signatures.md)). | ADR 0005, 0010 |
 | `token-source` | Floor | test | Un jeton de la source a un nom en anglais ASCII en kebab-case sans mot d'état, une couleur en hex `srgb`, et un rôle a sa `$description`, son usage et ce qu'il faut éviter. Une valeur libre est marquée « à arbitrer » avec sa provenance. | ADR 0006 ; récits 9 à 11 |
 | `museum-decor` | Floor | lint, test | Les jetons du Décor du Musée ne vivent que dans `decor.tokens.json`, ne sortent qu'en Dart, et ne s'emploient que dans la visite spatiale peinte. | ADR 0005, 0006 ; récit 17 |
 | `narrow-nbsp-unreplaced` | Floor | lint | Un format de nombre maison remplace l'espace fine insécable U+202F par l'insécable U+00A0 : DM Sans n'a pas le glyphe. | ADR 0005, 0008 ; récit 36 |
 | `deprecated-element` | Floor | lint | Aucun élément retiré d'un inventaire (sections « Retirés » de `outils/inventaire.md` et `publication/inventaire.md`) : `WhiteButton`, `GreenButton`, `StatusMessage`, l'ancienne navigation, `confirm()` et `alert()` natifs, `.webisport-*`, tout « Badge ». | ADR 0012 ; récit 58 |
 
-### Tics
+### Dérives
 
 | Identifiant | Niveau | Vérificateur | Énoncé | Source |
 |---|---|---|---|---|
-| `gradient-or-glow` | Floor | lint | Ni dégradé, ni ombre floue, ni halo, ni bokeh, ni lueur colorée, ni flou d'arrière-plan. | ADR 0001, 0005, 0008 ; hallmark 2a, 29 |
+| `gradient-or-glow` | Floor | lint | Ni dégradé, ni halo, ni bokeh, ni flou d'arrière-plan, ni ombre colorée. Le relief doux passe par son jeton seulement. Le remplissage sous une courbe est un aplat léger. | ADR 0001, 0008, 0016 ; hallmark 2a, 29 |
 | `emoji-as-icon` | Floor | lint | Aucun émoji en guise d'icône. | ADR 0008 ; hallmark 30a |
 | `foreign-icon-family` | Floor | lint | Une seule famille d'icônes, Material Symbols Rounded (graisse 400, contour, plein pour l'état actif), et les glyphes métier redessinés sur sa grille : ni Tabler, ni Dashicons, ni Lucide, ni Octicons, ni `Icons.` classique, ni `Webi2`. | ADR 0005, 0008 ; hallmark 30b |
 | `spaced-capitals` | Floor | relecture | Aucun libellé en capitales espacées : les capitales de Fjalla One gardent un interlettrage nul. | hallmark 54, 67 |
-| `card-kit` | Floor | relecture | Ni carte dans une carte, ni rangée de cartes égales faites d'une icône au-dessus d'un titre : les chiffres clés tiennent dans une seule bande de Boîtes de chiffres, la liste et le tableau à filets portent le reste. | ADR 0005, 0010 ; hallmark 3, 4 |
-| `icon-on-tinted-disc` | Floor | relecture | Aucune icône posée sur une pastille colorée, ronde ou carrée. | ADR 0005 ; hallmark F |
-| `template-arrow` | Floor | relecture | Pas de flèche collée à un libellé (« Ouvrir → », « Suite → ») : un lien se nomme par ce qu'il ouvre. | hallmark 10, 63 |
-| `colored-title-word` | Floor | relecture | Aucun mot d'un titre mis en valeur par la couleur, la graisse, l'italique ou un surlignage. | hallmark 3, 38iii |
-| `fade-in-on-entry` | Floor | relecture | Aucun bloc qui apparaît en fondu ou en glissant à son entrée dans l'écran : le contenu est là. | hallmark 12 |
 | `unicode-styled-text` | Floor | relecture | Aucun texte en lettres stylées d'Unicode (« gras mathématique ») : un lecteur d'écran le lit lettre à lettre. | ADR 0009 ; état des lieux |
 
 ### Rédaction
@@ -171,6 +170,8 @@ Ces règles bloquent, et aucune Levée ne les autorise.
 | `meets-guideline` | Floor | test | Les tests de widgets d'une app passent `meetsGuideline` : taille des cibles (`androidTapTargetGuideline`, `iOSTapTargetGuideline`), cibles nommées (`labeledTapTargetGuideline`) et contraste du texte (`textContrastGuideline`). | ADR 0009 ; récit 84 |
 | `axe-core` | Floor | test | Une page web des Outils (tableau de bord, Webigestion) passe axe-core sans violation. | ADR 0009 ; récit 97 |
 | `colored-text-role` | Floor | relecture | Un lien, un onglet actif, un filet ou un texte coloré sur fond clair, lavis d'un Avis compris, prend `colored-text`, dérivé du chrome, jamais l'accent ni une teinte de l'accent. | ADR 0005 ; #55 |
+| `one-color-one-subject` | Floor | relecture | Une Couleur de sujet ne désigne que son sujet ; sans sujet, on prend le neutre ou la couleur du Club. | ADR 0015, 0016 |
+| `status-with-icon` | Floor | relecture | Un Statut porte toujours une icône et un mot. | ADR 0015, 0016 |
 
 ## Floor de la Gamme Publication
 

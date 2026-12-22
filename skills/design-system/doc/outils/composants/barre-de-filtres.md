@@ -106,7 +106,7 @@ Les contrôles embarqués tiennent leurs paires dans leur Fiche (Champ, Liste de
 - **À faire** · Reflex · relecture : un Choix multiple compact pour chaque filtre à plusieurs valeurs au-delà du seul groupe de Puces de la Barre.
 - **À éviter** · Reflex · relecture : deux groupes de Puces de filtre bascule dans une même Barre, ou un filtre à plusieurs valeurs ramené à une seule pour leur faire place.
 - **À faire** · Floor · test `axe-core` : une Barre de filtres dont chaque contrôle a un nom, et que la page passe sans violation.
-- **À éviter** · Floor · relecture `card-kit` : envelopper la Barre dans une Carte « Filtrer la liste » posée au-dessus d'une Table, elle-même dans une Carte.
+- **À éviter** · Reflex · relecture `card-kit` : envelopper la Barre dans une Carte « Filtrer la liste » posée dans une autre Carte, celle de la Table.
 
 ## Jetons consommés
 

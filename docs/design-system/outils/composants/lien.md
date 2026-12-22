@@ -60,7 +60,7 @@ Un Lien n'a pas d'état désactivé : une destination qui n'existe pas encore s'
 ## Rédaction
 
 - **Règle** · Reflex · relecture : le texte du Lien nomme sa destination (« V.B.C. Briancelle », « Voir la convocation du samedi »), jamais « Cliquez ici », « ici » ni « En savoir plus » seuls.
-- **Règle** · Floor · relecture `template-arrow` : aucune flèche collée au texte (« Voir la fiche → »).
+- **Règle** · Reflex · relecture `template-arrow` : aucune flèche collée au texte (« Voir la fiche → »).
 - **Règle** · Reflex · relecture : un Lien qui ouvre un nouvel onglet le dit dans son nom accessible, « (nouvel onglet) ».
 - **Règle** · Floor · lint `french-typography` : un numéro de téléphone s'écrit par paires séparées d'espaces insécables U+00A0 (« 06 00 00 00 41 »).
 - **Règle** · Reflex · lint `email-spelling` : « Écrire un e-mail à Nadia Ferrand », jamais « Envoyer un mail ».

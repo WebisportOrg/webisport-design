@@ -43,7 +43,7 @@ Un Modèle n'a jamais de code dans un paquet (ADR 0012) : la liste, ses données
 - Dans l'[Enveloppe](enveloppe.md), l'entrée de la liste toujours active dans la navigation.
 - L'[En-tête de page](../composants/en-tete-de-page.md) de la fiche : un [Lien](../composants/lien.md) « Revenir à la liste des Clubs », l'Écusson du Club ou ses initiales (Fondation [Écusson](../../socle/fondations/ecusson.md)), ou le [Portrait](../composants/portrait.md) d'une personne, le nom de la fiche (`h1`) et, dessous, ses [Statuts](../composants/statut.md) et [Étiquettes](../composants/etiquette.md) ; à droite, ses actions : un Bouton principal au plus (`two-filled-buttons`), des Boutons secondaires, des [Menus](../composants/menu.md) (« Changer l'Étape »), et au besoin « Passer au Club suivant ».
 - **La colonne d'identité**, à gauche : des [Cartes](../composants/carte.md), chacune ouverte par un [Titre de section](../composants/titre-de-section.md), qui portent ce qui dit qui est la fiche : une [Liste de définitions](../composants/liste-de-definitions.md) (identité, coordonnées), la liste des personnes à joindre avec leurs [Liens](../composants/lien.md) `tel:` et `mailto:`.
-- **La colonne de travail**, à droite : en tête, la [Carte](../composants/carte.md) Mise en avant de l'information principale, choisie par le Support (la prochaine action d'un Club ; `one-main-information`) ; puis les [Onglets](../composants/onglets.md) et leurs panneaux : un [Fil daté](../composants/fil-date.md) (les échanges, le journal), des listes de lignes, des [Sections repliables](../composants/section-repliable.md) pour ce qu'on ouvre rarement. Un onglet porte un [Compteur](../composants/compteur.md) quand il a des éléments à traiter.
+- **La colonne de travail**, à droite : en tête, la [Carte](../composants/carte.md) Mise en avant de l'information principale, choisie par le Support (la prochaine action d'un Club ; `one-main-information`, dont une fiche à Onglets est dispensée) ; puis les [Onglets](../composants/onglets.md) et leurs panneaux : un [Fil daté](../composants/fil-date.md) (les échanges, le journal), des listes de lignes, des [Sections repliables](../composants/section-repliable.md) pour ce qu'on ouvre rarement. Un onglet porte un [Compteur](../composants/compteur.md) quand il a des éléments à traiter.
 - Les messages de la fiche : un [Avis](../composants/avis.md) au-dessus du contenu qu'il concerne, une [Annonce](../composants/annonce.md) après une action, une [Confirmation](../composants/confirmation.md) avant une action destructrice.
 
 ### La fiche en Panneau
@@ -132,8 +132,8 @@ Sous 1280 px de fenêtre, la même fiche devient une page, le Lien « Revenir à
 - **À faire** · Reflex · relecture : mettre la colonne d'action en tête de chaque élément quand la Table passe en liste.
 - **À faire** · Floor · relecture `colored-text-role` : le nom d'une fiche en Lien `colored-text`, jamais en Bouton ni à l'accent.
 - **À faire** · Reflex · relecture `aligned-figures` : les nombres d'une colonne en Fjalla One `tnum`.
-- **À éviter** · Floor · relecture `card-kit` : une grille de Cartes égales à la place de la Table, sur ordinateur comme sur téléphone.
-- **À éviter** · Floor · relecture `card-kit` : une Carte posée dans une Carte de la colonne d'identité.
+- **À éviter** · Reflex · relecture `card-kit` : une grille de Cartes égales à la place de la Table, sur ordinateur comme sur téléphone.
+- **À éviter** · Reflex · relecture `card-kit` : une Carte posée dans une Carte de la colonne d'identité.
 - **À éviter** · Floor · relecture `meaning-by-color-alone` : une échéance en retard dite par la seule couleur de sa ligne.
 - **À éviter** · Reflex · relecture : la fiche dans une fenêtre par-dessus la liste, sans adresse propre.
 - **À faire** · Reflex · relecture `one-main-information` : dans la fiche en Panneau, l'information principale en tête du corps, dans la Carte Mise en avant.

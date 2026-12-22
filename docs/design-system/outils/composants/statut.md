@@ -53,7 +53,7 @@ Cette Fiche ne touche pas au plugin : la migration se fait dans le plugin, au Pi
 2. **Icône** : Material Symbols Rounded, au contour, de 16 px, centrée sur la ligne du libellé, à gauche de lui, à `space-4` de lui, de la couleur du ton. Présente pour les tons succès, attention et erreur, et pour le neutre « en cours » ; absente du neutre simple.
 3. **Libellé** : DM Sans (`font-text`), `font-size-body-dense`, `font-weight-semibold`, `line-height-body-dense`, de la couleur du ton, sur une seule ligne, en casse normale (le libellé court d'un contrôle, arbitrage de Victor, #24).
 
-L'icône est toujours en ligne avec le libellé, jamais seule sur le lavis (`icon-on-tinted-disc`). Les conventions communes aux Composants des Outils (rayons, hauteurs, focus, désactivé) sont dans la Fiche du [Bouton](bouton.md).
+L'icône est toujours en ligne avec le libellé, jamais seule sur le lavis (`status-with-icon`). Les conventions communes aux Composants des Outils (rayons, hauteurs, focus, désactivé) sont dans la Fiche du [Bouton](bouton.md).
 
 ## Variantes
 
@@ -128,7 +128,7 @@ Le lavis n'a pas de seuil contre le fond qui le porte : il n'est pas la seule ma
 - **À éviter** · Floor · lint `accent-as-error` : un Statut d'erreur à l'accent du Thème ; il prend `error`.
 - **À éviter** · Floor · lint `deprecated-element` : un `*Badge` ou une classe `.webisport-badge-*` pour dire un état.
 - **À faire** · Reflex · relecture : une Étiquette pour un classement qui ne change pas, un Statut pour un état.
-- **À éviter** · Floor · relecture `icon-on-tinted-disc` : l'icône seule sur le lavis, sans libellé.
+- **À éviter** · Floor · relecture `status-with-icon` : l'icône seule sur le lavis, sans libellé.
 
 ## Jetons consommés
 

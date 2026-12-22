@@ -120,7 +120,7 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 - **À faire** · Reflex · relecture : faire suivre une ligne destructrice d'une Confirmation quand l'action ne se défait pas.
 - **À faire** · Floor · relecture `meaning-by-color-alone` : une ligne destructrice dite par son verbe et son icône, en plus de la couleur `error`.
 - **À faire** · Reflex · relecture `click-cue` : le Bouton secondaire compact « Actions » sur une ligne de Table, nommé « Actions pour la convocation du 12 mai ».
-- **À éviter** · Floor · relecture `hard-shadow-misused` : une ombre, floue ou dure, sous le Menu ; son bord le détache.
+- **À éviter** · Reflex · relecture `hard-shadow-misused` : une ombre dure sous le Menu.
 - **À éviter** · Floor · lint `accent-as-error` : une ligne destructrice à l'accent du Club.
 - **À éviter** · Floor · lint `foreign-icon-family` : l'icône Tabler `dots-vertical` du déclencheur d'aujourd'hui.
 - **À éviter** · Floor · lint `deprecated-element` : garder `.webisport-table-actions-menu` après la migration du tableau de bord.

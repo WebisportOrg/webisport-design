@@ -50,7 +50,7 @@ Le Titre de section n'est pas interactif : il n'a qu'un état, le repos, mesuré
 
 - **Règle** · Reflex · relecture : un titre de section nomme ce que la section contient, en un à trois mots, sans verbe (« Interlocuteurs », « Prochaine action »).
 - **Règle** · Floor · lint `uppercase-in-source` : le titre s'écrit en casse normale dans la source ; le `toUpperCase()` de `ChapterWidget` disparaît au profit du style.
-- **Règle** · Floor · relecture `colored-title-word` : aucun mot du titre mis en valeur par la couleur, la graisse ou un surlignage.
+- **Règle** · Reflex · relecture `colored-title-word` : aucun mot du titre mis en valeur par la couleur, la graisse ou un surlignage.
 - **Règle** · Floor · relecture `spaced-capitals` : les capitales du titre gardent un interlettrage nul.
 - **Règle** · Reflex · relecture : le compte se lit avec ce qu'il compte (« 5 actions ») par un texte masqué, sans l'écrire à l'écran.
 
@@ -75,7 +75,7 @@ Le Titre de section n'est pas interactif : il n'a qu'un état, le repos, mesuré
 - **À faire** · Reflex · relecture : un trait oblique d'accent devant un titre de section, à la place du filet vertical.
 - **À éviter** · Floor · lint `uppercase-in-source` : `title.toUpperCase()` dans le widget, comme `ChapterWidget` aujourd'hui.
 - **À faire** · Floor · relecture `decorative-not-hidden` : masquer le trait aux technologies d'assistance.
-- **À éviter** · Floor · relecture `bands-misused` : un groupe de bandes à la place du trait, ou sous le titre.
+- **À éviter** · Reflex · relecture `bands-misused` : un groupe de bandes à la place du trait, ou sous le titre.
 - **À faire** · Finish · relecture `heading-levels` : un `h2` sous l'En-tête de page, un `h3` dans une Carte de cette section.
 - **À éviter** · Reflex · relecture : changer la couleur du trait pour dire un état (« En retard » en `error`) ; l'état passe par un Statut.
 

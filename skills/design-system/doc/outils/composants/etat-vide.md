@@ -85,8 +85,8 @@ Les bandes, décoratives, n'ont pas de seuil (WCAG 1.4.11 ne vise que l'informat
 
 - **À faire** · Reflex · relecture `empty-state-message` : « Aucun résultat pour « Briancelle » », puis « Effacer la recherche ».
 - **À éviter** · Floor · relecture `neo-placement` : Néo dans un état vide.
-- **À faire** · Floor · relecture `bands-misused` : un seul petit groupe de bandes sur l'écran, celui du chrome ou celui de l'État vide ; sous une Barre latérale qui porte le sien, l'État vide n'en a pas.
-- **À éviter** · Floor · relecture `icon-on-tinted-disc` : une icône de boîte vide sur une pastille, comme `render_empty_state`.
+- **À faire** · Reflex · relecture `bands-misused` : un seul petit groupe de bandes sur l'écran, celui du chrome ou celui de l'État vide.
+- **À éviter** · Reflex · relecture `icon-on-tinted-disc` : une pastille d'une autre couleur que la Teinte du Thème ou le Lavis de son sujet, comme celle de `render_empty_state`.
 - **À faire** · Reflex · relecture : une action qui fait sortir du vide, quand la personne le peut.
 - **À éviter** · Floor · relecture `generated-imagery` : une illustration produite par un modèle d'image.
 - **À éviter** · Floor · lint `deprecated-element` : la part vide de `StatusMessage` recopiée.

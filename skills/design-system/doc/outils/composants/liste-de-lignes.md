@@ -108,7 +108,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 - **À éviter** · Floor · relecture `text-scaling-blocked` : un texte écrasé en colonne de quelques mots par ses gestes, ou une liste qui défile à l'horizontale.
 - **À éviter** · Floor · relecture `fake-success` : montrer une ligne ajoutée, ou annoncer un retrait, avant la réponse du serveur.
 - **À éviter** · Reflex · relecture : déplacer le focus ou annoncer quand une autre personne change la liste.
-- **À éviter** · Floor · relecture `card-kit` : une Carte par ligne, à la place des lignes de la liste.
+- **À éviter** · Reflex · relecture `card-kit` : une Carte par ligne, à la place des lignes de la liste.
 
 ## Jetons consommés
 

@@ -134,14 +134,15 @@ describe('pnpm design:tokens : les variables --ws-* de chaque Gamme', () => {
     expect(css).toContain('--ws-line-height-detail: 1.125rem;')
   })
 
-  it('le mouvement réduit fait tomber les durées marquées à 0s', async () => {
+  it('le mouvement réduit fait tomber les trois durées à 0s, dans les deux Gammes', async () => {
     const root = trial()
     await designTokens(root)
-    const css = read(root, 'packages/design/outils.css')
-    const reduced = /prefers-reduced-motion: reduce\) \{\s*:root \{([^}]*)\}/.exec(css)?.[1] ?? ''
-    expect(reduced).toContain('--ws-duration-medium: 0s;')
-    expect(reduced).toContain('--ws-duration-slow: 0s;')
-    expect(reduced).not.toContain('--ws-duration-fast')
+    for (const range of ['outils', 'publication']) {
+      const css = read(root, `packages/design/${range}.css`)
+      const reduced = /prefers-reduced-motion: reduce\) \{\s*:root \{([^}]*)\}/.exec(css)?.[1] ?? ''
+      for (const duration of ['fast', 'medium', 'slow'])
+        expect(reduced).toContain(`--ws-duration-${duration}: 0s;`)
+    }
   })
 })
 

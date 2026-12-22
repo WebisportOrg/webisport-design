@@ -246,6 +246,36 @@ describe('webisport-design init', () => {
     expect(configuration(racine)).toMatchObject({ identity: 'club', ratchet })
   })
 
+  it('dit ce qui a changé dans les règles depuis le skill déjà installé, une seule fois', () => {
+    const racine = support()
+    expect(lancer(racine, ['init', ...OUTILS]).sortie).not.toContain('Règles changées')
+    // Le skill d'une version antérieure : l'ancien niveau, l'ancien énoncé, une règle en moins et
+    // une règle de l'autre Gamme, qui ne regarde pas ce Support.
+    const skill = '.claude/skills/design-system/doc'
+    const vieillir = (chemin: string, modifier: (texte: string) => string) => {
+      const avant = readFileSync(join(racine, skill, chemin), 'utf8')
+      const apres = modifier(avant)
+      expect(apres).not.toBe(avant)
+      writeFileSync(join(racine, skill, chemin), apres)
+    }
+    vieillir('socle/regles.md', (t) =>
+      t
+        .replace(/^\| `card-kit` \| Reflex /m, '| `card-kit` | Floor ')
+        .replace(/^(\| `bounce` \| Reflex \| relecture \|)[^|]*/m, '$1 Un ancien énoncé. '),
+    )
+    vieillir('outils/regles.md', (t) => t.replace(/^\| `status-with-icon` .*\n/m, ''))
+    vieillir('publication/regles.md', (t) => t.replace(/^\| `journal-layout` .*\n/m, ''))
+
+    const montee = lancer(racine, ['init', ...OUTILS]).sortie
+    expect(montee).toContain('Règles changées depuis le skill installé')
+    expect(montee).toMatch(/^ {2}card-kit : Floor → Reflex$/m)
+    expect(montee).toMatch(/^ {2}status-with-icon : nouvelle, Floor, relecture$/m)
+    expect(montee).toMatch(/^ {2}bounce : énoncé changé, Reflex$/m)
+    expect(montee).not.toContain('journal-layout')
+    expect(montee.match(/^ {2}[a-z-]+ : /gm)).toHaveLength(3)
+    expect(lancer(racine, ['init', ...OUTILS]).sortie).not.toContain('Règles changées')
+  })
+
   it('refuse une Gamme absente ou inconnue, et une identité inconnue', () => {
     const racine = support()
     expect(lancer(racine, ['init']).code).toBe(1)
@@ -430,6 +460,23 @@ describe('webisport-design verifier : les Levées', () => {
     })
     const r = lancer(racine, ['verifier'])
     expect(r.code, r.sortie).toBe(0)
+  })
+
+  it('accepte une Levée sur une règle passée en Reflex, la refuse sur une règle Floor nouvelle', () => {
+    const racine = supportInitialise(OUTILS, {
+      'src/a.tsx': [
+        '// levée: hard-shadow-misused — le compte à rebours de la billetterie garde son ombre',
+        '// levée: one-color-one-subject — le vert plaît davantage au trésorier de ce Club',
+        '// ast-grep-ignore: gradient-or-glow — le fond du lecteur vidéo vient du fournisseur',
+        'export const a = 1',
+        '',
+      ].join('\n'),
+    })
+    const r = lancer(racine, ['verifier'])
+    expect(r.code).toBe(1)
+    expect(r.sortie).not.toContain('hard-shadow-misused')
+    expect(r.sortie).toContain('src/a.tsx:2 : Levée refusée sur one-color-one-subject, règle Floor')
+    expect(r.sortie).toContain('src/a.tsx:3 : Levée refusée sur gradient-or-glow, règle Floor')
   })
 
   it('refuse une Levée Floor, inconnue, trop courte, recopiée, nue ou dans la mauvaise syntaxe', () => {

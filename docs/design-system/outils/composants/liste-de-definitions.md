@@ -80,8 +80,8 @@ Le filet `line` entre les paires est décoratif : il ne délimite aucun composan
 
 - **À faire** · Reflex · relecture : un `<dl>` pour l'identité d'un Club, sous le Titre de section « Identité ».
 - **À faire** · Reflex · relecture : la variante empilée dans une colonne étroite, par requête de conteneur.
-- **À éviter** · Floor · relecture `card-kit` : une Carte par donnée, ou une rangée de Cartes pour montrer les données d'une fiche.
-- **À éviter** · Floor · relecture `icon-on-tinted-disc` : une icône sur une pastille colorée devant chaque terme, comme `render_info_grid`.
+- **À éviter** · Reflex · relecture `card-kit` : une Carte par donnée, ou une rangée de Cartes pour montrer les données d'une fiche.
+- **À éviter** · Reflex · relecture `icon-on-tinted-disc` : une icône sur une pastille colorée devant chaque terme, comme `render_info_grid`.
 - **À éviter** · Floor · lint `deprecated-element` : une classe `.webisport-info-grid` ou `.webisport-spec-list` recopiée.
 - **À faire** · Floor · relecture `meaning-by-color-alone` : un état en valeur porté par un Statut, avec son icône et son libellé, jamais par la seule couleur du texte.
 

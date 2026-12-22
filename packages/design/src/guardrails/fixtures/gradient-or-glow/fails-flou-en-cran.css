@@ -1,0 +1,3 @@
+.ws-card {
+  box-shadow: 0 var(--ws-space-4) var(--ws-space-12) var(--ws-shadow-color);
+}

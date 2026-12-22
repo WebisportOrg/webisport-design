@@ -127,7 +127,7 @@ L'exemple est décrit ici ; aucune Planche des Outils n'existe encore, et la Fic
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : poser l'Écusson à cheval à gauche et arrondir le coin haut droit du contenu, dans l'app.
-- **À faire** · Floor · relecture `bands-misused` : un seul petit groupe de bandes, dans le chrome ou la Barre latérale.
+- **À faire** · Reflex · relecture `bands-misused` : un seul petit groupe de bandes par écran, dans le chrome.
 - **À faire** · Finish · relecture `active-icon-filled` : l'icône de la destination active pleine, les autres au contour.
 - **À faire** · Floor · relecture `modal-focus` : un tiroir qui garde le focus, se ferme par Échap et rend le focus au bouton menu.
 - **À éviter** · Floor · relecture `neo-placement` : Néo dans le chrome, la Barre latérale ou en tête d'un écran.

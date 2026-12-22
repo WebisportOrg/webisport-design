@@ -107,7 +107,7 @@
     "$description": "La bordure d’un champ, d’une liste de choix, d’une case ou d’un bouton à contour.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Limite d’un contrôle sur background et surface (WCAG 1.4.11).",
+        "usage": "Limite d’un contrôle sur background et surface (WCAG 1.4.11) ; « Autres » dans un graphique.",
         "avoid": "Un filet décoratif ou un séparateur : employer line.",
         "contrast": [
           {
@@ -1115,8 +1115,9 @@
     "$description": "Une transition brève.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Survol, appui.",
-        "avoid": "Une apparition en fondu à l’entrée dans l’écran."
+        "usage": "Survol et appui, sur la couleur ; fondu d’un Menu, d’une Annonce, d’une Fenêtre.",
+        "avoid": "Un contenu qui se met en scène à son arrivée.",
+        "reducedMotion": true
       }
     }
   },
@@ -1126,7 +1127,7 @@
     "$description": "Une transition moyenne.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Ouverture d’une Fenêtre, d’un Menu.",
+        "usage": "Glissement de l’Onglet actif, d’un Panneau modal.",
         "avoid": "Une boucle.",
         "reducedMotion": true
       }
@@ -1138,7 +1139,7 @@
     "$description": "Une transition longue.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Déplacement d’un panneau.",
+        "usage": "Glissement du tiroir du menu.",
         "avoid": "Une boucle.",
         "reducedMotion": true
       }

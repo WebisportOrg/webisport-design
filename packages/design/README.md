@@ -71,7 +71,7 @@ npx webisport-design init --gamme outils --identite club   # ou --gamme publicat
 npm run design:check                                        # webisport-design verifier
 ```
 
-`init` est idempotent : on le relance à chaque montée du paquet. Il écrit le script `design:check` dans le `package.json` (un Support qui n'en a pas, comme une app Flutter ou le plugin, en reçoit un minimal qui épingle le paquet), les hooks Claude Code de `.claude/settings.json` (le Floor du fichier modifié, puis les fichiers de la branche à l'arrêt), le skill `design-system` dans `.claude/skills/design-system/`, à la version du paquet, et `webisport-design.json` :
+`init` est idempotent : on le relance à chaque montée du paquet, et il dit alors ce qui a changé dans les règles depuis le skill installé (nouvelles, retirées, reformulées, passées à un autre niveau). Il écrit le script `design:check` dans le `package.json` (un Support qui n'en a pas, comme une app Flutter ou le plugin, en reçoit un minimal qui épingle le paquet), les hooks Claude Code de `.claude/settings.json` (le Floor du fichier modifié, puis les fichiers de la branche à l'arrêt), le skill `design-system` dans `.claude/skills/design-system/`, à la version du paquet, et `webisport-design.json` :
 
 | Champ | Contenu |
 |---|---|

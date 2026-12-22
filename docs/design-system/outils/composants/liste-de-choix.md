@@ -35,7 +35,7 @@ La Liste de choix fait choisir une valeur dans une liste fermée : un sport, un 
 | **à recherche** | un champ qui filtre une liste à la frappe (`Combobox` de Base UI en React) | au-delà : un pays, un Club parmi tous, un Membre ; `CountriesDropdown` y passe |
 | **compacte** | l'une ou l'autre, à `control-height-compact` (32 px) | la Barre de filtres, une ligne de Table |
 
-La **liste ouverte à recherche** se pose sous le contrôle, à sa largeur au moins, sur `surface`, au filet `field-border` et au rayon `radius-card`, sans ombre (`gradient-or-glow`, `hard-shadow-misused`) ; elle défile au-delà de huit options visibles. L'option survolée ou atteinte au clavier prend le fond `background` ; l'option choisie porte l'icône `check` à gauche et la graisse `font-weight-semibold`. Quand rien ne correspond, une ligne en `text-muted` le dit (« Aucun pays ne contient « zé » »).
+La **liste ouverte à recherche** se pose sous le contrôle, à sa largeur au moins, sur `surface`, au filet `field-border` et au rayon `radius-card`, sans ombre dure ni ombre floue écrite à la main (`hard-shadow-misused`, `gradient-or-glow`) ; elle défile au-delà de huit options visibles. L'option survolée ou atteinte au clavier prend le fond `background` ; l'option choisie porte l'icône `check` à gauche et la graisse `font-weight-semibold`. Quand rien ne correspond, une ligne en `text-muted` le dit (« Aucun pays ne contient « zé » »).
 
 Des options se rangent en groupes nommés (`<optgroup>`) quand la liste a des familles (les groupes d'une saison, par catégorie). Une option visible qu'on ne peut pas choisir (`disabled`) dit pourquoi dans son libellé (« U13 (complet) »).
 
