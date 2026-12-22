@@ -139,7 +139,7 @@ Réservés à Webisport (`TRADEMARKS.md`) : à copier tels quels, sans les modif
 | `identite/embleme.svg` | L'Emblème : 24 px au moins, zone de protection d'un quart de sa taille, sur fond clair ou sur une pastille blanche (ADR 0010). |
 | `identite/neo.svg` | Néo, membres clairs, sur fond foncé. 96 px au moins. |
 | `identite/neo-membres-bleu-nuit.svg` | Néo, membres bleu nuit, sur fond clair. 96 px au moins. |
-| `icones/*.svg` | Les glyphes métier (score, classement, convocation, maillot, terrain, résultats), sur la grille de Material Symbols Rounded : 24 × 24, trait de 2, `currentColor` ; `<nom>.svg` en contour, `<nom>-plein.svg` pour l'état actif (ADR 0005). |
+| `icones/*.svg` | Les glyphes métier (score, classement, convocation, maillot, terrain, résultats, cône pour les Entraînements, joueur pour les Stages), sur la grille de Material Symbols Rounded : 24 × 24, trait de 2, `currentColor` ; `<nom>.svg` en contour, `<nom>-plein.svg` pour l'état actif (ADR 0005). |
 
 Ni l'Emblème ni Néo ne se posent sur un Support à l'identité d'un Club.
 

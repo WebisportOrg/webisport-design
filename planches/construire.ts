@@ -16,18 +16,22 @@
 //   `packages/design/src/crest/templates.ts`.
 //
 // `pnpm planches` écrit le site dans `node_modules/.cache/planches/` ; `pnpm planches --captures`
-// en fait aussi une capture PNG par page, avec le Chrome du poste, dans le même dossier.
-import { execFileSync } from 'node:child_process'
+// en fait aussi une capture PNG par page, entière, avec le Chrome du poste, dans le même dossier ;
+// `pnpm planches --captures theme icones` s'en tient à ces pages.
+import { execFile, execFileSync } from 'node:child_process'
 import {
   copyFileSync,
   cpSync,
   existsSync,
   mkdirSync,
+  mkdtempSync,
   readFileSync,
   rmSync,
   writeFileSync,
 } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { promisify } from 'node:util'
 import { contrastOf } from '../chaine/contrast.ts'
 import { type Range, readSource, type Source, type Token } from '../chaine/lire.ts'
 import { cssValue } from '../chaine/sorties.ts'
@@ -63,6 +67,11 @@ interface ResolvedThemeEntry {
     accent: string
     onAccent: string
     coloredText: string
+    themeTint: string
+    themeTintStrong: string
+    themeMark: string
+    themeSeries2: string
+    themeSeries3: string
     chromeIsFallback: boolean
     accentNearWhite: boolean
     warnings: { code: string; message: string }[]
@@ -100,6 +109,10 @@ const escapeText = (t: string) =>
 const ratio = (before: string, backdrop: string) =>
   `${(Math.floor(contrastOf(before, backdrop) * 100) / 100).toFixed(2).replace('.', ',')}:1`
 
+/** Une longueur de la chaîne (`1.1875rem`, `5px`) en pixels, telle que les Fiches l'écrivent. */
+const pixels = (length: string) =>
+  `${Number.parseFloat(length) * (length.endsWith('rem') ? 16 : 1)}`.replace('.', ',')
+
 /** Le mélange de deux hex, `t` de la seconde (comme le `mix` des prototypes). */
 function mix(a: string, b: string, t: number): string {
   const c = (h: string) => [1, 3, 5].map((i) => Number.parseInt(h.slice(i, i + 2), 16))
@@ -126,6 +139,11 @@ function injection(t: ResolvedThemeEntry): string {
     `--ws-accent:${r.accent}`,
     `--ws-on-accent:${r.onAccent}`,
     `--ws-colored-text:${r.coloredText}`,
+    `--ws-theme-tint:${r.themeTint}`,
+    `--ws-theme-tint-strong:${r.themeTintStrong}`,
+    `--ws-theme-mark:${r.themeMark}`,
+    `--ws-theme-series-2:${r.themeSeries2}`,
+    `--ws-theme-series-3:${r.themeSeries3}`,
   ].join(';')
 }
 
@@ -172,11 +190,21 @@ const ICONS = {
   alerte: 'M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z',
   croix:
     'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm5 13.6L15.6 17 12 13.4 8.4 17 7 15.6 10.6 12 7 8.4 8.4 7 12 10.6 15.6 7 17 8.4 13.4 12z',
+  calendrier:
+    'M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14z',
+  mobile: 'M16 1H8a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm0 17H8V5h8z',
+  personne: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z',
 } as const
 const icon = (name: keyof typeof ICONS, size = 16) =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${ICONS[name]}"/></svg>`
 
-const mark = (j: Token) =>
+/** Le trait oblique debout (Signature constante), au rôle `theme-mark` ; `section` : celui du Site public. */
+const obliqueMark = (c: Context, section = false) => {
+  const token = section ? 'dimension.band-marker-section' : 'dimension.band-marker'
+  return `<span class="marqueur" aria-hidden="true" style="width:${c.css(`${token}-width`)};height:${c.css(`${token}-height`)};transform:skewX(${c.css('number.band-marker-skew')}deg)"></span>`
+}
+
+const arbitration = (j: Token) =>
   j.ext.arbitration ? ' <span class="arbitrer" title="valeur proposée">à arbitrer</span>' : ''
 
 // --- Le gabarit des pages -----------------------------------------------------------------------
@@ -198,35 +226,54 @@ h2 { font-size: var(--ws-font-size-title-2); margin: 32px 0 12px; }
 h3 { font-size: var(--ws-font-size-title-3); margin: 0 0 8px; }
 p.note { color: var(--ws-text-muted); max-width: 80ch; margin: 0 0 16px; }
 .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-.panneau { background: var(--ws-surface); border: 1px solid var(--ws-line); border-radius: var(--ws-radius-card); padding: 16px; }
+.grille.large { grid-template-columns: repeat(auto-fill, minmax(600px, 1fr)); gap: 32px 24px; }
+.panneau { background: var(--ws-surface); border-radius: var(--ws-radius-card); box-shadow: var(--ws-shadow-soft); padding: 16px; }
+.fond { min-width: 0; }
+.fond .nom-theme { font-size: var(--ws-font-size-body); }
+.bandes { overflow: visible; }
+.cartes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.carte { background: var(--ws-surface); border-radius: var(--ws-radius-card); box-shadow: var(--ws-shadow-soft); padding: 16px; min-width: 0; }
+.carte.entiere { grid-column: 1 / -1; }
+.carte h3, .titre { display: flex; align-items: center; gap: 9px; }
 .nom-theme { font-size: var(--ws-font-size-caption); color: var(--ws-text-muted); margin: 0 0 8px; }
 .avert { font-size: var(--ws-font-size-caption); color: var(--ws-text-muted); margin: 8px 0 0; }
 code, .hex { font-family: ui-monospace, monospace; font-size: 12px; }
 table { border-collapse: collapse; font-size: var(--ws-font-size-table); }
 th { font-family: var(--ws-font-display); font-weight: 400; text-transform: uppercase; color: var(--ws-text-muted); text-align: left; border-bottom: 2px solid var(--ws-line-strong); padding: 6px 10px; }
 td { border-bottom: 1px solid var(--ws-line); padding: 6px 10px; vertical-align: middle; }
+table.serree { width: 100%; }
+.serree th, .serree td { padding: 6px 4px; }
+.serree .pastille { width: 28px; }
 td.num { font-family: var(--ws-font-display); font-variant-numeric: tabular-nums; text-align: right; }
 .pastille { display: inline-block; width: 44px; height: 28px; border-radius: var(--ws-radius-control); border: 1px solid var(--ws-line); vertical-align: middle; }
-.arbitrer { font-size: 11px; font-weight: 600; color: var(--ws-warning); border: 1px solid currentColor; border-radius: var(--ws-radius-full); padding: 0 6px; }
-.statut { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: var(--ws-font-size-caption); padding: 4px 8px; border-radius: var(--ws-radius-full); }
-.numbox { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; background: var(--ws-surface); border: 1px solid var(--ws-line); border-radius: var(--ws-radius-control); box-shadow: var(--ws-shadow-hard); font-family: var(--ws-font-display); font-variant-numeric: tabular-nums; }
+.arbitrer { font-size: 11px; font-weight: 600; color: var(--ws-warning); background: var(--ws-warning-tint); border: 1px solid currentColor; border-radius: var(--ws-radius-full); padding: 0 6px; }
+.statut { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: var(--ws-font-size-caption); line-height: var(--ws-line-height-caption); padding: 4px 8px; border-radius: var(--ws-radius-control); white-space: nowrap; }
+.etiquette { display: inline-block; font-weight: 600; font-size: var(--ws-font-size-caption); line-height: var(--ws-line-height-caption); padding: 4px 8px; border-radius: var(--ws-radius-control); white-space: nowrap; }
+.numbox { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; background: var(--ws-surface); border-radius: var(--ws-radius-control); font-family: var(--ws-font-display); font-variant-numeric: tabular-nums; }
+.numbox.ombre { border: 1px solid var(--ws-line); box-shadow: var(--ws-shadow-hard); }
+.numbox.date { background: var(--ws-background); }
 .numbox.on { background: var(--ws-chrome); color: var(--ws-on-chrome); border-color: var(--ws-chrome); }
-.marqueur { display: inline-block; background: var(--ws-accent); border-radius: 2px; vertical-align: middle; }
+.marqueur { display: inline-block; flex: none; background: var(--ws-theme-mark); }
 </style>
 </head>
 <body><main>
 <h1>${escapeText(title)}</h1>
 ${body}
-</main></body>
+</main>
+<script>document.fonts.ready.then(() => { document.documentElement.dataset.height = Math.ceil(document.querySelector('main').getBoundingClientRect().bottom) })</script>
+</body>
 </html>
 `
 }
 
-/** Un panneau par Thème : l'identité Webisport d'abord, puis chaque Thème de référence. */
-function byTheme(c: Context, render: (t: ResolvedThemeEntry) => string): string {
-  return `<div class="grille">${c.themes
+/**
+ * Un panneau par Thème : l'identité Webisport d'abord, puis chaque Thème de référence. `bare` pose
+ * le rendu sur le fond de l'écran, en deux colonnes, quand il porte lui-même des Cartes.
+ */
+function byTheme(c: Context, render: (t: ResolvedThemeEntry) => string, bare = false): string {
+  return `<div class="grille${bare ? ' large' : ''}">${c.themes
     .map(
-      (t) => `<section class="panneau" style="${injection(t)}">
+      (t) => `<section id="${t.id}" class="${bare ? 'fond' : 'panneau'}" style="${injection(t)}">
 <p class="nom-theme"><strong>${escapeText(t.name)}</strong> · saisies <span class="hex">${t.input.color1}</span> et <span class="hex">${t.input.color2}</span>${t.theme.chromeIsFallback ? ' · chrome de repli' : ''}${t.theme.accentNearWhite ? ' · accent quasi blanc' : ''}</p>
 ${render(t)}
 ${t.theme.warnings.map((a) => `<p class="avert">${icon('alerte', 12)} ${escapeText(a.message)}</p>`).join('')}
@@ -237,31 +284,105 @@ ${t.theme.warnings.map((a) => `<p class="avert">${icon('alerte', 12)} ${escapeTe
 
 // --- Les Planches ---------------------------------------------------------------------------------
 
+/** Les Couleurs de sujet (ADR 0015) : leur rôle, ce qu'elles disent et un exemple, jamais leur valeur. */
+const SUBJECTS: {
+  role: string
+  name: string
+  subject: string
+  icon: keyof typeof ICONS
+  example: string
+  /** Aussi dans la Publication. */
+  everywhere: boolean
+}[] = [
+  {
+    role: 'success',
+    name: 'Vert',
+    subject: 'argent reçu, succès, présence',
+    icon: 'check',
+    example: 'Payé',
+    everywhere: true,
+  },
+  {
+    role: 'warning',
+    name: 'Orange',
+    subject: 'à traiter, reste à encaisser',
+    icon: 'alerte',
+    example: 'À traiter',
+    everywhere: true,
+  },
+  {
+    role: 'error',
+    name: 'Rose',
+    subject: 'en retard, refusé, erreur',
+    icon: 'croix',
+    example: 'En retard',
+    everywhere: true,
+  },
+  {
+    role: 'upcoming',
+    name: 'Cyan',
+    subject: 'à venir, programmé',
+    icon: 'calendrier',
+    example: 'Programmé',
+    everywhere: false,
+  },
+  {
+    role: 'online',
+    name: 'Violet',
+    subject: 'app et paiement en ligne',
+    icon: 'mobile',
+    example: 'App',
+    everywhere: false,
+  },
+]
+
+const TAGS = [
+  { role: 'tag-blue', example: 'Éducateur' },
+  { role: 'tag-indigo', example: 'Dirigeant' },
+  { role: 'tag-teal', example: 'Arbitre' },
+  { role: 'tag-sand', example: 'Bénévole' },
+]
+const tag = (role: string, text: string) =>
+  `<span class="etiquette" style="color:var(--ws-${role});background:var(--ws-${role}-tint)">${text}</span>`
+const neutralTag = (text: string) =>
+  `<span class="etiquette" style="color:var(--ws-text);background:var(--ws-background)">${text}</span>`
+
 function colorBoard(c: Context): string {
   const colors = [...c.source.appliquer({ gamme: 'outils', club: 'webisport' }).values()].filter(
     (j) => j.type === 'color' && j.nom.startsWith('color.'),
   )
   const lightBackground = c.css('color.neutral.0')
   const screenBackground = c.css('color.neutral.100')
+  // Un calque translucide n'a pas de contraste à lui : il dépend de ce qu'il couvre.
+  const contrast = (front: string, back: string, translucent: boolean) =>
+    `<td class="num">${translucent ? '—' : ratio(front, back)}</td>`
   const lines = colors
     .map((j) => {
       const v = cssValue(j)
-      return `<tr><td><span class="pastille" style="background:${v}"></span></td><td><code>${j.nom}</code>${mark(j)}</td><td class="hex">${v}</td><td class="num">${ratio(v, lightBackground)}</td><td class="num">${ratio(v, screenBackground)}</td><td class="num">${ratio(c.css('color.ink.light'), v)}</td><td class="num">${ratio(c.css('color.ink.dark'), v)}</td></tr>`
+      const translucent = v.startsWith('rgba')
+      return `<tr><td><span class="pastille" style="background:${v}"></span></td><td><code>${j.nom}</code>${arbitration(j)}</td><td class="hex">${v}</td>${contrast(v, lightBackground, translucent)}${contrast(v, screenBackground, translucent)}${contrast(c.css('color.ink.light'), v, translucent)}${contrast(c.css('color.ink.dark'), v, translucent)}</tr>`
     })
     .join('\n')
-  const states = (['success', 'warning', 'error'] as const)
-    .map((e) => {
-      const name = { success: 'Présent', warning: 'En attente', error: 'Absent' }[e]
-      const ic = { success: 'check', warning: 'alerte', error: 'croix' }[e] as keyof typeof ICONS
-      return `<span class="statut" style="color:var(--ws-${e});background:var(--ws-${e}-tint)">${icon(ic, 14)} ${name}</span>`
-    })
-    .join(' ')
+  const subjects = SUBJECTS.map(({ role, name, subject, icon: ic, example, everywhere }) => {
+    const [ink, tint, solid] = [c.css(role), c.css(`${role}-tint`), c.css(`${role}-solid`)]
+    return `<tr><td><strong>${name}</strong><br><code>${role}</code></td><td>${subject}</td>
+<td><span class="statut" style="color:var(--ws-${role});background:var(--ws-${role}-tint)">${icon(ic, 14)} ${example}</span></td>
+<td><span class="pastille" style="background:${tint}"></span> <span class="hex">${tint}</span></td>
+<td><span class="pastille" style="background:${ink}"></span> <span class="hex">${ink}</span></td>
+<td><span class="pastille" style="background:${solid}"></span> <span class="hex">${solid}</span></td>
+<td class="num">${ratio(ink, tint)}</td><td class="num">${ratio(ink, lightBackground)}</td><td class="num">${ratio(ink, screenBackground)}</td><td class="num">${ratio(solid, lightBackground)}</td><td>${everywhere ? 'les deux' : 'Outils'}</td></tr>`
+  }).join('\n')
+  const tags = TAGS.map(({ role, example }) => {
+    const [ink, tint] = [c.css(role), c.css(`${role}-tint`)]
+    return `<tr><td><code>${role}</code></td><td>${tag(role, example)}</td><td><span class="pastille" style="background:${tint}"></span> <span class="hex">${tint}</span></td><td><span class="pastille" style="background:${ink}"></span> <span class="hex">${ink}</span></td><td class="num">${ratio(ink, tint)}</td></tr>`
+  }).join('\n')
   const reds = byTheme(
     c,
     (t) => `<p style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0">
-<span class="pastille" style="background:var(--ws-error);width:64px"></span><span class="hex">erreur</span>
-<span class="pastille" style="background:${t.input.color1};width:64px"></span><span class="pastille" style="background:${t.input.color2};width:64px"></span><span class="hex">couleurs du Club</span></p>
-<p style="margin:8px 0 0"><span class="statut" style="color:var(--ws-error);background:var(--ws-error-tint)">${icon('croix', 14)} Licence refusée</span> <span class="statut" style="background:var(--ws-accent);color:var(--ws-on-accent)">Onglet actif</span></p>`,
+<span class="pastille" style="background:var(--ws-error-solid)"></span><span class="pastille" style="background:var(--ws-error)"></span><span class="hex">erreur, aplat et encre</span></p>
+<p style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 0">
+<span class="pastille" style="background:${t.input.color1}"></span><span class="pastille" style="background:${t.input.color2}"></span><span class="hex">couleurs du Club</span></p>
+<p style="margin:12px 0 0"><span class="statut" style="color:var(--ws-error);background:var(--ws-error-tint)">${icon('croix', 14)} Licence refusée</span></p>`,
   )
   return page(
     'Couleur',
@@ -270,19 +391,132 @@ function colorBoard(c: Context): string {
 <div class="panneau"><table><thead><tr><th></th><th>Jeton</th><th>Hex</th><th>Sur la carte</th><th>Sur le fond</th><th>Encre claire dessus</th><th>Encre foncée dessus</th></tr></thead><tbody>
 ${lines}
 </tbody></table></div>
-<h2>Couleurs d'état, toujours doublées d'une icône et d'un texte</h2>
-<div class="panneau" style="display:flex;gap:16px;flex-wrap:wrap">
-<span>${states}</span>
-<span style="background:var(--ws-background);padding:8px;border-radius:4px">${states}</span>
-</div>
-<h2>L'erreur face aux couleurs du Club et au rouge d'accent</h2>
-<p class="note">Récit 42 : l'erreur s'écarte du rouge <code>#da1212</code> et des rouges des Clubs. À gauche l'erreur du Socle, à droite les deux couleurs saisies du Thème.</p>
+<h2>Les Couleurs de sujet : une couleur, un sujet</h2>
+<p class="note">ADR 0015 : fixes, jamais prises au Club, toujours avec une icône et un mot. Le nom nu est l'encre, <code>-tint</code> le lavis, <code>-solid</code> l'aplat. L'encre tient 4,5:1 sur son lavis et sur les fonds clairs ; l'aplat tient 3:1 sur la Carte et ne porte jamais de texte.</p>
+<div class="panneau"><table><thead><tr><th>Couleur</th><th>Sujet</th><th>Emploi</th><th>Lavis</th><th>Encre</th><th>Aplat</th><th>Encre sur lavis</th><th>Sur la Carte</th><th>Sur le fond</th><th>Aplat sur la Carte</th><th>Gammes</th></tr></thead><tbody>
+${subjects}
+</tbody></table></div>
+<h2>Les teintes d'Étiquette</h2>
+<p class="note">Quatre teintes de classement, dans les Outils, sans signification et sans icône. La valeur la plus courante d'une liste reste neutre.</p>
+<div class="panneau"><table><thead><tr><th>Rôle</th><th>Emploi</th><th>Fond</th><th>Encre</th><th>Encre sur fond</th></tr></thead><tbody>
+<tr><td>neutre</td><td>${neutralTag('Joueur')}</td><td><span class="pastille" style="background:${screenBackground}"></span> <span class="hex">${screenBackground}</span></td><td><span class="pastille" style="background:${c.css('text')}"></span> <span class="hex">${c.css('text')}</span></td><td class="num">${ratio(c.css('text'), screenBackground)}</td></tr>
+${tags}
+</tbody></table></div>
+<h2>L'erreur face aux couleurs du Club</h2>
+<p class="note">Récit 42 : l'erreur s'écarte du rouge <code>#da1212</code> et des rouges des Clubs. En haut l'erreur du Socle, dessous les deux couleurs saisies du Thème.</p>
 ${reds}
 <h2>Filets et champs</h2>
-<div class="panneau" style="display:flex;gap:24px;flex-wrap:wrap;align-items:center">
-<label style="display:grid;gap:4px">Champ au filet appuyé (<code>line-strong</code>, ${ratio(c.css('line-strong'), lightBackground)} sur la carte)<input style="font:inherit;padding:8px;border:1px solid var(--ws-line-strong);border-radius:var(--ws-radius-control);background:var(--ws-surface)" value="Dupont"></label>
-<label style="display:grid;gap:4px">Séparateur (<code>line</code>, ${ratio(c.css('line'), lightBackground)})<span style="display:block;height:1px;background:var(--ws-line);width:200px"></span></label>
-<label style="display:grid;gap:4px">Texte secondaire (<code>text-muted</code>)<span style="color:var(--ws-text-muted)">Mis à jour il y a 3 min</span></label>
+<div class="panneau" style="display:flex;gap:24px;flex-wrap:wrap;align-items:start">
+<label style="display:grid;gap:4px"><span>Champ à sa bordure (<code>field-border</code>, ${ratio(c.css('field-border'), lightBackground)} sur la Carte)</span><input style="font:inherit;padding:8px;border:1px solid var(--ws-field-border);border-radius:var(--ws-radius-control);background:var(--ws-surface)" value="Dupont"></label>
+<label style="display:grid;gap:4px"><span>Séparateur (<code>line</code>, ${ratio(c.css('line'), lightBackground)})</span><span style="display:block;height:1px;background:var(--ws-line);width:200px"></span></label>
+<label style="display:grid;gap:4px"><span>Texte secondaire (<code>text-muted</code>)</span><span style="color:var(--ws-text-muted)">Mis à jour il y a 3 min</span></label>
+</div>`,
+  )
+}
+
+/**
+ * Un anneau : la part `value` (sur 1) de chaque série, l'une après l'autre, sur un rail à la Teinte du
+ * Thème.
+ */
+function ring(parts: { color: string; value: number }[], size = 96): string {
+  const r = 40
+  const turn = 2 * Math.PI * r
+  let start = 0
+  const arcs = parts.map(({ color, value }) => {
+    const arc = `<circle cx="50" cy="50" r="${r}" fill="none" stroke="${color}" stroke-width="14" stroke-dasharray="${(value * turn).toFixed(2)} ${turn.toFixed(2)}" stroke-dashoffset="${(-start * turn).toFixed(2)}" transform="rotate(-90 50 50)"/>`
+    start += value
+    return arc
+  })
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true" style="flex:none"><circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--ws-theme-tint)" stroke-width="14"/>${arcs.join('')}</svg>`
+}
+
+/** Les Fondations de « Club-house » réunies sous un Thème : rôles, texte, sujets, séries, relief, trait. */
+function themePanel(t: ResolvedThemeEntry, c: Context): string {
+  const r = t.theme
+  const surface = c.css('surface')
+  const roles: [string, string, string?][] = [
+    ['chrome', r.chrome, r.onChrome],
+    ['accent', r.accent, r.onAccent],
+    ['colored-text', r.coloredText],
+    ['theme-mark', r.themeMark],
+    ['theme-tint', r.themeTint, r.coloredText],
+    ['theme-tint-strong', r.themeTintStrong, r.coloredText],
+    ['theme-series-2', r.themeSeries2],
+    ['theme-series-3', r.themeSeries3],
+  ]
+  const backdrops: [string, string][] = [
+    ['surface', surface],
+    ['background', c.css('background')],
+    ...SUBJECTS.map(({ role }): [string, string] => [`${role}-tint`, c.css(`${role}-tint`)]),
+    ['theme-tint', r.themeTint],
+    ['theme-tint-strong', r.themeTintStrong],
+  ]
+  const cell = (tint: string, ink: string, solid: string, ic: keyof typeof ICONS, text: string) =>
+    `<span style="display:flex;align-items:center;gap:6px;background:${tint};color:${ink};border-bottom:4px solid ${solid};padding:8px;font-size:var(--ws-font-size-detail);line-height:var(--ws-line-height-detail);font-weight:600">${icon(ic, 16)}${text}</span>`
+  const others = c.css('color.neutral.400')
+  const series = [
+    { name: 'Seniors', color: r.chrome, value: 0.45 },
+    { name: 'Jeunes', color: r.themeSeries2, value: 0.27 },
+    { name: 'Vétérans', color: r.themeSeries3, value: 0.18 },
+    { name: 'Autres', color: others, value: 0.1 },
+  ]
+  const title = (text: string) => `<h3>${obliqueMark(c)}${text}</h3>`
+  return `<div class="cartes">
+<div class="carte entiere">${title('Les rôles du Thème')}
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${roles
+    .map(
+      ([name, v, ink]) =>
+        `<div style="line-height:16px"><span style="display:flex;align-items:center;margin-bottom:4px;padding:0 10px;height:40px;border-radius:var(--ws-radius-control);background:${v};color:${ink ?? 'transparent'};box-shadow:inset 0 0 0 1px var(--ws-line);font-weight:600">${ink ? 'Aa' : ''}</span><code style="font-size:11px">${name}</code><br><span class="hex" style="font-size:11px;color:var(--ws-text-muted)">${v}</span></div>`,
+    )
+    .join('')}</div></div>
+<div class="carte">${title('Le texte coloré')}
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">${backdrops
+    .map(
+      ([name, v]) =>
+        `<span style="display:flex;justify-content:space-between;gap:4px;${name === 'theme-tint-strong' ? 'grid-column:1/-1;' : ''}background:${v};color:${r.coloredText};box-shadow:inset 0 0 0 1px var(--ws-line);padding:4px 6px;font-size:11px;line-height:16px;font-weight:600"><span>${name}</span><span>${ratio(r.coloredText, v)}</span></span>`,
+    )
+    .join('')}</div></div>
+<div class="carte">${title('Le Club et les sujets')}
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${cell(r.themeTint, r.coloredText, r.chrome, 'personne', 'Licenciés')}${SUBJECTS.map((s) => cell(`var(--ws-${s.role}-tint)`, `var(--ws-${s.role})`, `var(--ws-${s.role}-solid)`, s.icon, s.example)).join('')}</div>
+<p style="display:flex;gap:4px;flex-wrap:wrap;margin:12px 0 0">${neutralTag('Joueur')}${TAGS.map((g) => tag(g.role, g.example)).join('')}</p></div>
+<div class="carte entiere">${title('Les séries du Club')}
+<div style="display:flex;gap:24px;align-items:center">
+${ring(series)}
+<div style="flex:1;min-width:0"><span style="display:flex;height:16px">${series.map((s) => `<span style="width:${s.value * 100}%;background:${s.color}"></span>`).join('')}</span>
+<div style="display:grid;grid-template-columns:repeat(4,auto);gap:8px;margin-top:8px;font-size:var(--ws-font-size-detail);line-height:var(--ws-line-height-detail)">${series.map((s) => `<span><span style="display:inline-block;width:10px;height:10px;background:${s.color}"></span> ${s.name}<br><span class="fj" style="font-size:var(--ws-font-size-body)">${s.value * 100} %</span></span>`).join('')}</div></div>
+<svg width="150" height="80" viewBox="0 0 150 80" aria-hidden="true" style="flex:none"><path d="M2 78h146" stroke="var(--ws-line)" stroke-width="1"/><path d="M4 66 32 52l28 6 28-28 28 6 30-26" fill="none" stroke="${r.chrome}" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 72l28-6 28-4 28-10 28-2 30-14" fill="none" stroke="${r.themeSeries2}" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+<p class="avert">Sur la Carte : 1ʳᵉ série ${ratio(r.chrome, surface)}, 2ᵉ ${ratio(r.themeSeries2, surface)}, 3ᵉ ${ratio(r.themeSeries3, surface)} (barre ou anneau seulement, jamais en courbe).</p></div>
+</div>`
+}
+
+function themeBoard(c: Context): string {
+  return page(
+    'Thème de Club',
+    'outils',
+    `<p class="note">Les Fondations de « Club-house » (ADR 0015 et 0016) sous l'identité Webisport et chaque Thème de référence : les rôles que calcule la règle de dérivation, le texte coloré sur chacun de ses neuf fonds, la Teinte du Thème à côté des Couleurs de sujet et des Étiquettes, et les séries d'un graphique. Chaque Carte est au relief doux, son titre au Titre 3 derrière le trait oblique (<code>theme-mark</code>).</p>
+${byTheme(c, (t) => themePanel(t, c), true)}`,
+  )
+}
+
+function reliefBoard(c: Context): string {
+  const box = 'padding:24px;border-radius:var(--ws-radius-card);background:var(--ws-surface)'
+  const line = 'display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start'
+  return page(
+    'Relief',
+    'outils',
+    `<p class="note">ADR 0016 : un seul relief, neutre, le jeton <code>shadow-soft</code>, le même dans les deux Gammes et sous tout Thème : <span class="hex">${c.css('shadow-soft')}</span>. La Planche « Thème de Club » le montre sous chacun.</p>
+<h2>Le relief doux</h2>
+<div style="${line}">
+<div style="${box};width:280px;box-shadow:var(--ws-shadow-soft)"><h3 class="titre">${obliqueMark(c)}Une Carte</h3>Sur le fond, le relief sans filet.</div>
+<div style="${box};width:280px;height:116px;position:relative;box-shadow:var(--ws-shadow-soft)"><h3 class="titre">${obliqueMark(c)}Ce qui flotte</h3>
+<div style="position:absolute;left:24px;top:64px;width:200px;background:var(--ws-surface);border:1px solid var(--ws-line);border-radius:var(--ws-radius-card);box-shadow:var(--ws-shadow-soft);padding:8px 16px">Sur une Carte, le même relief et un filet <code>line</code>.</div></div>
+<div style="${box};width:280px"><h3 class="titre">${obliqueMark(c)}Sans relief</h3>Le même bloc, pour comparer.</div>
+</div>
+<h2>L'ombre dure</h2>
+<p class="note">Sous les chiffres d'un match, ou le seul chiffre mis en avant d'un écran ; dans l'app, sous le score seulement. Elle ne se cumule pas avec le relief doux : <span class="hex">${c.css('shadow-hard')}</span>.</p>
+<div style="${line};align-items:center">
+<span class="numbox ombre on" style="width:52px;height:60px;font-size:var(--ws-font-size-title-1)">3</span><span class="fj">–</span><span class="numbox ombre" style="width:52px;height:60px;font-size:var(--ws-font-size-title-1)">1</span>
+<span class="numbox" style="width:52px;height:60px"><span style="font-size:22px">12</span><span style="font-size:11px">SAM</span></span><span>Un jour, une date : en aplat, sans ombre.</span>
 </div>`,
   )
 }
@@ -294,7 +528,7 @@ function typographyBoard(c: Context): string {
         const size = c.css(`font-size-${role}`, range)
         const lh = lineHeight ? c.css(`line-height-${lineHeight}`, range) : 'normal'
         const fj = family === 'display'
-        return `<tr><td><code>font-size-${role}</code></td><td class="hex">${size} / ${lh}</td><td><div style="font-family:var(--ws-font-${family});font-size:${size};line-height:${lh};${fj ? 'text-transform:uppercase' : ''}">${fj ? 'US Exemple contre FC Fictif' : 'Les convocations du samedi sont envoyées aux familles.'}</div></td></tr>`
+        return `<tr><td><code>font-size-${role}</code></td><td class="hex">${pixels(size)}${lineHeight ? ` / ${pixels(lh)}` : ''} px</td><td><div style="font-family:var(--ws-font-${family});font-size:${size};line-height:${lh};${fj ? 'text-transform:uppercase' : ''}">${fj ? 'US Exemple contre FC Fictif' : 'Les convocations du samedi sont envoyées aux familles.'}</div></td></tr>`
       })
       .join('\n')
   const tools = scale('outils', [
@@ -306,6 +540,7 @@ function typographyBoard(c: Context): string {
     ['body', 'text', 'body'],
     ['body-dense', 'text', 'body-dense'],
     ['table', 'text', 'table'],
+    ['detail', 'text', 'detail'],
     ['caption', 'text', 'caption'],
   ])
   const publication = scale('publication', [
@@ -317,12 +552,30 @@ function typographyBoard(c: Context): string {
     ['body', 'text', 'body'],
     ['caption', 'text', ''],
   ])
+  const people = [
+    ['Lina Castel', 'Licence 25 401 118', 'U13', '200,00 €'],
+    ['Gabriel Ferrand', 'Licence 25 401 204', 'Seniors', '1 120,00 €'],
+  ]
   const amounts = ['1 280,00 €', '11 111,11 €', '904,50 €']
   return page(
     'Typographie',
     'outils',
     `<p class="note">Fjalla One en capitales par le style (Signature 1) pour les titres, les noms et les chiffres ; DM Sans pour le texte. Les tailles viennent des rôles de chaque Gamme.</p>
 <h2>Gamme Outils</h2><div class="panneau"><table><tbody>${tools}</tbody></table></div>
+<h2>Une cellule de Table</h2>
+<p class="note">Le nom au corps (<code>font-size-body</code>), l'information secondaire au détail (<code>font-size-detail</code>), le reste au texte de Table ; 12 px en haut et en bas.</p>
+<div class="panneau"><table style="width:560px;line-height:var(--ws-line-height-table)"><thead><tr><th>Licencié</th><th>Équipe</th><th style="text-align:right">Cotisation</th></tr></thead><tbody>${people
+      .map(
+        ([name, licence, team, amount]) =>
+          `<tr><td style="padding:12px 10px"><span style="font-size:var(--ws-font-size-body);line-height:var(--ws-line-height-body);font-weight:600">${name}</span><br><span style="font-size:var(--ws-font-size-detail);line-height:var(--ws-line-height-detail);color:var(--ws-text-muted)">${licence}</span></td><td>${team}</td><td class="num">${amount}</td></tr>`,
+      )
+      .join('')}</tbody></table></div>
+<h2>Le trait oblique devant un titre</h2>
+<p class="note">ADR 0016 : debout, incliné de 18°, le même dans les deux Gammes. ${pixels(c.css('dimension.band-marker-width'))} × ${pixels(c.css('dimension.band-marker-height'))} px dans les Outils, ${pixels(c.css('dimension.band-marker-section-width'))} × ${pixels(c.css('dimension.band-marker-section-height'))} px devant un titre de section du Site public.</p>
+<div class="panneau" style="display:flex;gap:48px;align-items:center;flex-wrap:wrap">
+<span class="fj titre" style="font-size:var(--ws-font-size-title-3)">${obliqueMark(c)}Recouvrement des cotisations</span>
+<span class="fj titre" style="font-size:var(--ws-font-size-title-2)">${obliqueMark(c)}Titre de section des Outils</span>
+<span class="fj titre" style="font-size:${c.css('font-size-title-3', 'publication')}">${obliqueMark(c, true)}Le week-end, sur le Site public</span></div>
 <h2>Gamme Publication (Site public)</h2>
 <p class="note">La source ne porte encore qu'une échelle de Site public. Aucun rôle pour la vidéo 1080p, l'A4 ni la diapositive.</p>
 <div class="panneau"><table><tbody>${publication}</tbody></table></div>
@@ -334,33 +587,33 @@ function typographyBoard(c: Context): string {
   )
 }
 
-/** Un écran d'app « Programme » : chrome, Écusson à cheval, coin de 24, languette, Boîtes de chiffres. */
+/** Les Signatures dans un écran d'app : chrome, bandes, Écusson à cheval, coin de 24, trait, languette, score. */
 function appScreen(t: ResolvedThemeEntry, c: Context): string {
   const rule = mix(t.theme.chrome, t.theme.onChrome, 0.28)
   const matches = [
     ['12', 'SAM', '15:00', 'US Exemple'],
     ['19', 'SAM', '10:30', 'AS Modèle'],
   ]
-  return `<div style="width:300px;background:var(--ws-background);border-radius:16px;overflow:hidden;border:1px solid var(--ws-line)">
+  return `<div style="background:var(--ws-background);border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--ws-line)">
 <div style="position:relative;height:118px;background:var(--ws-chrome);color:var(--ws-on-chrome);padding:16px">
 <div class="fj" style="font-size:24px">${escapeText(t.name)}</div><div style="font-size:12px;opacity:1">Calendrier U13</div>
 <div style="position:absolute;right:-6px;top:44px">${bands(c, 96, 70, [t.theme.accent, rule], 3, 8)}</div>
 <div style="position:absolute;left:16px;bottom:-26px;z-index:2">${crestOf(t, 48, c)}</div>
 </div>
-<div style="background:var(--ws-background);border-radius:0 24px 0 0;margin-top:-24px;position:relative;padding:40px 12px 12px">
-<h3 style="font-size:var(--ws-font-size-title-3)"><span class="marqueur" style="width:${c.css('dimension.band-marker-width')};height:${c.css('dimension.band-marker-height')};transform:skewX(${c.css('number.band-marker-skew')}deg);margin-right:9px"></span>Prochains matchs</h3>
+<div style="background:var(--ws-background);border-radius:0 24px 0 0;margin-top:-24px;position:relative;padding:60px 16px 16px">
+<h3 class="titre">${obliqueMark(c)}Prochains matchs</h3>
 <div style="display:flex;gap:6px;margin:0 0 10px"><span style="background:var(--ws-chrome);color:var(--ws-on-chrome);border-radius:var(--ws-radius-full);padding:2px 10px" class="fj">Oct.</span><span class="fj" style="border:1px solid var(--ws-line-strong);border-radius:var(--ws-radius-full);padding:2px 10px">Nov.</span></div>
 ${matches
   .map(
     (
       [day, sem, hour, adv],
       i,
-    ) => `<div style="display:flex;gap:12px;align-items:center;background:var(--ws-surface);border:1px solid var(--ws-line);border-radius:var(--ws-radius-card);padding:10px;margin-bottom:10px">
-<span class="numbox${i === 0 ? ' on' : ''}" style="width:52px;height:60px"><span style="font-size:22px">${day}</span><span style="font-size:11px">${sem}</span></span>
-<div><div class="fj" style="font-size:17px">${adv}</div><div style="font-size:13px;color:var(--ws-text-muted)">${hour} · Stade municipal</div><a href="#" style="color:var(--ws-colored-text);font-weight:600;font-size:13px;text-underline-offset:3px">Voir la convocation</a></div></div>`,
+    ) => `<div style="display:flex;gap:12px;align-items:center;background:var(--ws-surface);border-radius:var(--ws-radius-card);box-shadow:var(--ws-shadow-soft);padding:12px;margin-bottom:12px">
+<span class="numbox ${i === 0 ? 'on' : 'date'}" style="width:52px;height:60px"><span style="font-size:22px">${day}</span><span style="font-size:11px">${sem}</span></span>
+<div><div class="fj" style="font-size:var(--ws-font-size-title-3)">${adv}</div><div style="font-size:13px;color:var(--ws-text-muted)">${hour} · Stade municipal</div><a href="#" style="color:var(--ws-colored-text);font-weight:600;font-size:13px;text-underline-offset:3px">Voir la convocation</a></div></div>`,
   )
   .join('')}
-<div style="margin-top:12px"><div style="display:inline-block;background:var(--ws-chrome);color:var(--ws-on-chrome);border-radius:8px 8px 0 0;padding:4px 16px" class="fj">J7</div><div style="border-top:4px solid var(--ws-chrome);background:var(--ws-surface);padding:10px;display:flex;justify-content:center;gap:12px;align-items:center"><span class="numbox on" style="width:44px;height:50px;font-size:28px">3</span><span class="fj">–</span><span class="numbox" style="width:44px;height:50px;font-size:28px">1</span></div></div>
+<div style="margin-top:12px"><div style="display:inline-block;background:var(--ws-chrome);color:var(--ws-on-chrome);border-radius:8px 8px 0 0;padding:4px 16px" class="fj">J7</div><div style="border-top:4px solid var(--ws-chrome);background:var(--ws-surface);padding:10px;display:flex;justify-content:center;gap:12px;align-items:center"><span class="numbox ombre on" style="width:44px;height:50px;font-size:28px">3</span><span class="fj">–</span><span class="numbox ombre" style="width:44px;height:50px;font-size:28px">1</span></div></div>
 </div>
 <nav style="display:flex;background:var(--ws-chrome);color:var(--ws-on-chrome);height:56px">${[
     'Accueil',
@@ -375,24 +628,18 @@ ${matches
 </div>`
 }
 
-/** Un fragment du tableau de bord : barre latérale au chrome et bande de Boîtes de chiffres. */
+/** Les Signatures dans le tableau de bord : la Barre latérale au chrome, sans bandes, et une Carte. */
 function dashboardScreen(t: ResolvedThemeEntry, c: Context): string {
-  return `<div style="display:flex;border:1px solid var(--ws-line);border-radius:8px;overflow:hidden;margin-top:12px;height:190px">
-<aside style="width:120px;background:var(--ws-chrome);color:var(--ws-on-chrome);padding:10px;position:relative;overflow:hidden">${crestOf(t, 30, c)}
-<div class="fj" style="font-size:11px;margin:8px 0 4px">Club</div>
-<div style="font-size:12px;padding:3px 6px">Licences</div><div style="font-size:12px;padding:3px 6px;background:var(--ws-accent);color:var(--ws-on-accent);border-radius:4px">Matchs</div><div style="font-size:12px;padding:3px 6px">Boutique</div>
-<div style="position:absolute;left:-10px;bottom:0">${bands(c, 120, 54, [t.theme.accent, mix(t.theme.chrome, t.theme.onChrome, 0.28)], 3, 7)}</div></aside>
-<div style="flex:1;padding:10px;background:var(--ws-background)"><div style="display:flex;border:1px solid var(--ws-line);border-radius:8px;background:var(--ws-surface)">${[
-    ['Licences', '214'],
-    ['Matchs', '38'],
-    ['Buts', '96'],
-  ]
-    .map(
-      ([l, v], i) =>
-        `<div style="flex:1;padding:8px;${i ? 'border-left:1px solid var(--ws-line)' : ''}"><div style="font-size:12px;color:var(--ws-text-muted)">${l}</div><span class="numbox" style="padding:4px 8px;font-size:18px">${v}</span></div>`,
-    )
-    .join('')}</div>
-<p style="font-size:13px;margin:10px 0 0"><a href="#" style="color:var(--ws-colored-text);font-weight:600">Exporter les licences</a> · <span style="color:var(--ws-text-muted)">texte coloré ${ratio(t.theme.coloredText, c.css('color.neutral.0'))} sur la carte</span></p></div></div>`
+  const entry = 'display:block;font-size:12px;line-height:16px;padding:6px 8px;margin:0 8px'
+  return `<div style="display:flex;background:var(--ws-background);border-radius:8px;overflow:hidden;margin-top:12px;box-shadow:inset 0 0 0 1px var(--ws-line)">
+<aside style="width:108px;flex:none;background:var(--ws-chrome);color:var(--ws-on-chrome);padding:12px 0">
+<div style="padding:0 12px 8px">${crestOf(t, 30, c)}</div>
+<span style="${entry}">Licenciés</span>
+<span style="display:block;border-left:4px solid var(--ws-accent)"><span style="${entry};margin-left:4px;background:var(--ws-surface);color:var(--ws-colored-text);border-radius:var(--ws-radius-control);font-weight:600">Matchs</span></span>
+<span style="${entry}">Boutique</span></aside>
+<div style="flex:1;min-width:0;padding:16px"><div class="carte" style="font-size:13px"><h3 class="titre">${obliqueMark(c)}Cotisations</h3>
+<a href="#" style="color:var(--ws-colored-text);font-weight:600;text-underline-offset:3px">Voir les paiements</a>
+<p style="margin:8px 0 0;color:var(--ws-text-muted)">Texte coloré ${ratio(t.theme.coloredText, c.css('color.neutral.0'))} sur la Carte</p></div></div></div>`
 }
 
 function signaturesBoard(c: Context): string {
@@ -401,16 +648,16 @@ function signaturesBoard(c: Context): string {
     (
       t,
     ) => `<div style="position:relative;overflow:hidden;background:var(--ws-chrome);color:var(--ws-on-chrome);border-radius:8px;height:200px;padding:20px">
-<div style="position:absolute;right:-70px;top:-10px">${bands(c, 220, 210, [t.theme.accent, t.theme.onChrome], 5, 16)}</div>
+<div style="position:absolute;right:-116px;top:-10px">${bands(c, 220, 210, [t.theme.accent, t.theme.onChrome], 5, 16)}</div>
 <div class="fj" style="position:relative;font-size:14px">Prochain match</div>
 <div class="fj" style="position:relative;font-size:34px;line-height:1;max-width:60%">US Exemple<br>contre<br>FC Fictif</div>
-<span class="numbox" style="position:relative;margin-top:10px;padding:4px 10px;font-size:20px;color:var(--ws-text)">Sam. 12 · 15:00</span></div>`,
+<span class="numbox ombre" style="position:relative;margin-top:10px;padding:4px 10px;font-size:20px;color:var(--ws-text)">Sam. 12 · 15:00</span></div>`,
   )
   return page(
     'Signatures',
     'outils',
-    `<p class="note">Les cinq Signatures (ADR 0001) sous chaque Thème : capitales condensées, ombre dure décalée sous les Boîtes de chiffres, chrome foncé avec son coin de 24 et la languette de journée, bandes diagonales (un petit groupe dans le chrome, un trait oblique devant un titre), sans aucun des tics interdits. Pente des bandes ${c.css('number.band-slope')}, trait oblique incliné de ${c.css('number.band-marker-skew')}°, ombre ${c.css('dimension.hard-shadow-x')} / ${c.css('dimension.hard-shadow-y')}.</p>
-<h2>Direction « Programme » : app et tableau de bord</h2>
+    `<p class="note">Les Signatures (ADR 0001, réécrites par l'ADR 0016) sous chaque Thème. Constantes : capitales condensées, chrome foncé et contenu clair, trait oblique devant un titre. De lieu : coin de 24 px sur le chrome, bandes diagonales, ombre dure sous le score. Pente des bandes ${c.css('number.band-slope').replace('.', ',')}, trait incliné de ${c.css('number.band-marker-skew').replace('-', '')}°, ombre dure de ${pixels(c.css('dimension.hard-shadow-x'))} et ${pixels(c.css('dimension.hard-shadow-y'))} px. L'app a son coin et ses bandes ; une page ordinaire du tableau de bord n'a ni l'un ni les autres.</p>
+<h2>Direction « Club-house » : app et tableau de bord</h2>
 ${byTheme(c, (t) => `${appScreen(t, c)}${dashboardScreen(t, c)}`)}
 <h2>Grandes bandes : le bloc en Affiche (Publication, écran de démarrage)</h2>
 ${shown}`,
@@ -445,16 +692,18 @@ function interactionBoard(c: Context): string {
     ['fond', c.css('color.neutral.100')],
     ['chrome', t.theme.chrome],
     ['accent', t.theme.accent],
+    ['teinte', t.theme.themeTint],
+    ['teinte appuyée', t.theme.themeTintStrong],
   ]
   return page(
     'Focus et désactivé',
     'outils',
-    `<p class="note">ADR 0009 : un anneau de focus de ${c.css('dimension.focus-width')}, décalé de ${c.css('dimension.focus-offset')}, dans un rôle fixe du Socle, jamais pris au Thème du Club : l'anneau <code>focus</code> et, dans le décalage, le contre-anneau <code>focus-backing</code> (conseil du ticket #18). Ci-dessous, les fonds où il se pose sous chaque Thème, un champ à sa bordure <code>field-border</code>, et des éléments focalisés sur la carte, le chrome et l'accent. Les cibles : ${c.css('dimension.target-touch')} dans les apps, ${c.css('dimension.target-pointer')} sur le web.</p>
+    `<p class="note">ADR 0009 : un anneau de focus de ${c.css('dimension.focus-width')}, décalé de ${c.css('dimension.focus-offset')}, dans un rôle fixe du Socle, jamais pris au Thème du Club : l'anneau <code>focus</code> et, dans le décalage, le contre-anneau <code>focus-backing</code> (conseil du ticket #18). Ci-dessous, les fonds où il se pose sous chaque Thème, un champ à sa bordure <code>field-border</code>, et des éléments focalisés à la Teinte du Thème, sur le chrome et sur l'accent. Les cibles : ${c.css('dimension.target-touch')} dans les apps, ${c.css('dimension.target-pointer')} sur le web.</p>
 ${byTheme(
   c,
   (
     t,
-  ) => `<table><thead><tr><th>Fond</th><th></th><th>Hex</th><th>Encre claire</th><th>Encre foncée</th></tr></thead><tbody>${backgrounds(
+  ) => `<table class="serree"><thead><tr><th>Fond</th><th></th><th>Hex</th><th>Encre claire</th><th>Encre foncée</th></tr></thead><tbody>${backgrounds(
     t,
   )
     .map(
@@ -462,8 +711,8 @@ ${byTheme(
         `<tr><td>${name}</td><td><span class="pastille" style="background:${v}"></span></td><td class="hex">${v}</td><td class="num">${ratio(c.css('color.ink.light'), v ?? '')}</td><td class="num">${ratio(c.css('color.ink.dark'), v ?? '')}</td></tr>`,
     )
     .join('')}</tbody></table>
-<p style="display:flex;gap:12px;margin:12px 0 0;flex-wrap:wrap"><span style="background:var(--ws-chrome);color:var(--ws-on-chrome);padding:8px 14px;border-radius:4px" class="fj">Bouton plein</span><span class="fj" style="border:2px solid var(--ws-colored-text);color:var(--ws-colored-text);padding:6px 12px;border-radius:4px">Bouton à contour</span><span style="display:inline-flex;align-items:center;justify-content:center;width:${c.css('dimension.target-touch')};height:${c.css('dimension.target-touch')};outline:1px dashed var(--ws-line-strong)">${icon('croix', 24)}</span></p>
-<p style="display:flex;gap:16px;margin:16px 0 0;flex-wrap:wrap;align-items:center"><input aria-label="Nom" value="Dupont" style="font:inherit;padding:8px;border:1px solid var(--ws-field-border);border-radius:var(--ws-radius-control);background:var(--ws-surface);width:110px"><span class="fj" style="${FOCUS};border:2px solid var(--ws-colored-text);color:var(--ws-colored-text);padding:6px 12px;border-radius:4px">Sur la carte</span></p>
+<p style="display:flex;gap:8px;align-items:center;margin:12px 0 0;flex-wrap:wrap"><span style="background:var(--ws-chrome);color:var(--ws-on-chrome);padding:8px 12px;border-radius:4px" class="fj">Bouton plein</span><span class="fj" style="background:var(--ws-theme-tint);color:var(--ws-colored-text);padding:8px 12px;border-radius:4px">Bouton teinté</span><span style="display:inline-flex;align-items:center;justify-content:center;width:${c.css('dimension.target-touch')};height:${c.css('dimension.target-touch')};outline:1px dashed var(--ws-line-strong)">${icon('croix', 24)}</span></p>
+<p style="display:flex;gap:16px;margin:16px 0 0;flex-wrap:wrap;align-items:center"><input aria-label="Nom" value="Dupont" style="font:inherit;padding:8px;border:1px solid var(--ws-field-border);border-radius:var(--ws-radius-control);background:var(--ws-surface);width:110px"><span class="fj" style="${FOCUS};background:var(--ws-theme-tint);color:var(--ws-colored-text);padding:8px 12px;border-radius:4px">Sur la teinte</span></p>
 <p style="display:flex;gap:16px;margin:12px 0 0;padding:12px;background:var(--ws-chrome);border-radius:8px;flex-wrap:wrap"><span class="fj" style="${FOCUS};color:var(--ws-on-chrome);padding:6px 12px">Sur le chrome</span><span class="fj" style="${FOCUS};background:var(--ws-accent);color:var(--ws-on-accent);padding:6px 12px;border-radius:4px">Onglet d'accent</span></p>`,
 )}`,
   )
@@ -567,7 +816,7 @@ ${confront('Néo, membres clairs', source('mascotte.html', `<div style="${layer}
 <div class="panneau"><h3>Fond clair ${TO_VALIDATE}</h3>${img('logo.svg', 'width:200px')}<p class="avert"><code>logo.svg</code> : sans liseré.</p></div>
 <div class="panneau" style="background:${night};color:${light}"><h3>Fond sombre ${TO_VALIDATE}</h3>${img('logo-fond-sombre.svg', 'width:200px')}<p class="avert" style="color:${light}"><code>logo-fond-sombre.svg</code> : le liseré blanc détache le disque.</p></div>
 <div class="panneau" style="background:${blue};color:${white}"><h3>Sur le bleu ${TO_VALIDATE}</h3>${img('logo-fond-sombre.svg', 'width:200px')}</div>
-<div class="panneau"><h3>Mono ${TO_VALIDATE}</h3><div style="display:flex;gap:12px">${img('logo-mono.svg', 'width:160px')}<span style="background:${c.css('color.neutral.100')};padding:8px">${img('logo-mono.svg', 'width:144px')}</span></div><p class="avert"><code>logo-mono.svg</code> : une seule encre, les blancs évidés.</p></div>
+<div class="panneau"><h3>Mono ${TO_VALIDATE}</h3><div style="display:flex;gap:12px">${img('logo-mono.svg', 'width:130px')}<span style="background:${c.css('color.neutral.100')};padding:8px">${img('logo-mono.svg', 'width:114px')}</span></div><p class="avert"><code>logo-mono.svg</code> : une seule encre, les blancs évidés.</p></div>
 <div class="panneau"><h3>Logotype seul ${TO_VALIDATE}</h3>${img('logotype.svg', 'width:280px')}<p class="avert"><code>logotype.svg</code> : les lettres du logo, en ligne.</p></div>
 <div class="panneau"><h3>PNG des E-mails ${TO_VALIDATE}</h3><img src="./identite/logo-email.png" width="160" alt=""><p class="avert"><code>logo-email.png</code> : 320 px, affiché à 160 px, sans transparence.</p></div>
 </div>
@@ -588,8 +837,10 @@ ${neo('neo-membres-bleu-nuit.svg', 144, c.css('color.neutral.100'))}
   )
 }
 
-/** Les glyphes métier, et pour chacun l'ancien glyphe et des voisins de Material Symbols Rounded. */
-const GLYPHS: { fichier: string; nom: string; ancien: string; voisins: string[] }[] = [
+/** Les glyphes métier, et pour chacun l'ancien glyphe, s'il existait, et des voisins de Material Symbols Rounded. */
+const GLYPHS: { fichier: string; nom: string; ancien?: string; voisins: string[] }[] = [
+  { fichier: 'cone', nom: 'Cône', voisins: ['sports', 'fitness_center'] },
+  { fichier: 'joueur', nom: 'Joueur', voisins: ['directions_run', 'sprint'] },
   { fichier: 'score', nom: 'Score', ancien: '\ue800', voisins: ['scoreboard', 'timer'] },
   {
     fichier: 'classement',
@@ -628,7 +879,7 @@ function iconsBoard(c: Context): string {
     (
       g,
     ) => `<tr><td><strong>${g.nom}</strong> ${TO_VALIDATE}<br><code>icones/${g.fichier}.svg</code><br><code>icones/${g.fichier}-plein.svg</code></td>
-<td>${old ? `<span class="wi">${g.ancien}</span>` : '—'}</td>
+<td>${old && g.ancien ? `<span class="wi">${g.ancien}</span>` : '—'}</td>
 <td><span style="display:flex;gap:12px;align-items:center">${glyph(g.fichier, 24)}${g.voisins.map((v) => ms(v, 24)).join('')}${FAMILY.slice(
       0,
       3,
@@ -650,13 +901,13 @@ function iconsBoard(c: Context): string {
     `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
 <style>.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;display:inline-block;white-space:nowrap;-webkit-font-feature-settings:'liga';font-feature-settings:'liga'}
 ${old ? "@font-face{font-family:'WebisportIcons';src:url(./sources/WebisportIcons.ttf)}.wi{font-family:'WebisportIcons';font-size:32px;line-height:1}" : ''}</style>
-<p class="note">ADR 0005 : une seule famille, Material Symbols Rounded (graisse 400, contour, plein pour l'état actif). Les glyphes métier de <code>WebisportIcons</code> sont redessinés à la main sur sa grille et son trait (amendement de l'ADR 0010), chacun en contour et en plein (<code>icones/&lt;nom&gt;-plein.svg</code>), et posés ici à côté de la famille, à 24 et à 48 px. Ils sont <strong>à valider</strong> par Victor (#21). Material Symbols Rounded vient de Google Fonts : sans réseau, ses glyphes s'affichent en toutes lettres.</p>
+<p class="note">ADR 0005 : une seule famille, Material Symbols Rounded (graisse 400, contour, plein pour l'état actif). Les glyphes métier de <code>WebisportIcons</code>, puis le cône (Entraînements) et le joueur (Stages) de « Club-house », sont dessinés à la main sur sa grille et son trait (amendement de l'ADR 0010), chacun en contour et en plein (<code>icones/&lt;nom&gt;-plein.svg</code>), et posés ici à côté de la famille, à 24 et à 48 px. Ils sont <strong>à valider</strong> par Victor (#21 ; le cône et le joueur, #71). Material Symbols Rounded vient de Google Fonts : sans réseau, ses glyphes s'affichent en toutes lettres.</p>
 <div class="panneau"><table><thead><tr><th>Glyphe</th><th>Ancien</th><th>À 24 px, avec la famille</th><th>À 48 px</th><th>Plein (état actif), avec la famille pleine</th><th>Sur le chrome : contour, plein</th></tr></thead><tbody>
 ${lines}
 </tbody></table></div>
 <h2>Sur la grille</h2>
 <p class="note">Chaque glyphe à 10 px par unité : la grille de 24, la zone utile de 20 (cadre), le trait de 2 et ses bouts ronds.</p>
-<div class="panneau" style="display:flex;gap:16px;flex-wrap:wrap">${GLYPHS.flatMap((g) => [`<figure style="margin:0">${grid(g.fichier)}<figcaption class="avert">${g.nom}</figcaption></figure>`, `<figure style="margin:0">${grid(`${g.fichier}-plein`)}<figcaption class="avert">${g.nom}, plein</figcaption></figure>`]).join('')}
+<div class="panneau" style="display:grid;grid-template-columns:repeat(4,240px);gap:16px">${GLYPHS.flatMap((g) => [`<figure style="margin:0">${grid(g.fichier)}<figcaption class="avert">${g.nom}</figcaption></figure>`, `<figure style="margin:0">${grid(`${g.fichier}-plein`)}<figcaption class="avert">${g.nom}, plein</figcaption></figure>`]).join('')}
 <figure style="margin:0"><span style="display:inline-block;width:240px;height:240px;background-image:linear-gradient(${c.css('color.neutral.200')} 1px,transparent 1px),linear-gradient(90deg,${c.css('color.neutral.200')} 1px,transparent 1px);background-size:10px 10px;line-height:0">${ms('sports', 240)}</span><figcaption class="avert">Material : <code>sports</code>, pour le trait</figcaption></figure></div>`,
   )
 }
@@ -703,8 +954,10 @@ ${byTheme(c, render)}`,
 }
 
 const BOARDS: Record<string, (c: Context) => string> = {
+  theme: themeBoard,
   couleur: colorBoard,
   typographie: typographyBoard,
+  relief: reliefBoard,
   signatures: signaturesBoard,
   ecusson: crestBoard,
   'focus-et-desactive': interactionBoard,
@@ -752,6 +1005,10 @@ async function main() {
   console.log(`${pages.size} pages dans ${OUTPUT}`)
 
   if (!process.argv.includes('--captures')) return
+  // `--captures theme icones` : seulement ces pages-là.
+  const chosen = process.argv.slice(process.argv.indexOf('--captures') + 1)
+  const unknown = chosen.filter((id) => !pages.has(`${id}.html`))
+  if (unknown.length > 0) throw new Error(`Planche inconnue : ${unknown.join(', ')}`)
   const chrome = ['google-chrome', 'chromium', 'chromium-browser'].find((b) => {
     try {
       execFileSync('which', [b], { stdio: 'ignore' })
@@ -761,22 +1018,49 @@ async function main() {
     }
   })
   if (!chrome) throw new Error('aucun Chrome dans le PATH pour les captures')
-  for (const name of pages.keys()) {
-    const png = join(OUTPUT, name.replace(/\.html$/, '.png'))
-    const height =
-      { 'signatures.html': 5000, 'couleur.html': 2400, 'identite.html': 3700, 'icones.html': 2600 }[
-        name
-      ] ?? 2000
-    execFileSync(chrome, [
-      '--headless=new',
-      '--disable-gpu',
-      '--hide-scrollbars',
-      `--window-size=1400,${height}`,
-      `--screenshot=${png}`,
-      `file://${join(OUTPUT, name)}`,
-    ])
-    if (existsSync(png)) console.log(png)
+  // Quatre Chrome au plus à la fois, chacun dans son profil jetable.
+  const waiting = [...pages.keys()].filter(
+    (name) => chosen.length === 0 || chosen.includes(name.replace(/\.html$/, '')),
+  )
+  const profiles = mkdtempSync(join(tmpdir(), 'planches-'))
+  try {
+    await Promise.all(
+      Array.from({ length: 4 }, async (_, i) => {
+        for (let name = waiting.shift(); name; name = waiting.shift())
+          console.log(await capture(chrome, join(profiles, String(i)), name))
+      }),
+    )
+  } finally {
+    rmSync(profiles, { recursive: true, force: true })
   }
+}
+
+const run = promisify(execFile)
+
+/** Capture une page à sa hauteur entière, mesurée polices chargées : une Planche coupée ne se juge pas. */
+async function capture(chrome: string, profile: string, name: string): Promise<string> {
+  const png = join(OUTPUT, name.replace(/\.html$/, '.png'))
+  const launch = (height: number, ...args: string[]) =>
+    run(
+      chrome,
+      [
+        '--headless=new',
+        '--disable-gpu',
+        '--hide-scrollbars',
+        `--user-data-dir=${profile}`,
+        '--virtual-time-budget=5000',
+        `--window-size=1400,${height}`,
+        ...args,
+        `file://${join(OUTPUT, name)}`,
+      ],
+      { maxBuffer: 64 * 1024 * 1024 },
+    )
+  const { stdout } = await launch(1000, '--dump-dom')
+  const height = Number(/<html[^>]* data-height="(\d+)"/.exec(stdout)?.[1])
+  if (!height) throw new Error(`${name} : hauteur de la page introuvable`)
+  await launch(height, `--screenshot=${png}`)
+  if (!existsSync(png)) throw new Error(`${name} : capture non écrite`)
+  return png
 }
 
 if (import.meta.main) await main()
