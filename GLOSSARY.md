@@ -135,7 +135,7 @@ Ce que la personne vient traiter sur un écran : la description d'une Tâche, la
 _Avoid_: contenu principal, information clé
 
 **Repères de clic** :
-Ce qui fait voir, sans le deviner, qu'un élément d'un Outil web se clique : le soulignement d'un Lien du contenu, l'indication d'une Boîte de chiffres pressable (« Filtrer », « Filtre actif », « Voir »), le Bouton « Actions » d'une ligne de Table. Les entrées de la Barre latérale, les Onglets et les Boutons ont déjà la leur, par leur forme. Règle `click-cue` (#45).
+Ce qui fait voir, sans le deviner, qu'un élément d'un Outil web se clique : le soulignement d'un Lien du contenu, l'indication d'une Carte de chiffres pressable (« Filtrer », « Filtre actif », « Voir »), le Bouton « Actions » d'une ligne de Table. Les entrées de la Barre latérale, les Onglets et les Boutons ont déjà la leur, par leur forme. Règle `click-cue` (#45).
 _Avoid_: affordance, call-to-action, indices de clic
 
 **Bloc** :

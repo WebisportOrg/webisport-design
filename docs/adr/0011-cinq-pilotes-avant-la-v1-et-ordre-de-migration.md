@@ -52,6 +52,16 @@ Il n'y a donc aucun widget dans `webisport_design`, qui livre le `ThemeData` et 
 
 **Amendement ([#43](https://github.com/WebisportOrg/webisport-design/issues/43), décembre 2026).** Le tableau de bord passe de l'étape 5 à l'étape 4, en parallèle des apps. Sa seule dépendance technique est le Thème résolu (étape 3) ; les apps ne lui apportaient que l'expérience d'un premier Pilote et la validation sur FC Carros. Avec la règle « un Support qui n'a pas encore migré migre la prochaine fois qu'on y travaille, avant tout autre travail » (Après la v1), l'ordre d'origine gelait tout travail sur le tableau de bord jusqu'à la fin du Pilote apps. Le Site public et le Studio gardent leur place. Décidé par Victor en ouvrant la carte de migration du plugin vers le design system (plugin-webisport).
 
+**Amendement (Question [Passer au design system remanié : Clubs en v4, specs du Pilote et Webigestion](https://github.com/WebisportOrg/webisport-design/issues/64), décembre 2026).** Les Pilotes des Outils ne sont plus menés en parallèle : ils passent à « Club-house » ([ADR 0016](0016-direction-club-house.md)) l'un après l'autre.
+
+1. **La `0.12.0`** porte toute la direction en une seule version : règle de dérivation v4, valeurs, crible, Fiches, Modèles, Planches.
+2. **Webigestion** monte en premier. Ses erreurs se voient chez l'équipe, avant de toucher un outil que des Clubs emploient en production. Il n'éprouve ni les Thèmes de Club, ni la règle v4, ni le code PHP.
+3. **Le plugin** prend la `0.12.x` dans une petite release, avec « Couleurs et Écusson » en « Club-house ». Le parc est recalculé en v4 le même jour. Cette release précède le recalcul, parce que le plugin refuse une version de règle qu'il ne connaît pas.
+4. **La première tranche du tableau de bord** repart de zéro, spec comprise. Elle n'est livrée que lorsque tous les sites sont en v4.
+5. **Les apps** suivent cette tranche, avec leur propre Carte, directement en « Club-house ». Ce sont les Supports les plus vus, et les plus coûteux à corriger à cause des stores.
+
+Le Site public et le Studio gardent leur place. Là où cet ADR demande des écrans relus face à la direction « Programme », lire « Club-house » pour les Outils.
+
 Les trois jeux de couleurs d'un Club (ADR 0004) disparaissent un à un :
 
 - les paramètres `couleur_1/2` sont repris dans le Thème résolu à l'étape 3 ;

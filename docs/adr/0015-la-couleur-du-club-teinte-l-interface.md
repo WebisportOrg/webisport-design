@@ -68,6 +68,8 @@ Des sujets différents prennent la couleur de leur sujet ; les parts ou les éta
 
 Tout le parc est recalculé par `webisport-design deriver` avant que les écrans qui emploient ces rôles arrivent chez un Club. Si un rôle manque malgré tout, le Support prend un neutre fixe pour les teintes et le chrome pour le trait et les séries. Il ne dérive rien, ne rejette pas le Thème et ne revient pas à un ancien calcul. Tout enregistrement exige la version 4.
 
+**Amendement (Question [Passer au design system remanié : Clubs en v4, specs du Pilote et Webigestion](https://github.com/WebisportOrg/webisport-design/issues/64), décembre 2026).** Une seule exception : la section « Couleurs et Écusson » du tableau de bord passe à « Club-house » dans la release du plugin qui apporte la version 4, quelques heures avant le recalcul du parc, fait le même jour. Le plugin refuse une version de règle qu'il ne connaît pas, donc sa release vient forcément d'abord. D'ici au recalcul, les teintes de cette section prennent leur neutre fixe.
+
 ## Pistes écartées
 
 - **Garder la teinte du chrome dans tous les cas** : l'interface d'un Club « Jaune et ciel » ou « Noir et orange » resterait grise.
