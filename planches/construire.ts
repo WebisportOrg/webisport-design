@@ -224,32 +224,37 @@ h1, h2, h3, .fj { font-family: var(--ws-font-display); font-weight: 400; text-tr
 h1 { font-size: var(--ws-font-size-title-1); margin: 0 0 8px; }
 h2 { font-size: var(--ws-font-size-title-2); margin: 32px 0 12px; }
 h3 { font-size: var(--ws-font-size-title-3); margin: 0 0 8px; }
+a { color: var(--ws-colored-text); text-underline-offset: 3px; }
 p.note { color: var(--ws-text-muted); max-width: 80ch; margin: 0 0 16px; }
+.grille + p.note { margin-top: 16px; }
 .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
 .grille.large { grid-template-columns: repeat(auto-fill, minmax(600px, 1fr)); gap: 32px 24px; }
 .panneau { background: var(--ws-surface); border-radius: var(--ws-radius-card); box-shadow: var(--ws-shadow-soft); padding: 16px; }
 .fond { min-width: 0; }
 .fond .nom-theme { font-size: var(--ws-font-size-body); }
 .bandes { overflow: visible; }
-.cartes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.carte { background: var(--ws-surface); border-radius: var(--ws-radius-card); box-shadow: var(--ws-shadow-soft); padding: 16px; min-width: 0; }
+.cartes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ws-space-24); }
+.carte { background: var(--ws-surface); border-radius: var(--ws-radius-card); box-shadow: var(--ws-shadow-soft); padding: var(--ws-space-24); min-width: 0; }
 .carte.entiere { grid-column: 1 / -1; }
 .carte h3, .titre { display: flex; align-items: center; gap: 9px; }
 .nom-theme { font-size: var(--ws-font-size-caption); color: var(--ws-text-muted); margin: 0 0 8px; }
 .avert { font-size: var(--ws-font-size-caption); color: var(--ws-text-muted); margin: 8px 0 0; }
-code, .hex { font-family: ui-monospace, monospace; font-size: 12px; }
+.avert > svg { vertical-align: -1px; }
+code, .hex { font-family: ui-monospace, monospace; font-size: 12px; text-transform: none; }
 table { border-collapse: collapse; font-size: var(--ws-font-size-table); }
 th { font-family: var(--ws-font-display); font-weight: 400; text-transform: uppercase; color: var(--ws-text-muted); text-align: left; border-bottom: 2px solid var(--ws-line-strong); padding: 6px 10px; }
 td { border-bottom: 1px solid var(--ws-line); padding: 6px 10px; vertical-align: middle; }
 table.serree { width: 100%; }
 .serree th, .serree td { padding: 6px 4px; }
+.serree th:nth-child(n+4) { text-align: right; }
 .serree .pastille { width: 28px; }
 td.num { font-family: var(--ws-font-display); font-variant-numeric: tabular-nums; text-align: right; }
 .pastille { display: inline-block; width: 44px; height: 28px; border-radius: var(--ws-radius-control); border: 1px solid var(--ws-line); vertical-align: middle; }
-.arbitrer { font-size: 11px; font-weight: 600; color: var(--ws-warning); background: var(--ws-warning-tint); border: 1px solid currentColor; border-radius: var(--ws-radius-full); padding: 0 6px; }
+.arbitrer { display: inline-block; vertical-align: middle; font-family: var(--ws-font-text); line-height: 16px; text-transform: none; font-size: 11px; font-weight: 600; color: var(--ws-warning); background: var(--ws-warning-tint); border: 1px solid currentColor; border-radius: var(--ws-radius-full); padding: 0 6px; }
 .statut { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: var(--ws-font-size-caption); line-height: var(--ws-line-height-caption); padding: 4px 8px; border-radius: var(--ws-radius-control); white-space: nowrap; }
 .etiquette { display: inline-block; font-weight: 600; font-size: var(--ws-font-size-caption); line-height: var(--ws-line-height-caption); padding: 4px 8px; border-radius: var(--ws-radius-control); white-space: nowrap; }
-.numbox { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; background: var(--ws-surface); border-radius: var(--ws-radius-control); font-family: var(--ws-font-display); font-variant-numeric: tabular-nums; }
+.bouton { display: inline-block; font-weight: var(--ws-font-weight-semibold); font-size: var(--ws-font-size-body-dense); line-height: var(--ws-line-height-body-dense); padding: 8px 12px; border-radius: var(--ws-radius-control); white-space: nowrap; }
+.numbox { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; background: var(--ws-surface); border-radius: var(--ws-radius-control); font-family: var(--ws-font-display); font-variant-numeric: tabular-nums; text-transform: uppercase; }
 .numbox.ombre { border: 1px solid var(--ws-line); box-shadow: var(--ws-shadow-hard); }
 .numbox.date { background: var(--ws-background); }
 .numbox.on { background: var(--ws-chrome); color: var(--ws-on-chrome); border-color: var(--ws-chrome); }
@@ -474,10 +479,10 @@ function themePanel(t: ResolvedThemeEntry, c: Context): string {
     )
     .join('')}</div></div>
 <div class="carte">${title('Le texte coloré')}
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">${backdrops
+<div style="display:grid;gap:4px">${backdrops
     .map(
       ([name, v]) =>
-        `<span style="display:flex;justify-content:space-between;gap:4px;${name === 'theme-tint-strong' ? 'grid-column:1/-1;' : ''}background:${v};color:${r.coloredText};box-shadow:inset 0 0 0 1px var(--ws-line);padding:4px 6px;font-size:11px;line-height:16px;font-weight:600"><span>${name}</span><span>${ratio(r.coloredText, v)}</span></span>`,
+        `<span style="display:flex;justify-content:space-between;gap:4px;background:${v};color:${r.coloredText};box-shadow:inset 0 0 0 1px var(--ws-line);padding:4px 6px;font-size:11px;line-height:16px;font-weight:600"><span>${name}</span><span>${ratio(r.coloredText, v)}</span></span>`,
     )
     .join('')}</div></div>
 <div class="carte">${title('Le Club et les sujets')}
@@ -520,7 +525,7 @@ function reliefBoard(c: Context): string {
 <p class="note">Sous les chiffres d'un match, ou le seul chiffre mis en avant d'un écran ; dans l'app, sous le score seulement. Elle ne se cumule pas avec le relief doux : <span class="hex">${c.css('shadow-hard')}</span>.</p>
 <div style="${line};align-items:center">
 <span class="numbox ombre on" style="width:52px;height:60px;font-size:var(--ws-font-size-title-1)">3</span><span class="fj">–</span><span class="numbox ombre" style="width:52px;height:60px;font-size:var(--ws-font-size-title-1)">1</span>
-<span class="numbox" style="width:52px;height:60px"><span style="font-size:var(--ws-font-size-title-2);line-height:var(--ws-line-height-title-2)">12</span><span style="font-size:var(--ws-font-size-label);line-height:var(--ws-line-height-label)">SAM</span></span><span>Un jour, une date : en aplat, sans ombre.</span>
+<span class="numbox" style="width:52px;height:60px"><span style="font-size:var(--ws-font-size-title-2);line-height:var(--ws-line-height-title-2)">12</span><span style="font-size:var(--ws-font-size-label);line-height:var(--ws-line-height-label)">Sam</span></span><span>Un jour, une date : en aplat, sans ombre.</span>
 </div>`,
   )
 }
@@ -595,18 +600,18 @@ function typographyBoard(c: Context): string {
 function appScreen(t: ResolvedThemeEntry, c: Context): string {
   const rule = mix(t.theme.chrome, t.theme.onChrome, 0.28)
   const matches = [
-    ['12', 'SAM', '15:00', 'US Exemple'],
-    ['19', 'SAM', '10:30', 'AS Modèle'],
+    ['12', 'Sam', '15:00', 'US Exemple'],
+    ['19', 'Sam', '10:30', 'AS Modèle'],
   ]
   return `<div style="background:var(--ws-background);border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--ws-line)">
 <div style="position:relative;height:118px;background:var(--ws-chrome);color:var(--ws-on-chrome);padding:16px">
-<div class="fj" style="font-size:24px">${escapeText(t.name)}</div><div style="font-size:12px;opacity:1">Calendrier U13</div>
-<div style="position:absolute;right:-6px;top:44px">${bands(c, 96, 70, [t.theme.accent, rule], 3, 8)}</div>
+<div class="fj" style="font-size:24px">Matchs</div><div style="font-size:12px">Calendrier U13</div>
+<div style="position:absolute;right:-6px;top:28px">${bands(c, 96, 70, [t.theme.accent, rule, rule], 3, 8)}</div>
 <div style="position:absolute;left:16px;bottom:-26px;z-index:2">${crestOf(t, 48, c)}</div>
 </div>
 <div style="background:var(--ws-background);border-radius:0 24px 0 0;margin-top:-24px;position:relative;padding:60px 16px 16px">
 <h3 class="titre">${obliqueMark(c)}Prochains matchs</h3>
-<div style="display:flex;gap:6px;margin:0 0 10px"><span style="background:var(--ws-chrome);color:var(--ws-on-chrome);border-radius:var(--ws-radius-full);padding:2px 10px" class="fj">Oct.</span><span class="fj" style="border:1px solid var(--ws-line-strong);border-radius:var(--ws-radius-full);padding:2px 10px">Nov.</span></div>
+<div style="display:flex;gap:8px;margin:0 0 12px"><span class="bouton" style="background:var(--ws-chrome);color:var(--ws-on-chrome);border-radius:var(--ws-radius-full)">Octobre</span><span class="bouton" style="background:var(--ws-surface);box-shadow:inset 0 0 0 1px var(--ws-line-strong);border-radius:var(--ws-radius-full)">Novembre</span></div>
 ${matches
   .map(
     (
@@ -617,7 +622,7 @@ ${matches
 <div><div class="fj" style="font-size:var(--ws-font-size-title-3)">${adv}</div><div style="font-size:var(--ws-font-size-detail);color:var(--ws-text-muted)">${hour} · Stade municipal</div><a href="#" style="color:var(--ws-colored-text);font-weight:600;font-size:var(--ws-font-size-detail);text-underline-offset:3px">Voir la convocation</a></div></div>`,
   )
   .join('')}
-<div style="margin-top:12px"><div style="display:inline-block;background:var(--ws-chrome);color:var(--ws-on-chrome);border-radius:8px 8px 0 0;padding:4px 16px" class="fj">J7</div><div style="border-top:4px solid var(--ws-chrome);background:var(--ws-surface);padding:10px;display:flex;justify-content:center;gap:12px;align-items:center"><span class="numbox ombre on" style="width:52px;height:60px;font-size:var(--ws-font-size-title-1)">3</span><span class="fj">–</span><span class="numbox ombre" style="width:52px;height:60px;font-size:var(--ws-font-size-title-1)">1</span></div></div>
+<div style="margin-top:12px"><div style="width:fit-content;background:var(--ws-chrome);color:var(--ws-on-chrome);border-radius:8px 8px 0 0;padding:6px 16px 2px" class="fj">J7</div><div style="border-top:4px solid var(--ws-chrome);background:var(--ws-surface);padding:10px;display:flex;justify-content:center;gap:12px;align-items:center"><span class="numbox ombre on" style="width:52px;height:60px;font-size:var(--ws-font-size-title-1)">3</span><span class="fj">–</span><span class="numbox ombre" style="width:52px;height:60px;font-size:var(--ws-font-size-title-1)">1</span></div></div>
 </div>
 <nav style="display:flex;background:var(--ws-chrome);color:var(--ws-on-chrome);height:56px">${[
     'Accueil',
@@ -641,7 +646,7 @@ function dashboardScreen(t: ResolvedThemeEntry, c: Context): string {
 <span style="${entry}">Licenciés</span>
 <span style="display:block;border-left:4px solid var(--ws-accent)"><span style="${entry};margin-left:4px;background:var(--ws-surface);color:var(--ws-colored-text);border-radius:var(--ws-radius-control);font-weight:600">Matchs</span></span>
 <span style="${entry}">Boutique</span></aside>
-<div style="flex:1;min-width:0;padding:16px"><div class="carte" style="font-size:13px"><h3 class="titre">${obliqueMark(c)}Cotisations</h3>
+<div style="flex:1;min-width:0;padding:16px"><div class="carte" style="padding:16px;font-size:13px"><h3 class="titre">${obliqueMark(c)}Cotisations</h3>
 <a href="#" style="color:var(--ws-colored-text);font-weight:600;text-underline-offset:3px">Voir les paiements</a>
 <p style="margin:8px 0 0;color:var(--ws-text-muted)">Texte coloré ${ratio(t.theme.coloredText, c.css('color.neutral.0'))} sur la Carte</p></div></div></div>`
 }
@@ -653,7 +658,7 @@ function signaturesBoard(c: Context): string {
       t,
     ) => `<div style="position:relative;overflow:hidden;background:var(--ws-chrome);color:var(--ws-on-chrome);border-radius:8px;height:200px;padding:20px">
 <div style="position:absolute;right:-116px;top:-10px">${bands(c, 220, 210, [t.theme.accent, t.theme.onChrome], 5, 16)}</div>
-<div class="fj" style="position:relative;font-size:14px">Prochain match</div>
+<div class="fj" style="position:relative;font-size:14px;margin-bottom:6px">Prochain match</div>
 <div class="fj" style="position:relative;font-size:34px;line-height:1;max-width:60%">US Exemple<br>contre<br>FC Fictif</div>
 <span class="numbox ombre" style="position:relative;margin-top:10px;padding:4px 10px;font-size:20px;color:var(--ws-text)">Sam. 12 · 15:00</span></div>`,
   )
@@ -702,7 +707,7 @@ function interactionBoard(c: Context): string {
   return page(
     'Focus et désactivé',
     'outils',
-    `<p class="note">ADR 0009 : un anneau de focus de ${c.css('dimension.focus-width')}, décalé de ${c.css('dimension.focus-offset')}, dans un rôle fixe du Socle, jamais pris au Thème du Club : l'anneau <code>focus</code> et, dans le décalage, le contre-anneau <code>focus-backing</code> (conseil du ticket #18). Ci-dessous, les fonds où il se pose sous chaque Thème, un champ à sa bordure <code>field-border</code>, et des éléments focalisés à la Teinte du Thème, sur le chrome et sur l'accent. Les cibles : ${c.css('dimension.target-touch')} dans les apps, ${c.css('dimension.target-pointer')} sur le web.</p>
+    `<p class="note">ADR 0009 : un anneau de focus de ${pixels(c.css('dimension.focus-width'))} px, décalé de ${pixels(c.css('dimension.focus-offset'))} px, dans un rôle fixe du Socle, jamais pris au Thème du Club : l'anneau <code>focus</code> et, dans le décalage, le contre-anneau <code>focus-backing</code> (conseil du ticket #18). Ci-dessous, les fonds où il se pose sous chaque Thème, un champ à sa bordure <code>field-border</code>, et des éléments focalisés à la Teinte du Thème, sur le chrome et sur l'accent. Les cibles : ${pixels(c.css('dimension.target-touch'))} px dans les apps, ${pixels(c.css('dimension.target-pointer'))} px sur le web. Le désactivé : fond <code>background</code>, texte <code>text-muted</code> et bordure tiretée <code>field-border</code>, jamais d'opacité.</p>
 ${byTheme(
   c,
   (
@@ -715,9 +720,9 @@ ${byTheme(
         `<tr><td>${name}</td><td><span class="pastille" style="background:${v}"></span></td><td class="hex">${v}</td><td class="num">${ratio(c.css('color.ink.light'), v ?? '')}</td><td class="num">${ratio(c.css('color.ink.dark'), v ?? '')}</td></tr>`,
     )
     .join('')}</tbody></table>
-<p style="display:flex;gap:8px;align-items:center;margin:12px 0 0;flex-wrap:wrap"><span style="background:var(--ws-chrome);color:var(--ws-on-chrome);padding:8px 12px;border-radius:4px" class="fj">Bouton plein</span><span class="fj" style="background:var(--ws-theme-tint);color:var(--ws-colored-text);padding:8px 12px;border-radius:4px">Bouton teinté</span><span style="display:inline-flex;align-items:center;justify-content:center;width:${c.css('dimension.target-touch')};height:${c.css('dimension.target-touch')};outline:1px dashed var(--ws-line-strong)">${icon('croix', 24)}</span></p>
-<p style="display:flex;gap:16px;margin:16px 0 0;flex-wrap:wrap;align-items:center"><input aria-label="Nom" value="Dupont" style="font:inherit;padding:8px;border:1px solid var(--ws-field-border);border-radius:var(--ws-radius-control);background:var(--ws-surface);width:110px"><span class="fj" style="${FOCUS};background:var(--ws-theme-tint);color:var(--ws-colored-text);padding:8px 12px;border-radius:4px">Sur la teinte</span></p>
-<p style="display:flex;gap:16px;margin:12px 0 0;padding:12px;background:var(--ws-chrome);border-radius:8px;flex-wrap:wrap"><span class="fj" style="${FOCUS};color:var(--ws-on-chrome);padding:6px 12px">Sur le chrome</span><span class="fj" style="${FOCUS};background:var(--ws-accent);color:var(--ws-on-accent);padding:6px 12px;border-radius:4px">Onglet d'accent</span></p>`,
+<p style="display:flex;gap:8px;align-items:center;margin:12px 0 0;flex-wrap:wrap"><span class="bouton" style="background:var(--ws-chrome);color:var(--ws-on-chrome)">Principal</span><span class="bouton" style="background:var(--ws-theme-tint);color:var(--ws-colored-text)">Secondaire</span><span class="bouton" style="background:var(--ws-background);color:var(--ws-text-muted);outline:1px dashed var(--ws-field-border);outline-offset:-1px">Désactivé</span><span style="display:inline-flex;align-items:center;justify-content:center;width:${c.css('dimension.target-touch')};height:${c.css('dimension.target-touch')};outline:1px dashed var(--ws-line-strong)">${icon('croix', 24)}</span></p>
+<p style="display:flex;gap:16px;margin:16px 0 0;flex-wrap:wrap;align-items:center"><input aria-label="Nom" value="Dupont" style="font:inherit;padding:8px;border:1px solid var(--ws-field-border);border-radius:var(--ws-radius-control);background:var(--ws-surface);width:110px"><span class="bouton" style="${FOCUS};background:var(--ws-theme-tint);color:var(--ws-colored-text)">Sur la teinte</span></p>
+<p style="display:flex;gap:16px;margin:12px 0 0;padding:12px;background:var(--ws-chrome);border-radius:8px;flex-wrap:wrap"><span class="bouton" style="${FOCUS};color:var(--ws-on-chrome)">Sur le chrome</span><span class="fj" style="${FOCUS};background:var(--ws-accent);color:var(--ws-on-accent);padding:8px 12px;border-radius:4px;line-height:20px">Onglet d'accent</span></p>`,
 )}`,
   )
 }
@@ -735,7 +740,7 @@ ${byTheme(
   c,
   (
     t,
-  ) => `<div style="font-family:${v.font};background:${v.paper};color:${v.ink};border:1px solid ${v.line};font-size:14px;line-height:1.5">
+  ) => `<div style="font-family:${escapeText(String(v.font)).replaceAll('"', '&quot;')};background:${v.paper};color:${v.ink};border:1px solid ${v.line};font-size:14px;line-height:1.5">
 <div style="padding:14px 20px;display:flex;gap:10px;align-items:center">${crestOf(t, 32, c)}<strong style="font-size:16px">${escapeText(t.name)}</strong></div>
 <div style="display:flex;height:${v.rule}px"><span style="flex:4;background:${t.theme.chrome}"></span>${t.theme.accentNearWhite ? '' : `<span style="flex:1;background:${t.theme.accent}"></span>`}</div>
 <div style="padding:16px 20px">Votre code de connexion :<div style="margin:10px 0;display:inline-block;border:2px solid ${t.theme.coloredText};color:${t.theme.coloredText};border-radius:${v.radius}px;padding:8px 16px;font-size:24px;font-weight:700;letter-spacing:.2em">482 913</div><br>
@@ -871,14 +876,15 @@ const FAMILY = [
 function iconsBoard(c: Context): string {
   const ms = (name: string, t: number, filled = false) =>
     `<span class="ms" style="font-size:${t}px;font-variation-settings:'FILL' ${filled ? 1 : 0},'wght' 400,'GRAD' 0,'opsz' 24">${name}</span>`
-  const glyph = (f: string, t: number) =>
-    `<img src="./icones/${f}.svg" width="${t}" height="${t}" alt="" style="display:block">`
   const old = existsSync(OLD_ICONS)
   /** Le glyphe dans la page, pour qu'il prenne la couleur du texte (`currentColor`). */
-  const inline = (f: string) =>
+  const glyph = (f: string, t: number, style = '') =>
     readFileSync(join(REPO, 'packages/design/icones', `${f}.svg`), 'utf8')
       .replace(/<!--[\s\S]*?-->/, '')
-      .replace('<svg ', '<svg width="24" height="24" aria-hidden="true" ')
+      .replace(
+        '<svg ',
+        `<svg width="${t}" height="${t}" aria-hidden="true" style="flex:none;${style}" `,
+      )
   const lines = GLYPHS.map(
     (
       g,
@@ -892,13 +898,13 @@ function iconsBoard(c: Context): string {
       .join('')}</span></td>
 <td><span style="display:flex;gap:12px;align-items:center">${glyph(g.fichier, 48)}${g.voisins.map((v) => ms(v, 48)).join('')}</span></td>
 <td><span style="display:flex;gap:12px;align-items:center">${glyph(`${g.fichier}-plein`, 24)}${g.voisins.map((v) => ms(v, 24, true)).join('')}${glyph(`${g.fichier}-plein`, 48)}${ms(g.voisins[0] as string, 48, true)}</span></td>
-<td><span style="display:flex;gap:8px;align-items:center;background:var(--ws-chrome);color:var(--ws-on-chrome);padding:6px 8px;border-radius:4px">${inline(g.fichier)}${inline(`${g.fichier}-plein`)}${ms('home', 24)}${ms('home', 24, true)}${ms(g.voisins[0] as string, 24, true)}</span></td></tr>`,
+<td><span style="display:flex;gap:8px;align-items:center;background:var(--ws-chrome);color:var(--ws-on-chrome);padding:6px 8px;border-radius:4px">${glyph(g.fichier, 24)}${glyph(`${g.fichier}-plein`, 24)}${ms('home', 24)}${ms('home', 24, true)}${ms(g.voisins[0] as string, 24, true)}</span></td></tr>`,
   ).join('\n')
   // La grille de Material Symbols à 10 px par unité : 24 × 24, zone utile de 20 (cadre), trait de 2.
   const grid = (f: string) =>
     `<span style="position:relative;display:inline-block;width:240px;height:240px;background-image:linear-gradient(${c.css('color.neutral.200')} 1px,transparent 1px),linear-gradient(90deg,${c.css('color.neutral.200')} 1px,transparent 1px);background-size:10px 10px">
 <span style="position:absolute;left:20px;top:20px;width:200px;height:200px;outline:1px solid ${c.css('color.error')}"></span>
-<img src="./icones/${f}.svg" width="240" height="240" alt="" style="position:absolute;inset:0;opacity:.85"></span>`
+${glyph(f, 240, 'position:absolute;inset:0;opacity:.85')}</span>`
   return page(
     'Icônes',
     'outils',
@@ -918,35 +924,40 @@ ${lines}
 
 /** Les gabarits de l'Écusson (récit 48), sous chaque Thème de référence, avec l'Écusson fictif. */
 function templatesBoard(c: Context): string {
-  const dataUri = (svg: string) =>
-    `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`
+  // Les gabarits entrent dans la page, avec leurs images : un SVG posé en `<img>` n'a pas les polices
+  // du paquet, et se jugerait dans une police de repli.
   const render = (t: ResolvedThemeEntry) => {
-    const crest = {
-      href: dataUri(
-        crestOf(t, 400, c).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '),
-      ),
-      width: 400,
-      height: 460,
-    }
     const theme = t.theme
+    const crest = { href: 'ecusson', width: 400, height: 460 }
     // Une capture fictive de l'app, jamais celle d'un Club réel.
-    const screenshot = {
-      href: dataUri(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1179 2556"><rect width="1179" height="2556" rx="96" fill="${c.css('color.neutral.50')}"/><rect width="1179" height="360" fill="${theme.chrome}"/><text x="589" y="1300" text-anchor="middle" font-family="sans-serif" font-size="72" fill="${c.css('color.neutral.600')}">Capture de l’app</text></svg>`,
-      ),
-      width: 1179,
-      height: 2556,
+    const screenshot = { href: 'capture', width: 1179, height: 2556 }
+    const images: Record<string, string> = {
+      ecusson: crestOf(t, 400, c),
+      capture: `<svg viewBox="0 0 1179 2556"><rect width="1179" height="2556" rx="96" fill="${c.css('color.neutral.50')}"/><rect width="1179" height="360" fill="${theme.chrome}"/><text x="589" y="1300" text-anchor="middle" font-size="72" fill="${c.css('color.neutral.600')}">Capture de l’app</text></svg>`,
     }
+    const inline = (svg: string, width: number, style = '') =>
+      svg
+        .replace(
+          /<image href="(\w+)" (x="[^"]*" y="[^"]*" width="[^"]*" height="[^"]*")[^>]*\/>/g,
+          (_, id: string, box: string) =>
+            (images[id] as string)
+              .replace(/ (width|height)="\d+"(?=.*viewBox)/g, '')
+              .replace('<svg ', `<svg ${box} `),
+        )
+        .replace(
+          /width="[\d.]+" height="[\d.]+">/,
+          `width="${width}" style="display:block;height:auto;${style}">`,
+        )
     const img = (svg: string, width: number, caption: string) =>
-      `<figure style="margin:0"><img src="${dataUri(svg)}" width="${width}" alt="" style="display:block;border:1px solid var(--ws-line)"><figcaption class="avert">${caption}</figcaption></figure>`
+      `<figure style="margin:0">${inline(svg, width, 'border:1px solid var(--ws-line)')}<figcaption class="avert">${caption}</figcaption></figure>`
     return `<div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
 ${img(appIcon({ crest, theme }), 96, 'Icône d’app, 1024 px')}
-<figure style="margin:0"><img src="${dataUri(appIcon({ crest, theme }))}" width="96" alt="" style="display:block;border-radius:50%;clip-path:circle(50%)"><figcaption class="avert">Masque rond</figcaption></figure>
+<figure style="margin:0">${inline(appIcon({ crest, theme }), 96, 'clip-path:circle(50%)')}<figcaption class="avert">Masque rond</figcaption></figure>
 ${img(splashScreen({ crest, theme, width: 1290, height: 2796 }), 70, 'Démarrage')}
 ${img(storeFeatureGraphic({ crest, theme, clubName: t.name }), 220, 'Fiche Google Play')}
 ${img(storeScreenshot({ theme, screenshot: screenshot, caption: 'Les convocations du week-end', store: 'app-store', demo: true }), 90, 'Capture App Store')}
 ${img(storeScreenshot({ theme, screenshot: screenshot, caption: 'Les convocations du week-end', store: 'google-play', demo: true }), 90, 'Capture Google Play')}
-<span style="background:var(--ws-chrome);padding:10px;border-radius:4px;line-height:0"><img src="${dataUri(lightBadge({ crest, width: 40 }))}" alt=""></span>
+<span style="background:var(--ws-chrome);padding:10px;border-radius:4px;line-height:0">${inline(lightBadge({ crest, width: 40 }), 48)}</span>
 </div>`
   }
   return page(
@@ -981,9 +992,11 @@ export async function buildBoards(): Promise<Map<string, string>> {
       'Planches du Socle',
       'outils',
       `<p class="note">Rendues depuis les sorties de la chaîne sous l'identité Webisport et les ${c.themes.length - 1} Thèmes de référence. Aucune couleur d'un Club réel.</p><ul>${[
-        ...Object.keys(BOARDS),
+        ...pages,
       ]
-        .map((id) => `<li><a href="./${id}.html">${id}</a></li>`)
+        .map(
+          ([name, html]) => `<li><a href="./${name}">${/<title>(.*?) · /.exec(html)?.[1]}</a></li>`,
+        )
         .join('')}</ul>`,
     ),
   )
