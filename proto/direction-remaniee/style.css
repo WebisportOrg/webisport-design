@@ -393,3 +393,15 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .tete-d { border: 0; border-bottom: 1px solid color-mix(in srgb, var(--on-chrome) 25%, transparent); padding: 16px 20px; margin-bottom: 12px; } .tete-d small { display: block; font: 400 13px/18px var(--body); } .tete-d .ecusson { width: 28px; height: 33px; display: block; }
 @media (max-width: 1100px) { [data-v="D"] .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) { [data-v="D"] .kpis, [data-v="D"] .fiche .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } [data-v="D"] .kpis .kpi { align-items: center; } }
+/* ---------- F : la direction retenue (D, le menu de B et C, le formulaire de C) ---------- */
+[data-finale="1"] .b.n, [data-v="C"][data-finale="1"] .contenu .b:not(.p):not(.nu) { background: var(--club-tint); border-color: transparent; color: var(--club-ink); }
+[data-finale="1"] .b.n:hover, [data-v="C"][data-finale="1"] .contenu .b:not(.p):not(.nu):hover { background: var(--club-tint-strong); }
+[data-finale="1"] .statut { padding-left: 7px; } [data-finale="1"] .statut .i { display: inline-block; }
+[data-finale="1"] .qui a { font-size: 16px; line-height: 22px; } [data-finale="1"] .qui .det { font-size: 13px; }
+[data-finale="1"] .titre { margin-bottom: 24px; min-height: 32px; }
+[data-finale="1"] .defs div { padding: 13px 0; } [data-finale="1"] .lignes li { padding: 17px 0; } [data-finale="1"] .lignes li:first-child { padding-top: 0; } [data-finale="1"] .lignes li:last-child { padding-bottom: 0; }
+[data-finale="1"] .defs div:first-child { padding-top: 0; } [data-finale="1"] .defs div:last-child { padding-bottom: 0; }
+[data-finale="1"] .etapes { gap: 20px; } [data-finale="1"] .frise { margin-top: 28px; } [data-finale="1"] .frise .statut { margin-top: 8px; }
+[data-finale="1"] .laterale .b.assistant-coquille { background: transparent; border-color: var(--on-chrome); color: var(--on-chrome); }
+[data-finale="1"] .laterale .b.assistant-coquille:hover { background: color-mix(in srgb, var(--on-chrome) 12%, transparent); }
+[data-finale="1"] .identite .defs { margin-bottom: 20px; }

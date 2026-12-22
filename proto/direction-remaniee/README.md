@@ -2,10 +2,11 @@
 
 Question : [Prototyper la direction remaniée sur quatre écrans du tableau de bord](https://github.com/WebisportOrg/webisport-design/issues/60). Cette branche n'est jamais fusionnée.
 
-Quatre variantes, quatre écrans, quatre Thèmes fictifs. **Ouvrir `direction-remaniee.html` d'un double-clic** : tout est dans ce fichier. La barre du bas change de variante (aussi avec ← et →), d'écran et de Thème ; « 7 points » rejoue chaque point à rejuger sous n'importe quelle variante.
+Quatre variantes puis la direction retenue (F), quatre écrans, quatre Thèmes fictifs. **Ouvrir `direction-remaniee.html` d'un double-clic** : tout est dans ce fichier. La barre du bas change de variante (aussi avec ← et →), d'écran et de Thème ; « 7 points » rejoue chaque point à rejuger sous n'importe quelle variante.
 
 | Variante | Parti pris | Réglages de départ |
 |---|---|---|
+| **F · Direction retenue** (22/12/2026) | D, avec le menu de B et C et le formulaire de C | seconde couleur en touche, Cartes égales, lignes confortables, catégories teintées, Fjalla One partout, coins de 4 et 8 px, Assistant dans le menu |
 | **A · Tableau de bord assaini** | l'écran d'aujourd'hui, sans sa dérive | seconde couleur absente, Cartes égales, lignes confortables, catégories teintées, Fjalla One en titres et chiffres, coins de 4 et 8 px, Assistant flottant |
 | **D · Tableau de bord en couleurs** (demandée par Victor après A, B et C) | la composition de A, au plus près d'aujourd'hui : six chiffres centrés à filet coloré, barres et anneaux de plusieurs couleurs, Statuts sans icône, personne connectée en tête | ceux de A |
 | **B · Tribune** | un chiffre dominant en aplat de chrome, une barre du haut | seconde couleur en touche, une dominante, lignes confortables, catégories neutres, Fjalla One en titres et chiffres, coins plus ronds, Assistant dans la Coquille |
