@@ -91,8 +91,8 @@ Le Titre de section n'est pas interactif : il n'a qu'un état, le repos, mesuré
 | `font-display` | `"Fjalla One", sans-serif` | le titre, le compte |
 | `font-size-title-2` | 22 px | le titre d'écran |
 | `line-height-title-2` | 28 px | le titre d'écran |
-| `font-size-title-3` | 17 px | le titre de Carte |
-| `line-height-title-3` | 22 px | le titre de Carte |
+| `font-size-title-3` | 19 px | le titre de Carte |
+| `line-height-title-3` | 24 px | le titre de Carte |
 | `space-12` | 12 px | entre le trait et le titre, sous le titre |
 | `space-32` | 32 px | au-dessus d'un titre d'écran |
 <!-- jetons:fin -->

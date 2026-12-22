@@ -118,8 +118,8 @@ L'erreur n'est jamais dite par le seul filet : l'icône et la phrase l'accompagn
 | `field-border` | repos, filet | `surface` | 3:1 | 3,59:1 | oui |
 | `field-border` | repos, filet sur le fond | `background` | 3:1 | 3,23:1 | oui |
 | `text` | survol, filet | `surface` | 3:1 | 17,33:1 | oui |
-| `error` | erreur, filet et message | `surface` | 4,5:1 | 6,35:1 | oui |
-| `error` | erreur, message sur le fond | `background` | 4,5:1 | 5,71:1 | oui |
+| `error` | erreur, filet et message | `surface` | 4,5:1 | 8,11:1 | oui |
+| `error` | erreur, message sur le fond | `background` | 4,5:1 | 7,29:1 | oui |
 | `text-muted` | désactivé | `background` | 4,5:1 | 5,56:1 | oui |
 | `field-border` | désactivé, bordure tiretée | `background` | 3:1 | 3,23:1 | oui |
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
@@ -148,7 +148,7 @@ Le Champ ne porte aucun rôle du Thème : ses paires sont les mêmes sous tout C
 | `text` | `#15191e` | la saisie, le libellé ; le filet au survol |
 | `text-muted` | `#56616e` | l'invite, l'aide, les icônes ; le désactivé |
 | `field-border` | `#7a8796` | le filet ; la bordure tiretée du désactivé ; le filet de la pastille |
-| `error` | `#ad2762` | le filet et le message d'erreur |
+| `error` | `#96184f` | le filet et le message d'erreur |
 | `focus` | `#15191e` | l'anneau de focus |
 | `focus-backing` | `#ffffff` | le contre-anneau de focus |
 | `focus-width` | 2 px | l'épaisseur de l'anneau |
@@ -159,8 +159,8 @@ Le Champ ne porte aucun rôle du Thème : ses paires sont les mêmes sous tout C
 | `line-height-body-dense` | 20 px | le libellé ; la saisie sur le web, une ligne du texte long |
 | `font-size-body` | 16 px | la saisie dans l'app et sur téléphone |
 | `line-height-body` | 24 px | la saisie dans l'app et sur téléphone |
-| `font-size-table` | 13 px | l'erreur |
-| `line-height-table` | 18 px | l'erreur |
+| `font-size-table` | 14 px | l'erreur |
+| `line-height-table` | 20 px | l'erreur |
 | `font-size-caption` | 12 px | l'aide |
 | `line-height-caption` | 16 px | l'aide |
 | `radius-control` | 4 px | l'arrondi du champ et de la pastille |

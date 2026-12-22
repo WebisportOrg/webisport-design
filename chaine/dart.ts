@@ -7,8 +7,17 @@
 // - `museum_decor.g.dart` : `WsMuseumDecor`, le Décor du Musée, sous un nom qui l'isole. C'est sa
 //   seule sortie : il n'existe pas sur le web.
 // Toutes les couleurs sortent en `Color(0xAARRGGBB)`, depuis le hex `srgb` de la source et son
-// alpha : `FF` pour une couleur opaque, l'alpha arrondi sur 255 pour un calque translucide (le voile).
-import { isDecor, isRole, type Source, type Token, tokensOf, unhandledType } from './lire.ts'
+// alpha : `FF` pour une couleur opaque, l'alpha arrondi sur 255 pour un calque translucide (le voile,
+// le relief doux).
+import {
+  isDecor,
+  isRole,
+  type ShadowLayer,
+  type Source,
+  type Token,
+  tokensOf,
+  unhandledType,
+} from './lire.ts'
 
 const HEADER =
   '// Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main.'
@@ -24,6 +33,8 @@ const color = ({ hex, alpha = 1 }: { hex: string; alpha?: number }) => {
   return `Color(0x${`${a}${hex.slice(1)}`.toUpperCase()})`
 }
 const numberText = (n: number) => String(n)
+const boxShadow = (o: ShadowLayer) =>
+  `BoxShadow(color: ${color(o.color)}, offset: Offset(${o.offsetX.value}, ${o.offsetY.value}), blurRadius: ${o.blur.value}, spreadRadius: ${o.spread.value})`
 
 /** La déclaration Dart d'un jeton, ou `undefined` s'il n'a pas d'équivalent. */
 function constant(j: Token): string | undefined {
@@ -47,10 +58,13 @@ function constant(j: Token): string | undefined {
     case 'cubicBezier':
       return `static const Cubic ${name} = Cubic(${j.valeur.join(', ')});`
     case 'shadow': {
-      const o = Array.isArray(j.valeur) ? j.valeur[0] : j.valeur
+      const layers = Array.isArray(j.valeur) ? j.valeur : [j.valeur]
       // Une ombre vide n'a pas d'équivalent en Dart.
-      if (!o) return undefined
-      return `static const BoxShadow ${name} = BoxShadow(color: ${color(o.color)}, offset: Offset(${o.offsetX.value}, ${o.offsetY.value}), blurRadius: ${o.blur.value}, spreadRadius: ${o.spread.value});`
+      if (layers.length === 0) return undefined
+      // Plusieurs couches font une liste, que `BoxDecoration.boxShadow` prend telle quelle.
+      return layers.length === 1
+        ? `static const BoxShadow ${name} = ${layers.map(boxShadow).join('')};`
+        : `static const List<BoxShadow> ${name} = [${layers.map(boxShadow).join(', ')}];`
     }
     default:
       return unhandledType(j)

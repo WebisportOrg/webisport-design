@@ -15,24 +15,36 @@ class WsResolvedTheme {
     required this.accent,
     required this.onAccent,
     required this.coloredText,
+    required this.themeTint,
+    required this.themeTintStrong,
+    required this.themeMark,
+    required this.themeSeries2,
+    required this.themeSeries3,
     required this.chromeIsFallback,
     required this.accentNearWhite,
   });
 
   /// L'identité Webisport, passée par la même règle (récit 27).
   static const WsResolvedTheme webisport = WsResolvedTheme(
-    version: 3,
+    version: 4,
     chrome: WsWebisportTheme.chrome,
     onChrome: WsWebisportTheme.onChrome,
     accent: WsWebisportTheme.accent,
     onAccent: WsWebisportTheme.onAccent,
     coloredText: WsWebisportTheme.coloredText,
+    themeTint: WsWebisportTheme.themeTint,
+    themeTintStrong: WsWebisportTheme.themeTintStrong,
+    themeMark: WsWebisportTheme.themeMark,
+    themeSeries2: WsWebisportTheme.themeSeries2,
+    themeSeries3: WsWebisportTheme.themeSeries3,
     chromeIsFallback: false,
     accentNearWhite: false,
   );
 
   /// Lit le JSON d'un Thème résolu. Lève une [FormatException] si un rôle manque ou n'est pas un
-  /// `#rrggbb` : l'Application de Club garde alors son Thème de mise en service.
+  /// `#rrggbb` : l'Application de Club garde alors son Thème de mise en service. Les rôles entrés à la
+  /// version 4 de la règle peuvent manquer d'un Thème plus ancien : ils prennent leur repli, un
+  /// neutre ou le chrome (ADR 0015), sans que rien soit calculé.
   factory WsResolvedTheme.fromJson(Map<String, Object?> json) {
     Color color(String role) {
       final value = json[role];
@@ -48,15 +60,23 @@ class WsResolvedTheme {
       return value;
     }
 
+    Color colorOr(String role, Color fallback) => json.containsKey(role) ? color(role) : fallback;
+
     final version = json['version'];
     if (version is! int) throw FormatException('Thème résolu : version absente', version);
+    final chrome = color('chrome');
     return WsResolvedTheme(
       version: version,
-      chrome: color('chrome'),
+      chrome: chrome,
       onChrome: color('onChrome'),
       accent: color('accent'),
       onAccent: color('onAccent'),
       coloredText: color('coloredText'),
+      themeTint: colorOr('themeTint', WsTokens.background),
+      themeTintStrong: colorOr('themeTintStrong', WsTokens.background),
+      themeMark: colorOr('themeMark', chrome),
+      themeSeries2: colorOr('themeSeries2', chrome),
+      themeSeries3: colorOr('themeSeries3', chrome),
       chromeIsFallback: flag('chromeIsFallback'),
       accentNearWhite: flag('accentNearWhite'),
     );
@@ -77,8 +97,23 @@ class WsResolvedTheme {
   /// L'encre sur l'accent.
   final Color onAccent;
 
-  /// Le texte coloré, dérivé du chrome et tenu à l'AA sur les fonds clairs et les lavis des Avis.
+  /// Le texte coloré, dérivé du chrome et tenu à l'AA sur les fonds clairs, teintes et lavis compris.
   final Color coloredText;
+
+  /// La Teinte du Thème : Boutons secondaires, élément actif ou coché, Portrait, fond des barres.
+  final Color themeTint;
+
+  /// La teinte au survol et à l'appui.
+  final Color themeTintStrong;
+
+  /// Le trait oblique, sur un fond clair.
+  final Color themeMark;
+
+  /// La 2ᵉ série d'un graphique ; la 1ʳᵉ est le chrome.
+  final Color themeSeries2;
+
+  /// La 3ᵉ série, en barre ou en anneau seulement, jamais en courbe.
+  final Color themeSeries3;
 
   /// Le chrome a pris le neutre foncé du Socle.
   final bool chromeIsFallback;

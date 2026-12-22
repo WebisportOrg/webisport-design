@@ -111,9 +111,9 @@ Contrastes par état. Le Statut n'a qu'un état, le repos ; le libellé et l'ic�
 <!-- jetons:debut statut-contrastes -->
 | Jeton | État | Sur | Seuil | Ratio | Tient |
 |---|---|---|---|---|---|
-| `success` | succès, libellé et icône | `success-tint` | 4,5:1 | 5,05:1 | oui |
-| `warning` | attention, libellé et icône | `warning-tint` | 4,5:1 | 5,30:1 | oui |
-| `error` | erreur, libellé et icône | `error-tint` | 4,5:1 | 5,15:1 | oui |
+| `success` | succès, libellé et icône | `success-tint` | 4,5:1 | 6,14:1 | oui |
+| `warning` | attention, libellé et icône | `warning-tint` | 4,5:1 | 6,50:1 | oui |
+| `error` | erreur, libellé et icône | `error-tint` | 4,5:1 | 6,23:1 | oui |
 | `text` | neutre, libellé et icône « en cours » | `background` | 4,5:1 | 15,57:1 | oui |
 <!-- jetons:fin -->
 
@@ -135,12 +135,12 @@ Le lavis n'a pas de seuil contre le fond qui le porte : il n'est pas la seule ma
 <!-- jetons:debut statut-jetons -->
 | Jeton | Valeur | Emploi |
 |---|---|---|
-| `success` | `#136f45` | libellé et icône du ton succès |
-| `success-tint` | `#deebe6` | lavis du ton succès |
-| `warning` | `#8a4f00` | libellé et icône du ton attention |
-| `warning-tint` | `#ede6dd` | lavis du ton attention |
-| `error` | `#ad2762` | libellé et icône du ton erreur |
-| `error-tint` | `#f2e1ea` | lavis du ton erreur |
+| `success` | `#0f5f3a` | libellé et icône du ton succès |
+| `success-tint` | `#c1f0d5` | lavis du ton succès |
+| `warning` | `#7a4300` | libellé et icône du ton attention |
+| `warning-tint` | `#ffe4c0` | lavis du ton attention |
+| `error` | `#96184f` | libellé et icône du ton erreur |
+| `error-tint` | `#ffd4e9` | lavis du ton erreur |
 | `text` | `#15191e` | libellé et icône du ton neutre |
 | `background` | `#eef1f4` | lavis du ton neutre |
 | `font-text` | `"DM Sans", sans-serif` | le libellé |

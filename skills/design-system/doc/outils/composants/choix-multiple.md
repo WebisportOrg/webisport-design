@@ -106,7 +106,7 @@ Une option qu'on ne peut pas choisir reste visible, désactivée comme la Case �
 | `text` | option, libellé d'une case | `surface` | 4,5:1 | 17,33:1 | oui |
 | `colored-text` | option cochée, case | `surface` | 3:1 | 7,98:1 | oui |
 | `text-muted` | aucun résultat, sous-titre d'une famille | `surface` | 4,5:1 | 6,19:1 | oui |
-| `error` | erreur | `surface` | 4,5:1 | 6,35:1 | oui |
+| `error` | erreur | `surface` | 4,5:1 | 8,11:1 | oui |
 | `text-muted` | désactivé | `background` | 4,5:1 | 5,56:1 | oui |
 | `field-border` | désactivé, filet tireté | `background` | 3:1 | 3,23:1 | oui |
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
@@ -136,7 +136,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, l
 | `text-muted` | `#56616e` | le libellé par défaut, l'invite, le chevron, la ligne « aucun résultat », les sous-titres ; le désactivé |
 | `field-border` | `#7a8796` | le filet du résumé et du panneau ; le tireté du désactivé |
 | `colored-text` | `#004aad` | la case cochée, par la Case à cocher |
-| `error` | `#ad2762` | le filet et le message d'erreur |
+| `error` | `#96184f` | le filet et le message d'erreur |
 | `focus` | `#15191e` | l'anneau de focus |
 | `focus-backing` | `#ffffff` | le contre-anneau de focus |
 | `focus-width` | 2 px | l'épaisseur de l'anneau |

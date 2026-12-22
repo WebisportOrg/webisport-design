@@ -78,6 +78,16 @@
           {
             "$ref": "./club-webivolley.tokens.json"
           }
+        ],
+        "rouge-fonce-blanc": [
+          {
+            "$ref": "./club-rouge-fonce-blanc.tokens.json"
+          }
+        ],
+        "noir-orange": [
+          {
+            "$ref": "./club-noir-orange.tokens.json"
+          }
         ]
       },
       "default": "webisport"

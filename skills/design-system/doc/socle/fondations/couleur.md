@@ -103,12 +103,12 @@ Fixes, communes aux deux Gammes, jamais prises au Thème du Club. Chacune a un l
 <!-- jetons:debut couleur-etats -->
 | Jeton | Valeur | Emploi | Provenance |
 |---|---|---|---|
-| `color.success` | `#136f45` | succès, présence, paiement reçu | O:l.158-161 |
-| `color.success-tint` | `#deebe6` | le lavis du succès | O:l.190 |
-| `color.warning` | `#8a4f00` | attention, en attente | O:l.158-161, assombri ; conseil #18 |
-| `color.warning-tint` | `#ede6dd` | le lavis de l'attention | O:l.190 ; conseil #18 |
-| `color.error` | `#ad2762` | erreur, refus, absence | conseil #18 |
-| `color.error-tint` | `#f2e1ea` | le lavis de l'erreur | O:l.190 ; conseil #18 |
+| `color.success` | `#0f5f3a` | succès, présence, paiement reçu | ADR 0015 |
+| `color.success-tint` | `#c1f0d5` | le lavis du succès | ADR 0015 |
+| `color.warning` | `#7a4300` | attention, en attente | ADR 0015 |
+| `color.warning-tint` | `#ffe4c0` | le lavis de l'attention | ADR 0015 |
+| `color.error` | `#96184f` | erreur, refus, absence | ADR 0015 |
+| `color.error-tint` | `#ffd4e9` | le lavis de l'erreur | ADR 0015 |
 <!-- jetons:fin -->
 
 ### Le désactivé
@@ -137,10 +137,10 @@ Les seuils : 4,5:1 pour un texte, 3:1 pour un texte de 24 px ou de 18,5 px gras 
 | `color.ink.light` | `color.webisport.red` | 4,5:1 | 5,15:1 | oui |
 | `color.ink.light` | `color.webisport.night` | 4,5:1 | 13,62:1 | oui |
 | `color.ink.light` | `color.fallback-chrome` | 4,5:1 | 15,44:1 | oui |
-| `color.success` | `color.success-tint` | 4,5:1 | 5,05:1 | oui |
-| `color.warning` | `color.warning-tint` | 4,5:1 | 5,30:1 | oui |
-| `color.error` | `color.error-tint` | 4,5:1 | 5,15:1 | oui |
-| `color.error` | `color.neutral.100` | 4,5:1 | 5,71:1 | oui |
+| `color.success` | `color.success-tint` | 4,5:1 | 6,14:1 | oui |
+| `color.warning` | `color.warning-tint` | 4,5:1 | 6,50:1 | oui |
+| `color.error` | `color.error-tint` | 4,5:1 | 6,23:1 | oui |
+| `color.error` | `color.neutral.100` | 4,5:1 | 7,29:1 | oui |
 | `color.neutral.500` | `color.neutral.0` | 3:1 | 3,59:1 | oui |
 | `color.neutral.500` | `color.neutral.100` | 3:1 | 3,23:1 | oui |
 | `color.focus` | `color.neutral.100` | 3:1 | 15,57:1 | oui |

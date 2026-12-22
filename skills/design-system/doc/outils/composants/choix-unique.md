@@ -92,7 +92,7 @@ Le choix se distingue sans la couleur : seul le rond choisi porte un point.
 | `field-border` | non choisi, filet sur le fond | `background` | 3:1 | 3,23:1 | oui |
 | `colored-text` | choisi, filet et point | `surface` | 3:1 | 7,98:1 | oui |
 | `colored-text` | choisi, sur le fond | `background` | 3:1 | 7,17:1 | oui |
-| `error` | erreur | `surface` | 4,5:1 | 6,35:1 | oui |
+| `error` | erreur | `surface` | 4,5:1 | 8,11:1 | oui |
 | `text-muted` | désactivé, libellé et point | `background` | 4,5:1 | 5,56:1 | oui |
 | `field-border` | désactivé, bordure tiretée | `background` | 3:1 | 3,23:1 | oui |
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
@@ -119,7 +119,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | `colored-text` | `#004aad` | le filet et le point du rond choisi |
 | `text` | `#15191e` | les libellés, la légende ; le filet au survol |
 | `text-muted` | `#56616e` | l'aide d'une option ; le désactivé |
-| `error` | `#ad2762` | le filet et le message d'erreur |
+| `error` | `#96184f` | le filet et le message d'erreur |
 | `focus` | `#15191e` | l'anneau de focus |
 | `focus-backing` | `#ffffff` | le contre-anneau de focus |
 | `focus-width` | 2 px | l'épaisseur de l'anneau |

@@ -121,8 +121,8 @@ Le principal reste lisible sous tout Thème : `on-chrome` est l'encre que la rè
 | `field-border` | secondaire, contour sur le fond | `background` | 3:1 | 3,23:1 | oui |
 | `colored-text` | discret, sur la carte | `surface` | 4,5:1 | 7,98:1 | oui |
 | `colored-text` | discret, sur le fond | `background` | 4,5:1 | 7,17:1 | oui |
-| `error` | danger, repos | `surface` | 4,5:1 | 6,35:1 | oui |
-| `error` | danger, survol | `error-tint` | 4,5:1 | 5,15:1 | oui |
+| `error` | danger, repos | `surface` | 4,5:1 | 8,11:1 | oui |
+| `error` | danger, survol | `error-tint` | 4,5:1 | 6,23:1 | oui |
 | `text-muted` | désactivé | `background` | 4,5:1 | 5,56:1 | oui |
 | `field-border` | désactivé, bordure tiretée | `background` | 3:1 | 3,23:1 | oui |
 | `focus` | focus, sur la carte | `surface` | 3:1 | 17,33:1 | oui |
@@ -154,8 +154,8 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | `text` | `#15191e` | le libellé du secondaire ; son filet au survol |
 | `field-border` | `#7a8796` | le filet du secondaire ; la bordure tiretée du désactivé |
 | `colored-text` | `#004aad` | le libellé du discret |
-| `error` | `#ad2762` | le filet et le libellé du danger |
-| `error-tint` | `#f2e1ea` | le survol du danger |
+| `error` | `#96184f` | le filet et le libellé du danger |
+| `error-tint` | `#ffd4e9` | le survol du danger |
 | `text-muted` | `#56616e` | le libellé du désactivé |
 | `focus` | `#15191e` | l'anneau de focus |
 | `focus-backing` | `#ffffff` | le contre-anneau de focus |

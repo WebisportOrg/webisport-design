@@ -26,18 +26,52 @@ abstract final class WsTokens {
   static const Color focusBacking = Color(0xFFFFFFFF);
   /// La couleur de l’ombre dure.
   static const Color shadowColor = Color(0xFFAEB8C3);
-  /// L’état réussi d’une chose.
-  static const Color success = Color(0xFF136F45);
+  /// L’encre du succès, de l’argent reçu et de la présence (ADR 0015).
+  static const Color success = Color(0xFF0F5F3A);
   /// Le lavis du succès.
-  static const Color successTint = Color(0xFFDEEBE6);
-  /// L’état en attente ou à surveiller.
-  static const Color warning = Color(0xFF8A4F00);
-  /// Le lavis de l’avertissement.
-  static const Color warningTint = Color(0xFFEDE6DD);
-  /// L’erreur, distincte du rouge d’accent (ADR 0002).
-  static const Color error = Color(0xFFAD2762);
+  static const Color successTint = Color(0xFFC1F0D5);
+  /// L’aplat du succès.
+  static const Color successSolid = Color(0xFF139961);
+  /// L’encre de ce qui est à traiter ou reste à encaisser (ADR 0015).
+  static const Color warning = Color(0xFF7A4300);
+  /// Le lavis de ce qui est à traiter.
+  static const Color warningTint = Color(0xFFFFE4C0);
+  /// L’aplat de ce qui est à traiter.
+  static const Color warningSolid = Color(0xFFD37B00);
+  /// L’encre de l’erreur, du retard et du refus (ADR 0015).
+  static const Color error = Color(0xFF96184F);
   /// Le lavis de l’erreur.
-  static const Color errorTint = Color(0xFFF2E1EA);
+  static const Color errorTint = Color(0xFFFFD4E9);
+  /// L’aplat de l’erreur.
+  static const Color errorSolid = Color(0xFFAD2762);
+  /// L’encre de ce qui est à venir ou programmé (ADR 0015).
+  static const Color upcoming = Color(0xFF0A5872);
+  /// Le lavis de ce qui est à venir.
+  static const Color upcomingTint = Color(0xFFBFE9F9);
+  /// L’aplat de ce qui est à venir.
+  static const Color upcomingSolid = Color(0xFF1191B7);
+  /// L’encre de l’app et du paiement en ligne (ADR 0015).
+  static const Color online = Color(0xFF662493);
+  /// Le lavis de l’app et du paiement en ligne.
+  static const Color onlineTint = Color(0xFFF1D6FE);
+  /// L’aplat de l’app et du paiement en ligne.
+  static const Color onlineSolid = Color(0xFF8D49C8);
+  /// L’encre de la teinte de classement bleue (ADR 0015).
+  static const Color tagBlue = Color(0xFF0B5177);
+  /// Le fond de la teinte de classement bleue.
+  static const Color tagBlueTint = Color(0xFFD9EFFB);
+  /// L’encre de la teinte de classement indigo (ADR 0015).
+  static const Color tagIndigo = Color(0xFF4C3796);
+  /// Le fond de la teinte de classement indigo.
+  static const Color tagIndigoTint = Color(0xFFE8E2FB);
+  /// L’encre de la teinte de classement bleu canard (ADR 0015).
+  static const Color tagTeal = Color(0xFF0B5A5E);
+  /// Le fond de la teinte de classement bleu canard.
+  static const Color tagTealTint = Color(0xFFD3F0F1);
+  /// L’encre de la teinte de classement sable (ADR 0015).
+  static const Color tagSand = Color(0xFF654029);
+  /// Le fond de la teinte de classement sable.
+  static const Color tagSandTint = Color(0xFFEEE4DC);
   /// Fjalla One, en capitales par le style (Signature 1).
   static const String fontDisplay = 'Fjalla One';
   /// DM Sans, la police du texte.
@@ -54,16 +88,18 @@ abstract final class WsTokens {
   static const double fontSizeTitle1 = 30;
   /// Fjalla One 22 px.
   static const double fontSizeTitle2 = 22;
-  /// Fjalla One 17 px.
-  static const double fontSizeTitle3 = 17;
+  /// Fjalla One 19 px.
+  static const double fontSizeTitle3 = 19;
   /// Fjalla One 13 px, en capitales par le style.
   static const double fontSizeLabel = 13;
   /// DM Sans 16 px.
   static const double fontSizeBody = 16;
   /// DM Sans 14 px.
   static const double fontSizeBodyDense = 14;
+  /// DM Sans 14 px, le texte d’une Table.
+  static const double fontSizeTable = 14;
   /// DM Sans 13 px, le minimum du corps dans le tableau de bord (ADR 0005).
-  static const double fontSizeTable = 13;
+  static const double fontSizeDetail = 13;
   /// DM Sans 12 px, réservé aux légendes (ADR 0005).
   static const double fontSizeCaption = 12;
   /// Interligne de font-size-display.
@@ -73,7 +109,7 @@ abstract final class WsTokens {
   /// Interligne de font-size-title-2.
   static const double lineHeightTitle2 = 28;
   /// Interligne de font-size-title-3.
-  static const double lineHeightTitle3 = 22;
+  static const double lineHeightTitle3 = 24;
   /// Interligne de font-size-label.
   static const double lineHeightLabel = 16;
   /// Interligne de font-size-body.
@@ -81,7 +117,9 @@ abstract final class WsTokens {
   /// Interligne de font-size-body-dense.
   static const double lineHeightBodyDense = 20;
   /// Interligne de font-size-table.
-  static const double lineHeightTable = 18;
+  static const double lineHeightTable = 20;
+  /// Interligne de font-size-detail.
+  static const double lineHeightDetail = 18;
   /// Interligne de font-size-caption.
   static const double lineHeightCaption = 16;
   /// La cible tactile minimale des apps (ADR 0009).
@@ -118,6 +156,8 @@ abstract final class WsTokens {
   static const double radiusFull = 9999;
   /// L’ombre dure décalée de 2/3, sans flou (Signature 2).
   static const BoxShadow shadowHard = BoxShadow(color: Color(0xFFAEB8C3), offset: Offset(2, 3), blurRadius: 0, spreadRadius: 0);
+  /// Le relief doux, neutre et unique, à deux couches.
+  static const List<BoxShadow> shadowSoft = [BoxShadow(color: Color(0x0D15191E), offset: Offset(0, 1), blurRadius: 2, spreadRadius: 0), BoxShadow(color: Color(0x1215191E), offset: Offset(0, 3), blurRadius: 10, spreadRadius: 0)];
   /// L’épaisseur de l’anneau de focus (ADR 0009).
   static const double focusWidth = 2;
   /// Le décalage de l’anneau de focus (ADR 0009).
@@ -146,4 +186,14 @@ abstract final class WsWebisportTheme {
   static const Color onAccent = Color(0xFFFFFFFF);
   /// Le texte coloré, dérivé du chrome et assombri jusqu’à l’AA (ADR 0004, 0005).
   static const Color coloredText = Color(0xFF004AAD);
+  /// La Teinte du Thème : la couleur du Club, en version pâle (ADR 0015).
+  static const Color themeTint = Color(0xFFE1E7FF);
+  /// La Teinte du Thème appuyée.
+  static const Color themeTintStrong = Color(0xFFCAD7FC);
+  /// Le trait oblique, sur fond clair : l’accent, ou le chrome s’il est quasi blanc.
+  static const Color themeMark = Color(0xFFDA1212);
+  /// La 2ᵉ série d’un graphique ; la 1ʳᵉ est le chrome.
+  static const Color themeSeries2 = Color(0xFF5988EE);
+  /// La 3ᵉ série d’un graphique, hors courbe : elle ne tient pas 3:1 sur une Carte.
+  static const Color themeSeries3 = Color(0xFFA8C0FF);
 }

@@ -12,14 +12,21 @@
 // 3. Chrome et accent restent exacts en aplat ; leur encre est celle des deux encres du Socle qui
 //    contraste le plus, ou le noir ou le blanc purs si aucune n'atteint 4,5:1.
 // 4. Le texte coloré dérive du chrome, jamais de l'accent : le chrome tel quel s'il tient 4,5:1 sur
-//    chaque fond clair (`background`, `surface` et les trois lavis des Avis), sinon le ton HCT du
+//    chaque fond clair (`background`, `surface`, les deux teintes du Thème et les cinq lavis des
+//    Couleurs de sujet), sinon le ton HCT du
 //    chrome descendu par demi-ton, à teinte et chroma HCT constants, jusqu'au premier hex émis qui
 //    tient 4,5:1 sur chaque fond clair. Ce n'est pas le
 //    `primary` de `SchemeFidelity` (ton 40 fixe), que le récit 22 nomme : le conseil du ticket #18
 //    l'a écarté à l'unanimité (`constat.2`), parce qu'il assombrit un chrome déjà lisible ; l'écart
 //    est soumis à Victor (#21, `docs/design-system/socle/README.md`).
-// 5. Trois avertissements, qui ne bloquent jamais : couleur quasi grise ou blanche, deux couleurs à
-//    moins de 3:1, teinte proche de l'erreur.
+// 5. La teinte du Thème et ses séries de graphique (ADR 0015) gardent la teinte HCT de leur couleur
+//    source, à un ton fixe et un chroma plafonné. La source est le chrome ; s'il est le neutre de
+//    repli ou presque gris, l'autre couleur du Club : au repli celle qui ne fait pas l'accent, sinon
+//    l'accent. Si elle est presque grise aussi, l'autre des deux ; si les deux le sont, le chrome.
+// 6. Le trait oblique, posé sur un fond clair, prend l'accent, ou le chrome si l'accent est quasi
+//    blanc.
+// 7. Trois avertissements, qui ne bloquent jamais : couleur quasi grise ou blanche, deux couleurs à
+//    moins de 3:1, teinte proche de l'erreur (mesurée sur son aplat, `error-solid`).
 //
 // Les seuils des avertissements ont été tranchés par le conseil du ticket #18, le repli de l'accent
 // et la borne du « quasi blanc » (ton HCT seul, sans borne de chroma) par Victor (#21). Changer la
@@ -35,21 +42,24 @@
 // 3. Les fonds clairs du texte coloré comptent aussi les lavis `success-tint`, `warning-tint` et
 //    `error-tint`, où se pose le Lien d'un Avis (#55) : un chrome proche de l'AA s'assombrit un peu
 //    plus, et un Lien sur un lavis prend `colored-text` sans exception à `colored-text-role`.
+// 4. Cinq rôles de plus (ADR 0015) : `themeTint`, `themeTintStrong`, `themeMark`, `themeSeries2` et
+//    `themeSeries3`. Le texte coloré tient aussi l'AA sur les deux teintes et sur les cinq lavis, plus
+//    vifs.
 import { argbFromHex, Hct, hexFromArgb } from '@material/material-color-utilities'
 import { contrast, isHex, luminance } from './contrast.ts'
 
 /** La version de la règle, portée par chaque Thème résolu (récit 24). */
-export const RULE_VERSION = 3
+export const RULE_VERSION = 4
 /**
- * Les versions dont le contrôle serveur accepte un Thème résolu (ADR 0006), s'il tient aussi
- * chaque paire déclarée. Un Thème des versions 1 ou 2 tient les paires de `background` et
- * `surface`, pas forcément celles des lavis (#55) : il est recalculé par `deriver`, et le contrôle
- * refuse celui qui ne les tient pas.
+ * Les versions dont le contrôle serveur accepte d'enregistrer un Thème résolu (ADR 0006 et 0015) : la
+ * version 4 seule. Un Thème plus ancien n'a ni teinte, ni trait, ni séries : `deriver` le recalcule.
  */
-export const KNOWN_RULE_VERSIONS: readonly number[] = [1, 2, 3]
+export const KNOWN_RULE_VERSIONS: readonly number[] = [4]
 
 /** Le niveau visé pour chaque paire déclarée : l'AA, pour un texte courant (WCAG 1.4.3). */
 export const AA = 4.5
+/** Le niveau visé pour un élément graphique, comme la courbe d'une série (WCAG 1.4.11). */
+export const GRAPHIC = 3
 /** En dessous de ce rapport entre les deux couleurs, elles se distinguent mal (avertissement). */
 export const MIN_CONTRAST_BETWEEN = 3
 /** Sous ce chroma HCT, une couleur est quasi grise (le chroma de Material pour ses neutres). */
@@ -65,14 +75,26 @@ export const NEAR_WHITE_TONE = 90
  */
 export const NEAR_ERROR_HUE = 20
 
+/** Le ton HCT et le chroma plafond de chaque rôle dérivé de la couleur source (ADR 0015). */
+const SOURCE_ROLES = {
+  themeTint: { tone: 92, maxChroma: 16 },
+  themeTintStrong: { tone: 86, maxChroma: 24 },
+  themeSeries2: { tone: 58, maxChroma: 60 },
+  themeSeries3: { tone: 78, maxChroma: 40 },
+} as const
+
 /** Les valeurs du Socle que la règle lit, générées depuis `tokens/` dans `socle.g.ts`. */
 export interface Socle {
   inkLight: string
   inkDark: string
   /** Le neutre foncé du Socle, chrome de repli (ADR 0004). */
   fallbackChrome: string
-  /** La couleur d'erreur du Socle, dont un Club doit s'écarter (ADR 0002). */
+  /** L'aplat d'erreur du Socle (`error-solid`), dont un Club doit s'écarter (ADR 0002). */
   error: string
+  /** Le fond d'écran, neutre de repli des deux teintes. */
+  background: string
+  /** Le fond d'une Carte, où se pose un graphique. */
+  surface: string
   /** Les fonds clairs où le texte coloré doit tenir l'AA : `background`, `surface` et les lavis. */
   coloredTextBackgrounds: readonly string[]
 }
@@ -103,8 +125,18 @@ export interface ResolvedTheme {
   onChrome: string
   accent: string
   onAccent: string
-  /** Le texte coloré, dérivé du chrome et tenu à l'AA sur les fonds clairs et les lavis des Avis. */
+  /** Le texte coloré, dérivé du chrome et tenu à l'AA sur les fonds clairs, teintes et lavis compris. */
   coloredText: string
+  /** La Teinte du Thème : Boutons secondaires, élément actif ou coché, Portrait, fond des barres. */
+  themeTint: string
+  /** La teinte au survol et à l'appui. */
+  themeTintStrong: string
+  /** Le trait oblique, sur un fond clair. */
+  themeMark: string
+  /** La 2ᵉ série d'un graphique ; la 1ʳᵉ est le chrome. */
+  themeSeries2: string
+  /** La 3ᵉ série, en barre ou en anneau seulement : elle ne tient pas 3:1 sur une Carte. */
+  themeSeries3: string
   /** Le chrome a pris le neutre foncé du Socle. */
   chromeIsFallback: boolean
   /** L'accent est quasi blanc : le filet des E-mails passe au chrome seul (ADR 0010). */
@@ -117,22 +149,49 @@ export interface ResolvedTheme {
  * fond du Socle en `#rrggbb`. Le contrôle serveur du plugin vérifie chacune avant d'enregistrer.
  */
 export interface DeclaredPair {
-  foreground: 'onChrome' | 'onAccent' | 'coloredText'
-  background: 'chrome' | 'accent' | string
+  foreground: 'onChrome' | 'onAccent' | 'coloredText' | 'themeSeries2'
+  background: 'chrome' | 'accent' | 'themeTint' | 'themeTintStrong' | string
   min: number
 }
 
-/** Les paires que tout Thème résolu tient à l'AA, sur les fonds du Socle donnés. */
+/**
+ * Les paires que tout Thème résolu tient, sur les fonds du Socle donnés. La 3ᵉ série n'en a aucune :
+ * elle n'est jamais une courbe, et sa valeur est écrite à côté.
+ */
 export function declaredPairs(socle: Socle): DeclaredPair[] {
   return [
     { foreground: 'onChrome', background: 'chrome', min: AA },
     { foreground: 'onAccent', background: 'accent', min: AA },
-    ...socle.coloredTextBackgrounds.map((background) => ({
+    ...['themeTint', 'themeTintStrong', ...socle.coloredTextBackgrounds].map((background) => ({
       foreground: 'coloredText' as const,
       background,
       min: AA,
     })),
+    { foreground: 'themeSeries2', background: socle.surface, min: GRAPHIC },
   ]
+}
+
+/** Les rôles entrés à la version 4, absents d'un Thème résolu plus ancien. */
+export type NewRole =
+  | 'themeTint'
+  | 'themeTintStrong'
+  | 'themeMark'
+  | 'themeSeries2'
+  | 'themeSeries3'
+
+/**
+ * Ce qu'un Support affiche à la place d'un rôle nouveau absent, sans rien calculer (ADR 0015) : un
+ * rôle du même Thème, ou un neutre du Socle en `#rrggbb`. Le neutre des teintes est le fond d'écran,
+ * le seul fond, avec la surface, où le texte coloré d'un Thème v1 à v3 tient l'AA à coup sûr.
+ */
+export function roleFallbacks(socle: Socle): Record<NewRole, 'chrome' | string> {
+  return {
+    themeTint: socle.background,
+    themeTintStrong: socle.background,
+    themeMark: 'chrome',
+    themeSeries2: 'chrome',
+    themeSeries3: 'chrome',
+  }
 }
 
 const hct = (hex: string) => Hct.fromInt(argbFromHex(hex))
@@ -156,9 +215,8 @@ function inkOn(background: string, socle: Socle): string {
  * Le texte coloré, dérivé du chrome : le chrome s'il tient l'AA, sinon son ton HCT descendu par
  * demi-ton, à teinte et chroma constants, jusqu'à l'AA (pas `SchemeFidelity`, voir l'en-tête).
  */
-function coloredTextFrom(chrome: string, socle: Socle): string {
-  const holds = (hex: string) =>
-    socle.coloredTextBackgrounds.every((background) => contrast(hex, background) >= AA)
+function coloredTextFrom(chrome: string, backgrounds: readonly string[]): string {
+  const holds = (hex: string) => backgrounds.every((background) => contrast(hex, background) >= AA)
   if (holds(chrome)) return chrome
   const { hue, chroma, tone } = hct(chrome)
   for (let t = Math.floor(tone * 2) / 2; t >= 0; t -= 0.5) {
@@ -170,6 +228,18 @@ function coloredTextFrom(chrome: string, socle: Socle): string {
 
 const nearWhite = (hex: string) => hct(hex).tone >= NEAR_WHITE_TONE
 const nearGray = (hex: string) => hct(hex).chroma < NEAR_GRAY_CHROMA
+
+/** La couleur dont viennent les teintes et les séries : la première qui n'est pas presque grise. */
+function sourceOf(chrome: string, accent: string, other: string, chromeIsFallback: boolean) {
+  const candidates = chromeIsFallback ? [other, accent] : [chrome, accent]
+  return candidates.find((hex) => !nearGray(hex)) ?? chrome
+}
+
+/** La couleur source portée au ton d'un rôle, à sa teinte, le chroma plafonné. */
+function atTone(source: string, { tone, maxChroma }: { tone: number; maxChroma: number }): string {
+  const { hue, chroma } = hct(source)
+  return toHex(Hct.from(hue, Math.min(chroma, maxChroma), tone).toInt())
+}
 
 function hueDistance(a: number, b: number): number {
   const d = Math.abs(a - b) % 360
@@ -225,6 +295,10 @@ export function deriveThemeWith(socle: Socle, color1: string, color2: string): R
       ? light
       : dark
     : light
+  const accentNearWhite = nearWhite(accent)
+  const source = sourceOf(chrome, accent, accent === light ? dark : light, chromeIsFallback)
+  const themeTint = atTone(source, SOURCE_ROLES.themeTint)
+  const themeTintStrong = atTone(source, SOURCE_ROLES.themeTintStrong)
   return {
     version: RULE_VERSION,
     color1: c1,
@@ -233,9 +307,18 @@ export function deriveThemeWith(socle: Socle, color1: string, color2: string): R
     onChrome: inkOn(chrome, socle),
     accent,
     onAccent: inkOn(accent, socle),
-    coloredText: coloredTextFrom(chrome, socle),
+    coloredText: coloredTextFrom(chrome, [
+      ...socle.coloredTextBackgrounds,
+      themeTint,
+      themeTintStrong,
+    ]),
+    themeTint,
+    themeTintStrong,
+    themeMark: accentNearWhite ? chrome : accent,
+    themeSeries2: atTone(source, SOURCE_ROLES.themeSeries2),
+    themeSeries3: atTone(source, SOURCE_ROLES.themeSeries3),
     chromeIsFallback,
-    accentNearWhite: nearWhite(accent),
+    accentNearWhite,
     warnings: warningsFor(c1, c2, socle),
   }
 }

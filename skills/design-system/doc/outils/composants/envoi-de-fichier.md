@@ -89,8 +89,8 @@ Un refus se dit par l'icône, la phrase et le filet, jamais par la couleur seule
 | `text-muted` | aide et taille du fichier | `surface` | 4,5:1 | 6,19:1 | oui |
 | `field-border` | repos, filet tireté de la zone | `surface` | 3:1 | 3,59:1 | oui |
 | `colored-text` | glisser au-dessus, filet de la zone | `background` | 3:1 | 7,17:1 | oui |
-| `success` | envoyé, icône | `surface` | 3:1 | 6,08:1 | oui |
-| `error` | refusé, filet et message | `surface` | 4,5:1 | 6,35:1 | oui |
+| `success` | envoyé, icône | `surface` | 3:1 | 7,58:1 | oui |
+| `error` | refusé, filet et message | `surface` | 4,5:1 | 8,11:1 | oui |
 | `text-muted` | désactivé | `background` | 4,5:1 | 5,56:1 | oui |
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
 <!-- jetons:fin -->
@@ -118,13 +118,13 @@ Les contrastes du Bouton et de la Barre de progression sont dans leurs Fiches. L
 | `line` | `#dde2e7` | le filet entre deux lignes |
 | `text` | `#15191e` | la phrase de dépôt, le nom du fichier, le filet au survol |
 | `text-muted` | `#56616e` | l'aide, la taille du fichier, l'icône du type, le désactivé |
-| `success` | `#136f45` | l'icône d'un fichier envoyé |
-| `error` | `#ad2762` | le filet et le message d'un refus |
+| `success` | `#0f5f3a` | l'icône d'un fichier envoyé |
+| `error` | `#96184f` | le filet et le message d'un refus |
 | `font-text` | `"DM Sans", sans-serif` | les textes |
 | `font-size-body-dense` | 14 px | la phrase de dépôt et le nom sur le web |
 | `line-height-body-dense` | 20 px | la phrase de dépôt et le nom sur le web |
 | `font-size-caption` | 12 px | l'aide |
-| `font-size-table` | 13 px | la taille et le message d'erreur |
+| `font-size-table` | 14 px | la taille et le message d'erreur |
 | `radius-card` | 8 px | le cadre de la zone |
 | `space-8` | 8 px | l'écart entre l'icône, la phrase et le Bouton ; le retrait vertical d'une ligne |
 | `space-12` | 12 px | le retrait horizontal d'une ligne |

@@ -84,7 +84,7 @@ Une seule variante. Ce qui change d'une grille à l'autre est la liste des colon
 | `text-muted` | en-tête | `surface` | 4,5:1 | 6,19:1 | oui |
 | `colored-text` | repos, Bouton de retrait | `surface` | 3:1 | 7,98:1 | oui |
 | `text` | lecture, valeurs | `surface` | 4,5:1 | 17,33:1 | oui |
-| `error` | cellule en erreur, message | `surface` | 4,5:1 | 6,35:1 | oui |
+| `error` | cellule en erreur, message | `surface` | 4,5:1 | 8,11:1 | oui |
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
 <!-- jetons:fin -->
 
@@ -110,12 +110,12 @@ Les contrastes des Champs, des Listes de choix et des Boutons sont dans leurs Fi
 | `text` | `#15191e` | les valeurs en lecture |
 | `text-muted` | `#56616e` | l'en-tête |
 | `colored-text` | `#004aad` | le Bouton de retrait |
-| `error` | `#ad2762` | le message d'une cellule en erreur |
+| `error` | `#96184f` | le message d'une cellule en erreur |
 | `font-text` | `"DM Sans", sans-serif` | l'en-tête et les valeurs |
 | `font-size-label` | 13 px | l'en-tête |
 | `line-height-label` | 16 px | l'en-tête |
-| `font-size-table` | 13 px | les valeurs en lecture |
-| `line-height-table` | 18 px | les valeurs en lecture |
+| `font-size-table` | 14 px | les valeurs en lecture |
+| `line-height-table` | 20 px | les valeurs en lecture |
 | `control-height-compact` | 32 px | la hauteur des Champs d'une cellule |
 | `space-8` | 8 px | le retrait vertical d'une cellule ; l'écart entre deux colonnes |
 | `space-12` | 12 px | le retrait horizontal d'une cellule ; l'écart sous la grille, avant « Ajouter une ligne » |

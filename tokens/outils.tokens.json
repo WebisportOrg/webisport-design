@@ -179,11 +179,11 @@
   "success": {
     "$type": "color",
     "$value": "{color.success}",
-    "$description": "L’état réussi d’une chose.",
+    "$description": "L’encre du succès, de l’argent reçu et de la présence (ADR 0015).",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Statut et Avis de succès, avec un libellé et une icône.",
-        "avoid": "Un texte de marque ; la couleur seule pour porter le sens.",
+        "usage": "Texte et icône du sujet, sur son lavis ou un fond clair, toujours avec un mot.",
+        "avoid": "Un autre sujet ; la couleur seule pour porter le sens.",
         "contrast": [
           {
             "on": "background",
@@ -207,20 +207,37 @@
     "$description": "Le lavis du succès.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Fond d’un Statut ou d’un Avis de succès.",
-        "avoid": "Un fond de page.",
+        "usage": "Fond d’un Statut ou d’une pastille du sujet.",
+        "avoid": "Un fond d’Avis ou de page.",
         "contrast": []
+      }
+    }
+  },
+  "success-solid": {
+    "$type": "color",
+    "$value": "{color.success-solid}",
+    "$description": "L’aplat du succès.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Filet, barre, anneau ou courbe du sujet, sur surface.",
+        "avoid": "Un fond de texte : l’aplat n’en porte jamais.",
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 3
+          }
+        ]
       }
     }
   },
   "warning": {
     "$type": "color",
     "$value": "{color.warning}",
-    "$description": "L’état en attente ou à surveiller.",
+    "$description": "L’encre de ce qui est à traiter ou reste à encaisser (ADR 0015).",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Statut et Avis d’avertissement, avec un libellé et une icône.",
-        "avoid": "La couleur seule pour porter le sens.",
+        "usage": "Texte et icône du sujet, sur son lavis ou un fond clair, toujours avec un mot.",
+        "avoid": "Un autre sujet ; la couleur seule pour porter le sens.",
         "contrast": [
           {
             "on": "background",
@@ -241,23 +258,40 @@
   "warning-tint": {
     "$type": "color",
     "$value": "{color.warning-tint}",
-    "$description": "Le lavis de l’avertissement.",
+    "$description": "Le lavis de ce qui est à traiter.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Fond d’un Statut ou d’un Avis d’avertissement.",
-        "avoid": "Un fond de page.",
+        "usage": "Fond d’un Statut ou d’une pastille du sujet.",
+        "avoid": "Un fond d’Avis ou de page.",
         "contrast": []
+      }
+    }
+  },
+  "warning-solid": {
+    "$type": "color",
+    "$value": "{color.warning-solid}",
+    "$description": "L’aplat de ce qui est à traiter.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Filet, barre, anneau ou courbe du sujet, sur surface.",
+        "avoid": "Un fond de texte : l’aplat n’en porte jamais.",
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 3
+          }
+        ]
       }
     }
   },
   "error": {
     "$type": "color",
     "$value": "{color.error}",
-    "$description": "L’erreur, distincte du rouge d’accent (ADR 0002).",
+    "$description": "L’encre de l’erreur, du retard et du refus (ADR 0015).",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Message d’erreur, Statut d’échec, toujours avec une icône et un texte (ADR 0009).",
-        "avoid": "L’accent d’un Club ou de Webisport ; la couleur seule.",
+        "usage": "Texte et icône du sujet, sur son lavis ou un fond clair, toujours avec un mot.",
+        "avoid": "L’accent d’un Club ou de Webisport ; un autre sujet ; la couleur seule.",
         "contrast": [
           {
             "on": "background",
@@ -281,8 +315,281 @@
     "$description": "Le lavis de l’erreur.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Fond d’un Statut ou d’un Avis d’erreur.",
-        "avoid": "Un fond de page.",
+        "usage": "Fond d’un Statut ou d’une pastille du sujet.",
+        "avoid": "Un fond d’Avis ou de page.",
+        "contrast": []
+      }
+    }
+  },
+  "error-solid": {
+    "$type": "color",
+    "$value": "{color.error-solid}",
+    "$description": "L’aplat de l’erreur.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Filet, barre, anneau ou courbe du sujet, sur surface.",
+        "avoid": "Un fond de texte : l’aplat n’en porte jamais.",
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 3
+          }
+        ]
+      }
+    }
+  },
+  "upcoming": {
+    "$type": "color",
+    "$value": "{color.upcoming}",
+    "$description": "L’encre de ce qui est à venir ou programmé (ADR 0015).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Texte et icône du sujet, sur son lavis ou un fond clair, toujours avec un mot.",
+        "avoid": "Un autre sujet ; la couleur seule pour porter le sens.",
+        "contrast": [
+          {
+            "on": "background",
+            "min": 4.5
+          },
+          {
+            "on": "surface",
+            "min": 4.5
+          },
+          {
+            "on": "upcoming-tint",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "upcoming-tint": {
+    "$type": "color",
+    "$value": "{color.upcoming-tint}",
+    "$description": "Le lavis de ce qui est à venir.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Fond d’un Statut ou d’une pastille du sujet.",
+        "avoid": "Un fond d’Avis ou de page ; la Teinte du Thème : employer theme-tint.",
+        "contrast": []
+      }
+    }
+  },
+  "upcoming-solid": {
+    "$type": "color",
+    "$value": "{color.upcoming-solid}",
+    "$description": "L’aplat de ce qui est à venir.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Filet, barre, anneau ou courbe du sujet, sur surface.",
+        "avoid": "Un fond de texte : l’aplat n’en porte jamais.",
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 3
+          }
+        ]
+      }
+    }
+  },
+  "online": {
+    "$type": "color",
+    "$value": "{color.online}",
+    "$description": "L’encre de l’app et du paiement en ligne (ADR 0015).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Texte et icône du sujet, sur son lavis ou un fond clair, toujours avec un mot.",
+        "avoid": "Un autre sujet ; la couleur seule pour porter le sens.",
+        "contrast": [
+          {
+            "on": "background",
+            "min": 4.5
+          },
+          {
+            "on": "surface",
+            "min": 4.5
+          },
+          {
+            "on": "online-tint",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "online-tint": {
+    "$type": "color",
+    "$value": "{color.online-tint}",
+    "$description": "Le lavis de l’app et du paiement en ligne.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Fond d’un Statut ou d’une pastille du sujet.",
+        "avoid": "Un fond d’Avis ou de page ; la Teinte du Thème : employer theme-tint.",
+        "contrast": []
+      }
+    }
+  },
+  "online-solid": {
+    "$type": "color",
+    "$value": "{color.online-solid}",
+    "$description": "L’aplat de l’app et du paiement en ligne.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Filet, barre, anneau ou courbe du sujet, sur surface.",
+        "avoid": "Un fond de texte : l’aplat n’en porte jamais.",
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 3
+          }
+        ]
+      }
+    }
+  },
+  "tag-blue": {
+    "$type": "color",
+    "$value": "{color.tag-blue}",
+    "$description": "L’encre de la teinte de classement bleue (ADR 0015).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Texte d’une Étiquette, sur la teinte du même nom.",
+        "avoid": "Un Statut, un sujet ; une icône.",
+        "contrast": [
+          {
+            "on": "background",
+            "min": 4.5
+          },
+          {
+            "on": "surface",
+            "min": 4.5
+          },
+          {
+            "on": "tag-blue-tint",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "tag-blue-tint": {
+    "$type": "color",
+    "$value": "{color.tag-blue-tint}",
+    "$description": "Le fond de la teinte de classement bleue.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Fond d’une Étiquette ; le Support attribue les teintes dans une seule table.",
+        "avoid": "Un Statut, une pastille, un fond de Bouton.",
+        "contrast": []
+      }
+    }
+  },
+  "tag-indigo": {
+    "$type": "color",
+    "$value": "{color.tag-indigo}",
+    "$description": "L’encre de la teinte de classement indigo (ADR 0015).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Texte d’une Étiquette, sur la teinte du même nom.",
+        "avoid": "Un Statut, un sujet ; une icône.",
+        "contrast": [
+          {
+            "on": "background",
+            "min": 4.5
+          },
+          {
+            "on": "surface",
+            "min": 4.5
+          },
+          {
+            "on": "tag-indigo-tint",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "tag-indigo-tint": {
+    "$type": "color",
+    "$value": "{color.tag-indigo-tint}",
+    "$description": "Le fond de la teinte de classement indigo.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Fond d’une Étiquette ; le Support attribue les teintes dans une seule table.",
+        "avoid": "Un Statut, une pastille, un fond de Bouton.",
+        "contrast": []
+      }
+    }
+  },
+  "tag-teal": {
+    "$type": "color",
+    "$value": "{color.tag-teal}",
+    "$description": "L’encre de la teinte de classement bleu canard (ADR 0015).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Texte d’une Étiquette, sur la teinte du même nom.",
+        "avoid": "Un Statut, un sujet ; une icône.",
+        "contrast": [
+          {
+            "on": "background",
+            "min": 4.5
+          },
+          {
+            "on": "surface",
+            "min": 4.5
+          },
+          {
+            "on": "tag-teal-tint",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "tag-teal-tint": {
+    "$type": "color",
+    "$value": "{color.tag-teal-tint}",
+    "$description": "Le fond de la teinte de classement bleu canard.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Fond d’une Étiquette ; le Support attribue les teintes dans une seule table.",
+        "avoid": "Un Statut, une pastille, un fond de Bouton.",
+        "contrast": []
+      }
+    }
+  },
+  "tag-sand": {
+    "$type": "color",
+    "$value": "{color.tag-sand}",
+    "$description": "L’encre de la teinte de classement sable (ADR 0015).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Texte d’une Étiquette, sur la teinte du même nom.",
+        "avoid": "Un Statut, un sujet ; une icône.",
+        "contrast": [
+          {
+            "on": "background",
+            "min": 4.5
+          },
+          {
+            "on": "surface",
+            "min": 4.5
+          },
+          {
+            "on": "tag-sand-tint",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "tag-sand-tint": {
+    "$type": "color",
+    "$value": "{color.tag-sand-tint}",
+    "$description": "Le fond de la teinte de classement sable.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Fond d’une Étiquette ; le Support attribue les teintes dans une seule table.",
+        "avoid": "Un Statut, une pastille, un fond de Bouton.",
         "contrast": []
       }
     }
@@ -380,11 +687,11 @@
   },
   "font-size-title-3": {
     "$type": "dimension",
-    "$value": "{dimension.font-size-display-17}",
-    "$description": "Fjalla One 17 px.",
+    "$value": "{dimension.font-size-display-19}",
+    "$description": "Fjalla One 19 px.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Titre de Carte, nom d’équipe.",
+        "usage": "Titre de Carte, nom d’équipe, question d’une Confirmation, titre d’un État vide.",
         "avoid": "Un corps de texte.",
         "unit": "rem"
       }
@@ -408,7 +715,7 @@
     "$description": "DM Sans 16 px.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Corps de texte dans les apps.",
+        "usage": "Corps de texte dans les apps ; nom d’une personne dans une Table.",
         "avoid": "Un titre.",
         "unit": "rem"
       }
@@ -428,11 +735,23 @@
   },
   "font-size-table": {
     "$type": "dimension",
+    "$value": "{dimension.font-size-text-14}",
+    "$description": "DM Sans 14 px, le texte d’une Table.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Cellules de table.",
+        "avoid": "L’information secondaire d’une cellule : employer font-size-detail.",
+        "unit": "rem"
+      }
+    }
+  },
+  "font-size-detail": {
+    "$type": "dimension",
     "$value": "{dimension.font-size-text-13}",
     "$description": "DM Sans 13 px, le minimum du corps dans le tableau de bord (ADR 0005).",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Cellules de table.",
+        "usage": "Information secondaire sous la principale, dans une cellule de Table.",
         "avoid": "Un texte plus petit.",
         "unit": "rem"
       }
@@ -488,7 +807,7 @@
   },
   "line-height-title-3": {
     "$type": "dimension",
-    "$value": "{dimension.line-height-22}",
+    "$value": "{dimension.line-height-24}",
     "$description": "Interligne de font-size-title-3.",
     "$extensions": {
       "fr.webisport.design": {
@@ -536,8 +855,20 @@
   },
   "line-height-table": {
     "$type": "dimension",
-    "$value": "{dimension.line-height-18}",
+    "$value": "{dimension.line-height-20}",
     "$description": "Interligne de font-size-table.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Interligne de la taille du même nom.",
+        "avoid": "Une autre taille.",
+        "unit": "rem"
+      }
+    }
+  },
+  "line-height-detail": {
+    "$type": "dimension",
+    "$value": "{dimension.line-height-18}",
+    "$description": "Interligne de font-size-detail.",
     "$extensions": {
       "fr.webisport.design": {
         "usage": "Interligne de la taille du même nom.",
@@ -741,7 +1072,18 @@
     "$extensions": {
       "fr.webisport.design": {
         "usage": "Les Boîtes de chiffres seulement.",
-        "avoid": "Une Carte, une Fenêtre ; toute ombre floue."
+        "avoid": "Une Carte, une Fenêtre : employer shadow-soft sous une Carte."
+      }
+    }
+  },
+  "shadow-soft": {
+    "$type": "shadow",
+    "$value": "{shadow.soft}",
+    "$description": "Le relief doux, neutre et unique, à deux couches.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Une Carte, sans filet ; ce qui flotte sur la page (Menu, liste ouverte, Annonce).",
+        "avoid": "Un Bouton, un Champ, un Statut, une Étiquette ; avec l’ombre dure."
       }
     }
   },

@@ -77,9 +77,9 @@ Des traits obliques à bouts ronds, chacun suivi d'un point, aux couleurs du Th�
 | Jeton | Valeur | Emploi | Provenance |
 |---|---|---|---|
 | `number.band-slope` | 0,3 | pente des bandes (environ 16,7°) | O:l.226-235, P:l.178-187 ; conseil #18 |
-| `number.band-marker-skew` | -24 | inclinaison du trait oblique devant un titre, en degrés | O:l.236, P:l.76 ; conseil #18 |
-| `dimension.band-marker-width` | 16 px | largeur du trait oblique, dans les deux Gammes | O:l.236 ; conseil #18 |
-| `dimension.band-marker-height` | 6 px | hauteur du trait oblique | O:l.236 ; conseil #18 |
+| `number.band-marker-skew` | -18 | inclinaison du trait oblique devant un titre, en degrés | ADR 0016, amendement (#63) |
+| `dimension.band-marker-width` | 5 px | largeur du trait oblique, dans les deux Gammes | ADR 0016, amendement (#63) |
+| `dimension.band-marker-height` | 16 px | hauteur du trait oblique | ADR 0016, amendement (#63) |
 <!-- jetons:fin -->
 
 La pente des bandes et l'inclinaison du trait oblique sont deux grandeurs différentes : la pente d'une longue ligne, et le cisaillement des bouts d'un trait court, qu'un angle plus franc rend lisible à 6 px de haut. Le conseil les a gardées toutes deux.

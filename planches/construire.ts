@@ -348,7 +348,7 @@ function appScreen(t: ResolvedThemeEntry, c: Context): string {
 <div style="position:absolute;left:16px;bottom:-26px;z-index:2">${crestOf(t, 48, c)}</div>
 </div>
 <div style="background:var(--ws-background);border-radius:0 24px 0 0;margin-top:-24px;position:relative;padding:40px 12px 12px">
-<h3 style="font-size:var(--ws-font-size-title-3)"><span class="marqueur" style="width:16px;height:6px;transform:skewX(${c.css('number.band-marker-skew')}deg);margin-right:9px"></span>Prochains matchs</h3>
+<h3 style="font-size:var(--ws-font-size-title-3)"><span class="marqueur" style="width:${c.css('dimension.band-marker-width')};height:${c.css('dimension.band-marker-height')};transform:skewX(${c.css('number.band-marker-skew')}deg);margin-right:9px"></span>Prochains matchs</h3>
 <div style="display:flex;gap:6px;margin:0 0 10px"><span style="background:var(--ws-chrome);color:var(--ws-on-chrome);border-radius:var(--ws-radius-full);padding:2px 10px" class="fj">Oct.</span><span class="fj" style="border:1px solid var(--ws-line-strong);border-radius:var(--ws-radius-full);padding:2px 10px">Nov.</span></div>
 ${matches
   .map(

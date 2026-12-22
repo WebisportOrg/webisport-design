@@ -110,7 +110,7 @@ Le dessin n'est jamais seul à dire l'état : le nom accessible de l'élément l
 | Jeton | État | Sur | Seuil | Ratio | Tient |
 |---|---|---|---|---|---|
 | `text` | jour, élément plein ou tireté | `surface` | 4,5:1 | 17,33:1 | oui |
-| `text` | élément teinté | `success-tint` | 4,5:1 | 14,40:1 | oui |
+| `text` | élément teinté | `success-tint` | 4,5:1 | 14,03:1 | oui |
 | `text-muted` | en-tête des jours, jours voisins | `surface` | 4,5:1 | 6,19:1 | oui |
 | `text-muted` | jours voisins | `background` | 4,5:1 | 5,56:1 | oui |
 | `on-chrome` | jour courant | `chrome` | 4,5:1 | 8,13:1 | oui |
@@ -141,7 +141,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | `line` | `#dde2e7` | les filets entre les jours |
 | `line-strong` | `#b9c2cc` | le filet sous l'en-tête des jours, sous un sous-titre de semaine ; le filet d'un élément plein |
 | `field-border` | `#7a8796` | le filet tireté d'un élément Idée |
-| `success-tint` | `#deebe6` | le fond d'un élément teinté |
+| `success-tint` | `#c1f0d5` | le fond d'un élément teinté |
 | `text` | `#15191e` | le numéro d'un jour, le titre d'un élément |
 | `text-muted` | `#56616e` | l'en-tête des jours, les jours voisins, les sous-titres de l'agenda |
 | `colored-text` | `#004aad` | les flèches, le débord, le filet d'un élément survolé |
@@ -151,8 +151,8 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | `font-text` | `"DM Sans", sans-serif` | l'en-tête des jours, les éléments, les sous-titres de l'agenda |
 | `font-size-title-2` | 22 px | le titre du mois |
 | `line-height-title-2` | 28 px | le titre du mois |
-| `font-size-title-3` | 17 px | le numéro d'un jour en agenda |
-| `line-height-title-3` | 22 px | le numéro d'un jour en agenda |
+| `font-size-title-3` | 19 px | le numéro d'un jour en agenda |
+| `line-height-title-3` | 24 px | le numéro d'un jour en agenda |
 | `font-size-label` | 13 px | l'en-tête des jours, le numéro d'un jour, le titre d'un élément |
 | `line-height-label` | 16 px | l'en-tête des jours, le titre d'un élément |
 | `font-size-caption` | 12 px | l'abréviation du jour en agenda |

@@ -23,11 +23,14 @@ Le Thème résolu est un objet JSON, enregistré tel quel à côté des deux cou
 
 | Champ | Contenu |
 |---|---|
-| `version` | La version de la règle qui l'a calculé (entier). Un Thème d'une autre version se recalcule par `webisport-design deriver`. |
+| `version` | La version de la règle qui l'a calculé (entier). Elle vaut 4 aujourd'hui ; un Thème des versions 1 à 3 se recalcule par `webisport-design deriver`. |
 | `color1`, `color2` | Les deux couleurs saisies, en `#rrggbb` minuscule. Elles ne décident d'aucun rôle. |
 | `chrome`, `onChrome` | Le chrome en aplat exact (la couleur la plus foncée, ou le neutre foncé du Socle) et son encre. |
 | `accent`, `onAccent` | L'accent en aplat exact (l'autre couleur ; au repli du chrome, celle des deux qui contraste le plus avec le neutre foncé, depuis la version 2 de la règle) et son encre. |
-| `coloredText` | Le texte coloré, dérivé du chrome et tenu à 4,5:1 sur les fonds clairs du Socle : `background`, `surface` et, depuis la version 3 de la règle, les lavis `success-tint`, `warning-tint` et `error-tint` des Avis. |
+| `coloredText` | Le texte coloré, dérivé du chrome et tenu à 4,5:1 sur les fonds clairs : `background`, `surface`, `themeTint`, `themeTintStrong` et les cinq lavis des Couleurs de sujet (`success-tint`, `warning-tint`, `error-tint`, `upcoming-tint`, `online-tint`). |
+| `themeTint`, `themeTintStrong` | La Teinte du Thème, et sa version appuyée au survol et à l'appui (version 4 de la règle). Elles viennent du chrome ou, s'il est le neutre de repli ou presque gris, de l'autre couleur du Club. |
+| `themeMark` | Le trait oblique sur un fond clair : l'accent, ou le chrome si l'accent est quasi blanc (version 4). |
+| `themeSeries2`, `themeSeries3` | Les 2ᵉ et 3ᵉ séries d'un graphique, de la même couleur que la teinte ; la 1ʳᵉ est `chrome` (version 4). La 3ᵉ ne tient pas 3:1 sur une Carte : en barre ou en anneau seulement, jamais en courbe. |
 | `chromeIsFallback` | Le chrome a pris le neutre foncé du Socle : aucune couleur ne tient le blanc à 4,5:1. |
 | `accentNearWhite` | L'accent est quasi blanc : le filet des E-mails passe au chrome seul. |
 | `warnings` | Les avertissements de la saisie, qui ne bloquent jamais : `code` (`near-gray-or-white`, `low-contrast-between`, `near-error-hue`), `colors` (les couleurs saisies en cause) et `message` (en français, pour le formulaire). |
@@ -41,11 +44,15 @@ Le Thème résolu de chaque Thème de référence (des Thèmes de Club fictifs e
 | Champ | Contenu |
 |---|---|
 | `ruleVersion` | La version courante de la règle. |
-| `knownVersions` | Les versions qu'un Thème résolu enregistré peut porter. Une autre est refusée. |
+| `knownVersions` | Les versions acceptées à l'enregistrement d'un Thème résolu : la 4 seule. Une autre est refusée. |
 | `pairs` | Les paires déclarées : `foreground` (un rôle), `background` (un rôle, ou un fond du Socle en `#rrggbb`) et `min`, le rapport de contraste WCAG 2 à atteindre sur les hex. |
+| `fallbacks` | Pour chaque rôle entré à la version 4, ce qu'un Support affiche s'il manque : un neutre en `#rrggbb`, ou le nom d'un rôle du même Thème (`chrome`). |
+| `fallbackChrome` | Le neutre foncé du Socle, que prend le chrome quand aucune couleur du Club ne tient le blanc à 4,5:1. |
 | `themes` | Pour chaque Thème de référence : `id`, `name`, `input` (`color1`, `color2`) et `theme`, le Thème résolu attendu, tel que ci-dessus. |
 
-Le contrôle serveur refuse un Thème résolu dont la version n'est pas dans `knownVersions`, dont un rôle n'est pas un `#rrggbb`, ou dont une paire de `pairs` n'atteint pas son `min`. La luminance est celle de WCAG 2 (seuil de linéarisation 0,04045).
+Le contrôle serveur refuse d'enregistrer un Thème résolu dont la version n'est pas dans `knownVersions`, dont un rôle n'est pas un `#rrggbb`, ou dont une paire de `pairs` n'atteint pas son `min`. La luminance est celle de WCAG 2 (seuil de linéarisation 0,04045).
+
+À l'affichage, un Thème enregistré avant la version 4 reste valable : le Support prend dans `fallbacks` les rôles qui lui manquent, ne calcule rien et ne rejette pas le Thème (ADR 0015). Seul l'enregistrement exige la version 4.
 
 ## La commande `webisport-design deriver`
 

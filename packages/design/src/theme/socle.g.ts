@@ -7,5 +7,15 @@ export const SOCLE: Socle = {
   inkDark: '#15191e',
   fallbackChrome: '#1d2530',
   error: '#ad2762',
-  coloredTextBackgrounds: ['#eef1f4', '#fcfdfe', '#deebe6', '#ede6dd', '#f2e1ea'],
+  background: '#eef1f4',
+  surface: '#fcfdfe',
+  coloredTextBackgrounds: [
+    '#eef1f4',
+    '#fcfdfe',
+    '#c1f0d5',
+    '#ffe4c0',
+    '#ffd4e9',
+    '#bfe9f9',
+    '#f1d6fe',
+  ],
 }
