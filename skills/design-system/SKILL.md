@@ -169,7 +169,7 @@ Ces règles bloquent, et aucune Levée ne les autorise.
 |---|---|---|---|---|
 | `meets-guideline` | Floor | test | Les tests de widgets d'une app passent `meetsGuideline` : taille des cibles (`androidTapTargetGuideline`, `iOSTapTargetGuideline`), cibles nommées (`labeledTapTargetGuideline`) et contraste du texte (`textContrastGuideline`). | ADR 0009 ; récit 84 |
 | `axe-core` | Floor | test | Une page web des Outils (tableau de bord, Webigestion) passe axe-core sans violation. | ADR 0009 ; récit 97 |
-| `colored-text-role` | Floor | relecture | Un lien, un onglet actif, un filet ou un texte coloré sur fond clair, lavis d'un Avis compris, prend `colored-text`, dérivé du chrome, jamais l'accent ni une teinte de l'accent. | ADR 0005 ; #55 |
+| `colored-text-role` | Floor | relecture | Sur fond clair, ce qui porte la couleur du Club (un lien, un onglet actif, un texte coloré ou son filet) prend `colored-text`, dérivé du chrome, jamais l'accent ni une teinte de l'accent. Un filet à la couleur d'un sujet relève de `one-color-one-subject` : celui d'une Carte de chiffres (l'aplat du sujet, ou `chrome` pour le sujet Club), d'un Avis ou d'un élément du Calendrier (l'encre de son état). | ADR 0005 ; #55, #65 |
 | `one-color-one-subject` | Floor | relecture | Une Couleur de sujet ne désigne que son sujet ; sans sujet, on prend le neutre ou la couleur du Club. | ADR 0015, 0016 |
 | `status-with-icon` | Floor | relecture | Un Statut porte toujours une icône et un mot. | ADR 0015, 0016 |
 
