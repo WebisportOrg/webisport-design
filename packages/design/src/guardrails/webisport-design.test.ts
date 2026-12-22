@@ -166,6 +166,45 @@ const configuration = (racine: string) =>
     ratchet: Record<string, Record<string, number>>
   }
 
+const PAQUET = join(import.meta.dirname, '../..')
+/** Une installation isolée du paquet, sans `dist/`, avec cette dépendance de dérivation. */
+function paquetInstalle(versionMcu?: string): string {
+  const racine = mkdtempSync(join(tmpdir(), 'webisport-paquet-'))
+  supports.push(racine)
+  cpSync(PAQUET, racine, {
+    recursive: true,
+    filter: (f) => !/[/\\](node_modules|dist)$/.test(f),
+  })
+  const modules = join(racine, 'node_modules')
+  mkdirSync(join(modules, '@material'), { recursive: true })
+  symlinkSync(join(PAQUET, 'node_modules/@ast-grep'), join(modules, '@ast-grep'))
+  const mcu = join(modules, '@material/material-color-utilities')
+  if (versionMcu === undefined)
+    symlinkSync(join(PAQUET, 'node_modules/@material/material-color-utilities'), mcu)
+  else {
+    ecrire(
+      mcu,
+      'package.json',
+      JSON.stringify({
+        name: '@material/material-color-utilities',
+        version: versionMcu,
+        type: 'module',
+        exports: { '.': './index.js' },
+      }),
+    )
+    // `bin.ts` charge la dérivation : la fausse version réexporte la vraie.
+    ecrire(
+      mcu,
+      'index.js',
+      `export * from ${JSON.stringify(pathToFileURL(join(PAQUET, 'node_modules/@material/material-color-utilities/index.js')).href)}\n`,
+    )
+    ecrire(mcu, 'LICENSE', 'Apache License\n')
+    // Le paquet construit : seule la version de la dépendance est en cause.
+    cpSync(join(PAQUET, 'dist'), join(racine, 'dist'), { recursive: true })
+  }
+  return join(racine, 'src/cli/bin.ts')
+}
+
 describe('webisport-design init', () => {
   it('écrit le script design:check, les deux hooks, le skill et webisport-design.json', () => {
     const racine = support()
@@ -246,35 +285,64 @@ describe('webisport-design init', () => {
     expect(configuration(racine)).toMatchObject({ identity: 'club', ratchet })
   })
 
+  const RULES_IN_SKILL = '.claude/skills/design-system/doc'
+  /** Réécrit un fichier, en vérifiant que le remplacement a bien eu lieu. */
+  function rewrite(path: string, change: (text: string) => string) {
+    const before = readFileSync(path, 'utf8')
+    const after = change(before)
+    expect(after).not.toBe(before)
+    writeFileSync(path, after)
+  }
+
+  // Trois `init` à la suite, chacun copiant tout le skill : le délai commun est trop court sur une
+  // machine chargée.
   it('dit ce qui a changé dans les règles depuis le skill déjà installé, une seule fois', () => {
-    const racine = support()
-    expect(lancer(racine, ['init', ...OUTILS]).sortie).not.toContain('Règles changées')
+    const root = support()
+    expect(lancer(root, ['init', ...OUTILS]).sortie).not.toContain('Règles changées')
     // Le skill d'une version antérieure : l'ancien niveau, l'ancien énoncé, une règle en moins et
     // une règle de l'autre Gamme, qui ne regarde pas ce Support.
-    const skill = '.claude/skills/design-system/doc'
-    const vieillir = (chemin: string, modifier: (texte: string) => string) => {
-      const avant = readFileSync(join(racine, skill, chemin), 'utf8')
-      const apres = modifier(avant)
-      expect(apres).not.toBe(avant)
-      writeFileSync(join(racine, skill, chemin), apres)
-    }
-    vieillir('socle/regles.md', (t) =>
+    const age = (sheet: string, change: (text: string) => string) =>
+      rewrite(join(root, RULES_IN_SKILL, sheet), change)
+    age('socle/regles.md', (t) =>
       t
         .replace(/^\| `card-kit` \| Reflex /m, '| `card-kit` | Floor ')
         .replace(/^(\| `bounce` \| Reflex \| relecture \|)[^|]*/m, '$1 Un ancien énoncé. '),
     )
-    vieillir('outils/regles.md', (t) => t.replace(/^\| `status-with-icon` .*\n/m, ''))
-    vieillir('publication/regles.md', (t) => t.replace(/^\| `journal-layout` .*\n/m, ''))
+    age('outils/regles.md', (t) => t.replace(/^\| `status-with-icon` .*\n/m, ''))
+    age('publication/regles.md', (t) => t.replace(/^\| `journal-layout` .*\n/m, ''))
 
-    const montee = lancer(racine, ['init', ...OUTILS]).sortie
-    expect(montee).toContain('Règles changées depuis le skill installé')
-    expect(montee).toMatch(/^ {2}card-kit : Floor → Reflex$/m)
-    expect(montee).toMatch(/^ {2}status-with-icon : nouvelle, Floor, relecture$/m)
-    expect(montee).toMatch(/^ {2}bounce : énoncé changé, Reflex$/m)
-    expect(montee).not.toContain('journal-layout')
-    expect(montee.match(/^ {2}[a-z-]+ : /gm)).toHaveLength(3)
-    expect(lancer(racine, ['init', ...OUTILS]).sortie).not.toContain('Règles changées')
-  })
+    const upgrade = lancer(root, ['init', ...OUTILS]).sortie
+    expect(upgrade).toContain('Règles changées depuis le skill installé')
+    expect(upgrade).toMatch(/^ {2}card-kit : Floor → Reflex$/m)
+    expect(upgrade).toMatch(/^ {2}status-with-icon : nouvelle, Floor, relecture$/m)
+    expect(upgrade).toMatch(/^ {2}bounce : énoncé changé, Reflex$/m)
+    expect(upgrade).not.toContain('journal-layout')
+    expect(upgrade.match(/^ {2}[a-z-]+ : /gm)).toHaveLength(3)
+    expect(lancer(root, ['init', ...OUTILS]).sortie).not.toContain('Règles changées')
+  }, 60_000)
+
+  it('dit retirée une règle qui garde sa ligne, et tait celle que le Support n’a jamais eue', () => {
+    const root = support()
+    lancer(root, ['init', ...OUTILS])
+    rewrite(join(root, RULES_IN_SKILL, 'outils/regles.md'), (t) =>
+      t.replace(/^\| `grey-button` .*\n/m, ''),
+    )
+    // La version suivante du paquet retire deux règles, comme la Fiche Règles le demande.
+    const bin = paquetInstalle()
+    const skill = join(dirname(bin), '../../skill/design-system')
+    cpSync(join(PAQUET, '../../skills/design-system'), skill, { recursive: true })
+    const retire = (id: string) => (t: string) =>
+      t.replace(new RegExp(`^(\\| \`${id}\` \\| \\S+ \\| [^|]+ \\| )`, 'm'), '$1Retirée. ')
+    rewrite(join(skill, 'doc/socle/regles.md'), retire('bounce'))
+    rewrite(join(skill, 'doc/outils/regles.md'), retire('grey-button'))
+
+    const upgrade = lancer(root, ['init', ...OUTILS], undefined, bin).sortie
+    expect(upgrade).toMatch(/^ {2}bounce : retirée$/m)
+    expect(upgrade).not.toContain('grey-button')
+    expect(lancer(root, ['init', ...OUTILS], undefined, bin).sortie).not.toContain(
+      'Règles changées',
+    )
+  }, 60_000)
 
   it('refuse une Gamme absente ou inconnue, et une identité inconnue', () => {
     const racine = support()
@@ -463,7 +531,7 @@ describe('webisport-design verifier : les Levées', () => {
   })
 
   it('accepte une Levée sur une règle passée en Reflex, la refuse sur une règle Floor nouvelle', () => {
-    const racine = supportInitialise(OUTILS, {
+    const root = supportInitialise(OUTILS, {
       'src/a.tsx': [
         '// levée: hard-shadow-misused — le compte à rebours de la billetterie garde son ombre',
         '// levée: one-color-one-subject — le vert plaît davantage au trésorier de ce Club',
@@ -472,7 +540,7 @@ describe('webisport-design verifier : les Levées', () => {
         '',
       ].join('\n'),
     })
-    const r = lancer(racine, ['verifier'])
+    const r = lancer(root, ['verifier'])
     expect(r.code).toBe(1)
     expect(r.sortie).not.toContain('hard-shadow-misused')
     expect(r.sortie).toContain('src/a.tsx:2 : Levée refusée sur one-color-one-subject, règle Floor')
@@ -586,7 +654,6 @@ describe('webisport-design sync, sur un Support PHP factice', () => {
   const VENDOR = 'assets/vendor/webisport-design'
   // `sync` copie le module de dérivation tel que le paquet le publie : `dist/`, construit au
   // `prepack` et non versionné, doit exister.
-  const PAQUET = join(import.meta.dirname, '../..')
   beforeAll(() => {
     execFileSync(
       process.execPath,
@@ -681,44 +748,6 @@ describe('webisport-design sync, sur un Support PHP factice', () => {
     expect(manifeste.files).toHaveProperty('theme/derive-theme.js')
     expect(manifeste.files).toHaveProperty('material-color-utilities/hct/hct.js')
   })
-
-  /** Une installation isolée du paquet, sans `dist/`, avec cette dépendance de dérivation. */
-  function paquetInstalle(versionMcu?: string): string {
-    const racine = mkdtempSync(join(tmpdir(), 'webisport-paquet-'))
-    supports.push(racine)
-    cpSync(PAQUET, racine, {
-      recursive: true,
-      filter: (f) => !/[/\\](node_modules|dist)$/.test(f),
-    })
-    const modules = join(racine, 'node_modules')
-    mkdirSync(join(modules, '@material'), { recursive: true })
-    symlinkSync(join(PAQUET, 'node_modules/@ast-grep'), join(modules, '@ast-grep'))
-    const mcu = join(modules, '@material/material-color-utilities')
-    if (versionMcu === undefined)
-      symlinkSync(join(PAQUET, 'node_modules/@material/material-color-utilities'), mcu)
-    else {
-      ecrire(
-        mcu,
-        'package.json',
-        JSON.stringify({
-          name: '@material/material-color-utilities',
-          version: versionMcu,
-          type: 'module',
-          exports: { '.': './index.js' },
-        }),
-      )
-      // `bin.ts` charge la dérivation : la fausse version réexporte la vraie.
-      ecrire(
-        mcu,
-        'index.js',
-        `export * from ${JSON.stringify(pathToFileURL(join(PAQUET, 'node_modules/@material/material-color-utilities/index.js')).href)}\n`,
-      )
-      ecrire(mcu, 'LICENSE', 'Apache License\n')
-      // Le paquet construit : seule la version de la dépendance est en cause.
-      cpSync(join(PAQUET, 'dist'), join(racine, 'dist'), { recursive: true })
-    }
-    return join(racine, 'src/cli/bin.ts')
-  }
 
   it('refuse une dépendance d’une autre version que celle épinglée, sans toucher à la copie', () => {
     const racine = plugin()

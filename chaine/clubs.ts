@@ -10,6 +10,7 @@
 // Thèmes de référence, sans attendre que `socle.g.ts` soit réécrit.
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import type { Hex } from '../packages/design/src/theme/contrast.ts'
 import {
   declaredPairs,
   deriveThemeWith,
@@ -121,7 +122,8 @@ const ROLES: RoleName[] = [
     usage:
       'Barre latérale, en-tête, navigation basse, bouton principal, Boîte de chiffres mise en avant.',
     avoid: 'Un texte sur fond clair : employer colored-text.',
-    contrast: [],
+    // La 1ʳᵉ série d'un graphique, en barre, en anneau ou en courbe.
+    contrast: [{ on: 'surface', min: 3, ranges: TOOLS_ONLY }],
   },
   {
     nom: 'on-chrome',
@@ -129,7 +131,11 @@ const ROLES: RoleName[] = [
     description: 'L’encre posée sur le chrome, calculée par la règle de dérivation.',
     usage: 'Texte et icônes sur le chrome.',
     avoid: 'Un texte sur fond clair.',
-    contrast: [{ on: 'chrome', min: 4.5 }],
+    // Sur le chrome nu, puis sous le voile du survol de la Barre latérale.
+    contrast: [
+      { on: 'chrome', min: 4.5 },
+      { on: ['chrome', 'chrome-veil'], min: 4.5, ranges: TOOLS_ONLY },
+    ],
   },
   {
     nom: 'accent',
@@ -175,8 +181,9 @@ const ROLES: RoleName[] = [
     nom: 'theme-tint-strong',
     champ: 'themeTintStrong',
     description: 'La Teinte du Thème appuyée.',
-    usage: 'Survol et appui de ce qui est à la Teinte du Thème.',
-    avoid: 'Un fond au repos : employer theme-tint.',
+    usage:
+      'Survol et appui de ce qui est à la Teinte du Thème ; disque de l’étape courante (Étapes).',
+    avoid: 'Un autre fond au repos : employer theme-tint.',
     contrast: [],
     ranges: TOOLS_ONLY,
   },
@@ -208,7 +215,7 @@ const ROLES: RoleName[] = [
   },
 ]
 
-const hexOf = (j: Token | undefined) => (j?.type === 'color' ? j.valeur.hex : undefined)
+const hexOf = (j: Token | undefined) => (j?.type === 'color' ? (j.valeur.hex as Hex) : undefined)
 
 /** Les valeurs du Socle que la règle lit, prises dans la source (le modifier `club` retiré). */
 export function ruleFoundation(source: Source): { socle?: Socle; fautes: string[] } {
@@ -216,7 +223,7 @@ export function ruleFoundation(source: Source): { socle?: Socle; fautes: string[
   const readValue = (range: (typeof RANGES)[number], name: string) => {
     const hex = hexOf(source.appliquer({ gamme: range, club: '' }).get(name))
     if (!hex) faults.push(`${name} : couleur du Socle absente, la règle de dérivation la lit`)
-    return hex ?? ''
+    return hex ?? '#'
   }
   const foundation: Socle = {
     inkLight: readValue('outils', 'color.ink.light'),

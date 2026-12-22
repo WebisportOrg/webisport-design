@@ -66,7 +66,7 @@ Le Menu s'aligne au bord de début du déclencheur, ou au bord de fin quand le d
 - **Fermer** : Échap ferme sans rien choisir et rend le focus au déclencheur ; Tab ferme et suit l'ordre de la page ; un clic hors du Menu le ferme.
 - **Place** : le Menu se retourne au-dessus du déclencheur, ou se décale, quand il manque de place ; trop long pour l'écran, il défile seul.
 - **Toucher** : sous un pointeur grossier (`pointer: coarse`), chaque ligne fait au moins 48 px (`target-touch`) (arbitrage de Victor, #24 ; le web n'exige que 24 px, mais Webigestion et le tableau de bord s'ouvrent aussi sur téléphone).
-- **Mouvement** : seulement l'opacité, en `duration-fast` ; sous le mouvement réduit, le Menu apparaît sans fondu, ou en fondu de 100 ms au plus.
+- **Mouvement** : seulement l'opacité, en `duration-fast` ; sous le mouvement réduit, le Menu apparaît et disparaît d'un coup.
 
 ## Rédaction
 

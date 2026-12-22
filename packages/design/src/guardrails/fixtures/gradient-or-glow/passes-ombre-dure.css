@@ -1,0 +1,10 @@
+.ws-number-box {
+  box-shadow: 2px 3px 0 0 var(--ws-shadow-color);
+}
+/* Un anneau et un filet intérieur à la couleur d'un sujet ne sont pas des ombres. */
+.ws-field-invalid {
+  box-shadow: 0 0 0 2px var(--ws-error);
+}
+.ws-notice {
+  box-shadow: inset 4px 0 0 var(--ws-warning-solid), var(--ws-shadow-soft);
+}

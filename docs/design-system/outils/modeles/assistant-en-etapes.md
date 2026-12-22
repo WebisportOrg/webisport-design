@@ -111,7 +111,7 @@ L'exemple est décrit ici ; la Fiche passera Prête avec sa Planche, sous un Th�
 **Créer un loto, dans le tableau de bord du FC Exemple** (Thème de référence fictif, données fictives) :
 
 - le Lien « Revenir aux événements », « Créer un loto » en `h1`, le Statut « Brouillon » et « Étape 5 sur 8 » ; à droite, « Supprimer le brouillon » ;
-- à gauche, la liste : « Type », « Informations », « Date et heure », « Visibilité » faites, soulignées, une coche sur leur disque à la Teinte du Thème ; « Tarification » courante, sa ligne à la Teinte du Thème et son numéro sur un disque de chrome ; « Galerie », « Contact », « Confirmation » à venir ;
+- à gauche, la liste : « Type », « Informations », « Date et heure », « Visibilité » faites, soulignées, une coche sur leur disque à la Teinte du Thème ; « Tarification » courante, sa ligne à la Teinte du Thème et son numéro sur un disque à la teinte appuyée ; « Galerie », « Contact », « Confirmation » à venir ;
 - l'étape « Tarification » : la Grille de saisie des tarifs (« Carton simple », « 5 », « 3 € » ; « Plaque de 6 », « 25 », le prix vide) et « Ajouter un tarif » ;
 - le pied : « Précédent », « Brouillon enregistré à 14 h 32 », « Suivant : Galerie » ; pressé, ce dernier pose en tête de la Carte l'Avis « Il manque 1 prix : Plaque de 6. », en Lien vers la cellule ;
 - sur téléphone, à 390 px, la Section repliable « Étape 5 sur 8 : Tarification » au-dessus de la Carte, chaque tarif empilé avec ses Champs, les Boutons en largeur pleine.

@@ -30,7 +30,7 @@ Un Thème de Club n'est pas une valeur du Socle : un Club fixe deux couleurs, et
 | `colored-text` | le texte coloré, dérivé du chrome | un lien, un onglet actif, un texte coloré sur fond clair | les deux |
 | `theme-mark` | l'accent, ou le chrome si l'accent est quasi blanc | le trait oblique, sur fond clair | les deux |
 | `theme-tint` | la Teinte du Thème, pâle | Bouton secondaire, élément actif ou coché, pastille du sujet « Club », Portrait, fond des barres et des anneaux | Outils |
-| `theme-tint-strong` | la même, appuyée | le survol et l'appui de ce qui est à la Teinte du Thème | Outils |
+| `theme-tint-strong` | la même, appuyée | le survol et l'appui de ce qui est à la Teinte du Thème ; le disque de l'étape courante | Outils |
 | `theme-series-2`, `theme-series-3` | la 2ᵉ et la 3ᵉ série | un graphique, la 3ᵉ jamais en courbe | Outils |
 
 - **La Teinte du Thème et les séries viennent du chrome**, ou de l'autre couleur du Club quand le chrome est presque gris ou au repli : l'interface d'un Club « Jaune et ciel » ou « Noir et orange » n'est pas grise.
@@ -81,6 +81,7 @@ La règle de dérivation pose sur chaque aplat celle des deux encres qui contras
 | Jeton | Valeur | Emploi | Provenance |
 |---|---|---|---|
 | `color.ink.light` | `#ffffff` | l'encre sur un aplat foncé (chrome, accent foncé) | ADR 0002 ; conseil #18 |
+| `color.ink.veil` | `rgba(255, 255, 255, 0.08)` | le voile clair d'un survol sur le chrome : l'encre claire à 8 % d'opacité | tranché par Victor, #65 |
 | `color.ink.dark` | `#15191e` | le texte sur fond clair, l'encre sur un aplat clair | O:l.143, P:l.138 ; conseil #18 |
 <!-- jetons:fin -->
 

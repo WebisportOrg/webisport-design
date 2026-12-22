@@ -91,7 +91,7 @@ Un Lien n'a pas d'état désactivé : une destination qui n'existe pas encore s'
 | `focus-backing` | focus, sur le chrome | `chrome` | 3:1 | 8,13:1 | oui |
 <!-- jetons:fin -->
 
-Échec connu : `colored-text` ne se distingue pas de `text` à 3:1, sous le Thème Webisport comme sous les autres (les deux sont foncés). Le soulignement d'un Lien n'est donc jamais retiré, dans le texte comme isolé. Sous le Thème d'un Club, `colored-text` sur `surface`, `background` et les trois lavis des Avis, et `on-chrome` sur `chrome`, sont des paires déclarées de la source, vérifiées sur chaque Thème de référence (`contrast-pairs`). Le passage au lecteur d'écran (VoiceOver ou TalkBack, NVDA) est exigé pour que la Fiche passe Prête.
+Échec connu : `colored-text` ne se distingue pas de `text` à 3:1, sous le Thème Webisport comme sous les autres (les deux sont foncés). Le soulignement d'un Lien n'est donc jamais retiré, dans le texte comme isolé. Sous le Thème d'un Club, `colored-text` sur `surface`, `background` et les cinq Lavis des sujets, et `on-chrome` sur `chrome`, sont des paires déclarées de la source, vérifiées sur chaque Thème de référence (`contrast-pairs`). Le passage au lecteur d'écran (VoiceOver ou TalkBack, NVDA) est exigé pour que la Fiche passe Prête.
 
 ## À faire / À éviter
 

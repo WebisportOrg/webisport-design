@@ -30,7 +30,7 @@ La Barre latérale porte la navigation principale du tableau de bord et de Webig
 4. **Entrée** : un lien de la hauteur du [Bouton](bouton.md), `control-height` (40 px), rayon `radius-control`, retrait `space-12` ; une icône Material Symbols Rounded de 20 px au contour, l'écart `space-12`, le libellé en DM Sans (`font-text`), `font-weight-semibold`, `font-size-body-dense` et `line-height-body-dense`, en casse normale, `on-chrome` (le libellé d'un contrôle, arbitrage de Victor, #24). Écart de `space-4` entre deux entrées. L'entrée courante est une forme blanche (`surface`), et porte à sa gauche, collé au bord de la Barre latérale, un **filet d'accent** de 4 px (`space-4`), haut de 28 px, arrondi du côté de l'entrée au rayon `radius-control` : l'aplat exact de la seconde couleur du Club, un des rares emplois de l'accent (`accent-is-rare`).
 5. **Compteur** (facultatif) : au bout de l'entrée, aligné à droite. Son dessin et ses couleurs sont ceux du [Compteur](compteur.md) ; zéro n'affiche rien.
 6. **Assistant** (facultatif) : sous la navigation, au-dessus du pied, un [Bouton](bouton.md) sur le chrome, à filet `on-chrome`, sur toute la largeur moins le retrait, icône `auto_awesome` et libellé « Ouvrir l'Assistant ». C'est une action, pas une page : il n'est pas une entrée de la navigation, et n'est jamais marqué courant.
-7. **Pied** : la personne connectée, son [Portrait](portrait.md) et son nom, qui ouvrent un [Menu](menu.md) de ses actions (« Se déconnecter ») ; au pied, elle laisse l'en-tête à l'identité (arbitrage de Victor, #24). Un filet de 1 px le sépare de la navigation, au voile clair du survol. Sur des données fictives, la Mention de démonstration s'y pose (« Données fictives », règle `demo-data-unmarked`).
+7. **Pied** : la personne connectée, son [Portrait](portrait.md) et son nom, qui ouvrent un [Menu](menu.md) de ses actions (« Se déconnecter ») ; au pied, elle laisse l'en-tête à l'identité (arbitrage de Victor, #24). Un filet de 1 px le sépare de la navigation, en `chrome-veil`. Sur des données fictives, la Mention de démonstration s'y pose (« Données fictives », règle `demo-data-unmarked`).
 8. **Limite avec le contenu** : la Barre latérale n'a ni rayon ni filet, et le contenu clair qui la touche a des coins droits sur une page ordinaire. Seul l'en-tête au chrome d'un formulaire long rend un coin au contenu, posé par l'[En-tête de page](en-tete-de-page.md).
 
 Largeur : 240 px dépliée, de quoi tenir « Club des partenaires » et son Compteur sans couper le libellé (arbitrage de Victor, #24).
@@ -54,12 +54,12 @@ Largeur : 240 px dépliée, de quoi tenir « Club des partenaires » et son Comp
 | État | Rendu | Contraste mesuré |
 |---|---|---|
 | Repos | libellé et icône `on-chrome`, sans fond | `on-chrome` sur `chrome`, 4,5:1 |
-| Survol | un **voile clair** sous l'entrée, au rayon `radius-control` : `on-chrome` à 8 % d'opacité (`color-mix(in srgb, var(--ws-on-chrome) 8%, transparent)`) ; le même sous « Ouvrir l'Assistant » | `on-chrome` sur le chrome voilé, 4,59:1 au moins sous les onze Thèmes de référence |
+| Survol | un **voile clair** sous l'entrée, au rayon `radius-control` : `chrome-veil`, le blanc à 8 % ; le même sous « Ouvrir l'Assistant » | `on-chrome` sur `chrome` et `chrome-veil`, 4,5:1 |
 | Courante | fond `surface`, filet d'`accent` au bord, libellé `colored-text`, de la même graisse que les autres entrées, icône pleine en `colored-text` ; `aria-current` | `colored-text` sur `surface`, 4,5:1 ; la forme `surface` sur `chrome`, 3:1 |
 | Focus | l'anneau double `focus` et `focus-backing`, instantané ; sur le chrome, c'est le contre-anneau `focus-backing` qui se voit | `focus-backing` sur `chrome`, `focus` sur `surface`, 3:1 |
 | Désactivé | aucun : une entrée que la personne ne peut pas ouvrir n'est pas montrée, comme `render_navigation` le fait déjà selon ses droits | — |
 
-**Le voile du survol n'a pas de jeton.** Le prototype le montre à 12 % ; à cette valeur, le libellé tombe à 4,22:1 sous « Vert et blanc » et à 4,43:1 sous « Rouge proche de l'erreur ». À 8 %, il tient sous les onze Thèmes de référence. Un voile plus fort ne s'emploie pas. Aucun contrôle ne le garantit encore sous tout Club : un chrome qui tient le blanc à 4,5:1 tout juste passerait en dessous au survol.
+**Le voile ne s'emploie pas plus fort.** La chaîne contrôle le libellé sur le chrome voilé, sous chaque Thème de référence, et n'écrit rien s'il passe sous 4,5:1 (`contrast-pairs`). Au 12 % du prototype, il tombait à 4,23:1 sous « Vert et blanc » et à 4,43:1 sous « Rouge proche de l'erreur » ; à 8 %, le plus bas est 4,56:1. Un Club hors de ces Thèmes, dont le chrome tient le blanc à 4,5:1 tout juste, passerait un peu dessous le temps du survol.
 
 Le filet d'accent est décoratif : sous « Deux couleurs trop proches », il se voit à peine sur le chrome, et la forme blanche suffit. Un accent blanc y est permis, puisqu'il est sur le chrome.
 
@@ -110,6 +110,7 @@ Les paires du Compteur sont mesurées dans sa Fiche. Le passage au lecteur d'éc
 | Jeton | État | Sur | Seuil | Ratio | Tient |
 |---|---|---|---|---|---|
 | `on-chrome` | repos, titre de groupe, nom du Support | `chrome` | 4,5:1 | 8,13:1 | oui |
+| `on-chrome` | survol | `chrome` + `chrome-veil` | 4,5:1 | 6,77:1 | oui |
 | `colored-text` | courante, libellé et icône | `surface` | 4,5:1 | 7,98:1 | oui |
 | `surface` | courante, la forme de l'entrée | `chrome` | 3:1 | 7,98:1 | oui |
 | `focus-backing` | focus, sur le chrome | `chrome` | 3:1 | 8,13:1 | oui |
@@ -137,7 +138,8 @@ Les paires du Compteur sont mesurées dans sa Fiche. Le passage au lecteur d'éc
 | Jeton | Valeur | Emploi |
 |---|---|---|
 | `chrome` | `#004aad` | le fond de la Barre latérale, de la barre haute et du tiroir |
-| `on-chrome` | `#ffffff` | les libellés, les icônes, les titres de groupe, le nom du Support, le filet du Bouton de l'Assistant ; le voile du survol, à 8 % |
+| `on-chrome` | `#ffffff` | les libellés, les icônes, les titres de groupe, le nom du Support, le filet du Bouton de l'Assistant |
+| `chrome-veil` | `rgba(255, 255, 255, 0.08)` | le voile du survol ; le filet au-dessus du pied |
 | `accent` | `#da1212` | le filet de l'entrée courante |
 | `surface` | `#fcfdfe` | la forme de l'entrée courante |
 | `colored-text` | `#004aad` | le libellé et l'icône de l'entrée courante |

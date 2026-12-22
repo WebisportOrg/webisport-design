@@ -143,13 +143,19 @@ ${placed.join('\n')}
 /**
  * `packages/design/src/crest/socle.g.ts` : les valeurs du Socle que les gabarits de l'Écusson
  * lisent (récit 48) : la pastille claire de la Fiche Écusson, l'encre claire, la police des titres
- * et celle du texte.
+ * et celle du texte, et le trait oblique d'un titre de section de la Publication (Fiche Signatures).
  */
 export function templatesFoundation(source: Source): string {
   const tokens = source.appliquer({ gamme: 'outils', club: 'webisport' })
   const familyOf = (name: string) => {
     const j = tokens.get(name)
     return j?.type === 'fontFamily' ? j.valeur : undefined
+  }
+  const publication = source.appliquer({ gamme: 'publication', club: 'webisport' })
+  const numberOf = (name: string) => {
+    const j = publication.get(name)
+    if (j?.type === 'dimension') return j.valeur.value
+    return j?.type === 'number' ? j.valeur : undefined
   }
   const family = familyOf('font.display')
   const text = familyOf('font.text')
@@ -162,6 +168,14 @@ export const CREST_SOCLE = {
   inkLight: '${hexOf(source, 'color.ink.light')}',
   displayFont: '${(family ?? []).join(', ')}',
   textFont: '${(text ?? []).join(', ')}',
+  /** Le trait oblique devant un titre de \`titleSize\` px, en px, incliné de \`angle\` degrés. */
+  mark: {
+    width: ${numberOf('dimension.band-marker-section-width')},
+    height: ${numberOf('dimension.band-marker-section-height')},
+    angle: ${Math.abs(numberOf('number.band-marker-skew') ?? 0)},
+    gap: ${numberOf('space-8')},
+    titleSize: ${numberOf('font-size-title-3')},
+  },
 } as const
 `
 }

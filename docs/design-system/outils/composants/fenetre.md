@@ -50,7 +50,7 @@ Dans l'app, la Fenêtre est la même, avec les retraits de l'app et des Boutons 
 | Envoi en cours | l'action du pied passe à l'état chargement du Bouton ; les Champs restent lisibles, Annuler et Échap ferment toujours |
 | Erreur d'envoi | un Avis d'erreur en tête du corps dit ce qui s'est passé, et le focus y va ; les erreurs de champ restent sous leur Champ |
 
-L'ouverture et la fermeture sont un fondu d'opacité de `duration-fast`, sans glissement ni agrandissement (arbitrage de Victor, #24 ; une durée permise même sous le mouvement réduit, pour un seul comportement).
+L'ouverture et la fermeture sont un fondu d'opacité de `duration-fast`, sans glissement ni agrandissement (arbitrage de Victor, #24) ; sous le mouvement réduit, elles sont instantanées.
 
 ## Comportement
 
@@ -91,7 +91,7 @@ L'ouverture et la fermeture sont un fondu d'opacité de `duration-fast`, sans gl
 | `text-muted` | ouverte, aide d'un Champ | `surface` | 4,5:1 | 6,19:1 | oui |
 | `text` | bouton Fermer, repos | `surface` | 3:1 | 17,33:1 | oui |
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
-| `error` | erreur d'envoi, icône de l'Avis | `error-tint` | 3:1 | 6,23:1 | oui |
+| `error` | erreur d'envoi, icône de l'Avis | `surface` | 3:1 | 8,11:1 | oui |
 <!-- jetons:fin -->
 
 Le filet `line` du conteneur et du pied est décoratif : le voile et le changement de fond détachent la Fenêtre, comme pour les filets de la Fiche Couleur (« Échecs connus »). Le voile `scrim` est décoratif et n'a pas de paire. Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.

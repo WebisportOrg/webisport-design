@@ -3,7 +3,7 @@ nom: Étapes
 statut: Spécifiée
 identifiant: [Stepper]
 plateformes: [flutter, php, react]
-theme: [chrome, dérivé]
+theme: [dérivé]
 resume: La liste numérotée des sections d'un formulaire long ou des étapes d'un assistant, qui dit où l'on est, ce qui est fait et ce qui reste, et mène à une étape.
 ---
 
@@ -15,7 +15,7 @@ Les Étapes montrent le plan d'une saisie longue et la place où l'on est. Elles
 
 - **Dans un formulaire en sections**, toutes les étapes se cliquent : les sections sont toutes sur la page, dans l'ordre qu'on veut. Une secrétaire au téléphone avec un Parent passe de l'une à l'autre selon ce qu'il lui dit.
 - **Dans un assistant**, on avance dans l'ordre : une étape faite se rejoint d'un clic, une étape à venir ne se rejoint que par « Suivant ».
-- De deux à huit étapes. Une seule section n'a pas d'Étapes ; au-delà de huit, le formulaire se découpe.
+- Une seule section n'a pas d'Étapes. Un assistant en a de trois à huit (Modèle [Assistant en étapes](../modeles/assistant-en-etapes.md)).
 - **Changer de vue dans une fiche** revient aux [Onglets](onglets.md) ; **montrer une part faite d'un tout**, sans étapes nommées, à la [Barre de progression](barre-de-progression.md) ; **raconter ce qui s'est passé**, au [Fil daté](fil-date.md).
 - Une [Fenêtre](fenetre.md) ou un [Panneau](panneau.md) n'a jamais d'Étapes : une saisie de plusieurs sections va en page (`long-form-on-page`).
 
@@ -23,7 +23,7 @@ Les Étapes montrent le plan d'une saisie longue et la place où l'on est. Elles
 
 1. **Cadre** : une [Carte](carte.md) (`surface`, relief `shadow-soft`, rayon `radius-card`), au retrait serré de `space-12`, sans titre visible : le nom du groupe est lu par le lecteur d'écran.
 2. **Étape** : une ligne de la hauteur du [Bouton](bouton.md), `control-height` (40 px) sur le web et `target-touch` (48 px) dans l'app, au rayon `radius-control`, retrait de `space-8` de chaque côté. Écart de `space-4` entre deux étapes. Un nom long passe à la ligne et la ligne grandit.
-3. **Repère** : un disque de 28 px (celui du prototype retenu ; pas de jeton) au rayon `radius-full`, qui porte le numéro de l'étape en Fjalla One (`font-display`, `font-size-label`, `tnum`), ou une icône Material Symbols Rounded de 18 px. Le même repère, au chrome, précède le [Titre de section](titre-de-section.md) de l'étape : le numéro relie la liste à la section.
+3. **Repère** : un disque de 28 px (celui du prototype retenu ; pas de jeton) au rayon `radius-full`, qui porte le numéro de l'étape en Fjalla One (`font-display`, `font-size-label`, `tnum`), ou une icône Material Symbols Rounded de 18 px. Le même disque, à `theme-tint` avec son numéro en `colored-text`, précède le [Titre de section](titre-de-section.md) de l'étape : le numéro relie la liste à la section.
 4. **Nom** : à `space-12` du repère, le titre exact de la section ou de l'étape, en DM Sans `font-size-body-dense` et `line-height-body-dense`, `font-weight-semibold`, en casse normale.
 5. **Mention** (facultative) : « à corriger » sous le nom, en `error`, `font-size-detail` et `line-height-detail`.
 
@@ -45,17 +45,17 @@ Les Étapes font 240 px de large à côté du formulaire : de quoi tenir « Date
 
 | État | Repère | Ligne et nom | Quand |
 |---|---|---|---|
-| Courante | son numéro en `on-chrome`, sur un disque en aplat de `chrome` | fond `theme-tint`, nom en `colored-text` | l'étape ouverte ; dans un formulaire en sections, la section qu'on remplit ou qu'on lit |
+| Courante | son numéro en `colored-text`, sur un disque à la teinte appuyée, `theme-tint-strong` | fond `theme-tint`, nom en `colored-text` | l'étape ouverte ; dans un formulaire en sections, la section qu'on remplit ou qu'on lit |
 | Faite | l'icône `check` en `colored-text`, sur un disque à `theme-tint` | nom en `text` | l'étape passée sans erreur ; dans un formulaire en sections, la section dont chaque Champ obligatoire est rempli et valide |
 | À venir | son numéro en `text-muted`, dans un disque au filet de 1 px `field-border` | nom en `text`, ou en `text-muted` si l'étape ne se clique pas encore | le reste |
 | À corriger | l'icône `error` en `error`, sur un disque à `error-tint` | nom en `text`, mention « à corriger » | l'étape porte une erreur après un envoi, ou n'est plus valable |
-| Survol (étape cliquable) | inchangé | fond `background` ; `theme-tint-strong` sur l'étape courante | |
+| Survol (étape cliquable) | inchangé | fond `background` ; l'étape courante, déjà teintée, ne change pas | |
 | Focus | inchangé | anneau `focus` et contre-anneau `focus-backing` autour de la ligne, instantané | |
 
 - **Tout nom qui se clique est souligné** au repos, comme un [Lien](lien.md) (`click-cue`) : on voit ce qui mène quelque part sans l'essayer. Une étape à venir d'un assistant est un texte, sans soulignement.
 - **Une étape à la fois courante et à corriger** garde le fond de la courante et le repère d'erreur.
-- L'état ne repose jamais sur la seule couleur : le repère change de forme (coche, numéro, disque plein, icône d'erreur), et la mention est écrite (`meaning-by-color-alone`).
-- Les disques des étapes sont l'une des trois places d'une pastille (`icon-on-tinted-disc`).
+- L'état ne repose jamais sur la seule couleur : le repère change de forme (coche, numéro sur un disque plein, numéro dans un filet, icône d'erreur), et la mention est écrite (`meaning-by-color-alone`).
+- Les disques des étapes sont l'une des trois places d'une pastille (`icon-on-tinted-disc`) : à la Teinte du Thème, ou au Lavis de l'erreur, jamais en aplat de chrome. La teinte appuyée distingue la courante d'une étape faite.
 
 ## Comportement
 
@@ -90,9 +90,8 @@ Les Étapes font 240 px de large à côté du formulaire : de quoi tenir « Date
 <!-- jetons:debut etapes-contrastes -->
 | Jeton | État | Sur | Seuil | Ratio | Tient |
 |---|---|---|---|---|---|
-| `on-chrome` | courante, numéro | `chrome` | 4,5:1 | 8,13:1 | oui |
+| `colored-text` | courante, numéro | `theme-tint-strong` | 4,5:1 | 5,66:1 | oui |
 | `colored-text` | courante, nom | `theme-tint` | 4,5:1 | 6,61:1 | oui |
-| `colored-text` | courante, nom au survol | `theme-tint-strong` | 4,5:1 | 5,66:1 | oui |
 | `colored-text` | faite, coche | `theme-tint` | 3:1 | 6,61:1 | oui |
 | `text` | nom | `surface` | 4,5:1 | 17,33:1 | oui |
 | `text` | nom au survol | `background` | 4,5:1 | 15,57:1 | oui |
@@ -103,7 +102,7 @@ Les Étapes font 240 px de large à côté du formulaire : de quoi tenir « Date
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
 <!-- jetons:fin -->
 
-Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `on-chrome` sur `chrome` et `colored-text` sur les deux teintes sont des paires déclarées, vérifiées sur chaque Thème de référence (`contrast-pairs`). Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
+Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `colored-text` sur les deux teintes et sur `surface` sont des paires déclarées, vérifiées sur chaque Thème de référence (`contrast-pairs`). Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 
 ## À faire / À éviter
 
@@ -112,7 +111,8 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 - **À faire** · Reflex · relecture : toutes les étapes d'un formulaire en sections cliquables, même vides ou à corriger.
 - **À éviter** · Floor · relecture `meaning-by-color-alone` : une étape à corriger dite par le seul rose de son disque.
 - **À faire** · Reflex · relecture `click-cue` : souligner chaque nom qui se clique.
-- **À éviter** · Reflex · relecture `accent-is-rare` : le disque de l'étape courante à l'accent du Club ; il est au chrome.
+- **À éviter** · Reflex · relecture `accent-is-rare` : le disque de l'étape courante à l'accent du Club ; il est à la Teinte du Thème, appuyée.
+- **À éviter** · Reflex · relecture `icon-on-tinted-disc` : un disque en aplat de chrome, dans la liste ou devant le titre d'une section.
 - **À éviter** · Floor · relecture `one-color-one-subject` : le vert du succès pour une étape faite ; ce n'est ni de l'argent reçu ni un résultat, elle prend la Teinte du Thème.
 
 ## Jetons consommés
@@ -122,11 +122,9 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 |---|---|---|
 | `surface` | `#fcfdfe` | le fond de la Carte |
 | `shadow-soft` | `0 1px 2px 0 rgba(21, 25, 30, 0.05), 0 3px 10px 0 rgba(21, 25, 30, 0.07)` | le relief de la Carte |
-| `chrome` | `#004aad` | le disque de l'étape courante |
-| `on-chrome` | `#ffffff` | son numéro |
 | `theme-tint` | `#e1e7ff` | la ligne de l'étape courante ; le disque d'une étape faite |
-| `theme-tint-strong` | `#cad7fc` | le survol de l'étape courante |
-| `colored-text` | `#004aad` | le nom de l'étape courante, la coche |
+| `theme-tint-strong` | `#cad7fc` | le disque de l'étape courante |
+| `colored-text` | `#004aad` | le nom et le numéro de l'étape courante, la coche |
 | `background` | `#eef1f4` | le survol d'une autre étape |
 | `text` | `#15191e` | le nom |
 | `text-muted` | `#56616e` | le numéro d'une étape à venir ; son nom, si elle ne se clique pas |

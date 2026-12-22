@@ -90,6 +90,8 @@ La languette de journée, propre aux écrans de match de l'app et à la Publicat
 
 **Le trait oblique** est un petit trait debout devant un titre de section ou de Carte : 5 × 16 px, incliné de 18°, dans les deux Gammes ; 6 × 20 px devant un titre de section du Site public, plus grand. Il prend le rôle `theme-mark` sur fond clair, qui passe au chrome quand l'accent du Club est quasi blanc, et l'accent sur le chrome. Il remplace le trait couché de 16 × 6 px, cisaillé de 24° (amendement de l'ADR 0016, #63).
 
+Dans les visuels des stores (gabarits de l'Écusson du paquet), il garde ces proportions, à l'échelle du texte : à l'accent, devant le nom du Club ou devant la première ligne de la légende, jamais dessous.
+
 <!-- jetons:debut signatures-trait -->
 | Jeton | Valeur | Emploi | Provenance |
 |---|---|---|---|
@@ -116,7 +118,7 @@ Le petit groupe et les grandes bandes n'ont pas de jeton propre :
 |---|---|---|
 | petit groupe dans le chrome de l'app | 3 bandes, épaisseur 8, cadre 96 × 70 | O:l.279 ; conseil #18 |
 | petit groupe dans l'en-tête au chrome d'un formulaire long | le même, à droite, jamais sous le titre | ADR 0016 |
-| état vide de l'app, quand l'en-tête n'a pas de bandes | 3 bandes, épaisseur 8, cadre 120 × 56, au chrome et à `theme-mark` ; la pastille de l'état vide est le cas courant | O:l.337 ; conseil #18 ; ADR 0016, amendement (#63) |
+| état vide de l'app, quand l'en-tête n'a pas de bandes | 3 bandes, épaisseur 8, cadre 120 × 56, au chrome et à `theme-mark`, en plus de la pastille de l'état vide, qui reste toujours | O:l.337 ; conseil #18 ; ADR 0016, amendement (#63) |
 | bloc en Affiche | 5 bandes, épaisseur 46, cadre 720 × 520 ; sous 600 px de large, réduction uniforme à 300 × 220 et 20 px, dans le coin opposé au titre, jamais dessous | P:l.281, P:l.96 ; conseil #18 |
 
 ## Accessibilité
