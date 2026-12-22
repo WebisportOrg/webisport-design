@@ -24,6 +24,17 @@ Le nom Webisport, le logo, l'Emblème et Néo sont réservés (`TRADEMARKS.md`) 
 - extraction : fontTools 4.66.1, instance `wght = 900`, contours en unités de la police (1 000 par cadratin, capitale de 700), axe vertical retourné ;
 - pose : le pied de « WEBISPORT » sur le cercle de rayon 237,5 centré sur le logo ; la tête de « SOLUTIONS DIGITALES » vers le centre, son pied sur un arc de rayon 276 centré 16 unités plus bas, ses lettres resserrées à 90 % comme dans la source.
 
+## Les glyphes métier
+
+Six glyphes de `assets/icones/` (score, classement, convocation, maillot, terrain, résultats) redessinent ceux de `WebisportIcons`, l'ancienne police de l'app ; chaque fichier nomme le sien. Deux n'ont pas d'ancien glyphe : Material Symbols Rounded n'a ni cône ni joueur au ballon, et « Club-house » les demande pour le menu (#63).
+
+| Fichier | Emploi | Source | Méthode |
+|---|---|---|---|
+| `cone.svg`, `cone-plein.svg` | les Entraînements | aucune : un cône d'entraînement, sa bande et sa plaque, composés de mémoire | Droites et rectangle posés sur la grille de 24, trait de 2 ; en plein, le cône et la plaque en aplat, la bande évidée. Jugé à 24 et 48 px, à côté de la famille. |
+| `joueur.svg`, `joueur-plein.svg` | les Stages | aucune : un joueur en course, le ballon au pied, composé de mémoire ; la tête pleine suit `directions_run` de Material Symbols Rounded, dont aucun tracé n'est repris | Lignes brisées et cercles posés sur la grille de 24, trait de 2 ; en plein, le buste et le ballon en aplat. Jugé à 24 et 48 px, à côté de la famille. |
+
+Leur validation se fait à la relecture de la 0.12.0 (#71).
+
 ## Ce que l'usine en tire
 
 `pnpm design:tokens` (`chaine/identite.ts`) copie ces tracés dans `packages/design/identite/`, identifiants préfixés, et décline le logo :

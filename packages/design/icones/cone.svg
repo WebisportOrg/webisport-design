@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<!-- Glyphe métier « Cône » (les Entraînements), dessiné à la main sur la grille de
+     Material Symbols Rounded (ADR 0005, amendement de l'ADR 0010) : 24 × 24, zone utile de 20, trait de 2,
+     bouts et angles ronds, contour (graisse 400) : un cône d'entraînement, sa bande, posé sur sa plaque. Statut : à valider par Victor sur la Planche des icônes (#71). -->
+<rect x="3" y="17" width="18" height="4" rx="1"/>
+<path d="M6.5 17 10.7 3.7c.1-.4.5-.7.9-.7h.8c.4 0 .8.3.9.7L17.5 17"/>
+<path d="M8.6 10.5h6.8"/>
+</svg>

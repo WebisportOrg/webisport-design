@@ -160,12 +160,16 @@ describe('identite : des tracés posables ensemble', () => {
 })
 
 describe('icones : les glyphes métier', () => {
-  it('score, classement, convocation, maillot, terrain et résultats, en contour et en plein', () => {
+  it('score, classement, convocation, maillot, terrain, résultats, cône et joueur, en contour et en plein', () => {
     expect(deliveredFiles('icones')).toEqual([
       'classement-plein.svg',
       'classement.svg',
+      'cone-plein.svg',
+      'cone.svg',
       'convocation-plein.svg',
       'convocation.svg',
+      'joueur-plein.svg',
+      'joueur.svg',
       'maillot-plein.svg',
       'maillot.svg',
       'resultats-plein.svg',
