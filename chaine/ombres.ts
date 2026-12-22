@@ -14,7 +14,7 @@
 // laisse passer et la relecture juge. En Tailwind, une couleur dans sa propre classe
 // (`shadow-error`) n'est refusée qu'avec, dans la même liste, l'ombre décalée qu'elle colore à coup
 // sûr. Passent donc une couleur seule, et une couleur sous variante (`focus:`) quand la liste a
-// aussi une ombre sous variante.
+// aussi un anneau, un filet intérieur ou une ombre inconnue.
 import { q } from './garde-fous.ts'
 
 /** Un `calc()`, ses parenthèses imbriquées sur deux niveaux, comme celles d'un `var()`. */
@@ -58,14 +58,15 @@ const CLASS = String.raw`(?:^|\s)(?:[\w-]+:)*`
 /** Une classe arbitraire d'ombre : `shadow-[…]` ou `[box-shadow:…]`, ses espaces en « _ ». */
 const ARBITRARY_SHADOW = String.raw`${CLASS}\[?(?:[\w-]+-)?shadow(?:-\[|:)`
 
-/** Une ombre décalée, par son jeton ou en classe arbitraire, sans variante ni `inset`. */
-const OFFSET_CLASS = String.raw`(?:^|\s)shadow-(?:(?:hard|soft)(?:\s|$)|\[(?:[^\]\s]*,_?)?(?:${OFFSET}_${LENGTH}|${LENGTH}_${OFFSET})(?:_${LENGTH}){0,2}(?:_(?:var\([^()]*\)|#[0-9a-fA-F]+))?[,\]])`
-/** Un anneau ou un filet intérieur dans la même liste : la couleur est peut-être la sienne. */
-const RING_CLASS = String.raw`(?:^|\s)shadow-\[(?:inset_|0(?:px)?_0(?:px)?[_\]])`
+/** Une ombre décalée, par son jeton ou en classe arbitraire, sans `inset`. */
+const OFFSET_SHADOW = String.raw`shadow-(?:(?:hard|soft)(?:\s|$)|\[(?:[^\]\s]*,_?)?(?:${OFFSET}_${LENGTH}|${LENGTH}_${OFFSET})(?:_${LENGTH}){0,2}(?:_(?:var\([^()]*\)|#[0-9a-fA-F]+))?[,\]])`
 /** La classe qui donne à une ombre la couleur d'un sujet. */
 const COLOR_CLASS = String.raw`shadow-(?:${ROLE}|\[color:${ROLE_COLOR}\]|\(color:--(?:ws|color)-${ROLE}\))(?:/\S+)?(?:\s|$)`
-/** Une ombre sous variante : la couleur sous variante est peut-être la sienne. */
-const VARIANT_SHADOW = String.raw`:shadow-(?:\[|\(|(?:hard|soft|none)(?:\s|$))`
+/** Un anneau, un filet intérieur ou une ombre inconnue : la couleur est peut-être la sienne. */
+const OTHER_SHADOW = String.raw`shadow-(?:\[(?:[^\]\s]*,_?)?(?:inset_|0[a-z]*_0[a-z]*[_\]])|\[[^\]\s]*_inset[,\]]|\[(?:[a-z-]+:)?var\(|\((?:[a-z-]+:)?--)`
+/** Le début d'une classe sans variante, puis d'une classe avec ou sans. */
+const BARE = String.raw`(?:^|\s)`
+const ANY_VARIANT = String.raw`(?:^|[\s:])`
 
 const regexes = (list: string[]) => list.map((r) => `    - regex: ${q(r)}\n`).join('')
 
@@ -118,24 +119,26 @@ ${regexes([String.raw`^[\w-]*${CSS_BLURRED}`, String.raw`^[\w-]*${CSS_COLORED}`]
 
 const INLINE = regexes([GRADIENT, CSS_BLURRED, CSS_COLORED, FILTER])
 
+// `blur-none` retire un flou : il passe, comme tout nom en « n », qu'aucun flou de Tailwind ne porte.
 const TSX = `  kind: string_fragment
   any:
 ${regexes([
   GRADIENT,
   FILTER,
   `${CLASS}(?:bg-gradient-|bg-linear-|bg-radial|bg-conic)`,
-  String.raw`${CLASS}(?:backdrop-)?blur(?:-[a-z0-9]+|-\[(?:length:)?(?:0*[1-9]|0*\.0*[1-9]|[a-z]+\()[^\]\s]*\]|-\([^)\s]*\))?(?:\s|$)`,
+  String.raw`${CLASS}(?:backdrop-)?blur(?:-[a-mo-z0-9][a-z0-9]*|-\[(?:length:)?(?:0*[1-9]|0*\.0*[1-9]|[a-z]+\()[^\]\s]*\]|-\([^)\s]*\))?(?:\s|$)`,
   String.raw`${CLASS}(?:drop-shadow|text-shadow)(?:-[a-z0-9]+)?(?:\s|$)`,
   String.raw`${CLASS}shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl|inner))?(?:\s|$)`,
 ])}    # La couleur d'un sujet donnée par une classe à l'ombre décalée de la même liste.
-    - all:
-        - regex: ${q(OFFSET_CLASS)}
-        - not: { regex: ${q(RING_CLASS)} }
-        - any:
-            - regex: ${q(String.raw`(?:^|\s)${COLOR_CLASS}`)}
-            - regex: ${q(String.raw`(?:^|\s)(?:[\w-]+:)+${COLOR_CLASS}`)}
-              not: { regex: ${q(VARIANT_SHADOW)} }
-    # Un flou dans un style en objet : \`backdropFilter: 'blur(4px)'\`.
+${[BARE, ANY_VARIANT]
+  .map(
+    (start) => `    - all:
+        - regex: ${q(`${start}${OFFSET_SHADOW}`)}
+        - regex: ${q(`${start}${COLOR_CLASS}`)}
+        - not: { regex: ${q(`${start}${OTHER_SHADOW}`)} }
+`,
+  )
+  .join('')}    # Un flou dans un style en objet : \`backdropFilter: 'blur(4px)'\`.
     - regex: ${q(BLUR_CALL)}
       inside:
         any: [{ kind: string }, { kind: template_string }]

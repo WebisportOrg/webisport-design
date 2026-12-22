@@ -84,7 +84,7 @@ Une liste fermée, cherchée en minuscules et en mot entier, l'apostrophe droite
 
 **Critères RGAA** (4.1.2) : 8.3 et 8.7 (langue de la page et des passages), 6.1 (liens explicites), 11.2 (intitulés pertinents), 1.3 (alternatives pertinentes).
 
-- Les capitales écrites dans la source peuvent être épelées par un lecteur d'écran, et la casse d'origine se perd : elles viennent du style.
+- Les capitales écrites dans la source peuvent être épelées par un lecteur d'écran, et la casse d'origine se perd : elles viennent du style. Une image produite par le paquet (les SVG des stores) les écrit elle-même, et garde la casse d'origine en `aria-label`.
 - Un émoji est lu par son nom (« main qui salue ») : il n'a pas sa place dans un texte.
 - Le point médian est lu comme un point, ou épelé : la tournure neutre le remplace.
 - Un lien se nomme par ce qu'il ouvre (« Voir la convocation du samedi »), jamais « Cliquez ici ».
