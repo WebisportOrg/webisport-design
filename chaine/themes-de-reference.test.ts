@@ -136,12 +136,10 @@ describe('pnpm design:tokens : les vecteurs pour le contrôle serveur du plugin'
       '#f1d6fe',
     ])
       expect(vectors.pairs).toContainEqual({ foreground: 'coloredText', background, min: 4.5 })
-    // La 2ᵉ série se trace en courbe sur une Carte ; la 3ᵉ, jamais : elle n'a pas de paire.
-    expect(vectors.pairs).toContainEqual({
-      foreground: 'themeSeries2',
-      background: '#fcfdfe',
-      min: 3,
-    })
+    // Les deux premières séries, le chrome puis la 2ᵉ, se tracent en courbe sur une Carte ; la 3ᵉ,
+    // jamais : elle n'a pas de paire.
+    for (const foreground of ['chrome', 'themeSeries2'])
+      expect(vectors.pairs).toContainEqual({ foreground, background: '#fcfdfe', min: 3 })
     expect(JSON.stringify(vectors.pairs)).not.toContain('themeSeries3')
     const ids = vectors.themes.map((t: { id: string }) => t.id)
     expect(ids).toEqual(Object.keys(readJson(root, 'tokens/themes-de-reference.json').themes))

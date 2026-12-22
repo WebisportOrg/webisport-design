@@ -46,7 +46,7 @@
 //    `themeSeries3`. Le texte coloré tient aussi l'AA sur les deux teintes et sur les cinq lavis, plus
 //    vifs.
 import { argbFromHex, Hct, hexFromArgb } from '@material/material-color-utilities'
-import { contrast, isHex, luminance } from './contrast.ts'
+import { contrast, type Hex, isHex, luminance } from './contrast.ts'
 
 /** La version de la règle, portée par chaque Thème résolu (récit 24). */
 export const RULE_VERSION = 4
@@ -92,11 +92,11 @@ export interface Socle {
   /** L'aplat d'erreur du Socle (`error-solid`), dont un Club doit s'écarter (ADR 0002). */
   error: string
   /** Le fond d'écran, neutre de repli des deux teintes. */
-  background: string
+  background: Hex
   /** Le fond d'une Carte, où se pose un graphique. */
-  surface: string
+  surface: Hex
   /** Les fonds clairs où le texte coloré doit tenir l'AA : `background`, `surface` et les lavis. */
-  coloredTextBackgrounds: readonly string[]
+  coloredTextBackgrounds: readonly Hex[]
 }
 
 export type ThemeWarningCode = 'near-gray-or-white' | 'low-contrast-between' | 'near-error-hue'
@@ -149,24 +149,24 @@ export interface ResolvedTheme {
  * fond du Socle en `#rrggbb`. Le contrôle serveur du plugin vérifie chacune avant d'enregistrer.
  */
 export interface DeclaredPair {
-  foreground: 'onChrome' | 'onAccent' | 'coloredText' | 'themeSeries2'
-  background: 'chrome' | 'accent' | 'themeTint' | 'themeTintStrong' | string
+  foreground: 'onChrome' | 'onAccent' | 'coloredText' | 'chrome' | 'themeSeries2'
+  background: 'chrome' | 'accent' | 'themeTint' | 'themeTintStrong' | Hex
   min: number
 }
 
 /**
- * Les paires que tout Thème résolu tient, sur les fonds du Socle donnés. La 3ᵉ série n'en a aucune :
- * elle n'est jamais une courbe, et sa valeur est écrite à côté.
+ * Les paires que tout Thème résolu tient, sur les fonds du Socle donnés. Le chrome est la 1ʳᵉ série
+ * d'un graphique : il se voit sur une Carte comme la 2ᵉ. La 3ᵉ n'a pas de paire : elle n'est jamais
+ * une courbe, et sa valeur est écrite à côté.
  */
 export function declaredPairs(socle: Socle): DeclaredPair[] {
   return [
     { foreground: 'onChrome', background: 'chrome', min: AA },
     { foreground: 'onAccent', background: 'accent', min: AA },
-    ...['themeTint', 'themeTintStrong', ...socle.coloredTextBackgrounds].map((background) => ({
-      foreground: 'coloredText' as const,
-      background,
-      min: AA,
-    })),
+    ...(['themeTint', 'themeTintStrong', ...socle.coloredTextBackgrounds] as const).map(
+      (background) => ({ foreground: 'coloredText' as const, background, min: AA }),
+    ),
+    { foreground: 'chrome', background: socle.surface, min: GRAPHIC },
     { foreground: 'themeSeries2', background: socle.surface, min: GRAPHIC },
   ]
 }
@@ -184,7 +184,7 @@ export type NewRole =
  * rôle du même Thème, ou un neutre du Socle en `#rrggbb`. Le neutre des teintes est le fond d'écran,
  * le seul fond, avec la surface, où le texte coloré d'un Thème v1 à v3 tient l'AA à coup sûr.
  */
-export function roleFallbacks(socle: Socle): Record<NewRole, 'chrome' | string> {
+export function roleFallbacks(socle: Socle): Record<NewRole, 'chrome' | Hex> {
   return {
     themeTint: socle.background,
     themeTintStrong: socle.background,

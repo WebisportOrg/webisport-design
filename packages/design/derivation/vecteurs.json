@@ -60,6 +60,11 @@
       "min": 4.5
     },
     {
+      "foreground": "chrome",
+      "background": "#fcfdfe",
+      "min": 3
+    },
+    {
       "foreground": "themeSeries2",
       "background": "#fcfdfe",
       "min": 3

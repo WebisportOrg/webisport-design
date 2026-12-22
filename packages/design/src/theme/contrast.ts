@@ -5,8 +5,10 @@
 
 const HEX = /^#[0-9a-f]{6}$/i
 
-export const isHex = (value: unknown): value is string =>
-  typeof value === 'string' && HEX.test(value)
+/** Une couleur opaque écrite `#rrggbb`. */
+export type Hex = `#${string}`
+
+export const isHex = (value: unknown): value is Hex => typeof value === 'string' && HEX.test(value)
 
 /** Une couleur opaque, canaux de 0 à 255. */
 export interface Rgb {

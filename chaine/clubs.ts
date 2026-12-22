@@ -10,6 +10,7 @@
 // Thèmes de référence, sans attendre que `socle.g.ts` soit réécrit.
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import type { Hex } from '../packages/design/src/theme/contrast.ts'
 import {
   declaredPairs,
   deriveThemeWith,
@@ -121,7 +122,8 @@ const ROLES: RoleName[] = [
     usage:
       'Barre latérale, en-tête, navigation basse, bouton principal, Boîte de chiffres mise en avant.',
     avoid: 'Un texte sur fond clair : employer colored-text.',
-    contrast: [],
+    // La 1ʳᵉ série d'un graphique, en barre, en anneau ou en courbe.
+    contrast: [{ on: 'surface', min: 3, ranges: TOOLS_ONLY }],
   },
   {
     nom: 'on-chrome',
@@ -208,7 +210,7 @@ const ROLES: RoleName[] = [
   },
 ]
 
-const hexOf = (j: Token | undefined) => (j?.type === 'color' ? j.valeur.hex : undefined)
+const hexOf = (j: Token | undefined) => (j?.type === 'color' ? (j.valeur.hex as Hex) : undefined)
 
 /** Les valeurs du Socle que la règle lit, prises dans la source (le modifier `club` retiré). */
 export function ruleFoundation(source: Source): { socle?: Socle; fautes: string[] } {
@@ -216,7 +218,7 @@ export function ruleFoundation(source: Source): { socle?: Socle; fautes: string[
   const readValue = (range: (typeof RANGES)[number], name: string) => {
     const hex = hexOf(source.appliquer({ gamme: range, club: '' }).get(name))
     if (!hex) faults.push(`${name} : couleur du Socle absente, la règle de dérivation la lit`)
-    return hex ?? ''
+    return hex ?? '#'
   }
   const foundation: Socle = {
     inkLight: readValue('outils', 'color.ink.light'),

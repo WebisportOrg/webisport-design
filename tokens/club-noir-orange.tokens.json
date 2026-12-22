@@ -13,7 +13,13 @@
       "fr.webisport.design": {
         "usage": "Barre latérale, en-tête, navigation basse, bouton principal, Boîte de chiffres mise en avant.",
         "avoid": "Un texte sur fond clair : employer colored-text.",
-        "contrast": []
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 3,
+            "ranges": ["outils"]
+          }
+        ]
       }
     }
   },
