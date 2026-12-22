@@ -129,6 +129,9 @@ function rulesOfSkill(skillFolder: string, range: Range): Map<string, InstalledR
   return rules
 }
 
+/** Une règle retirée garde sa ligne, « Retirée » en tête de son énoncé (Fiche Règles). */
+const isRetired = (rule: InstalledRule) => /^\W*Retirée(?!\p{L})/u.test(rule.statement)
+
 /** Ce qui change entre deux jeux de règles, une ligne par règle, triées par identifiant. */
 function ruleChanges(
   before: Map<string, InstalledRule>,
@@ -138,7 +141,7 @@ function ruleChanges(
   return ids.flatMap((id) => {
     const old = before.get(id)
     const now = after.get(id)
-    if (!now) return [`${id} : retirée`]
+    if (!now || isRetired(now)) return old && !isRetired(old) ? [`${id} : retirée`] : []
     if (!old) return [`${id} : nouvelle, ${now.level}, ${now.checkers}`]
     const parts = [
       old.level === now.level ? '' : `${old.level} → ${now.level}`,
