@@ -1,0 +1,11 @@
+.ws-card {
+  box-shadow: var(--ws-shadow-soft);
+}
+.ws-menu-item:focus-visible {
+  outline: 2px solid var(--ws-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--ws-focus-backing), var(--ws-shadow-soft);
+}
+.ws-number-box {
+  box-shadow: var(--ws-shadow-color) 2px 3px 0 0;
+}

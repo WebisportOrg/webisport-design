@@ -1,9 +1,13 @@
-# gradient-or-glow (Floor) : ni dégradé, ni ombre floue, ni halo, ni flou (ADR 0001, 0005, 0008).
-# L'ombre dure décalée, sans flou, reste permise (Signature 2).
+# gradient-or-glow (Floor) : ni dégradé, ni halo, ni flou, ni ombre colorée (ADR 0001, 0008, 0016).
+# Le relief doux passe par son jeton seulement (`--ws-shadow-soft`, `shadow-soft`,
+# `WsTokens.shadowSoft`) : une ombre floue écrite à la main est refusée, à n'importe quelle couche,
+# couleur en tête ou non, son flou en dur, en `calc()` ou en cran d'espacement. L'ombre dure, sans
+# flou, passe ici : `hard-shadow-misused` la juge à la relecture. Un anneau de focus
+# (`0 0 0 2px`, un étalement sans flou) passe aussi.
 id: gradient-or-glow/dart
 language: dart
 severity: error
-message: 'gradient-or-glow : dégradé, ombre floue ou flou ; un aplat de rôle, et l’ombre dure sans flou sous une Boîte de chiffres seulement, voir doc/socle/regles.md'
+message: 'gradient-or-glow : dégradé, flou ou ombre floue écrite à la main ; un aplat de rôle, et le relief doux par WsTokens.shadowSoft seulement, voir doc/socle/regles.md'
 rule:
   any:
     - kind: identifier
@@ -11,42 +15,54 @@ rule:
     - kind: type_identifier
       regex: '^(LinearGradient|RadialGradient|SweepGradient|BackdropFilter)$'
     - kind: named_argument
-      regex: '^(blurRadius|sigmaX|sigmaY)\s*:\s*(?:[1-9]|0?\.\d*[1-9])'
+      regex: '^(blurRadius|sigmaX|sigmaY)\s*:'
+      not: { regex: ':\s*0(?:\.0*)?$' }
     - kind: member_expression
       regex: '^ImageFilter\.blur$'
 ---
 id: gradient-or-glow/php
 language: php
 severity: error
-message: 'gradient-or-glow : dégradé, ombre floue ou flou ; un aplat de rôle, voir doc/socle/regles.md'
+message: 'gradient-or-glow : dégradé, flou ou ombre floue écrite à la main ; un aplat de rôle, et le relief doux par var(--ws-shadow-soft) seulement, voir doc/socle/regles.md'
 rule:
   kind: string_content
   any:
     - regex: '(?:linear|radial|conic)-gradient\('
-    - regex: '(?:box|text)-shadow\s*:\s*(?:inset\s+)?-?[\d.]+\w*\s+-?[\d.]+\w*\s+(?:[1-9]|0?\.\d*[1-9])'
+    - regex: 'shadow[\w-]*\s*:(?:[^;]*?(?:[,)]|\s(?:[a-zA-Z][\w-]*|#[0-9a-fA-F]+)\s+))?\s*(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()'
     - regex: '\b(?:backdrop-)?filter\s*:[^;]*\bblur\('
 ---
 id: gradient-or-glow/css
 language: css
 severity: error
-message: 'gradient-or-glow : dégradé, ombre floue ou flou ; un aplat de rôle, et l’ombre dure sans flou (var(--ws-shadow-hard)), voir doc/socle/regles.md'
+message: 'gradient-or-glow : dégradé, flou ou ombre floue écrite à la main ; un aplat de rôle, et le relief doux par var(--ws-shadow-soft) seulement, voir doc/socle/regles.md'
 rule:
   any:
     - kind: call_expression
       has: { kind: function_name, regex: 'gradient$|^(blur|drop-shadow)$' }
     - kind: declaration
-      regex: '^(?:box|text)-shadow\s*:\s*(?:inset\s+)?-?[\d.]+\w*\s+-?[\d.]+\w*\s+(?:[1-9]|0?\.\d*[1-9])'
+      regex: '^[\w-]*shadow[\w-]*\s*:(?:[^;]*?(?:[,)]|\s(?:[a-zA-Z][\w-]*|#[0-9a-fA-F]+)\s+))?\s*(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()'
 ---
 id: gradient-or-glow/tsx
 language: tsx
 severity: error
-message: 'gradient-or-glow : dégradé, ombre floue ou flou ; un aplat de rôle, et shadow-hard sous une Boîte de chiffres seulement, voir doc/socle/regles.md'
+message: 'gradient-or-glow : dégradé, flou ou ombre floue écrite à la main ; un aplat de rôle, et le relief doux par la classe shadow-soft ou var(--ws-shadow-soft) seulement, voir doc/socle/regles.md'
 rule:
   kind: string_fragment
   any:
     - regex: '(?:linear|radial|conic)-gradient\('
-    - regex: '(?:^|\s)(?:[\w-]+:)?(?:bg-gradient-|bg-linear-|bg-radial|bg-conic)'
-    - regex: '(?:^|\s)(?:[\w-]+:)?(?:backdrop-)?blur(?:-[a-z0-9]+)?(?:\s|$)'
-    - regex: '(?:^|\s)(?:[\w-]+:)?(?:drop-shadow|text-shadow)(?:-[a-z0-9]+)?(?:\s|$)'
-    - regex: '(?:^|\s)(?:[\w-]+:)?shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl|inner))?(?:\s|$)'
-    - regex: '-?[\d.]+px\s+-?[\d.]+px\s+(?:[1-9]|0?\.\d*[1-9])[\d.]*px'
+    - regex: '(?:^|\s)(?:[\w-]+:)*(?:bg-gradient-|bg-linear-|bg-radial|bg-conic)'
+    - regex: '(?:^|\s)(?:[\w-]+:)*(?:backdrop-)?blur(?:-[a-z0-9]+)?(?:\s|$)'
+    - regex: '(?:^|\s)(?:[\w-]+:)*(?:drop-shadow|text-shadow)(?:-[a-z0-9]+)?(?:\s|$)'
+    - regex: '(?:^|\s)(?:[\w-]+:)*shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl|inner))?(?:\s|$)'
+    # Une ombre écrite dans une classe arbitraire de Tailwind, ses espaces en « _ ».
+    - regex: '(?:^|\s)(?:[\w-]+:)*\[?(?:[\w-]+-)?shadow(?:-\[|:)(?:inset_|[^\]\s]*?[,)]_?)?(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))_(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()'
+    # Une ombre écrite en CSS dans une chaîne, puis dans une propriété ou une constante d'ombre.
+    - regex: 'shadow[\w-]*\s*:(?:[^;]*?(?:[,)]|\s(?:[a-zA-Z][\w-]*|#[0-9a-fA-F]+)\s+))?\s*(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()'
+    - regex: '(?:^|[,)]|^inset\s|\s(?:[a-zA-Z][\w-]*|#[0-9a-fA-F]+)\s+)\s*(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()'
+      inside:
+        any: [{ kind: string }, { kind: template_string }]
+        inside:
+          any:
+            - { kind: pair, has: { field: key, regex: '(?i)shadow' } }
+            - { kind: variable_declarator, has: { field: name, regex: '(?i)shadow' } }
+    - regex: '(?:^|,\s*|inset\s+)-?[\d.]+px\s+-?[\d.]+px\s+(?:[1-9]|0?\.\d*[1-9])[\d.]*px'
