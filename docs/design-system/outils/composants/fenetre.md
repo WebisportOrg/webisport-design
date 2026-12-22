@@ -15,7 +15,7 @@ La Fenêtre isole une tâche courte sans quitter l'écran : ajouter un Club, dir
 
 - Une question avant une action qu'on ne défait pas prend la [Confirmation](confirmation.md), qui repose sur la Fenêtre.
 - Une fiche qu'on consulte ou traite à côté d'une liste (une Tâche, une Publication) prend le [Panneau](panneau.md) non modal, ou la fiche en page du Modèle « Liste et sa fiche ». Jamais une Fenêtre large : son corps reste uniforme, sans Cartes, et une fiche a besoin de Blocs (ADR 0014).
-- Une tâche longue (plusieurs étapes, plusieurs sections) mérite un écran, ou le [Panneau](panneau.md) modal quand on veut la faire sans quitter la liste : un formulaire qui dépasse deux hauteurs d'écran sort de la Fenêtre. Une Fenêtre ne porte jamais d'étapes : une création en plusieurs étapes est l'[Assistant en étapes](../modeles/assistant-en-etapes.md), en page (arbitrage de Victor, #47).
+- **Un formulaire de plusieurs sections va en page** (`long-form-on-page`), dans le Modèle [Formulaire en sections](../modeles/formulaire-en-sections.md), jamais dans une Fenêtre. Une seule section trop longue pour elle, au-delà de deux hauteurs d'écran, prend le [Panneau](panneau.md) modal quand on veut la remplir sans quitter la liste. Une Fenêtre ne porte jamais d'étapes : une création en plusieurs étapes est l'[Assistant en étapes](../modeles/assistant-en-etapes.md), en page (arbitrage de Victor, #47).
 - Un message qui doit rester lisible est un [Avis](avis.md), dans la page ; jamais une Fenêtre ouverte d'office, comme la modale « Nouvelle version disponible » du tableau de bord.
 
 ## Anatomie

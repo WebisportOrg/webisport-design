@@ -3,8 +3,8 @@ nom: État vide
 statut: Spécifiée
 identifiant: [EmptyState]
 plateformes: [flutter, php, react]
-theme: [chrome, accent]
-resume: À la place d'une liste sans élément ou d'un chargement échoué, ce qui manque et l'action qui le remplit, sous un petit groupe de bandes.
+theme: [chrome, dérivé]
+resume: À la place d'une liste sans élément ou d'un chargement échoué, une pastille, ce qui manque et l'action qui le remplit.
 ---
 
 # État vide
@@ -20,36 +20,36 @@ L'État vide **remplace** un contenu qui n'a rien à montrer, ou qui n'a pas pu 
 
 ## Anatomie
 
-1. **Bandes** : le petit groupe de l'état vide de la Fondation [Signatures](../../socle/fondations/signatures.md) : 3 bandes, épaisseur 8, cadre 120 × 56, au `chrome` et à l'`accent` du Thème résolu, décoratives. Leur géométrie est celle de la Fondation, jamais redessinée. **Jamais Néo** (`neo-placement`), jamais une illustration, jamais une icône sur une pastille.
+1. **Pastille** : un disque de 44 px (celui de la Carte de chiffres ; pas de jeton) au rayon `radius-full`, à la Teinte du Thème (`theme-tint`), qui porte l'icône de ce qui manque, Material Symbols Rounded de 24 px, au contour, en `colored-text` : `groups` pour des licenciés, `assignment` pour des Convocations, `search_off` pour une recherche sans résultat. Décorative. Un chargement échoué prend une pastille rose (voir Variantes). **Jamais Néo** (`neo-placement`), jamais une illustration, jamais une icône grise et nue.
 2. **Titre** : ce qui manque, en Fjalla One `font-size-title-3`, en capitales par le style, à l'encre `text`, au niveau de titre que choisit l'appelant (celui qui suit le titre de la zone).
 3. **Texte** : ce qui le remplira, ou quoi faire, en DM Sans, à l'encre `text-muted`, sur 44 caractères de large au plus.
-4. **Action** : un [Bouton](bouton.md), une seule ; secondaire, ou principal seulement si la vue n'a pas déjà son action principale (`two-filled-buttons`).
+4. **Action** : un [Bouton](bouton.md), une seule ; secondaire, à la Teinte du Thème, ou principal seulement si la vue n'a pas déjà son action principale (`two-filled-buttons`).
 
 Le tout est centré, écart `space-8` entre les parties (`space-16` avant l'action), retrait `space-24` dans une section, `space-48` quand il remplace tout le contenu d'un écran.
 
 ## Variantes
 
-Trois cas, qui changent le texte, l'action et le dessin :
+Trois cas, qui changent le texte, l'action et la pastille :
 
-| Cas | Titre | Action | Dessin |
+| Cas | Titre | Action | Pastille |
 |---|---|---|---|
-| premier usage | rien n'existe encore (« Aucun Club pour l'instant ») | celle qui crée (« Ajouter un Club ») | les bandes |
-| aucun résultat | un filtre ou une recherche ne trouve rien (« Aucun Club ne correspond à ces filtres ») | celle qui retire le filtre (« Effacer les filtres ») | les bandes |
-| chargement échoué | ce qui n'a pas pu se charger (« La liste des Clubs n'a pas pu se charger ») | celle qui recharge (« Recharger la liste ») | l'icône `error` en `error`, 24 px, sans pastille, à la place des bandes (arbitrage de Victor, #24 ; les bandes, signe de l'identité, n'accompagnent pas un échec ; l'icône est exigée par `meaning-by-color-alone`) |
+| premier usage | rien n'existe encore (« Aucun Club pour l'instant ») | celle qui crée (« Ajouter un Club ») | l'icône de ce qui manque, à la Teinte du Thème |
+| aucun résultat | un filtre ou une recherche ne trouve rien (« Aucun Club ne correspond à ces filtres ») | celle qui retire le filtre (« Effacer les filtres ») | `search_off`, à la Teinte du Thème |
+| chargement échoué | ce qui n'a pas pu se charger (« La liste des Clubs n'a pas pu se charger ») | celle qui recharge (« Recharger la liste ») | `cloud_off` en `error`, sur `error-tint` : le rose dit l'échec, et le titre le dit aussi |
 
-**Un seul petit groupe de bandes par écran** (`bands-misused`). Un État vide ne porte ses bandes que si l'écran n'en porte pas déjà un groupe. Dans un Outil web dont la [Barre latérale](barre-laterale.md) porte le petit groupe (Webigestion), c'est le seul groupe de l'écran : un État vide dans le contenu n'a pas de bandes, il garde son icône quand il en a une, son titre, son texte et son action (arbitrage de Victor, #24). De même quand l'écran montre plusieurs États vides : aucun n'a de bandes.
+**Les bandes, dans l'app seulement.** Sur un écran dont l'en-tête ne porte pas de bandes, le petit groupe de l'état vide (3 bandes, épaisseur 8, cadre 120 × 56, au `chrome` et à `theme-mark`, Fondation [Signatures](../../socle/fondations/signatures.md)) peut remplacer la pastille. C'est rare : le grand chrome de l'app en a déjà un, et un écran n'en a qu'un groupe (`bands-misused`). Le tableau de bord et Webigestion n'en ont jamais dans un État vide, et un chargement échoué non plus.
 
 Quand la personne ne peut rien faire pour remplir le vide (un Parent sans convocation), l'État vide n'a pas d'action, et son texte dit ce qui le remplira (« Le FC Exemple vous convoquera ici. »).
 
 ## États
 
-L'État vide n'a pas d'état propre ; son action garde ceux du Bouton. Sur un écran au Thème d'un Club, les bandes prennent le `chrome` et l'`accent` de son Thème résolu ; sur un écran Webisport (Webigestion), ceux de l'identité Webisport.
+L'État vide n'a pas d'état propre ; son action garde ceux du Bouton. La pastille suit le Thème résolu du Support : celui du Club, ou l'identité Webisport dans Webigestion.
 
 ## Comportement
 
 - L'appelant le rend à la place de la liste vide, et le retire dès qu'un élément existe ; il apparaît sans fondu (`fade-in-on-entry`).
 - Après « Effacer les filtres » ou « Recharger la liste », le focus reste sur le déclencheur s'il existe encore, sinon il va au titre de la zone.
-- Les bandes ne bougent jamais (`auto-moving-content`).
+- La pastille et les bandes ne bougent jamais (`auto-moving-content`).
 
 ## Rédaction
 
@@ -64,8 +64,8 @@ L'État vide n'a pas d'état propre ; son action garde ceux du Bouton. Sur un é
 **Critères RGAA** (4.1.2) : 1.2, 3.1, 3.2, 3.3, 9.1.
 
 - **Titre** : un vrai titre (`h2` à `h4`), au niveau qui suit celui de la zone (`heading-levels`).
-- **Bandes** : décoratives, `aria-hidden="true"` sur le web, `ExcludeSemantics` dans l'app (`decorative-not-hidden`).
-- **Chargement échoué** : l'icône `error` est doublée du titre, qui dit l'échec (`meaning-by-color-alone`) ; quand l'échec suit une action (« Recharger la liste »), la zone qui le contient l'annonce par `role="status"`.
+- **Pastille et bandes** : décoratives, `aria-hidden="true"` sur le web, `ExcludeSemantics` dans l'app (`decorative-not-hidden`).
+- **Chargement échoué** : la pastille rose est doublée du titre, qui dit l'échec (`meaning-by-color-alone`) ; quand l'échec suit une action (« Recharger la liste »), la zone qui le contient l'annonce par `role="status"`.
 - Aucune touche propre : l'action est un Bouton.
 
 <!-- jetons:debut etat-vide-contrastes -->
@@ -75,18 +75,19 @@ L'État vide n'a pas d'état propre ; son action garde ceux du Bouton. Sur un é
 | `text` | titre, dans une Carte | `surface` | 4,5:1 | 17,33:1 | oui |
 | `text-muted` | texte, sur le fond de l'écran | `background` | 4,5:1 | 5,56:1 | oui |
 | `text-muted` | texte, dans une Carte | `surface` | 4,5:1 | 6,19:1 | oui |
-| `error` | chargement échoué, icône | `surface` | 3:1 | 8,11:1 | oui |
-| `error` | chargement échoué, icône | `background` | 3:1 | 7,29:1 | oui |
+| `colored-text` | pastille, icône | `theme-tint` | 3:1 | 6,61:1 | oui |
+| `error` | chargement échoué, icône | `error-tint` | 3:1 | 6,23:1 | oui |
 <!-- jetons:fin -->
 
-Les bandes, décoratives, n'ont pas de seuil (WCAG 1.4.11 ne vise que l'information) ; un `accent` clair peut se perdre sur le fond, sans rien retirer au sens.
+Les disques et les bandes, décoratifs, n'ont pas de seuil (WCAG 1.4.11 ne vise que l'information) ; ils peuvent se perdre sur le fond sans rien retirer au sens.
 
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture `empty-state-message` : « Aucun résultat pour « Briancelle » », puis « Effacer la recherche ».
 - **À éviter** · Floor · relecture `neo-placement` : Néo dans un état vide.
-- **À faire** · Reflex · relecture `bands-misused` : un seul petit groupe de bandes sur l'écran, celui du chrome ou celui de l'État vide.
-- **À éviter** · Reflex · relecture `icon-on-tinted-disc` : une pastille d'une autre couleur que la Teinte du Thème ou le Lavis de son sujet, comme celle de `render_empty_state`.
+- **À faire** · Reflex · relecture `icon-on-tinted-disc` : une pastille à la Teinte du Thème, avec l'icône de ce qui manque.
+- **À éviter** · Reflex · relecture `bands-misused` : des bandes dans un État vide du tableau de bord, ou sous un en-tête qui en porte déjà.
+- **À éviter** · Reflex · relecture `icon-on-tinted-disc` : une pastille d'une autre couleur que la Teinte du Thème, ou le rose d'un chargement échoué, comme celle de `render_empty_state`.
 - **À faire** · Reflex · relecture : une action qui fait sortir du vide, quand la personne le peut.
 - **À éviter** · Floor · relecture `generated-imagery` : une illustration produite par un modèle d'image.
 - **À éviter** · Floor · lint `deprecated-element` : la part vide de `StatusMessage` recopiée.
@@ -96,11 +97,15 @@ Les bandes, décoratives, n'ont pas de seuil (WCAG 1.4.11 ne vise que l'informat
 <!-- jetons:debut etat-vide-jetons -->
 | Jeton | Valeur | Emploi |
 |---|---|---|
-| `chrome` | `#004aad` | une bande sur deux |
-| `accent` | `#da1212` | l'autre bande |
+| `theme-tint` | `#e1e7ff` | la pastille |
+| `colored-text` | `#004aad` | l'icône de la pastille |
+| `chrome` | `#004aad` | une bande sur deux, dans l'app |
+| `theme-mark` | `#da1212` | l'autre bande |
 | `text` | `#15191e` | le titre |
 | `text-muted` | `#56616e` | le texte |
 | `error` | `#96184f` | l'icône d'un chargement échoué |
+| `error-tint` | `#ffd4e9` | sa pastille |
+| `radius-full` | 9999 px | la pastille |
 | `font-display` | `"Fjalla One", sans-serif` | le titre |
 | `font-size-title-3` | 19 px | le titre |
 | `line-height-title-3` | 24 px | le titre |
@@ -119,6 +124,6 @@ Les bandes, décoratives, n'ont pas de seuil (WCAG 1.4.11 ne vise que l'informat
 
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
-| Flutter | `WSEmptyState` | un `Column` centré ; les bandes tracées par un `CustomPainter` qui lit la géométrie des constantes de `webisport_design` | le code partagé des Applications (`webisport/lib/core/`), à la place des états vides de chaque fonction ; le paquet ne livre aucun widget (ADR 0011) |
-| PHP | `.ws-empty-state` | une `div`, les bandes en SVG en ligne, `aria-hidden="true"` | le plugin, à la place de `render_empty_state` et des `*-empty` |
-| React | `EmptyState` | une `div`, les bandes en SVG en ligne ; aucune primitive de Base UI (ADR 0013) | Webigestion ; le paquet ne livre aucun Composant React |
+| Flutter | `WSEmptyState` | un `Column` centré ; les bandes, au besoin, tracées par un `CustomPainter` qui lit la géométrie des constantes de `webisport_design` | le code partagé des Applications (`webisport/lib/core/`), à la place des états vides de chaque fonction ; le paquet ne livre aucun widget (ADR 0011) |
+| PHP | `.ws-empty-state` | une `div`, la pastille en `aria-hidden="true"` | le plugin, à la place de `render_empty_state` et des `*-empty` |
+| React | `EmptyState` | une `div`, la pastille en `aria-hidden="true"` ; aucune primitive de Base UI (ADR 0013) | Webigestion ; le paquet ne livre aucun Composant React |
