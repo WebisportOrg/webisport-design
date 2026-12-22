@@ -1099,6 +1099,40 @@
       }
     }
   },
+  "band-marker-width": {
+    "$type": "dimension",
+    "$value": "{dimension.band-marker-width}",
+    "$description": "La largeur du trait oblique (Signature 4).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Le trait devant un titre de section ou de Carte.",
+        "avoid": "Un filet, une bordure, un espacement."
+      }
+    }
+  },
+  "band-marker-height": {
+    "$type": "dimension",
+    "$value": "{dimension.band-marker-height}",
+    "$description": "La hauteur du trait oblique (Signature 4).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Le trait devant un titre de section ou de Carte.",
+        "avoid": "Un filet, une bordure, un espacement."
+      }
+    }
+  },
+  "band-marker-skew": {
+    "$type": "number",
+    "$value": "{number.band-marker-skew}",
+    "$description": "L’inclinaison du trait oblique, en degrés (Signature 4).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Le trait devant un titre de section ou de Carte, par skewX().",
+        "avoid": "Les bandes, qui ont leur propre pente.",
+        "unit": "deg"
+      }
+    }
+  },
   "focus-width": {
     "$type": "dimension",
     "$value": "{dimension.focus-width}",

@@ -16,6 +16,7 @@ Le Statut dit où en est une chose : une cotisation payée, une convocation en a
 - Il dit un **état**, qui change avec la vie de la chose. Un **classement** qui ne change pas (catégorie d'un membre, secteur d'un partenaire, sport d'un Club) prend l'[Étiquette](etiquette.md) ; un **nombre** posé sur une icône ou une entrée de navigation prend le [Compteur](compteur.md).
 - Sa couleur est une **Couleur de sujet fixe**, ou le neutre, jamais prise au Thème du Club (Fondation [Couleur](../../socle/fondations/couleur.md)) : un Statut ne prend ni le chrome, ni la Teinte du Thème, ni l'accent, ni `colored-text`.
 - Il porte **toujours une icône et un libellé**, le neutre compris (`status-with-icon`). La couleur ne porte jamais seule le sens (WCAG 1.4.1), et l'icône le distingue d'une Étiquette, qui n'en a jamais.
+- **Ce qui n'est pas un état n'est pas un Statut neutre** : une date passée (« Le 12 déc. »), une valeur absente (« Sans échéance »), un compte (« 0 Action en retard ») s'écrivent en texte ; qui fait la chose (« Pour un Agent ») est un classement, donc une Étiquette (#73).
 - Il ne se clique pas. Filtrer par état passe par les Puces de filtre ou par une Bande de chiffres qui filtre ; changer l'état passe par un Bouton ou un Menu.
 
 ### Choisir le ton
@@ -26,7 +27,7 @@ Le Statut dit où en est une chose : une cotisation payée, une convocation en a
 | attention | demande une action ou une réponse, bientôt dû | « En attente », « Partiellement payé », « À relire », « Aujourd'hui » |
 | à venir | daté, programmé, sans rien à faire d'ici là | « Programmée », « Demain », « jeu. 17 déc. » |
 | erreur | en échec, refusé, absent, dépassé | « Refusé », « Absent », « En retard de 7 jours » |
-| neutre | éteint, terminé, ou en cours sans rien à faire de la part de qui lit | « Terminé », « Brouillon », « Saisie manuelle », « En création » |
+| neutre | pas commencé, en cours sans rien à faire de la part de qui lit, terminé ou éteint, ou sans réponse connue | « À faire », « Faisable », « Bloquée », « En création », « Brouillon », « Terminé », « Inconnu » |
 
 Il n'y a pas de ton d'information : la Fondation Couleur n'a pas de couleur d'information, pour ne pas se confondre avec le chrome bleu de nombreux Thèmes. « En attente » se distingue d'« en cours » : en attente, quelqu'un doit agir (attention) ; en cours, la chose avance seule (neutre). Une échéance datée est à venir, puis passe en attention le jour même et en erreur une fois dépassée.
 
@@ -67,7 +68,22 @@ Deux paramètres : le ton, et l'icône, que le ton donne par défaut.
 | `warning` | `warning` | `warning-tint` | `warning` | `schedule`, pour ce qui attend (« En attente », « Partiellement payé ») |
 | `error` | `error` | `error-tint` | `error` | `close`, pour une absence ou un refus (« Absent », « Forfait ») |
 | `upcoming` | `upcoming` | `upcoming-tint` | `calendar_today` | aucune |
-| `neutral` | `text` | `background` | aucune : il en choisit toujours une | `schedule` (en cours), `check` (terminé), `edit` (brouillon, saisie manuelle), `close` (écarté, annulé) |
+| `neutral` | `text` | `background` | aucune : il en choisit toujours une | celles du tableau ci-dessous |
+
+**Les icônes du neutre.** Le neutre couvre toute la vie d'une chose : son icône dit où elle en est. Chacune a un seul sens.
+
+| Icône | Sens | Exemples |
+|---|---|---|
+| `circle` | pas encore commencé, sans rien de plus à en dire | « À faire », « Rien n'est déposé » |
+| `play_arrow` | peut commencer tout de suite | « Faisable » |
+| `lock` | ne peut pas commencer : attend qu'autre chose soit fait | « Bloquée », « Bloquée par 2 Tâches » |
+| `schedule` | en cours | « En création », « En préparation » |
+| `edit` | brouillon, saisie manuelle | « Brouillon », « Idée » |
+| `check` | terminé | « Terminé », « Clos » |
+| `close` | écarté, annulé | « Écartée », « Sans objet » |
+| `help` | pas de réponse connue | « Inconnu » |
+
+`circle`, `play_arrow`, `lock` et `help` sont entrées avec le premier Support qui en avait l'usage, Webigestion (arbitrage de Victor, #73). « Bloquée » ne prend pas `block`, un sens interdit qui se lit « refusé ».
 
 La liste est courte et fermée, pour qu'une icône garde son sens d'un écran à l'autre. Un même état garde son icône partout. `schedule` ne tourne pas : le dessin de `progress_activity` appelle une rotation que le Statut n'a pas (arbitrage de Victor, #24).
 
@@ -94,7 +110,7 @@ Dans une Table, il se lit dans sa colonne, dont l'en-tête donne le contexte («
 
 ## Rédaction
 
-- **Règle** · Reflex · relecture : le libellé est un participe, un adjectif ou un nom court (« Payé », « En attente », « Refusé »), deux ou trois mots au plus, jamais une phrase.
+- **Règle** · Reflex · relecture : le libellé est un participe, un adjectif ou un nom court (« Payé », « En attente », « Refusé »), deux ou trois mots au plus, un compte en plus au besoin (« Bloquée par 2 Tâches »), jamais une phrase.
 - **Règle** · Reflex · relecture : un même état garde le même libellé, le même ton et la même icône dans tout le Support ; la table qui les fait correspondre s'écrit une fois par Support.
 - **Règle** · Floor · lint `uppercase-in-source` : le libellé s'écrit en casse normale (« En retard »), jamais en capitales tapées ni par `toUpperCase()`.
 - **Règle** · Floor · relecture `fake-success` : un Statut de succès (« Envoyé », « Payé ») ne s'affiche qu'après la réponse qui le justifie.

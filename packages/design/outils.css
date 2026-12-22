@@ -96,6 +96,9 @@
   --ws-radius-full: 9999px;
   --ws-shadow-hard: 2px 3px 0 0 #aeb8c3;
   --ws-shadow-soft: 0 1px 2px 0 rgba(21, 25, 30, 0.05), 0 3px 10px 0 rgba(21, 25, 30, 0.07);
+  --ws-band-marker-width: 5px;
+  --ws-band-marker-height: 16px;
+  --ws-band-marker-skew: -18deg;
   --ws-focus-width: 2px;
   --ws-focus-offset: 2px;
   --ws-duration-fast: 100ms;

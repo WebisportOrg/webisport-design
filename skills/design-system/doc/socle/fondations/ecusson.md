@@ -39,6 +39,7 @@ L'Écusson fictif des Planches (un bouclier de rapport 1,15) sert à les juger.
 | zone de protection | un quart de sa largeur, au moins 4 px, libre de texte, de trait et de bandes | ADR 0010, aligné sur l'Emblème ; conseil #18 |
 | Écusson à cheval sur le contenu (app) | 56 px, dont la moitié sur le chrome | O:l.291 |
 | Écusson de la barre latérale | 38 px | O:l.360 |
+| Écusson ou initiales de la Carte d'identité d'une fiche en page | 64 px, comme le Portrait | #73 |
 | Écusson de l'en-tête des E-mails | 50 px | P:l.428 |
 
 **La pastille claire.** Un rayon plein et un anneau de 1 px en `color.neutral.200`, sur lesquels le conseil s'accordait ; le fond et la marge, où il s'est divisé, ont été tranchés par Victor (#21) :
@@ -47,7 +48,7 @@ L'Écusson fictif des Planches (un bouclier de rapport 1,15) sert à les juger.
 |---|---|---|
 | `color.neutral.0` | 4 px jusqu'à 40 px d'Écusson, 8 px au-delà | rayon plein, anneau de 1 px en `color.neutral.200` |
 
-**Sur un écran à l'identité Webisport.** L'Écusson se pose à sa taille de liste, avec la pastille claire quand son bord se perd. Sans Écusson, les initiales du Club le remplacent, dans la même boîte :
+**Sur un écran à l'identité Webisport.** L'Écusson se pose à sa taille de liste, ou à 64 px dans la Carte d'identité de la fiche du Club, avec la pastille claire quand son bord se perd. Sans Écusson, les initiales du Club le remplacent, dans la même boîte :
 
 | Valeur | Décision | Provenance |
 |---|---|---|

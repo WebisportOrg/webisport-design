@@ -18,7 +18,7 @@ Le Bouton déclenche une action sur l'écran où l'on est : enregistrer, ajouter
 - **Un Bouton agit, un Lien mène ailleurs** (`button-or-link`). Une fiche, un autre écran, un site web, un numéro à appeler est un [Lien](lien.md) souligné : le nom d'un Club dans « Ma journée », « Voir toutes les Inscriptions », « Ouvrir la Demo ». Une seule navigation prend l'allure d'un Bouton : celle qui ouvre la page où l'action commence (« Ajouter un licencié », qui ouvre son formulaire). Ce Bouton se rend sur un `<a href>` et garde le rôle `link`.
 - **Une action destructrice** prend la variante danger, et passe par une [Confirmation](confirmation.md) si elle ne se défait pas.
 - **Un réglage qui prend effet tout de suite** est un [Interrupteur](interrupteur.md), pas un Bouton qui bascule. Un filtre qui bascule (une [Carte de chiffres](carte-de-chiffres.md) compacte, une Puce de filtre) garde la Fiche de son Composant.
-- **Une liste d'actions secondaires** sur une ligne de Table va dans un [Menu](menu.md), derrière un Bouton « Actions ».
+- **Une liste d'actions secondaires** sur une ligne de Table va dans un [Menu](menu.md), derrière un Bouton « Actions » ; le geste attendu de la ligne garde son Bouton à côté (Fiche [Table](table.md)).
 
 ## Anatomie
 
@@ -64,6 +64,8 @@ Les Fiches de la Gamme Outils s'y réfèrent sans les répéter. Les hauteurs et
 |---|---|---|
 | **standard** | `control-height` (40 px) sur le web, `target-touch` (48 px) dans l'app (voir les conventions) | le cas courant |
 | **compact** | `control-height-compact` (32 px) | la Barre de filtres, une ligne de Table, un pied de Carte dense, l'action d'un [Titre de section](titre-de-section.md), les gestes d'une [Liste de lignes](liste-de-lignes.md), « Copier » d'un [Texte à copier](texte-a-copier.md) ; jamais dans l'app |
+
+**Le bouton Fermer fait exception** : dans l'en-tête d'une [Fenêtre](fenetre.md) ou d'un [Panneau](panneau.md), le Bouton d'icône discret `close` est en `text`, pas en `colored-text`. Il range ce qu'on a ouvert, et ne dispute pas la couleur du Club aux actions (#73).
 
 Le secondaire garde la teinte du Club sous tout Thème, même sous un Club rouge : une action destructrice se reconnaît à son verbe, à son icône, à son filet et à sa Confirmation (ADR 0015). En contraste forcé (`forced-colors`), où les fonds disparaissent, le principal et le secondaire reçoivent un filet.
 
@@ -127,6 +129,7 @@ Le principal reste lisible sous tout Thème : `on-chrome` est l'encre que la rè
 | `colored-text` | secondaire, survol et appui | `theme-tint-strong` | 4,5:1 | 5,66:1 | oui |
 | `colored-text` | discret, sur la carte | `surface` | 4,5:1 | 7,98:1 | oui |
 | `colored-text` | discret, sur le fond | `background` | 4,5:1 | 7,17:1 | oui |
+| `text` | discret, bouton Fermer | `surface` | 3:1 | 17,33:1 | oui |
 | `error` | danger, repos | `surface` | 4,5:1 | 8,11:1 | oui |
 | `error` | danger, survol | `error-tint` | 4,5:1 | 6,23:1 | oui |
 | `on-chrome` | sur le chrome, libellé et filet | `chrome` | 4,5:1 | 8,13:1 | oui |
@@ -161,6 +164,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | `theme-tint` | `#e1e7ff` | le fond du secondaire |
 | `theme-tint-strong` | `#cad7fc` | le survol et l'appui du secondaire |
 | `colored-text` | `#004aad` | le libellé du secondaire et du discret |
+| `text` | `#15191e` | l'icône du bouton Fermer |
 | `surface` | `#fcfdfe` | le fond du danger |
 | `background` | `#eef1f4` | le fond du désactivé |
 | `field-border` | `#7a8796` | la bordure tiretée du désactivé |

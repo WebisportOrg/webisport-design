@@ -36,6 +36,7 @@ Les contrôles sont alignés sur leur bas, séparés de `space-12` à l'horizont
 - **Complète** : recherche, Listes de choix, Choix multiples et leurs Filtres actifs, Puces, Effacer les filtres.
 - **Recherche et une liste** : la forme la plus courante dans le tableau de bord ; même anatomie, moins de contrôles.
 - **Étroite** : quand la largeur de la Barre passe sous 480 px, mesurée par une requête de conteneur, le seuil de ce qui seulement s'empile (arbitrage de Victor, #24 ; la largeur où la recherche et deux Listes de choix ne tiennent plus sur une ligne), chaque contrôle prend toute la largeur, la recherche en tête, comme dans le prototype sur téléphone. Les Puces restent en ligne et passent à la ligne entre elles.
+- **Étroite et repliée** : sous le même seuil, une Barre de plus de trois filtres, recherche non comprise, peut les replier au lieu de les empiler : quatre contrôles et leurs libellés repousseraient la Table hors du premier écran (arbitrage de Victor, #73). La recherche reste visible, en tête ; tous les autres filtres, Puces comprises, passent dans une [Section repliable](section-repliable.md) **simple**, sans cadre (`card-kit`), titrée « Filtres », fermée au chargement, dont le résumé dit combien sont actifs (« 2 filtres actifs », « Aucun filtre »). Dépliée, elle les empile comme la variante étroite. Les Filtres actifs, « Effacer les filtres » et le Choix de la vue restent hors de la Section, toujours visibles. À trois filtres ou moins, la Barre les empile.
 
 Un filtre à plusieurs valeurs (`filter-multiselect.js`) prend des Puces de filtre quand il a peu de valeurs (au plus six, la règle des Puces) et que la Barre n'a pas déjà son groupe de Puces ; sinon, un [Choix multiple](choix-multiple.md) compact. Le tableau de bord, qui en a eu besoin le premier pour les Inscriptions, a retenu le Choix multiple plutôt qu'une Liste de choix à recherche multiple sur le `Combobox` de Base UI (décision du propriétaire du produit, plugin-webisport#160, #53) : il s'ouvre sans script et reprend les Cases à cocher.
 
@@ -54,6 +55,7 @@ La Barre n'a pas d'état propre : chacun de ses contrôles a les siens, décrits
 ## Comportement
 
 - **Application immédiate** : un filtre s'applique dès qu'il change, sans bouton « Filtrer ». La recherche s'applique après une courte pause de frappe, 300 ms (arbitrage de Victor, #24), et tout de suite à Entrée.
+- **Repliée** : changer un filtre ne referme pas la Section, et son résumé suit le nombre de filtres actifs. Un filtre à plusieurs valeurs compte pour un ; la recherche, visible, ne compte pas.
 - **Dans l'URL** : chaque filtre est un paramètre de l'URL (comme les `$_GET` de `Webisport_Filter_Bar`), pour qu'un lien partagé ou un retour arrière retrouve la même liste. Changer un filtre ramène la Table à sa première page.
 - **Sans JavaScript** : dans le tableau de bord, la Barre est un `<form method="get">` ; sans script, un Bouton « Appliquer les filtres » apparaît et l'envoie. Le retrait d'une Puce active est alors un lien vers l'adresse de la liste sans cette valeur, comme les Puces de filtre sans script ; le script en fait un bouton.
 - **Annonce** : après chaque changement, la zone `role="status"` de la Table dit le nombre de résultats (« 12 Clubs ») ; le focus reste dans le contrôle qu'on vient de changer.
@@ -75,7 +77,7 @@ La Barre n'a pas d'état propre : chacun de ses contrôles a les siens, décrits
 
 - **Repère** : la Barre est un élément `<search>` qui contient son `<form>`, nommé par l'objet filtré (`aria-label="Filtrer les Clubs"`) ; c'est un repère de recherche, que le lecteur d'écran atteint d'un raccourci.
 - **Étiquettes** : chaque contrôle est lié à son libellé visible (`<label for>`, ou `aria-labelledby` pour le résumé d'un Choix multiple) ; un groupe de Puces, et la rangée des Filtres actifs, sont nommés par leur libellé (`role="group"` et `aria-labelledby`). Le bouton de retrait d'une Puce active se nomme par sa valeur (« Retirer le filtre U13 »).
-- **Ordre** : l'ordre de tabulation suit l'ordre visuel, recherche d'abord, puis les contrôles, les Filtres actifs et « Effacer les filtres » en dernier ; en variante étroite, il ne change pas.
+- **Ordre** : l'ordre de tabulation suit l'ordre visuel, recherche d'abord, puis les contrôles, les Filtres actifs et « Effacer les filtres » en dernier ; en variante étroite, il ne change pas ; repliée, l'en-tête de la Section vient après la recherche, et ses filtres ne sont atteints que dépliés.
 - **Changement de contexte** : changer un filtre ne déplace pas le focus et n'ouvre rien ; seul le contenu de la Table change, et la zone `role="status"` le dit.
 - **Cibles** : chaque contrôle fait au moins `target-pointer` (24 × 24 px) ; ils font `control-height-compact` (32 px) de haut.
 
@@ -108,6 +110,7 @@ Les contrôles embarqués tiennent leurs paires dans leur Fiche (Champ, Liste de
 - **À faire** · Floor · test `axe-core` : une Barre de filtres dont chaque contrôle a un nom, et que la page passe sans violation.
 - **À faire** · Reflex · relecture : la Barre dans sa propre Carte, au-dessus de celle de la Table.
 - **À éviter** · Reflex · relecture `card-kit` : la Carte de la Barre posée dans celle de la Table.
+- **À éviter** · Reflex · relecture `card-kit` : une Section repliable encadrée dans la Barre, ou la recherche repliée avec les filtres.
 - **À éviter** · Reflex · relecture : un titre « Filtrer la liste » en tête de la Carte, qui la grandit sans rien apprendre.
 
 ## Jetons consommés

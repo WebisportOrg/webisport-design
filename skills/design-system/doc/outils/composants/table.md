@@ -26,11 +26,11 @@ La Table montre une liste de fiches à comparer en colonnes : les Clubs suivis d
 2. **Légende** : le nom de la Table (`<caption>`), visible, ou seulement lu quand l'[En-tête de page](en-tete-de-page.md) le dit déjà (« Clubs »).
 3. **En-tête** : une ligne de cellules d'en-tête en Fjalla One (`font-display`), `font-size-label` et `line-height-label`, en capitales par le style, `text-muted`, au retrait des cellules ; un filet `line-strong` dessous. Un en-tête triable porte un bouton de tri (voir Comportement).
 4. **Ligne** : un filet `line` entre deux lignes, aucun sous la dernière, aucun fond alterné ; sa hauteur suit son contenu, jamais fixée.
-5. **Cellule** : DM Sans (`font-text`), `font-size-table` et `line-height-table`, `text` ; retrait de `space-12` en haut et en bas, et à gauche et à droite ; `space-24` au bord gauche de la première colonne et au bord droit de la dernière (`space-16` sur téléphone), comme l'intérieur d'une Carte. Une ligne qui porte un nom et un numéro fait environ 65 px.
+5. **Cellule** : DM Sans (`font-text`), `font-size-table` et `line-height-table`, `text` ; retrait de `space-12` en haut et en bas, et à gauche et à droite ; `space-24` au bord gauche de la première colonne et au bord droit de la dernière (`space-16` sous 640 px de fenêtre), comme l'intérieur d'une Carte. Une ligne qui porte un nom et un numéro fait environ 65 px.
 6. **Information secondaire** (facultative) : dans toute cellule, une ligne sous la principale, en `font-size-detail` et `line-height-detail`, `text-muted` (le numéro d'une personne sous son nom, le mode sous un montant). Une seule par cellule, et jamais une information décisive.
 7. **Cellule d'identité** : la première colonne. Le nom de la fiche en [Lien](lien.md) (`colored-text`, `font-weight-semibold`), à `font-size-body` et `line-height-body` (16 px), plus grand que le reste de la ligne, et dessous son information secondaire (le numéro d'un licencié, la commune d'un Club). À gauche, à `space-12`, le [Portrait](portrait.md) de 32 px d'une personne ; pour un Club sur un écran Webisport, son Écusson ou ses initiales, à la taille de liste de la Fondation [Écusson](../../socle/fondations/ecusson.md) (24 px). Ils sont décoratifs à côté du nom.
 8. **Cellule de chiffres** : alignée à droite, en Fjalla One (`font-display`) avec `tnum`, `font-size-table` (`aligned-figures`).
-9. **Colonne d'action** : la dernière colonne, sans libellé visible (son en-tête est seulement lu : « Actions »). Elle porte le [Menu](menu.md) d'actions de la ligne, ouvert par un Bouton secondaire compact libellé « Actions », suivi de l'icône `expand_more`, à la place d'un Bouton d'icône seule « ⋮ » qui passait inaperçu (Repères de clic, arbitrage de Victor, [#45](https://github.com/WebisportOrg/webisport-design/issues/45)) ; ou un seul [Bouton](bouton.md) discret, nommé par son verbe, quand la ligne n'a qu'une action ; les contrôles d'une ligne sont compacts, à `control-height-compact` (32 px).
+9. **Colonne d'action** : la dernière colonne, sans libellé visible (son en-tête est seulement lu : « Actions »). Elle porte le [Menu](menu.md) d'actions de la ligne, ouvert par un Bouton secondaire compact libellé « Actions », suivi de l'icône `expand_more`, à la place d'un Bouton d'icône seule « ⋮ » qui passait inaperçu (Repères de clic, arbitrage de Victor, [#45](https://github.com/WebisportOrg/webisport-design/issues/45)) ; ou un seul [Bouton](bouton.md) discret, nommé par son verbe, quand la ligne n'a qu'une action. **Quand des lignes attendent un geste précis** (« Vérifier ») parmi d'autres actions, le Menu seul le cacherait : la colonne porte ce geste en Bouton secondaire, puis le Menu « Actions » en Bouton discret, à `space-8`, pour que le geste ressorte ; un seul geste par ligne, jamais en Bouton principal. Dans cette Table, « Actions » reste discret sur toutes les lignes, même celles sans geste attendu (arbitrage de Victor, #73). Les contrôles d'une ligne sont compacts, à `control-height-compact` (32 px).
 
 ## Variantes
 
@@ -39,7 +39,7 @@ La Table montre une liste de fiches à comparer en colonnes : les Clubs suivis d
 - **Avec cases** : une première colonne de [Cases à cocher](case-a-cocher.md), avant la cellule d'identité, pour les actions groupées (aujourd'hui les licenciés de Footclub). La case d'en-tête coche tout ou rien parmi les lignes affichées, et passe à l'indéterminé quand une partie est cochée ; une barre au-dessus de la Table dit le compte (« 3 Clubs cochés ») et porte les Boutons des actions groupées. Cocher n'ouvre rien et ne change pas le fond de la ligne.
 - **En liste** : quand la largeur de la Table passe sous 640 px, mesurée par une requête de conteneur et non par la taille de l'écran, le seuil de ce qui change de structure (arbitrage de Victor, #24 ; le prototype basculait à 860 px de fenêtre, Barre latérale comprise), chaque ligne devient un élément d'une liste :
   - l'en-tête est masqué à l'œil, et reste lu ;
-  - **la colonne d'action passe en tête de l'élément**, à droite de la cellule d'identité, sur la même ligne : l'action reste à portée sans parcourir l'élément ;
+  - **la colonne d'action passe en tête de l'élément**, à droite de la cellule d'identité, sur la même ligne : l'action reste à portée sans parcourir l'élément. Quand elle porte un geste et un Menu, la paire ne tient plus à côté du nom : elle se pose sous la cellule d'identité, alignée à gauche, avant les autres cellules, sur toutes les lignes de la Table ;
   - les autres cellules suivent, dans l'ordre des colonnes, à la ligne si elles ne tiennent pas, séparées de `space-8` à l'horizontale et de `space-4` à la verticale ;
   - une cellule dont la valeur ne se comprend pas seule garde son libellé de colonne devant elle (« Licenciés : 395 ») ; un Statut, une Étiquette ou une date se lisent seuls ;
   - une colonne déclarée secondaire n'est pas montrée en liste (elle reste dans la fiche), et une cellule sans valeur non plus ;
@@ -93,6 +93,7 @@ Le tri ne se dit pas par la couleur seule : l'icône change de forme, et `aria-s
 - **Tri** : un `<button type="button">` dans le `<th>`, nommé par le libellé de la colonne ; la colonne triée porte `aria-sort="ascending"` ou `"descending"`, les autres rien. Les icônes de tri sont décoratives (`aria-hidden="true"`).
 - **En liste** : changer le `display` d'une table retire sa sémantique dans certains navigateurs. La Table en liste rend donc ses rôles explicites (`role="table"`, `rowgroup`, `row`, `columnheader`, `rowheader`, `cell`), et ses en-têtes restent lus, masqués à l'œil par un `clip-path` et non par `display: none` (arbitrage de Victor, #24 ; la même `<table>` est mise en liste par le style, et aucune seconde structure rendue à part ne dédouble le contenu).
 - **Colonne d'action** : son en-tête est lu « Actions » ; le bouton « Actions » du Menu garde son texte visible en tête de son nom et y ajoute la ligne (« Actions pour FC Exemple », par `aria-label`, WCAG 2.5.3), pour que vingt boutons « Actions » ne se confondent pas dans la liste des boutons d'un lecteur d'écran.
+- **Geste attendu** : son Bouton garde son verbe pour nom, et `aria-describedby` le relie au nom de sa ligne, pour qu'on sache laquelle il traite (RGAA 11.9).
 - **Chargement** : `aria-busy="true"` sur la Table, et la zone `role="status"` dit la fin du chargement.
 - **Cibles** : le bouton de tri, le Lien du nom et la Case font au moins `target-pointer` (24 × 24 px), par leur dessin ou une zone élargie.
 
@@ -125,7 +126,9 @@ Les filets `line` et `line-strong` sont décoratifs : ils séparent les lignes, 
 - **À faire** · Floor · relecture `colored-text-role` : écrire le nom du Club en Lien `colored-text`, jamais à l'accent du Thème.
 - **À éviter** · Reflex · relecture : un tri posé sur tout le `<th>` par un `onClick`, sans bouton ni `aria-sort`.
 - **À faire** · Reflex · relecture : mettre la colonne d'action en tête de chaque élément quand la Table passe en liste.
-- **À éviter** · Reflex · relecture `click-cue` : un Bouton d'icône seule « ⋮ » (`more_vert`) pour ouvrir le Menu d'une ligne ; il prend le Bouton secondaire compact « Actions ».
+- **À éviter** · Reflex · relecture `click-cue` : un Bouton d'icône seule « ⋮ » (`more_vert`) pour ouvrir le Menu d'une ligne ; il prend le Bouton compact « Actions », secondaire, ou discret dans une Table qui montre un geste attendu.
+- **À faire** · Reflex · relecture `click-cue` : « Vérifier » en Bouton secondaire compact, puis « Actions » en discret, sur une ligne qui attend une vérification.
+- **À éviter** · Reflex · relecture : ranger dans le Menu le geste que la ligne attend, ou aligner plus d'un Bouton à côté du Menu.
 - **À éviter** · Reflex · relecture : une ligne entière cliquable qui contient déjà un Lien, une Case ou un Menu.
 - **À faire** · Reflex · relecture : une hauteur de ligne qui suit son contenu, pour que le texte agrandi tienne.
 - **À éviter** · Floor · lint `deprecated-element` : garder `.webisport-table` ou `render_badge` dans une cellule au lieu de `.ws-table` et d'un Statut.
@@ -154,9 +157,9 @@ Les filets `line` et `line-strong` sont décoratifs : ils séparent les lignes, 
 | `line-height-detail` | 18 px | l'information secondaire |
 | `font-weight-semibold` | 600 | le nom de la fiche |
 | `space-4` | 4 px | l'écart vertical entre les cellules d'un élément en liste |
-| `space-8` | 8 px | l'écart horizontal entre les cellules d'un élément en liste |
+| `space-8` | 8 px | l'écart horizontal entre les cellules d'un élément en liste, entre le geste attendu et le Menu |
 | `space-12` | 12 px | le retrait d'une cellule, l'écart entre le Portrait ou l'Écusson et le nom |
-| `space-16` | 16 px | le retrait des bords sur téléphone, et d'un élément en liste |
+| `space-16` | 16 px | le retrait des bords sous 640 px de fenêtre, et d'un élément en liste |
 | `space-24` | 24 px | le retrait des bords gauche et droit de la Table |
 | `radius-card` | 8 px | le cadre |
 | `control-height-compact` | 32 px | la hauteur des contrôles d'une ligne |

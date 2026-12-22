@@ -22,6 +22,7 @@ Il a deux façons d'enregistrer, que l'écran choisit :
 
 Il ne s'applique pas :
 
+- à une fiche qui existe déjà et qu'on modifie sur place depuis sa liste (une Publication), même à plusieurs Cartes : elle peut rester dans un [Panneau](../composants/panneau.md) non modal (Modèle [Liste et sa fiche](liste-et-sa-fiche.md), #73) ;
 - à un formulaire d'une section et de deux à six Champs, qui tient dans une [Fenêtre](../composants/fenetre.md), ou dans un [Panneau](../composants/panneau.md) modal si sa saisie est longue ;
 - à un réglage pris dès qu'on le touche, qui est un [Interrupteur](../composants/interrupteur.md) dans une liste de réglages ;
 - à une création dont chaque étape dépend des précédentes, qui est l'[Assistant en étapes](assistant-en-etapes.md) ; ce que l'assistant a créé se modifie ensuite ici, avec les mêmes Champs, une section par étape.

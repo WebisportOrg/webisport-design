@@ -51,6 +51,7 @@ Elle ne fixe pas : la hauteur d'un contrôle ni la taille d'une cible ([Accessib
 | Ligne de liste, en haut et en bas | 16 px | 16 px | 16 px |
 | Cellule de Table, en haut et en bas | 12 px | 12 px | sans objet |
 
+- **Le téléphone commence sous 640 px de fenêtre**, pour tous les retraits et les marges des Outils sur le web (#73). C'est une largeur de fenêtre, jamais de conteneur : une Carte de 320 px sur un grand écran garde ses 24 px. Une seule exception : le retrait du contenu d'un écran à Barre latérale, et de l'en-tête au chrome qui s'aligne dessus, change avec la barre haute, sous 1024 px (Modèle Enveloppe des Outils). Ce qui change de disposition garde le seuil de sa Fiche.
 - **Le téléphone garde de la place pour le contenu** : l'intérieur d'une Carte y passe à 16 px, dans tous les Outils.
 - **Une seule densité de Table** : avec 12 px en haut et en bas, une ligne qui porte un nom et un numéro fait environ 65 px de haut.
 - **La Publication** garde les écarts de « Programme » (ADR 0010), sur la même échelle, jusqu'à son propre passage à « Club-house ».

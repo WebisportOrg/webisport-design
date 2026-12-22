@@ -14,13 +14,13 @@ resume: Une fiche ou une tâche longue le long du bord droit : non modal, à cô
 Le Panneau montre une fiche le long du bord droit de l'écran, sans quitter la liste d'où on l'a ouverte. Il remplace la Fenêtre large qui sert aujourd'hui de fiche dans Webigestion (la Tâche, `fenetres/TaskDialogs.tsx`, et la Publication, `fenetres/PublicationDialog.tsx`) et les panneaux latéraux faits main du tableau de bord. Il passe de P2 à P1 avec l'ADR 0014. Il a deux variantes :
 
 - **Non modal** (défaut) : on **lit et on traite une fiche** à côté d'une liste ou d'un kanban, et on passe d'une fiche à l'autre sans fermer le Panneau. C'est la variante « fiche en Panneau » du Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md) : une Tâche, une Publication.
-- **Modal** : une **tâche qui interrompt la liste et qui est trop longue pour une Fenêtre** (une seule section, mais un texte long à saisir), qu'on veut faire sans quitter l'écran, comme « Nouvelle Tâche » ou « Modifier la Publication ». Ce n'est jamais une fiche qu'on lit.
+- **Modal** : une **tâche qui interrompt la liste et qui est trop longue pour une Fenêtre** (une seule section, mais un texte long à saisir), qu'on veut faire sans quitter l'écran, comme « Nouvelle Tâche » ou « Ajouter un compte rendu ». Ce n'est jamais une fiche qu'on lit.
 
 Pour choisir :
 
 - Une tâche courte (un formulaire de quelques Champs, une question) prend la [Fenêtre](fenetre.md). Une question avant une action qu'on ne défait pas prend la [Confirmation](confirmation.md).
 - Une fiche qui a une identité et des Onglets, qu'on lit pour elle-même (un Club, un licencié), prend la fiche en page du Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md).
-- **Un formulaire de plusieurs sections va en page** (`long-form-on-page`), dans le Modèle [Formulaire en sections](../modeles/formulaire-en-sections.md), jamais dans un Panneau.
+- **Un formulaire de plusieurs sections va en page** (`long-form-on-page`), dans le Modèle [Formulaire en sections](../modeles/formulaire-en-sections.md), jamais dans un Panneau. Une **fiche modifiable sur place**, elle, reste dans le Panneau non modal, même à plusieurs Cartes : la chose existe déjà, et on l'ouvre depuis sa liste pour la relire et la retoucher (une Publication). La créer, ou la remplir de bout en bout en plusieurs sections, est un formulaire (#73).
 - La navigation sur téléphone prend le tiroir de la [Barre latérale](barre-laterale.md), qui n'est pas un Panneau. Les feuilles du bas de l'app (`ReportSheet`) sont une autre entrée, la Feuille du bas (P2).
 
 ## Anatomie
@@ -28,9 +28,9 @@ Pour choisir :
 1. **Conteneur** : collé au bord droit de la zone de contenu, sur toute sa hauteur, 560 px de large (la largeur de la Fenêtre par défaut ; pas de jeton). Un filet de 1 px en `line` sur son bord gauche, **aucune ombre** et aucun rayon, puisqu'il touche le bord (`soft-relief-misused`, Fondation [Élévation](../fondations/elevation.md)).
 2. **Voile** (modal seulement) : `scrim` sur l'écran inerte, comme sous la Fenêtre.
 3. **En-tête**, sur `surface`, fermé par un filet `line` en bas, retraits `space-16` en haut et en bas, `space-24` sur les côtés. Il reste en place quand le corps défile. Il porte :
-   - le **titre** (`h2`), en Fjalla One `font-size-title-2` et `line-height-title-2`, en capitales par le style ; à sa droite, le bouton Fermer, un [Bouton](bouton.md) discret à icône seule `close` ;
+   - le **titre** (`h2`), en Fjalla One `font-size-title-2` et `line-height-title-2`, en capitales par le style ; à sa droite, le bouton Fermer, un [Bouton](bouton.md) discret à icône seule `close`, en `text` (l'exception de sa Fiche) ;
    - dessous, les [Statuts](statut.md) et [Étiquettes](etiquette.md) de la fiche, puis une ligne de métadonnées en `text-muted` : le responsable (son [Portrait](portrait.md) et son nom), l'échéance ;
-   - les **actions** de la fiche, sur une ligne sous les métadonnées, écart `space-8` : un Bouton principal au plus (« Prendre la Tâche », `two-filled-buttons`), des Boutons secondaires, un [Menu](menu.md) pour le reste (« Modifier », « Écarter », « Supprimer »).
+   - les **actions** de la fiche, sur une ligne sous les métadonnées, écart `space-8` : un Bouton principal au plus (« Prendre la Tâche » ; « Enregistrer » pour une fiche modifiable sur place, un seul pour toutes ses Cartes ; `two-filled-buttons`), des Boutons secondaires, un [Menu](menu.md) pour le reste (« Modifier », « Écarter », « Supprimer »).
 4. **Corps** : il défile seul. **Non modal, il est sur `background`**, et ses Blocs sont des [Cartes](carte.md) sur `surface`, chacune ouverte par un [Titre de section](titre-de-section.md), empilées à l'écart `space-16`, retraits `space-16` en haut et en bas et `space-24` sur les côtés. Le relief naît du contraste des deux plans, et ce n'est jamais une carte dans une carte (`card-kit`). L'ordre des Blocs suit la Fondation [Hiérarchie](../../socle/fondations/hierarchie.md) : l'information principale en tête, dans la Carte Mise en avant, l'historique en dernier. **Modal, il est sur `surface`**, uniforme et sans Cartes, comme le corps d'une Fenêtre ; il porte une seule section, sans cadre.
 5. **Pied** (modal seulement) : un filet `line` en haut, retraits `space-12` et `space-24`, les actions alignées à droite, écart `space-8` : Annuler (Bouton secondaire), puis l'action de la tâche (Bouton principal). Le Panneau non modal n'a pas de pied : ses actions sont dans l'en-tête.
 
@@ -125,6 +125,7 @@ Le filet `line` du bord et de l'en-tête est décoratif. Le voile est décoratif
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : un Panneau non modal pour une fiche qu'on traite depuis une liste, qui garde la liste visible à côté.
+- **À faire** · Reflex · relecture `long-form-on-page` : garder dans le Panneau non modal une Publication qu'on retouche, ses Champs dans ses Cartes et un seul « Enregistrer » dans l'en-tête.
 - **À éviter** · Reflex · relecture : une fiche complète (description, relations, journal) dans une Fenêtre large.
 - **À faire** · Reflex · relecture `card-kit` : le corps du Panneau non modal sur `background`, ses Blocs en Cartes sur `surface`.
 - **À éviter** · Reflex · relecture `card-kit` : des Cartes dans le corps d'un Panneau modal, qui est une `surface`.

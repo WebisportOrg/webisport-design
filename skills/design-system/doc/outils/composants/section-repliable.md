@@ -28,8 +28,8 @@ La Section repliable cache un contenu secondaire derrière un titre et un résum
 
 ## Variantes
 
-- **Encadrée** (défaut) : un cadre `surface`, filet de 1 px `line`, rayon `radius-card`, comme une [Carte](carte.md) ; pour une Section posée à même la page ou dans un Fil daté (capture A2).
-- **Simple** : sans cadre ni fond, dans une Carte ou un formulaire, pour ne pas faire une carte dans une carte. Plusieurs Sections simples empilées sont séparées par un filet `line`.
+- **Encadrée** (défaut) : le cadre d'une [Carte](carte.md), `surface`, relief `shadow-soft`, rayon `radius-card`, sans filet (#73) ; pour une Section posée à même la page, ou dans un Fil daté posé à même la page (capture A2). En contraste forcé, elle reçoit un filet de 1 px, comme la Carte.
+- **Simple** : sans cadre, fond ni relief, dans une Carte (Fil daté d'une Carte compris) ou un formulaire, pour ne pas faire une carte dans une carte. Plusieurs Sections simples empilées sont séparées par un filet `line`.
 
 Le **résumé** reste affiché quand la Section est dépliée (arbitrage de Victor, #24 ; il porte souvent l'auteur et la date, qui servent encore une fois le contenu ouvert).
 
@@ -89,12 +89,12 @@ Le contenu déplié n'a pas d'état propre : ses Composants ont les leurs.
 | `focus` | anneau de focus | `surface` | 3:1 | 17,33:1 | oui |
 <!-- jetons:fin -->
 
-Le filet `line` du cadre est décoratif : la cible est l'en-tête, nommée et annoncée, et le chevron en tient lieu de signe à 3:1.
+Le relief du cadre est décoratif : la cible est l'en-tête, nommée et annoncée, et le chevron en tient lieu de signe à 3:1.
 
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : `<details>` et `<summary>` natifs, avec un titre et un résumé d'une ligne.
-- **À faire** · Reflex · relecture : la variante simple dans une Carte, l'encadrée à même la page ou dans un Fil daté.
+- **À faire** · Reflex · relecture : la variante simple dans une Carte, l'encadrée à même la page.
 - **À faire** · Floor · relecture `reduced-motion-ignored` : un chevron qui tourne d'un coup sous le mouvement réduit.
 - **À éviter** · Reflex · relecture `transition-properties` : une animation de la hauteur du contenu à l'ouverture.
 - **À éviter** · Reflex · relecture : une erreur, ou ce qu'il faut faire maintenant, caché dans une Section repliée.
@@ -107,7 +107,8 @@ Le filet `line` du cadre est décoratif : la cible est l'en-tête, nommée et an
 |---|---|---|
 | `surface` | `#fcfdfe` | le fond de la variante encadrée |
 | `background` | `#eef1f4` | le fond de l'en-tête au survol |
-| `line` | `#dde2e7` | le filet du cadre, le filet entre Sections simples |
+| `shadow-soft` | `0 1px 2px 0 rgba(21, 25, 30, 0.05), 0 3px 10px 0 rgba(21, 25, 30, 0.07)` | le relief de la variante encadrée |
+| `line` | `#dde2e7` | le filet entre Sections simples |
 | `text` | `#15191e` | le titre |
 | `text-muted` | `#56616e` | le résumé, le chevron |
 | `radius-card` | 8 px | le rayon de la variante encadrée |
@@ -136,7 +137,7 @@ Le filet `line` du cadre est décoratif : la cible est l'en-tête, nommée et an
 
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
-| Flutter | `WSDisclosure` | l'`ExpansionTile` de Material habillé : `controlAffinity: ListTileControlAffinity.leading`, `shape` et `collapsedShape` au rayon `radius-card` et au filet `line`, `subtitle` pour le résumé, `minTileHeight` à `target-touch`, `expansionAnimationStyle: AnimationStyle.noAnimation` | code partagé des Applications, `webisport/lib/core/widgets/` (`webisport_design` ne livre aucun widget, ADR 0011) |
+| Flutter | `WSDisclosure` | l'`ExpansionTile` de Material habillé : `controlAffinity: ListTileControlAffinity.leading`, `shape` et `collapsedShape` au rayon `radius-card` et sans filet, dans un `DecoratedBox` qui porte `WsTokens.shadowSoft` (variante encadrée), `subtitle` pour le résumé, `minTileHeight` à `target-touch`, `expansionAnimationStyle: AnimationStyle.noAnimation` | code partagé des Applications, `webisport/lib/core/widgets/` (`webisport_design` ne livre aucun widget, ADR 0011) |
 | PHP | `.ws-disclosure` | `<details>` et `<summary>` natifs ; elle remplace `museum-disclosure` et les `<details>` bruts | le plugin, tableau de bord |
 | React | `Disclosure` | `<details>` et `<summary>` natifs, aucune primitive de Base UI (ADR 0013, qui cite la Section repliable parmi ce que le natif tient déjà) | Webigestion (le paquet ne livre aucun Composant React) |
 

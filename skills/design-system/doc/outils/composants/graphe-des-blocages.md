@@ -17,16 +17,16 @@ Le Graphe des blocages montre les Tâches d'un Chantier de Webigestion par vague
 - **Sous 768 px** de large, il n'est pas proposé : la Table reste seule, et le Choix de la vue disparaît.
 - **Une vingtaine de Tâches** est sa limite de lisibilité : au-delà, les flèches se croisent et ne se suivent plus. C'est un conseil d'usage, sans bascule automatique (arbitrage de Victor, #36) : le Graphe reste proposé, et le Support garde la Table par défaut.
 - Les blocages forment un graphe sans cycle : Webigestion refuse un blocage qui en créerait un. Le Graphe ne dessine pas de cycle.
-- Il ne sert ni de planning (pas de dates, pas de durées) ni d'éditeur : on ne crée ni ne retire un blocage en tirant une flèche ; cela se fait dans la Fenêtre de la Tâche.
+- Il ne sert ni de planning (pas de dates, pas de durées) ni d'éditeur : on ne crée ni ne retire un blocage en tirant une flèche ; cela se fait dans la fiche de la Tâche.
 
 ## Anatomie
 
 1. **Consigne** : une phrase au-dessus, en `text-muted`, `font-size-caption` : « Chaque colonne attend la précédente. Survolez une Tâche, ou atteignez-la au clavier, pour voir ce qu'elle attend et ce qu'elle débloque. »
 2. **Colonnes** : une par profondeur, de gauche à droite, chacune sous son en-tête, un [Titre de section](titre-de-section.md) (« Sans blocage », « Vague 2 », « Vague 3 »…) au niveau que fixe le Support. Largeur de 240 px ; `space-48` entre deux colonnes, pour les flèches ; `space-12` entre deux Tâches d'une colonne.
 3. **Tâche** : un bloc sur `surface`, au relief `shadow-soft` des Cartes, sans filet, au rayon `radius-card`, retrait de `space-12`. Il porte, de haut en bas :
-   - son **libellé**, un bouton qui ouvre la [Fenêtre](fenetre.md) de la Tâche, en `colored-text`, DM Sans `font-size-body-dense`, `font-weight-semibold` ;
+   - son **libellé**, un [Lien](lien.md) isolé, donc souligné, qui ouvre la fiche de la Tâche dans un [Panneau](panneau.md) non modal, à la même adresse que depuis la Table (`?tache=<id>`), en `colored-text`, DM Sans `font-size-body-dense`, `font-weight-semibold` ;
    - ses [Étiquettes](etiquette.md) (genre, mode : « Décision », « Par un Agent ») ;
-   - son [Statut](statut.md) (« Faisable », « En cours », « Faite ») ;
+   - son [Statut](statut.md) avec son icône (« Faisable », `play_arrow` ; « Bloquée », `lock` ; « En cours », `schedule` ; « Faite », en succès ; « Écartée », `close`) ;
    - ses **lignes de blocage**, en `text`, `font-size-detail` et `line-height-detail` : « Bloquée par « Le plan du mois » », ou « Bloquée par 2 Tâches » ; « Débloque « Produire les visuels » », ou « Débloque 3 Tâches ». Une ligne absente quand il n'y a rien à dire.
 4. **Flèches** : une par blocage, du bord droit de la Tâche qui bloque au bord gauche de la Tâche bloquée, avec sa pointe ; trait de 1,5 px en `line-strong`, plein si la Tâche qui bloque est À faire ou En cours, tireté si elle est terminée. Elles n'ont aucun relief. Dessinées dans un SVG posé sous les Tâches, décoratif.
 5. **Zone** : les colonnes et les flèches, dans une zone qui défile à l'horizontale quand les colonnes dépassent la largeur.
@@ -52,14 +52,14 @@ Une Tâche Faite ou Écartée (terminée) n'est jamais atténuée par l'opacité
 | Focus sur le libellé d'une Tâche | l'anneau `focus` et le contre-anneau `focus-backing` autour du libellé, et ses flèches mises en avant, comme au survol |
 | Chargement | un [Squelette](squelette.md) de trois colonnes de blocs |
 | Aucune Tâche | l'[État vide](etat-vide.md) de l'onglet, quelle que soit la vue choisie |
-| Tâche ouverte dans sa Fenêtre | le Graphe dessous ne change pas ; à la fermeture, le focus revient au libellé |
+| Tâche ouverte dans le Panneau | le Graphe se resserre à côté du Panneau et défile en largeur ; le libellé de la Tâche montrée porte `aria-current="true"` ; sous 1280 px de fenêtre, la fiche prend la page et le Graphe n'est plus rendu (Fiche [Panneau](panneau.md)) |
 
 ## Comportement
 
 - **Colonnes** : une Tâche se place dans la colonne qui suit la plus avancée des Tâches qui la bloquent, terminées comprises ; une Tâche sans blocage va dans la première. Dans une colonne, les Tâches suivent l'ordre de la Table.
 - **Lignes de blocage** : « Bloquée par » ne compte que les Tâches qui bloquent encore (À faire ou En cours) ; « Débloque » compte les Tâches qu'elle bloque. Le nom de la Tâche quand il n'y en a qu'une, sinon leur nombre (arbitrage de Victor, #36). La description accessible de la Tâche donne la liste complète des noms, les Tâches terminées comprises, marquées comme telles : c'est le texte des flèches tiretées. La Table en dit autant.
 - **Mise en avant** : au survol d'une Tâche et au focus de son libellé, ses flèches entrantes et sortantes passent en `colored-text` et à 2 px, d'un coup, sans transition (`transition-properties` : l'épaisseur ne s'anime jamais). Elle cesse quand le pointeur ou le focus s'en va.
-- **Ouvrir** : un clic, Entrée ou Espace sur le libellé ouvre la Fenêtre de la Tâche ; à sa fermeture, le focus revient au libellé.
+- **Ouvrir** : un clic ou Entrée sur le libellé ouvre la fiche de la Tâche dans le Panneau, et le focus va à son titre ; un autre libellé remplace la fiche sans fermer le Panneau. À sa fermeture, le focus revient au libellé de la Tâche montrée, ramené dans la vue.
 - **Défilement** : quand les colonnes dépassent la largeur, la zone défile à l'horizontale, à la molette, au doigt ou à la barre de défilement ; au clavier, une Tâche qui reçoit le focus est ramenée dans la vue, si bien que Tab suffit à tout parcourir. Le contenu en deux dimensions autorise ce défilement (exception du critère 1.4.10 de WCAG) ; la Table, elle, n'en a pas.
 - **Mise à jour** : une Tâche qui change (tranchée par un Équipier, prise par un Agent) se replace sans animation ; le focus reste sur la même Tâche, ramenée dans la vue.
 
@@ -75,7 +75,7 @@ Une Tâche Faite ou Écartée (terminée) n'est jamais atténuée par l'opacité
 
 - **Flèches** : décoratives ; le SVG porte `aria-hidden="true"`. Aucune information n'est portée par les seules flèches : chaque Tâche la dit en texte.
 - **Structure** : chaque colonne est une section sous son titre, ses Tâches une liste (`<ul>`) ; le lecteur d'écran lit les vagues dans l'ordre.
-- **Tâche** : son libellé est un `<button>` natif ; sa description accessible (`aria-describedby`) donne la liste complète : « Bloquée par : Le plan du mois ; Les messages du mois (Faite). Débloque : Relire et valider les Publications de janvier. »
+- **Tâche** : son libellé est un `<a href>` natif (`button-or-link`) ; sa description accessible (`aria-describedby`) donne la liste complète : « Bloquée par : Le plan du mois ; Les messages du mois (Faite). Débloque : Relire et valider les Publications de janvier. »
 - **Zone qui défile** : `role="region"`, nommée « Graphe des blocages » ; elle n'est pas un arrêt de tabulation, puisque chaque Tâche qui reçoit le focus est ramenée dans la vue.
 - **Ordre du focus** : une seule étape de Tab par Tâche, sur son libellé, colonne après colonne, de haut en bas ; le Graphe n'ajoute aucune navigation propre aux flèches du clavier.
 - **Équivalent** : la Table, proposée par le Choix de la vue, porte toute l'information du Graphe.
@@ -83,7 +83,7 @@ Une Tâche Faite ou Écartée (terminée) n'est jamais atténuée par l'opacité
 | Touche | Effet |
 |---|---|
 | Tab, Maj + Tab | passent d'une Tâche à l'autre, colonne après colonne |
-| Entrée, Espace | sur le libellé, ouvrent la Fenêtre de la Tâche |
+| Entrée | sur le libellé, ouvre la fiche de la Tâche dans le Panneau |
 
 <!-- jetons:debut graphe-des-blocages-contrastes -->
 | Jeton | État | Sur | Seuil | Ratio | Tient |
@@ -144,4 +144,4 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 
 | Plateforme | Nom | Où vit le code | Élément |
 |---|---|---|---|
-| React | `<BlockingGraph tasks={taches} onOpenTask={(id) => …} headingLevel={3} />` | Webigestion ; le paquet ne livre aucun Composant React (ADR 0011) | des `<section>`, `<ul>` et `<button>` natifs ; les colonnes calculées dans Webigestion ; les flèches dans un `<svg aria-hidden="true">` écrit à la main, sans bibliothèque de graphe ; aucune primitive de Base UI (ADR 0013) |
+| React | `<BlockingGraph tasks={taches} currentTaskId={id} taskHref={(id) => …} headingLevel={3} />` | Webigestion ; le paquet ne livre aucun Composant React (ADR 0011) | des `<section>` et `<ul>` natifs, les Liens du routeur ; les colonnes calculées dans Webigestion ; les flèches dans un `<svg aria-hidden="true">` écrit à la main, sans bibliothèque de graphe ; aucune primitive de Base UI (ADR 0013) |
