@@ -416,18 +416,22 @@ ${reds}
 
 /**
  * Un anneau : la part `value` (sur 1) de chaque série, l'une après l'autre, sur un rail à la Teinte du
- * Thème.
+ * Thème ; deux parts qui se touchent sont séparées par `space-2` de `surface` (Fiche Graphiques).
  */
 function ring(parts: { color: string; value: number }[], size = 96): string {
   const r = 40
   const turn = 2 * Math.PI * r
   let start = 0
+  const separators: string[] = []
   const arcs = parts.map(({ color, value }) => {
     const arc = `<circle cx="50" cy="50" r="${r}" fill="none" stroke="${color}" stroke-width="14" stroke-dasharray="${(value * turn).toFixed(2)} ${turn.toFixed(2)}" stroke-dashoffset="${(-start * turn).toFixed(2)}" transform="rotate(-90 50 50)"/>`
+    separators.push(
+      `<path d="M${50 + r - 8} 50h16" stroke="var(--ws-surface)" style="stroke-width:calc(var(--ws-space-2) * ${100 / size})" transform="rotate(${(start * 360 - 90).toFixed(2)} 50 50)"/>`,
+    )
     start += value
     return arc
   })
-  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true" style="flex:none"><circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--ws-theme-tint)" stroke-width="14"/>${arcs.join('')}</svg>`
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true" style="flex:none"><circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--ws-theme-tint)" stroke-width="14"/>${arcs.join('')}${separators.join('')}</svg>`
 }
 
 /** Les Fondations de « Club-house » réunies sous un Thème : rôles, texte, sujets, séries, relief, trait. */
@@ -453,7 +457,7 @@ function themePanel(t: ResolvedThemeEntry, c: Context): string {
   ]
   const cell = (tint: string, ink: string, solid: string, ic: keyof typeof ICONS, text: string) =>
     `<span style="display:flex;align-items:center;gap:6px;background:${tint};color:${ink};border-bottom:4px solid ${solid};padding:8px;font-size:var(--ws-font-size-detail);line-height:var(--ws-line-height-detail);font-weight:600">${icon(ic, 16)}${text}</span>`
-  const others = c.css('color.neutral.400')
+  const others = c.css('field-border')
   const series = [
     { name: 'Seniors', color: r.chrome, value: 0.45 },
     { name: 'Jeunes', color: r.themeSeries2, value: 0.27 },
@@ -482,8 +486,8 @@ function themePanel(t: ResolvedThemeEntry, c: Context): string {
 <div class="carte entiere">${title('Les séries du Club')}
 <div style="display:flex;gap:24px;align-items:center">
 ${ring(series)}
-<div style="flex:1;min-width:0"><span style="display:flex;height:16px">${series.map((s) => `<span style="width:${s.value * 100}%;background:${s.color}"></span>`).join('')}</span>
-<div style="display:grid;grid-template-columns:repeat(4,auto);gap:8px;margin-top:8px;font-size:var(--ws-font-size-detail);line-height:var(--ws-line-height-detail)">${series.map((s) => `<span><span style="display:inline-block;width:10px;height:10px;background:${s.color}"></span> ${s.name}<br><span class="fj" style="font-size:var(--ws-font-size-body)">${s.value * 100} %</span></span>`).join('')}</div></div>
+<div style="flex:1;min-width:0"><span style="display:flex;gap:var(--ws-space-2);height:16px">${series.map((s) => `<span style="flex:${s.value * 100};background:${s.color}"></span>`).join('')}</span>
+<div style="display:grid;grid-template-columns:repeat(4,auto);gap:8px;margin-top:8px;font-size:var(--ws-font-size-detail);line-height:var(--ws-line-height-detail)">${series.map((s) => `<span><span style="display:inline-block;width:var(--ws-space-12);height:var(--ws-space-12);border-radius:var(--ws-radius-control);background:${s.color}"></span> ${s.name}<br><span class="fj" style="font-size:var(--ws-font-size-body)">${s.value * 100} %</span></span>`).join('')}</div></div>
 <svg width="150" height="80" viewBox="0 0 150 80" aria-hidden="true" style="flex:none"><path d="M2 78h146" stroke="var(--ws-line)" stroke-width="1"/><path d="M4 66 32 52l28 6 28-28 28 6 30-26" fill="none" stroke="${r.chrome}" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 72l28-6 28-4 28-10 28-2 30-14" fill="none" stroke="${r.themeSeries2}" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
 <p class="avert">Sur la Carte : 1ʳᵉ série ${ratio(r.chrome, surface)}, 2ᵉ ${ratio(r.themeSeries2, surface)}, 3ᵉ ${ratio(r.themeSeries3, surface)} (barre ou anneau seulement, jamais en courbe).</p></div>
 </div>`
@@ -516,7 +520,7 @@ function reliefBoard(c: Context): string {
 <p class="note">Sous les chiffres d'un match, ou le seul chiffre mis en avant d'un écran ; dans l'app, sous le score seulement. Elle ne se cumule pas avec le relief doux : <span class="hex">${c.css('shadow-hard')}</span>.</p>
 <div style="${line};align-items:center">
 <span class="numbox ombre on" style="width:52px;height:60px;font-size:var(--ws-font-size-title-1)">3</span><span class="fj">–</span><span class="numbox ombre" style="width:52px;height:60px;font-size:var(--ws-font-size-title-1)">1</span>
-<span class="numbox" style="width:52px;height:60px"><span style="font-size:22px">12</span><span style="font-size:11px">SAM</span></span><span>Un jour, une date : en aplat, sans ombre.</span>
+<span class="numbox" style="width:52px;height:60px"><span style="font-size:var(--ws-font-size-title-2);line-height:var(--ws-line-height-title-2)">12</span><span style="font-size:var(--ws-font-size-label);line-height:var(--ws-line-height-label)">SAM</span></span><span>Un jour, une date : en aplat, sans ombre.</span>
 </div>`,
   )
 }
@@ -608,12 +612,12 @@ ${matches
     (
       [day, sem, hour, adv],
       i,
-    ) => `<div style="display:flex;gap:12px;align-items:center;background:var(--ws-surface);border-radius:var(--ws-radius-card);box-shadow:var(--ws-shadow-soft);padding:12px;margin-bottom:12px">
-<span class="numbox ${i === 0 ? 'on' : 'date'}" style="width:52px;height:60px"><span style="font-size:22px">${day}</span><span style="font-size:11px">${sem}</span></span>
-<div><div class="fj" style="font-size:var(--ws-font-size-title-3)">${adv}</div><div style="font-size:13px;color:var(--ws-text-muted)">${hour} · Stade municipal</div><a href="#" style="color:var(--ws-colored-text);font-weight:600;font-size:13px;text-underline-offset:3px">Voir la convocation</a></div></div>`,
+    ) => `<div style="display:flex;gap:12px;align-items:center;background:var(--ws-surface);border-radius:var(--ws-radius-card);box-shadow:var(--ws-shadow-soft);padding:var(--ws-space-16);margin-bottom:var(--ws-space-16)">
+<span class="numbox ${i === 0 ? 'on' : 'date'}" style="width:52px;height:60px"><span style="font-size:var(--ws-font-size-title-2);line-height:var(--ws-line-height-title-2)">${day}</span><span style="font-size:var(--ws-font-size-label);line-height:var(--ws-line-height-label)">${sem}</span></span>
+<div><div class="fj" style="font-size:var(--ws-font-size-title-3)">${adv}</div><div style="font-size:var(--ws-font-size-detail);color:var(--ws-text-muted)">${hour} · Stade municipal</div><a href="#" style="color:var(--ws-colored-text);font-weight:600;font-size:var(--ws-font-size-detail);text-underline-offset:3px">Voir la convocation</a></div></div>`,
   )
   .join('')}
-<div style="margin-top:12px"><div style="display:inline-block;background:var(--ws-chrome);color:var(--ws-on-chrome);border-radius:8px 8px 0 0;padding:4px 16px" class="fj">J7</div><div style="border-top:4px solid var(--ws-chrome);background:var(--ws-surface);padding:10px;display:flex;justify-content:center;gap:12px;align-items:center"><span class="numbox ombre on" style="width:44px;height:50px;font-size:28px">3</span><span class="fj">–</span><span class="numbox ombre" style="width:44px;height:50px;font-size:28px">1</span></div></div>
+<div style="margin-top:12px"><div style="display:inline-block;background:var(--ws-chrome);color:var(--ws-on-chrome);border-radius:8px 8px 0 0;padding:4px 16px" class="fj">J7</div><div style="border-top:4px solid var(--ws-chrome);background:var(--ws-surface);padding:10px;display:flex;justify-content:center;gap:12px;align-items:center"><span class="numbox ombre on" style="width:52px;height:60px;font-size:var(--ws-font-size-title-1)">3</span><span class="fj">–</span><span class="numbox ombre" style="width:52px;height:60px;font-size:var(--ws-font-size-title-1)">1</span></div></div>
 </div>
 <nav style="display:flex;background:var(--ws-chrome);color:var(--ws-on-chrome);height:56px">${[
     'Accueil',
