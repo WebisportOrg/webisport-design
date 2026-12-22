@@ -751,7 +751,7 @@
     "$description": "DM Sans 13 px, le minimum du corps dans le tableau de bord (ADR 0005).",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Information secondaire sous la principale, dans une cellule de Table.",
+        "usage": "Information secondaire sous la principale : cellule de Table, détail d’une Carte de chiffres, ligne de blocage ; élément du Calendrier mensuel.",
         "avoid": "Un texte plus petit.",
         "unit": "rem"
       }

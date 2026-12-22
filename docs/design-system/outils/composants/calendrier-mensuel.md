@@ -4,7 +4,7 @@ statut: Spécifiée
 identifiant: [Calendar]
 plateformes: [php, react]
 theme: [chrome, dérivé]
-resume: La grille d'un mois, du lundi au dimanche, dont chaque jour porte des éléments cliquables, et qui passe en agenda par semaine quand la place manque.
+resume: La grille d'un mois, du lundi au dimanche, dont chaque jour porte des éléments cliquables à la couleur de leur sujet, et qui passe en agenda par semaine quand la place manque.
 ---
 
 # Calendrier mensuel
@@ -25,11 +25,11 @@ Le Calendrier mensuel montre des éléments datés dans le mois qui les contient
 3. **Grille** : cinq ou six semaines de sept jours, sur `surface`, séparées par des filets `line` de 1 px. Les jours des mois voisins complètent la première et la dernière semaine : leur numéro est en `text-muted`, leur fond en `background`, et ils ne portent aucun élément.
 4. **Jour** : une cellule de hauteur minimale de 112 px, retrait de `space-4`. En haut à gauche, son numéro en Fjalla One à chiffres tabulaires (`tnum`), `font-size-label`, en `text` : les numéros s'alignent d'une semaine à l'autre. Le jour n'est pas une cible : seuls ses éléments le sont.
 5. **Jour courant** : son numéro dans un disque de 24 px en aplat de `chrome`, en `on-chrome` (le chrome du Thème, seul emploi du Thème en aplat dans le Composant). Sa cellule ne change pas de fond.
-6. **Élément** : une pastille propre au Calendrier, ni [Bouton](bouton.md) ni [Lien](lien.md) (leurs hauteurs et leurs libellés ne tiennent pas dans un jour) : un `<button>` natif sur toute la largeur du jour, d'au moins `target-pointer` (24 px) de haut, le minimum d'une cible au pointeur, au rayon `radius-control`, retrait horizontal de `space-4`. Une ou deux icônes de 16 px (Material Symbols Rounded, au contour) puis le titre court en `font-size-label`, `text`, sur une seule ligne, coupé d'une ellipse au besoin ; le titre entier reste dans son nom accessible. Ouvrir l'élément est l'action du Support (une Fenêtre, ou sa page par le routeur) : la pastille n'est jamais un lien dans le texte. Écart de `space-2` entre deux éléments d'un jour.
+6. **Élément** : une pastille propre au Calendrier, ni [Bouton](bouton.md) ni [Lien](lien.md) (leurs hauteurs et leurs libellés ne tiennent pas dans un jour) : un `<button>` natif sur toute la largeur du jour, d'au moins `target-pointer` (24 px) de haut, le minimum d'une cible au pointeur, au rayon `radius-control`, retrait horizontal de `space-4`. Une ou deux icônes de 16 px (Material Symbols Rounded, au contour) puis le titre court en DM Sans, `font-size-detail` et `line-height-detail`, à l'encre de son état, sur une seule ligne, coupé d'une ellipse au besoin ; le titre entier reste dans son nom accessible. Ouvrir l'élément est l'action du Support (une Fenêtre, ou sa page par le routeur) : la pastille n'est jamais un lien dans le texte. Écart de `space-2` entre deux éléments d'un jour.
 7. **Débord** : au-delà de trois éléments, les deux premiers restent, puis un [Bouton](bouton.md) discret compact « + 3 autres », en `colored-text`, qui ouvre la liste du jour dans une [Fenêtre](fenetre.md) titrée par la date (« Mardi 15 décembre »).
 8. **Région d'annonce** : une région `role="status"`, masquée à l'œil, qui dit le mois affiché après un changement.
 
-Le Calendrier se pose dans une [Carte](carte.md), sur toute sa largeur.
+Le Calendrier se pose dans une [Carte](carte.md), sur toute sa largeur : relief `shadow-soft`, sans filet de contour. Les filets de la grille, eux, restent : ils séparent les jours.
 
 ### Agenda par semaine
 
@@ -45,22 +45,26 @@ Sous 768 px de conteneur, le même mois se lit en agenda (arbitrage de l'issue #
 
 Une seule variante, qui prend la forme de grille ou d'agenda selon la largeur de son conteneur ; le Support ne la choisit pas.
 
-L'**état d'un élément** est fixé par le Support, élément par élément, parmi trois dessins :
+L'**état d'un élément** est fixé par le Support, élément par élément. Il prend la couleur de son sujet, la même que sur un Statut (ADR 0015) :
 
-| Dessin | Pour | Ce qui change |
+| Dessin | Pour | Fond, titre et icône d'état |
 |---|---|---|
-| Plein (défaut) | un élément prévu (une Publication planifiée, un entraînement) | fond `surface`, filet de 1 px `line-strong` |
-| Tireté | un élément qui n'est encore qu'une intention (une Idée de Webigestion) | filet de 1 px tireté `field-border`, fond `surface` ; le titre reste en `text` |
-| Teinté | un élément fait (une Publication publiée, un match joué) | fond `success-tint`, sans filet, et l'icône `check` en tête |
+| À venir (`upcoming`) | un élément prévu ou programmé (une Publication planifiée, un entraînement à venir) | `upcoming-tint`, `upcoming`, `calendar_today` |
+| Fait (`success`) | un élément fait (une Publication publiée, un entraînement tenu) | `success-tint`, `success`, `check` |
+| À traiter (`warning`) | un élément qui attend une action (une Publication à relire) | `warning-tint`, `warning`, `warning` |
+| En retard ou refusé (`error`) | un élément manqué ou annulé (une Publication échouée) | `error-tint`, `error`, `error` |
+| Tireté (`draft`) | un élément qui n'est encore qu'une intention (une Idée de Webigestion) | `surface`, `text`, `edit`, et un filet de 1 px tireté en `field-border` |
 
-Le dessin n'est jamais seul à dire l'état : le nom accessible de l'élément le dit aussi (« Idée : Annonce du stage de Pâques »), et l'élément teinté porte son icône.
+Un élément coloré n'a pas de filet au repos. Tous portent l'icône de leur état en tête. La couleur ne dit jamais le genre de l'élément (entraînement, match, stage), qui se dit par une seconde icône ou par le titre (`one-color-one-subject`).
+
+Le dessin n'est jamais seul à dire l'état : le nom accessible de l'élément le dit aussi (« Idée : Annonce du stage de Pâques »).
 
 ## États
 
 | État | Ce qui change |
 |---|---|
 | Repos | les éléments dans leur dessin ; les flèches discrètes, en `colored-text` |
-| Survol d'un élément | le filet de l'élément passe en `colored-text` ; le pointeur devient une main |
+| Survol d'un élément | un filet de 1 px à l'encre de l'état paraît (en `text` pour une Idée) ; le pointeur devient une main |
 | Focus d'un jour | l'anneau `focus` autour de la cellule du jour (voir Comportement) |
 | Focus d'un élément ou d'une flèche | l'anneau `focus` de l'élément ou du Bouton |
 | Appui sur un élément | l'action du Support : ouvrir l'élément, dans une [Fenêtre](fenetre.md) ou sa page |
@@ -109,8 +113,11 @@ Le dessin n'est jamais seul à dire l'état : le nom accessible de l'élément l
 <!-- jetons:debut calendrier-mensuel-contrastes -->
 | Jeton | État | Sur | Seuil | Ratio | Tient |
 |---|---|---|---|---|---|
-| `text` | jour, élément plein ou tireté | `surface` | 4,5:1 | 17,33:1 | oui |
-| `text` | élément teinté | `success-tint` | 4,5:1 | 14,03:1 | oui |
+| `text` | jour, élément tireté | `surface` | 4,5:1 | 17,33:1 | oui |
+| `upcoming` | élément à venir, titre, icône et filet du survol | `upcoming-tint` | 4,5:1 | 6,12:1 | oui |
+| `success` | élément fait, titre, icône et filet du survol | `success-tint` | 4,5:1 | 6,14:1 | oui |
+| `warning` | élément à traiter, titre, icône et filet du survol | `warning-tint` | 4,5:1 | 6,50:1 | oui |
+| `error` | élément en retard ou refusé, titre, icône et filet du survol | `error-tint` | 4,5:1 | 6,23:1 | oui |
 | `text-muted` | en-tête des jours, jours voisins | `surface` | 4,5:1 | 6,19:1 | oui |
 | `text-muted` | jours voisins | `background` | 4,5:1 | 5,56:1 | oui |
 | `on-chrome` | jour courant | `chrome` | 4,5:1 | 8,13:1 | oui |
@@ -119,14 +126,16 @@ Le dessin n'est jamais seul à dire l'état : le nom accessible de l'élément l
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
 <!-- jetons:fin -->
 
-Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `on-chrome` sur `chrome` et `colored-text` sur `surface` sont des paires déclarées de la source, vérifiées sur chaque Thème de référence (`contrast-pairs`). Les filets `line` et `line-strong` de la grille et de l'élément plein sont décoratifs : un jour se lit par son numéro, un élément par son titre. Le filet tireté porte une information (l'état Idée), et tient 3:1 ; il n'est pas seul à la porter. Le passage au lecteur d'écran (VoiceOver ou TalkBack, NVDA) est exigé pour que la Fiche passe Prête.
+Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `on-chrome` sur `chrome` et `colored-text` sur `surface` sont des paires déclarées de la source, vérifiées sur chaque Thème de référence (`contrast-pairs`). Les filets `line` et `line-strong` de la grille sont décoratifs : un jour se lit par son numéro, un élément par son titre. Le filet tireté porte une information (l'état Idée), et tient 3:1 ; il n'est pas seul à la porter. Le passage au lecteur d'écran (VoiceOver ou TalkBack, NVDA) est exigé pour que la Fiche passe Prête.
 
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : passer le mois en agenda par semaine sous 768 px de conteneur, sans défilement horizontal.
 - **À éviter** · Floor · relecture `text-scaling-blocked` : une grille de mois qui défile à l'horizontale sur téléphone ou à 200 % du texte.
 - **À faire** · Floor · relecture `meaning-by-color-alone` : dire l'état d'un élément par son nom accessible et par un dessin (tireté, icône), pas par sa seule teinte.
-- **À éviter** · Floor · relecture `colored-text-role` : marquer le jour courant, une flèche ou un élément survolé à l'accent du Thème.
+- **À faire** · Floor · relecture `one-color-one-subject` : un élément programmé en cyan, le même que le Statut « Programmée » de la Table d'à côté.
+- **À éviter** · Floor · relecture `one-color-one-subject` : une couleur par genre d'élément (les entraînements en vert, les matchs en violet).
+- **À éviter** · Floor · relecture `colored-text-role` : marquer le jour courant ou une flèche à l'accent du Thème.
 - **À faire** · Floor · lint `icon-button-without-name` : nommer les flèches par ce qu'elles font (« Afficher le mois précédent »), pas par leur icône.
 - **À éviter** · Reflex · relecture : faire d'un jour une cible qui crée un élément ; la création est un Bouton de l'en-tête.
 - **À faire** · Floor · relecture `reduced-motion-ignored` : changer de mois sans glissement ni fondu.
@@ -136,15 +145,23 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 <!-- jetons:debut calendrier-mensuel-jetons -->
 | Jeton | Valeur | Emploi |
 |---|---|---|
-| `surface` | `#fcfdfe` | le fond des jours du mois et des éléments pleins ou tiretés |
+| `surface` | `#fcfdfe` | le fond des jours du mois et d'un élément Idée |
 | `background` | `#eef1f4` | le fond des jours des mois voisins |
 | `line` | `#dde2e7` | les filets entre les jours |
-| `line-strong` | `#b9c2cc` | le filet sous l'en-tête des jours, sous un sous-titre de semaine ; le filet d'un élément plein |
+| `line-strong` | `#b9c2cc` | le filet sous l'en-tête des jours, sous un sous-titre de semaine |
 | `field-border` | `#7a8796` | le filet tireté d'un élément Idée |
-| `success-tint` | `#c1f0d5` | le fond d'un élément teinté |
-| `text` | `#15191e` | le numéro d'un jour, le titre d'un élément |
+| `shadow-soft` | `0 1px 2px 0 rgba(21, 25, 30, 0.05), 0 3px 10px 0 rgba(21, 25, 30, 0.07)` | le relief de la Carte |
+| `upcoming` | `#0a5872` | un élément à venir |
+| `upcoming-tint` | `#bfe9f9` | son fond |
+| `success` | `#0f5f3a` | un élément fait |
+| `success-tint` | `#c1f0d5` | son fond |
+| `warning` | `#7a4300` | un élément à traiter |
+| `warning-tint` | `#ffe4c0` | son fond |
+| `error` | `#96184f` | un élément en retard ou refusé |
+| `error-tint` | `#ffd4e9` | son fond |
+| `text` | `#15191e` | le numéro d'un jour, le titre d'une Idée |
 | `text-muted` | `#56616e` | l'en-tête des jours, les jours voisins, les sous-titres de l'agenda |
-| `colored-text` | `#004aad` | les flèches, le débord, le filet d'un élément survolé |
+| `colored-text` | `#004aad` | les flèches, le débord |
 | `chrome` | `#004aad` | le disque du jour courant |
 | `on-chrome` | `#ffffff` | le numéro du jour courant |
 | `font-display` | `"Fjalla One", sans-serif` | le titre du mois, le numéro d'un jour |
@@ -153,8 +170,10 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | `line-height-title-2` | 28 px | le titre du mois |
 | `font-size-title-3` | 19 px | le numéro d'un jour en agenda |
 | `line-height-title-3` | 24 px | le numéro d'un jour en agenda |
-| `font-size-label` | 13 px | l'en-tête des jours, le numéro d'un jour, le titre d'un élément |
-| `line-height-label` | 16 px | l'en-tête des jours, le titre d'un élément |
+| `font-size-label` | 13 px | l'en-tête des jours, le numéro d'un jour |
+| `line-height-label` | 16 px | l'en-tête des jours |
+| `font-size-detail` | 13 px | le titre d'un élément |
+| `line-height-detail` | 18 px | le titre d'un élément |
 | `font-size-caption` | 12 px | l'abréviation du jour en agenda |
 | `line-height-caption` | 16 px | l'abréviation du jour en agenda |
 | `font-size-body-dense` | 14 px | « Rien cette semaine. » |
@@ -176,5 +195,5 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 
 | Plateforme | Nom | Où vit le code | Élément |
 |---|---|---|---|
-| PHP | `.ws-calendar`, avec `__day`, `__item`, `__item--dashed`, `__item--tinted`, `__more` | le plugin : le rendu dans `include/dashboard/components/` (remplace `Webisport_Calendar_View`), le comportement dans `assets/dist/js/dashboard/components/calendar.js`, la feuille du tableau de bord pour les styles et la requête de conteneur | `<div role="grid">` écrit à la main, le clavier décrit ci-dessus compris (ADR 0013) ; les éléments en `<button>` ou `<a>` natifs ; la Fenêtre du débord en `<dialog>` |
+| PHP | `.ws-calendar`, avec `__day`, `__item`, `__item--upcoming`, `__item--success`, `__item--warning`, `__item--error`, `__item--draft`, `__more` | le plugin : le rendu dans `include/dashboard/components/` (remplace `Webisport_Calendar_View`), le comportement dans `assets/dist/js/dashboard/components/calendar.js`, la feuille du tableau de bord pour les styles et la requête de conteneur | `<div role="grid">` écrit à la main, le clavier décrit ci-dessus compris (ADR 0013) ; les éléments en `<button>` ou `<a>` natifs ; la Fenêtre du débord en `<dialog>` |
 | React | `<Calendar month="2026-12" items={items} onMonthChange={…} renderItem={…} />` | Webigestion ; le paquet ne livre aucun Composant React (ADR 0011) | `<div role="grid">` écrit dans Webigestion, Base UI n'ayant pas de grille de mois à contenu ; les éléments en `<button>` ou liens du routeur ; la Fenêtre en `<dialog>` natif ; la requête de conteneur en CSS (`container-type: inline-size`) |

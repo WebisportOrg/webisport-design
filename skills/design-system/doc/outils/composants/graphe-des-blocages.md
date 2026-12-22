@@ -23,12 +23,12 @@ Le Graphe des blocages montre les Tâches d'un Chantier de Webigestion par vague
 
 1. **Consigne** : une phrase au-dessus, en `text-muted`, `font-size-caption` : « Chaque colonne attend la précédente. Survolez une Tâche, ou atteignez-la au clavier, pour voir ce qu'elle attend et ce qu'elle débloque. »
 2. **Colonnes** : une par profondeur, de gauche à droite, chacune sous son en-tête, un [Titre de section](titre-de-section.md) (« Sans blocage », « Vague 2 », « Vague 3 »…) au niveau que fixe le Support. Largeur de 240 px ; `space-48` entre deux colonnes, pour les flèches ; `space-12` entre deux Tâches d'une colonne.
-3. **Tâche** : un bloc sur `surface`, au filet de 1 px `line`, au rayon `radius-card`, retrait de `space-12`. Il porte, de haut en bas :
+3. **Tâche** : un bloc sur `surface`, au relief `shadow-soft` des Cartes, sans filet, au rayon `radius-card`, retrait de `space-12`. Il porte, de haut en bas :
    - son **libellé**, un bouton qui ouvre la [Fenêtre](fenetre.md) de la Tâche, en `colored-text`, DM Sans `font-size-body-dense`, `font-weight-semibold` ;
    - ses [Étiquettes](etiquette.md) (genre, mode : « Décision », « Par un Agent ») ;
    - son [Statut](statut.md) (« Faisable », « En cours », « Faite ») ;
-   - ses **lignes de blocage**, en `text`, `font-size-table` : « Bloquée par « Le plan du mois » », ou « Bloquée par 2 Tâches » ; « Débloque « Produire les visuels » », ou « Débloque 3 Tâches ». Une ligne absente quand il n'y a rien à dire.
-4. **Flèches** : une par blocage, du bord droit de la Tâche qui bloque au bord gauche de la Tâche bloquée, avec sa pointe ; trait de 1,5 px en `line-strong`, plein si la Tâche qui bloque est À faire ou En cours, tireté si elle est terminée. Dessinées dans un SVG posé sous les Tâches, décoratif.
+   - ses **lignes de blocage**, en `text`, `font-size-detail` et `line-height-detail` : « Bloquée par « Le plan du mois » », ou « Bloquée par 2 Tâches » ; « Débloque « Produire les visuels » », ou « Débloque 3 Tâches ». Une ligne absente quand il n'y a rien à dire.
+4. **Flèches** : une par blocage, du bord droit de la Tâche qui bloque au bord gauche de la Tâche bloquée, avec sa pointe ; trait de 1,5 px en `line-strong`, plein si la Tâche qui bloque est À faire ou En cours, tireté si elle est terminée. Elles n'ont aucun relief. Dessinées dans un SVG posé sous les Tâches, décoratif.
 5. **Zone** : les colonnes et les flèches, dans une zone qui défile à l'horizontale quand les colonnes dépassent la largeur.
 
 ## Variantes
@@ -37,18 +37,18 @@ Une seule. Les Tâches portent trois marquages, que le Support donne :
 
 | Marquage | Rendu |
 |---|---|
-| À faire ou En cours (défaut) | fond `surface`, filet de 1 px `line` |
-| Faisable | filet de 2 px `colored-text`, et son Statut « Faisable » |
-| Faite ou Écartée | fond `background`, filet de 1 px `line`, et son Statut « Faite » ou « Écartée » ; le texte garde ses couleurs et son contraste |
+| À faire ou En cours (défaut) | fond `surface`, relief `shadow-soft`, sans filet |
+| Faisable | le même, avec un filet de 2 px `colored-text`, et son Statut « Faisable » |
+| Faite ou Écartée | fond `background`, filet de 1 px `line`, sans relief, et son Statut « Faite » ou « Écartée » ; le texte garde ses couleurs et son contraste |
 
-Une Tâche Faite ou Écartée (terminée) n'est jamais atténuée par l'opacité, qui ferait passer son texte sous le contraste exigé : le fond `background` et son Statut la disent. Faisable ne se dit jamais par la seule couleur : le filet double et le Statut la disent ensemble.
+Une Tâche Faite ou Écartée (terminée) n'est jamais atténuée par l'opacité, qui ferait passer son texte sous le contraste exigé : le fond `background`, l'absence de relief et son Statut la disent. Le Statut porte toujours son icône. Faisable ne se dit jamais par la seule couleur : le filet double et le Statut la disent ensemble.
 
 ## États
 
 | État | Rendu |
 |---|---|
 | Repos | les Tâches et leurs flèches en `line-strong` |
-| Survol d'une Tâche | ses flèches entrantes et sortantes passent en `colored-text`, à 2 px ; les autres ne changent pas |
+| Survol d'une Tâche | la Tâche ne se soulève pas ; ses flèches entrantes et sortantes passent en `colored-text`, à 2 px ; les autres ne changent pas |
 | Focus sur le libellé d'une Tâche | l'anneau `focus` et le contre-anneau `focus-backing` autour du libellé, et ses flèches mises en avant, comme au survol |
 | Chargement | un [Squelette](squelette.md) de trois colonnes de blocs |
 | Aucune Tâche | l'[État vide](etat-vide.md) de l'onglet, quelle que soit la vue choisie |
@@ -107,6 +107,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 - **À éviter** · Floor · relecture `decorative-not-hidden` : des flèches lues par le lecteur d'écran.
 - **À faire** · Reflex · relecture : dire en texte, dans chaque Tâche, ce qu'elle attend et ce qu'elle débloque.
 - **À éviter** · Reflex · relecture : atténuer une Tâche Faite ou Écartée par l'opacité.
+- **À éviter** · Reflex · relecture `soft-relief-misused` : un relief plus fort sous une Tâche Faisable ou survolée.
 - **À éviter** · Reflex · relecture `transition-properties` : animer l'épaisseur des flèches mises en avant.
 - **À éviter** · Reflex · relecture : proposer le Graphe sous 768 px de large.
 
@@ -117,7 +118,8 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 |---|---|---|
 | `surface` | `#fcfdfe` | le fond d'une Tâche |
 | `background` | `#eef1f4` | le fond de l'écran ; le fond d'une Tâche Faite ou Écartée |
-| `line` | `#dde2e7` | le filet d'une Tâche |
+| `shadow-soft` | `0 1px 2px 0 rgba(21, 25, 30, 0.05), 0 3px 10px 0 rgba(21, 25, 30, 0.07)` | le relief d'une Tâche |
+| `line` | `#dde2e7` | le filet d'une Tâche Faite ou Écartée |
 | `line-strong` | `#b9c2cc` | les flèches au repos |
 | `colored-text` | `#004aad` | le libellé d'une Tâche ; le filet d'une Tâche Faisable ; les flèches mises en avant |
 | `text` | `#15191e` | les lignes de blocage |
@@ -126,8 +128,8 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | `font-size-body-dense` | 14 px | le libellé d'une Tâche |
 | `line-height-body-dense` | 20 px | le libellé d'une Tâche |
 | `font-weight-semibold` | 600 | le libellé d'une Tâche |
-| `font-size-table` | 14 px | les lignes de blocage |
-| `line-height-table` | 20 px | les lignes de blocage |
+| `font-size-detail` | 13 px | les lignes de blocage |
+| `line-height-detail` | 18 px | les lignes de blocage |
 | `font-size-caption` | 12 px | la consigne |
 | `line-height-caption` | 16 px | la consigne |
 | `radius-card` | 8 px | le coin d'une Tâche |
