@@ -50,11 +50,12 @@ describe('pnpm design:tokens : les variables --ws-* de chaque Gamme', () => {
     expect(rootCss).toContain('--ws-shadow-hard: 2px 3px 0 0 #aeb8c3;')
   })
 
-  it('outils.css : le voile, seul rôle translucide, en rgba()', async () => {
+  it('outils.css : les deux voiles, seuls rôles translucides, en rgba()', async () => {
     const root = trial()
     expect((await designTokens(root)).fautes).toEqual([])
     const rootCss = block(read(root, 'packages/design/outils.css'), ':root')
     expect(rootCss).toContain('--ws-scrim: rgba(21, 25, 30, 0.55);')
+    expect(rootCss).toContain('--ws-chrome-veil: rgba(255, 255, 255, 0.08);')
   })
 
   it('aucun primitif, aucun jeton du Décor ne sort sur le web', async () => {
@@ -226,6 +227,16 @@ describe('pnpm design:tokens : les contrôles refusent d’écrire', () => {
         j.color.online.$value.hex = '#8d49c8'
       },
       /warning-solid sur surface \(outils, webisport\) : 2\.\d\d:1 sous 3:1[\s\S]*online sur online-tint \(outils, webisport\) : \d\.\d\d:1 sous 4\.5:1/,
+    )
+  })
+
+  it('un voile de survol trop fort : le libellé de la Barre latérale ne se lirait plus', async () => {
+    await refuses(
+      'socle.tokens.json',
+      (j) => {
+        j.color.ink.veil.$value.alpha = 0.12
+      },
+      /on-chrome sur chrome \+ chrome-veil \(outils, vert-blanc\) : 4\.\d\d:1 sous 4\.5:1/,
     )
   })
 

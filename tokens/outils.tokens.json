@@ -89,6 +89,18 @@
       }
     }
   },
+  "chrome-veil": {
+    "$type": "color",
+    "$value": "{color.ink.veil}",
+    "$description": "Le voile clair posé sur le chrome sous un élément survolé.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Le survol d’une entrée de la Barre latérale et de « Ouvrir l’Assistant » ; le filet au-dessus de son pied.",
+        "avoid": "Un fond clair ; un second voile par-dessus : le libellé on-chrome ne tient 4,5:1 que sur un seul.",
+        "contrast": []
+      }
+    }
+  },
   "line-strong": {
     "$type": "color",
     "$value": "{color.neutral.300}",

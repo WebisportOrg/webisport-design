@@ -40,6 +40,11 @@
           {
             "on": "chrome",
             "min": 4.5
+          },
+          {
+            "on": ["chrome", "chrome-veil"],
+            "min": 4.5,
+            "ranges": ["outils"]
           }
         ]
       }

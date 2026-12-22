@@ -131,7 +131,11 @@ const ROLES: RoleName[] = [
     description: 'L’encre posée sur le chrome, calculée par la règle de dérivation.',
     usage: 'Texte et icônes sur le chrome.',
     avoid: 'Un texte sur fond clair.',
-    contrast: [{ on: 'chrome', min: 4.5 }],
+    // Sur le chrome nu, puis sous le voile du survol de la Barre latérale.
+    contrast: [
+      { on: 'chrome', min: 4.5 },
+      { on: ['chrome', 'chrome-veil'], min: 4.5, ranges: TOOLS_ONLY },
+    ],
   },
   {
     nom: 'accent',

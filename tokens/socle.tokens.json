@@ -101,6 +101,20 @@
             "source": "proto/direction-outils 2f78a3e (voile des dialogues : INK_D à 55 %), repris par la Fiche Fenêtre ; arbitré par Victor, #39"
           }
         }
+      },
+      "veil": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 1, 1],
+          "alpha": 0.08,
+          "hex": "#ffffff"
+        },
+        "$extensions": {
+          "fr.webisport.design": {
+            "source": "proto/direction-remaniee e3da9dd (12 %), ramené à 8 % pour que le libellé tienne 4,5:1 sous chaque Thème de référence ; tranché par Victor, #65"
+          }
+        }
       }
     },
     "neutral": {

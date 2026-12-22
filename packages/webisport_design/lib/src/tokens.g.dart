@@ -16,6 +16,8 @@ abstract final class WsTokens {
   static const Color line = Color(0xFFDDE2E7);
   /// Le voile posé sous une Fenêtre ou un Panneau modal, sur l’écran rendu inerte.
   static const Color scrim = Color(0x8C15191E);
+  /// Le voile clair posé sur le chrome sous un élément survolé.
+  static const Color chromeVeil = Color(0x14FFFFFF);
   /// Le filet appuyé.
   static const Color lineStrong = Color(0xFFB9C2CC);
   /// La bordure d’un champ, d’une liste de choix, d’une case ou d’un bouton à contour.
