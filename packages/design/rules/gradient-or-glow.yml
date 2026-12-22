@@ -1,13 +1,11 @@
+# Généré par `pnpm design:tokens` depuis chaine/ombres.ts : ne pas modifier à la main.
 # gradient-or-glow (Floor) : ni dégradé, ni halo, ni flou, ni ombre colorée (ADR 0001, 0008, 0016).
-# Le relief doux passe par son jeton seulement (`--ws-shadow-soft`, `shadow-soft`,
-# `WsTokens.shadowSoft`) : une ombre floue écrite à la main est refusée, à n'importe quelle couche,
-# couleur en tête ou non, son flou en dur, en `calc()` ou en cran d'espacement. L'ombre dure, sans
-# flou, passe ici : `hard-shadow-misused` la juge à la relecture. Un anneau de focus
-# (`0 0 0 2px`, un étalement sans flou) passe aussi.
+# Le relief doux passe par son jeton seulement. L'ombre dure du Socle, un anneau et un filet
+# intérieur passent ici.
 id: gradient-or-glow/dart
 language: dart
 severity: error
-message: 'gradient-or-glow : dégradé, flou ou ombre floue écrite à la main ; un aplat de rôle, et le relief doux par WsTokens.shadowSoft seulement, voir doc/socle/regles.md'
+message: 'gradient-or-glow : dégradé, flou, ombre floue écrite à la main ou ombre colorée ; un aplat de rôle, et le relief doux par WsTokens.shadowSoft seulement, voir doc/socle/regles.md'
 rule:
   any:
     - kind: identifier
@@ -19,46 +17,83 @@ rule:
       not: { regex: ':\s*0(?:\.0*)?$' }
     - kind: member_expression
       regex: '^ImageFilter\.blur$'
+    # Une ombre décalée à la couleur d'un sujet.
+    - kind: named_argument
+      regex: '^color\s*:[\s\S]*\.(?:(?:success|warning|error|upcoming|online)(?:Tint|Solid)?|tag[A-Z][A-Za-z]*|theme(?:Tint|Mark|Series)[A-Za-z0-9]*|chrome|accent|coloredText)\b'
+      inside:
+        kind: arguments
+        has:
+          kind: named_argument
+          regex: '^offset\s*:'
+          not: { regex: 'Offset\.zero|Offset\(\s*0(?:\.0*)?\s*,\s*0(?:\.0*)?\s*,?\s*\)' }
+        inside:
+          any:
+            - { kind: call_expression, has: { field: function, regex: '^(?:Box)?Shadow$' } }
+            - { kind: const_object_expression, has: { kind: type, regex: '^(?:Box)?Shadow$' } }
 ---
 id: gradient-or-glow/php
 language: php
 severity: error
-message: 'gradient-or-glow : dégradé, flou ou ombre floue écrite à la main ; un aplat de rôle, et le relief doux par var(--ws-shadow-soft) seulement, voir doc/socle/regles.md'
+message: 'gradient-or-glow : dégradé, flou, ombre floue écrite à la main ou ombre colorée ; un aplat de rôle, et le relief doux par var(--ws-shadow-soft) seulement, voir doc/socle/regles.md'
 rule:
   kind: string_content
   any:
     - regex: '(?:linear|radial|conic)-gradient\('
-    - regex: 'shadow[\w-]*\s*:(?:[^;]*?(?:[,)]|\s(?:[a-zA-Z][\w-]*|#[0-9a-fA-F]+)\s+))?\s*(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()'
+    - regex: 'shadow[\w-]*\s*:(?:[^;]*?(?:[,)]|(?:\b[a-zA-Z][\w-]*|#[0-9a-fA-F]+)\s+))?\s*(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()'
+    - regex: 'shadow[\w-]*\s*:(?:[^;]*,)?\s*(?:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\s+(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\)))(?:\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))){0,2}|(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\)))(?:\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))){0,2}\s+var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))\s*(?:[,;!]|$)'
     - regex: '\b(?:backdrop-)?filter\s*:[^;]*\bblur\('
+---
+# Le HTML d'un fichier PHP écrit hors des balises `<?php ?>` : ses attributs `style`.
+id: gradient-or-glow/html
+language: html
+severity: error
+message: 'gradient-or-glow : dégradé, flou, ombre floue écrite à la main ou ombre colorée ; un aplat de rôle, et le relief doux par var(--ws-shadow-soft) seulement, voir doc/socle/regles.md'
+rule:
+  kind: attribute_value
+  any:
+    - regex: '(?:linear|radial|conic)-gradient\('
+    - regex: 'shadow[\w-]*\s*:(?:[^;]*?(?:[,)]|(?:\b[a-zA-Z][\w-]*|#[0-9a-fA-F]+)\s+))?\s*(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()'
+    - regex: 'shadow[\w-]*\s*:(?:[^;]*,)?\s*(?:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\s+(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\)))(?:\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))){0,2}|(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\)))(?:\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))){0,2}\s+var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))\s*(?:[,;!]|$)'
+    - regex: '\b(?:backdrop-)?filter\s*:[^;]*\bblur\('
+  inside: { kind: quoted_attribute_value, inside: { kind: attribute, has: { kind: attribute_name, regex: '^(?i)style$' } } }
 ---
 id: gradient-or-glow/css
 language: css
 severity: error
-message: 'gradient-or-glow : dégradé, flou ou ombre floue écrite à la main ; un aplat de rôle, et le relief doux par var(--ws-shadow-soft) seulement, voir doc/socle/regles.md'
+message: 'gradient-or-glow : dégradé, flou, ombre floue écrite à la main ou ombre colorée ; un aplat de rôle, et le relief doux par var(--ws-shadow-soft) seulement, voir doc/socle/regles.md'
 rule:
   any:
     - kind: call_expression
       has: { kind: function_name, regex: 'gradient$|^(blur|drop-shadow)$' }
     - kind: declaration
-      regex: '^[\w-]*shadow[\w-]*\s*:(?:[^;]*?(?:[,)]|\s(?:[a-zA-Z][\w-]*|#[0-9a-fA-F]+)\s+))?\s*(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()'
+      any:
+        - regex: '^[\w-]*shadow[\w-]*\s*:(?:[^;]*?(?:[,)]|(?:\b[a-zA-Z][\w-]*|#[0-9a-fA-F]+)\s+))?\s*(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()'
+        - regex: '^[\w-]*shadow[\w-]*\s*:(?:[^;]*,)?\s*(?:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\s+(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\)))(?:\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))){0,2}|(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\)))(?:\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))){0,2}\s+var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))\s*(?:[,;!]|$)'
 ---
 id: gradient-or-glow/tsx
 language: tsx
 severity: error
-message: 'gradient-or-glow : dégradé, flou ou ombre floue écrite à la main ; un aplat de rôle, et le relief doux par la classe shadow-soft ou var(--ws-shadow-soft) seulement, voir doc/socle/regles.md'
+message: 'gradient-or-glow : dégradé, flou, ombre floue écrite à la main ou ombre colorée ; un aplat de rôle, et le relief doux par la classe shadow-soft ou var(--ws-shadow-soft) seulement, voir doc/socle/regles.md'
 rule:
   kind: string_fragment
   any:
     - regex: '(?:linear|radial|conic)-gradient\('
+    - regex: '\b(?:backdrop-)?filter\s*:[^;]*\bblur\('
     - regex: '(?:^|\s)(?:[\w-]+:)*(?:bg-gradient-|bg-linear-|bg-radial|bg-conic)'
-    - regex: '(?:^|\s)(?:[\w-]+:)*(?:backdrop-)?blur(?:-[a-z0-9]+)?(?:\s|$)'
+    - regex: '(?:^|\s)(?:[\w-]+:)*(?:backdrop-)?blur(?:-[a-z0-9]+|-\[[^\]\s]*\]|-\([^)\s]*\))?(?:\s|$)'
     - regex: '(?:^|\s)(?:[\w-]+:)*(?:drop-shadow|text-shadow)(?:-[a-z0-9]+)?(?:\s|$)'
     - regex: '(?:^|\s)(?:[\w-]+:)*shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl|inner))?(?:\s|$)'
+    # La couleur d'un sujet donnée à une ombre par une classe.
+    - regex: '(?:^|\s)(?:[\w-]+:)*(?:drop-|text-)?shadow-(?:(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)|\[(?:color:)?var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\]|\((?:color:)?--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))(?:/\S+)?(?:\s|$)'
     # Une ombre écrite dans une classe arbitraire de Tailwind, ses espaces en « _ ».
     - regex: '(?:^|\s)(?:[\w-]+:)*\[?(?:[\w-]+-)?shadow(?:-\[|:)(?:inset_|[^\]\s]*?[,)]_?)?(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))_(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()'
+    - regex: '(?:^|\s)(?:[\w-]+:)*\[?(?:[\w-]+-)?shadow(?:-\[|:)(?:[^\]\s]*,_?)?(?:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)_(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))_(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\)))(?:_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))){0,2}|(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))_(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\)))(?:_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))){0,2}_var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))(?:[,\]])'
     # Une ombre écrite en CSS dans une chaîne, puis dans une propriété ou une constante d'ombre.
-    - regex: 'shadow[\w-]*\s*:(?:[^;]*?(?:[,)]|\s(?:[a-zA-Z][\w-]*|#[0-9a-fA-F]+)\s+))?\s*(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()'
-    - regex: '(?:^|[,)]|^inset\s|\s(?:[a-zA-Z][\w-]*|#[0-9a-fA-F]+)\s+)\s*(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()'
+    - regex: 'shadow[\w-]*\s*:(?:[^;]*?(?:[,)]|(?:\b[a-zA-Z][\w-]*|#[0-9a-fA-F]+)\s+))?\s*(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()'
+    - regex: 'shadow[\w-]*\s*:(?:[^;]*,)?\s*(?:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\s+(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\)))(?:\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))){0,2}|(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\)))(?:\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))){0,2}\s+var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))\s*(?:[,;!]|$)'
+    - any:
+        - regex: '(?:^|[,)]|(?:\b[a-zA-Z][\w-]*|#[0-9a-fA-F]+)\s+)\s*(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()'
+        - regex: '(?:^|,)\s*(?:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\s+(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\)))(?:\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))){0,2}|(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))\s+(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\)))(?:\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))){0,2}\s+var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))\s*(?:,|$)'
       inside:
         any: [{ kind: string }, { kind: template_string }]
         inside:
