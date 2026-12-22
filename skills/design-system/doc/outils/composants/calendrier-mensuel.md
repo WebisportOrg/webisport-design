@@ -25,7 +25,7 @@ Le Calendrier mensuel montre des éléments datés dans le mois qui les contient
 3. **Grille** : cinq ou six semaines de sept jours, sur `surface`, séparées par des filets `line` de 1 px. Les jours des mois voisins complètent la première et la dernière semaine : leur numéro est en `text-muted`, leur fond en `background`, et ils ne portent aucun élément.
 4. **Jour** : une cellule de hauteur minimale de 112 px, retrait de `space-4`. En haut à gauche, son numéro en Fjalla One à chiffres tabulaires (`tnum`), `font-size-label`, en `text` : les numéros s'alignent d'une semaine à l'autre. Le jour n'est pas une cible : seuls ses éléments le sont.
 5. **Jour courant** : son numéro dans un disque de 24 px en aplat de `chrome`, en `on-chrome` (le chrome du Thème, seul emploi du Thème en aplat dans le Composant). Sa cellule ne change pas de fond.
-6. **Élément** : une pastille propre au Calendrier, ni [Bouton](bouton.md) ni [Lien](lien.md) (leurs hauteurs et leurs libellés ne tiennent pas dans un jour) : un `<button>` natif sur toute la largeur du jour, d'au moins `target-pointer` (24 px) de haut, le minimum d'une cible au pointeur, au rayon `radius-control`, retrait horizontal de `space-4`. Une ou deux icônes de 16 px (Material Symbols Rounded, au contour) puis le titre court en DM Sans, `font-size-detail` et `line-height-detail`, à l'encre de son état, sur une seule ligne, coupé d'une ellipse au besoin ; le titre entier reste dans son nom accessible. Ouvrir l'élément est l'action du Support (une Fenêtre, ou sa page par le routeur) : la pastille n'est jamais un lien dans le texte. Écart de `space-2` entre deux éléments d'un jour.
+6. **Élément** : une pastille propre au Calendrier, ni [Bouton](bouton.md) ni [Lien](lien.md) (leurs hauteurs et leurs libellés ne tiennent pas dans un jour) : un `<button>` natif sur toute la largeur du jour, d'au moins `target-pointer` (24 px) de haut, le minimum d'une cible au pointeur, au rayon `radius-control`, retrait horizontal de `space-4`. Une ou deux icônes de 16 px (Material Symbols Rounded, au contour) puis le titre court en DM Sans, `font-size-detail` et `line-height-detail`, à l'encre de son état, sur une seule ligne, coupé d'une ellipse au besoin ; le titre entier reste dans son nom accessible. Ouvrir l'élément est l'action du Support (un Panneau, une Fenêtre, ou sa page par le routeur) : la pastille n'est jamais un lien dans le texte. Écart de `space-2` entre deux éléments d'un jour.
 7. **Débord** : au-delà de trois éléments, les deux premiers restent, puis un [Bouton](bouton.md) discret compact « + 3 autres », en `colored-text`, qui ouvre la liste du jour dans une [Fenêtre](fenetre.md) titrée par la date (« Mardi 15 décembre »).
 8. **Région d'annonce** : une région `role="status"`, masquée à l'œil, qui dit le mois affiché après un changement.
 
@@ -45,7 +45,7 @@ Sous 768 px de conteneur, le même mois se lit en agenda (arbitrage de l'issue #
 
 Une seule variante, qui prend la forme de grille ou d'agenda selon la largeur de son conteneur ; le Support ne la choisit pas.
 
-L'**état d'un élément** est fixé par le Support, élément par élément. Il prend la couleur de son sujet, la même que sur un Statut (ADR 0015) :
+L'**état d'un élément** est fixé par le Support, élément par élément. Il prend la couleur de son sujet, ou le neutre, la même que sur un Statut (ADR 0015) :
 
 | Dessin | Pour | Fond, titre et icône d'état |
 |---|---|---|
@@ -53,9 +53,10 @@ L'**état d'un élément** est fixé par le Support, élément par élément. Il
 | Fait (`success`) | un élément fait (une Publication publiée, un entraînement tenu) | `success-tint`, `success`, `check` |
 | À traiter (`warning`) | un élément qui attend une action (une Publication à relire) | `warning-tint`, `warning`, `warning` |
 | En retard ou refusé (`error`) | un élément manqué ou annulé (une Publication échouée) | `error-tint`, `error`, `error` |
+| En cours (`neutral`) | un élément en cours, sans rien à faire de la part de qui lit (une Publication en préparation) | `background`, `text`, `schedule` |
 | Tireté (`draft`) | un élément qui n'est encore qu'une intention (une Idée de Webigestion) | `surface`, `text`, `edit`, et un filet de 1 px tireté en `field-border` |
 
-Un élément coloré n'a pas de filet au repos. Tous portent l'icône de leur état en tête. La couleur ne dit jamais le genre de l'élément (entraînement, match, stage), qui se dit par une seconde icône ou par le titre (`one-color-one-subject`).
+Seul l'élément tireté a un filet au repos ; le neutre se détache de `surface` par son fond, comme un Statut neutre, et ne se confond pas avec une Idée (#73). Tous portent l'icône de leur état en tête. La couleur ne dit jamais le genre de l'élément (entraînement, match, stage), qui se dit par une seconde icône ou par le titre (`one-color-one-subject`).
 
 Le dessin n'est jamais seul à dire l'état : le nom accessible de l'élément le dit aussi (« Idée : Annonce du stage de Pâques »).
 
@@ -64,10 +65,11 @@ Le dessin n'est jamais seul à dire l'état : le nom accessible de l'élément l
 | État | Ce qui change |
 |---|---|
 | Repos | les éléments dans leur dessin ; les flèches discrètes, en `colored-text` |
-| Survol d'un élément | un filet de 1 px à l'encre de l'état paraît (en `text` pour une Idée) ; le pointeur devient une main |
+| Survol d'un élément | un filet de 1 px à l'encre de l'état paraît (en `text` pour un élément neutre ou une Idée) ; le pointeur devient une main |
+| Élément ouvert (`aria-current`) | tant que sa fiche est montrée à côté du Calendrier, son titre est souligné ; il garde le fond, l'encre et l'icône de son état, et rien d'autre ne change (#73) |
 | Focus d'un jour | l'anneau `focus` autour de la cellule du jour (voir Comportement) |
 | Focus d'un élément ou d'une flèche | l'anneau `focus` de l'élément ou du Bouton |
-| Appui sur un élément | l'action du Support : ouvrir l'élément, dans une [Fenêtre](fenetre.md) ou sa page |
+| Appui sur un élément | l'action du Support : ouvrir l'élément, dans un [Panneau](panneau.md) à côté du Calendrier, une [Fenêtre](fenetre.md) ou sa page |
 | Chargement d'un mois | la grille du nouveau mois paraît tout de suite, vide ; ses éléments arrivent sans [Squelette](squelette.md) s'ils viennent en moins de 500 ms, avec un Squelette d'une ligne par jour sinon |
 | Erreur de chargement | un [Avis](avis.md) d'erreur au-dessus de la grille, avec « Réessayer » ; la grille reste, vide |
 | Mois sans élément | la grille vide, et une ligne en `text-muted` sous l'en-tête : « Rien de prévu en décembre. » ; jamais d'[État vide](etat-vide.md) qui cache la grille |
@@ -96,6 +98,7 @@ Le dessin n'est jamais seul à dire l'état : le nom accessible de l'élément l
 
 - **Nom accessible** : la grille est nommée par le titre du mois (`aria-labelledby`). Chaque jour (`role="gridcell"`) porte la date entière (« Mardi 15 décembre 2026 »), suivie de « aujourd'hui » pour le jour courant et du nombre d'éléments (« 3 éléments »). Chaque élément porte son état, son titre entier et ses icônes en mots (« Publiée : Annonce du stage de Pâques, Instagram ») ; les icônes elles-mêmes sont masquées (`aria-hidden="true"`).
 - **Structure** : `role="grid"`, une `role="row"` par semaine, l'en-tête des jours en `role="columnheader"` nommé en entier (« lundi ») ; les éléments d'un jour sont une liste (`<ul>`). En agenda, des `<section>` titrées par semaine et des listes, sans rôle de grille.
+- **Élément ouvert** : l'élément dont la fiche est montrée dans un [Panneau](panneau.md) porte `aria-current="true"` ; son soulignement le dit à l'œil sans effacer la couleur de son état.
 - **Annonce** : le changement de mois est annoncé par la région `role="status"` (RGAA 7.5), une seule fois.
 - **Ordre du focus** : la flèche « Afficher le mois précédent », la flèche « Afficher le mois suivant », les actions du Support, puis la grille (un seul arrêt), et les éléments d'un jour quand on y entre.
 - **Jours voisins** : les jours d'un autre mois portent `aria-disabled="true"` et ne reçoivent jamais le focus ; une flèche qui y mènerait change de mois (voir Comportement).
@@ -114,6 +117,7 @@ Le dessin n'est jamais seul à dire l'état : le nom accessible de l'élément l
 | Jeton | État | Sur | Seuil | Ratio | Tient |
 |---|---|---|---|---|---|
 | `text` | jour, élément tireté | `surface` | 4,5:1 | 17,33:1 | oui |
+| `text` | élément neutre, titre, icône et filet du survol | `background` | 4,5:1 | 15,57:1 | oui |
 | `upcoming` | élément à venir, titre, icône et filet du survol | `upcoming-tint` | 4,5:1 | 6,12:1 | oui |
 | `success` | élément fait, titre, icône et filet du survol | `success-tint` | 4,5:1 | 6,14:1 | oui |
 | `warning` | élément à traiter, titre, icône et filet du survol | `warning-tint` | 4,5:1 | 6,50:1 | oui |
@@ -146,7 +150,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | Jeton | Valeur | Emploi |
 |---|---|---|
 | `surface` | `#fcfdfe` | le fond des jours du mois et d'un élément Idée |
-| `background` | `#eef1f4` | le fond des jours des mois voisins |
+| `background` | `#eef1f4` | le fond des jours des mois voisins et d'un élément neutre |
 | `line` | `#dde2e7` | les filets entre les jours |
 | `line-strong` | `#b9c2cc` | le filet sous l'en-tête des jours, sous un sous-titre de semaine |
 | `field-border` | `#7a8796` | le filet tireté d'un élément Idée |
@@ -159,7 +163,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | `warning-tint` | `#ffe4c0` | son fond |
 | `error` | `#96184f` | un élément en retard ou refusé |
 | `error-tint` | `#ffd4e9` | son fond |
-| `text` | `#15191e` | le numéro d'un jour, le titre d'une Idée |
+| `text` | `#15191e` | le numéro d'un jour, le titre et l'icône d'un élément neutre ou d'une Idée |
 | `text-muted` | `#56616e` | l'en-tête des jours, les jours voisins, les sous-titres de l'agenda |
 | `colored-text` | `#004aad` | les flèches, le débord |
 | `chrome` | `#004aad` | le disque du jour courant |
@@ -195,5 +199,5 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 
 | Plateforme | Nom | Où vit le code | Élément |
 |---|---|---|---|
-| PHP | `.ws-calendar`, avec `__day`, `__item`, `__item--upcoming`, `__item--success`, `__item--warning`, `__item--error`, `__item--draft`, `__more` | le plugin : le rendu dans `include/dashboard/components/` (remplace `Webisport_Calendar_View`), le comportement dans `assets/dist/js/dashboard/components/calendar.js`, la feuille du tableau de bord pour les styles et la requête de conteneur | `<div role="grid">` écrit à la main, le clavier décrit ci-dessus compris (ADR 0013) ; les éléments en `<button>` ou `<a>` natifs ; la Fenêtre du débord en `<dialog>` |
+| PHP | `.ws-calendar`, avec `__day`, `__item`, `__item--upcoming`, `__item--success`, `__item--warning`, `__item--error`, `__item--neutral`, `__item--draft`, `__more` | le plugin : le rendu dans `include/dashboard/components/` (remplace `Webisport_Calendar_View`), le comportement dans `assets/dist/js/dashboard/components/calendar.js`, la feuille du tableau de bord pour les styles et la requête de conteneur | `<div role="grid">` écrit à la main, le clavier décrit ci-dessus compris (ADR 0013) ; les éléments en `<button>` ou `<a>` natifs ; la Fenêtre du débord en `<dialog>` |
 | React | `<Calendar month="2026-12" items={items} onMonthChange={…} renderItem={…} />` | Webigestion ; le paquet ne livre aucun Composant React (ADR 0011) | `<div role="grid">` écrit dans Webigestion, Base UI n'ayant pas de grille de mois à contenu ; les éléments en `<button>` ou liens du routeur ; la Fenêtre en `<dialog>` natif ; la requête de conteneur en CSS (`container-type: inline-size`) |

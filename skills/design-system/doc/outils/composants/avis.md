@@ -44,7 +44,7 @@ L'Avis est un **conteneur de requête** (`container-type: inline-size`) : il se 
 | attention | `warning-solid` | `warning` | `warning` | `status` | à vérifier avant d'agir (« Doublon possible ») |
 | erreur | `error-solid` | `error` | `error` | `alert` | un échec qui bloque (« Le message n'est pas parti ») |
 
-L'Avis d'information est **neutre** : la Fondation Couleur n'a pas de couleur d'information, pour ne pas se confondre avec le chrome bleu de nombreux Thèmes. Aucun ton n'est à l'accent, au chrome ni à la Teinte du Thème. Le filet prend la couleur du sujet parce qu'il la désigne (`one-color-one-subject`) : c'est la même que sur la Carte de chiffres ou le Statut voisins. Les icônes sont celles du Statut, au contour.
+L'Avis d'information est **neutre** : la Fondation Couleur n'a pas de couleur d'information, pour ne pas se confondre avec le chrome bleu de nombreux Thèmes. Aucun ton n'est à l'accent, au chrome ni à la Teinte du Thème. Le filet prend la couleur du sujet parce qu'il la désigne (`one-color-one-subject`) : c'est la même que sur la Carte de chiffres ou le Statut voisins. Les icônes sont au contour ; le succès prend `check_circle`, et non le `check` du Statut (#73).
 
 ## États
 

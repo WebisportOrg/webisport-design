@@ -23,6 +23,7 @@ Le Menu range des actions secondaires derrière un déclencheur : les actions d'
 
 1. **Déclencheur** : un [Bouton](bouton.md) qui porte `aria-haspopup="menu"` et `aria-expanded` :
    - secondaire, avec son libellé et l'icône `expand_more` après lui (« Gérer la Demo ») ;
+   - discret compact, le même « Actions », quand la Table montre à côté le geste attendu d'une ligne (Fiche [Table](table.md), #73) ;
    - secondaire compact, libellé « Actions » et icône `expand_more`, dans une ligne de [Table](table.md), nommé par son texte puis la ligne (« Actions pour FC Exemple ») ; il remplace le Bouton d'icône seule `more_vert`, qui passait inaperçu (Repères de clic, arbitrage de Victor, [#45](https://github.com/WebisportOrg/webisport-design/issues/45)).
 2. **Conteneur** : flottant à `space-4` sous le déclencheur, en `surface`, relief `shadow-soft` et filet de 1 px en `line`, rayon `radius-card`, marge intérieure `space-4`. Le relief dit qu'il flotte ; le filet le détache d'une Carte blanche, où le relief seul se perdrait (#63). Largeur : au moins celle du déclencheur, au plus 320 px (arbitrage de Victor, #24).
 3. **Ligne d'action** : au moins la hauteur du Bouton, `control-height` (40 px), retrait `space-12`, rayon `radius-control` ; une icône Material Symbols Rounded de 20 px au contour, en `text`, ou sa place gardée vide dans un groupe qui en a ; l'écart `space-12` ; le libellé en DM Sans (`font-text`), `font-weight-semibold`, `font-size-body-dense` et `line-height-body-dense`, en casse normale, `text` (le libellé d'un contrôle, arbitrage de Victor, #24).
@@ -119,7 +120,7 @@ Le relief et le filet `line` sont décoratifs : le Menu se lit sans eux, et le c
 - **À faire** · Reflex · relecture : garder l'action principale hors du Menu, en Bouton visible.
 - **À faire** · Reflex · relecture : faire suivre une ligne destructrice d'une Confirmation quand l'action ne se défait pas.
 - **À faire** · Floor · relecture `meaning-by-color-alone` : une ligne destructrice dite par son verbe et son icône, en plus de la couleur `error`.
-- **À faire** · Reflex · relecture `click-cue` : le Bouton secondaire compact « Actions » sur une ligne de Table, nommé « Actions pour la convocation du 12 mai ».
+- **À faire** · Reflex · relecture `click-cue` : le Bouton compact « Actions » sur une ligne de Table, secondaire, ou discret à côté du geste attendu, nommé « Actions pour la convocation du 12 mai ».
 - **À faire** · Reflex · relecture `soft-relief-misused` : le relief doux par son jeton, avec le filet `line`.
 - **À éviter** · Reflex · relecture `hard-shadow-misused` : une ombre dure sous le Menu.
 - **À éviter** · Floor · lint `accent-as-error` : une ligne destructrice à l'accent du Club.

@@ -22,7 +22,7 @@ L'État vide **remplace** un contenu qui n'a rien à montrer, ou qui n'a pas pu 
 
 1. **Pastille** : un disque de 44 px (celui de la [Carte de chiffres](carte-de-chiffres.md) ; pas de jeton) au rayon `radius-full`, à la Teinte du Thème (`theme-tint`), qui porte l'icône de ce qui manque, Material Symbols Rounded de 24 px, au contour, en `colored-text` : `groups` pour des licenciés, `assignment` pour des Convocations, `search_off` pour une recherche sans résultat. Décorative. Un chargement échoué prend une pastille rose (voir Variantes). **Jamais Néo** (`neo-placement`), jamais une illustration, jamais une icône grise et nue.
 2. **Titre** : ce qui manque, en Fjalla One `font-size-title-3`, en capitales par le style, à l'encre `text`, au niveau de titre que choisit l'appelant (celui qui suit le titre de la zone).
-3. **Texte** : ce qui le remplira, ou quoi faire, en DM Sans, à l'encre `text-muted`, sur 44 caractères de large au plus.
+3. **Texte** : ce qui le remplira, ou quoi faire, en DM Sans, au corps du Support (`font-size-body-dense` dans le tableau de bord et Webigestion, `font-size-body` dans l'app), à l'encre `text-muted`, sur 44 caractères de large au plus.
 4. **Action** : un [Bouton](bouton.md), une seule ; secondaire, à la Teinte du Thème, ou principal seulement si la vue n'a pas déjà son action principale (`two-filled-buttons`).
 
 Le tout est centré, écart `space-8` entre les parties (`space-16` avant l'action), retrait `space-24` dans une section, `space-48` quand il remplace tout le contenu d'un écran.
@@ -110,10 +110,10 @@ Les disques et les bandes, décoratifs, n'ont pas de seuil (WCAG 1.4.11 ne vise 
 | `font-size-title-3` | 19 px | le titre |
 | `line-height-title-3` | 24 px | le titre |
 | `font-text` | `"DM Sans", sans-serif` | le texte |
-| `font-size-body` | 16 px | le texte, dans l'app et Webigestion |
-| `line-height-body` | 24 px | le texte, dans l'app et Webigestion |
-| `font-size-body-dense` | 14 px | le texte, dans le tableau de bord |
-| `line-height-body-dense` | 20 px | le texte, dans le tableau de bord |
+| `font-size-body` | 16 px | le texte, dans l'app |
+| `line-height-body` | 24 px | le texte, dans l'app |
+| `font-size-body-dense` | 14 px | le texte, dans le tableau de bord et Webigestion |
+| `line-height-body-dense` | 20 px | le texte, dans le tableau de bord et Webigestion |
 | `space-8` | 8 px | l'écart entre les parties |
 | `space-16` | 16 px | l'écart avant l'action |
 | `space-24` | 24 px | le retrait dans une section |

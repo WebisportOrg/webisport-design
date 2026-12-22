@@ -26,7 +26,7 @@ Le Graphe des blocages montre les Tâches d'un Chantier de Webigestion par vague
 3. **Tâche** : un bloc sur `surface`, au relief `shadow-soft` des Cartes, sans filet, au rayon `radius-card`, retrait de `space-12`. Il porte, de haut en bas :
    - son **libellé**, un bouton qui ouvre la [Fenêtre](fenetre.md) de la Tâche, en `colored-text`, DM Sans `font-size-body-dense`, `font-weight-semibold` ;
    - ses [Étiquettes](etiquette.md) (genre, mode : « Décision », « Par un Agent ») ;
-   - son [Statut](statut.md) (« Faisable », « En cours », « Faite ») ;
+   - son [Statut](statut.md) avec son icône (« Faisable », `play_arrow` ; « Bloquée », `lock` ; « En cours », `schedule` ; « Faite », en succès ; « Écartée », `close`) ;
    - ses **lignes de blocage**, en `text`, `font-size-detail` et `line-height-detail` : « Bloquée par « Le plan du mois » », ou « Bloquée par 2 Tâches » ; « Débloque « Produire les visuels » », ou « Débloque 3 Tâches ». Une ligne absente quand il n'y a rien à dire.
 4. **Flèches** : une par blocage, du bord droit de la Tâche qui bloque au bord gauche de la Tâche bloquée, avec sa pointe ; trait de 1,5 px en `line-strong`, plein si la Tâche qui bloque est À faire ou En cours, tireté si elle est terminée. Elles n'ont aucun relief. Dessinées dans un SVG posé sous les Tâches, décoratif.
 5. **Zone** : les colonnes et les flèches, dans une zone qui défile à l'horizontale quand les colonnes dépassent la largeur.

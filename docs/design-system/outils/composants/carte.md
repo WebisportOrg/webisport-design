@@ -20,7 +20,7 @@ La Carte regroupe un contenu qui va ensemble, à côté d'autres : les Interlocu
 
 ## Anatomie
 
-1. **Cadre** : fond `surface`, relief `shadow-soft`, rayon `radius-card`, **sans filet** : le relief suffit à la détacher du fond (Fondation [Élévation](../fondations/elevation.md)). Retrait de `space-24` dans le tableau de bord et Webigestion, de `space-16` sur téléphone et dans l'app. Une Carte se pose sur `background`, jamais sur une `surface` (le corps d'une Fenêtre, une autre Carte).
+1. **Cadre** : fond `surface`, relief `shadow-soft`, rayon `radius-card`, **sans filet** : le relief suffit à la détacher du fond (Fondation [Élévation](../fondations/elevation.md)). Retrait de `space-24` dans le tableau de bord et Webigestion, de `space-16` sous 640 px de **fenêtre** et dans l'app (le téléphone de la Fondation [Espacement](../../socle/fondations/espacement.md)) : la fenêtre et non le conteneur, pour qu'une Carte étroite d'un grand écran, comme la Carte d'identité, garde son air. Une Carte se pose sur `background`, jamais sur une `surface` (le corps d'une Fenêtre, une autre Carte).
 2. **En-tête** (facultatif) : un [Titre de section](titre-de-section.md) de Carte, à 19 px, avec son trait oblique, à gauche ; au plus une action à droite, un petit [Bouton](bouton.md) secondaire (« Noter un Échange »), ou un [Lien](lien.md) si elle mène ailleurs (« Voir tous les paiements »). Sous 480 px de large, l'action passe sous le titre, par une requête de conteneur, comme celle de l'Avis : c'est le seuil de ce qui seulement s'empile (arbitrage de Victor, #24).
 3. **Corps** : le contenu, empilé avec un écart `space-12`.
 4. **Pied** (facultatif) : les actions qui portent sur tout le contenu de la Carte (« Marquer comme faite », « Modifier l'action »), alignées à gauche, séparées de `space-8`, après un écart `space-16`. Pas de filet au-dessus.
@@ -93,7 +93,7 @@ Le relief de la Carte est décoratif : la Carte n'est pas un composant d'interfa
 | `radius-card` | 8 px | le rayon |
 | `space-8` | 8 px | l'écart entre les actions du pied |
 | `space-12` | 12 px | l'écart entre les enfants du corps |
-| `space-16` | 16 px | le retrait sur téléphone et dans l'app ; l'écart avant le pied ; entre deux Cartes dans l'app |
+| `space-16` | 16 px | le retrait sous 640 px de fenêtre et dans l'app ; l'écart avant le pied ; entre deux Cartes dans l'app |
 | `space-24` | 24 px | le retrait sur grand écran ; entre deux Cartes sur le web |
 <!-- jetons:fin -->
 

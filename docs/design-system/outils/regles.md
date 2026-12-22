@@ -30,7 +30,7 @@ Ces règles bloquent, et aucune Levée ne les autorise.
 | `grey-button` | Reflex | relecture | Aucun Bouton gris : le secondaire prend la Teinte du Thème, le gris reste au désactivé. | ADR 0016 |
 | `tag-neutral-or-reserved` | Reflex | relecture | Une Étiquette est neutre ou prend une teinte de classement ; ni icône, ni Teinte du Thème, ni Couleur de sujet. | ADR 0015, 0016 |
 | `chart-series-limit` | Reflex | relecture | Trois séries du Club au plus dans un graphique, puis « Autres » en gris. | ADR 0015, 0016 |
-| `long-form-on-page` | Reflex | relecture | Un formulaire de plusieurs sections prend une page, avec des sections numérotées et l'en-tête au chrome. Une seule section reste en Fenêtre ou en Panneau modal. | ADR 0016 |
+| `long-form-on-page` | Reflex | relecture | Un formulaire de plusieurs sections prend une page, avec des sections numérotées et l'en-tête au chrome. Une seule section reste en Fenêtre ou en Panneau modal. Une fiche qui existe déjà et qu'on modifie sur place n'est pas un formulaire : elle peut rester en Panneau non modal, même à plusieurs Cartes. | ADR 0016 |
 
 ## Finish
 

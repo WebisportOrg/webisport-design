@@ -14,6 +14,7 @@ Cette Fiche décline pour les Outils l'Élévation du Socle : deux plans, un rel
 |---|---|---|
 | L'écran, sous le contenu ([Enveloppe](../modeles/enveloppe.md)) | fond | `background` |
 | Une [Carte](../composants/carte.md) | surface | `surface`, relief `shadow-soft`, sans filet |
+| Une [Section repliable](../composants/section-repliable.md) encadrée | surface | celle d'une Carte : `surface`, relief `shadow-soft`, sans filet ; dans une Carte, la variante simple, sans cadre |
 | Une [Table](../composants/table.md), un [Champ](../composants/champ.md) | surface | `surface`, sans relief propre ; une Table se pose dans une Carte |
 | Un [Menu](../composants/menu.md) ou une liste ouverte ([Liste de choix](../composants/liste-de-choix.md), [Choix multiple](../composants/choix-multiple.md)) | flottant | `surface`, filet `line`, relief `shadow-soft` |
 | Une [Annonce](../composants/annonce.md) | flottant | aplat `text`, relief `shadow-soft`, sans filet : son fond est foncé |

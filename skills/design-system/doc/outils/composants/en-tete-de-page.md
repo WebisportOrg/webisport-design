@@ -14,6 +14,7 @@ resume: En haut du contenu d'une page web des Outils, le seul titre de niveau 1,
 L'En-tête de page ouvre le contenu de chaque page du tableau de bord et de Webigestion, dans le Modèle [Enveloppe](../modeles/enveloppe.md) : il dit où l'on est et ce qu'on peut y faire. Il remplace `render_header` et le « Section Header » de Vuexy ; `convocation-detail-header` et `museum-dossier-header`, des identités de fiche, passent dans la Carte de gauche de leur fiche.
 
 - Un par page, en haut du contenu ; il porte le seul `h1`.
+- **La fiche en page d'une chose sans Écusson ni Portrait** (un Chantier) garde l'En-tête de page : son nom, son lien de retour, son état et ses actions y sont (#73).
 - **La fiche en page d'une personne ou d'un Club n'en a pas** : son nom, son Portrait ou son Écusson et ses actions sont dans sa Carte de gauche, qui porte alors le `h1` (Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md)).
 - Ses actions sont des [Boutons](bouton.md) et des déclencheurs de [Menu](menu.md) : au plus une action principale, les autres secondaires, ou dans un Menu (« Exporter la liste »).
 - Les chiffres clés d'une page ne s'y posent pas : une [Bande de chiffres](bande-de-chiffres.md) les porte, sous lui (règle `key-figures-band`).
@@ -36,12 +37,12 @@ La variante Page se pose sur `background`, sans Carte ni filet ; `space-24` la s
 
 | Variante | Pour | Parties |
 |---|---|---|
-| Page (défaut) | une liste, un accueil, un assistant, un formulaire d'une seule section (« Ma journée », « Clubs ») | sur `background` : lien de retour facultatif, titre, ligne sous le titre, actions |
+| Page (défaut) | une liste, un accueil, un assistant, un formulaire d'une seule section (« Ma journée », « Clubs »), la fiche d'une chose sans Écusson ni Portrait (un Chantier) | sur `background` : lien de retour facultatif, titre, ligne sous le titre, actions |
 | Au chrome | un formulaire de plusieurs sections (« Ajouter un licencié »), dans le Modèle [Formulaire en sections](../modeles/formulaire-en-sections.md) (`long-form-on-page`) | sur l'aplat `chrome` : lien de retour, titre en Affiche, ligne sous le titre, bandes ; aucune action |
 
 ### Au chrome
 
-- **Un aplat de `chrome`** sur toute la largeur du contenu, au contact de la Barre latérale ou de la barre haute, dont il prolonge le chrome sans filet. Retraits de `space-32` sur les côtés, `space-24` en haut ; `space-16` sur les côtés sur téléphone.
+- **Un aplat de `chrome`** sur toute la largeur du contenu, au contact de la Barre latérale ou de la barre haute, dont il prolonge le chrome sans filet. Retraits de `space-24` en haut et, sur les côtés, celui du contenu de l'[Enveloppe](../modeles/enveloppe.md), pour que le titre s'aligne sur les Cartes : `space-32`, puis `space-16` à la largeur où le contenu y passe.
 - **Tout y est en `on-chrome`** : le titre, la ligne sous le titre, et le lien de retour dans la variante « sur le chrome » du [Lien](lien.md). Un Statut garde son propre lavis, qui se lit sur le chrome.
 - **Le titre est en Affiche**, `font-size-display` et `line-height-display` (44/48 px) ; en `font-size-title-1` (30/36 px) sous 640 px de large.
 - **Le coin** : le contenu clair se pose dessous et arrondit son seul coin haut droit, en `radius-corner` (Signature 3).
@@ -133,7 +134,7 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 | `space-4` | 4 px | sous le titre |
 | `space-8` | 8 px | entre les actions, entre les parties de la ligne d'état |
 | `space-12` | 12 px | sous le lien de retour |
-| `space-16` | 16 px | le retrait au chrome sur téléphone |
+| `space-16` | 16 px | le retrait au chrome, en largeur étroite |
 | `space-24` | 24 px | entre l'En-tête et le contenu ; le haut de l'aplat |
 | `space-32` | 32 px | le retrait au chrome |
 | `space-48` | 48 px | le chevauchement des Cartes sur le chrome |
