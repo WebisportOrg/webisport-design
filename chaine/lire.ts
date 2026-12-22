@@ -111,8 +111,11 @@ export type Token = TypedValue & {
     ranges?: Range[]
     /** Une durée qui tombe à 0 en mouvement réduit (`prefers-reduced-motion: reduce`). */
     reducedMotion?: boolean
-    /** L'unité de sortie d'un rôle : `rem` pour une taille de texte en px (WCAG 1.4.4). */
-    unit?: 'rem'
+    /**
+     * L'unité de sortie d'un rôle : `rem` pour une taille de texte en px (WCAG 1.4.4), `deg` pour
+     * un nombre qui est un angle, que CSS n'accepte pas nu dans `skewX()`.
+     */
+    unit?: 'rem' | 'deg'
     /** D'où vient une valeur fixée (un ADR, un fichier). */
     source?: string
     arbitration?: Arbitration

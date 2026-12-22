@@ -58,6 +58,19 @@ describe('pnpm design:tokens : les variables --ws-* de chaque Gamme', () => {
     expect(rootCss).toContain('--ws-chrome-veil: rgba(255, 255, 255, 0.08);')
   })
 
+  it('la géométrie du trait oblique sort en CSS, l’angle prêt pour skewX(), et en Dart (#73)', async () => {
+    const root = trial()
+    expect((await designTokens(root)).fautes).toEqual([])
+    const rootCss = block(read(root, 'packages/design/outils.css'), ':root')
+    expect(rootCss).toContain('--ws-band-marker-width: 5px;')
+    expect(rootCss).toContain('--ws-band-marker-height: 16px;')
+    expect(rootCss).toContain('--ws-band-marker-skew: -18deg;')
+    const dart = read(root, 'packages/webisport_design/lib/src/tokens.g.dart')
+    expect(dart).toContain('static const double bandMarkerWidth = 5;')
+    expect(dart).toContain('static const double bandMarkerHeight = 16;')
+    expect(dart).toContain('static const double bandMarkerSkew = -18;')
+  })
+
   it('aucun primitif, aucun jeton du Décor ne sort sur le web', async () => {
     const root = trial()
     await designTokens(root)

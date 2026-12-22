@@ -54,8 +54,9 @@ export function cssValue(j: Token): string {
       const shadows = Array.isArray(j.valeur) ? j.valeur : [j.valeur]
       return shadows.length === 0 ? 'none' : shadows.map(shadowCss).join(', ')
     }
-    case 'fontWeight':
     case 'number':
+      return j.ext.unit === 'deg' ? `${j.valeur}deg` : String(j.valeur)
+    case 'fontWeight':
       return String(j.valeur)
     case 'cubicBezier':
       return `cubic-bezier(${j.valeur.join(', ')})`

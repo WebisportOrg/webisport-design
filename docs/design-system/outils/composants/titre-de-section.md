@@ -20,7 +20,7 @@ Le Titre de section nomme une partie d'un écran (« En retard », « Cette sema
 
 ## Anatomie
 
-1. **Trait oblique** : un trait debout de 5 × 16 px, incliné de 18°, en aplat `theme-mark`, centré sur la hauteur des capitales de la première ligne. Sa géométrie est celle de la Fondation Signatures (primitifs `dimension.band-marker-width`, `dimension.band-marker-height` et `number.band-marker-skew`), jamais redessinée. Écart de `space-8` avec le titre.
+1. **Trait oblique** : un trait debout de 5 × 16 px, incliné de 18°, en aplat `theme-mark`, centré sur la hauteur des capitales de la première ligne. Sa géométrie est celle de la Fondation Signatures (rôles `band-marker-width`, `band-marker-height` et `band-marker-skew`), jamais redessinée. Écart de `space-8` avec le titre.
 2. **Titre** : en Fjalla One (`font-display`), capitales par le style, interlettrage nul, en `text` ; sa taille dépend de la variante. Il passe à la ligne sous lui-même, jamais sous le trait.
 3. **Complément** (facultatif) : à droite, aligné sur la première ligne, un compte de ce que contient la section (« 5 »), en Fjalla One avec `tnum`, à la taille du titre, en `text` (règle `aligned-figures`).
 4. **Action** (facultative) : à droite, à la place du compte ou après lui. C'est un petit [Bouton](bouton.md) secondaire, compact sur le web (« Modifier »), un [Lien](lien.md) si elle mène ailleurs (« Voir tous les paiements »), ou le déclencheur d'un [Menu](menu.md) (« Gérer la Demo »). Jamais un Bouton principal.
@@ -102,12 +102,13 @@ Le Titre de section n'est pas interactif : il n'a qu'un état, le repos, mesuré
 | `font-size-label` | 13 px | le numéro |
 | `line-height-label` | 16 px | le numéro |
 | `radius-full` | 9999 px | le disque du numéro |
+| `band-marker-width` | 5 px | la largeur du trait |
+| `band-marker-height` | 16 px | la hauteur du trait |
+| `band-marker-skew` | -18 | l'inclinaison du trait, en degrés |
 | `space-8` | 8 px | entre le numéro, le trait et le titre |
 | `space-12` | 12 px | sous le titre |
 | `space-32` | 32 px | au-dessus d'un titre d'écran |
 <!-- jetons:fin -->
-
-La géométrie du trait n'a pas de rôle de Gamme : elle se lit dans les primitifs du Socle, constantes Dart pour Flutter et source des jetons pour le web (Fondation Signatures).
 
 ## Plateformes
 
@@ -117,4 +118,7 @@ La géométrie du trait n'a pas de rôle de Gamme : elle se lit dans les primiti
 | React | `SectionTitle` | un `<h2>` ou `<h3>` (prop de niveau) et le trait en `<span aria-hidden="true">` ; aucune primitive de Base UI (ADR 0013) | Webigestion |
 | PHP | `.ws-section-title` | le même HTML, le trait en pseudo-élément, à la place des filets verticaux du tableau de bord | `plugin-webisport` |
 
-La géométrie du trait n'est exportée aujourd'hui qu'en Dart. Sa largeur, sa hauteur et son inclinaison deviennent trois primitifs des sorties CSS des Outils, en variables `--ws-*`, que le web écrirait sinon en dur, ce que `hardcoded-spacing` refuse : ils entrent dans la source (`tokens/`) au code du premier Support web qui pose le trait (arbitrage de Victor, #24).
+La géométrie du trait sort en trois rôles des Outils (arbitrage de Victor, #24 ; livrés avec #73) :
+
+- **web** : `--ws-band-marker-width`, `--ws-band-marker-height` et `--ws-band-marker-skew` dans `outils.css`. L'inclinaison porte son unité (`-18deg`) et se pose telle quelle : `transform: skewX(var(--ws-band-marker-skew))`. Le pont Tailwind n'a pas de classe à leur nom : on les lit entre parenthèses (`w-(--ws-band-marker-width)`, `h-(--ws-band-marker-height)`, `skew-x-(--ws-band-marker-skew)`) ;
+- **Flutter** : `WsTokens.bandMarkerWidth`, `WsTokens.bandMarkerHeight` et `WsTokens.bandMarkerSkew`, un nombre de degrés à convertir en radians.

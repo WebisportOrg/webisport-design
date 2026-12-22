@@ -160,6 +160,12 @@ abstract final class WsTokens {
   static const BoxShadow shadowHard = BoxShadow(color: Color(0xFFAEB8C3), offset: Offset(2, 3), blurRadius: 0, spreadRadius: 0);
   /// Le relief doux, neutre et unique, à deux couches.
   static const List<BoxShadow> shadowSoft = [BoxShadow(color: Color(0x0D15191E), offset: Offset(0, 1), blurRadius: 2, spreadRadius: 0), BoxShadow(color: Color(0x1215191E), offset: Offset(0, 3), blurRadius: 10, spreadRadius: 0)];
+  /// La largeur du trait oblique (Signature 4).
+  static const double bandMarkerWidth = 5;
+  /// La hauteur du trait oblique (Signature 4).
+  static const double bandMarkerHeight = 16;
+  /// L’inclinaison du trait oblique, en degrés (Signature 4).
+  static const double bandMarkerSkew = -18;
   /// L’épaisseur de l’anneau de focus (ADR 0009).
   static const double focusWidth = 2;
   /// Le décalage de l’anneau de focus (ADR 0009).
