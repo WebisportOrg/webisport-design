@@ -33,7 +33,11 @@ export const ADAPTIVE_SAFE_ZONE = 66 / 108
 const CREST_IN_BADGE = 0.9
 
 const escape = (text: string) =>
-  text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+  text
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
 const n = (v: number) => Number(v.toFixed(2)).toString()
 
 /** La mention de Webisport sur un Support d'un Club, à ses places fixes (ADR 0001). */
@@ -74,9 +78,16 @@ const ADVANCE_OF = new Map(
   ),
 )
 
+/**
+ * Les capitales de la Signature 1, écrites dans le SVG : un moteur qui en fait un PNG n'applique pas
+ * toujours `text-transform`, et l'image perdrait ses capitales et son centrage. L'appelant écrit en
+ * casse normale (`uppercase-in-source` tient dans sa source), et `aria-label` garde cette casse.
+ */
+const capitals = (text: string) => text.toLocaleUpperCase('fr')
+
 /** La largeur d'un texte en capitales Fjalla One, en cadratins. */
-const capsWidth = (text: string) =>
-  [...text.toUpperCase().normalize('NFD').replace(/\p{M}/gu, '')].reduce(
+const capsWidth = (caps: string) =>
+  [...caps.normalize('NFD').replace(/\p{M}/gu, '')].reduce(
     (sum, sign) => sum + (ADVANCE_OF.get(sign) ?? 0.48),
     0,
   )
@@ -155,7 +166,7 @@ ${roundBadge(crest, width / 2, height / 2, width / 3)}
 
 /**
  * Le visuel de la fiche Google Play (1024 × 500) : le chrome, l'Écusson sur sa pastille à gauche, le
- * nom du Club en Fjalla One, en capitales par le style, à l'encre posée sur le chrome, précédé
+ * nom du Club en Fjalla One, en capitales, à l'encre posée sur le chrome, précédé
  * du trait oblique debout à l'accent (Signature 4) ; « Propulsé par Webisport » en bas à droite.
  */
 export function storeFeatureGraphic({
@@ -167,17 +178,18 @@ export function storeFeatureGraphic({
   const [width, height] = [1024, 500]
   const diameter = 300
   const x = 72 + diameter + 48
+  const name = capitals(clubName)
   // Le trait et le nom tiennent avant la marge de droite.
   const fontSize = Math.min(
     72,
-    Math.floor((width - 48 - x) / (MARK_ADVANCE + CAP_ADVANCE * clubName.length)),
+    Math.floor((width - 48 - x) / (MARK_ADVANCE + CAP_ADVANCE * name.length)),
   )
   const baseline = height / 2 + (CAP_HEIGHT * fontSize) / 2
   return `${open(width, height)}
 <rect width="${width}" height="${height}" fill="${theme.chrome}"/>
 ${roundBadge(crest, 72 + diameter / 2, height / 2, diameter)}
 ${obliqueMark(x, baseline, fontSize, theme.accent)}
-<text x="${n(x + MARK_ADVANCE * fontSize)}" y="${n(baseline)}" font-family="${CREST_SOCLE.displayFont}" font-size="${fontSize}" fill="${ink}" style="text-transform:uppercase">${escape(clubName)}</text>
+<text x="${n(x + MARK_ADVANCE * fontSize)}" y="${n(baseline)}" font-family="${CREST_SOCLE.displayFont}" font-size="${fontSize}" fill="${ink}" aria-label="${escape(clubName)}">${escape(name)}</text>
 <text x="${width - 48}" y="${height - 32}" text-anchor="end" font-family="${CREST_SOCLE.textFont}" font-size="20" fill="${ink}">${POWERED_BY}</text>
 </svg>
 `
@@ -207,8 +219,8 @@ function wrap(words: string[], first: number, max: number): string[] {
 }
 
 /**
- * Une capture de la fiche App Store ou Google Play : le chrome du Club, une légende en Fjalla One à
- * l'encre posée sur le chrome, centrée, le trait oblique debout à l'accent devant sa première ligne,
+ * Une capture de la fiche App Store ou Google Play : le chrome du Club, une légende en Fjalla One, en
+ * capitales, à l'encre posée sur le chrome, centrée, le trait oblique debout à l'accent devant sa première ligne,
  * la capture de l'app posée telle quelle dessous, et « Propulsé par Webisport » en pied. Une capture de la démo porte
  * « Données de démonstration » (règle `feature-without-proof`). La légende ne promet rien que
  * l'app ne fasse (catalogue « fonctions et preuves ») : elle vient de l'équipe, jamais d'ici.
@@ -231,7 +243,7 @@ export function storeScreenshot({
   const { width, height } = STORE_SCREENSHOT_SIZES[store]
   const unit = width / 1080
   const margin = 64 * unit
-  const words = caption.split(/\s+/).filter(Boolean)
+  const words = capitals(caption).split(/\s+/).filter(Boolean)
   const longest = Math.max(...words.map((word) => word.length), 1)
   const room = width - 2 * margin
   // Un mot plus long que la ligne réduit toute la légende : il ne se coupe pas.
@@ -267,7 +279,7 @@ export function storeScreenshot({
     `<text x="${n(width / 2)}" y="${n(y)}" text-anchor="middle" font-family="${CREST_SOCLE.textFont}" font-size="${small}" fill="${ink}">${text}</text>`
   return `${open(width, height)}
 <rect width="${width}" height="${height}" fill="${theme.chrome}"/>
-<text x="${n(width / 2)}" y="${n(top)}" text-anchor="middle" font-family="${CREST_SOCLE.displayFont}" font-size="${fontSize}" fill="${ink}" style="text-transform:uppercase">${tspans}</text>
+<text x="${n(width / 2)}" y="${n(top)}" text-anchor="middle" font-family="${CREST_SOCLE.displayFont}" font-size="${fontSize}" fill="${ink}" aria-label="${escape(caption)}">${tspans}</text>
 ${obliqueMark(markX, top, fontSize, theme.accent)}
 <image href="${escape(screenshot.href)}" x="${n((width - w) / 2)}" y="${n(shotTop)}" width="${n(w)}" height="${n(h)}" preserveAspectRatio="xMidYMid meet"/>
 ${demo ? `${note(footer - small * 1.5, 'Données de démonstration')}\n` : ''}${note(footer, POWERED_BY)}

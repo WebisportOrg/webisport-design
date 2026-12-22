@@ -35,8 +35,8 @@ interface Box {
 }
 /**
  * Rend un SVG avec les vraies polices, puis donne le cadre du trait oblique et celui du texte de sa
- * ligne, dans les unités du SVG. Le moteur ignore `text-transform` : les textes d'essai sont déjà
- * en capitales.
+ * ligne, dans les unités du SVG. Le moteur ignore `text-transform` : les capitales doivent donc être
+ * dans le SVG, et les textes d'essai sont en casse normale.
  */
 function rendered(svg: string, resolution = 1080): { mark: Box; line: Box } {
   const render = new Resvg(svg, {
@@ -127,7 +127,7 @@ describe('storeFeatureGraphic', () => {
     expect(svg).toMatch(/viewBox="0 0 1024 500"/)
     expect(svg).toContain('<rect width="1024" height="500" fill="#1b32b5"/>')
     expect(image(svg).x + image(svg).w).toBeLessThan(1024 / 2)
-    expect(svg).toMatch(/<text [^>]*font-family="Fjalla One[^"]*"[^>]*>US Exemple<\/text>/)
+    expect(svg).toMatch(/<text [^>]*font-family="Fjalla One[^"]*"[^>]*>US EXEMPLE<\/text>/)
   })
 
   it('un nom long réduit sa taille pour tenir à droite de l’Écusson ; un nom court reste à 72 px', () => {
@@ -143,7 +143,7 @@ describe('storeFeatureGraphic', () => {
   })
 
   it('pose le trait oblique debout devant le nom, court ou long, et rien dessous', () => {
-    for (const clubName of ['US EXEMPLE', 'ASSOCIATION SPORTIVE DE LA VALLÉE DU MODÈLE']) {
+    for (const clubName of ['US Exemple', 'Association sportive de la Vallée du Modèle']) {
       const svg = storeFeatureGraphic({ crest, theme, clubName })
       const { mark, line } = rendered(svg, 3072)
       expectMarkBefore({ mark, line })
@@ -160,6 +160,14 @@ describe('storeFeatureGraphic', () => {
     const mention = /<text x="([\d.]+)" y="([\d.]+)"[^>]*>Propulsé par Webisport</.exec(svg)
     expect(Number(mention?.[1])).toBeGreaterThan(1024 / 2)
     expect(Number(mention?.[2])).toBeGreaterThan(500 - 48)
+  })
+
+  it('écrit le nom en capitales françaises et garde sa casse d’origine pour qui le lit', () => {
+    const svg = storeFeatureGraphic({ crest, theme, clubName: 'Étoile du Cœur « A&B »' })
+    expect(svg).toMatch(
+      /<text [^>]*aria-label="Étoile du Cœur « A&amp;B »"[^>]*>ÉTOILE DU CŒUR « A&amp;B »</,
+    )
+    expect(svg).not.toContain('text-transform')
   })
 
   it('échappe le nom du Club', () => {
@@ -211,7 +219,7 @@ describe('storeScreenshot', () => {
     const legende = attribut(svg, 'text', 'y')
     expect(legende).toBeLessThan(y)
     expect(svg).toMatch(/<text [^>]*font-family="Fjalla One[^"]*"/)
-    expect(lignes(svg).join(' ')).toBe(caption)
+    expect(lignes(svg).join(' ')).toBe('LES CONVOCATIONS DU WEEK-END')
   })
 
   it('se termine par « Propulsé par Webisport », sous la capture', () => {
@@ -233,10 +241,10 @@ describe('storeScreenshot', () => {
   it('pose le trait debout devant la première ligne, l’ensemble centré', () => {
     for (const store of ['app-store', 'google-play'] as const)
       for (const text of [
-        'VOS MATCHS',
-        'LES CONVOCATIONS DU WEEK-END',
-        'LES RÉSULTATS, LES CLASSEMENTS ET LES CONVOCATIONS DE TOUTES LES ÉQUIPES',
-        'ILLIMITÉ ET WWW MMM',
+        'Vos matchs',
+        'Les convocations du week-end',
+        'Les résultats, les classements et les convocations de toutes les équipes',
+        'Illimité et www mmm',
       ]) {
         const { width } = STORE_SCREENSHOT_SIZES[store]
         const svg = storeScreenshot({ theme, screenshot, caption: text, store })
@@ -249,7 +257,7 @@ describe('storeScreenshot', () => {
   })
 
   it('un mot plus long que la ligne réduit la taille, sans déborder', () => {
-    const caption = 'INTERDÉPARTEMENTALEMENT VÔTRE'
+    const caption = 'Interdépartementalement vôtre'
     const svg = storeScreenshot({ theme, screenshot, caption, store: 'google-play' })
     const { mark, line } = rendered(svg)
     expectMarkBefore({ mark, line })
@@ -260,7 +268,9 @@ describe('storeScreenshot', () => {
     const long = 'Les résultats, les classements et les convocations de toutes les équipes'
     const svg = storeScreenshot({ theme, screenshot, caption: long, store: 'google-play' })
     expect(lignes(svg).length).toBeGreaterThan(1)
-    expect(lignes(svg).join(' ')).toBe(long)
+    expect(lignes(svg).join(' ')).toBe(
+      'LES RÉSULTATS, LES CLASSEMENTS ET LES CONVOCATIONS DE TOUTES LES ÉQUIPES',
+    )
     const taille = attribut(svg, 'text', 'font-size')
     for (const l of lignes(svg)) expect(0.62 * taille * l.length).toBeLessThanOrEqual(1080 - 2 * 64)
   })
