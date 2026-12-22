@@ -81,7 +81,8 @@ const ADVANCE_OF = new Map(
 /**
  * Les capitales de la Signature 1, écrites dans le SVG : un moteur qui en fait un PNG n'applique pas
  * toujours `text-transform`, et l'image perdrait ses capitales et son centrage. L'appelant écrit en
- * casse normale (`uppercase-in-source` tient dans sa source), et `aria-label` garde cette casse.
+ * casse normale, et `aria-label` garde cette casse : une exception nommée de `uppercase-in-source`
+ * (Victor, #65).
  */
 const capitals = (text: string) => text.toLocaleUpperCase('fr')
 

@@ -156,11 +156,11 @@ personInitials('Nadia') // « Na » : un seul mot donne ses deux premières lett
 clubInitials('Racing Club de la Plaine') // « RC » : les articles et « de » ne comptent pas
 ```
 
-Les cas de la règle sont dans `initiales/vecteurs.json` (`person` et `club`, chacun `{ name, initials }`) : une autre implémentation, comme celle du plugin, s'y vérifie. Le portage PHP du plugin, qui calcule les initiales côté serveur, est la seule exception nommée de `uppercase-in-source` : il met la première lettre en capitale dans la fonction ou la méthode qui la porte, nommée `initial`, `initials`, `…_initials` ou `…Initials` (#54).
+Les cas de la règle sont dans `initiales/vecteurs.json` (`person` et `club`, chacun `{ name, initials }`) : une autre implémentation, comme celle du plugin, s'y vérifie. Le portage PHP du plugin, qui calcule les initiales côté serveur, est une des deux exceptions nommées de `uppercase-in-source` : il met la première lettre en capitale dans la fonction ou la méthode qui la porte, nommée `initial`, `initials`, `…_initials` ou `…Initials` (#54).
 
 ## Les gabarits de l'Écusson : `@webisport/design/crest-templates`
 
-Pour préparer une nouvelle version d'Application de Club depuis l'Écusson du Club et son Thème résolu, sans rien inventer (récit 48). Chaque fonction rend un SVG, à passer en PNG par l'outil de son choix ; l'Écusson y est posé tel quel, proportions gardées, sur une pastille claire. Les gabarits des fiches des stores se terminent par « Propulsé par Webisport », loin de l'Écusson (ADR 0001, 0010) ; le trait oblique y est debout, à l'accent, devant le nom du Club ou la première ligne de la légende (ADR 0016). Le nom et la légende se passent en casse normale : le gabarit écrit lui-même leurs capitales dans le SVG, puisqu'un moteur de rendu peut ignorer `text-transform`, et garde la casse d'origine en `aria-label`.
+Pour préparer une nouvelle version d'Application de Club depuis l'Écusson du Club et son Thème résolu, sans rien inventer (récit 48). Chaque fonction rend un SVG, à passer en PNG par l'outil de son choix ; l'Écusson y est posé tel quel, proportions gardées, sur une pastille claire. Les gabarits des fiches des stores se terminent par « Propulsé par Webisport », loin de l'Écusson (ADR 0001, 0010) ; le trait oblique y est debout, à l'accent, devant le nom du Club ou la première ligne de la légende (ADR 0016). Le nom et la légende se passent en casse normale : le gabarit écrit lui-même leurs capitales dans le SVG, puisqu'un moteur de rendu peut ignorer `text-transform`, et garde la casse d'origine en `aria-label`. C'est l'autre exception nommée de `uppercase-in-source` (#65).
 
 ```js
 import {

@@ -81,17 +81,18 @@ rule:
     - regex: '(?:linear|radial|conic)-gradient\('
     - regex: '\b(?:backdrop-)?filter\s*:[^;]*\bblur\(\s*(?:0*[1-9]|0*\.0*[1-9]|[a-z]+\()'
     - regex: '(?:^|\s)(?:[\w-]+:)*(?:bg-gradient-|bg-linear-|bg-radial|bg-conic)'
-    - regex: '(?:^|\s)(?:[\w-]+:)*(?:backdrop-)?blur(?:-[a-z0-9]+|-\[(?:length:)?(?:0*[1-9]|0*\.0*[1-9]|[a-z]+\()[^\]\s]*\]|-\([^)\s]*\))?(?:\s|$)'
+    - regex: '(?:^|\s)(?:[\w-]+:)*(?:backdrop-)?blur(?:-[a-mo-z0-9][a-z0-9]*|-\[(?:length:)?(?:0*[1-9]|0*\.0*[1-9]|[a-z]+\()[^\]\s]*\]|-\([^)\s]*\))?(?:\s|$)'
     - regex: '(?:^|\s)(?:[\w-]+:)*(?:drop-shadow|text-shadow)(?:-[a-z0-9]+)?(?:\s|$)'
     - regex: '(?:^|\s)(?:[\w-]+:)*shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl|inner))?(?:\s|$)'
     # La couleur d'un sujet donnée par une classe à l'ombre décalée de la même liste.
     - all:
         - regex: '(?:^|\s)shadow-(?:(?:hard|soft)(?:\s|$)|\[(?:[^\]\s]*,_?)?(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}(?:_(?:var\([^()]*\)|#[0-9a-fA-F]+))?[,\]])'
-        - not: { regex: '(?:^|\s)shadow-\[(?:inset_|0(?:px)?_0(?:px)?[_\]])' }
-        - any:
-            - regex: '(?:^|\s)shadow-(?:(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)|\[color:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\]|\(color:--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))(?:/\S+)?(?:\s|$)'
-            - regex: '(?:^|\s)(?:[\w-]+:)+shadow-(?:(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)|\[color:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\]|\(color:--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))(?:/\S+)?(?:\s|$)'
-              not: { regex: ':shadow-(?:\[|\(|(?:hard|soft|none)(?:\s|$))' }
+        - regex: '(?:^|\s)shadow-(?:(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)|\[color:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\]|\(color:--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))(?:/\S+)?(?:\s|$)'
+        - not: { regex: '(?:^|\s)shadow-(?:\[(?:[^\]\s]*,_?)?(?:inset_|0[a-z]*_0[a-z]*[_\]])|\[[^\]\s]*_inset[,\]]|\[(?:[a-z-]+:)?var\(|\((?:[a-z-]+:)?--)' }
+    - all:
+        - regex: '(?:^|[\s:])shadow-(?:(?:hard|soft)(?:\s|$)|\[(?:[^\]\s]*,_?)?(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}(?:_(?:var\([^()]*\)|#[0-9a-fA-F]+))?[,\]])'
+        - regex: '(?:^|[\s:])shadow-(?:(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)|\[color:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\]|\(color:--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))(?:/\S+)?(?:\s|$)'
+        - not: { regex: '(?:^|[\s:])shadow-(?:\[(?:[^\]\s]*,_?)?(?:inset_|0[a-z]*_0[a-z]*[_\]])|\[[^\]\s]*_inset[,\]]|\[(?:[a-z-]+:)?var\(|\((?:[a-z-]+:)?--)' }
     # Un flou dans un style en objet : `backdropFilter: 'blur(4px)'`.
     - regex: '\bblur\(\s*(?:0*[1-9]|0*\.0*[1-9]|[a-z]+\()'
       inside:
