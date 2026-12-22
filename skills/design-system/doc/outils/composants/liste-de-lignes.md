@@ -24,10 +24,10 @@ La Liste de lignes tient des lignes courtes de texte libre, que l'équipe ajoute
 La Liste de lignes se pose dans une [Carte](carte.md), sous un [Titre de section](titre-de-section.md) qui la nomme (« Hors du Chantier »).
 
 1. **Liste** : un `<ul>` nommé par le Titre de section, sans puces visibles.
-2. **Ligne** : son texte, en `text`, DM Sans `font-size-body-dense` et `line-height-body-dense` ; retrait vertical de `space-12` ; un filet `line` de 1 px sépare deux lignes.
+2. **Ligne** : son texte, en `text`, DM Sans `font-size-body-dense` et `line-height-body-dense` ; retrait vertical de `space-16` ; un filet `line` de 1 px sépare deux lignes.
 3. **Mention** (facultative) : à la suite du texte, entre parenthèses, en `text-muted` (« (Tâche Écartée « Choisir un outil de programmation des posts ») »).
 4. **Gestes** : un ou deux [Boutons](bouton.md) discrets compacts, en `colored-text`, chacun avec son icône et son libellé visible (`add_task` « En faire une Tâche », `close` « Retirer »), à droite du texte, alignés en haut, à `space-16` du texte et à `space-8` l'un de l'autre.
-5. **Ajout** : au pied de la liste, à `space-16` sous la dernière ligne, un [Champ](champ.md) de texte court, à libellé visible (« Ajouter une question »), et à sa droite un Bouton secondaire « Ajouter », précédé de l'icône `add`. Pas de Fenêtre.
+5. **Ajout** : au pied de la liste, à `space-16` sous la dernière ligne, un [Champ](champ.md) de texte court, à libellé visible (« Ajouter une question »), et à sa droite un Bouton secondaire « Ajouter », à la Teinte du Thème, précédé de l'icône `add`. Pas de Fenêtre.
 6. **Vide** : une phrase en `text-muted` à la place de la liste, donnée par l'appelant (« Rien d'écarté pour l'instant. »), au-dessus de l'Ajout.
 
 ## Variantes
@@ -125,8 +125,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | `line-height-body-dense` | 20 px | le texte, la mention |
 | `control-height-compact` | 32 px | la hauteur des gestes |
 | `space-8` | 8 px | l'écart entre deux gestes ; entre le texte et les gestes passés dessous |
-| `space-12` | 12 px | le retrait vertical d'une ligne |
-| `space-16` | 16 px | l'écart entre le texte et les gestes ; au-dessus de l'Ajout |
+| `space-16` | 16 px | le retrait vertical d'une ligne ; l'écart entre le texte et les gestes ; au-dessus de l'Ajout |
 | `target-pointer` | 24 px | la cible minimale d'un geste |
 | `focus` | `#15191e` | l'anneau de focus |
 | `focus-backing` | `#ffffff` | le contre-anneau de focus |

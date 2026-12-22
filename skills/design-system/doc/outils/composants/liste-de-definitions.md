@@ -21,7 +21,7 @@ La Liste de définitions montre les données d'une fiche, une paire par donnée 
 ## Anatomie
 
 1. **Liste** : un `<dl>` sur le web, une colonne de paires dans l'app. Aucun fond ni cadre propre : elle prend celui de son conteneur.
-2. **Paire** : une ligne, séparée de la suivante par un filet de 1 px `line` ; pas de filet sous la dernière. Retrait vertical `space-8` au-dessus et au-dessous du texte.
+2. **Paire** : une ligne, séparée de la suivante par un filet de 1 px `line` ; pas de filet sous la dernière. Retrait vertical `space-12` au-dessus et au-dessous du texte ; la première paire n'en a pas au-dessus, ni la dernière au-dessous, quand la Liste ouvre ou ferme une Carte.
 3. **Terme** (`<dt>`) : DM Sans, `text-muted`, `font-weight-regular`.
 4. **Valeur** (`<dd>`) : DM Sans, `text`, `font-weight-regular` ; coupée aux mots longs (une adresse e-mail, une URL), jamais tronquée.
 
@@ -101,7 +101,7 @@ Le filet `line` entre les paires est décoratif : il ne délimite aucun composan
 | `font-size-body` | 16 px | le corps, dans l'app |
 | `line-height-body` | 24 px | l'interligne, dans l'app |
 | `space-4` | 4 px | l'écart entre terme et valeur, variante empilée |
-| `space-8` | 8 px | le retrait vertical d'une paire |
+| `space-12` | 12 px | le retrait vertical d'une paire |
 | `space-16` | 16 px | l'écart entre terme et valeur, variante en ligne |
 <!-- jetons:fin -->
 

@@ -15,7 +15,7 @@ La Carte regroupe un contenu qui va ensemble, à côté d'autres : les Interlocu
 
 - Le corps d'une fiche est une [Liste de définitions](liste-de-definitions.md), dans une Carte ou à même la page.
 - Des éléments à comparer sont une [Table](table.md) ou une liste à filets. Une rangée de Cartes égales ne porte que des chiffres ou des étapes (`card-kit`).
-- Des chiffres clés sont une [Bande de chiffres](bande-de-chiffres.md), faite de Cartes de chiffres, qui ont leur propre Fiche.
+- Des chiffres clés sont une [Bande de chiffres](bande-de-chiffres.md), faite de [Cartes de chiffres](carte-de-chiffres.md), un autre Composant.
 - Un message posé au-dessus d'un contenu est un [Avis](avis.md) ; une section qu'on replie, une [Section repliable](section-repliable.md).
 
 ## Anatomie

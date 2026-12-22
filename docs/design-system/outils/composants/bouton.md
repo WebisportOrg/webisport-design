@@ -17,7 +17,7 @@ Le Bouton déclenche une action sur l'écran où l'on est : enregistrer, ajouter
 - **Aucun Bouton n'est gris** (`grey-button`) : le gris ne dit que le désactivé, et ce qui se clique porte la couleur du Club.
 - **Un Bouton agit, un Lien mène ailleurs** (`button-or-link`). Une fiche, un autre écran, un site web, un numéro à appeler est un [Lien](lien.md) souligné : le nom d'un Club dans « Ma journée », « Voir toutes les Inscriptions », « Ouvrir la Demo ». Une seule navigation prend l'allure d'un Bouton : celle qui ouvre la page où l'action commence (« Ajouter un licencié », qui ouvre son formulaire). Ce Bouton se rend sur un `<a href>` et garde le rôle `link`.
 - **Une action destructrice** prend la variante danger, et passe par une [Confirmation](confirmation.md) si elle ne se défait pas.
-- **Un réglage qui prend effet tout de suite** est un [Interrupteur](interrupteur.md), pas un Bouton qui bascule. Un filtre qui bascule (une Carte d'une Bande de chiffres, une Puce de filtre) garde la Fiche de son Composant.
+- **Un réglage qui prend effet tout de suite** est un [Interrupteur](interrupteur.md), pas un Bouton qui bascule. Un filtre qui bascule (une [Carte de chiffres](carte-de-chiffres.md) compacte, une Puce de filtre) garde la Fiche de son Composant.
 - **Une liste d'actions secondaires** sur une ligne de Table va dans un [Menu](menu.md), derrière un Bouton « Actions ».
 
 ## Anatomie
