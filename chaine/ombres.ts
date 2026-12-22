@@ -12,9 +12,11 @@
 //
 // Un faux positif sur un Floor, sans Levée possible, est pire qu'un oubli : dans le doute, elle
 // laisse passer et la relecture juge. En Tailwind, une couleur dans sa propre classe
-// (`shadow-error`) n'est refusée qu'avec, dans la même liste, l'ombre décalée qu'elle colore à coup
-// sûr. Passent donc une couleur seule, et une couleur sous variante (`focus:`) quand la liste a
-// aussi un anneau, un filet intérieur ou une ombre inconnue.
+// (`shadow-error`) n'est refusée qu'avec, dans la même liste, une ombre décalée sous exactement la
+// même variante, ou sans variante toutes les deux, et sans anneau, filet intérieur ni ombre inconnue
+// sous cette variante. Deux variantes différentes passent toujours. Une expression régulière ne sait
+// pas comparer deux variantes quelconques : seules celles de `VARIANTS` sont jugées, les autres
+// passent.
 import { q } from './garde-fous.ts'
 
 /** Un `calc()`, ses parenthèses imbriquées sur deux niveaux, comme celles d'un `var()`. */
@@ -63,10 +65,20 @@ const OFFSET_SHADOW = String.raw`shadow-(?:(?:hard|soft)(?:\s|$)|\[(?:[^\]\s]*,_
 /** La classe qui donne à une ombre la couleur d'un sujet. */
 const COLOR_CLASS = String.raw`shadow-(?:${ROLE}|\[color:${ROLE_COLOR}\]|\(color:--(?:ws|color)-${ROLE}\))(?:/\S+)?(?:\s|$)`
 /** Un anneau, un filet intérieur ou une ombre inconnue : la couleur est peut-être la sienne. */
-const OTHER_SHADOW = String.raw`shadow-(?:\[(?:[^\]\s]*,_?)?(?:inset_|0[a-z]*_0[a-z]*[_\]])|\[[^\]\s]*_inset[,\]]|\[(?:[a-z-]+:)?var\(|\((?:[a-z-]+:)?--)`
-/** Le début d'une classe sans variante, puis d'une classe avec ou sans. */
-const BARE = String.raw`(?:^|\s)`
-const ANY_VARIANT = String.raw`(?:^|[\s:])`
+const OTHER_SHADOW = String.raw`shadow-(?:\[(?:[^\]\s]*[,)]_?)?(?:[a-zA-Z#][\w#-]*_)?(?:inset_|0[a-z]*_0[a-z]*[_\]])|\[[^\]\s]*_inset[,\]]|\[(?:(?:shadow|length):)?var\(|\((?:(?:shadow|length):)?--)`
+/** Les variantes sous lesquelles une ombre et sa couleur se jugent ensemble ; la première : aucune. */
+const VARIANTS = [
+  '',
+  'hover:',
+  'focus:',
+  'focus-visible:',
+  'active:',
+  'sm:',
+  'md:',
+  'lg:',
+  'xl:',
+  '2xl:',
+]
 
 const regexes = (list: string[]) => list.map((r) => `    - regex: ${q(r)}\n`).join('')
 
@@ -129,8 +141,8 @@ ${regexes([
   String.raw`${CLASS}(?:backdrop-)?blur(?:-[a-mo-z0-9][a-z0-9]*|-\[(?:length:)?(?:0*[1-9]|0*\.0*[1-9]|[a-z]+\()[^\]\s]*\]|-\([^)\s]*\))?(?:\s|$)`,
   String.raw`${CLASS}(?:drop-shadow|text-shadow)(?:-[a-z0-9]+)?(?:\s|$)`,
   String.raw`${CLASS}shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl|inner))?(?:\s|$)`,
-])}    # La couleur d'un sujet donnée par une classe à l'ombre décalée de la même liste.
-${[BARE, ANY_VARIANT]
+])}    # La couleur d'un sujet donnée par une classe à l'ombre décalée de la même liste, variante par variante.
+${VARIANTS.map((variant) => String.raw`(?:^|\s)${variant}`)
   .map(
     (start) => `    - all:
         - regex: ${q(`${start}${OFFSET_SHADOW}`)}
