@@ -2,7 +2,7 @@
 // ?v=A|B|C &e=accueil|liste|fiche|formulaire|icones &t=jaune|rouge|vert|grenat, et p1…p7 pour les sept points.
 // Données entièrement fictives. Aucun enregistrement.
 (() => {
-  const VARIANTES = { A: 'Tableau de bord assaini', B: 'Tribune', C: 'Programme vivant' }
+  const VARIANTES = { A: 'Tableau de bord assaini', D: 'Tableau de bord en couleurs', B: 'Tribune', C: 'Programme vivant' }
   const ECRANS = { accueil: 'Accueil', liste: 'Inscriptions', fiche: 'Fiche licencié', formulaire: 'Formulaire', icones: 'Icône Inscriptions' }
   const POINTS = [
     ['accent', 'Seconde couleur du Club', { absente: 'Absente', touche: 'En touche' }],
@@ -15,12 +15,16 @@
   ]
   const DEFAUTS = {
     A: ['absente', 'egales', 'confort', 'teintes', 'titres', 'nets', 'flottant'],
+    D: ['absente', 'egales', 'confort', 'teintes', 'titres', 'nets', 'flottant'],
     B: ['touche', 'dominante', 'confort', 'neutres', 'titres', 'ronds', 'coquille'],
     C: ['touche', 'egales', 'compactes', 'neutres', 'partout', 'nets', 'coquille'],
   }
   const q = new URLSearchParams(location.search || location.hash.slice(1))
   const S = { v: VARIANTES[q.get('v')] ? q.get('v') : 'A', e: ECRANS[q.get('e')] ? q.get('e') : 'accueil', t: THEMES[q.get('t')] ? q.get('t') : 'jaune', p: {}, filtre: '', nu: q.has('nu') }
   POINTS.forEach(([, , o], i) => { if (o[q.get('p' + (i + 1))]) S.p[i] = q.get('p' + (i + 1)) })
+  // D reprend la composition de A, et rend sa couleur à chaque sujet : club = licenciés, violet = app et paiement en ligne,
+  // vert = argent reçu, cyan = à venir, orange = à traiter, rose = en retard ou refusé.
+  const comme = (v) => S.v === v || (S.v === 'D' && v === 'A')
   const val = (i) => S.p[i] ?? DEFAUTS[S.v][i]
 
   const i = (n, c = '') => `<span class="i ${c}" aria-hidden="true">${n}</span>`
@@ -30,7 +34,7 @@
   }
   const metier = (n) => `<span class="metier" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${METIER[n]}</svg></span>`
   const ecusson = () => { const v = THEMES[S.t].vars; return `<svg class="ecusson" viewBox="0 0 38 44" role="img" aria-label="Écusson du FC Belleroche"><path d="M2 3h34v22c0 9-8 14-17 18C10 39 2 34 2 25z" fill="#fff"/><path d="M4 5h30v20c0 8-7 12-15 16C11 37 4 33 4 25z" fill="${v.chrome}"/><path d="M4 21 34 7v11L6 31c-1.300-2-2-4-2-6z" fill="${v.accent}"/><circle cx="19" cy="21" r="6" fill="#fff"/><path d="m19 17 3.600 2.600-1.400 4.200h-4.400l-1.400-4.200z" fill="${v.chrome}"/></svg>` }
-  const statut = (t) => { const [c, ic] = { Payé: ['ok', 'check'], Payée: ['ok', 'check'], 'Partiellement payé': ['warn', 'schedule'], 'En attente': ['warn', 'schedule'], Impayé: ['err', 'error'], 'En retard': ['err', 'error'], 'Pièce refusée': ['err', 'error'], Programmée: ['', 'calendar_today'], Validée: ['ok', 'check'], 'Saisie manuelle': ['', 'edit'], 'Compte créé': ['ok', 'check'] }[t] ?? ['', 'schedule']; return `<span class="statut ${c}">${i(ic, 's')}${t}</span>` }
+  const statut = (t) => { const [c, ic] = { Payé: ['ok', 'check'], Payée: ['ok', 'check'], 'Partiellement payé': ['warn', 'schedule'], 'En attente': ['warn', 'schedule'], Impayé: ['err', 'error'], 'En retard': ['err', 'error'], 'Pièce refusée': ['err', 'error'], Programmée: [S.v === 'D' ? 'cyan' : '', 'calendar_today'], Validée: ['ok', 'check'], 'Saisie manuelle': ['', 'edit'], 'Compte créé': ['ok', 'check'] }[t] ?? ['', 'schedule']; return `<span class="statut ${c}">${i(ic, 's')}${t}</span>` }
   const CAT = { U6: 'c3', U13: 'c1', Seniors: 'c2', Dirigeant: 'c4', 'U13 F': 'c1' }
   const eti = (t) => `<span class="eti ${CAT[t] ?? ''}">${t}</span>`
   const ini = (n) => n.split(' ').map((x) => x[0]).join('').slice(0, 2)
@@ -52,10 +56,10 @@
   const actif = () => (S.e === 'accueil' ? 'accueil' : 'liste')
   const assistant = `<button class="b assistant-coquille">${i('auto_awesome')}Assistant</button>`
   const laterale = () => `<aside class="laterale chrome"><div class="laterale-dedans">
-    <a class="club" ${va('accueil')}>${ecusson()}<span>FC Belleroche</span></a>
+    ${S.v === 'D' ? `<div class="pied tete-d">${portrait('Inès Carrel', 'clair')}<span>Inès Carrel<small>FC Belleroche</small></span><span class="pousse">${ecusson()}</span></div>` : `<a class="club" ${va('accueil')}>${ecusson()}<span>FC Belleroche</span></a>`}
     <nav class="nav" aria-label="Navigation principale">${NAV.map(([t, l]) => `${t ? `<h2>${t}</h2>` : ''}<ul>${l.map(([ic, n, to]) => `<li><a ${va(to ?? '')} ${to && to === actif() ? 'aria-current="page"' : ''}>${ic[0] === '@' ? metier(ic.slice(1)) : i(ic, to === actif() ? 'plein' : '')}${n}</a></li>`).join('')}</ul>`).join('')}</nav>
     ${assistant}
-    <div class="pied">${portrait('Inès Carrel', 'clair')}<span>Inès Carrel</span></div></div></aside>`
+    ${S.v === 'D' ? '' : `<div class="pied">${portrait('Inès Carrel', 'clair')}<span>Inès Carrel</span></div>`}</div></aside>`
   const haut = () => `<div class="haut ${''}"><button class="b burger" aria-label="Ouvrir le menu" data-burger>${i('menu', 'l')}</button>
     <a class="club telephone" ${va('accueil')}>${ecusson()}<span>FC Belleroche</span></a>
     <label class="recherche">${i('search')}<span class="lu">Rechercher</span><input placeholder="Un licencié, un paiement, une équipe"></label>
@@ -78,17 +82,26 @@
     ['groups', '70', 'Licenciés', 'tous ont un compte app', ''],
     ['folder_open', '1', 'Dossier incomplet', 'une pièce à fournir', ''],
   ]
-  const kpi = ([ic, n, l, d, c]) => `<a class="kpi" ${va('liste')}><span class="pastille ${c}">${i(ic, 'l')}</span><span><b>${n}</b><span class="lib">${l}</span><span class="det">${d}</span></span></a>`
+  const KPI_D = [
+    ['groups', '70', 'Licenciés', 'saison 2026-2027', ''],
+    ['phone_iphone', '70', 'Comptes app', 'tous les licenciés', 'violet'],
+    ['folder_open', '1', 'Dossier incomplet', 'pièce refusée', 'rose'],
+    ['savings', '10 400 €', 'Encaissé', '54 licenciés', 'ok'],
+    ['event_upcoming', '100 €', 'Programmé', 'échéances à venir', 'cyan'],
+    ['payments', '3 340 €', 'Reste à encaisser', '16 licenciés', 'warn'],
+  ]
+  const SUJETS = ['club', 'violet', 'cyan', 'warn', 'ok']
+  const kpi = ([ic, n, l, d, c]) => `<a class="kpi s-${c || 'club'}" ${va('liste')}><span class="pastille ${c}">${i(ic, 'l')}</span><span><b>${n}</b><span class="lib">${l}</span><span class="det">${d}</span></span></a>`
   const chiffres = () => val(1) === 'egales'
-    ? `<div class="kpis">${KPI.map(kpi).join('')}</div>`
+    ? `<div class="kpis">${(S.v === 'D' ? KPI_D : KPI).map(kpi).join('')}</div>`
     : `<div class="domine"><section class="heros chrome"><div><h2>Cotisations encaissées</h2><p class="grand">10 400 €</p><p>sur 13 740 € attendus cette saison</p><ul><li><b>3 340 €</b>reste à encaisser</li><li><b>100 €</b>programmés</li></ul></div>${anneau(76)}</section><div class="seconds">${KPI.slice(2).map(kpi).join('')}${kpi(['event_upcoming', '50 €', 'En retard', 'un chèque, attendu le 15 novembre', 'warn'])}</div></div>`
   const PARCOURS = [['Licenciés', 70], ['Comptes créés', 70], ['Infos vérifiées', 69], ['Documents complets', 69], ['Cotisations payées', 54]]
-  const parcours = () => `<section class="carte">${titre('Parcours d’inscription')}<ul class="etapes">${PARCOURS.map(([l, n]) => `<li><p class="l">${l}<span class="num">${n}<span class="lu"> sur 70</span></span></p>${barre((n / 70) * 100, `${l} : ${n} sur 70`)}</li>`).join('')}</ul></section>`
+  const parcours = () => `<section class="carte">${titre('Parcours d’inscription')}<ul class="etapes">${PARCOURS.map(([l, n], k) => `<li class="s-${SUJETS[k]}"><p class="l">${l}<span class="num">${n}<span class="lu"> sur 70</span></span></p>${barre((n / 70) * 100, `${l} : ${n} sur 70`)}</li>`).join('')}</ul></section>`
   const entonnoir = () => `<section class="carte">${titre('Parcours d’inscription', 'Voir les inscriptions')}<ul class="entonnoir">${PARCOURS.map(([l, n]) => `<li><b>${n}</b>${barre((n / 70) * 100, `${l} : ${n} sur 70`)}<span>${l}</span></li>`).join('')}</ul></section>`
-  const modes = () => `<section class="carte">${titre('Modes de paiement')}<ul class="lignes">${[['Application', '49 paiements', 9820, 91], ['Chèque', '1 paiement', 200, 2], ['Autres', '4 paiements', 380, 7]].map(([l, d, m, p]) => `<li>${anneau(p)}<div class="t"><strong>${l}</strong><span>${d}</span></div><span class="num">${e(m)}</span></li>`).join('')}</ul></section>`
+  const modes = () => `<section class="carte">${titre('Modes de paiement')}<ul class="lignes">${[['Application', '49 paiements', 9820, 91], ['Chèque', '1 paiement', 200, 2], ['Autres', '4 paiements', 380, 7]].map(([l, d, m, p], k) => `<li class="s-${['violet', 'cyan', 'warn'][k]}">${anneau(p)}<div class="t"><strong>${l}</strong><span>${d}</span></div><span class="num">${e(m)}</span></li>`).join('')}</ul></section>`
   const dus = () => `<section class="carte">${titre('Restent à payer', 'Tout voir')}<ul class="lignes">${['Élise Roque', 'Marius Teyssier', 'Jeanne Aubanel', 'Sofia Mercadal'].map((n) => `<li>${portrait(n)}<div class="t"><strong>${n}</strong><span>Seniors</span></div><span class="num">${e(220)}</span></li>`).join('')}</ul></section>`
   const cheques = () => `<section class="carte">${titre('Chèques à remettre', 'Voir l’échéancier')}<ul class="lignes">${[['Lina Castel', '15 novembre', 'En retard'], ['Lina Castel', '15 janvier', 'Programmée']].map(([n, d, s]) => `<li>${portrait(n)}<div class="t"><strong>${n}</strong><span>U13, le ${d}</span></div><div style="text-align:right"><span class="num">${e(50)}</span><br>${statut(s)}</div></li>`).join('')}</ul></section>`
-  const recouvrement = () => `<section class="carte">${titre('Recouvrement des cotisations', 'Voir les paiements')}<p style="display:flex;align-items:baseline;gap:10px;margin-bottom:12px"><span class="num" style="font-size:40px;line-height:46px">76 %</span><span class="muted">de 13 740 € attendus</span></p>${barre(76, '76 % encaissés')}<dl class="defs" style="margin-top:16px"><div><dt>Encaissé</dt><dd class="num">10 400 €</dd></div><div><dt>Programmé</dt><dd class="num">100 €</dd></div><div><dt>Reste à encaisser</dt><dd class="num">3 340 €</dd></div></dl></section>`
+  const recouvrement = () => `<section class="carte s-ok">${titre('Recouvrement des cotisations', 'Voir les paiements')}<p style="display:flex;align-items:baseline;gap:10px;margin-bottom:12px"><span class="num" style="font-size:40px;line-height:46px">76 %</span><span class="muted">de 13 740 € attendus</span></p>${barre(76, '76 % encaissés')}<dl class="defs" style="margin-top:16px"><div><dt>Encaissé</dt><dd class="num">10 400 €</dd></div><div><dt>Programmé</dt><dd class="num">100 €</dd></div><div><dt>Reste à encaisser</dt><dd class="num">3 340 €</dd></div></dl></section>`
   const avis = () => `<div class="avis">${i('warning', 'l')}<div><strong>74 matchs à venir n’ont pas d’équipe</strong>Les éducateurs ne peuvent pas convoquer tant que leur compétition n’est pas rattachée.</div><a class="b" href="#">Rattacher les équipes</a></div>`
   const atraiter = () => `<section class="carte">${titre('À traiter')}<ul class="lignes">
     <li><span class="marque warn">${i('warning','l')}</span><div class="t"><strong>74 matchs à venir n’ont pas d’équipe</strong><span>Les éducateurs ne peuvent pas convoquer</span></div><a class="b c" href="#">Rattacher</a></li>
@@ -99,7 +112,7 @@
     const sous = `Inscriptions et cotisations <span aria-hidden="true">·</span> saison 2026-2027`
     const act = `<button class="b">${i('upload')}Importer Footclub</button><a class="b p" ${va('formulaire')}>${i('person_add')}Ajouter un licencié</a>`
     const t = entete('Tableau de bord', sous, act)
-    if (S.v === 'A') return page(t, `${avis()}${chiffres()}<div class="g g2">${recouvrement()}${parcours()}</div><div class="g g3">${cheques()}${modes()}${dus()}</div>${derniers()}`)
+    if (comme('A')) return page(t, `${avis()}${chiffres()}<div class="g g2">${recouvrement()}${parcours()}</div><div class="g g3">${cheques()}${modes()}${dus()}</div>${derniers()}`)
     if (S.v === 'B') return page(t, `${chiffres()}<div class="g g21"><div class="pile">${atraiter()}${entonnoir()}</div><div class="pile">${modes()}${dus()}</div></div>`)
     return page(t, `${chiffres()}<div class="g g21"><div class="pile">${atraiter()}${derniers()}</div><div class="pile">${parcours()}${modes()}</div></div>`, true)
   }
@@ -107,7 +120,7 @@
   /* ---------- Inscriptions ---------- */
   const NOMS = [['Lina Castel', 'U13', 'Joueur', 'Partiellement payé', 200, 100], ['Gabriel Ferrand', 'U13', 'Joueur', 'Payé', 200, 200], ['Noah Vidal', 'U13', 'Joueur', 'Pièce refusée', 200, 0], ['Élise Roque', 'Seniors', 'Joueur', 'En attente', 220, 0], ['Paul Escoffier', 'Seniors', 'Joueur', 'Payé', 220, 220], ['Théo Marchetti', 'U6', 'Joueur', 'Payé', 120, 120], ['Maya Fontaine', 'U13 F', 'Joueur', 'Partiellement payé', 240, 80], ['Rose Lantier', 'U13', 'Joueur', 'Payé', 200, 200], ['Karim Belaïd', 'Dirigeant', 'Dirigeant', 'Payé', 60, 60], ['Basile Orsini', 'Seniors', 'Joueur', 'Payé', 220, 220], ['Zoé Pradel', 'U6', 'Joueur', 'Payé', 120, 120], ['Marius Teyssier', 'Seniors', 'Éducateur', 'En attente', 220, 0]]
   const FILTRES = [['', 'Toutes', 70], ['Payé', 'Payées', 54], ['Partiellement payé', 'Partielles', 2], ['En attente', 'En attente', 13], ['Pièce refusée', 'Pièce refusée', 1]]
-  const table = () => { const l = NOMS.filter((r) => !S.filtre || r[3] === S.filtre); return `<table class="table"><caption class="lu">Inscriptions de la saison 2026-2027</caption><thead><tr><th><input type="checkbox" class="coche" aria-label="Tout sélectionner"></th><th aria-sort="ascending">Licencié</th><th>Catégorie</th><th>Rôle</th><th>Footclub</th><th>Inscription</th><th class="d">Payé</th><th class="d">Cotisation</th><th><span class="lu">Actions</span></th></tr></thead><tbody>${l.map(([n, c, r, s, m, p], k) => `<tr><td class="bureau"><input type="checkbox" class="coche" aria-label="Sélectionner ${n}"></td><td><div class="qui">${portrait(n)}<div><a ${va('fiche')}>${n}</a><span class="det">2602001${String(k + 21)}</span></div></div></td><td>${eti(c)}</td><td class="bureau">${r}</td><td class="bureau">${statut(k % 4 === 1 ? 'Validée' : 'Saisie manuelle')}</td><td>${statut(s)}</td><td class="d num bureau">${e(p)}</td><td class="d num">${e(m)}</td><td class="d bureau"><button class="b c n">Actions${i('expand_more', 's')}</button></td></tr>`).join('')}</tbody></table>
+  const table = () => { const l = NOMS.filter((r) => !S.filtre || r[3] === S.filtre); return `<table class="table"><caption class="lu">Inscriptions de la saison 2026-2027</caption><thead><tr><th><input type="checkbox" class="coche" aria-label="Tout sélectionner"></th><th aria-sort="ascending">Licencié</th><th>Catégorie</th><th>Rôle</th><th>Footclub</th><th>Inscription</th><th class="d">Payé</th><th class="d">Cotisation</th><th><span class="lu">Actions</span></th></tr></thead><tbody>${l.map(([n, c, r, s, m, p], k) => `<tr><td class="bureau"><input type="checkbox" class="coche" aria-label="Sélectionner ${n}"></td><td><div class="qui">${portrait(n)}<div><a ${va('fiche')}>${n}</a><span class="det">2602001${String(k + 21)}</span></div></div></td><td>${eti(c)}</td><td class="bureau">${S.v === 'D' ? `<span class="eti r-${r[0]}">${r}</span>` : r}</td><td class="bureau">${statut(k % 4 === 1 ? 'Validée' : 'Saisie manuelle')}</td><td>${statut(s)}</td><td class="d num bureau">${e(p)}</td><td class="d num">${e(m)}</td><td class="d bureau"><button class="b c n">Actions${i('expand_more', 's')}</button></td></tr>`).join('')}</tbody></table>
     <div class="sous-table"><span>${l.length} affichées${S.filtre ? '' : ' sur 70'}</span><span class="pousse"></span><button class="b c n" disabled style="opacity:.55">${i('chevron_left', 's')}Précédent</button><button class="b c n">Suivant${i('chevron_right', 's')}</button></div>` }
   const liste = () => {
     const act = `<button class="b">${i('upload')}Importer Footclub</button><a class="b p" ${va('formulaire')}>${i('person_add')}Ajouter un licencié</a>`
@@ -118,7 +131,7 @@
     const puces = `<div class="filtres defiler" role="group" aria-label="Filtrer par statut">${FILTRES.map(([k, l, n]) => `<button class="puce" data-filtre="${k}" aria-pressed="${S.filtre === k}">${l}<span class="num">${n}</span></button>`).join('')}</div>`
     const tri = `<div class="tri" role="group" aria-label="Filtrer par statut">${FILTRES.map(([k, l, n]) => `<button data-filtre="${k}" aria-pressed="${S.filtre === k}"><b class="num">${n}</b>${l}</button>`).join('')}</div>`
     const t = entete('Inscriptions', '70 licenciés, saison 2026-2027', act)
-    if (S.v === 'A') return page(t, `${onglets}<div class="filtres">${cherche}${choix('Catégorie')}${choix('Statut')}${choix('Rôle')}<button class="b nu">${i('tune')}Plus de filtres</button><span class="pousse bureau"></span>${outils}</div><section class="carte pleine">${table()}</section>`)
+    if (comme('A')) return page(t, `${onglets}<div class="filtres">${cherche}${choix('Catégorie')}${choix('Statut')}${choix('Rôle')}<button class="b nu">${i('tune')}Plus de filtres</button><span class="pousse bureau"></span>${outils}</div><section class="carte pleine">${table()}</section>`)
     if (S.v === 'B') return page(t, `${onglets}${puces}<section class="carte pleine"><div class="filtres" style="padding:16px 24px 4px;margin:0">${cherche}${choix('Catégorie')}${choix('Rôle')}<span class="pousse bureau"></span>${outils}</div>${table()}</section>`)
     return page(t, `${tri}<div class="filtres">${cherche}${choix('Catégorie')}${choix('Rôle')}<span class="pousse bureau"></span>${outils}</div><section class="carte pleine">${table()}</section>`, true)
   }
@@ -132,11 +145,11 @@
   const reps = () => `<section class="carte">${titre('Représentants', 'Ajouter')}<ul class="lignes">${[['Lou Fontaine', 'Mère', 'Compte créé'], ['Marc Fontaine', 'Père', 'En attente']].map(([n, r, s]) => `<li>${portrait(n)}<div class="t"><strong>${n}</strong><span>${r}</span></div>${statut(s)}</li>`).join('')}</ul></section>`
   const frise = () => `<ol class="frise">${[['80 €', '12 novembre 2026', 'Payée'], ['80 €', '12 janvier 2027', 'Programmée'], ['80 €', '12 février 2027', 'Programmée']].map(([m, d, s]) => `<li class="${s === 'Payée' ? 'fait' : ''}"><span class="point">${s === 'Payée' ? i('check', 's') : ''}</span><strong class="num" style="font-size:18px;font-weight:400">${m}</strong><p class="muted">${d}</p>${statut(s)}</li>`).join('')}</ol>`
   const cotisation = () => `<section class="carte">${titre('Cotisation', 'Gérer le paiement')}<div class="principal-info">${anneau(33, '1/3')}<div><p class="grand">80 € <span class="muted" style="font:400 16px var(--body)">payés sur 240 €</span></p><p>Prochaine échéance de 80 € le 12 janvier, par carte.</p></div></div>${frise()}</section>`
-  const kpiFiche = () => { const k = [['euro', '240 €', 'Cotisation', 'en 3 échéances', ''], ['savings', '80 €', 'Encaissé', '1 échéance sur 3', 'ok'], ['event_upcoming', '160 €', 'Programmé', 'prochaine le 12 janvier', '']]; return `<div class="kpis trois">${k.map(kpi).join('')}</div>` }
+  const kpiFiche = () => { const k = S.v === 'D' ? [['euro', '240 €', 'Cotisation', 'en 3 échéances', ''], ['savings', '80 €', 'Encaissé', '1 échéance sur 3', 'ok'], ['event_upcoming', '160 €', 'Programmé', 'le 12 janvier', 'cyan'], ['phone_iphone', 'Créé', 'Compte app', 'et celui de sa mère', 'violet']] : [['euro', '240 €', 'Cotisation', 'en 3 échéances', ''], ['savings', '80 €', 'Encaissé', '1 échéance sur 3', 'ok'], ['event_upcoming', '160 €', 'Programmé', 'prochaine le 12 janvier', '']]; return `<div class="kpis ${S.v === 'D' ? '' : 'trois'}">${k.map(kpi).join('')}</div>` }
   const fiche = () => {
     const act = `<button class="b">${i('euro')}Gérer le paiement</button><button class="b">Actions${i('expand_more')}</button>`
     const sous = `${eti('U13 F')} ${statut('Partiellement payé')} <span>Joueuse, 12 ans</span>`
-    if (S.v === 'A') return page(`<a class="retour" ${va('liste')}>${i('arrow_back', 's')}Inscriptions</a>`, `<div class="fiche"><section class="carte identite">${portrait('Maya Fontaine', 'g')}<h1>Maya Fontaine</h1><p style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:16px">${eti('U13 F')}${statut('Partiellement payé')}</p><dl class="defs"><div><dt>Âge</dt><dd>12 ans</dd></div><div><dt>Rôle</dt><dd>Joueuse</dd></div><div><dt>Compte app</dt><dd>${statut('Compte créé')}</dd></div><div><dt>Groupe</dt><dd>U13 F</dd></div></dl><button class="b p">${i('euro')}Gérer le paiement</button><button class="b">Changer le statut</button><button class="b nu">Archiver l’inscription</button></section><div>${kpiFiche()}${ongletsFiche()}<div class="g g2">${identite()}${licence()}${contact()}${reps()}</div>${cotisation()}</div></div>`)
+    if (comme('A')) return page(`<a class="retour" ${va('liste')}>${i('arrow_back', 's')}Inscriptions</a>`, `<div class="fiche"><section class="carte identite">${portrait('Maya Fontaine', 'g')}<h1>Maya Fontaine</h1><p style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:16px">${eti('U13 F')}${statut('Partiellement payé')}</p><dl class="defs"><div><dt>Âge</dt><dd>12 ans</dd></div><div><dt>Rôle</dt><dd>Joueuse</dd></div><div><dt>Compte app</dt><dd>${statut('Compte créé')}</dd></div><div><dt>Groupe</dt><dd>U13 F</dd></div></dl><button class="b p">${i('euro')}Gérer le paiement</button><button class="b">Changer le statut</button><button class="b nu">Archiver l’inscription</button></section><div>${kpiFiche()}${ongletsFiche()}<div class="g g2">${identite()}${licence()}${contact()}${reps()}</div>${cotisation()}</div></div>`)
     if (S.v === 'B') return page(`<a class="retour" ${va('liste')}>${i('arrow_back', 's')}Inscriptions</a>`, `<header class="bandeau chrome">${portrait('Maya Fontaine', 'g clair')}<div><h1>Maya Fontaine</h1><p class="faits"><span>Joueuse, 12 ans</span><span>Groupe U13 F</span><span>Compte app créé</span></p><p style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">${eti('U13 F')}${statut('Partiellement payé')}</p></div><div class="pousse">${act}</div></header>${ongletsFiche()}<div class="g g21"><div class="pile">${cotisation()}<div class="g g2" style="margin:0">${identite()}${licence()}</div></div><div class="pile">${reps()}${contact()}</div></div>`)
     return page(`<a class="retour" ${va('liste')}>${i('arrow_back', 's')}Inscriptions</a><div class="entete" style="align-items:center">${portrait('Maya Fontaine', 'g clair')}<div><h1>Maya Fontaine</h1><p class="sous">${sous}</p></div><div class="actions">${act}</div></div>`, `${kpiFiche()}${ongletsFiche()}<div class="g g21"><div class="pile">${cotisation()}${reps()}</div><div class="pile">${identite()}${licence()}${contact()}</div></div>`, true)
   }
@@ -153,7 +166,7 @@
   ]
   const formulaire = () => {
     nid = 0
-    if (S.v === 'A') { // la Fenêtre d'aujourd'hui, nettoyée, sur la liste
+    if (comme('A')) { // la Fenêtre d'aujourd'hui, nettoyée, sur la liste
       const fond = `<div inert aria-hidden="true">${(() => { const s = S.e; S.e = 'liste'; const h = liste(); S.e = s; return h })()}</div>`
       return `${fond}<div class="voile"></div><div class="fenetre-hote"><div class="fenetre" role="dialog" aria-modal="true" aria-labelledby="ft"><header><h1 id="ft">Ajouter un licencié</h1><button class="b n nu ic pousse" aria-label="Fermer" data-va="liste">${i('close')}</button></header>${SECTIONS.map(([t, f], k) => `<section><div class="titre"><span class="numero">${k + 1}</span><h2>${t}</h2></div><div class="champs">${f()}</div></section>`).join('')}<footer><button class="b n" data-va="liste">Annuler</button><button class="b p" data-va="fiche">Créer la fiche</button></footer></div></div>`
     }
