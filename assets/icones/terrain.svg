@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <!-- Glyphe métier « Terrain » de WebisportIcons (grass, U+E80F), redessiné à la main sur la grille de
      Material Symbols Rounded (ADR 0005, amendement de l'ADR 0010) : 24 × 24, zone utile de 20, trait de 2,
-     bouts et angles ronds, contour (graisse 400). Statut : à valider par Victor sur la Planche des icônes (#21). -->
+     bouts et angles ronds, contour (graisse 400). Statut : validé par Victor (#71). -->
 <path d="M3 21h18"/>
 <path d="M6 21c0-4.5-1-8-3-10.5"/>
 <path d="M11 21c0-6.5-1.5-12-4.5-17"/>

@@ -47,6 +47,6 @@ Les treize désaccords du conseil, dont les options des trois membres sont dans 
 12. **Accent au repli du chrome** : celle des deux couleurs qui contraste le plus avec le chrome de repli, et non plus la plus foncée ; la règle de dérivation passe en version 2.
 13. **Fiches du premier lot** : Spécifiées.
 
-## Reste ouvert, pour Victor (#21)
+## Validé ensuite par Victor (#71)
 
-Tranché par le conseil, mais à valider par Victor parce qu'il s'écarte de la lettre de la spec : le texte coloré ne prend pas le `primary` de Material `SchemeFidelity` que nomment le récit 22 et l'ADR 0004, mais le chrome, assombri seulement s'il le faut, à teinte et chroma HCT constants (`constat.2`).
+Tranché par le conseil, puis validé par Victor le 22 décembre 2026, bien qu'il s'écarte de la lettre de la spec : le texte coloré ne prend pas le `primary` de Material `SchemeFidelity` que nomment le récit 22 et l'ADR 0004, mais le chrome, assombri seulement s'il le faut, à teinte et chroma HCT constants (`constat.2`).

@@ -4,7 +4,7 @@
      webisport-studio/productions/2026-10-mascotte-presentation (build/mascotte.html), l'image de l'Emblème
      remplacée par son tracé (embleme.svg), l'ombre portée retirée, l'encre du visage prise à color.ink.dark.
      Seule différence avec neo.svg : les bras, les jambes et les mains passent de color.webisport.light à color.webisport.night.
-     Statut : à valider par Victor (#21). Taille minimale : 96 px (ADR 0010). Marque réservée (TRADEMARKS.md). -->
+     Statut : validé par Victor (#71). Taille minimale : 96 px (ADR 0010). Marque réservée (TRADEMARKS.md). -->
 <g id="ws-neo-membres-bleu-nuit-membres" fill="none" stroke="#0a286e" stroke-width="26" stroke-linecap="round">
 <path d="M120 330Q50 300 60 220"/>
 <path d="M580 340Q650 360 640 450"/>

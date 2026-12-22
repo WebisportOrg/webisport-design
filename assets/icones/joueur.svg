@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <!-- Glyphe métier « Joueur » (les Stages), dessiné à la main sur la grille de
      Material Symbols Rounded (ADR 0005, amendement de l'ADR 0010) : 24 × 24, zone utile de 20, trait de 2,
-     bouts et angles ronds, contour (graisse 400) : un joueur en course, le ballon au pied ; la tête est pleine, comme dans directions_run. Statut : à valider par Victor sur la Planche des icônes (#71). -->
+     bouts et angles ronds, contour (graisse 400) : un joueur en course, le ballon au pied ; la tête est pleine, comme dans directions_run. Statut : validé par Victor (#71). -->
 <circle cx="13.5" cy="4.25" r="2.25" fill="currentColor" stroke="none"/>
 <path d="M6 12V9.8L12 8.5l2 3 3.5 1"/>
 <path d="M12 8.5 10 14l3.25 2.5V21"/>

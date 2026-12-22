@@ -127,7 +127,7 @@ npx webisport-design sync --verifier   # refuse une copie modifiée, incomplète
 
 ## Les tracés de l'identité : `identite/` et `icones/`
 
-Réservés à Webisport (`TRADEMARKS.md`) : à copier tels quels, sans les modifier ni les recolorer. Tous sont **à valider** par Victor (#21).
+Réservés à Webisport (`TRADEMARKS.md`) : à copier tels quels, sans les modifier ni les recolorer. Tous sont validés par Victor (#71).
 
 | Fichier | Usage |
 |---|---|

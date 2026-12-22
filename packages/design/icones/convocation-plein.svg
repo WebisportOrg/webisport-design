@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <!-- Glyphe métier « Convocation » de WebisportIcons (convocation, U+E81D), version pleine, redessiné à la main sur la grille de
      Material Symbols Rounded (ADR 0005, amendement de l'ADR 0010) : 24 × 24, zone utile de 20, trait de 2,
-     bouts et angles ronds, plein pour l'état actif : le sifflet en aplat, sa bille évidée (le trait du bord de l'évidement en mange 1). Statut : à valider par Victor sur la Planche des icônes (#21). -->
+     bouts et angles ronds, plein pour l'état actif : le sifflet en aplat, sa bille évidée (le trait du bord de l'évidement en mange 1). Statut : validé par Victor (#71). -->
 <path fill="currentColor" fill-rule="evenodd" d="M10 8h11v3l-5.3 1.2A6 6 0 1 1 10 8zM12.5 14a2.5 2.5 0 1 0-5 0 2.5 2.5 0 1 0 5 0z"/>
 <path d="M6.5 3.5 7.5 5M11 3v2M15.5 3.5 14.5 5"/>
 </svg>

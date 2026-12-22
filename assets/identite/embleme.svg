@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="17 37 764 724">
 <!-- L'Emblème de Webisport : trois bandes et quatre points bleus, deux bandes et deux points rouges.
      Tracé à la main (amendement de l'ADR 0010), sur le relevé de webisport-studio/brand/logos/emblem.png.
-     Statut : à valider par Victor (#21). Marque réservée (TRADEMARKS.md). -->
+     Statut : validé par Victor (#71). Marque réservée (TRADEMARKS.md). -->
 <g id="bandes-bleues" fill="#004aad">
 <path d="M337 40.5C365 33 440 38 510 64C535 73 553 80 557 92C560 104 548 110 533 106C475 84 400 48 337 40.5Z"/>
 <path d="M106 159C122 124 165 96 250 93C370 88 520 155 628 216C652 230 663 250 658 266C652 284 634 298 610 293C522 243 400 180 290 149C230 132 180 128 150 137C130 143 115 150 106 159Z"/>

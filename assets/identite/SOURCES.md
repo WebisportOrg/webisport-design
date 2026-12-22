@@ -2,7 +2,7 @@
 
 Les tracés de ce dossier et de `assets/icones/` sont des SVG écrits à la main par un agent, jamais produits par un modèle d'image ni par un outil de vectorisation automatique (amendement de l'ADR 0010). Ils sont posés sur les Planches à côté de leur source (`pnpm planches`, Planches « Identité » et « Icônes ») pour la validation de Victor (#21).
 
-**Statut : à valider.** Aucun tracé n'est validé tant que Victor ne l'a pas accepté dans une PR.
+**Statut : validés** par Victor le 22 décembre 2026 (#71), cône et joueur compris. Un tracé nouveau ou changé n'est validé qu'une fois accepté par Victor.
 
 Le nom Webisport, le logo, l'Emblème et Néo sont réservés (`TRADEMARKS.md`) : la licence MIT ne porte pas sur ces fichiers.
 

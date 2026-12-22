@@ -752,9 +752,6 @@ ${byTheme(
 
 // --- Les tracés de l'identité (ticket #19) --------------------------------------------------------
 
-const TO_VALIDATE =
-  '<span class="arbitrer" title="tracé écrit à la main, en attente de la validation de Victor (#21)">à valider</span>'
-
 /** Une source du kit de marque, ou une mention de son absence. */
 const source = (file: string, render: string) =>
   existsSync(join(STUDIO, KIT_SOURCES[file] ?? file))
@@ -784,7 +781,7 @@ function confront(
 ) {
   const box = `width:${size}px;height:${size}px;position:relative;background:${backdrop}`
   const layer = `position:absolute;${frame};object-fit:contain`
-  return `<div class="panneau"><h3>${title} ${TO_VALIDATE}</h3><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+  return `<div class="panneau"><h3>${title}</h3><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
 <figure style="margin:0"><div style="${box}">${src}</div><figcaption class="avert">Source</figcaption></figure>
 <figure style="margin:0"><div style="${box}"><img src="${drawing}" style="${layer}" alt=""></div><figcaption class="avert">Tracé</figcaption></figure>
 <figure style="margin:0"><div style="${box};isolation:isolate">${src}<img src="${drawing}" style="${layer};mix-blend-mode:difference" alt=""></div><figcaption class="avert">Différence : noir où ils coïncident</figcaption></figure>
@@ -812,7 +809,7 @@ function identityBoard(c: Context): string {
   return page(
     'Identité',
     'publication',
-    `<p class="note">Les tracés de l'identité (ticket #19), écrits à la main en SVG (amendement de l'ADR 0010) et livrés par le paquet (<code>packages/design/identite/</code>). Chacun est posé à côté de sa source du kit de marque, puis superposé à elle. Tous sont <strong>à valider</strong> par Victor (#21) : aucun n'est validé.</p>
+    `<p class="note">Les tracés de l'identité (ticket #19), écrits à la main en SVG (amendement de l'ADR 0010) et livrés par le paquet (<code>packages/design/identite/</code>). Chacun est posé à côté de sa source du kit de marque, puis superposé à elle. Tous sont validés par Victor (#71).</p>
 <h2>Confrontation aux sources</h2>
 <div class="grille" style="grid-template-columns:1fr">
 ${confront('Logo', source('logo.png', `<img src="./sources/logo.png" style="${layer}" alt="">`), './identite/logo-fond-sombre.svg', white, 420)}
@@ -822,12 +819,12 @@ ${confront('Néo, membres clairs', source('mascotte.html', `<div style="${layer}
 <p class="note">La source de l'Emblème est l'image détourée du kit, de 800 px ; le tracé en garde le cadrage au plus près. Celle de Néo est le SVG du Studio, avec l'Emblème en PNG et l'ombre portée, que le tracé retire.</p>
 <h2>Le logo et ses déclinaisons</h2>
 <div class="grille">
-<div class="panneau"><h3>Fond clair ${TO_VALIDATE}</h3>${img('logo.svg', 'width:200px')}<p class="avert"><code>logo.svg</code> : sans liseré.</p></div>
-<div class="panneau" style="background:${night};color:${light}"><h3>Fond sombre ${TO_VALIDATE}</h3>${img('logo-fond-sombre.svg', 'width:200px')}<p class="avert" style="color:${light}"><code>logo-fond-sombre.svg</code> : le liseré blanc détache le disque.</p></div>
-<div class="panneau" style="background:${blue};color:${white}"><h3>Sur le bleu ${TO_VALIDATE}</h3>${img('logo-fond-sombre.svg', 'width:200px')}</div>
-<div class="panneau"><h3>Mono ${TO_VALIDATE}</h3><div style="display:flex;gap:12px">${img('logo-mono.svg', 'width:130px')}<span style="background:${c.css('color.neutral.100')};padding:8px">${img('logo-mono.svg', 'width:114px')}</span></div><p class="avert"><code>logo-mono.svg</code> : une seule encre, les blancs évidés.</p></div>
-<div class="panneau"><h3>Logotype seul ${TO_VALIDATE}</h3>${img('logotype.svg', 'width:280px')}<p class="avert"><code>logotype.svg</code> : les lettres du logo, en ligne.</p></div>
-<div class="panneau"><h3>PNG des E-mails ${TO_VALIDATE}</h3><img src="./identite/logo-email.png" width="160" alt=""><p class="avert"><code>logo-email.png</code> : 320 px, affiché à 160 px, sans transparence.</p></div>
+<div class="panneau"><h3>Fond clair</h3>${img('logo.svg', 'width:200px')}<p class="avert"><code>logo.svg</code> : sans liseré.</p></div>
+<div class="panneau" style="background:${night};color:${light}"><h3>Fond sombre</h3>${img('logo-fond-sombre.svg', 'width:200px')}<p class="avert" style="color:${light}"><code>logo-fond-sombre.svg</code> : le liseré blanc détache le disque.</p></div>
+<div class="panneau" style="background:${blue};color:${white}"><h3>Sur le bleu</h3>${img('logo-fond-sombre.svg', 'width:200px')}</div>
+<div class="panneau"><h3>Mono</h3><div style="display:flex;gap:12px">${img('logo-mono.svg', 'width:130px')}<span style="background:${c.css('color.neutral.100')};padding:8px">${img('logo-mono.svg', 'width:114px')}</span></div><p class="avert"><code>logo-mono.svg</code> : une seule encre, les blancs évidés.</p></div>
+<div class="panneau"><h3>Logotype seul</h3>${img('logotype.svg', 'width:280px')}<p class="avert"><code>logotype.svg</code> : les lettres du logo, en ligne.</p></div>
+<div class="panneau"><h3>PNG des E-mails</h3><img src="./identite/logo-email.png" width="160" alt=""><p class="avert"><code>logo-email.png</code> : 320 px, affiché à 160 px, sans transparence.</p></div>
 </div>
 <h2>L'Emblème : taille minimale et zone de protection</h2>
 <p class="note">ADR 0010 : 24 px au moins, une zone de protection d'un quart de sa taille (en pointillé), sur fond clair ou sur une pastille blanche posée sur le bleu, le bleu nuit ou une photo.</p>
@@ -888,7 +885,7 @@ function iconsBoard(c: Context): string {
   const lines = GLYPHS.map(
     (
       g,
-    ) => `<tr><td><strong>${g.nom}</strong> ${TO_VALIDATE}<br><code>icones/${g.fichier}.svg</code><br><code>icones/${g.fichier}-plein.svg</code></td>
+    ) => `<tr><td><strong>${g.nom}</strong><br><code>icones/${g.fichier}.svg</code><br><code>icones/${g.fichier}-plein.svg</code></td>
 <td>${old && g.ancien ? `<span class="wi">${g.ancien}</span>` : '—'}</td>
 <td><span style="display:flex;gap:12px;align-items:center">${glyph(g.fichier, 24)}${g.voisins.map((v) => ms(v, 24)).join('')}${FAMILY.slice(
       0,
@@ -911,7 +908,7 @@ ${glyph(f, 240, 'position:absolute;inset:0;opacity:.85')}</span>`
     `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
 <style>.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;display:inline-block;white-space:nowrap;-webkit-font-feature-settings:'liga';font-feature-settings:'liga'}
 ${old ? "@font-face{font-family:'WebisportIcons';src:url(./sources/WebisportIcons.ttf)}.wi{font-family:'WebisportIcons';font-size:32px;line-height:1}" : ''}</style>
-<p class="note">ADR 0005 : une seule famille, Material Symbols Rounded (graisse 400, contour, plein pour l'état actif). Les glyphes métier de <code>WebisportIcons</code>, puis le cône (Entraînements) et le joueur (Stages) de « Club-house », sont dessinés à la main sur sa grille et son trait (amendement de l'ADR 0010), chacun en contour et en plein (<code>icones/&lt;nom&gt;-plein.svg</code>), et posés ici à côté de la famille, à 24 et à 48 px. Ils sont <strong>à valider</strong> par Victor (#21 ; le cône et le joueur, #71). Material Symbols Rounded vient de Google Fonts : sans réseau, ses glyphes s'affichent en toutes lettres.</p>
+<p class="note">ADR 0005 : une seule famille, Material Symbols Rounded (graisse 400, contour, plein pour l'état actif). Les glyphes métier de <code>WebisportIcons</code>, puis le cône (Entraînements) et le joueur (Stages) de « Club-house », sont dessinés à la main sur sa grille et son trait (amendement de l'ADR 0010), chacun en contour et en plein (<code>icones/&lt;nom&gt;-plein.svg</code>), et posés ici à côté de la famille, à 24 et à 48 px. Ils sont validés par Victor (#71). Material Symbols Rounded vient de Google Fonts : sans réseau, ses glyphes s'affichent en toutes lettres.</p>
 <div class="panneau"><table><thead><tr><th>Glyphe</th><th>Ancien</th><th>À 24 px, avec la famille</th><th>À 48 px</th><th>Plein (état actif), avec la famille pleine</th><th>Sur le chrome : contour, plein</th></tr></thead><tbody>
 ${lines}
 </tbody></table></div>
@@ -963,7 +960,7 @@ ${img(storeScreenshot({ theme, screenshot: screenshot, caption: 'Les convocation
   return page(
     'Gabarits de l’Écusson',
     'outils',
-    `<p class="note">Récit 48 : <code>@webisport/design/crest-templates</code> rend, depuis l'Écusson et le Thème résolu d'un Club, l'icône d'app, l'écran de démarrage, le visuel de la fiche Google Play, les captures des fiches App Store et Google Play (ici avec une capture fictive et « Données de démonstration ») et la pastille claire. Les gabarits des stores se terminent par « Propulsé par Webisport ». Ici avec l'Écusson fictif des Planches, sous chaque Thème de référence. L'Écusson y est posé tel quel, sur une pastille claire, dans la zone sûre des icônes adaptatives ; ces gabarits sont <strong>à valider</strong> (#21).</p>
+    `<p class="note">Récit 48 : <code>@webisport/design/crest-templates</code> rend, depuis l'Écusson et le Thème résolu d'un Club, l'icône d'app, l'écran de démarrage, le visuel de la fiche Google Play, les captures des fiches App Store et Google Play (ici avec une capture fictive et « Données de démonstration ») et la pastille claire. Les gabarits des stores se terminent par « Propulsé par Webisport ». Ici avec l'Écusson fictif des Planches, sous chaque Thème de référence. L'Écusson y est posé tel quel, sur une pastille claire, dans la zone sûre des icônes adaptatives ; ces gabarits sont validés par Victor (#71).</p>
 ${byTheme(c, render)}`,
   )
 }
