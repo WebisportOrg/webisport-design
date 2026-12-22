@@ -58,7 +58,7 @@ Une Tâche Faite ou Écartée (terminée) n'est jamais atténuée par l'opacité
 
 - **Colonnes** : une Tâche se place dans la colonne qui suit la plus avancée des Tâches qui la bloquent, terminées comprises ; une Tâche sans blocage va dans la première. Dans une colonne, les Tâches suivent l'ordre de la Table.
 - **Lignes de blocage** : « Bloquée par » ne compte que les Tâches qui bloquent encore (À faire ou En cours) ; « Débloque » compte les Tâches qu'elle bloque. Le nom de la Tâche quand il n'y en a qu'une, sinon leur nombre (arbitrage de Victor, #36). La description accessible de la Tâche donne la liste complète des noms, les Tâches terminées comprises, marquées comme telles : c'est le texte des flèches tiretées. La Table en dit autant.
-- **Mise en avant** : au survol d'une Tâche et au focus de son libellé, ses flèches entrantes et sortantes passent en `colored-text` et à 2 px, d'un coup, sans transition (`transition-properties` : ni la couleur ni l'épaisseur ne s'animent). Elle cesse quand le pointeur ou le focus s'en va.
+- **Mise en avant** : au survol d'une Tâche et au focus de son libellé, ses flèches entrantes et sortantes passent en `colored-text` et à 2 px, d'un coup, sans transition (`transition-properties` : l'épaisseur ne s'anime jamais). Elle cesse quand le pointeur ou le focus s'en va.
 - **Ouvrir** : un clic, Entrée ou Espace sur le libellé ouvre la Fenêtre de la Tâche ; à sa fermeture, le focus revient au libellé.
 - **Défilement** : quand les colonnes dépassent la largeur, la zone défile à l'horizontale, à la molette, au doigt ou à la barre de défilement ; au clavier, une Tâche qui reçoit le focus est ramenée dans la vue, si bien que Tab suffit à tout parcourir. Le contenu en deux dimensions autorise ce défilement (exception du critère 1.4.10 de WCAG) ; la Table, elle, n'en a pas.
 - **Mise à jour** : une Tâche qui change (tranchée par un Équipier, prise par un Agent) se replace sans animation ; le focus reste sur la même Tâche, ramenée dans la vue.
@@ -107,7 +107,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 - **À éviter** · Floor · relecture `decorative-not-hidden` : des flèches lues par le lecteur d'écran.
 - **À faire** · Reflex · relecture : dire en texte, dans chaque Tâche, ce qu'elle attend et ce qu'elle débloque.
 - **À éviter** · Reflex · relecture : atténuer une Tâche Faite ou Écartée par l'opacité.
-- **À éviter** · Reflex · relecture `transition-properties` : animer la couleur ou l'épaisseur des flèches mises en avant.
+- **À éviter** · Reflex · relecture `transition-properties` : animer l'épaisseur des flèches mises en avant.
 - **À éviter** · Reflex · relecture : proposer le Graphe sous 768 px de large.
 
 ## Jetons consommés

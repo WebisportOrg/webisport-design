@@ -11,7 +11,7 @@ resume: La seule rangée de Boîtes de chiffres d'un écran, qui en porte les ch
 
 ## Usage
 
-La Bande de chiffres porte les chiffres clés d'un écran, dans une seule rangée de [Boîtes de chiffres](boite-de-chiffres.md) : c'est la règle `key-figures-band` de la direction des Outils (ADR 0005), qui remplace la rangée de cartes égales à icône sur pastille du gabarit Vuexy. Elle remplace `PresenceRow`, `render_stat_card` et `.webisport-stat-cards-row`, `memberships-stats-grid`, `partners-kpi-row` et `museum-stat-row`.
+La Bande de chiffres porte les chiffres clés d'un écran, dans une rangée de [Boîtes de chiffres](boite-de-chiffres.md), une seule par écran : c'est la règle `key-figures-band` (ADR 0016). Elle remplace `PresenceRow`, `render_stat_card` et `.webisport-stat-cards-row`, `memberships-stats-grid`, `partners-kpi-row` et `museum-stat-row`.
 
 Elle a trois emplois :
 
@@ -97,8 +97,8 @@ Les contrastes de chaque état de Boîte sont mesurés dans la Fiche [Boîte de 
 - **À faire** · Reflex · relecture `key-figures-band` : les chiffres clés de l'accueil du tableau de bord dans une seule Bande.
 - **À faire** · Reflex · relecture : une Bande filtre au-dessus de la liste qu'elle compte, une seule Boîte pressée à la fois.
 - **À éviter** · Reflex · relecture : une Bande dont une partie des Boîtes seulement porte une icône.
-- **À éviter** · Floor · relecture `card-kit` : une rangée de cartes égales à icône au-dessus d'un titre et d'un chiffre, comme `.webisport-stat-cards-row`.
-- **À éviter** · Floor · relecture `hard-shadow-misused` : une ombre sous la Bande entière, ou sous un cadre qui l'entoure.
+- **À éviter** · Reflex · relecture `card-kit` : une rangée de Cartes égales faites de simples arguments, une icône au-dessus d'un titre, sans chiffre.
+- **À éviter** · Reflex · relecture `hard-shadow-misused` : une ombre dure sous la Bande entière, ou sous un cadre qui l'entoure.
 - **À éviter** · Reflex · relecture : deux Bandes sur le même écran, ou une Bande qui mêle des emplois : des chiffres qui filtrent, d'autres qui mènent ailleurs ou qui se lisent seulement.
 - **À éviter** · Floor · lint `deprecated-element` : `.webisport-stat-card` ou `memberships-stats-grid` gardés à côté de la Bande.
 

@@ -95,7 +95,7 @@ Le principal reste lisible sous tout Thème : `on-chrome` est l'encre que la rè
 - **Règle** · Floor · lint `icon-button-without-name` : un Bouton d'icône a pour nom un verbe et son objet (« Fermer la fiche », « Ouvrir les actions de A.S. Port-Lavande »).
 - **Règle** · Reflex · relecture : la zone d'annonce du chargement dit ce qui se passe, au présent (« Enregistrement de l'action »), jamais « Chargement… » seul.
 - **Règle** · Reflex · relecture : le Bouton d'une Confirmation reprend le verbe de sa question (« Supprimer ce Club ? », « Supprimer le Club »).
-- **Règle** · Floor · relecture `template-arrow` : aucune flèche collée au libellé (« Suivant → ») ; une icône, s'il en faut une, est l'icône du Bouton.
+- **Règle** · Reflex · relecture `template-arrow` : aucune flèche collée au libellé (« Suivant → ») ; une icône, s'il en faut une, est l'icône du Bouton.
 
 ## Accessibilité
 
@@ -140,7 +140,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 - **À faire** · Reflex · relecture : un Lien, et non un Bouton, pour le nom d'un Club qui ouvre sa fiche.
 - **À éviter** · Floor · relecture `fake-success` : un Bouton qui affiche « Envoyé » avant la réponse du serveur.
 - **À éviter** · Floor · test `touch-target-too-small` : un Bouton de l'app réduit sous 48 × 48 dp par `shrinkWrap` et `Size.zero`.
-- **À éviter** · Floor · relecture `hard-shadow-misused` : une ombre sous un Bouton, même au survol.
+- **À éviter** · Reflex · relecture `soft-relief-misused` : le relief doux sous un Bouton, même au survol.
 
 ## Jetons consommés
 

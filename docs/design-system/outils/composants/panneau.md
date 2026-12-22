@@ -25,7 +25,7 @@ Pour choisir :
 
 ## Anatomie
 
-1. **Conteneur** : collé au bord droit de la zone de contenu, sur toute sa hauteur, 560 px de large (la largeur de la Fenêtre par défaut ; pas de jeton). Un filet de 1 px en `line` sur son bord gauche, **aucune ombre** et aucun rayon, puisqu'il touche le bord (`hard-shadow-misused`, Fondation [Élévation](../fondations/elevation.md)).
+1. **Conteneur** : collé au bord droit de la zone de contenu, sur toute sa hauteur, 560 px de large (la largeur de la Fenêtre par défaut ; pas de jeton). Un filet de 1 px en `line` sur son bord gauche, **aucune ombre** et aucun rayon, puisqu'il touche le bord (`soft-relief-misused`, Fondation [Élévation](../fondations/elevation.md)).
 2. **Voile** (modal seulement) : `scrim` sur l'écran inerte, comme sous la Fenêtre.
 3. **En-tête**, sur `surface`, fermé par un filet `line` en bas, retraits `space-16` en haut et en bas, `space-24` sur les côtés. Il reste en place quand le corps défile. Il porte :
    - le **titre** (`h2`), en Fjalla One `font-size-title-2` et `line-height-title-2`, en capitales par le style ; à sa droite, le bouton Fermer, un [Bouton](bouton.md) discret à icône seule `close` ;
@@ -126,12 +126,12 @@ Le filet `line` du bord et de l'en-tête est décoratif. Le voile est décoratif
 
 - **À faire** · Reflex · relecture : un Panneau non modal pour une fiche qu'on traite depuis une liste, qui garde la liste visible à côté.
 - **À éviter** · Reflex · relecture : une fiche complète (description, relations, journal) dans une Fenêtre large.
-- **À faire** · Floor · relecture `card-kit` : le corps du Panneau non modal sur `background`, ses Blocs en Cartes sur `surface`.
-- **À éviter** · Floor · relecture `card-kit` : des Cartes dans le corps d'un Panneau modal, qui est une `surface`.
+- **À faire** · Reflex · relecture `card-kit` : le corps du Panneau non modal sur `background`, ses Blocs en Cartes sur `surface`.
+- **À éviter** · Reflex · relecture `card-kit` : des Cartes dans le corps d'un Panneau modal, qui est une `surface`.
 - **À faire** · Reflex · relecture : une adresse propre pour le Panneau non modal, qui se partage et se recharge.
 - **À éviter** · Reflex · relecture : un Panneau non modal qui recouvre la liste au lieu de la pousser, ou qui devient une feuille du bas sur téléphone.
 - **À faire** · Floor · relecture `modal-focus` : modal, garder le focus et le rendre au déclencheur ; non modal, rendre le focus à la ligne de la fiche montrée.
-- **À éviter** · Floor · relecture `hard-shadow-misused` : une ombre sur le bord du Panneau pour le détacher de la liste ou du voile.
+- **À éviter** · Reflex · relecture `soft-relief-misused` : un relief sur le bord du Panneau pour le détacher de la liste ou du voile.
 
 ## Jetons consommés
 

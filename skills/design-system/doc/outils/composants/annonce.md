@@ -20,7 +20,7 @@ L'Annonce dit le résultat d'une action quand l'écran ne le montre pas de lui-m
 ## Anatomie
 
 1. **Zone** : une zone vivante, posée une fois par écran et vide au chargement, en bas à droite (`space-24` des bords) sur le web large ; sur téléphone, en bas, sur toute la largeur moins `space-16` de chaque côté. Dans l'app, au-dessus de la barre de navigation basse.
-2. **Annonce** : un aplat `text` à l'encre `surface`, rayon `radius-control`, retraits `space-8` et `space-12`, largeur maximale 440 px, **sans ombre** (l'aplat foncé du prototype de Webigestion et de Material : il se détache du contenu clair sans l'ombre que `hard-shadow-misused` interdit, là où une Annonce claire bordée se perdrait sur une Carte).
+2. **Annonce** : un aplat `text` à l'encre `surface`, rayon `radius-control`, retraits `space-8` et `space-12`, largeur maximale 440 px, **sans ombre dure** (`hard-shadow-misused` ; l'aplat foncé du prototype de Webigestion et de Material se détache du contenu clair, là où une Annonce claire bordée se perdrait sur une Carte).
 3. **Icône** : à gauche, 20 px, à l'encre `surface`, selon le ton ; décorative, puisque le texte dit le résultat.
 4. **Texte** : une phrase, DM Sans `font-size-body-dense` (`line-height-body-dense`), à l'encre `surface`.
 5. **Action** facultative, une seule : « Annuler » après une action qu'on peut défaire ; un bouton texte à l'encre `surface`, en `font-weight-semibold`, souligné (arbitrage de Victor, #24 ; le Bouton discret prend `colored-text`, qui ne tient pas sur l'aplat `text`).
@@ -101,7 +101,7 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 - **À faire** · Reflex · relecture : un Avis plutôt qu'une Annonce pour une erreur qu'on doit pouvoir relire.
 - **À éviter** · Floor · lint `deprecated-element` : un `alert()` natif pour dire qu'une action a réussi.
 - **À faire** · Reflex · relecture : une Annonce avec « Annuler » plutôt qu'une Confirmation devant une action qu'on peut défaire.
-- **À éviter** · Floor · relecture `hard-shadow-misused` : une ombre sous l'Annonce.
+- **À éviter** · Reflex · relecture `hard-shadow-misused` : une ombre dure sous l'Annonce.
 - **À éviter** · Floor · lint `accent-as-error` : une Annonce d'erreur à l'accent du Thème.
 
 ## Jetons consommés

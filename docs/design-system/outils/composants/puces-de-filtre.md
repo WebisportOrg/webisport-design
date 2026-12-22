@@ -57,7 +57,7 @@ Une valeur sans ligne n'est pas désactivée : elle reste pressable et mène à 
 - **Retirable** : retirer une Puce donne le focus à la Puce suivante du groupe, ou, s'il n'y en a plus, au contrôle d'où venait la valeur.
 - **Dans l'URL** (web) : la valeur choisie est un paramètre de l'URL, comme les autres filtres de la Barre.
 - **Annonce** : le nombre de résultats est annoncé par la zone `role="status"` de la [Table](table.md) ou de la liste de l'app (`SemanticsService.announce`).
-- **Mouvement** : le passage au choisi est instantané, sans fondu de fond : une transition ne porte que la position et l'opacité (`transition-properties`). Le défilement d'un groupe de l'app ne bouge jamais seul.
+- **Mouvement** : le passage au choisi est instantané, sans fondu de fond. Le défilement d'un groupe de l'app ne bouge jamais seul.
 
 ## Rédaction
 
@@ -106,7 +106,7 @@ Le texte d'une Puce désactivée est exempt de contraste (WCAG 1.4.3) ; il tient
 - **À faire** · Floor · test `touch-target-too-small` : une Puce de l'app de 48 × 48 dp au moins, par son dessin ou sa zone de toucher.
 - **À éviter** · Reflex · relecture : colorer une Puce choisie à l'accent du Thème ou à la couleur d'un secteur ; elle prend l'aplat de `chrome`.
 - **À faire** · Reflex · relecture : passer à une Liste de choix ou à un Choix multiple au-delà de six valeurs.
-- **À éviter** · Floor · relecture `card-kit` : des Puces faites d'une icône au-dessus d'un libellé, rangées comme des cartes égales.
+- **À éviter** · Reflex · relecture `card-kit` : des Puces faites d'une icône au-dessus d'un libellé, rangées comme des cartes égales.
 
 ## Jetons consommés
 

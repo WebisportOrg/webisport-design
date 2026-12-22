@@ -97,7 +97,7 @@ Les contrastes des Champs, des Listes de choix et des Boutons sont dans leurs Fi
 - **À faire** · Floor · lint `icon-button-without-name` : nommer chaque Bouton de retrait par sa ligne.
 - **À éviter** · Reflex · relecture : un Champ de cellule sans nom accessible, ou nommé par sa seule colonne quand la grille a plusieurs lignes.
 - **À faire** · Reflex · relecture : une ligne vide au départ, prête à saisir.
-- **À éviter** · Floor · relecture `card-kit` : une Carte par ligne, à la place des lignes de la grille.
+- **À éviter** · Reflex · relecture `card-kit` : une Carte par ligne, à la place des lignes de la grille.
 
 ## Jetons consommés
 

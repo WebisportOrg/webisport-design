@@ -72,7 +72,7 @@ Ces deux paires ne tiennent pas 3:1, et n'ont pas à le faire : le Squelette est
 - **À faire** · Reflex · relecture : des Squelettes de la forme et de la taille du contenu attendu, pour que rien ne saute.
 - **À éviter** · Floor · relecture `auto-moving-content` : un Squelette qui scintille ou pulse en boucle, comme le shimmer de l'app.
 - **À faire** · Reflex · relecture : `aria-busy` et un nom sur la zone qui charge.
-- **À éviter** · Floor · relecture `fade-in-on-entry` : le contenu qui arrive en fondu à la place des Squelettes.
+- **À éviter** · Reflex · relecture `fade-in-on-entry` : le contenu qui arrive en fondu à la place des Squelettes.
 - **À éviter** · Floor · lint `hardcoded-color` : le gris d'un Squelette pris à Material (`Colors.grey[300]`).
 
 ## Jetons consommés

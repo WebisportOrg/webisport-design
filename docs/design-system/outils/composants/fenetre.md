@@ -21,7 +21,7 @@ La Fenêtre isole une tâche courte sans quitter l'écran : ajouter un Club, dir
 ## Anatomie
 
 1. **Voile** : il couvre l'écran derrière la Fenêtre (le `::backdrop` du `<dialog>`, la barrière de `showDialog` dans l'app), en `scrim`, l'encre foncée à 55 % d'opacité (Fondation [Élévation](../fondations/elevation.md)).
-2. **Conteneur** : sur `surface`, un filet de 1 px en `line` (ADR 0005 : « les dialogues se posent sur un voile, avec un filet »), rayon `radius-card`, **aucune ombre** (`hard-shadow-misused`, `gradient-or-glow`). Le voile suffit à le détacher de l'écran (Fondation [Élévation](../fondations/elevation.md)).
+2. **Conteneur** : sur `surface`, un filet de 1 px en `line` (ADR 0005 : « les dialogues se posent sur un voile, avec un filet »), rayon `radius-card`, **aucune ombre** (`soft-relief-misused`, `hard-shadow-misused`). Le voile suffit à le détacher de l'écran (Fondation [Élévation](../fondations/elevation.md)).
 3. **En-tête** : le titre (`h2`), en Fjalla One `font-size-title-2` et `line-height-title-2`, en capitales par le style ; à sa droite, le bouton Fermer, un [Bouton](bouton.md) discret à icône seule `close`. Retraits `space-16` en haut, `space-24` sur les côtés, `space-8` en bas.
 4. **Corps** : le contenu, en colonne, sur `surface`, uniforme et sans Cartes (`card-kit` : une Carte y serait une surface sur une surface), écart `space-16`, retraits `space-8` en haut, `space-24` sur les côtés, `space-16` en bas. Lui seul défile quand la Fenêtre dépasse la hauteur de l'écran ; l'en-tête et le pied restent en place.
 5. **Pied** : un filet `line` en haut, retraits `space-12` et `space-24`, les actions alignées à droite, écart `space-8` : Annuler (Bouton secondaire), puis l'action de la tâche (Bouton principal). Une action secondaire de la tâche (« Supprimer l'action ») se pose seule à gauche du pied.
@@ -104,7 +104,7 @@ Le filet `line` du conteneur et du pied est décoratif : le voile et le changeme
 - **À éviter** · Reflex · relecture : une Fenêtre dans une Fenêtre ; seule une Confirmation se pose sur une Fenêtre.
 - **À éviter** · Reflex · relecture : une Fenêtre multi-étapes, comme `event-wizard.js` ; elle devient un Assistant en étapes en page.
 - **À faire** · Reflex · relecture : garder la saisie quand l'envoi échoue, et dire l'erreur dans la Fenêtre.
-- **À éviter** · Floor · relecture `hard-shadow-misused` : une ombre sous la Fenêtre ; le voile et le filet suffisent.
+- **À éviter** · Reflex · relecture `soft-relief-misused` : le relief doux sous la Fenêtre ; le voile et le filet suffisent.
 - **À éviter** · Floor · relecture `reduced-motion-ignored` : une Fenêtre qui glisse ou grandit à l'ouverture sous le mouvement réduit.
 - **À éviter** · Floor · lint `deprecated-element` : `alert()` ou `confirm()` natif à la place d'une Fenêtre ou d'une Confirmation.
 

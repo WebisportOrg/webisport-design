@@ -81,6 +81,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --ws-duration-fast: 0s;
     --ws-duration-medium: 0s;
     --ws-duration-slow: 0s;
   }

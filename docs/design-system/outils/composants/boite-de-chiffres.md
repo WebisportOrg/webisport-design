@@ -11,7 +11,7 @@ resume: Le cadre qui porte un chiffre et son libellé en Fjalla One à chiffres 
 
 ## Usage
 
-La Boîte de chiffres porte un chiffre qui compte sur l'écran : un nombre de Clubs dans une Étape, de présents à une Convocation, un montant clé, une date ou une heure. C'est la Signature 2 (ADR 0001, 0005) : la seule surface des Outils qui ait une ombre. Elle remplace `NumberSquare`, `LabelSquare` et `convocation-detail-stat`.
+La Boîte de chiffres porte un chiffre qui compte sur l'écran : un nombre de Clubs dans une Étape, de présents à une Convocation, un montant clé, une date ou une heure. C'est la Signature 2 (ADR 0001, 0005) : la seule surface des Outils qui porte l'ombre dure. Elle remplace `NumberSquare`, `LabelSquare` et `convocation-detail-stat`.
 
 - Plusieurs chiffres clés d'un même écran se rangent dans une seule [Bande de chiffres](bande-de-chiffres.md) (`key-figures-band`) : une Boîte seule est rare (le total d'une commande, l'heure d'un rendez-vous).
 - Une Boîte qui filtre une liste (« 6 À contacter » filtre la table des Clubs) est un bouton bascule ; elle vit toujours dans une Bande.
@@ -64,7 +64,7 @@ L'ombre ne bouge pas à l'appui : pas d'enfoncement simulé, pas de rebond (`bou
 - **Lien** : un clic ou Entrée suit le lien ; Ctrl ou Cmd et un clic l'ouvrent dans un nouvel onglet, parce qu'il a une vraie adresse. Si la page d'arrivée est une liste, le lien porte son filtre dans l'adresse (« 12 Inscriptions non démarrées » ouvre les inscriptions filtrées sur ce Statut).
 - **Toucher** : dans l'app, la cible fait au moins `target-touch` (48 dp) de haut, par le dessin ou par une zone élargie.
 - **Mise à jour** : quand un autre filtre change la liste (recherche, Référent), les chiffres se mettent à jour sans animation de comptage, et sans annonce au lecteur d'écran.
-- **Mouvement** : le passage à l'aplat, le changement d'indication et le filet du survol sont instantanés, sans transition de fond : une transition ne porte que la position et l'opacité (`transition-properties`).
+- **Mouvement** : le passage à l'aplat, le changement d'indication et le filet du survol sont instantanés, sans transition : l'épaisseur du filet ne s'anime jamais (`transition-properties`).
 
 ## Rédaction
 
@@ -111,13 +111,13 @@ L'ombre `shadow-hard` est décorative et n'est pas tenue à 3:1. Le filet `line`
 
 ## À faire / À éviter
 
-- **À faire** · Floor · relecture `hard-shadow-misused` : l'ombre dure sous chaque Boîte de chiffres, et sous rien d'autre de l'écran.
+- **À faire** · Reflex · relecture `hard-shadow-misused` : l'ombre dure sous les chiffres d'un match ou sous le seul chiffre mis en avant de l'écran, et sous rien d'autre.
 - **À faire** · Reflex · relecture `aligned-figures` : le chiffre en Fjalla One avec `tnum`.
 - **À faire** · Reflex · relecture : une Boîte qui filtre en bouton bascule `aria-pressed`, pressée en aplat de chrome.
 - **À faire** · Reflex · relecture `click-cue` : l'indication « Filtrer », « Filtre actif » ou « Voir » sous le libellé de chaque Boîte pressable.
 - **À éviter** · Reflex · relecture `click-cue` : une Boîte qui se clique sans indication, qu'on ne distingue d'une Boîte qu'on lit qu'au survol.
 - **À éviter** · Floor · lint `gradient-or-glow` : une ombre floue, ou un décalage d'ombre qui n'est pas celui de la Signature 2.
-- **À éviter** · Floor · relecture `icon-on-tinted-disc` : une icône sur pastille colorée à côté du chiffre, comme `render_stat_card`.
+- **À éviter** · Reflex · relecture `icon-on-tinted-disc` : une icône sur pastille colorée à côté du chiffre, comme `render_stat_card`.
 - **À faire** · Reflex · relecture : dans une Bande, une icône sur toutes les Boîtes ou sur aucune, au contour, en `colored-text` sur fond clair, en `on-chrome` sur l'aplat.
 - **À éviter** · Floor · relecture `meaning-by-color-alone` : l'icône facultative au ton d'état (une flèche rouge sous « Reste à encaisser ») ; l'état se dit par le libellé.
 - **À éviter** · Floor · relecture `meaning-by-color-alone` : un chiffre vert ou rouge sans libellé qui dise l'état.

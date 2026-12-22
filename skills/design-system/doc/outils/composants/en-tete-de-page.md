@@ -55,8 +55,8 @@ L'En-tête n'a pas d'état propre. Son lien de retour et ses actions gardent les
 
 - **Règle** · Reflex · relecture : le titre est le nom de la page, celui de son entrée dans la Barre latérale (« Ma journée », « Clubs »), ou le nom de la chose montrée (« U.S. de Valbourg »).
 - **Règle** · Floor · lint `uppercase-in-source` : le titre s'écrit en casse normale dans la source ; les capitales viennent du style.
-- **Règle** · Floor · relecture `colored-title-word` : aucun mot du titre mis en valeur.
-- **Règle** · Floor · relecture `template-arrow` : le lien de retour se nomme par la page qu'il ouvre (« Tous les Clubs »), sans flèche tapée dans le libellé ; l'icône `arrow_back` le précède.
+- **Règle** · Reflex · relecture `colored-title-word` : aucun mot du titre mis en valeur.
+- **Règle** · Reflex · relecture `template-arrow` : le lien de retour se nomme par la page qu'il ouvre (« Tous les Clubs »), sans flèche tapée dans le libellé ; l'icône `arrow_back` le précède.
 - **Règle** · Reflex · relecture `button-label` : chaque action dit un verbe et son objet (« Ajouter un Club », « Passer au Club suivant »).
 - **Règle** · Reflex · relecture : la description dit l'état de la page en une phrase, sans répéter le titre.
 
@@ -90,9 +90,9 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 - **À faire** · Finish · relecture `heading-levels` : un `h1` par page, dans l'En-tête, puis des `h2` aux Titres de section.
 - **À éviter** · Finish · relecture `two-filled-buttons` : deux Boutons principaux côte à côte dans l'En-tête.
 - **À faire** · Floor · lint `missing-alt` : `alt=""` sur l'Écusson posé à côté du nom du Club dans le titre.
-- **À éviter** · Floor · relecture `colored-title-word` : le nom du Club en couleur, ou un mot du titre en gras.
+- **À éviter** · Reflex · relecture `colored-title-word` : le nom du Club en couleur, ou un mot du titre en gras.
 - **À faire** · Reflex · relecture : ranger dans un Menu les actions secondaires d'une fiche au-delà de trois.
-- **À éviter** · Floor · relecture `card-kit` : une rangée de cartes de chiffres sous le titre ; une Bande de chiffres les porte.
+- **À éviter** · Reflex · relecture `key-figures-band` : des chiffres clés posés dans l'En-tête ; une Bande de chiffres les porte, sous lui.
 
 ## Jetons consommés
 

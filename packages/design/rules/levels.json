@@ -6,6 +6,13 @@
     ],
     "partie": "socle"
   },
+  "accent-is-rare": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
   "active-icon-filled": {
     "niveau": "Finish",
     "verificateurs": [
@@ -35,7 +42,7 @@
     "partie": "outils"
   },
   "bands-misused": {
-    "niveau": "Floor",
+    "niveau": "Reflex",
     "verificateurs": [
       "relecture"
     ],
@@ -69,12 +76,26 @@
     ],
     "partie": "outils"
   },
+  "button-or-link": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "outils"
+  },
   "card-kit": {
-    "niveau": "Floor",
+    "niveau": "Reflex",
     "verificateurs": [
       "relecture"
     ],
     "partie": "socle"
+  },
+  "chart-series-limit": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "outils"
   },
   "click-cue": {
     "niveau": "Reflex",
@@ -98,7 +119,7 @@
     "partie": "outils"
   },
   "colored-title-word": {
-    "niveau": "Floor",
+    "niveau": "Reflex",
     "verificateurs": [
       "relecture"
     ],
@@ -266,7 +287,7 @@
     "partie": "outils"
   },
   "fade-in-on-entry": {
-    "niveau": "Floor",
+    "niveau": "Reflex",
     "verificateurs": [
       "relecture"
     ],
@@ -336,8 +357,15 @@
     ],
     "partie": "socle"
   },
+  "grey-button": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "outils"
+  },
   "hard-shadow-misused": {
-    "niveau": "Floor",
+    "niveau": "Reflex",
     "verificateurs": [
       "relecture"
     ],
@@ -379,7 +407,7 @@
     "partie": "socle"
   },
   "icon-on-tinted-disc": {
-    "niveau": "Floor",
+    "niveau": "Reflex",
     "verificateurs": [
       "relecture"
     ],
@@ -400,6 +428,13 @@
     "partie": "publication"
   },
   "key-figures-band": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "outils"
+  },
+  "long-form-on-page": {
     "niveau": "Reflex",
     "verificateurs": [
       "relecture"
@@ -484,6 +519,13 @@
     ],
     "partie": "socle"
   },
+  "one-color-one-subject": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "outils"
+  },
   "one-main-information": {
     "niveau": "Reflex",
     "verificateurs": [
@@ -540,12 +582,26 @@
     ],
     "partie": "publication"
   },
+  "soft-relief-misused": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
   "spaced-capitals": {
     "niveau": "Floor",
     "verificateurs": [
       "relecture"
     ],
     "partie": "socle"
+  },
+  "status-with-icon": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "outils"
   },
   "studio-direction": {
     "niveau": "Reflex",
@@ -554,8 +610,15 @@
     ],
     "partie": "publication"
   },
+  "tag-neutral-or-reserved": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "outils"
+  },
   "template-arrow": {
-    "niveau": "Floor",
+    "niveau": "Reflex",
     "verificateurs": [
       "relecture"
     ],

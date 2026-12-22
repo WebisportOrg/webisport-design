@@ -59,7 +59,7 @@ Le contenu déplié n'a pas d'état propre : ses Composants ont les leurs.
 
 - **Règle** · Reflex · relecture : le titre nomme le contenu par un nom (« Préparation : rendez-vous du 17 décembre », « Réglages avancés »), jamais « Voir plus » ni « Détails » seul.
 - **Règle** · Reflex · relecture : le résumé tient sur une ligne et dit ce qu'il y a dedans ou d'où cela vient, sans répéter le titre.
-- **Règle** · Floor · relecture `template-arrow` : ni flèche ni « ▸ » tapés dans le titre : le chevron est une icône du Composant.
+- **Règle** · Reflex · relecture `template-arrow` : ni flèche ni « ▸ » tapés dans le titre : le chevron est une icône du Composant.
 - **Règle** · Floor · lint `uppercase-in-source` : le titre s'écrit en casse normale ; une Section repliable n'est pas en capitales.
 
 ## Accessibilité
@@ -98,7 +98,7 @@ Le filet `line` du cadre est décoratif : la cible est l'en-tête, nommée et an
 - **À faire** · Floor · relecture `reduced-motion-ignored` : un chevron qui tourne d'un coup sous le mouvement réduit.
 - **À éviter** · Reflex · relecture `transition-properties` : une animation de la hauteur du contenu à l'ouverture.
 - **À éviter** · Reflex · relecture : une erreur, ou ce qu'il faut faire maintenant, caché dans une Section repliée.
-- **À éviter** · Floor · relecture `card-kit` : une Section encadrée dans une Carte.
+- **À éviter** · Reflex · relecture `card-kit` : une Section encadrée dans une Carte.
 
 ## Jetons consommés
 

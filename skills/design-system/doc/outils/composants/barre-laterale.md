@@ -118,8 +118,8 @@ Les paires du Compteur sont mesurées dans sa Fiche. Le passage au lecteur d'éc
 - **À éviter** · Floor · lint `emblem-on-club-support` : l'Emblème ou Néo dans la Barre latérale du tableau de bord d'un Club.
 - **À éviter** · Floor · relecture `powered-by-misplaced` : « Propulsé par Webisport » au pied de la Barre latérale d'un Club.
 - **À faire** · Floor · relecture `modal-focus` : rendre le focus au bouton « Ouvrir la navigation » quand le tiroir se ferme.
-- **À éviter** · Floor · relecture `bands-misused` : un second groupe de bandes dans le contenu d'un écran dont la Barre latérale porte déjà le sien.
-- **À éviter** · Floor · relecture `bands-misused` : les bandes au pied de la Barre latérale, ou posées sur l'Écusson ou le nom du Support.
+- **À éviter** · Reflex · relecture `bands-misused` : plus d'un groupe de bandes sur l'écran, ou un groupe sous un titre.
+- **À éviter** · Reflex · relecture `bands-misused` : les bandes au pied de la Barre latérale, ou posées sur l'Écusson ou le nom du Support.
 - **À faire** · Reflex · relecture : dire ce qui attend la personne par le Compteur de l'entrée, plutôt que dans son libellé (« Brouillons (4) »).
 - **À éviter** · Finish · relecture `active-icon-filled` : des icônes pleines sur toutes les entrées.
 

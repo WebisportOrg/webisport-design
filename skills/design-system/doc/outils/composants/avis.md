@@ -100,7 +100,7 @@ Le ratio du Lien est calculé ici sous le Thème Webisport ; sous le Thème d'un
 - **À faire** · Reflex · relecture : une seule action, qui passe sous le texte quand la colonne est étroite.
 - **À éviter** · Reflex · relecture : deux actions, ou une croix d'icône seule pour fermer l'Avis.
 - **À faire** · Reflex · relecture : un Avis d'erreur en `role="alert"`, rendu quand l'erreur arrive.
-- **À éviter** · Floor · relecture `icon-on-tinted-disc` : l'icône de l'Avis posée sur une pastille colorée.
+- **À éviter** · Reflex · relecture `icon-on-tinted-disc` : l'icône de l'Avis posée sur une pastille colorée.
 - **À éviter** · Floor · lint `accent-as-error` : un Avis d'erreur à l'accent du Thème, ou un Avis d'information au chrome.
 
 ## Jetons consommés

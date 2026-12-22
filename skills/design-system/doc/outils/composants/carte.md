@@ -71,11 +71,11 @@ Le filet `line` de la Carte simple est décoratif : la Carte n'est pas un compos
 
 ## À faire / À éviter
 
-- **À faire** · Floor · relecture `hard-shadow-misused` : un filet `line` autour de la Carte, sans aucune ombre.
+- **À faire** · Reflex · relecture `hard-shadow-misused` : détacher la Carte du fond sans ombre dure, qui reste sous une Boîte de chiffres.
 - **À faire** · Reflex · relecture : un vrai titre, choisi par l'appelant, et au plus une action dans l'en-tête.
-- **À éviter** · Floor · relecture `card-kit` : une Carte dans une Carte, ou une rangée de Cartes égales faites d'une icône au-dessus d'un titre.
-- **À éviter** · Floor · lint `gradient-or-glow` : l'ombre floue de l'ancien `WSCard`.
-- **À éviter** · Floor · relecture `icon-on-tinted-disc` : une icône sur pastille colorée en tête de Carte.
+- **À éviter** · Reflex · relecture `card-kit` : une Carte dans une Carte, ou une rangée de Cartes égales pour de simples arguments, une icône au-dessus d'un titre.
+- **À éviter** · Floor · lint `gradient-or-glow` : une ombre floue écrite à la main, comme celle de l'ancien `WSCard`.
+- **À éviter** · Reflex · relecture `icon-on-tinted-disc` : une icône sur pastille en tête d'une Carte qui ne porte ni chiffre clé, ni étape, ni état vide.
 - **À éviter** · Reflex · relecture : une Carte entière cliquable, ou un cadre tireté pour dire qu'un contenu est un brouillon.
 
 ## Jetons consommés

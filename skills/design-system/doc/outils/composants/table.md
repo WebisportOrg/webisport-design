@@ -15,7 +15,7 @@ La Table montre une liste de fiches à comparer en colonnes : les Clubs suivis d
 
 - Une ligne par fiche, une cellule par donnée. Une cellule garde le Composant de sa donnée : un état reste un [Statut](statut.md), un classement une [Étiquette](etiquette.md), un nom de Club un [Lien](lien.md).
 - Elle se pose dans le Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md) : la [Bande de chiffres](bande-de-chiffres.md) et la [Barre de filtres](barre-de-filtres.md) au-dessus, la [Pagination](pagination.md) dessous.
-- Une rangée de cartes égales à la place d'une Table est un tic (`card-kit`) ; sur téléphone, la Table passe elle-même en liste (voir Variantes), sans devenir une grille de Cartes.
+- Une rangée de cartes égales à la place d'une Table est une dérive (`card-kit`) ; sur téléphone, la Table passe elle-même en liste (voir Variantes), sans devenir une grille de Cartes.
 - Quelques paires libellé-valeur d'une seule fiche ne font pas une Table : c'est une [Liste de définitions](liste-de-definitions.md).
 - Elle n'existe pas dans l'app : une liste de l'app se compose de lignes, hors de cette Fiche.
 
@@ -115,7 +115,7 @@ Les filets `line` et `line-strong` sont décoratifs : ils séparent les lignes, 
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture `aligned-figures` : composer la colonne « Licenciés » en Fjalla One avec `tnum`, alignée à droite.
-- **À éviter** · Floor · relecture `card-kit` : remplacer la Table par une grille de Cartes égales, sur ordinateur comme sur téléphone.
+- **À éviter** · Reflex · relecture `card-kit` : remplacer la Table par une grille de Cartes égales, sur ordinateur comme sur téléphone.
 - **À faire** · Floor · relecture `colored-text-role` : écrire le nom du Club en Lien `colored-text`, jamais à l'accent du Thème.
 - **À éviter** · Reflex · relecture : un tri posé sur tout le `<th>` par un `onClick`, sans bouton ni `aria-sort`.
 - **À faire** · Reflex · relecture : mettre la colonne d'action en tête de chaque élément quand la Table passe en liste.

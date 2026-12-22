@@ -2,13 +2,15 @@
 
 Ce qui vaut pour tout Support, quelle que soit sa Gamme : identité, jetons primitifs, Signatures, accessibilité, règles et E-mails du club. Le Socle n'a aucun Composant (ADR 0003). Ses règles sont dans [`regles.md`](regles.md) ; ses Fiches de Fondation dans `fondations/`, écrites depuis le [gabarit](_gabarits/fiche-fondation.md).
 
-Les Fiches du premier lot, Spécifiées avant tout code de Pilote (#21) : [Couleur](fondations/couleur.md), [Typographie](fondations/typographie.md), [Écusson](fondations/ecusson.md), [Règles](fondations/regles.md), [Accessibilité](fondations/accessibilite.md), [Rédaction](fondations/redaction.md) et [Signatures](fondations/signatures.md). La [Hiérarchie](fondations/hierarchie.md), née du retour sur la fiche d'une Tâche de Webigestion (ADR 0014), les a rejointes, avec l'[Élévation](fondations/elevation.md), avancée du second lot pour dire le relief sans ombre. Celles du second lot (Espacement, Rayon, Mouvement, Icônes, E-mails du club, Emblème et Néo, Assistant) le seront avant la v1.
+Les Fiches du premier lot, Spécifiées avant tout code de Pilote (#21) : [Couleur](fondations/couleur.md), [Typographie](fondations/typographie.md), [Écusson](fondations/ecusson.md), [Règles](fondations/regles.md), [Accessibilité](fondations/accessibilite.md), [Rédaction](fondations/redaction.md) et [Signatures](fondations/signatures.md). La [Hiérarchie](fondations/hierarchie.md) (ADR 0014) et l'[Élévation](fondations/elevation.md) les ont rejointes, puis l'[Espacement](fondations/espacement.md) et le [Mouvement](fondations/mouvement.md), écrits pour « Club-house » (#67). Restent à écrire avant la v1 : Rayon, Icônes, E-mails du club, Emblème et Néo, Assistant.
+
+**La direction dépend de la Gamme** : « Club-house » dans les Outils (ADR 0016), « Programme » dans la Publication (ADR 0010) jusqu'à un chantier propre. Le Socle vaut pour les deux ; ce qui ne vaut que pour l'une le dit.
 
 Les **Planches** montrent ces Fiches rendues depuis les sorties de la chaîne, sous l'identité Webisport et sous chaque Thème de référence : `pnpm planches` les écrit dans `node_modules/.cache/planches/` (`--captures` ajoute une capture PNG par page). Elles servent au conseil d'agents et aux validations de Victor, et ne sont jamais comparées par capture.
 
 ## Valeurs à arbitrer
 
-Les valeurs fixées par les ADR 0002 et 0005 sont dans la source telles quelles. Les autres, relevées dans les prototypes (`proto/direction-outils` au commit `2f78a3e`, `proto/direction-publication` au commit `eef04fe`) ou reprises de Katalyx, ont été tranchées par le conseil d'agents du ticket #18 : Opus 5.5, GPT 6.1 Sol et Gemini Neon ont proposé chacun de leur côté, sur les Planches et les prototypes, puis Opus a arbitré. Une valeur tranchée garde sa provenance dans la source (`source`, « arbitré par le conseil du ticket #18 »).
+Les valeurs fixées par les ADR 0002 et 0005 sont dans la source telles quelles. Les autres, relevées dans les prototypes (`proto/direction-outils` au commit `2f78a3e`, `proto/direction-publication` au commit `eef04fe`) ou reprises de Katalyx, ont été tranchées par le conseil d'agents du ticket #18 : Opus 5.5, GPT 6.1 Sol et Gemini Neon ont proposé chacun de leur côté, sur les Planches et les prototypes, puis Opus a arbitré. Les ADR 0015 et 0016 et la Question #63 en ont depuis remplacé ou ajouté, pour « Club-house ». Une valeur tranchée garde sa provenance dans la source (`source`, « arbitré par le conseil du ticket #18 »).
 
 Les valeurs sur lesquelles un membre au moins s'est opposé sur le fond sont restées « à arbitrer », avec une valeur provisoire, jusqu'à ce que Victor les tranche (#21, voir plus bas). Une valeur qui entrerait dans la source sans être tranchée serait listée ci-dessous ; la liste est générée par `pnpm design:tokens` depuis la source : la modifier ici ne sert à rien.
 
@@ -17,6 +19,8 @@ Aucune valeur de la source ne reste à arbitrer.
 <!-- arbitrage:fin -->
 
 ## Ce que le conseil a tranché
+
+L'histoire des valeurs, au ticket #18. Depuis « Club-house », trois points ne valent plus : les couleurs d'état (chacune a désormais une encre, un Lavis et un aplat, et `#ad2762` est l'aplat de l'erreur), le trait oblique (debout, 5 × 16 px, incliné de 18°) et la règle de dérivation (version 4). Les Fiches font foi.
 
 - **Couleur** : les encres `#ffffff` (ADR 0002) et `#15191e`, sans le contrôle « ni noir ni blanc purs » de Katalyx ; les neutres et le chrome de repli des prototypes ; `color.neutral.500` (`#7a8796`), bordure de champ à 3:1 ; l'attention assombrie (`#8a4f00`) ; l'erreur framboise foncé (`#ad2762`, 0° de teinte HCT), loin des rouges ; aucune couleur d'information en v1 ; le focus en anneau double, `#15191e` et contre-anneau `#ffffff`.
 - **Typographie** : les graisses 600 et 700, les interlignes des Outils, l'Affiche (76 px, 44 px sous 600 px), le titre de page (52 px) et le chapeau (18 px) du Site public.

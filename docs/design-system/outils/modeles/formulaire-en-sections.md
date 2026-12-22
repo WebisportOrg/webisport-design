@@ -106,4 +106,4 @@ L'exemple est décrit ici ; la Fiche passera Spécifiée avec sa Planche, sous l
 - **À faire** · Reflex · relecture : poser la remarque de l'équipe en tête, dans un Avis d'attention, quand le formulaire est à corriger.
 - **À éviter** · Reflex · relecture : une Annonce « Enregistré » à chaque sortie de Champ.
 - **À faire** · Finish · relecture `heading-levels` : un `h2` par section, sous le `h1` du formulaire.
-- **À éviter** · Floor · relecture `card-kit` : une Carte dans une Carte de section.
+- **À éviter** · Reflex · relecture `card-kit` : une Carte dans une Carte de section.

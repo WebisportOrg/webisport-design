@@ -28,9 +28,11 @@ Elle ne fixe pas les règles ast-grep elles-mêmes, que le paquet `@webisport/de
 
 | Niveau | Ce qu'il bloque | Levée |
 |---|---|---|
-| Floor | tout : l'accessibilité WCAG 2.2 AA, l'honnêteté, les Signatures, les tics interdits, la Rédaction de l'ADR 0009, l'emploi d'un élément retiré | jamais : l'agent s'arrête et le signale |
+| Floor | tout : l'accessibilité WCAG 2.2 AA, l'honnêteté, l'identité, la Rédaction de l'ADR 0009, l'emploi d'une Couleur de sujet, les dérives sans exception légitime, l'emploi d'un élément retiré | jamais : l'agent s'arrête et le signale |
 | Reflex | un bon défaut qui a de vraies exceptions | permise, justifiée, à côté de ce qu'elle excepte |
 | Finish | rien : du soin, que le relecteur signale | sans objet |
+
+**Une règle de style n'est pas Floor par défaut** (ADR 0016). Elle l'est seulement si elle vise une dérive, si aucun écran retenu n'en a besoin et si on ne lui trouve pas d'exception légitime : les dégradés, les halos et les flous, une Couleur de sujet hors de son sujet. Elle est Reflex si son abus défigure l'écran, et Finish ou retirée sinon.
 
 ### Les vérificateurs
 
@@ -44,6 +46,8 @@ Elle ne fixe pas les règles ast-grep elles-mêmes, que le paquet `@webisport/de
 ### La Levée
 
 Une Levée vise une règle **Reflex**, et une seule. Elle s'écrit à côté du code qu'elle excepte : un commentaire `ast-grep-ignore: <identifiant> — <raison>` sur la ligne au-dessus pour une règle `lint`, qui lève les diagnostics de cette règle sur sa ligne et la suivante ; un commentaire `levée: <identifiant> — <raison>` pour une règle jugée à la relecture, que le relecteur lit dans le diff. Un `ast-grep-ignore` sans identifiant, ou suffixé d'un langage, est refusé : il lèverait toutes les règles, Floor compris. La raison fait au moins 24 caractères et ne recopie pas celle d'une autre Levée. `webisport-design verifier` refuse une Levée sur un Floor, un identifiant inconnu, une raison trop courte ou copiée (récit 62). La seule Levée écrite dans le design system est celle de l'Assistant, qui tutoie, dans sa Fiche.
+
+Une règle reformulée garde son identifiant, donc ses Levées restent lisibles. Quand une règle passe de Floor à Reflex, une Levée y devient possible. À chaque montée du paquet, `webisport-design init` liste les règles nouvelles, retirées, reformulées ou passées à un autre niveau depuis le skill installé.
 
 ### Le Cliquet
 

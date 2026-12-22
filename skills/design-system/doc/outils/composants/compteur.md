@@ -14,7 +14,7 @@ resume: Le nombre de choses à traiter, posé sur une icône ou à côté d'une 
 Le Compteur dit combien de choses attendent derrière une entrée : les articles du panier, les Brouillons à relire, les signalements à traiter. Il remplace `CartBadge` et le badge d'`AppBarAction` de l'app, `nav_badge` (et sa classe `.webisport-nav-badge`) et le « Count Badge » du tableau de bord (inventaire, rang 2).
 
 - Il dit un **nombre**, rattaché à une entrée qu'on ouvre : une entrée de la Barre latérale, un Onglet, un bouton d'icône. Un **état** prend le [Statut](statut.md) ; un **classement** prend l'[Étiquette](etiquette.md).
-- Un chiffre clé d'un écran (« 6 à contacter ») n'est pas un Compteur : il prend une Boîte de chiffres, dans la Bande de chiffres (`key-figures-band`).
+- Un chiffre clé d'un écran (« 6 à contacter ») n'est pas un Compteur : il se lit dans la Bande de chiffres (`key-figures-band`).
 - Un nombre dans une phrase ou une cellule de Table reste du texte.
 - Il n'apparaît que quand le nombre est supérieur à zéro. Il n'y a pas de Compteur sans nombre : un simple point de couleur ne dit pas ce qu'il signale.
 - Il n'est pas interactif : c'est l'entrée qui le porte qu'on ouvre.
