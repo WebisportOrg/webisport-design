@@ -160,7 +160,7 @@ Les cas de la règle sont dans `initiales/vecteurs.json` (`person` et `club`, ch
 
 ## Les gabarits de l'Écusson : `@webisport/design/crest-templates`
 
-Pour préparer une nouvelle version d'Application de Club depuis l'Écusson du Club et son Thème résolu, sans rien inventer (récit 48). Chaque fonction rend un SVG, à passer en PNG par l'outil de son choix ; l'Écusson y est posé tel quel, proportions gardées, sur une pastille claire. Les gabarits des fiches des stores se terminent par « Propulsé par Webisport », loin de l'Écusson (ADR 0001, 0010) ; le trait oblique y est debout, à l'accent, devant le nom du Club ou la première ligne de la légende (ADR 0016).
+Pour préparer une nouvelle version d'Application de Club depuis l'Écusson du Club et son Thème résolu, sans rien inventer (récit 48). Chaque fonction rend un SVG, à passer en PNG par l'outil de son choix ; l'Écusson y est posé tel quel, proportions gardées, sur une pastille claire. Les gabarits des fiches des stores se terminent par « Propulsé par Webisport », loin de l'Écusson (ADR 0001, 0010) ; le trait oblique y est debout, à l'accent, devant le nom du Club ou la première ligne de la légende (ADR 0016). Le nom et la légende se passent en casse normale : le gabarit écrit lui-même leurs capitales dans le SVG, puisqu'un moteur de rendu peut ignorer `text-transform`, et garde la casse d'origine en `aria-label`.
 
 ```js
 import {

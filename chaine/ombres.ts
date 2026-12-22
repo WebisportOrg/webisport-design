@@ -7,15 +7,27 @@
 // - une ombre dure à une couleur qui dit quelque chose : un sujet, un classement ou le Club.
 // Ce qu'elle laisse passer : le relief doux et l'ombre dure par leur jeton, l'ombre dure en
 // `shadow-color` (`hard-shadow-misused` la juge à la relecture), un anneau (un étalement sans
-// décalage ni flou) et un filet intérieur (`inset`, sans flou), quelle que soit leur couleur.
+// décalage ni flou) et un filet intérieur (`inset`, sans flou), quelle que soit leur couleur, et un
+// flou nul.
+//
+// Un faux positif sur un Floor, sans Levée possible, est pire qu'un oubli : dans le doute, elle
+// laisse passer et la relecture juge. En Tailwind, une couleur dans sa propre classe
+// (`shadow-error`) n'est refusée qu'avec, dans la même liste, l'ombre décalée qu'elle colore à coup
+// sûr. Passent donc une couleur seule, et une couleur sous variante (`focus:`) quand la liste a
+// aussi une ombre sous variante.
 import { q } from './garde-fous.ts'
 
+/** Un `calc()`, ses parenthèses imbriquées sur deux niveaux, comme celles d'un `var()`. */
+const CALC = String.raw`calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)`
 /** Une longueur CSS. */
-const LENGTH = String.raw`(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))`
+const LENGTH = String.raw`(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|${CALC})`
 /** Une longueur qui n'est pas nulle : le décalage qui fait d'une couche une ombre. */
-const OFFSET = String.raw`(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\([^()]*\))`
+const OFFSET = String.raw`(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|${CALC})`
 /** Le début d'un flou qui n'est pas nul. */
 const BLUR = String.raw`(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()`
+/** Un appel à `blur()` dont le flou n'est pas nul. */
+const BLUR_CALL = String.raw`\bblur\(\s*(?:0*[1-9]|0*\.0*[1-9]|[a-z]+\()`
+const ZERO_BLUR_CALL = String.raw`^blur\(\s*(?:0*(?:\.0*)?[a-z]*)?\s*\)$`
 /** Un rôle dont la couleur dit quelque chose, en CSS. */
 const ROLE = String.raw`(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)`
 /** Le même, en Dart. */
@@ -37,14 +49,23 @@ function colored(space: string): string {
 /** Une propriété d'ombre écrite en CSS : `box-shadow`, `text-shadow` ou une variable maison. */
 const CSS_PROPERTY = String.raw`shadow[\w-]*\s*:`
 const CSS_BLURRED = String.raw`${CSS_PROPERTY}(?:[^;]*?(?:[,)]|${WORD}\s+))?\s*${blurred(String.raw`\s+`)}`
-const CSS_COLORED = String.raw`${CSS_PROPERTY}(?:[^;]*,)?\s*${colored(String.raw`\s+`)}\s*(?:[,;!]|$)`
+const CSS_COLORED = String.raw`${CSS_PROPERTY}(?:[^;]*,)?\s*${colored(String.raw`\s+`)}\s*(?:[,;!"'\\]|$)`
 const GRADIENT = String.raw`(?:linear|radial|conic)-gradient\(`
-const FILTER = String.raw`\b(?:backdrop-)?filter\s*:[^;]*\bblur\(`
+const FILTER = String.raw`\b(?:backdrop-)?filter\s*:[^;]*${BLUR_CALL}`
 
 /** Le début d'une classe Tailwind, ses variantes comprises (`hover:`, `md:`). */
 const CLASS = String.raw`(?:^|\s)(?:[\w-]+:)*`
 /** Une classe arbitraire d'ombre : `shadow-[…]` ou `[box-shadow:…]`, ses espaces en « _ ». */
 const ARBITRARY_SHADOW = String.raw`${CLASS}\[?(?:[\w-]+-)?shadow(?:-\[|:)`
+
+/** Une ombre décalée, par son jeton ou en classe arbitraire, sans variante ni `inset`. */
+const OFFSET_CLASS = String.raw`(?:^|\s)shadow-(?:(?:hard|soft)(?:\s|$)|\[(?:[^\]\s]*,_?)?(?:${OFFSET}_${LENGTH}|${LENGTH}_${OFFSET})(?:_${LENGTH}){0,2}(?:_(?:var\([^()]*\)|#[0-9a-fA-F]+))?[,\]])`
+/** Un anneau ou un filet intérieur dans la même liste : la couleur est peut-être la sienne. */
+const RING_CLASS = String.raw`(?:^|\s)shadow-\[(?:inset_|0(?:px)?_0(?:px)?[_\]])`
+/** La classe qui donne à une ombre la couleur d'un sujet. */
+const COLOR_CLASS = String.raw`shadow-(?:${ROLE}|\[color:${ROLE_COLOR}\]|\(color:--(?:ws|color)-${ROLE}\))(?:/\S+)?(?:\s|$)`
+/** Une ombre sous variante : la couleur sous variante est peut-être la sienne. */
+const VARIANT_SHADOW = String.raw`:shadow-(?:\[|\(|(?:hard|soft|none)(?:\s|$))`
 
 const regexes = (list: string[]) => list.map((r) => `    - regex: ${q(r)}\n`).join('')
 
@@ -87,6 +108,7 @@ const DART = `  any:
 const CSS = `  any:
     - kind: call_expression
       has: { kind: function_name, regex: ${q('gradient$|^(blur|drop-shadow)$')} }
+      not: { regex: ${q(ZERO_BLUR_CALL)} }
     - kind: declaration
       any:
 ${regexes([String.raw`^[\w-]*${CSS_BLURRED}`, String.raw`^[\w-]*${CSS_COLORED}`])
@@ -102,13 +124,23 @@ ${regexes([
   GRADIENT,
   FILTER,
   `${CLASS}(?:bg-gradient-|bg-linear-|bg-radial|bg-conic)`,
-  String.raw`${CLASS}(?:backdrop-)?blur(?:-[a-z0-9]+|-\[[^\]\s]*\]|-\([^)\s]*\))?(?:\s|$)`,
+  String.raw`${CLASS}(?:backdrop-)?blur(?:-[a-z0-9]+|-\[(?:length:)?(?:0*[1-9]|0*\.0*[1-9]|[a-z]+\()[^\]\s]*\]|-\([^)\s]*\))?(?:\s|$)`,
   String.raw`${CLASS}(?:drop-shadow|text-shadow)(?:-[a-z0-9]+)?(?:\s|$)`,
   String.raw`${CLASS}shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl|inner))?(?:\s|$)`,
-])}    # La couleur d'un sujet donnée à une ombre par une classe.
-${regexes([
-  String.raw`${CLASS}(?:drop-|text-)?shadow-(?:${ROLE}|\[(?:color:)?${ROLE_COLOR}\]|\((?:color:)?--(?:ws|color)-${ROLE}\))(?:/\S+)?(?:\s|$)`,
-])}    # Une ombre écrite dans une classe arbitraire de Tailwind, ses espaces en « _ ».
+])}    # La couleur d'un sujet donnée par une classe à l'ombre décalée de la même liste.
+    - all:
+        - regex: ${q(OFFSET_CLASS)}
+        - not: { regex: ${q(RING_CLASS)} }
+        - any:
+            - regex: ${q(String.raw`(?:^|\s)${COLOR_CLASS}`)}
+            - regex: ${q(String.raw`(?:^|\s)(?:[\w-]+:)+${COLOR_CLASS}`)}
+              not: { regex: ${q(VARIANT_SHADOW)} }
+    # Un flou dans un style en objet : \`backdropFilter: 'blur(4px)'\`.
+    - regex: ${q(BLUR_CALL)}
+      inside:
+        any: [{ kind: string }, { kind: template_string }]
+        inside: { kind: pair, has: { field: key, regex: '(?i)filter["'']?$' } }
+    # Une ombre écrite dans une classe arbitraire de Tailwind, ses espaces en « _ ».
 ${regexes([
   String.raw`${ARBITRARY_SHADOW}(?:inset_|[^\]\s]*?[,)]_?)?${blurred('_')}`,
   String.raw`${ARBITRARY_SHADOW}(?:[^\]\s]*,_?)?${colored('_')}(?:[,\]])`,
