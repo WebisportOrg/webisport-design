@@ -126,7 +126,7 @@ Les filets `line` et `line-strong` sont décoratifs : ils séparent les lignes, 
 - **À faire** · Floor · relecture `colored-text-role` : écrire le nom du Club en Lien `colored-text`, jamais à l'accent du Thème.
 - **À éviter** · Reflex · relecture : un tri posé sur tout le `<th>` par un `onClick`, sans bouton ni `aria-sort`.
 - **À faire** · Reflex · relecture : mettre la colonne d'action en tête de chaque élément quand la Table passe en liste.
-- **À éviter** · Reflex · relecture `click-cue` : un Bouton d'icône seule « ⋮ » (`more_vert`) pour ouvrir le Menu d'une ligne ; il prend le Bouton secondaire compact « Actions ».
+- **À éviter** · Reflex · relecture `click-cue` : un Bouton d'icône seule « ⋮ » (`more_vert`) pour ouvrir le Menu d'une ligne ; il prend le Bouton compact « Actions », secondaire, ou discret dans une Table qui montre un geste attendu.
 - **À faire** · Reflex · relecture `click-cue` : « Vérifier » en Bouton secondaire compact, puis « Actions » en discret, sur une ligne qui attend une vérification.
 - **À éviter** · Reflex · relecture : ranger dans le Menu le geste que la ligne attend, ou aligner plus d'un Bouton à côté du Menu.
 - **À éviter** · Reflex · relecture : une ligne entière cliquable qui contient déjà un Lien, une Case ou un Menu.
