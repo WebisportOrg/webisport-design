@@ -19,6 +19,8 @@ Il fixe aussi cinq **Signatures**, tirées des écrans de match. Ce sont des tra
 4. Les **bandes diagonales** issues de l'Emblème, aux couleurs du Thème en vigueur.
 5. La **liste des tics interdits** (crible hallmark).
 
+**Amendement ([ADR 0016](0016-direction-club-house.md)).** Le principe 1 dit désormais que la couleur du Club se voit partout et que les autres couleurs ne viennent que d'un sujet. Le principe 3 devient « Clair et vivant ». Les capitales, le chrome foncé et le trait oblique sont des Signatures constantes ; l'ombre dure, le coin arrondi et les bandes sont des Signatures de lieu. Les tics interdits ne sont plus une Signature : ce sont des règles, chacune à son niveau.
+
 Changer une Signature demande un nouvel ADR, ou un amendement de celui-ci. L'Emblème et Néo ne sont pas des Signatures. Ils sont réservés aux Supports à l'identité Webisport, parce que l'écusson du Club tient leur place ailleurs.
 
 Sur les Supports d'un Club, Webisport n'apparaît que par une **mention discrète** « Propulsé par Webisport », à des places fixes : écran « À propos » de l'app, pied du Site public, pied des E-mails, fiches des stores. Elle n'apparaît jamais dans le chrome ni à côté de l'écusson.

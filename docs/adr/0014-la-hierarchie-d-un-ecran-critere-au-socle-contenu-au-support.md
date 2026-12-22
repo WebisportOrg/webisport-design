@@ -16,6 +16,8 @@ Les moyens de marquer restent dans leurs Fiches (Élévation, Espacement, Typogr
 
 Décidé au grilling du 18 décembre 2026, sur les issues [#38](https://github.com/WebisportOrg/webisport-design/issues/38), [#39](https://github.com/WebisportOrg/webisport-design/issues/39), [#40](https://github.com/WebisportOrg/webisport-design/issues/40) et [#41](https://github.com/WebisportOrg/webisport-design/issues/41).
 
+**Amendement ([ADR 0016](0016-direction-club-house.md)).** L'information principale unique vaut pour un écran où l'on traite une chose. Un écran d'ensemble (accueil, liste, statistiques, fiche à Onglets) en est dispensé. Le relief passe aussi par une ombre douce, neutre, sous les Cartes : la dernière piste écartée ne tient plus.
+
 ## Ce qui en découle
 
 - **Les règles** : deux règles Reflex vérifiées en relecture, `one-main-information` et `block-opens-with-heading`, et une règle Finish, `block-order`, pour l'ordre des blocs. L'ordre admet trop d'exceptions légitimes pour bloquer une relecture.

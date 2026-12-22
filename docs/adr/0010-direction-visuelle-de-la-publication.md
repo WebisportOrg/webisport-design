@@ -4,6 +4,8 @@ Aujourd'hui, la Publication n'a pas de visage commun. Les Sites publics des Club
 
 Décidé à la Question [Direction visuelle de la Publication et des E-mails du club, Néo compris](https://github.com/WebisportOrg/webisport-design/issues/10), sur un prototype de trois directions (branche `proto/direction-publication`).
 
+**Amendement ([ADR 0016](0016-direction-club-house.md)).** Les Outils sont passés à « Club-house », qui remplacera aussi « Programme » dans la Publication, par un chantier propre. D'ici là, cet ADR reste en vigueur, et les règles de style assouplies s'appliquent déjà à la Publication.
+
 ## Une seule direction : « Programme »
 
 La Publication reprend la direction des Outils (ADR 0005) : chrome en haut avec l'Écusson à cheval, contenu clair au coin arrondi de 24, Boîtes de chiffres, trait oblique devant les titres. Un parent passe de l'app du Club au Site du Club sans changer de repères.

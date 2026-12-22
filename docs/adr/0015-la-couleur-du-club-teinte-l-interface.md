@@ -44,6 +44,8 @@ Un Club bleu approche du violet, un Club vert du succès, un Club rouge de l'err
 
 « Texte coloré dérivé du chrome, accent en aplat seulement » (ADR 0005) est **confirmé**. L'accent se limite à des touches : le filet de l'entrée active du menu, le trait oblique des titres, les bandes, et dans les apps l'onglet actif de la navigation basse. Le Bouton principal est au chrome, plus à l'accent.
 
+**Complément ([ADR 0016](0016-direction-club-house.md)).** Le niveau de ces règles est fixé dans l'ADR 0016, dont « une couleur, un sujet » en Floor et « l'accent est rare » en Reflex.
+
 ## Les Étiquettes
 
 Une Étiquette est neutre ou prend une des quatre teintes de classement, fixes et sans signification :

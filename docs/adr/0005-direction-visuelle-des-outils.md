@@ -4,6 +4,8 @@ Les écrans de match sont les seuls de Webisport à avoir une signature : capita
 
 Décidé à la Question [Direction visuelle des Outils : apps et tableau de bord sous le Thème d'un Club](https://github.com/WebisportOrg/webisport-design/issues/7), sur un prototype de trois directions (branche `proto/direction-outils`).
 
+**Amendement ([ADR 0016](0016-direction-club-house.md)).** La direction « Programme » est remplacée dans les Outils par « Club-house », claire, colorée et aérée. Ne valent plus pour les Outils : la section « Direction « Programme » » pour le tableau de bord (contenu dense, Boîtes de chiffres), l'emplacement des bandes et « aucune ombre floue ». Le reste tient.
+
 ## Direction « Programme »
 
 - **App** : un grand chrome porte l'Écusson à cheval sur le contenu. Le contenu est clair, avec un coin arrondi de 24 sur le chrome. On garde la languette de journée et les boîtes de chiffres à ombre dure. La navigation basse est au chrome, et l'onglet actif en aplat d'accent.

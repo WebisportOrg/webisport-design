@@ -60,11 +60,23 @@ _Avoid_: couleur de catégorie, couleur de carte, palette, arc-en-ciel
 Le fond clair d'une Couleur de sujet, sous le texte d'un Statut ou d'un Avis. Il est plus vif que la Teinte du Thème, pour que les deux ne se confondent pas.
 _Avoid_: teinte (réservé au Thème et aux Étiquettes), fond pastel
 
+**Relief doux** :
+L'ombre légère et neutre, la même partout, qui détache du fond une Carte ou ce qui flotte sur la page (un Menu, une Annonce). Elle n'est jamais colorée, et ne va jamais sous un Bouton.
+_Avoid_: ombre portée, ombre dure (celle d'une Boîte de chiffres), halo, élévation (la Fondation)
+
+**Club-house** :
+La direction visuelle des Outils : claire, colorée et aérée, à la couleur du Club, comme l'endroit où l'on fait tourner le club. Elle vaut pour le tableau de bord, Webigestion et toutes les apps, et remplacera « Programme » dans la Publication.
+_Avoid_: nouvelle direction, style Vuexy, thème (le Thème de Club)
+
+**Programme** :
+La direction visuelle de la Publication, tirée des écrans de match, en vigueur jusqu'à son passage à « Club-house ». Elle ne vaut plus pour les Outils.
+_Avoid_: direction du design system (il y en a deux)
+
 ## Identité
 
 **Signature** :
-Un trait de structure qui fait reconnaître Webisport sur tout Support, y compris sous le Thème d'un Club, donc sans son bleu ni son emblème. En changer une se décide par un ADR.
-_Avoid_: ADN, marque de fabrique, élément signature
+Un trait de structure qui fait reconnaître Webisport sous le Thème d'un Club, donc sans son bleu ni son emblème. Les **Signatures constantes** (capitales Fjalla One, chrome foncé et contenu clair, trait oblique) sont sur tout Support, sauf les E-mails du club ; les **Signatures de lieu** (ombre dure, coin arrondi, bandes) ne vivent qu'aux places prévues. En changer une se décide par un ADR.
+_Avoid_: ADN, marque de fabrique, élément signature, tic interdit (une règle, pas une Signature)
 
 **Emblème** :
 Le motif à bandes bleues et rouges du logo de Webisport, employé seul. Il n'apparaît que sur les Supports à l'identité Webisport ; sur ceux d'un Club, l'écusson du Club tient sa place.
@@ -79,8 +91,12 @@ Le logo d'un Club, sa propriété. Sur les Supports du Club, il tient la place d
 _Avoid_: logo du club, blason, emblème (réservé à Webisport)
 
 **Boîte de chiffres** :
-Le cadre qui porte un chiffre (score, date, heure, montant clé) en Fjalla One à chiffres tabulaires, sous l'ombre dure décalée de la Signature 2. Il est en aplat de chrome pour la valeur mise en avant, comme le score gagnant. C'est un Composant de chaque Gamme : la Signature est dans le Socle, chaque Gamme a sa Fiche.
-_Avoid_: carte de statistique, KPI, badge
+Le cadre qui porte un chiffre d'un match (score, date, heure) ou le seul chiffre qu'un écran met en avant, en Fjalla One à chiffres tabulaires. Elle peut porter l'ombre dure décalée, qui ne va nulle part ailleurs, et passe en aplat de chrome pour la valeur mise en avant, comme le score gagnant. C'est un Composant de chaque Gamme, avec sa Fiche dans chacune.
+_Avoid_: carte de statistique, KPI, badge, Carte de chiffres (un chiffre parmi les chiffres clés)
+
+**Carte de chiffres** :
+Une des Cartes égales qui montrent les chiffres clés d'un écran d'ensemble, avec sa pastille, son libellé et le filet de la couleur de son sujet. Elle porte toujours une vraie information. Il y a une seule rangée de Cartes de chiffres par écran.
+_Avoid_: carte de statistique, KPI, Boîte de chiffres (un chiffre de match ou mis en avant)
 
 **Décor** :
 Un jeu de jetons propre à un lieu d'un Support, hors des rôles de sa Gamme, comme les matières de la visite spatiale du Musée (chêne, plâtre, papier, encre, dorure). Il ne sort jamais de ce lieu.
@@ -107,11 +123,11 @@ La page de doc d'une Fondation, d'un Composant ou d'un Modèle, au statut Brouil
 _Avoid_: page, spec, documentation du composant
 
 **Hiérarchie** :
-La Fondation du Socle qui ordonne un écran : une seule Information principale, marquée ; des Blocs titrés, dans l'ordre agir, contexte, relations, historique ; le contenu rare replié. Elle donne le critère, et chaque Support choisit ce qui est principal sur ses écrans (ADR 0014).
+La Fondation du Socle qui ordonne un écran : une seule Information principale, marquée, là où l'on traite une chose ; des Blocs titrés, dans l'ordre agir, contexte, relations, historique ; le contenu rare replié. Elle donne le critère, et chaque Support choisit ce qui est principal sur ses écrans (ADR 0014).
 _Avoid_: mise en page, layout
 
 **Information principale** :
-Ce que la personne vient chercher ou traiter sur un écran : la description d'une Tâche, la prochaine action d'un Club. Il y en a une par écran, en tête du contenu et marquée (dans les Outils, par la Carte Mise en avant). Le Support la choisit.
+Ce que la personne vient traiter sur un écran : la description d'une Tâche, la prochaine action d'un Club. Il y en a une par écran où l'on traite une chose, en tête du contenu et marquée (dans les Outils, par la Carte Mise en avant). Le Support la choisit. Un **écran d'ensemble** (accueil, liste, statistiques, fiche à Onglets) n'en a pas : il s'ouvre sur ses chiffres clés ou sur sa liste.
 _Avoid_: contenu principal, information clé
 
 **Repères de clic** :
@@ -135,7 +151,7 @@ Le choix entre vouvoyer et tutoyer. Les Supports vouvoient ; seul l'Assistant tu
 _Avoid_: ton, tutoiement (pris seul)
 
 **Floor** :
-Le niveau des règles qui bloquent toujours, sans Levée possible : accessibilité, honnêteté, Signatures, tics interdits, emploi d'un élément Déprécié.
+Le niveau des règles qui bloquent toujours, sans Levée possible : accessibilité, honnêteté, identité, Rédaction, emploi d'une Couleur de sujet, dérives sans exception légitime, emploi d'un élément Déprécié.
 _Avoid_: règle critique, obligatoire
 
 **Reflex** :
