@@ -90,6 +90,8 @@ La languette de journée, propre aux écrans de match de l'app et à la Publicat
 
 **Le trait oblique** est un petit trait debout devant un titre de section ou de Carte : 5 × 16 px, incliné de 18°, dans les deux Gammes ; 6 × 20 px devant un titre de section du Site public, plus grand. Il prend le rôle `theme-mark` sur fond clair, qui passe au chrome quand l'accent du Club est quasi blanc, et l'accent sur le chrome. Il remplace le trait couché de 16 × 6 px, cisaillé de 24° (amendement de l'ADR 0016, #63).
 
+Dans les visuels des stores (gabarits de l'Écusson du paquet), il garde ces proportions, à l'échelle du texte : à l'accent, devant le nom du Club ou devant la première ligne de la légende, jamais dessous.
+
 <!-- jetons:debut signatures-trait -->
 | Jeton | Valeur | Emploi | Provenance |
 |---|---|---|---|

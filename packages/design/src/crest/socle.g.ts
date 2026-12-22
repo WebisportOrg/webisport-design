@@ -7,4 +7,12 @@ export const CREST_SOCLE = {
   inkLight: '#ffffff',
   displayFont: 'Fjalla One, sans-serif',
   textFont: 'DM Sans, sans-serif',
+  /** Le trait oblique devant un titre de `titleSize` px, en px, incliné de `angle` degrés. */
+  mark: {
+    width: 6,
+    height: 20,
+    angle: 18,
+    gap: 8,
+    titleSize: 26,
+  },
 } as const

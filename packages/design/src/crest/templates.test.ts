@@ -1,6 +1,8 @@
 // Les gabarits de l'Écusson (récit 48) : icône d'app, écran de démarrage, visuel de la fiche Google
 // Play et pastille claire, construits depuis l'Écusson et le Thème résolu d'un Club. On juge le SVG
 // rendu : dimensions, fond, place et proportions de l'Écusson, sans jamais le modifier.
+import { join } from 'node:path'
+import { Resvg } from '@resvg/resvg-js'
 import { describe, expect, it } from 'vitest'
 import {
   appIcon,
@@ -23,6 +25,60 @@ const image = (svg: string) => ({
   w: attribut(svg, 'image', 'width'),
   h: attribut(svg, 'image', 'height'),
 })
+
+const FONTS = join(import.meta.dirname, '../../../../assets/polices')
+interface Box {
+  left: number
+  right: number
+  top: number
+  bottom: number
+}
+/**
+ * Rend un SVG avec les vraies polices, puis donne le cadre du trait oblique et celui du texte de sa
+ * ligne, dans les unités du SVG. Le moteur ignore `text-transform` : les textes d'essai sont déjà
+ * en capitales.
+ */
+function rendered(svg: string, resolution = 1080): { mark: Box; line: Box } {
+  const render = new Resvg(svg, {
+    fitTo: { mode: 'width', value: resolution },
+    font: {
+      loadSystemFonts: false,
+      fontFiles: ['fjalla-one.ttf', 'dm-sans.ttf'].map((f) => join(FONTS, f)),
+    },
+  }).render()
+  const { width, height, pixels } = render
+  const unit = attribut(svg, 'svg', 'width') / width
+  const box = (color: [number, number, number], within?: Box): Box => {
+    const b = { left: Infinity, right: -Infinity, top: Infinity, bottom: -Infinity }
+    for (let y = 0; y < height; y++) {
+      if (within && (y * unit < within.top || y * unit > within.bottom)) continue
+      for (let x = 0; x < width; x++) {
+        if (within && x * unit < within.left) continue
+        const i = (y * width + x) * 4
+        if (color.some((v, k) => Math.abs((pixels[i + k] ?? 0) - v) > 40)) continue
+        b.left = Math.min(b.left, x * unit)
+        b.right = Math.max(b.right, (x + 1) * unit)
+        b.top = Math.min(b.top, y * unit)
+        b.bottom = Math.max(b.bottom, (y + 1) * unit)
+      }
+    }
+    return b
+  }
+  const mark = box([0xdd, 0x33, 0x33])
+  return { mark, line: box([255, 255, 255], mark) }
+}
+
+/** Le trait est debout, aux proportions de la Signature (6 × 20, 18°), devant la ligne, centré sur elle. */
+function expectMarkBefore({ mark, line }: { mark: Box; line: Box }) {
+  const height = mark.bottom - mark.top
+  const width = 6 + 20 * Math.tan((18 * Math.PI) / 180)
+  expect((mark.right - mark.left) / height).toBeCloseTo(width / 20, 1)
+  expect(line.left - mark.right).toBeGreaterThan(0.15 * height)
+  expect(line.left - mark.right).toBeLessThan(0.7 * height)
+  expect(Math.abs((mark.top + mark.bottom) / 2 - (line.top + line.bottom) / 2)).toBeLessThan(
+    0.1 * height,
+  )
+}
 
 describe('appIcon', () => {
   const svg = appIcon({ crest, theme })
@@ -84,6 +140,18 @@ describe('storeFeatureGraphic', () => {
     expect(attribut(svg, 'text', 'x') + 0.62 * taille(long) * long.length).toBeLessThanOrEqual(
       1024 - 48,
     )
+  })
+
+  it('pose le trait oblique debout devant le nom, court ou long, et rien dessous', () => {
+    for (const clubName of ['US EXEMPLE', 'ASSOCIATION SPORTIVE DE LA VALLÉE DU MODÈLE']) {
+      const svg = storeFeatureGraphic({ crest, theme, clubName })
+      const { mark, line } = rendered(svg, 3072)
+      expectMarkBefore({ mark, line })
+      // Après l'Écusson et sa pastille, avant la marge de droite.
+      expect(mark.left).toBeGreaterThanOrEqual(72 + 300 + 40)
+      expect(line.right).toBeLessThanOrEqual(1024 - 48)
+      expect(svg.match(/<path /g)).toHaveLength(1)
+    }
   })
 
   it('se termine par « Propulsé par Webisport », loin de l’Écusson (ADR 0001, 0010)', () => {
@@ -160,6 +228,32 @@ describe('storeScreenshot', () => {
     expect(
       storeScreenshot({ theme, screenshot, caption, store: 'app-store', demo: true }),
     ).toContain('>Données de démonstration<')
+  })
+
+  it('pose le trait debout devant la première ligne, l’ensemble centré', () => {
+    for (const store of ['app-store', 'google-play'] as const)
+      for (const text of [
+        'VOS MATCHS',
+        'LES CONVOCATIONS DU WEEK-END',
+        'LES RÉSULTATS, LES CLASSEMENTS ET LES CONVOCATIONS DE TOUTES LES ÉQUIPES',
+        'ILLIMITÉ ET WWW MMM',
+      ]) {
+        const { width } = STORE_SCREENSHOT_SIZES[store]
+        const svg = storeScreenshot({ theme, screenshot, caption: text, store })
+        const { mark, line } = rendered(svg)
+        expectMarkBefore({ mark, line })
+        expect(Math.abs((mark.left + line.right) / 2 - width / 2), text).toBeLessThan(0.01 * width)
+        expect(mark.left).toBeGreaterThanOrEqual((64 * width) / 1080 - 1)
+        expect(svg.match(/<path /g)).toHaveLength(1)
+      }
+  })
+
+  it('un mot plus long que la ligne réduit la taille, sans déborder', () => {
+    const caption = 'INTERDÉPARTEMENTALEMENT VÔTRE'
+    const svg = storeScreenshot({ theme, screenshot, caption, store: 'google-play' })
+    const { mark, line } = rendered(svg)
+    expectMarkBefore({ mark, line })
+    expect(line.right).toBeLessThanOrEqual(1080 - 64)
   })
 
   it('une légende longue passe à la ligne sans sortir des marges', () => {
