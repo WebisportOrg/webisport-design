@@ -42,9 +42,9 @@ Une Carte dont on n'a pas l'information ne s'affiche pas, et les autres prennent
 
 Aucune Carte n'est mise en avant : elles sont égales. Une Bande ne mêle pas ses emplois.
 
-**Largeur étroite** : la Bande passe sur plusieurs rangées par une requête de conteneur, quand une Carte tomberait sous 160 px, ou 120 px en Filtre. Le nombre de colonnes suit alors un diviseur du nombre de Cartes, pour des rangées pleines : six Cartes passent à trois colonnes puis à deux, huit à quatre puis à deux. Un nombre impair laisse sa dernière Carte à sa largeur, à gauche. L'écart reste `space-16`. Tous les chiffres restent visibles : jamais de défilement de côté (arbitrage de Victor, #24).
+**Largeur** : c'est la place du contenu qui décide, pas celle de l'écran. La Bande passe sur plusieurs rangées par une requête de conteneur, quand une Carte tomberait sous 160 px, ou 120 px en Filtre. Le nombre de colonnes suit alors un diviseur du nombre de Cartes, pour des rangées pleines : six Cartes passent à trois colonnes puis à deux, huit à quatre puis à deux. Deux colonnes sont le minimum : sur un téléphone étroit, deux Cartes se partagent la largeur, même un peu sous 160 px ; il n'en reste qu'une par rangée que si un chiffre ou un libellé ne tient plus, le texte agrandi. Un nombre impair laisse sa dernière Carte à sa largeur, à gauche. L'écart reste `space-16`. Tous les chiffres restent visibles : jamais de défilement de côté (arbitrage de Victor, #24).
 
-Sur un téléphone, dans l'app comme sur le web, les Cartes vont donc par deux.
+Sur un téléphone, dans l'app comme sur le web, les Cartes vont donc par deux. Sur un grand écran, six Cartes d'Accès demandent 1 040 px de contenu pour tenir sur une rangée ; avec moins, elles vont par trois.
 
 ## États
 

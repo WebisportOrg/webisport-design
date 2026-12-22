@@ -177,8 +177,9 @@ const ROLES: RoleName[] = [
     nom: 'theme-tint-strong',
     champ: 'themeTintStrong',
     description: 'La Teinte du Thème appuyée.',
-    usage: 'Survol et appui de ce qui est à la Teinte du Thème.',
-    avoid: 'Un fond au repos : employer theme-tint.',
+    usage:
+      'Survol et appui de ce qui est à la Teinte du Thème ; disque de l’étape courante (Étapes).',
+    avoid: 'Un autre fond au repos : employer theme-tint.',
     contrast: [],
     ranges: TOOLS_ONLY,
   },

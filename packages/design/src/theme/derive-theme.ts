@@ -129,7 +129,7 @@ export interface ResolvedTheme {
   coloredText: string
   /** La Teinte du Thème : Boutons secondaires, élément actif ou coché, Portrait, fond des barres. */
   themeTint: string
-  /** La teinte au survol et à l'appui. */
+  /** La teinte appuyée : au survol, à l'appui, et sous l'étape courante. */
   themeTintStrong: string
   /** Le trait oblique, sur un fond clair. */
   themeMark: string

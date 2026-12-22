@@ -117,7 +117,7 @@ Le Panneau modal glisse depuis la droite à l'ouverture (`translate`, `duration-
 | `text` | bouton Fermer, repos | `surface` | 3:1 | 17,33:1 | oui |
 | `focus` | focus, en-tête | `surface` | 3:1 | 17,33:1 | oui |
 | `focus` | focus, corps non modal | `background` | 3:1 | 15,57:1 | oui |
-| `error` | erreur, icône de l'Avis | `error-tint` | 3:1 | 6,23:1 | oui |
+| `error` | erreur, icône de l'Avis | `surface` | 3:1 | 8,11:1 | oui |
 <!-- jetons:fin -->
 
 Le filet `line` du bord et de l'en-tête est décoratif. Le voile est décoratif aussi : il n'est pas un contrôle (le clic n'y fait rien) et n'a pas de nom. Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.

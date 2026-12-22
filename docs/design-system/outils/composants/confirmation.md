@@ -86,8 +86,8 @@ Pendant une action en cours, Échap et Annuler ferment la Confirmation sans arr�
 | `on-chrome` | action importante, repos | `chrome` | 4,5:1 | 8,13:1 | oui |
 | `error` | action destructrice, repos et en cours | `surface` | 4,5:1 | 8,11:1 | oui |
 | `error` | action destructrice, survol et appui | `error-tint` | 4,5:1 | 6,23:1 | oui |
-| `error` | échec, icône de l'Avis | `error-tint` | 3:1 | 6,23:1 | oui |
-| `text` | échec, texte de l'Avis | `error-tint` | 4,5:1 | 13,31:1 | oui |
+| `error` | échec, icône de l'Avis | `surface` | 3:1 | 8,11:1 | oui |
+| `text` | échec, texte de l'Avis | `surface` | 4,5:1 | 17,33:1 | oui |
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
 <!-- jetons:fin -->
 
@@ -115,7 +115,7 @@ Les paires des Boutons sont celles de leur Fiche [Bouton](bouton.md), que la Con
 | `chrome` | `#004aad` | l'action importante (Bouton principal) |
 | `on-chrome` | `#ffffff` | l'encre de l'action importante |
 | `error` | `#96184f` | le libellé et le filet de l'action destructrice (Bouton danger) |
-| `error-tint` | `#ffd4e9` | le fond de l'Avis d'échec ; le fond du Bouton danger au survol et à l'appui |
+| `error-tint` | `#ffd4e9` | le fond du Bouton danger au survol et à l'appui |
 | `font-display` | `"Fjalla One", sans-serif` | la question |
 | `font-size-title-3` | 19 px | la question |
 | `line-height-title-3` | 24 px | la question |

@@ -71,7 +71,7 @@ Une valeur sans ligne n'est pas désactivée : elle reste pressable et mène à 
 
 **Critères RGAA** (4.1.2) : 3.1, 3.2, 3.3 (couleur et contrastes), 7.1, 7.3 (scripts et clavier), 7.5 (messages de statut), 10.7 (focus visible), 11.2 (étiquettes), 11.5 (regroupement), 11.9 (intitulé des boutons) ; pour les cibles, le critère 2.5.8 de WCAG 2.2.
 
-- **Rôle** : chaque Puce est un bouton bascule, `<button type="button" aria-pressed="true|false">`, comme une Boîte de chiffres qui filtre (Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md)). En choix unique aussi : le lecteur d'écran dit « Payées, bouton bascule, activé ». Dans Flutter, `Semantics(button: true, toggled: …)`, que `FilterChip` et `ChoiceChip` donnent déjà.
+- **Rôle** : chaque Puce est un bouton bascule, `<button type="button" aria-pressed="true|false">`, comme une Carte de chiffres qui filtre (Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md)). En choix unique aussi : le lecteur d'écran dit « Payées, bouton bascule, activé ». Dans Flutter, `Semantics(button: true, toggled: …)`, que `FilterChip` et `ChoiceChip` donnent déjà.
 - **Groupe** : `role="group"`, nommé par le libellé visible (`aria-labelledby`) ; dans Flutter, un `Semantics(container: true, label: …)`.
 - **Choisie sans la couleur** : la coche `check` et `aria-pressed` disent le choix ; le passage du `surface` au `chrome` le double à l'œil (`meaning-by-color-alone`). La coche est décorative (`aria-hidden="true"`).
 - **Retirable** : seul le bouton `close` est interactif, nommé « Retirer le filtre Football » (`icon-button-without-name`) ; le libellé est du texte.

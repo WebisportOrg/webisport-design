@@ -116,7 +116,7 @@ Le petit groupe et les grandes bandes n'ont pas de jeton propre :
 |---|---|---|
 | petit groupe dans le chrome de l'app | 3 bandes, épaisseur 8, cadre 96 × 70 | O:l.279 ; conseil #18 |
 | petit groupe dans l'en-tête au chrome d'un formulaire long | le même, à droite, jamais sous le titre | ADR 0016 |
-| état vide de l'app, quand l'en-tête n'a pas de bandes | 3 bandes, épaisseur 8, cadre 120 × 56, au chrome et à `theme-mark` ; la pastille de l'état vide est le cas courant | O:l.337 ; conseil #18 ; ADR 0016, amendement (#63) |
+| état vide de l'app, quand l'en-tête n'a pas de bandes | 3 bandes, épaisseur 8, cadre 120 × 56, au chrome et à `theme-mark`, en plus de la pastille de l'état vide, qui reste toujours | O:l.337 ; conseil #18 ; ADR 0016, amendement (#63) |
 | bloc en Affiche | 5 bandes, épaisseur 46, cadre 720 × 520 ; sous 600 px de large, réduction uniforme à 300 × 220 et 20 px, dans le coin opposé au titre, jamais dessous | P:l.281, P:l.96 ; conseil #18 |
 
 ## Accessibilité

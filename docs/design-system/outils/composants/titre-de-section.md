@@ -3,7 +3,7 @@ nom: Titre de section
 statut: Spécifiée
 identifiant: [SectionTitle]
 plateformes: [flutter, php, react]
-theme: [chrome, dérivé]
+theme: [dérivé]
 resume: Le titre d'une section d'un écran ou d'une Carte, en capitales Fjalla One, précédé du trait oblique debout à la couleur du Club.
 ---
 
@@ -24,7 +24,7 @@ Le Titre de section nomme une partie d'un écran (« En retard », « Cette sema
 2. **Titre** : en Fjalla One (`font-display`), capitales par le style, interlettrage nul, en `text` ; sa taille dépend de la variante. Il passe à la ligne sous lui-même, jamais sous le trait.
 3. **Complément** (facultatif) : à droite, aligné sur la première ligne, un compte de ce que contient la section (« 5 »), en Fjalla One avec `tnum`, à la taille du titre, en `text` (règle `aligned-figures`).
 4. **Action** (facultative) : à droite, à la place du compte ou après lui. C'est un petit [Bouton](bouton.md) secondaire, compact sur le web (« Modifier »), un [Lien](lien.md) si elle mène ailleurs (« Voir tous les paiements »), ou le déclencheur d'un [Menu](menu.md) (« Gérer la Demo »). Jamais un Bouton principal.
-5. **Numéro** (facultatif) : devant le trait, à `space-8`, le repère de l'étape, un disque de 28 px au `chrome` avec le numéro en `on-chrome`, Fjalla One `font-size-label`. Seulement devant les sections d'un [Formulaire en sections](../modeles/formulaire-en-sections.md), où il répond à la liste des [Étapes](etapes.md).
+5. **Numéro** (facultatif) : devant le trait, à `space-8`, le repère de l'étape, un disque de 28 px à `theme-tint` avec le numéro en `colored-text`, Fjalla One `font-size-label`. Seulement devant les sections d'un [Formulaire en sections](../modeles/formulaire-en-sections.md), où il répond à la liste des [Étapes](etapes.md).
 
 ## Variantes
 
@@ -70,7 +70,7 @@ Le Titre de section n'est pas interactif : il n'a qu'un état, le repos, mesuré
 |---|---|---|---|---|---|
 | `text` | repos, titre et compte d'écran | `background` | 4,5:1 | 15,57:1 | oui |
 | `text` | repos, titre et compte de Carte | `surface` | 4,5:1 | 17,33:1 | oui |
-| `on-chrome` | repos, numéro | `chrome` | 4,5:1 | 8,13:1 | oui |
+| `colored-text` | repos, numéro | `theme-tint` | 4,5:1 | 6,61:1 | oui |
 <!-- jetons:fin -->
 
 ## À faire / À éviter
@@ -89,8 +89,8 @@ Le Titre de section n'est pas interactif : il n'a qu'un état, le repos, mesuré
 | Jeton | Valeur | Emploi |
 |---|---|---|
 | `theme-mark` | `#da1212` | le trait oblique |
-| `chrome` | `#004aad` | le disque du numéro |
-| `on-chrome` | `#ffffff` | le numéro |
+| `theme-tint` | `#e1e7ff` | le disque du numéro |
+| `colored-text` | `#004aad` | le numéro |
 | `text` | `#15191e` | le titre, le compte |
 | `background` | `#eef1f4` | le fond d'un titre d'écran |
 | `surface` | `#fcfdfe` | le fond d'un titre de Carte |

@@ -48,7 +48,7 @@ Les couleurs d'état ne se posent pas sur l'aplat foncé : le ton se dit par l'i
 | Erreur | elle reste jusqu'à ce qu'on la ferme, le temps de lire quoi faire (arbitrage de Victor, #24) |
 | Remplacée | une nouvelle Annonce remplace celle qui est affichée : il n'y en a qu'une à la fois, comme dans le prototype et le tableau de bord |
 
-L'apparition et la disparition sont un fondu d'opacité de `duration-fast`, sans glissement (même mouvement que la [Fenêtre](fenetre.md)).
+L'apparition et la disparition sont un fondu d'opacité de `duration-fast`, sans glissement (même mouvement que la [Fenêtre](fenetre.md)) ; sous le mouvement réduit, elles sont instantanées.
 
 ## Comportement
 

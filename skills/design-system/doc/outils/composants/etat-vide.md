@@ -37,7 +37,7 @@ Trois cas, qui changent le texte, l'action et la pastille :
 | aucun résultat | un filtre ou une recherche ne trouve rien (« Aucun Club ne correspond à ces filtres ») | celle qui retire le filtre (« Effacer les filtres ») | `search_off`, à la Teinte du Thème |
 | chargement échoué | ce qui n'a pas pu se charger (« La liste des Clubs n'a pas pu se charger ») | celle qui recharge (« Recharger la liste ») | `cloud_off` en `error`, sur `error-tint` : le rose dit l'échec, et le titre le dit aussi |
 
-**Les bandes, dans l'app seulement.** Sur un écran dont l'en-tête ne porte pas de bandes, le petit groupe de l'état vide (3 bandes, épaisseur 8, cadre 120 × 56, au `chrome` et à `theme-mark`, Fondation [Signatures](../../socle/fondations/signatures.md)) peut remplacer la pastille. C'est rare : le grand chrome de l'app en a déjà un, et un écran n'en a qu'un groupe (`bands-misused`). Le tableau de bord et Webigestion n'en ont jamais dans un État vide, et un chargement échoué non plus.
+**Les bandes, dans l'app seulement.** La pastille est toujours là. Sur un écran dont l'en-tête ne porte pas de bandes, le petit groupe de l'état vide (3 bandes, épaisseur 8, cadre 120 × 56, au `chrome` et à `theme-mark`, Fondation [Signatures](../../socle/fondations/signatures.md)) peut s'y ajouter, à l'écart de la pastille et du titre, jamais dessous. C'est rare : le grand chrome de l'app en a déjà un, et un écran n'en a qu'un groupe (`bands-misused`). Le tableau de bord et Webigestion n'en ont jamais dans un État vide, et un chargement échoué non plus.
 
 Quand la personne ne peut rien faire pour remplir le vide (un Parent sans convocation), l'État vide n'a pas d'action, et son texte dit ce qui le remplira (« Le FC Exemple vous convoquera ici. »).
 

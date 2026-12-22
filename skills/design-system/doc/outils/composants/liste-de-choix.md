@@ -57,7 +57,7 @@ Des options se rangent en groupes nommés (`<optgroup>`) quand la liste a des fa
 - **Contrôlée ou non** : `value` et `onChange`, ou `defaultValue`. Avec une invite et sans valeur, l'invite est affichée au départ ; une fois une valeur choisie, on ne revient à l'invite que si la Liste est facultative, par une option « Aucun » ou « Aucune ».
 - **Changement** : choisir une valeur ne lance jamais une action ni ne change d'écran (WCAG 3.2.2) ; dans une Barre de filtres, la liste filtrée se met à jour sur place.
 - **Toucher** : dans l'app, la liste s'ouvre en menu sous le contrôle ; chaque option fait au moins `target-touch` de haut.
-- **Mouvement** : la liste dessinée paraît et disparaît sans glissement ; au plus un fondu de `duration-fast`.
+- **Mouvement** : la liste dessinée paraît et disparaît sans glissement ; au plus un fondu de `duration-fast`, coupé sous le mouvement réduit.
 
 ## Rédaction
 

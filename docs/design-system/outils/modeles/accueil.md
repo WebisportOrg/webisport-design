@@ -47,8 +47,8 @@ Une Carte répond à une question et prend la forme qui y répond :
 
 - **Ordre des Blocs** : ce qui se traite d'abord, puis où l'on en est, puis ce qui s'est passé. Il est le même à toutes les largeurs.
 - **Écarts** : `space-24` entre les parties et entre les Cartes ; `space-16` entre les Cartes de chiffres ; dans l'app, `space-16` partout.
-- **Grand écran** (au-dessus du point de rupture large de l'Enveloppe, 1024 px) : la Bande sur une rangée, puis les Cartes en rangées de deux ou de trois. Une Table prend toute la largeur, en dernier. Les Cartes d'une même rangée ont la même hauteur, leur contenu en haut.
-- **Téléphone** : une seule colonne, les Cartes de chiffres par deux, les actions de l'en-tête sous le titre. L'alerte et les chiffres clés tiennent dans le premier écran autant que possible.
+- **Grand écran** (au-dessus du point de rupture large de l'Enveloppe, 1024 px) : la Bande, dont la rangée passe à la ligne selon la place (Fiche [Bande de chiffres](../composants/bande-de-chiffres.md)), puis les Cartes en rangées de deux ou de trois. Une Table prend toute la largeur, en dernier. Les Cartes d'une même rangée ont la même hauteur, leur contenu en haut.
+- **Téléphone** : une seule colonne de Cartes, la Bande selon la même règle, les actions de l'en-tête sous le titre. L'alerte et les chiffres clés tiennent dans le premier écran autant que possible.
 - **App** : la même composition sous le grand chrome de l'Enveloppe, qui porte le titre ; pas d'En-tête de page ni de Table, que remplacent des lignes.
 
 ## Comportement
@@ -67,7 +67,7 @@ Une Carte répond à une question et prend la forme qui y répond :
 - **Liens** : « Tout voir » répété sur plusieurs Cartes se complète pour le lecteur d'écran par le titre de sa Carte (« Tout voir : Derniers paiements »).
 - **Ordre du focus** : les actions de l'en-tête, celle de l'alerte, les Cartes de chiffres, puis les Cartes dans l'ordre de lecture.
 - **Couleur** : chaque couleur est doublée d'un mot, le libellé d'une Carte de chiffres ou d'un Statut (`meaning-by-color-alone`).
-- **Agrandissement** : à 200 %, la page passe en une colonne avant tout défilement horizontal.
+- **Agrandissement** : à 200 %, les Cartes passent en une colonne avant tout défilement horizontal, et la Bande suit sa règle.
 
 ## Exemple
 

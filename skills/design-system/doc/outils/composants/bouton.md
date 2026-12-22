@@ -47,7 +47,7 @@ Les Fiches de la Gamme Outils s'y réfèrent sans les répéter. Les hauteurs et
 | élément coché, choisi ou actif | fond `theme-tint`, libellé et icône en `colored-text`, et toujours une marque qui ne tient pas à la couleur (coche, point, soulignement, icône pleine) ; au survol, `theme-tint-strong` | ADR 0015 ; #63 |
 | relief | `shadow-soft` sous une Carte et ce qui flotte sur la page, jamais sous un contrôle, un Statut ou une Étiquette | ADR 0016 ; Élévation |
 | icônes | Material Symbols Rounded, au contour ; le plein pour l'état actif seulement | ADR 0005 |
-| mouvement | la couleur au survol et à l'appui, en `duration-fast` ; le reste suit la Fondation [Mouvement](../../socle/fondations/mouvement.md) ; instantané ou fondu de 100 ms au plus sous `prefers-reduced-motion` | ADR 0009, 0016 |
+| mouvement | la couleur au survol et à l'appui, en `duration-fast` ; le reste suit la Fondation [Mouvement](../../socle/fondations/mouvement.md) ; tout est instantané sous `prefers-reduced-motion` | ADR 0009, 0016 |
 | densité | dans le tableau de bord, corps d'au moins 13 px | ADR 0005 |
 
 ## Variantes

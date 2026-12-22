@@ -54,7 +54,7 @@ Les tailles sont celles de l'ADR 0005. Dans le tableau de bord, le corps fait au
 | `dimension.font-size-display-30` | 30 px | Titre 1 | ADR 0005 |
 | `dimension.font-size-display-22` | 22 px | Titre 2 | ADR 0005 |
 | `dimension.font-size-display-19` | 19 px | Titre 3, nom d'équipe | #63 |
-| `dimension.font-size-display-13` | 13 px | Étiquette, en-tête de table | ADR 0005 |
+| `dimension.font-size-display-13` | 13 px | Petites capitales : en-tête de Table, titre de groupe, Compteur | ADR 0005 |
 | `dimension.font-size-text-16` | 16 px | Corps (DM Sans) | ADR 0005 |
 | `dimension.font-size-text-14` | 14 px | Corps dense du tableau de bord, Table | ADR 0005 ; #63 |
 | `dimension.font-size-text-13` | 13 px | Information secondaire d'une cellule | ADR 0005 ; #63 |
@@ -67,7 +67,7 @@ Les tailles sont celles de l'ADR 0005. Dans le tableau de bord, le corps fait au
 | `dimension.line-height-48` | 48 px | Affiche, 44 px | O:l.466 |
 | `dimension.line-height-36` | 36 px | Titre 1, 30 px | O:l.466 |
 | `dimension.line-height-28` | 28 px | Titre 2, 22 px | O:l.466 |
-| `dimension.line-height-16` | 16 px | Étiquette, 13 px ; Légende, 12 px | O:l.466 |
+| `dimension.line-height-16` | 16 px | Petites capitales, 13 px ; Légende, 12 px | O:l.466 |
 | `dimension.line-height-24` | 24 px | Corps, 16 px ; Titre 3, 19 px | O:l.466 ; #63 |
 | `dimension.line-height-20` | 20 px | Corps dense et Table, 14 px | O:l.466 ; #63 |
 | `dimension.line-height-18` | 18 px | Information secondaire d'une cellule, 13 px | O:l.466 ; #63 |
@@ -81,6 +81,8 @@ Qui prend quoi, dans les Outils :
 | Titre de l'en-tête d'un formulaire long | Affiche, 44/48 px |
 | Titre de section | Titre 2, 22/28 px |
 | Titre de Carte, nom d'équipe, question d'une Confirmation, titre d'un État vide | Titre 3, 19/24 px, partout : le 17 px n'existe plus |
+| En-tête de Table, titre de groupe, Compteur | petites capitales, Fjalla One 13/16 px |
+| Libellé d'un contrôle, d'un Statut ou d'une Étiquette | DM Sans 14/20 px, en casse normale |
 | Texte d'une Table | DM Sans 14/20 px |
 | Nom d'une personne dans une Table | le corps, DM Sans 16/24 px |
 | Information secondaire sous ce nom (un numéro, une date) | DM Sans 13/18 px |
