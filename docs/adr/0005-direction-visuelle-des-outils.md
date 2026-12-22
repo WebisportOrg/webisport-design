@@ -17,6 +17,8 @@ Chaque écran porte au plus **un petit groupe de bandes**, dans le chrome. On en
 
 Les liens, l'onglet actif, les filets et tout texte coloré sur fond clair prennent le **rôle dérivé du chrome**. La couleur la plus foncée du Club garde sa teinte en texte. Le rôle dérivé de l'accent tombait sur de l'olive (`#897400` pour un Club jaune) ou du gris (pour un Club vert et blanc). L'accent sert aux aplats exacts, avec leur encre calculée. Cette décision précise l'ADR 0004.
 
+**Amendement (ADR 0015).** Cette décision est confirmée : le texte coloré ne vient jamais de l'accent. La couleur du Club teinte en plus des fonds, et l'accent est réservé aux touches que nomme l'ADR 0015.
+
 ## Pas de thème sombre en v1
 
 Les apps et le tableau de bord restent en thème clair. En sombre, le chrome foncé ne se détache plus du contenu (Signature 3), et chaque Thème de Club demanderait une seconde vérification des contrastes. La question se rouvrira si un besoin se présente.

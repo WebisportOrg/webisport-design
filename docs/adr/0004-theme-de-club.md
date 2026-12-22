@@ -10,6 +10,8 @@ Aujourd'hui, un Club porte trois jeux de couleurs sans lien entre eux : les para
 
 **La couleur du Club reste exacte en aplat**, avec une encre calculée dessus : chrome, bandeaux, bandes diagonales, boutons pleins. Pour un texte, un lien ou une bordure sur fond clair, on emploie un rôle dérivé (Material `fidelity`), assombri jusqu'à l'AA. Ce rôle dérive de la couleur du chrome, pas de l'accent, qui tomberait sur de l'olive ou du gris (ADR 0005). Personne ne surcharge un rôle dérivé à la main. Un contrôle à l'émission vérifie chaque paire déclarée sur les hex produits, et le niveau visé reste celui de l'AA.
 
+**Amendement (ADR 0015).** La couleur du Club teinte aussi des fonds, par des rôles dérivés, et l'accent se limite à des touches : le Bouton principal est au chrome.
+
 **`parametres-club` est la seule source.** Le Thème reste une donnée du Club et n'entre dans aucun dépôt. L'équipe Webisport le saisit à la mise en service, et le Club le modifie ensuite depuis son tableau de bord. Un contrôle à la saisie **avertit sans bloquer**, avec un aperçu, dans trois cas : couleur quasi grise ou blanche, deux couleurs à moins de 3:1, teinte proche de l'erreur. Sa règle vit dans le design system. Le kit Elementor du Site public et l'app reçoivent leurs valeurs de cette source.
 
 **Un changement de couleur arrive dans l'Application de Club au lancement suivant**, sans nouvelle version sur les stores. L'app garde en repli les valeurs de la mise en service. Un nouvel écusson demande une nouvelle version, parce que l'icône, l'écran de démarrage et les fiches des stores restent figés au build.

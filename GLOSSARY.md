@@ -45,8 +45,20 @@ Les rôles de couleur calculés depuis les deux couleurs d'un Club par la règle
 _Avoid_: palette du club, couleurs calculées, thème généré
 
 **Thème de référence** :
-Un Thème de Club fictif, choisi pour reproduire un cas difficile de la règle de dérivation (jaune et bleu nuit, jaune et ciel, vert et blanc, rouge proche de l'erreur, deux couleurs claires, deux couleurs trop proches). Le design system se vérifie et se montre sur eux, jamais sur les couleurs d'un Club réel. Les Thèmes des Applications de démonstration en font partie.
+Un Thème de Club fictif, choisi pour reproduire un cas difficile de la règle de dérivation (jaune et bleu nuit, jaune et ciel, vert et blanc, rouge proche de l'erreur, deux couleurs claires, deux couleurs trop proches, rouge foncé et blanc, noir et orange). Le design system se vérifie et se montre sur eux, jamais sur les couleurs d'un Club réel. Les Thèmes des Applications de démonstration en font partie.
 _Avoid_: club de test, thème de démo, palette d'exemple
+
+**Teinte du Thème** :
+La couleur du Club en version pâle, calculée avec le Thème résolu, qui colore les fonds de l'interface : Boutons secondaires, élément actif ou coché, Portrait. Elle dit « le Club », « actif » ou « cliquable », jamais un état ni un classement.
+_Avoid_: lavis (réservé aux Couleurs de sujet), couleur secondaire, primaire claire
+
+**Couleur de sujet** :
+Une couleur fixe qui désigne le même sujet sur tous les écrans des Outils : vert pour l'argent reçu, orange pour ce qui est à traiter, rose pour ce qui est en retard ou refusé, cyan pour ce qui est à venir, violet pour l'app et le paiement en ligne. Le vert, l'orange et le rose sont les couleurs d'état. Elle ne vient jamais du Club, et elle est toujours accompagnée d'un mot.
+_Avoid_: couleur de catégorie, couleur de carte, palette, arc-en-ciel
+
+**Lavis** :
+Le fond clair d'une Couleur de sujet, sous le texte d'un Statut ou d'un Avis. Il est plus vif que la Teinte du Thème, pour que les deux ne se confondent pas.
+_Avoid_: teinte (réservé au Thème et aux Étiquettes), fond pastel
 
 ## Identité
 
@@ -153,11 +165,11 @@ Le Composant qui montre une fiche le long du bord droit de l'écran : non modal,
 _Avoid_: tiroir, drawer, volet, sheet
 
 **Statut** :
-Le Composant qui dit l'état d'une chose (payé, en attente, forfait, présent), avec une couleur d'état et toujours un libellé.
+Le Composant qui dit l'état d'une chose (payé, en attente, forfait, présent), avec une Couleur de sujet ou neutre, et toujours une icône et un libellé.
 _Avoid_: badge, pastille, puce
 
 **Étiquette** :
-Le Composant neutre qui classe une chose (secteur d'un partenaire, catégorie du wiki), sans état.
+Le Composant qui classe une chose (secteur d'un partenaire, catégorie du wiki, rôle d'un licencié), sans état ni icône. Il est neutre, ou prend une teinte de classement sans signification, jamais la Teinte du Thème ni une Couleur de sujet.
 _Avoid_: badge, tag, catégorie
 
 **Compteur** :

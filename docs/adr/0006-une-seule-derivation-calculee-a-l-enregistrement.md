@@ -10,6 +10,8 @@ Les couleurs d'un Club ne sont connues qu'à l'exécution, dans `parametres-club
 
 Tous les autres consommateurs (PHP, CSS, E-mails, kit Elementor, Dart) ne font que lire des hex. Aucun ne dérive.
 
+**Amendement (ADR 0015).** La règle passe en version 4 : le Thème résolu gagne la teinte, le trait et les séries de graphique. Un rôle absent d'un ancien Thème résolu prend un neutre fixe ou le chrome, jamais un calcul du Support.
+
 Décidé à la Question [Chaîne de génération, distribution et garde-fous](https://github.com/WebisportOrg/webisport-design/issues/8), sur la recherche [Des jetons aux thèmes de chaque cible](https://github.com/WebisportOrg/webisport-design/issues/3).
 
 ## La chaîne
