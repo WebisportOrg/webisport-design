@@ -139,8 +139,8 @@ Les filets `line` et `line-strong` sont décoratifs : ils séparent les lignes, 
 | `font-text` | `"DM Sans", sans-serif` | les cellules |
 | `font-size-label` | 13 px | l'en-tête |
 | `line-height-label` | 16 px | l'en-tête |
-| `font-size-table` | 13 px | les cellules et leurs chiffres |
-| `line-height-table` | 18 px | les cellules |
+| `font-size-table` | 14 px | les cellules et leurs chiffres |
+| `line-height-table` | 20 px | les cellules |
 | `font-weight-semibold` | 600 | le nom de la fiche |
 | `space-4` | 4 px | l'écart vertical entre les cellules d'un élément en liste |
 | `space-8` | 8 px | le retrait vertical d'une cellule, l'écart entre l'Écusson et le nom |

@@ -91,7 +91,7 @@ L'ouverture et la fermeture sont un fondu d'opacité de `duration-fast`, sans gl
 | `text-muted` | ouverte, aide d'un Champ | `surface` | 4,5:1 | 6,19:1 | oui |
 | `text` | bouton Fermer, repos | `surface` | 3:1 | 17,33:1 | oui |
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
-| `error` | erreur d'envoi, icône de l'Avis | `error-tint` | 3:1 | 5,15:1 | oui |
+| `error` | erreur d'envoi, icône de l'Avis | `error-tint` | 3:1 | 6,23:1 | oui |
 <!-- jetons:fin -->
 
 Le filet `line` du conteneur et du pied est décoratif : le voile et le changement de fond détachent la Fenêtre, comme pour les filets de la Fiche Couleur (« Échecs connus »). Le voile `scrim` est décoratif et n'a pas de paire. Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.

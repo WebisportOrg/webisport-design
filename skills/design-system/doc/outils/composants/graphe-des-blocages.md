@@ -126,8 +126,8 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | `font-size-body-dense` | 14 px | le libellé d'une Tâche |
 | `line-height-body-dense` | 20 px | le libellé d'une Tâche |
 | `font-weight-semibold` | 600 | le libellé d'une Tâche |
-| `font-size-table` | 13 px | les lignes de blocage |
-| `line-height-table` | 18 px | les lignes de blocage |
+| `font-size-table` | 14 px | les lignes de blocage |
+| `line-height-table` | 20 px | les lignes de blocage |
 | `font-size-caption` | 12 px | la consigne |
 | `line-height-caption` | 16 px | la consigne |
 | `radius-card` | 8 px | le coin d'une Tâche |

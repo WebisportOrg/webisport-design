@@ -28,12 +28,15 @@
   --ws-focus: #15191e;
   --ws-focus-backing: #ffffff;
   --ws-shadow-color: #aeb8c3;
-  --ws-success: #136f45;
-  --ws-success-tint: #deebe6;
-  --ws-warning: #8a4f00;
-  --ws-warning-tint: #ede6dd;
-  --ws-error: #ad2762;
-  --ws-error-tint: #f2e1ea;
+  --ws-success: #0f5f3a;
+  --ws-success-tint: #c1f0d5;
+  --ws-success-solid: #139961;
+  --ws-warning: #7a4300;
+  --ws-warning-tint: #ffe4c0;
+  --ws-warning-solid: #d37b00;
+  --ws-error: #96184f;
+  --ws-error-tint: #ffd4e9;
+  --ws-error-solid: #ad2762;
   --ws-font-display: "Fjalla One", sans-serif;
   --ws-font-text: "DM Sans", sans-serif;
   --ws-font-weight-regular: 400;
@@ -60,6 +63,7 @@
   --ws-radius-corner: 24px;
   --ws-radius-full: 9999px;
   --ws-shadow-hard: 2px 3px 0 0 #aeb8c3;
+  --ws-shadow-soft: 0 1px 2px 0 rgba(21, 25, 30, 0.05), 0 3px 10px 0 rgba(21, 25, 30, 0.07);
   --ws-focus-width: 2px;
   --ws-focus-offset: 2px;
   --ws-duration-fast: 100ms;
@@ -72,6 +76,7 @@
   --ws-accent: #da1212;
   --ws-on-accent: #ffffff;
   --ws-colored-text: #004aad;
+  --ws-theme-mark: #da1212;
 }
 
 @media (prefers-reduced-motion: reduce) {

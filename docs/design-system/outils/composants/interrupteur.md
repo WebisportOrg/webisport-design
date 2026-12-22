@@ -87,7 +87,7 @@ L'état se distingue sans la couleur : le bouton change de côté, et le rail pa
 | `colored-text` | actif, rail sur le fond | `background` | 3:1 | 7,17:1 | oui |
 | `surface` | actif, bouton | `colored-text` | 3:1 | 7,98:1 | oui |
 | `colored-text` | actif, icône du bouton | `surface` | 3:1 | 7,98:1 | oui |
-| `error` | erreur | `surface` | 4,5:1 | 6,35:1 | oui |
+| `error` | erreur | `surface` | 4,5:1 | 8,11:1 | oui |
 | `text-muted` | désactivé | `background` | 4,5:1 | 5,56:1 | oui |
 | `field-border` | désactivé, bordure tiretée | `background` | 3:1 | 3,23:1 | oui |
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
@@ -115,7 +115,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | `text` | `#15191e` | le libellé ; le filet au survol |
 | `text-muted` | `#56616e` | le bouton inactif ; le désactivé |
 | `line` | `#dde2e7` | le filet entre deux lignes d'une liste de réglages |
-| `error` | `#ad2762` | le message d'erreur |
+| `error` | `#96184f` | le message d'erreur |
 | `focus` | `#15191e` | l'anneau de focus |
 | `focus-backing` | `#ffffff` | le contre-anneau de focus |
 | `focus-width` | 2 px | l'épaisseur de l'anneau |

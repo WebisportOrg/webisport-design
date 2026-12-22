@@ -54,6 +54,18 @@
       "color1": "#0b4f5c",
       "color2": "#f28c28",
       "case": "Le Thème du Club fictif de l’Application de démonstration du volley. Inventé au ticket #17, retenu par le conseil du ticket #18."
+    },
+    "rouge-fonce-blanc": {
+      "name": "Rouge foncé et blanc",
+      "color1": "#8f1a24",
+      "color2": "#ffffff",
+      "case": "Un rouge sans seconde couleur visible : l’accent est blanc, le trait oblique prend le chrome."
+    },
+    "noir-orange": {
+      "name": "Noir et orange",
+      "color1": "#17181a",
+      "color2": "#e8641b",
+      "case": "Un chrome sans couleur : la teinte et les séries viennent de l’orange."
     }
   }
 }

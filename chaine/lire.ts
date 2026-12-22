@@ -27,6 +27,8 @@ export interface Pair {
   /** Un jeton, une pile de jetons (calque sur un fond) ou un littéral `#rrggbb`. */
   on: string | string[]
   min: number
+  /** Les Gammes où la paire vaut, quand son fond n'est un rôle que de celles-là. Absent : toutes. */
+  ranges?: Range[]
 }
 
 /** Une valeur encore libre, relevée dans un prototype et tranchée par le conseil (ticket #18). */
@@ -102,6 +104,11 @@ export type Token = TypedValue & {
     usage?: string
     avoid?: string
     contrast?: Pair[]
+    /**
+     * Les seules Gammes où un rôle du Thème sort : les contextes de `club` valent pour les deux, et
+     * tous leurs rôles ne sont pas des deux (ADR 0015). Absent : toutes.
+     */
+    ranges?: Range[]
     /** Une durée qui tombe à 0 en mouvement réduit (`prefers-reduced-motion: reduce`). */
     reducedMotion?: boolean
     /** L'unité de sortie d'un rôle : `rem` pour une taille de texte en px (WCAG 1.4.4). */
@@ -203,21 +210,25 @@ export async function readSource(
       (a, b) =>
         (rank.get(a.id) ?? Infinity) - (rank.get(b.id) ?? Infinity) || a.id.localeCompare(b.id),
     )
+    const inRange = ({ ranges }: { ranges?: Range[] }) =>
+      ranges === undefined || ranges.includes(permutation.gamme)
     const result = new Map(
-      sorted.map((t) => [
-        t.id,
+      sorted.flatMap((t) => {
+        const ext = ((t.$extensions as Record<string, unknown> | undefined)?.[EXTENSION] ??
+          {}) as Token['ext']
+        if (!inRange(ext)) return []
         // Terrazzo a validé la valeur selon son type DTCG ; un type qu'aucune sortie n'émet passe
         // ici tel quel et les contrôles le refusent (`checkSource`).
-        {
+        const token = {
           nom: t.id,
           type: t.$type,
           valeur: t.$value,
           description: t.$description,
-          ext: ((t.$extensions as Record<string, unknown> | undefined)?.[EXTENSION] ??
-            {}) as Token['ext'],
+          ext: ext.contrast ? { ...ext, contrast: ext.contrast.filter(inRange) } : ext,
           alias: typeof t.aliasOf === 'string' ? t.aliasOf : undefined,
-        } as Token,
-      ]),
+        } as Token
+        return [[t.id, token] as const]
+      }),
     )
     cache.set(key, result)
     return result

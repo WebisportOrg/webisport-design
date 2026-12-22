@@ -35,10 +35,27 @@
   --color-shadow-color: var(--ws-shadow-color);
   --color-success: var(--ws-success);
   --color-success-tint: var(--ws-success-tint);
+  --color-success-solid: var(--ws-success-solid);
   --color-warning: var(--ws-warning);
   --color-warning-tint: var(--ws-warning-tint);
+  --color-warning-solid: var(--ws-warning-solid);
   --color-error: var(--ws-error);
   --color-error-tint: var(--ws-error-tint);
+  --color-error-solid: var(--ws-error-solid);
+  --color-upcoming: var(--ws-upcoming);
+  --color-upcoming-tint: var(--ws-upcoming-tint);
+  --color-upcoming-solid: var(--ws-upcoming-solid);
+  --color-online: var(--ws-online);
+  --color-online-tint: var(--ws-online-tint);
+  --color-online-solid: var(--ws-online-solid);
+  --color-tag-blue: var(--ws-tag-blue);
+  --color-tag-blue-tint: var(--ws-tag-blue-tint);
+  --color-tag-indigo: var(--ws-tag-indigo);
+  --color-tag-indigo-tint: var(--ws-tag-indigo-tint);
+  --color-tag-teal: var(--ws-tag-teal);
+  --color-tag-teal-tint: var(--ws-tag-teal-tint);
+  --color-tag-sand: var(--ws-tag-sand);
+  --color-tag-sand-tint: var(--ws-tag-sand-tint);
   --font-display: var(--ws-font-display);
   --font-text: var(--ws-font-text);
   --font-weight-regular: var(--ws-font-weight-regular);
@@ -52,6 +69,7 @@
   --text-body: var(--ws-font-size-body);
   --text-body-dense: var(--ws-font-size-body-dense);
   --text-table: var(--ws-font-size-table);
+  --text-detail: var(--ws-font-size-detail);
   --text-caption: var(--ws-font-size-caption);
   --leading-display: var(--ws-line-height-display);
   --leading-title-1: var(--ws-line-height-title-1);
@@ -61,6 +79,7 @@
   --leading-body: var(--ws-line-height-body);
   --leading-body-dense: var(--ws-line-height-body-dense);
   --leading-table: var(--ws-line-height-table);
+  --leading-detail: var(--ws-line-height-detail);
   --leading-caption: var(--ws-line-height-caption);
   --spacing-target-touch: var(--ws-target-touch);
   --spacing-target-pointer: var(--ws-target-pointer);
@@ -77,6 +96,7 @@
   --radius-corner: var(--ws-radius-corner);
   --radius-full: var(--ws-radius-full);
   --shadow-hard: var(--ws-shadow-hard);
+  --shadow-soft: var(--ws-shadow-soft);
   --ease-enter: var(--ws-easing-enter);
   --ease-exit: var(--ws-easing-exit);
   --color-chrome: var(--ws-chrome);
@@ -84,4 +104,9 @@
   --color-accent: var(--ws-accent);
   --color-on-accent: var(--ws-on-accent);
   --color-colored-text: var(--ws-colored-text);
+  --color-theme-tint: var(--ws-theme-tint);
+  --color-theme-tint-strong: var(--ws-theme-tint-strong);
+  --color-theme-mark: var(--ws-theme-mark);
+  --color-theme-series-2: var(--ws-theme-series-2);
+  --color-theme-series-3: var(--ws-theme-series-3);
 }

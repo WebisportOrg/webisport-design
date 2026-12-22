@@ -53,11 +53,11 @@ Les tailles sont celles de l'ADR 0005. Dans le tableau de bord, le corps fait au
 | `dimension.font-size-display-44` | 44 px | Affiche (Fjalla One) | ADR 0005 |
 | `dimension.font-size-display-30` | 30 px | Titre 1 | ADR 0005 |
 | `dimension.font-size-display-22` | 22 px | Titre 2 | ADR 0005 |
-| `dimension.font-size-display-17` | 17 px | Titre 3, nom d'équipe | ADR 0005 |
+| `dimension.font-size-display-19` | 19 px | Titre 3, nom d'équipe | #63 |
 | `dimension.font-size-display-13` | 13 px | Étiquette, en-tête de table | ADR 0005 |
 | `dimension.font-size-text-16` | 16 px | Corps (DM Sans) | ADR 0005 |
-| `dimension.font-size-text-14` | 14 px | Corps dense du tableau de bord | ADR 0005 |
-| `dimension.font-size-text-13` | 13 px | Table | ADR 0005 |
+| `dimension.font-size-text-14` | 14 px | Corps dense du tableau de bord, Table | ADR 0005 ; #63 |
+| `dimension.font-size-text-13` | 13 px | Information secondaire d'une cellule | ADR 0005 ; #63 |
 | `dimension.font-size-text-12` | 12 px | Légende | ADR 0005 |
 <!-- jetons:fin -->
 
@@ -67,11 +67,10 @@ Les tailles sont celles de l'ADR 0005. Dans le tableau de bord, le corps fait au
 | `dimension.line-height-48` | 48 px | Affiche, 44 px | O:l.466 |
 | `dimension.line-height-36` | 36 px | Titre 1, 30 px | O:l.466 |
 | `dimension.line-height-28` | 28 px | Titre 2, 22 px | O:l.466 |
-| `dimension.line-height-22` | 22 px | Titre 3, 17 px | O:l.466 |
 | `dimension.line-height-16` | 16 px | Étiquette, 13 px ; Légende, 12 px | O:l.466 |
-| `dimension.line-height-24` | 24 px | Corps, 16 px | O:l.466 |
-| `dimension.line-height-20` | 20 px | Corps dense, 14 px | O:l.466 |
-| `dimension.line-height-18` | 18 px | Table, 13 px | O:l.466 |
+| `dimension.line-height-24` | 24 px | Corps, 16 px ; Titre 3, 19 px | O:l.466 ; #63 |
+| `dimension.line-height-20` | 20 px | Corps dense et Table, 14 px | O:l.466 ; #63 |
+| `dimension.line-height-18` | 18 px | Information secondaire d'une cellule, 13 px | O:l.466 ; #63 |
 <!-- jetons:fin -->
 
 ### L'échelle de la Publication

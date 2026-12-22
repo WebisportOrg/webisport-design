@@ -1,5 +1,5 @@
 {
-  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « webivolley », fictif. Le Thème du Club fictif de l’Application de démonstration du volley. Inventé au ticket #17, retenu par le conseil du ticket #18. Couleurs saisies #0b4f5c et #f28c28, règle de dérivation v3.",
+  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « webivolley », fictif. Le Thème du Club fictif de l’Application de démonstration du volley. Inventé au ticket #17, retenu par le conseil du ticket #18. Couleurs saisies #0b4f5c et #f28c28, règle de dérivation v4.",
   "chrome": {
     "$type": "color",
     "$value": {
@@ -50,8 +50,8 @@
     "$description": "L’accent : l’autre couleur du Thème, en aplat exact, rare.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Onglet actif, trait oblique, bandes, aplat d’action rare.",
-        "avoid": "Une erreur (ADR 0002) ; un texte sur fond clair ; un bouton (ADR 0012).",
+        "usage": "Filet de l’entrée active du menu, bandes, onglet actif de la navigation basse des apps (ADR 0015).",
+        "avoid": "Une erreur (ADR 0002) ; un texte sur fond clair ; un bouton ; le trait oblique : employer theme-mark.",
         "contrast": []
       }
     }
@@ -111,8 +111,122 @@
           {
             "on": "error-tint",
             "min": 4.5
+          },
+          {
+            "on": "upcoming-tint",
+            "min": 4.5,
+            "ranges": ["outils"]
+          },
+          {
+            "on": "online-tint",
+            "min": 4.5,
+            "ranges": ["outils"]
+          },
+          {
+            "on": "theme-tint",
+            "min": 4.5,
+            "ranges": ["outils"]
+          },
+          {
+            "on": "theme-tint-strong",
+            "min": 4.5,
+            "ranges": ["outils"]
           }
         ]
+      }
+    }
+  },
+  "theme-tint": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [0.8275, 0.9294, 0.9569],
+      "alpha": 1,
+      "hex": "#d3edf4"
+    },
+    "$description": "La Teinte du Thème : la couleur du Club, en version pâle (ADR 0015).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Bouton secondaire, élément actif ou coché, pastille du sujet « Club », Portrait, fond des barres et des anneaux.",
+        "avoid": "Un état, un classement ou un autre sujet ; un fond de page ou de Carte.",
+        "contrast": [],
+        "ranges": ["outils"]
+      }
+    }
+  },
+  "theme-tint-strong": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [0.702, 0.8706, 0.9216],
+      "alpha": 1,
+      "hex": "#b3deeb"
+    },
+    "$description": "La Teinte du Thème appuyée.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Survol et appui de ce qui est à la Teinte du Thème.",
+        "avoid": "Un fond au repos : employer theme-tint.",
+        "contrast": [],
+        "ranges": ["outils"]
+      }
+    }
+  },
+  "theme-mark": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [0.949, 0.549, 0.1569],
+      "alpha": 1,
+      "hex": "#f28c28"
+    },
+    "$description": "Le trait oblique, sur fond clair : l’accent, ou le chrome s’il est quasi blanc.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Le trait oblique devant un titre (Signature constante).",
+        "avoid": "Un texte ; sur le chrome : employer accent.",
+        "contrast": []
+      }
+    }
+  },
+  "theme-series-2": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [0.3608, 0.5804, 0.6353],
+      "alpha": 1,
+      "hex": "#5c94a2"
+    },
+    "$description": "La 2ᵉ série d’un graphique ; la 1ʳᵉ est le chrome.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Barre, anneau ou courbe, sur surface, nom et valeur écrits à côté.",
+        "avoid": "Un texte ; un sujet qui a sa couleur.",
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 3
+          }
+        ],
+        "ranges": ["outils"]
+      }
+    }
+  },
+  "theme-series-3": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [0.5686, 0.7922, 0.851],
+      "alpha": 1,
+      "hex": "#91cad9"
+    },
+    "$description": "La 3ᵉ série d’un graphique, hors courbe : elle ne tient pas 3:1 sur une Carte.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Barre ou anneau seulement, nom et valeur écrits à côté.",
+        "avoid": "Une courbe ; un texte ; une 4ᵉ série, qui passe à « Autres » en gris.",
+        "contrast": [],
+        "ranges": ["outils"]
       }
     }
   }

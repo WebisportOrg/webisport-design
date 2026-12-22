@@ -86,8 +86,8 @@ Ces deux paires ne tiennent pas 3:1, et n'ont pas à le faire : le Squelette est
 | `radius-full` | 9999 px | le rond d'un Portrait |
 | `font-size-body` | 16 px | la hauteur d'une ligne de corps |
 | `line-height-body` | 24 px | l'interligne où elle se pose |
-| `font-size-table` | 13 px | la hauteur d'une ligne de Table |
-| `line-height-table` | 18 px | l'interligne d'une ligne de Table |
+| `font-size-table` | 14 px | la hauteur d'une ligne de Table |
+| `line-height-table` | 20 px | l'interligne d'une ligne de Table |
 | `space-8` | 8 px | l'écart entre les formes d'une rangée |
 <!-- jetons:fin -->
 

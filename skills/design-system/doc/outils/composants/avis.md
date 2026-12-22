@@ -77,18 +77,18 @@ L'Avis n'a pas d'état interactif : son action garde ceux du Bouton ou du Lien, 
 |---|---|---|---|---|---|
 | `text` | neutre, titre et texte | `background` | 4,5:1 | 15,57:1 | oui |
 | `text` | neutre, icône | `background` | 3:1 | 15,57:1 | oui |
-| `text` | succès, titre et texte | `success-tint` | 4,5:1 | 14,40:1 | oui |
-| `success` | succès, icône | `success-tint` | 3:1 | 5,05:1 | oui |
-| `text` | attention, titre et texte | `warning-tint` | 4,5:1 | 14,25:1 | oui |
-| `warning` | attention, icône | `warning-tint` | 3:1 | 5,30:1 | oui |
-| `text` | erreur, titre et texte | `error-tint` | 4,5:1 | 14,06:1 | oui |
-| `error` | erreur, icône | `error-tint` | 3:1 | 5,15:1 | oui |
+| `text` | succès, titre et texte | `success-tint` | 4,5:1 | 14,03:1 | oui |
+| `success` | succès, icône | `success-tint` | 3:1 | 6,14:1 | oui |
+| `text` | attention, titre et texte | `warning-tint` | 4,5:1 | 14,38:1 | oui |
+| `warning` | attention, icône | `warning-tint` | 3:1 | 6,50:1 | oui |
+| `text` | erreur, titre et texte | `error-tint` | 4,5:1 | 13,31:1 | oui |
+| `error` | erreur, icône | `error-tint` | 3:1 | 6,23:1 | oui |
 | `colored-text` | action en Lien, neutre | `background` | 4,5:1 | 7,17:1 | oui |
-| `colored-text` | action en Lien, succès | `success-tint` | 4,5:1 | 6,63:1 | oui |
-| `colored-text` | action en Lien, attention | `warning-tint` | 4,5:1 | 6,56:1 | oui |
-| `colored-text` | action en Lien, erreur | `error-tint` | 4,5:1 | 6,47:1 | oui |
-| `focus` | focus de l'action, attention | `warning-tint` | 3:1 | 14,25:1 | oui |
-| `focus` | focus de l'action, erreur | `error-tint` | 3:1 | 14,06:1 | oui |
+| `colored-text` | action en Lien, succès | `success-tint` | 4,5:1 | 6,46:1 | oui |
+| `colored-text` | action en Lien, attention | `warning-tint` | 4,5:1 | 6,62:1 | oui |
+| `colored-text` | action en Lien, erreur | `error-tint` | 4,5:1 | 6,13:1 | oui |
+| `focus` | focus de l'action, attention | `warning-tint` | 3:1 | 14,38:1 | oui |
+| `focus` | focus de l'action, erreur | `error-tint` | 3:1 | 13,31:1 | oui |
 <!-- jetons:fin -->
 
 Le ratio du Lien est calculé ici sous le Thème Webisport ; sous le Thème d'un Club, `colored-text` sur `background` et sur chacun des trois lavis est une paire déclarée de la source, vérifiée sur chaque Thème de référence (`contrast-pairs`) : la règle de dérivation l'assombrit jusqu'à l'AA sur les lavis aussi, depuis sa version 3 (#55). Le Lien d'un Avis garde donc `colored-text` sous tout Thème, sans exception à `colored-text-role`. Le bord `line-strong` de l'Avis neutre est décoratif : l'icône et le titre le distinguent. Le Bouton secondaire de l'action garde les paires de sa Fiche.
@@ -111,12 +111,12 @@ Le ratio du Lien est calculé ici sous le Thème Webisport ; sous le Thème d'un
 | `background` | `#eef1f4` | le lavis de l'Avis neutre |
 | `line-strong` | `#b9c2cc` | le bord de l'Avis neutre |
 | `text` | `#15191e` | le titre, le texte, l'icône neutre |
-| `success` | `#136f45` | le bord et l'icône du succès |
-| `success-tint` | `#deebe6` | le lavis du succès |
-| `warning` | `#8a4f00` | le bord et l'icône de l'attention |
-| `warning-tint` | `#ede6dd` | le lavis de l'attention |
-| `error` | `#ad2762` | le bord et l'icône de l'erreur |
-| `error-tint` | `#f2e1ea` | le lavis de l'erreur |
+| `success` | `#0f5f3a` | le bord et l'icône du succès |
+| `success-tint` | `#c1f0d5` | le lavis du succès |
+| `warning` | `#7a4300` | le bord et l'icône de l'attention |
+| `warning-tint` | `#ffe4c0` | le lavis de l'attention |
+| `error` | `#96184f` | le bord et l'icône de l'erreur |
+| `error-tint` | `#ffd4e9` | le lavis de l'erreur |
 | `colored-text` | `#004aad` | l'action en Lien |
 | `font-text` | `"DM Sans", sans-serif` | le titre, le texte |
 | `font-weight-semibold` | 600 | le titre |

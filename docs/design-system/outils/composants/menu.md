@@ -107,8 +107,8 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 | `text` | ligne en surbrillance | `background` | 4,5:1 | 15,57:1 | oui |
 | `text-muted` | détail, titre de groupe, au repos | `surface` | 4,5:1 | 6,19:1 | oui |
 | `text-muted` | détail, en surbrillance | `background` | 4,5:1 | 5,56:1 | oui |
-| `error` | ligne destructrice, au repos | `surface` | 4,5:1 | 6,35:1 | oui |
-| `error` | ligne destructrice, en surbrillance | `background` | 4,5:1 | 5,71:1 | oui |
+| `error` | ligne destructrice, au repos | `surface` | 4,5:1 | 8,11:1 | oui |
+| `error` | ligne destructrice, en surbrillance | `background` | 4,5:1 | 7,29:1 | oui |
 | `field-border` | ouvert, bord sur une Carte | `surface` | 3:1 | 3,59:1 | oui |
 | `field-border` | ouvert, bord sur le fond | `background` | 3:1 | 3,23:1 | oui |
 | `focus` | ligne au focus | `surface` | 3:1 | 17,33:1 | oui |
@@ -136,15 +136,15 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 | `line` | `#dde2e7` | le séparateur |
 | `text` | `#15191e` | les libellés et les icônes |
 | `text-muted` | `#56616e` | le détail, le titre de groupe, la ligne désactivée |
-| `error` | `#ad2762` | l'icône et le libellé d'une ligne destructrice |
+| `error` | `#96184f` | l'icône et le libellé d'une ligne destructrice |
 | `focus` | `#15191e` | l'anneau de focus |
 | `focus-backing` | `#ffffff` | le contre-anneau |
 | `font-text` | `"DM Sans", sans-serif` | les libellés, le détail |
 | `font-weight-semibold` | 600 | les libellés |
 | `font-size-body-dense` | 14 px | les libellés |
 | `line-height-body-dense` | 20 px | les libellés |
-| `font-size-table` | 13 px | le détail |
-| `line-height-table` | 18 px | le détail |
+| `font-size-table` | 14 px | le détail |
+| `line-height-table` | 20 px | le détail |
 | `font-display` | `"Fjalla One", sans-serif` | le titre de groupe |
 | `font-size-label` | 13 px | le titre de groupe |
 | `line-height-label` | 16 px | le titre de groupe |

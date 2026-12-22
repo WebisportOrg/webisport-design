@@ -92,7 +92,7 @@ Des options se rangent en groupes nommés (`<optgroup>`) quand la liste a des fa
 | `field-border` | repos, filet sur le fond | `background` | 3:1 | 3,23:1 | oui |
 | `text` | option atteinte | `background` | 4,5:1 | 15,57:1 | oui |
 | `text-muted` | aucun résultat | `surface` | 4,5:1 | 6,19:1 | oui |
-| `error` | erreur | `surface` | 4,5:1 | 6,35:1 | oui |
+| `error` | erreur | `surface` | 4,5:1 | 8,11:1 | oui |
 | `text-muted` | désactivée | `background` | 4,5:1 | 5,56:1 | oui |
 | `field-border` | désactivée, bordure tiretée | `background` | 3:1 | 3,23:1 | oui |
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
@@ -118,7 +118,7 @@ La Liste de choix ne porte aucun rôle du Thème : ses paires sont les mêmes so
 | `text` | `#15191e` | la valeur, les options ; le filet au survol |
 | `text-muted` | `#56616e` | l'invite, le chevron, la ligne « aucun résultat » ; le désactivé |
 | `field-border` | `#7a8796` | le filet du contrôle et de la liste ; la bordure tiretée du désactivé |
-| `error` | `#ad2762` | le filet et le message d'erreur |
+| `error` | `#96184f` | le filet et le message d'erreur |
 | `focus` | `#15191e` | l'anneau de focus |
 | `focus-backing` | `#ffffff` | le contre-anneau de focus |
 | `focus-width` | 2 px | l'épaisseur de l'anneau |

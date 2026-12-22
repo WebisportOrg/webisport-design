@@ -121,7 +121,7 @@ L'anneau `line` est décoratif et ne tient pas 3:1 (Fondation Couleur) : le rond
 | `line` | `#dde2e7` | l'anneau de 1 px |
 | `font-display` | `"Fjalla One", sans-serif` | les initiales |
 | `font-size-label` | 13 px | les initiales à 24 et 32 px |
-| `font-size-title-3` | 17 px | les initiales à 48 px |
+| `font-size-title-3` | 19 px | les initiales à 48 px |
 | `font-size-title-2` | 22 px | les initiales à 64 px |
 | `target-pointer` | 24 px | la taille de 24 px |
 | `space-32` | 32 px | la taille de 32 px |

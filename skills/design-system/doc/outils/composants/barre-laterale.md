@@ -137,8 +137,8 @@ Les paires du Compteur sont mesurées dans sa Fiche. Le passage au lecteur d'éc
 | `focus-width` | 2 px | l'épaisseur de l'anneau |
 | `focus-offset` | 2 px | le décalage de l'anneau |
 | `font-display` | `"Fjalla One", sans-serif` | le nom du Support, les titres de groupe |
-| `font-size-title-3` | 17 px | le nom du Support |
-| `line-height-title-3` | 22 px | le nom du Support |
+| `font-size-title-3` | 19 px | le nom du Support |
+| `line-height-title-3` | 24 px | le nom du Support |
 | `font-size-label` | 13 px | les titres de groupe |
 | `line-height-label` | 16 px | les titres de groupe |
 | `font-text` | `"DM Sans", sans-serif` | les libellés des entrées |

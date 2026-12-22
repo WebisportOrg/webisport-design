@@ -75,8 +75,8 @@ L'État vide n'a pas d'état propre ; son action garde ceux du Bouton. Sur un é
 | `text` | titre, dans une Carte | `surface` | 4,5:1 | 17,33:1 | oui |
 | `text-muted` | texte, sur le fond de l'écran | `background` | 4,5:1 | 5,56:1 | oui |
 | `text-muted` | texte, dans une Carte | `surface` | 4,5:1 | 6,19:1 | oui |
-| `error` | chargement échoué, icône | `surface` | 3:1 | 6,35:1 | oui |
-| `error` | chargement échoué, icône | `background` | 3:1 | 5,71:1 | oui |
+| `error` | chargement échoué, icône | `surface` | 3:1 | 8,11:1 | oui |
+| `error` | chargement échoué, icône | `background` | 3:1 | 7,29:1 | oui |
 <!-- jetons:fin -->
 
 Les bandes, décoratives, n'ont pas de seuil (WCAG 1.4.11 ne vise que l'information) ; un `accent` clair peut se perdre sur le fond, sans rien retirer au sens.
@@ -100,10 +100,10 @@ Les bandes, décoratives, n'ont pas de seuil (WCAG 1.4.11 ne vise que l'informat
 | `accent` | `#da1212` | l'autre bande |
 | `text` | `#15191e` | le titre |
 | `text-muted` | `#56616e` | le texte |
-| `error` | `#ad2762` | l'icône d'un chargement échoué |
+| `error` | `#96184f` | l'icône d'un chargement échoué |
 | `font-display` | `"Fjalla One", sans-serif` | le titre |
-| `font-size-title-3` | 17 px | le titre |
-| `line-height-title-3` | 22 px | le titre |
+| `font-size-title-3` | 19 px | le titre |
+| `line-height-title-3` | 24 px | le titre |
 | `font-text` | `"DM Sans", sans-serif` | le texte |
 | `font-size-body` | 16 px | le texte, dans l'app et Webigestion |
 | `line-height-body` | 24 px | le texte, dans l'app et Webigestion |
