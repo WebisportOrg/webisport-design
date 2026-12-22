@@ -1,9 +1,11 @@
-# gradient-or-glow (Floor) : ni dégradé, ni ombre floue, ni halo, ni flou (ADR 0001, 0005, 0008).
-# L'ombre dure décalée, sans flou, reste permise (Signature 2).
+# Généré par `pnpm design:tokens` depuis chaine/ombres.ts : ne pas modifier à la main.
+# gradient-or-glow (Floor) : ni dégradé, ni halo, ni flou, ni ombre colorée (ADR 0001, 0008, 0016).
+# Le relief doux passe par son jeton seulement. L'ombre dure du Socle, un anneau et un filet
+# intérieur passent ici.
 id: gradient-or-glow/dart
 language: dart
 severity: error
-message: 'gradient-or-glow : dégradé, ombre floue ou flou ; un aplat de rôle, et l’ombre dure sans flou sous une Boîte de chiffres seulement, voir doc/socle/regles.md'
+message: 'gradient-or-glow : dégradé, flou, ombre floue écrite à la main ou ombre colorée ; un aplat de rôle, et le relief doux par WsTokens.shadowSoft seulement, voir doc/socle/regles.md'
 rule:
   any:
     - kind: identifier
@@ -11,42 +13,136 @@ rule:
     - kind: type_identifier
       regex: '^(LinearGradient|RadialGradient|SweepGradient|BackdropFilter)$'
     - kind: named_argument
-      regex: '^(blurRadius|sigmaX|sigmaY)\s*:\s*(?:[1-9]|0?\.\d*[1-9])'
+      regex: '^(blurRadius|sigmaX|sigmaY)\s*:'
+      not: { regex: ':\s*0(?:\.0*)?$' }
     - kind: member_expression
       regex: '^ImageFilter\.blur$'
+    # Une ombre décalée à la couleur d'un sujet.
+    - kind: named_argument
+      regex: '^color\s*:[\s\S]*\.(?:(?:success|warning|error|upcoming|online)(?:Tint|Solid)?|tag[A-Z][A-Za-z]*|theme(?:Tint|Mark|Series)[A-Za-z0-9]*|chrome|accent|coloredText)\b'
+      inside:
+        kind: arguments
+        has:
+          kind: named_argument
+          regex: '^offset\s*:'
+          not: { regex: 'Offset\.zero|Offset\(\s*0(?:\.0*)?\s*,\s*0(?:\.0*)?\s*,?\s*\)' }
+        inside:
+          any:
+            - { kind: call_expression, has: { field: function, regex: '^(?:Box)?Shadow$' } }
+            - { kind: const_object_expression, has: { kind: type, regex: '^(?:Box)?Shadow$' } }
 ---
 id: gradient-or-glow/php
 language: php
 severity: error
-message: 'gradient-or-glow : dégradé, ombre floue ou flou ; un aplat de rôle, voir doc/socle/regles.md'
+message: 'gradient-or-glow : dégradé, flou, ombre floue écrite à la main ou ombre colorée ; un aplat de rôle, et le relief doux par var(--ws-shadow-soft) seulement, voir doc/socle/regles.md'
 rule:
   kind: string_content
   any:
     - regex: '(?:linear|radial|conic)-gradient\('
-    - regex: '(?:box|text)-shadow\s*:\s*(?:inset\s+)?-?[\d.]+\w*\s+-?[\d.]+\w*\s+(?:[1-9]|0?\.\d*[1-9])'
-    - regex: '\b(?:backdrop-)?filter\s*:[^;]*\bblur\('
+    - regex: 'shadow[\w-]*\s*:(?:[^;]*?(?:[,)]|(?:\b[a-zA-Z][\w-]*|#[0-9a-fA-F]+)\s+))?\s*(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()'
+    - regex: 'shadow[\w-]*\s*:(?:[^;]*,)?\s*(?:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\s+(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}|(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}\s+var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))\s*(?:[,;!"''\\]|$)'
+    - regex: '\b(?:backdrop-)?filter\s*:[^;]*\bblur\(\s*(?:0*[1-9]|0*\.0*[1-9]|[a-z]+\()'
+---
+# Le HTML d'un fichier PHP écrit hors des balises `<?php ?>` : ses attributs `style`.
+id: gradient-or-glow/html
+language: html
+severity: error
+message: 'gradient-or-glow : dégradé, flou, ombre floue écrite à la main ou ombre colorée ; un aplat de rôle, et le relief doux par var(--ws-shadow-soft) seulement, voir doc/socle/regles.md'
+rule:
+  kind: attribute_value
+  any:
+    - regex: '(?:linear|radial|conic)-gradient\('
+    - regex: 'shadow[\w-]*\s*:(?:[^;]*?(?:[,)]|(?:\b[a-zA-Z][\w-]*|#[0-9a-fA-F]+)\s+))?\s*(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()'
+    - regex: 'shadow[\w-]*\s*:(?:[^;]*,)?\s*(?:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\s+(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}|(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}\s+var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))\s*(?:[,;!"''\\]|$)'
+    - regex: '\b(?:backdrop-)?filter\s*:[^;]*\bblur\(\s*(?:0*[1-9]|0*\.0*[1-9]|[a-z]+\()'
+  inside: { kind: quoted_attribute_value, inside: { kind: attribute, has: { kind: attribute_name, regex: '^(?i)style$' } } }
 ---
 id: gradient-or-glow/css
 language: css
 severity: error
-message: 'gradient-or-glow : dégradé, ombre floue ou flou ; un aplat de rôle, et l’ombre dure sans flou (var(--ws-shadow-hard)), voir doc/socle/regles.md'
+message: 'gradient-or-glow : dégradé, flou, ombre floue écrite à la main ou ombre colorée ; un aplat de rôle, et le relief doux par var(--ws-shadow-soft) seulement, voir doc/socle/regles.md'
 rule:
   any:
     - kind: call_expression
       has: { kind: function_name, regex: 'gradient$|^(blur|drop-shadow)$' }
+      not: { regex: '^blur\(\s*(?:0*(?:\.0*)?[a-z]*)?\s*\)$' }
     - kind: declaration
-      regex: '^(?:box|text)-shadow\s*:\s*(?:inset\s+)?-?[\d.]+\w*\s+-?[\d.]+\w*\s+(?:[1-9]|0?\.\d*[1-9])'
+      any:
+        - regex: '^[\w-]*shadow[\w-]*\s*:(?:[^;]*?(?:[,)]|(?:\b[a-zA-Z][\w-]*|#[0-9a-fA-F]+)\s+))?\s*(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()'
+        - regex: '^[\w-]*shadow[\w-]*\s*:(?:[^;]*,)?\s*(?:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\s+(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}|(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}\s+var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))\s*(?:[,;!"''\\]|$)'
 ---
 id: gradient-or-glow/tsx
 language: tsx
 severity: error
-message: 'gradient-or-glow : dégradé, ombre floue ou flou ; un aplat de rôle, et shadow-hard sous une Boîte de chiffres seulement, voir doc/socle/regles.md'
+message: 'gradient-or-glow : dégradé, flou, ombre floue écrite à la main ou ombre colorée ; un aplat de rôle, et le relief doux par la classe shadow-soft ou var(--ws-shadow-soft) seulement, voir doc/socle/regles.md'
 rule:
   kind: string_fragment
   any:
     - regex: '(?:linear|radial|conic)-gradient\('
-    - regex: '(?:^|\s)(?:[\w-]+:)?(?:bg-gradient-|bg-linear-|bg-radial|bg-conic)'
-    - regex: '(?:^|\s)(?:[\w-]+:)?(?:backdrop-)?blur(?:-[a-z0-9]+)?(?:\s|$)'
-    - regex: '(?:^|\s)(?:[\w-]+:)?(?:drop-shadow|text-shadow)(?:-[a-z0-9]+)?(?:\s|$)'
-    - regex: '(?:^|\s)(?:[\w-]+:)?shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl|inner))?(?:\s|$)'
-    - regex: '-?[\d.]+px\s+-?[\d.]+px\s+(?:[1-9]|0?\.\d*[1-9])[\d.]*px'
+    - regex: '\b(?:backdrop-)?filter\s*:[^;]*\bblur\(\s*(?:0*[1-9]|0*\.0*[1-9]|[a-z]+\()'
+    - regex: '(?:^|\s)(?:[\w-]+:)*(?:bg-gradient-|bg-linear-|bg-radial|bg-conic)'
+    - regex: '(?:^|\s)(?:[\w-]+:)*(?:backdrop-)?blur(?:-[a-mo-z0-9][a-z0-9]*|-\[(?:length:)?(?:0*[1-9]|0*\.0*[1-9]|[a-z]+\()[^\]\s]*\]|-\([^)\s]*\))?(?:\s|$)'
+    - regex: '(?:^|\s)(?:[\w-]+:)*(?:drop-shadow|text-shadow)(?:-[a-z0-9]+)?(?:\s|$)'
+    - regex: '(?:^|\s)(?:[\w-]+:)*shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl|inner))?(?:\s|$)'
+    # La couleur d'un sujet donnée par une classe à l'ombre décalée de la même liste, variante par variante.
+    - all:
+        - regex: '(?:^|\s)shadow-(?:(?:hard|soft)(?:\s|$)|\[(?:[^\]\s]*,_?)?(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}(?:_(?:var\([^()]*\)|#[0-9a-fA-F]+))?[,\]])'
+        - regex: '(?:^|\s)shadow-(?:(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)|\[color:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\]|\(color:--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))(?:/\S+)?(?:\s|$)'
+        - not: { regex: '(?:^|\s)shadow-(?:\[(?:[^\]\s]*[,)]_?)?(?:[a-zA-Z#][\w#-]*_)?(?:inset_|0[a-z]*_0[a-z]*[_\]])|\[[^\]\s]*_inset[,\]]|\[(?:(?:shadow|length):)?var\(|\((?:(?:shadow|length):)?--)' }
+    - all:
+        - regex: '(?:^|\s)hover:shadow-(?:(?:hard|soft)(?:\s|$)|\[(?:[^\]\s]*,_?)?(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}(?:_(?:var\([^()]*\)|#[0-9a-fA-F]+))?[,\]])'
+        - regex: '(?:^|\s)hover:shadow-(?:(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)|\[color:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\]|\(color:--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))(?:/\S+)?(?:\s|$)'
+        - not: { regex: '(?:^|\s)hover:shadow-(?:\[(?:[^\]\s]*[,)]_?)?(?:[a-zA-Z#][\w#-]*_)?(?:inset_|0[a-z]*_0[a-z]*[_\]])|\[[^\]\s]*_inset[,\]]|\[(?:(?:shadow|length):)?var\(|\((?:(?:shadow|length):)?--)' }
+    - all:
+        - regex: '(?:^|\s)focus:shadow-(?:(?:hard|soft)(?:\s|$)|\[(?:[^\]\s]*,_?)?(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}(?:_(?:var\([^()]*\)|#[0-9a-fA-F]+))?[,\]])'
+        - regex: '(?:^|\s)focus:shadow-(?:(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)|\[color:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\]|\(color:--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))(?:/\S+)?(?:\s|$)'
+        - not: { regex: '(?:^|\s)focus:shadow-(?:\[(?:[^\]\s]*[,)]_?)?(?:[a-zA-Z#][\w#-]*_)?(?:inset_|0[a-z]*_0[a-z]*[_\]])|\[[^\]\s]*_inset[,\]]|\[(?:(?:shadow|length):)?var\(|\((?:(?:shadow|length):)?--)' }
+    - all:
+        - regex: '(?:^|\s)focus-visible:shadow-(?:(?:hard|soft)(?:\s|$)|\[(?:[^\]\s]*,_?)?(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}(?:_(?:var\([^()]*\)|#[0-9a-fA-F]+))?[,\]])'
+        - regex: '(?:^|\s)focus-visible:shadow-(?:(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)|\[color:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\]|\(color:--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))(?:/\S+)?(?:\s|$)'
+        - not: { regex: '(?:^|\s)focus-visible:shadow-(?:\[(?:[^\]\s]*[,)]_?)?(?:[a-zA-Z#][\w#-]*_)?(?:inset_|0[a-z]*_0[a-z]*[_\]])|\[[^\]\s]*_inset[,\]]|\[(?:(?:shadow|length):)?var\(|\((?:(?:shadow|length):)?--)' }
+    - all:
+        - regex: '(?:^|\s)active:shadow-(?:(?:hard|soft)(?:\s|$)|\[(?:[^\]\s]*,_?)?(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}(?:_(?:var\([^()]*\)|#[0-9a-fA-F]+))?[,\]])'
+        - regex: '(?:^|\s)active:shadow-(?:(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)|\[color:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\]|\(color:--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))(?:/\S+)?(?:\s|$)'
+        - not: { regex: '(?:^|\s)active:shadow-(?:\[(?:[^\]\s]*[,)]_?)?(?:[a-zA-Z#][\w#-]*_)?(?:inset_|0[a-z]*_0[a-z]*[_\]])|\[[^\]\s]*_inset[,\]]|\[(?:(?:shadow|length):)?var\(|\((?:(?:shadow|length):)?--)' }
+    - all:
+        - regex: '(?:^|\s)sm:shadow-(?:(?:hard|soft)(?:\s|$)|\[(?:[^\]\s]*,_?)?(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}(?:_(?:var\([^()]*\)|#[0-9a-fA-F]+))?[,\]])'
+        - regex: '(?:^|\s)sm:shadow-(?:(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)|\[color:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\]|\(color:--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))(?:/\S+)?(?:\s|$)'
+        - not: { regex: '(?:^|\s)sm:shadow-(?:\[(?:[^\]\s]*[,)]_?)?(?:[a-zA-Z#][\w#-]*_)?(?:inset_|0[a-z]*_0[a-z]*[_\]])|\[[^\]\s]*_inset[,\]]|\[(?:(?:shadow|length):)?var\(|\((?:(?:shadow|length):)?--)' }
+    - all:
+        - regex: '(?:^|\s)md:shadow-(?:(?:hard|soft)(?:\s|$)|\[(?:[^\]\s]*,_?)?(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}(?:_(?:var\([^()]*\)|#[0-9a-fA-F]+))?[,\]])'
+        - regex: '(?:^|\s)md:shadow-(?:(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)|\[color:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\]|\(color:--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))(?:/\S+)?(?:\s|$)'
+        - not: { regex: '(?:^|\s)md:shadow-(?:\[(?:[^\]\s]*[,)]_?)?(?:[a-zA-Z#][\w#-]*_)?(?:inset_|0[a-z]*_0[a-z]*[_\]])|\[[^\]\s]*_inset[,\]]|\[(?:(?:shadow|length):)?var\(|\((?:(?:shadow|length):)?--)' }
+    - all:
+        - regex: '(?:^|\s)lg:shadow-(?:(?:hard|soft)(?:\s|$)|\[(?:[^\]\s]*,_?)?(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}(?:_(?:var\([^()]*\)|#[0-9a-fA-F]+))?[,\]])'
+        - regex: '(?:^|\s)lg:shadow-(?:(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)|\[color:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\]|\(color:--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))(?:/\S+)?(?:\s|$)'
+        - not: { regex: '(?:^|\s)lg:shadow-(?:\[(?:[^\]\s]*[,)]_?)?(?:[a-zA-Z#][\w#-]*_)?(?:inset_|0[a-z]*_0[a-z]*[_\]])|\[[^\]\s]*_inset[,\]]|\[(?:(?:shadow|length):)?var\(|\((?:(?:shadow|length):)?--)' }
+    - all:
+        - regex: '(?:^|\s)xl:shadow-(?:(?:hard|soft)(?:\s|$)|\[(?:[^\]\s]*,_?)?(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}(?:_(?:var\([^()]*\)|#[0-9a-fA-F]+))?[,\]])'
+        - regex: '(?:^|\s)xl:shadow-(?:(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)|\[color:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\]|\(color:--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))(?:/\S+)?(?:\s|$)'
+        - not: { regex: '(?:^|\s)xl:shadow-(?:\[(?:[^\]\s]*[,)]_?)?(?:[a-zA-Z#][\w#-]*_)?(?:inset_|0[a-z]*_0[a-z]*[_\]])|\[[^\]\s]*_inset[,\]]|\[(?:(?:shadow|length):)?var\(|\((?:(?:shadow|length):)?--)' }
+    - all:
+        - regex: '(?:^|\s)2xl:shadow-(?:(?:hard|soft)(?:\s|$)|\[(?:[^\]\s]*,_?)?(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}(?:_(?:var\([^()]*\)|#[0-9a-fA-F]+))?[,\]])'
+        - regex: '(?:^|\s)2xl:shadow-(?:(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)|\[color:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\]|\(color:--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))(?:/\S+)?(?:\s|$)'
+        - not: { regex: '(?:^|\s)2xl:shadow-(?:\[(?:[^\]\s]*[,)]_?)?(?:[a-zA-Z#][\w#-]*_)?(?:inset_|0[a-z]*_0[a-z]*[_\]])|\[[^\]\s]*_inset[,\]]|\[(?:(?:shadow|length):)?var\(|\((?:(?:shadow|length):)?--)' }
+    # Un flou dans un style en objet : `backdropFilter: 'blur(4px)'`.
+    - regex: '\bblur\(\s*(?:0*[1-9]|0*\.0*[1-9]|[a-z]+\()'
+      inside:
+        any: [{ kind: string }, { kind: template_string }]
+        inside: { kind: pair, has: { field: key, regex: '(?i)filter["'']?$' } }
+    # Une ombre écrite dans une classe arbitraire de Tailwind, ses espaces en « _ ».
+    - regex: '(?:^|\s)(?:[\w-]+:)*\[?(?:[\w-]+-)?shadow(?:-\[|:)(?:inset_|[^\]\s]*?[,)]_?)?(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()'
+    - regex: '(?:^|\s)(?:[\w-]+:)*\[?(?:[\w-]+-)?shadow(?:-\[|:)(?:[^\]\s]*,_?)?(?:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)_(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}|(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))_(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:_(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}_var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))(?:[,\]])'
+    # Une ombre écrite en CSS dans une chaîne, puis dans une propriété ou une constante d'ombre.
+    - regex: 'shadow[\w-]*\s*:(?:[^;]*?(?:[,)]|(?:\b[a-zA-Z][\w-]*|#[0-9a-fA-F]+)\s+))?\s*(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()'
+    - regex: 'shadow[\w-]*\s*:(?:[^;]*,)?\s*(?:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\s+(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}|(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}\s+var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))\s*(?:[,;!"''\\]|$)'
+    - any:
+        - regex: '(?:^|[,)]|(?:\b[a-zA-Z][\w-]*|#[0-9a-fA-F]+)\s+)\s*(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:0*[1-9]|0?\.\d*[1-9]|var\(--ws-space-|calc\()'
+        - regex: '(?:^|,)\s*(?:var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\)\s+(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}|(?:(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))\s+(?:-?(?:0*[1-9][\d.]*|0?\.\d*[1-9]\d*)[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)))(?:\s+(?:-?[\d.]+[a-z]*|var\(--ws-space-\d+\)|calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))){0,2}\s+var\(--(?:ws|color)-(?:(?:success|warning|error|upcoming|online)(?:-tint|-solid)?|tag-[a-z-]+|theme-[a-z0-9-]+|chrome|accent|colored-text)\))\s*(?:,|$)'
+      inside:
+        any: [{ kind: string }, { kind: template_string }]
+        inside:
+          any:
+            - { kind: pair, has: { field: key, regex: '(?i)shadow' } }
+            - { kind: variable_declarator, has: { field: name, regex: '(?i)shadow' } }
+    - regex: '(?:^|,\s*|inset\s+)-?[\d.]+px\s+-?[\d.]+px\s+(?:[1-9]|0?\.\d*[1-9])[\d.]*px'

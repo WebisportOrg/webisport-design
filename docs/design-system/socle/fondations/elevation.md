@@ -1,34 +1,36 @@
 ---
 nom: Élévation
 statut: Spécifiée
-resume: Le relief sans ombre : deux plans de couleur, un filet, un seul point focal par écran et un voile sous ce qui est modal ; l'ombre dure reste réservée à la Boîte de chiffres.
+resume: Un seul relief, doux et neutre, sous les Cartes et ce qui flotte sur la page ; deux plans de couleur, un filet quand il le faut, un point focal et un voile sous ce qui est modal.
 ---
 
 # Élévation
 
 ## Rôle
 
-L'Élévation fixe la façon dont un écran Webisport fait du relief. **Il n'y a pas d'ombre** : la personnalité « Dense et calme » refuse la décoration (ADR 0001), et l'ADR 0005 réserve l'ombre dure à la Boîte de chiffres. Cette Fiche décrit ce qui remplace l'ombre. Les systèmes de référence vont dans le même sens : couches tonales chez Material 3 et Carbon, carte plate bordée d'un filet chez Atlassian, surélévation réservée à un point focal (note `docs/recherches/2026-12-18-hierarchie-des-fiches.md`, ADR 0014).
+L'Élévation fixe la façon dont un écran Webisport fait du relief. **Il n'y a qu'un relief, le relief doux** : une ombre légère et neutre, la même partout, qui détache une Carte du fond pour qu'on voie les blocs d'un coup d'œil (ADR 0016). Elle ne dit jamais une hauteur, une importance ni un état : il n'y a ni échelle d'ombres, ni ombre qui grandit au survol.
 
-Quatre moyens font le relief, du plus courant au plus rare :
+Cinq moyens, du plus courant au plus rare :
 
-1. **Deux plans.** Le **fond**, plus sombre, est le plan de l'écran. La **surface**, plus claire, est le plan de ce qui se pose dessus (une Carte, une table, un champ). Le contraste des deux plans suffit à détacher un contenu, sans ombre.
-2. **Le filet.** Une surface est bordée d'un filet de 1 px. Le filet trace la limite que le faible contraste des plans ne trace pas seul.
-3. **Le point focal.** Un écran a au plus un contenu mis en avant, celui qui porte son information principale (Fondation [Hiérarchie](hierarchie.md)). Son filet prend une couleur, pas une ombre. Chaque Gamme nomme le Composant qui le porte.
-4. **Le voile.** Ce qui est modal se pose sur un voile translucide, qui couvre l'écran rendu inerte. Le voile ne sert qu'à ce plan modal, jamais à faire du relief.
+1. **Deux plans.** Le **fond**, plus sombre, est le plan de l'écran. La **surface**, plus claire, est le plan de ce qui se pose dessus.
+2. **Le relief doux.** Il va sous une Carte, et sous ce qui flotte sur la page : un Menu, une liste ouverte, une Annonce. Une Carte n'a pas de filet : le relief suffit à la détacher du fond.
+3. **Le filet.** Il borde ce qui flotte quand son fond est clair, en plus du relief : sans lui, un Menu blanc se perd sur une Carte blanche. Il sépare aussi des lignes, et il borde une Fenêtre et un Panneau.
+4. **Le point focal.** Un écran où l'on traite une chose a un contenu mis en avant, celui qui porte son information principale (Fondation [Hiérarchie](hierarchie.md)). Il se marque par une couleur, pas par un relief plus fort. Chaque Gamme nomme le Composant qui le porte.
+5. **Le voile.** Ce qui est modal se pose sur un voile translucide, qui couvre l'écran rendu inerte. Une Fenêtre et un Panneau modal gardent leur voile et leur filet, sans relief.
 
-**L'exception unique** est l'ombre dure décalée (Signature 2), sous une Boîte de chiffres et nulle part ailleurs. Ses valeurs sont dans la Fiche [Signatures](signatures.md).
+**Le relief doux ne va jamais** sous un Bouton, un Champ, un Statut ou une Étiquette, et ne se cumule pas avec l'ombre dure, qui reste sous une Boîte de chiffres (Fondation [Signatures](signatures.md)).
 
-**Les plans ne s'empilent pas plus de deux fois.** Une surface ne se pose pas sur une surface. Pour poser des Cartes dans un conteneur, ce conteneur prend le fond. Dans les Outils, c'est le cas du corps d'un Panneau non modal.
+**Les plans ne s'empilent pas plus de deux fois.** Une Carte ne se pose pas dans une Carte. Pour poser des Cartes dans un conteneur, ce conteneur prend le fond. Un message posé dans une Carte ou une Fenêtre perd son relief.
 
-Elle ne fixe pas : les rôles de chaque Gamme, qui déclinent ces primitifs (la Fiche Élévation des Outils ; la Publication n'a ni dialogue ni voile et ne la décline pas en v1), l'ombre dure ([Signatures](signatures.md)), ni le mouvement d'apparition d'un plan modal (Mouvement, second lot).
+Elle ne fixe pas : les rôles de chaque Gamme, qui déclinent ces primitifs (la Fiche Élévation des Outils ; la Publication ne la décline pas en v1), l'ombre dure ([Signatures](signatures.md)), ni le mouvement d'apparition d'un plan modal ([Mouvement](mouvement.md)).
 
 ## Règles
 
-- **Règle** · Floor · relecture `hard-shadow-misused` : l'ombre dure ne se pose que sous une Boîte de chiffres ; aucune autre surface n'a d'ombre.
-- **Règle** · Floor · lint `gradient-or-glow` : ni ombre floue, ni dégradé, ni halo, ni flou d'arrière-plan, pas même sous un plan modal.
-- **Règle** · Floor · relecture `card-kit` : une surface ne se pose jamais dans une surface du même plan (ni carte dans une carte).
-- **Règle** · Reflex · relecture `one-main-information` : un seul point focal par écran, celui de l'information principale.
+- **Règle** · Reflex · relecture `soft-relief-misused` : le relief doux va sous les Cartes et sous ce qui flotte sur la page ; jamais sous un Bouton, un Champ, un Statut ou une Étiquette ; la Fenêtre et le Panneau modal gardent leur voile.
+- **Règle** · Floor · lint `gradient-or-glow` : le relief doux passe par son jeton seulement ; ni ombre floue écrite à la main, ni ombre colorée, ni halo, ni flou d'arrière-plan.
+- **Règle** · Reflex · relecture `hard-shadow-misused` : l'ombre dure ne va que sous une Boîte de chiffres, jamais avec le relief doux.
+- **Règle** · Reflex · relecture `card-kit` : pas de Carte dans une Carte ; une rangée de Cartes égales porte des chiffres ou des étapes.
+- **Règle** · Reflex · relecture `one-main-information` : un seul point focal, celui de l'information principale, sur un écran où l'on traite une chose.
 - **Règle** · Reflex · relecture : le voile ne se pose que sous un plan modal (une fenêtre, un panneau modal, un tiroir), jamais pour assombrir un contenu ou faire du relief.
 
 ## Échelle ou valeurs
@@ -36,18 +38,21 @@ Elle ne fixe pas : les rôles de chaque Gamme, qui déclinent ces primitifs (la 
 | Plan | Ce qui s'y pose | Primitif |
 |---|---|---|
 | 0, le fond | l'écran, le corps d'un panneau qui accueille des Cartes | `color.neutral.100` |
-| 1, la surface | une Carte, une table, un champ, une fenêtre, un panneau | `color.neutral.0`, bordé de `color.neutral.200` |
-| modal | une fenêtre, un panneau modal, un tiroir, au-dessus du voile | le voile `color.ink.scrim`, puis la surface |
+| 1, la surface | une Carte, une table, un champ | `color.neutral.0` ; `shadow.soft` sous une Carte, sans filet |
+| flottant | un menu, une liste ouverte, une annonce | `shadow.soft`, et un filet `color.neutral.200` si le fond est clair |
+| modal | une fenêtre, un panneau modal, un tiroir, au-dessus du voile | le voile `color.ink.scrim`, puis la surface et son filet, sans relief |
 
 <!-- jetons:debut elevation-plans -->
 | Jeton | Valeur | Emploi | Provenance |
 |---|---|---|---|
 | `color.neutral.100` | `#eef1f4` | le fond, plan 0 | O:l.158 (`surface`) |
 | `color.neutral.0` | `#fcfdfe` | la surface, plan 1 | O:l.158 (`card`) |
-| `color.neutral.200` | `#dde2e7` | le filet qui borde une surface | O:l.158 (`line`) |
+| `shadow.soft` | `0 1px 2px 0 rgba(21, 25, 30, 0.05), 0 3px 10px 0 rgba(21, 25, 30, 0.07)` | le relief doux, à deux couches, sur l'encre foncée à 5 et 7 % | #63 |
+| `color.neutral.200` | `#dde2e7` | le filet de ce qui flotte et de ce qui est modal | O:l.158 (`line`) |
 | `color.ink.scrim` | `rgba(21, 25, 30, 0.55)` | le voile sous un plan modal : l'encre foncée à 55 % d'opacité | prototype de Webigestion, Fiche Fenêtre ; arbitré par Victor, #39 |
 <!-- jetons:fin -->
 
+- **Le relief doux** a deux couches : l'une, courte, dessine le bord ; l'autre, plus large, pose la Carte. Il est neutre sous tout Thème, donc jamais coloré par le chrome d'un Club. Écartés sur planche : le filet seul, le relief et le filet sous toutes les Cartes, un relief plus appuyé (#63).
 - **Le voile** est l'encre foncée `color.ink.dark` à 55 % d'opacité. C'était le voile provisoire de la Fiche Fenêtre, repris du prototype de Webigestion. Il devient un jeton tranché, et la Fenêtre n'a plus de valeur provisoire.
 - **Le point focal** n'a pas de primitif propre : chaque Gamme le marque avec un de ses rôles de texte coloré, nommé dans sa Fiche Élévation.
 
@@ -55,19 +60,21 @@ Elle ne fixe pas : les rôles de chaque Gamme, qui déclinent ces primitifs (la 
 
 **Critères RGAA** (4.1.2) : 3.2, 3.3, 10.13, 12.8.
 
-- **Les plans sont décoratifs.** La surface sur le fond tient 1,11:1, et le filet sur la surface 1,28:1. C'est voulu : aucune information ne passe par la seule différence de plan. Une Carte se lit sans son filet, et son titre la nomme. La Fiche Couleur exempte le filet décoratif du seuil de 3:1.
+- **Les plans sont décoratifs.** La surface sur le fond tient 1,11:1, le filet sur la surface 1,28:1, et le relief doux n'en tient aucun. C'est voulu : aucune information ne passe par le seul relief. Une Carte se lit sans lui, et son titre la nomme ; en contraste forcé (`forced-colors`), où les ombres disparaissent, un Support lui rend un filet. La Fiche Couleur exempte le filet décoratif du seuil de 3:1.
 - **Le point focal** n'est jamais marqué par la seule couleur de son filet (`meaning-by-color-alone`). Son titre et sa place en tête le désignent aussi. Les contrastes du filet coloré sont dans la Fiche de chaque Gamme.
 - **Le voile** (12.8, 10.13) accompagne un plan modal qui garde le focus et rend le reste de l'écran inerte (`modal-focus`). Il ne remplace pas cette inertie : un écran assombri mais encore atteignable au clavier n'est pas modal.
 
 ## À faire / À éviter
 
-- **À faire** · Floor · relecture `hard-shadow-misused` : détacher une Carte du fond par les deux plans et un filet.
-- **À éviter** · Floor · lint `gradient-or-glow` : une ombre floue sous une Carte, un panneau ou une fenêtre pour lui donner du relief.
-- **À faire** · Reflex · relecture `one-main-information` : marquer le point focal de l'écran par le filet coloré de sa Gamme, une fois par écran.
-- **À éviter** · Floor · relecture `card-kit` : une Carte posée dans une surface ; le conteneur prend alors le fond.
+- **À faire** · Reflex · relecture `soft-relief-misused` : détacher une Carte du fond par le relief doux, sans filet.
+- **À éviter** · Reflex · relecture `soft-relief-misused` : un relief sous un Bouton, un Champ, un Statut, une Étiquette ou une Fenêtre.
+- **À faire** · Floor · lint `gradient-or-glow` : prendre le jeton, `var(--ws-shadow-soft)`, la classe `shadow-soft` ou `WsTokens.shadowSoft`.
+- **À éviter** · Floor · lint `gradient-or-glow` : recopier les valeurs du relief, ou en écrire un plus fort pour une Carte importante.
+- **À faire** · Reflex · relecture `one-main-information` : marquer l'information principale par le moyen de sa Gamme, une fois par écran.
+- **À éviter** · Reflex · relecture `card-kit` : une Carte posée dans une Carte ; le conteneur prend alors le fond.
 - **À faire** · Reflex · relecture : poser un plan modal sur le voile, et seulement lui.
 - **À éviter** · Reflex · relecture : un voile pour mettre en retrait une partie de l'écran qui n'est pas inerte.
 
 ## Jetons
 
-L'Élévation définit le primitif `color.ink.scrim` et emploie les neutres de la Fondation [Couleur](couleur.md). Les Supports ne consomment pas ces primitifs : ils consomment les rôles de leur Gamme, nommés dans la Fiche Élévation de la Gamme.
+L'Élévation définit les primitifs `shadow.soft` et `color.ink.scrim` et emploie les neutres de la Fondation [Couleur](couleur.md). Les Supports ne consomment pas ces primitifs : ils consomment les rôles de leur Gamme, nommés dans la Fiche Élévation de la Gamme.

@@ -17,6 +17,11 @@ class WsBrand extends ThemeExtension<WsBrand> {
     required this.accent,
     required this.onAccent,
     required this.coloredText,
+    required this.themeTint,
+    required this.themeTintStrong,
+    required this.themeMark,
+    required this.themeSeries2,
+    required this.themeSeries3,
     required this.accentNearWhite,
     required this.success,
     required this.successTint,
@@ -37,6 +42,11 @@ class WsBrand extends ThemeExtension<WsBrand> {
     accent: theme.accent,
     onAccent: theme.onAccent,
     coloredText: theme.coloredText,
+    themeTint: theme.themeTint,
+    themeTintStrong: theme.themeTintStrong,
+    themeMark: theme.themeMark,
+    themeSeries2: theme.themeSeries2,
+    themeSeries3: theme.themeSeries3,
     accentNearWhite: theme.accentNearWhite,
     success: WsTokens.success,
     successTint: WsTokens.successTint,
@@ -59,12 +69,23 @@ class WsBrand extends ThemeExtension<WsBrand> {
   final Color chrome;
   final Color onChrome;
 
-  /// L'accent, rare : onglet actif, trait oblique, bandes. Jamais une erreur ni un texte.
+  /// L'accent, rare : onglet actif, bandes. Jamais une erreur ni un texte.
   final Color accent;
   final Color onAccent;
 
   /// Liens, onglet actif et tout texte coloré sur fond clair.
   final Color coloredText;
+
+  /// La Teinte du Thème, et sa version appuyée au survol et à l'appui.
+  final Color themeTint;
+  final Color themeTintStrong;
+
+  /// Le trait oblique, sur fond clair.
+  final Color themeMark;
+
+  /// Les 2ᵉ et 3ᵉ séries d'un graphique ; la 1ʳᵉ est [chrome]. La 3ᵉ n'est jamais une courbe.
+  final Color themeSeries2;
+  final Color themeSeries3;
 
   /// L'accent est quasi blanc : il ne se pose pas seul sur un fond clair.
   final bool accentNearWhite;
@@ -91,6 +112,11 @@ class WsBrand extends ThemeExtension<WsBrand> {
     Color? accent,
     Color? onAccent,
     Color? coloredText,
+    Color? themeTint,
+    Color? themeTintStrong,
+    Color? themeMark,
+    Color? themeSeries2,
+    Color? themeSeries3,
     bool? accentNearWhite,
     Color? success,
     Color? successTint,
@@ -108,6 +134,11 @@ class WsBrand extends ThemeExtension<WsBrand> {
     accent: accent ?? this.accent,
     onAccent: onAccent ?? this.onAccent,
     coloredText: coloredText ?? this.coloredText,
+    themeTint: themeTint ?? this.themeTint,
+    themeTintStrong: themeTintStrong ?? this.themeTintStrong,
+    themeMark: themeMark ?? this.themeMark,
+    themeSeries2: themeSeries2 ?? this.themeSeries2,
+    themeSeries3: themeSeries3 ?? this.themeSeries3,
     accentNearWhite: accentNearWhite ?? this.accentNearWhite,
     success: success ?? this.success,
     successTint: successTint ?? this.successTint,
@@ -133,6 +164,11 @@ class WsBrand extends ThemeExtension<WsBrand> {
       accent: c(accent, other.accent),
       onAccent: c(onAccent, other.onAccent),
       coloredText: c(coloredText, other.coloredText),
+      themeTint: c(themeTint, other.themeTint),
+      themeTintStrong: c(themeTintStrong, other.themeTintStrong),
+      themeMark: c(themeMark, other.themeMark),
+      themeSeries2: c(themeSeries2, other.themeSeries2),
+      themeSeries3: c(themeSeries3, other.themeSeries3),
       accentNearWhite: t < 0.5 ? accentNearWhite : other.accentNearWhite,
       success: c(success, other.success),
       successTint: c(successTint, other.successTint),

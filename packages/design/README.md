@@ -23,11 +23,14 @@ Le Thème résolu est un objet JSON, enregistré tel quel à côté des deux cou
 
 | Champ | Contenu |
 |---|---|
-| `version` | La version de la règle qui l'a calculé (entier). Un Thème d'une autre version se recalcule par `webisport-design deriver`. |
+| `version` | La version de la règle qui l'a calculé (entier). Elle vaut 4 aujourd'hui ; un Thème des versions 1 à 3 se recalcule par `webisport-design deriver`. |
 | `color1`, `color2` | Les deux couleurs saisies, en `#rrggbb` minuscule. Elles ne décident d'aucun rôle. |
 | `chrome`, `onChrome` | Le chrome en aplat exact (la couleur la plus foncée, ou le neutre foncé du Socle) et son encre. |
 | `accent`, `onAccent` | L'accent en aplat exact (l'autre couleur ; au repli du chrome, celle des deux qui contraste le plus avec le neutre foncé, depuis la version 2 de la règle) et son encre. |
-| `coloredText` | Le texte coloré, dérivé du chrome et tenu à 4,5:1 sur les fonds clairs du Socle : `background`, `surface` et, depuis la version 3 de la règle, les lavis `success-tint`, `warning-tint` et `error-tint` des Avis. |
+| `coloredText` | Le texte coloré, dérivé du chrome et tenu à 4,5:1 sur les fonds clairs : `background`, `surface`, `themeTint`, `themeTintStrong` et les cinq lavis des Couleurs de sujet (`success-tint`, `warning-tint`, `error-tint`, `upcoming-tint`, `online-tint`). |
+| `themeTint`, `themeTintStrong` | La Teinte du Thème, et sa version appuyée au survol et à l'appui (version 4 de la règle). Elles viennent du chrome ou, s'il est le neutre de repli ou presque gris, de l'autre couleur du Club. |
+| `themeMark` | Le trait oblique sur un fond clair : l'accent, ou le chrome si l'accent est quasi blanc (version 4). |
+| `themeSeries2`, `themeSeries3` | Les 2ᵉ et 3ᵉ séries d'un graphique, de la même couleur que la teinte ; la 1ʳᵉ est `chrome` (version 4). La 3ᵉ ne tient pas 3:1 sur une Carte : en barre ou en anneau seulement, jamais en courbe. |
 | `chromeIsFallback` | Le chrome a pris le neutre foncé du Socle : aucune couleur ne tient le blanc à 4,5:1. |
 | `accentNearWhite` | L'accent est quasi blanc : le filet des E-mails passe au chrome seul. |
 | `warnings` | Les avertissements de la saisie, qui ne bloquent jamais : `code` (`near-gray-or-white`, `low-contrast-between`, `near-error-hue`), `colors` (les couleurs saisies en cause) et `message` (en français, pour le formulaire). |
@@ -41,11 +44,15 @@ Le Thème résolu de chaque Thème de référence (des Thèmes de Club fictifs e
 | Champ | Contenu |
 |---|---|
 | `ruleVersion` | La version courante de la règle. |
-| `knownVersions` | Les versions qu'un Thème résolu enregistré peut porter. Une autre est refusée. |
+| `knownVersions` | Les versions acceptées à l'enregistrement d'un Thème résolu : la 4 seule. Une autre est refusée. |
 | `pairs` | Les paires déclarées : `foreground` (un rôle), `background` (un rôle, ou un fond du Socle en `#rrggbb`) et `min`, le rapport de contraste WCAG 2 à atteindre sur les hex. |
+| `fallbacks` | Pour chaque rôle entré à la version 4, ce qu'un Support affiche s'il manque : un neutre en `#rrggbb`, ou le nom d'un rôle du même Thème (`chrome`). |
+| `fallbackChrome` | Le neutre foncé du Socle, que prend le chrome quand aucune couleur du Club ne tient le blanc à 4,5:1. |
 | `themes` | Pour chaque Thème de référence : `id`, `name`, `input` (`color1`, `color2`) et `theme`, le Thème résolu attendu, tel que ci-dessus. |
 
-Le contrôle serveur refuse un Thème résolu dont la version n'est pas dans `knownVersions`, dont un rôle n'est pas un `#rrggbb`, ou dont une paire de `pairs` n'atteint pas son `min`. La luminance est celle de WCAG 2 (seuil de linéarisation 0,04045).
+Le contrôle serveur refuse d'enregistrer un Thème résolu dont la version n'est pas dans `knownVersions`, dont un rôle n'est pas un `#rrggbb`, ou dont une paire de `pairs` n'atteint pas son `min`. La luminance est celle de WCAG 2 (seuil de linéarisation 0,04045).
+
+À l'affichage, un Thème enregistré avant la version 4 reste valable : le Support prend dans `fallbacks` les rôles qui lui manquent, ne calcule rien et ne rejette pas le Thème (ADR 0015). Seul l'enregistrement exige la version 4.
 
 ## La commande `webisport-design deriver`
 
@@ -64,7 +71,7 @@ npx webisport-design init --gamme outils --identite club   # ou --gamme publicat
 npm run design:check                                        # webisport-design verifier
 ```
 
-`init` est idempotent : on le relance à chaque montée du paquet. Il écrit le script `design:check` dans le `package.json` (un Support qui n'en a pas, comme une app Flutter ou le plugin, en reçoit un minimal qui épingle le paquet), les hooks Claude Code de `.claude/settings.json` (le Floor du fichier modifié, puis les fichiers de la branche à l'arrêt), le skill `design-system` dans `.claude/skills/design-system/`, à la version du paquet, et `webisport-design.json` :
+`init` est idempotent : on le relance à chaque montée du paquet, et il dit alors ce qui a changé dans les règles depuis le skill installé (nouvelles, retirées, reformulées, passées à un autre niveau). Il écrit le script `design:check` dans le `package.json` (un Support qui n'en a pas, comme une app Flutter ou le plugin, en reçoit un minimal qui épingle le paquet), les hooks Claude Code de `.claude/settings.json` (le Floor du fichier modifié, puis les fichiers de la branche à l'arrêt), le skill `design-system` dans `.claude/skills/design-system/`, à la version du paquet, et `webisport-design.json` :
 
 | Champ | Contenu |
 |---|---|
@@ -132,7 +139,7 @@ Réservés à Webisport (`TRADEMARKS.md`) : à copier tels quels, sans les modif
 | `identite/embleme.svg` | L'Emblème : 24 px au moins, zone de protection d'un quart de sa taille, sur fond clair ou sur une pastille blanche (ADR 0010). |
 | `identite/neo.svg` | Néo, membres clairs, sur fond foncé. 96 px au moins. |
 | `identite/neo-membres-bleu-nuit.svg` | Néo, membres bleu nuit, sur fond clair. 96 px au moins. |
-| `icones/*.svg` | Les glyphes métier (score, classement, convocation, maillot, terrain, résultats), sur la grille de Material Symbols Rounded : 24 × 24, trait de 2, `currentColor` ; `<nom>.svg` en contour, `<nom>-plein.svg` pour l'état actif (ADR 0005). |
+| `icones/*.svg` | Les glyphes métier (score, classement, convocation, maillot, terrain, résultats, cône pour les Entraînements, joueur pour les Stages), sur la grille de Material Symbols Rounded : 24 × 24, trait de 2, `currentColor` ; `<nom>.svg` en contour, `<nom>-plein.svg` pour l'état actif (ADR 0005). |
 
 Ni l'Emblème ni Néo ne se posent sur un Support à l'identité d'un Club.
 
@@ -149,11 +156,11 @@ personInitials('Nadia') // « Na » : un seul mot donne ses deux premières lett
 clubInitials('Racing Club de la Plaine') // « RC » : les articles et « de » ne comptent pas
 ```
 
-Les cas de la règle sont dans `initiales/vecteurs.json` (`person` et `club`, chacun `{ name, initials }`) : une autre implémentation, comme celle du plugin, s'y vérifie. Le portage PHP du plugin, qui calcule les initiales côté serveur, est la seule exception nommée de `uppercase-in-source` : il met la première lettre en capitale dans la fonction ou la méthode qui la porte, nommée `initial`, `initials`, `…_initials` ou `…Initials` (#54).
+Les cas de la règle sont dans `initiales/vecteurs.json` (`person` et `club`, chacun `{ name, initials }`) : une autre implémentation, comme celle du plugin, s'y vérifie. Le portage PHP du plugin, qui calcule les initiales côté serveur, est une des deux exceptions nommées de `uppercase-in-source` : il met la première lettre en capitale dans la fonction ou la méthode qui la porte, nommée `initial`, `initials`, `…_initials` ou `…Initials` (#54).
 
 ## Les gabarits de l'Écusson : `@webisport/design/crest-templates`
 
-Pour préparer une nouvelle version d'Application de Club depuis l'Écusson du Club et son Thème résolu, sans rien inventer (récit 48). Chaque fonction rend un SVG, à passer en PNG par l'outil de son choix ; l'Écusson y est posé tel quel, proportions gardées, sur une pastille claire. Les gabarits des fiches des stores se terminent par « Propulsé par Webisport », loin de l'Écusson (ADR 0001, 0010).
+Pour préparer une nouvelle version d'Application de Club depuis l'Écusson du Club et son Thème résolu, sans rien inventer (récit 48). Chaque fonction rend un SVG, à passer en PNG par l'outil de son choix ; l'Écusson y est posé tel quel, proportions gardées, sur une pastille claire. Les gabarits des fiches des stores se terminent par « Propulsé par Webisport », loin de l'Écusson (ADR 0001, 0010) ; le trait oblique y est debout, à l'accent, devant le nom du Club ou la première ligne de la légende (ADR 0016). Le nom et la légende se passent en casse normale : le gabarit écrit lui-même leurs capitales dans le SVG, puisqu'un moteur de rendu peut ignorer `text-transform`, et garde la casse d'origine en `aria-label`. C'est l'autre exception nommée de `uppercase-in-source` (#65).
 
 ```js
 import {

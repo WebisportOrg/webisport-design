@@ -59,7 +59,7 @@ La page courante se distingue par son cadre, pas par la couleur (`meaning-by-col
 - **Règle** · Reflex · relecture : l'étendue dit les lignes montrées, le total et l'objet (« 26 à 50 sur 146 Clubs »), pas « Page 3 sur 12 (146 total) ».
 - **Règle** · Reflex · relecture : les liens disent « Précédente » et « Suivante », accordés à « page », et se nomment en entier pour le lecteur d'écran (« Page précédente », « Page 4 »).
 - **Règle** · Floor · lint `narrow-nbsp-unreplaced` : un total formaté (« 1 284 Clubs ») sépare ses milliers par U+00A0, jamais U+202F.
-- **Règle** · Floor · relecture `template-arrow` : pas de flèche typographique collée au libellé (« Suivant → ») ; l'icône `chevron_right` est une icône à part, décorative.
+- **Règle** · Reflex · relecture `template-arrow` : pas de flèche typographique collée au libellé (« Suivant → ») ; l'icône `chevron_right` est une icône à part, décorative.
 
 ## Accessibilité
 

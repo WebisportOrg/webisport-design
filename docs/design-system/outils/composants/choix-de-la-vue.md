@@ -4,7 +4,7 @@ statut: Spécifiée
 identifiant: [ViewSwitch]
 plateformes: [php, react]
 theme: [dérivé]
-resume: Fait passer les mêmes données d'une présentation à une autre (Table, Graphe, Calendrier) par des segments accolés, chacun avec son icône et son libellé ; le segment choisi prend le texte dérivé du chrome.
+resume: Fait passer les mêmes données d'une présentation à une autre (Table, Graphe, Calendrier) par des segments accolés, chacun avec son icône et son libellé ; le segment choisi prend la Teinte du Thème.
 ---
 
 # Choix de la vue
@@ -40,11 +40,11 @@ Il n'existe pas de variante icône seule (arbitrage de Victor, #36) : `.webispor
 |---|---|
 | Repos | fond `surface`, libellé et icône au contour en `text` |
 | Survol d'un segment non choisi | le filet du cadre passe à `text`, comme le [Champ](champ.md) |
-| Choisi | fond `background`, libellé et icône en `colored-text`, icône pleine ; `checked` sur le radio |
+| Choisi | fond `theme-tint`, libellé et icône en `colored-text`, icône pleine ; `checked` sur le radio |
 | Focus | l'anneau `focus` et le contre-anneau `focus-backing` autour du segment qui a le focus, instantané |
 | Désactivé | aucun : une vue qu'on ne peut pas proposer n'a pas de segment ; quand il n'en reste qu'une, le Choix de la vue disparaît |
 
-Le choix ne repose pas sur la seule couleur : l'icône pleine et le fond `background` le doublent (WCAG 1.4.1).
+Le choix ne repose pas sur la seule couleur : l'icône pleine le double, et le radio coché le dit au lecteur d'écran (WCAG 1.4.1).
 
 ## Comportement
 
@@ -54,7 +54,7 @@ Le choix ne repose pas sur la seule couleur : l'icône pleine et le fond `backgr
 - **Poste** : le dernier choix se retient sur le poste, par écran (stockage local du navigateur). À l'ouverture, l'adresse l'emporte, puis le choix retenu, puis la vue par défaut.
 - **Largeur** : une vue qui n'est pas proposée à une largeur (le Graphe des blocages sous 768 px) perd son segment ; s'il n'en reste qu'un, le Choix de la vue disparaît et la vue par défaut s'affiche. Le choix retenu n'est pas effacé : il revient quand la place revient.
 - **Chargement** : une vue qui charge ses données montre un [Squelette](squelette.md) ; le choix du segment, lui, est immédiat.
-- **Mouvement** : aucun ; le fond du segment choisi change sans glisser.
+- **Mouvement** : la teinte change en `duration-fast`, sans glisser d'un segment à l'autre.
 
 ## Rédaction
 
@@ -82,23 +82,24 @@ Le choix ne repose pas sur la seule couleur : l'icône pleine et le fond `backgr
 | Jeton | État | Sur | Seuil | Ratio | Tient |
 |---|---|---|---|---|---|
 | `text` | repos, libellé | `surface` | 4,5:1 | 17,33:1 | oui |
-| `colored-text` | choisi, libellé et icône | `background` | 4,5:1 | 7,17:1 | oui |
+| `colored-text` | choisi, libellé et icône | `theme-tint` | 4,5:1 | 6,61:1 | oui |
 | `field-border` | cadre, sur une Carte | `surface` | 3:1 | 3,59:1 | oui |
 | `field-border` | cadre, sur le fond de l'écran | `background` | 3:1 | 3,23:1 | oui |
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
-| `focus` | focus | `background` | 3:1 | 15,57:1 | oui |
+| `focus` | focus | `theme-tint` | 3:1 | 14,35:1 | oui |
 <!-- jetons:fin -->
 
-Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `colored-text` sur `background` est une paire déclarée de la source, vérifiée sur chaque Thème de référence (`contrast-pairs`). Le passage au lecteur d'écran (NVDA, VoiceOver) est exigé pour que la Fiche passe Prête.
+Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `colored-text` sur `theme-tint` est une paire déclarée de la source, vérifiée sur chaque Thème de référence (`contrast-pairs`). Le passage au lecteur d'écran (NVDA, VoiceOver) est exigé pour que la Fiche passe Prête.
 
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : une icône et un libellé visibles sur chaque segment.
 - **À éviter** · Reflex · relecture : un Choix de la vue sous des Onglets pour en faire un second rang d'onglets, ou pour changer de contenu.
 - **À éviter** · Floor · relecture `meaning-by-color-alone` : un segment choisi marqué par la seule couleur de son libellé.
-- **À faire** · Floor · relecture `colored-text-role` : le segment choisi en `colored-text`, jamais en aplat d'accent.
+- **À faire** · Floor · relecture `colored-text-role` : le segment choisi en `colored-text` sur `theme-tint`, jamais en aplat d'accent.
 - **À faire** · Finish · relecture `active-icon-filled` : l'icône pleine sur le seul segment choisi.
 - **À éviter** · Floor · lint `deprecated-element` : garder `.webisport-view-toggle` après la migration du tableau de bord.
+- **À éviter** · Reflex · relecture `grey-button` : un segment choisi à fond gris, qu'on prend pour un segment désactivé.
 - **À éviter** · Reflex · relecture : un Choix de la vue qui filtre, ou dont une vue montre moins d'éléments qu'une autre.
 
 ## Jetons consommés
@@ -107,7 +108,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | Jeton | Valeur | Emploi |
 |---|---|---|
 | `surface` | `#fcfdfe` | le fond des segments |
-| `background` | `#eef1f4` | le fond du segment choisi |
+| `theme-tint` | `#e1e7ff` | le fond du segment choisi |
 | `field-border` | `#7a8796` | le cadre et le filet entre deux segments |
 | `text` | `#15191e` | les libellés et icônes au repos ; le cadre au survol |
 | `colored-text` | `#004aad` | le libellé et l'icône du segment choisi |
@@ -123,6 +124,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | `space-8` | 8 px | l'écart entre l'icône et le libellé |
 | `space-12` | 12 px | le retrait d'un segment |
 | `target-pointer` | 24 px | la cible minimale |
+| `duration-fast` | 100 ms | la teinte au choix |
 <!-- jetons:fin -->
 
 ## Plateformes

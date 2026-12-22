@@ -4,7 +4,7 @@ statut: Spécifiée
 identifiant: [Tag]
 plateformes: [flutter, php, react]
 theme: []
-resume: Une marque neutre qui classe une chose (catégorie, sport, rôle, secteur), sans état ni couleur, dans un filet fin.
+resume: Une marque qui classe une chose (catégorie, sport, rôle, secteur), neutre ou à l'une des quatre teintes de classement, sans état et toujours sans icône.
 ---
 
 # Étiquette
@@ -14,23 +14,42 @@ resume: Une marque neutre qui classe une chose (catégorie, sport, rôle, secteu
 L'Étiquette classe une chose : la catégorie d'un membre, le sport d'un Club, le secteur d'un partenaire, la catégorie d'un article du wiki, le rôle d'un interlocuteur (« Principal »). Elle remplace `PartnerSectorBadge`, `WikiCategoryBadge`, `WikiInternalBadge` et les puces de rôle de l'app ; `renderScopeBadge`, `getTypeBadgeClass` et la part neutre de `render_badge` du tableau de bord (inventaire, rang 2).
 
 - Elle dit un **classement**, qui ne change pas avec la vie de la chose. Un **état** (payé, en attente, refusé, en cours) prend le [Statut](statut.md) ; un **nombre** sur une icône prend le [Compteur](compteur.md).
-- Elle est **neutre** : aucune couleur par catégorie, aucune couleur d'état, aucune couleur du Club. Une couleur par catégorie reviendrait au « Badge » qu'elle remplace, et ferait croire à un état.
+- Elle est **neutre, ou prend une teinte de classement** (`tag-neutral-or-reserved`) : quatre teintes fixes, réservées aux Étiquettes et sans signification, qui aident à repérer les valeurs d'une colonne. Elle ne prend jamais une Couleur de sujet, qui ferait croire à un état, ni la Teinte du Thème, qui dit « actif » ou « cliquable » et la ferait prendre pour un Bouton secondaire.
+- Elle n'a **jamais d'icône** : un Statut en a toujours une, et les deux ne se confondent pas.
 - Elle reprend les anciens tons `primary` (couleur du Club) et `info` du tableau de bord quand ils classent : « Saison 2025-2026 », « Personnalisé », « Gratuit », « Interne », une catégorie de membre. La correspondance complète est dans la Fiche du [Statut](statut.md).
 - Plusieurs Étiquettes se suivent sur une ligne, séparées par `space-4`, et passent à la ligne entières.
 - Elle ne se clique pas. Filtrer par catégorie passe par les Puces de filtre ou une Liste de choix ; une catégorie qu'on retire d'une sélection est une Puce de filtre, pas une Étiquette.
 
 ## Anatomie
 
-1. **Conteneur** : fond `surface`, filet de 1 px en `line-strong`, rayon `radius-control`. Marges `space-2` en haut et en bas, `space-8` à gauche et à droite, comme le Statut, pour qu'un Statut et une Étiquette posés côte à côte aient la même hauteur (marges relevées dans le prototype de Webigestion, les mêmes que celles du Statut).
-2. **Libellé** : DM Sans (`font-text`), `font-size-body-dense`, `font-weight-regular`, `line-height-body-dense`, en `text`, sur une seule ligne, en casse normale. La taille est celle du libellé d'un contrôle (arbitrage de Victor, #24) ; la graisse reste normale, pour la raison qui suit.
+1. **Conteneur** : le fond de sa teinte, ou `background` pour la neutre, rayon `radius-control`, sans filet. Marges `space-2` en haut et en bas, `space-8` à gauche et à droite, comme le Statut, pour qu'un Statut et une Étiquette posés côte à côte aient la même hauteur.
+2. **Libellé** : DM Sans (`font-text`), `font-size-body-dense`, `font-weight-semibold`, `line-height-body-dense`, à l'encre de la teinte, ou en `text` pour la neutre, sur une seule ligne, en casse normale (le libellé court d'un contrôle, arbitrage de Victor, #24).
 
-Pas d'icône : l'Étiquette n'a que son libellé. Son libellé en graisse normale et son filet la distinguent du Statut, au libellé demi-gras sur un lavis. Les conventions communes aux Composants des Outils (rayons, hauteurs, focus, désactivé) sont dans la Fiche du [Bouton](bouton.md).
-
-Le filet est en `line-strong`, le filet appuyé décoratif, et non en `field-border` : `field-border` est la limite d'un contrôle, et une Étiquette qui en prendrait l'allure ressemblerait à un Bouton secondaire, qu'on clique.
+Rien d'autre : ni icône, ni pastille, ni filet, ni croix. Les conventions communes aux Composants des Outils (rayons, hauteurs, focus, désactivé) sont dans la Fiche du [Bouton](bouton.md).
 
 ## Variantes
 
-Aucune : l'Étiquette n'a ni ton, ni taille, ni icône. Elle se pose de la même façon sur `surface` (Carte, Table) et sur `background` (fond de l'écran), où son fond `surface` la détache.
+Un seul paramètre, la teinte.
+
+| Teinte (`tint`) | Fond | Libellé |
+|---|---|---|
+| `neutral` (défaut) | `background` | `text` |
+| `blue` | `tag-blue-tint` | `tag-blue` |
+| `indigo` | `tag-indigo-tint` | `tag-indigo` |
+| `teal` | `tag-teal-tint` | `tag-teal` |
+| `sand` | `tag-sand-tint` | `tag-sand` |
+
+### Attribuer les teintes
+
+- **Une seule table par Support** : une valeur garde sa teinte sur tous les écrans. Aucun écran ne choisit la sienne.
+- **La valeur la plus courante d'une liste est neutre** (« Joueur »), pour que les autres ressortent (« Éducateur », « Dirigeant »).
+- **Plusieurs valeurs peuvent partager une teinte** : quatre teintes ne suffisent pas à toutes les catégories d'un club, et le libellé fait la différence. On regroupe ce qui se ressemble (« U13 » et « U13 F » en `blue`).
+- **Une liste saisie librement par le Club reste neutre** : personne n'en tient la table.
+- La teinte n'a **aucune signification** : pas de légende, et aucun texte n'y renvoie.
+
+Exemple, pour les catégories d'un club : « U6 » en `teal`, « U13 » en `blue`, « Seniors » en `indigo`, « Dirigeant » en `sand`.
+
+Il n'y a ni taille réduite, ni variante à filet. Posée sur `background` (fond de l'écran), la neutre se confond avec lui : son libellé suffit, et elle se pose d'ordinaire sur `surface` (Carte, Table).
 
 ## États
 
@@ -49,13 +68,13 @@ Aucun : l'Étiquette ne prend pas le focus et ne réagit ni au pointeur ni au to
 ## Rédaction
 
 - **Règle** · Reflex · relecture : un ou deux mots, sans verbe (« Football », « Principal », « Interne »).
-- **Règle** · Reflex · relecture : une même catégorie garde le même libellé dans tout le Support.
+- **Règle** · Reflex · relecture : une même catégorie garde le même libellé et la même teinte dans tout le Support.
 - **Règle** · Floor · lint `uppercase-in-source` : le libellé s'écrit en casse normale ; une Étiquette n'est jamais en capitales.
 - **Règle** · Reflex · lint `context-vocabulary` : le libellé prend le vocabulaire de `CONTEXT.md` (« Parent », « Dirigeant »).
 
 ## Accessibilité
 
-**Critères RGAA** (4.1.2) : 3.2 (contraste du texte), 3.3 (contraste des éléments graphiques), 10.4 (texte agrandi à 200 %).
+**Critères RGAA** (4.1.2) : 3.1 (information par la couleur seule), 3.2 (contraste du texte), 10.4 (texte agrandi à 200 %).
 
 - **Nom** : le libellé, lu tel quel. L'Étiquette est un texte (`<span>` sur le web, un `Text` dans Flutter), sans rôle ARIA.
 - **Liste** : une suite d'Étiquettes qui forme un ensemble (les catégories d'un article) peut être une liste (`<ul>` sans puce) pour que le lecteur d'écran en annonce le nombre ; deux Étiquettes isolées restent des `<span>`.
@@ -67,17 +86,23 @@ Contrastes par état. L'Étiquette n'a qu'un état, le repos.
 <!-- jetons:debut etiquette-contrastes -->
 | Jeton | État | Sur | Seuil | Ratio | Tient |
 |---|---|---|---|---|---|
-| `text` | repos, libellé | `surface` | 4,5:1 | 17,33:1 | oui |
+| `text` | neutre, libellé | `background` | 4,5:1 | 15,57:1 | oui |
+| `tag-blue` | bleue, libellé | `tag-blue-tint` | 4,5:1 | 7,19:1 | oui |
+| `tag-indigo` | indigo, libellé | `tag-indigo-tint` | 4,5:1 | 7,28:1 | oui |
+| `tag-teal` | bleu canard, libellé | `tag-teal-tint` | 4,5:1 | 6,63:1 | oui |
+| `tag-sand` | sable, libellé | `tag-sand-tint` | 4,5:1 | 7,23:1 | oui |
 <!-- jetons:fin -->
 
-Le filet `line-strong` ne tient pas 3:1 sur `surface` (1,76:1, Fondation Couleur) : il est décoratif, et le libellé porte seul le sens ; aucune information ne dépend de la limite de l'Étiquette (WCAG 1.4.11). Il n'y a pas d'état désactivé.
+Le fond n'a pas de seuil contre ce qui le porte : le libellé porte seul le sens, et aucune information ne dépend de la teinte ni de la limite de l'Étiquette (WCAG 1.4.1, 1.4.11). Il n'y a pas d'état désactivé.
 
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : une Étiquette pour un classement (« Football »), un Statut pour un état (« Signé »).
-- **À éviter** · Floor · relecture `raw-club-color` : une Étiquette à la couleur du Club, comme l'ancien ton `primary` du tableau de bord.
+- **À faire** · Reflex · relecture `tag-neutral-or-reserved` : « Joueur » neutre, « Éducateur » et « Dirigeant » teintés, selon la table du Support.
+- **À éviter** · Reflex · relecture `tag-neutral-or-reserved` : une Étiquette à la Teinte du Thème, qui ressemble au Bouton « Actions » de la même ligne, ou une Étiquette à icône.
+- **À éviter** · Floor · relecture `one-color-one-subject` : une catégorie en vert ou en orange, aux couleurs d'un état.
 - **À faire** · Reflex · relecture : des libellés d'un ou deux mots, sans verbe.
-- **À éviter** · Floor · lint `hardcoded-color` : une couleur par catégorie, donnée par un hex ou une classe hors du pont.
+- **À éviter** · Floor · lint `hardcoded-color` : une cinquième teinte, donnée par un hex ou une classe hors du pont.
 - **À éviter** · Floor · lint `deprecated-element` : un `*Badge` ou une classe `.webisport-badge-*` pour classer.
 - **À éviter** · Reflex · relecture : une Étiquette cliquable pour filtrer ; le filtre passe par les Puces de filtre.
 
@@ -86,12 +111,19 @@ Le filet `line-strong` ne tient pas 3:1 sur `surface` (1,76:1, Fondation Couleur
 <!-- jetons:debut etiquette-jetons -->
 | Jeton | Valeur | Emploi |
 |---|---|---|
-| `surface` | `#fcfdfe` | le fond |
-| `line-strong` | `#b9c2cc` | le filet de 1 px |
-| `text` | `#15191e` | le libellé |
+| `background` | `#eef1f4` | le fond de la neutre |
+| `text` | `#15191e` | le libellé de la neutre |
+| `tag-blue` | `#0b5177` | le libellé, teinte bleue |
+| `tag-blue-tint` | `#d9effb` | le fond, teinte bleue |
+| `tag-indigo` | `#4c3796` | le libellé, teinte indigo |
+| `tag-indigo-tint` | `#e8e2fb` | le fond, teinte indigo |
+| `tag-teal` | `#0b5a5e` | le libellé, teinte bleu canard |
+| `tag-teal-tint` | `#d3f0f1` | le fond, teinte bleu canard |
+| `tag-sand` | `#654029` | le libellé, teinte sable |
+| `tag-sand-tint` | `#eee4dc` | le fond, teinte sable |
 | `font-text` | `"DM Sans", sans-serif` | le libellé |
 | `font-size-body-dense` | 14 px | le libellé |
-| `font-weight-regular` | 400 | le libellé |
+| `font-weight-semibold` | 600 | le libellé |
 | `line-height-body-dense` | 20 px | le libellé |
 | `space-2` | 2 px | marge haute et basse |
 | `space-4` | 4 px | écart entre deux Étiquettes |
@@ -103,8 +135,8 @@ Le filet `line-strong` ne tient pas 3:1 sur `surface` (1,76:1, Fondation Couleur
 
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
-| Flutter | `WSTag` | un `Container` décoré et un `Text` ; ni `Chip` ni `Badge` de Material, qui appellent le clic ou que le garde-fou `deprecated-element` refuse | le code partagé des Applications (`webisport/lib`) ; `webisport_design` ne livre aucun widget (ADR 0011) |
-| PHP (tableau de bord) | `.ws-tag` | un `<span>` ; une méthode de rendu commune remplace la part neutre de `render_badge`, `renderScopeBadge` et `getTypeBadgeClass` | le plugin |
-| React (Webigestion) | `<Tag>Football</Tag>` | un `<span>` natif ; aucune primitive de Base UI (ADR 0013) | Webigestion ; le paquet ne livre aucun Composant React (ADR 0011) |
+| Flutter | `WSTag`, avec `label` et `tint` | un `Container` décoré et un `Text` ; ni `Chip` ni `Badge` de Material, qui appellent le clic ou que le garde-fou `deprecated-element` refuse | le code partagé des Applications (`webisport/lib`) ; `webisport_design` ne livre aucun widget (ADR 0011) |
+| PHP (tableau de bord) | `.ws-tag`, modificateurs `--blue`, `--indigo`, `--teal`, `--sand` | un `<span>` ; une méthode de rendu commune remplace la part neutre de `render_badge`, `renderScopeBadge` et `getTypeBadgeClass` | le plugin |
+| React (Webigestion) | `<Tag>Joueur</Tag>`, `<Tag tint="blue">U13</Tag>` | un `<span>` natif ; aucune primitive de Base UI (ADR 0013) | Webigestion ; le paquet ne livre aucun Composant React (ADR 0011) |
 
-Aucune plateforme n'offre de propriété de couleur : le typage refuse un ton, et la classe n'a pas de modificateur.
+Le typage de chaque plateforme n'offre que ces quatre teintes et le neutre : ni couleur libre, ni ton de Statut, ni icône.

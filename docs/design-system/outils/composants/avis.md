@@ -4,7 +4,7 @@ statut: Spécifiée
 identifiant: [Notice]
 plateformes: [flutter, php, react]
 theme: []
-resume: Un message qui reste dans la page, au-dessus du contenu qu'il concerne, sur le lavis de son ton, avec une action au plus.
+resume: Un message qui reste dans la page, au-dessus du contenu qu'il concerne, en Carte blanche au filet et à l'icône de son sujet, avec une action au plus.
 ---
 
 # Avis
@@ -21,11 +21,13 @@ L'Avis dit, dans la page, quelque chose qui doit rester lisible tant que sa caus
 
 ## Anatomie
 
-1. **Cadre** : le lavis du ton, un bord de 1 px de la couleur du ton, rayon `radius-card`, retraits `space-12`, sans ombre.
-2. **Icône** : à gauche, 20 px, de la couleur du ton, décorative ; posée telle quelle, jamais sur une pastille (`icon-on-tinted-disc`).
+1. **Cadre** : une Carte blanche, fond `surface`, rayon `radius-card`, relief `shadow-soft`, retraits `space-16` ; à gauche, sur toute la hauteur, un **filet** de 4 px (`space-4`) à l'aplat de son sujet. Pas de lavis : si vif, il écraserait la page sur toute la largeur (ADR 0015, amendement).
+2. **Icône** : à gauche, 20 px, à l'encre de son sujet, décorative ; posée telle quelle, jamais sur une pastille (`icon-on-tinted-disc`).
 3. **Titre** : ce qui se passe, en DM Sans `font-weight-semibold`, à l'encre `text`.
 4. **Texte** facultatif : le détail ou quoi faire, à l'encre `text`, sous le titre. Le titre et le texte gardent toute la largeur entre l'icône et le bord, ou l'action.
-5. **Action** facultative, **une seule** : un [Bouton](bouton.md) secondaire, ou un [Lien](lien.md) si l'action mène ailleurs (« Comparer les fiches » est un Bouton qui ouvre une Fenêtre ; « Voir la fiche de V.B.C. Briancelle » est un Lien). Jamais une action d'icône seule, jamais deux actions.
+5. **Action** facultative, **une seule** : un [Bouton](bouton.md) secondaire, ou un [Lien](lien.md) si l'action mène ailleurs (« Comparer les fiches » est un Bouton à la Teinte du Thème qui ouvre une Fenêtre ; « Voir la fiche de V.B.C. Briancelle » est un Lien). Jamais une action d'icône seule, jamais deux actions.
+
+**Dans une Carte, une Fenêtre ou un Panneau modal**, l'Avis garde son filet et son icône et perd son relief, pour ne pas faire une Carte dans une Carte (`card-kit`).
 
 Taille du texte : `font-size-body-dense` dans le tableau de bord et Webigestion, `font-size-body` dans l'app.
 
@@ -35,18 +37,18 @@ L'Avis est un **conteneur de requête** (`container-type: inline-size`) : il se 
 
 ## Variantes
 
-| Ton | Lavis | Bord et icône | Icône | Rôle ARIA | Pour |
+| Ton | Filet | Couleur de l'icône | Icône | Rôle ARIA | Pour |
 |---|---|---|---|---|---|
-| neutre | `background` | `line-strong`, icône `text` | `info` | `status` | une information sur la page (« La messagerie du Club est désactivée. ») |
-| succès | `success-tint` | `success` | `check_circle` | `status` | un résultat qui reste à lire (un import fini, avec ses chiffres) |
-| attention | `warning-tint` | `warning` | `warning` | `status` | à vérifier avant d'agir (« Doublon possible ») |
-| erreur | `error-tint` | `error` | `error` | `alert` | un échec qui bloque (« Le message n'est pas parti ») |
+| neutre | `line-strong` | `text` | `info` | `status` | une information sur la page (« La messagerie du Club est désactivée. ») |
+| succès | `success-solid` | `success` | `check_circle` | `status` | un résultat qui reste à lire (un import fini, avec ses chiffres) |
+| attention | `warning-solid` | `warning` | `warning` | `status` | à vérifier avant d'agir (« Doublon possible ») |
+| erreur | `error-solid` | `error` | `error` | `alert` | un échec qui bloque (« Le message n'est pas parti ») |
 
-L'Avis d'information est **neutre** : la Fondation Couleur n'a pas de couleur d'information, pour ne pas se confondre avec le chrome bleu de nombreux Thèmes. Aucun ton n'est à l'accent ni au chrome. Les icônes sont celles du Statut, au contour.
+L'Avis d'information est **neutre** : la Fondation Couleur n'a pas de couleur d'information, pour ne pas se confondre avec le chrome bleu de nombreux Thèmes. Aucun ton n'est à l'accent, au chrome ni à la Teinte du Thème. Le filet prend la couleur du sujet parce qu'il la désigne (`one-color-one-subject`) : c'est la même que sur la Carte de chiffres ou le Statut voisins. Les icônes sont celles du Statut, au contour.
 
 ## États
 
-L'Avis n'a pas d'état interactif : son action garde ceux du Bouton ou du Lien, posés sur le lavis. Il est là tant que l'appelant le rend, c'est-à-dire tant que sa cause dure ; quand elle est réglée (le doublon écarté, la messagerie réactivée), il disparaît sans fondu.
+L'Avis n'a pas d'état interactif : son action garde ceux du Bouton ou du Lien. Il est là tant que l'appelant le rend, c'est-à-dire tant que sa cause dure ; quand elle est réglée (le doublon écarté, la messagerie réactivée), il disparaît sans fondu.
 
 ## Comportement
 
@@ -68,39 +70,39 @@ L'Avis n'a pas d'état interactif : son action garde ceux du Bouton ou du Lien, 
 **Critères RGAA** (4.1.2) : 3.1, 3.2, 3.3, 7.1, 7.5, 10.7.
 
 - **Rôle** : `role="alert"` pour une erreur, `role="status"` pour les autres tons ; l'élément porteur du rôle existe avant que le message y arrive, ou l'Avis est rendu en entier quand sa cause apparaît, jamais présent vide. Dans l'app, `Semantics(liveRegion: true)`.
-- **Couleur** : l'icône et le titre disent le ton ; le lavis et le bord ne le portent jamais seuls (`meaning-by-color-alone`). L'icône est décorative (`aria-hidden="true"`, `ExcludeSemantics`).
+- **Couleur** : l'icône et le titre disent le ton ; le filet ne le porte jamais seul (`meaning-by-color-alone`). L'icône est décorative (`aria-hidden="true"`, `ExcludeSemantics`).
 - **Action** : un Bouton ou un Lien, avec son nom écrit ; jamais une icône seule.
 - Aucune touche propre : l'action garde celles du Bouton ou du Lien.
 
 <!-- jetons:debut avis-contrastes -->
 | Jeton | État | Sur | Seuil | Ratio | Tient |
 |---|---|---|---|---|---|
-| `text` | neutre, titre et texte | `background` | 4,5:1 | 15,57:1 | oui |
-| `text` | neutre, icône | `background` | 3:1 | 15,57:1 | oui |
-| `text` | succès, titre et texte | `success-tint` | 4,5:1 | 14,40:1 | oui |
-| `success` | succès, icône | `success-tint` | 3:1 | 5,05:1 | oui |
-| `text` | attention, titre et texte | `warning-tint` | 4,5:1 | 14,25:1 | oui |
-| `warning` | attention, icône | `warning-tint` | 3:1 | 5,30:1 | oui |
-| `text` | erreur, titre et texte | `error-tint` | 4,5:1 | 14,06:1 | oui |
-| `error` | erreur, icône | `error-tint` | 3:1 | 5,15:1 | oui |
-| `colored-text` | action en Lien, neutre | `background` | 4,5:1 | 7,17:1 | oui |
-| `colored-text` | action en Lien, succès | `success-tint` | 4,5:1 | 6,63:1 | oui |
-| `colored-text` | action en Lien, attention | `warning-tint` | 4,5:1 | 6,56:1 | oui |
-| `colored-text` | action en Lien, erreur | `error-tint` | 4,5:1 | 6,47:1 | oui |
-| `focus` | focus de l'action, attention | `warning-tint` | 3:1 | 14,25:1 | oui |
-| `focus` | focus de l'action, erreur | `error-tint` | 3:1 | 14,06:1 | oui |
+| `text` | titre et texte | `surface` | 4,5:1 | 17,33:1 | oui |
+| `text` | neutre, icône | `surface` | 3:1 | 17,33:1 | oui |
+| `success` | succès, icône | `surface` | 3:1 | 7,58:1 | oui |
+| `success-solid` | succès, filet | `surface` | 3:1 | 3,58:1 | oui |
+| `warning` | attention, icône | `surface` | 3:1 | 7,83:1 | oui |
+| `warning-solid` | attention, filet | `surface` | 3:1 | 3,12:1 | oui |
+| `error` | erreur, icône | `surface` | 3:1 | 8,11:1 | oui |
+| `error-solid` | erreur, filet | `surface` | 3:1 | 6,35:1 | oui |
+| `colored-text` | action en Lien | `surface` | 4,5:1 | 7,98:1 | oui |
+| `colored-text` | action en Bouton secondaire | `theme-tint` | 4,5:1 | 6,61:1 | oui |
+| `focus` | focus de l'action | `surface` | 3:1 | 17,33:1 | oui |
 <!-- jetons:fin -->
 
-Le ratio du Lien est calculé ici sous le Thème Webisport ; sous le Thème d'un Club, `colored-text` sur `background` et sur chacun des trois lavis est une paire déclarée de la source, vérifiée sur chaque Thème de référence (`contrast-pairs`) : la règle de dérivation l'assombrit jusqu'à l'AA sur les lavis aussi, depuis sa version 3 (#55). Le Lien d'un Avis garde donc `colored-text` sous tout Thème, sans exception à `colored-text-role`. Le bord `line-strong` de l'Avis neutre est décoratif : l'icône et le titre le distinguent. Le Bouton secondaire de l'action garde les paires de sa Fiche.
+Les ratios de l'action sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `colored-text` sur `surface` et sur `theme-tint` sont des paires déclarées de la source, vérifiées sur chaque Thème de référence (`contrast-pairs`). Le filet `line-strong` de l'Avis neutre est décoratif : l'icône et le titre le distinguent. En contraste forcé (`forced-colors`), l'Avis reçoit un filet sur ses quatre côtés.
 
 ## À faire / À éviter
 
-- **À faire** · Floor · relecture `meaning-by-color-alone` : une icône et un titre écrit dans chaque Avis, pas un cadre coloré seul.
+- **À faire** · Floor · relecture `meaning-by-color-alone` : une icône et un titre écrit dans chaque Avis, pas un filet coloré seul.
 - **À éviter** · Floor · lint `deprecated-element` : un `StatusMessage` recopié, ou un bandeau `.webisport-*`.
 - **À faire** · Reflex · relecture : une seule action, qui passe sous le texte quand la colonne est étroite.
 - **À éviter** · Reflex · relecture : deux actions, ou une croix d'icône seule pour fermer l'Avis.
 - **À faire** · Reflex · relecture : un Avis d'erreur en `role="alert"`, rendu quand l'erreur arrive.
-- **À éviter** · Floor · relecture `icon-on-tinted-disc` : l'icône de l'Avis posée sur une pastille colorée.
+- **À faire** · Reflex · relecture : une Carte blanche au filet du sujet, qui se voit sans écraser la page.
+- **À éviter** · Reflex · relecture : le lavis d'un sujet sous un Avis ; il reste au Statut et à la pastille.
+- **À éviter** · Reflex · relecture `card-kit` : le relief sous un Avis posé dans une Carte ou une Fenêtre.
+- **À éviter** · Reflex · relecture `icon-on-tinted-disc` : l'icône de l'Avis posée sur une pastille colorée.
 - **À éviter** · Floor · lint `accent-as-error` : un Avis d'erreur à l'accent du Thème, ou un Avis d'information au chrome.
 
 ## Jetons consommés
@@ -108,15 +110,16 @@ Le ratio du Lien est calculé ici sous le Thème Webisport ; sous le Thème d'un
 <!-- jetons:debut avis-jetons -->
 | Jeton | Valeur | Emploi |
 |---|---|---|
-| `background` | `#eef1f4` | le lavis de l'Avis neutre |
-| `line-strong` | `#b9c2cc` | le bord de l'Avis neutre |
+| `surface` | `#fcfdfe` | le fond |
+| `shadow-soft` | `0 1px 2px 0 rgba(21, 25, 30, 0.05), 0 3px 10px 0 rgba(21, 25, 30, 0.07)` | le relief, hors d'une Carte ou d'une Fenêtre |
+| `line-strong` | `#b9c2cc` | le filet de l'Avis neutre |
 | `text` | `#15191e` | le titre, le texte, l'icône neutre |
-| `success` | `#136f45` | le bord et l'icône du succès |
-| `success-tint` | `#deebe6` | le lavis du succès |
-| `warning` | `#8a4f00` | le bord et l'icône de l'attention |
-| `warning-tint` | `#ede6dd` | le lavis de l'attention |
-| `error` | `#ad2762` | le bord et l'icône de l'erreur |
-| `error-tint` | `#f2e1ea` | le lavis de l'erreur |
+| `success` | `#0f5f3a` | l'icône du succès |
+| `success-solid` | `#139961` | le filet du succès |
+| `warning` | `#7a4300` | l'icône de l'attention |
+| `warning-solid` | `#d37b00` | le filet de l'attention |
+| `error` | `#96184f` | l'icône de l'erreur |
+| `error-solid` | `#ad2762` | le filet de l'erreur |
 | `colored-text` | `#004aad` | l'action en Lien |
 | `font-text` | `"DM Sans", sans-serif` | le titre, le texte |
 | `font-weight-semibold` | 600 | le titre |
@@ -125,8 +128,9 @@ Le ratio du Lien est calculé ici sous le Thème Webisport ; sous le Thème d'un
 | `font-size-body` | 16 px | le texte, dans l'app |
 | `line-height-body` | 24 px | le texte, dans l'app |
 | `radius-card` | 8 px | l'arrondi du cadre |
-| `space-4` | 4 px | l'écart entre le titre et le texte |
-| `space-12` | 12 px | les retraits, l'écart entre l'icône, le texte et l'action |
+| `space-4` | 4 px | la largeur du filet ; l'écart entre le titre et le texte |
+| `space-12` | 12 px | l'écart entre l'icône, le texte et l'action |
+| `space-16` | 16 px | les retraits |
 | `focus` | `#15191e` | l'anneau de focus de l'action |
 | `focus-backing` | `#ffffff` | le contre-anneau |
 <!-- jetons:fin -->

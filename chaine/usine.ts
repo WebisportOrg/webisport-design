@@ -16,7 +16,7 @@
 //   liste des valeurs à arbitrer de `socle/README.md` ;
 // - `skills/design-system/doc/`, copie de `docs/design-system/` ;
 // - ce que lisent les garde-fous du paquet (`chaine/garde-fous.ts`) : `packages/design/rules/`
-//   `levels.json`, `empty-words.yml` et `context-vocabulary.yml` ;
+//   `levels.json`, `empty-words.yml`, `context-vocabulary.yml` et `gradient-or-glow.yml` ;
 // - `packages/design/identite/` et `icones/`, les tracés de `assets/identite/` et `assets/icones/`
 //   et les déclinaisons du logo (`chaine/identite.ts`).
 // Les polices ne sont pas produites ici : le script `polices` les écrit, avec un manifeste
@@ -54,11 +54,13 @@ import {
   contextVocabularyRule,
   EMPTY_WORDS_RULE,
   emptyWordsRule,
+  GRADIENT_OR_GLOW_RULE,
   LEVELS,
   levelsJson,
 } from './garde-fous.ts'
 import { ICONS, IDENTITY, identity } from './identite.ts'
 import { RESOLVER, readSource } from './lire.ts'
+import { gradientOrGlowRule } from './ombres.ts'
 import { type DeliveredFont, rangeCss, tailwindCss } from './sorties.ts'
 import { AVOID_LIST, type AvoidList } from './vocabulaire.ts'
 
@@ -170,7 +172,10 @@ export async function produce(root: string): Promise<ProductionResult> {
   // de CONTEXT.md. Un dépôt d'essai sans doc n'en produit pas.
   const doc = readDoc(root)
   const levels = levelsJson(doc)
-  if (levels !== undefined) files.set(LEVELS, levels)
+  if (levels !== undefined) {
+    files.set(LEVELS, levels)
+    files.set(GRADIENT_OR_GLOW_RULE, gradientOrGlowRule())
+  }
   const emptyWordList = emptyWordsRule(doc)
   if (emptyWordList !== undefined) files.set(EMPTY_WORDS_RULE, emptyWordList)
   if (existsSync(join(root, AVOID_LIST)))

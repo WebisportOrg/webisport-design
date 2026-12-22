@@ -13,7 +13,7 @@ resume: La place immobile d'un contenu qui charge, à sa forme, masquée au lect
 
 Le Squelette tient la place d'un contenu qui charge, à sa forme et à sa taille, pour que l'écran ne saute pas à son arrivée. Il remplace les shimmers du code partagé et de la boutique (`LineShimmer`, `SquareShimmer`, `RoundShimmer`, `GridShimmer`, `ConversationShimmer`), `loadingHtml` et `.webisport-loading-placeholder` du tableau de bord.
 
-- Il se pose à la place des lignes d'une Table, des éléments d'une liste, d'une Liste de définitions, d'une Boîte de chiffres, d'un Portrait.
+- Il se pose à la place des lignes d'une Table, des éléments d'une liste, d'une Liste de définitions, d'une Carte ou d'une Boîte de chiffres, d'un Portrait.
 - Un chargement court n'en a pas besoin : rien ne s'affiche pendant les 500 premières millisecondes (500 ms, comme la référence Katalyx : un Squelette qui clignote le temps d'une réponse rapide gêne plus qu'il n'aide).
 - Une action en cours sur un bouton prend l'état chargement du [Bouton](bouton.md), jamais un Squelette.
 - Après le chargement viennent le contenu, ou l'[État vide](etat-vide.md) s'il n'y a rien, ou son cas « chargement échoué ».
@@ -72,7 +72,7 @@ Ces deux paires ne tiennent pas 3:1, et n'ont pas à le faire : le Squelette est
 - **À faire** · Reflex · relecture : des Squelettes de la forme et de la taille du contenu attendu, pour que rien ne saute.
 - **À éviter** · Floor · relecture `auto-moving-content` : un Squelette qui scintille ou pulse en boucle, comme le shimmer de l'app.
 - **À faire** · Reflex · relecture : `aria-busy` et un nom sur la zone qui charge.
-- **À éviter** · Floor · relecture `fade-in-on-entry` : le contenu qui arrive en fondu à la place des Squelettes.
+- **À éviter** · Reflex · relecture `fade-in-on-entry` : le contenu qui arrive en fondu à la place des Squelettes.
 - **À éviter** · Floor · lint `hardcoded-color` : le gris d'un Squelette pris à Material (`Colors.grey[300]`).
 
 ## Jetons consommés
@@ -86,8 +86,8 @@ Ces deux paires ne tiennent pas 3:1, et n'ont pas à le faire : le Squelette est
 | `radius-full` | 9999 px | le rond d'un Portrait |
 | `font-size-body` | 16 px | la hauteur d'une ligne de corps |
 | `line-height-body` | 24 px | l'interligne où elle se pose |
-| `font-size-table` | 13 px | la hauteur d'une ligne de Table |
-| `line-height-table` | 18 px | l'interligne d'une ligne de Table |
+| `font-size-table` | 14 px | la hauteur d'une ligne de Table |
+| `line-height-table` | 20 px | l'interligne d'une ligne de Table |
 | `space-8` | 8 px | l'écart entre les formes d'une rangée |
 <!-- jetons:fin -->
 

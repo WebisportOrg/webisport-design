@@ -57,7 +57,7 @@ Une valeur sans ligne n'est pas désactivée : elle reste pressable et mène à 
 - **Retirable** : retirer une Puce donne le focus à la Puce suivante du groupe, ou, s'il n'y en a plus, au contrôle d'où venait la valeur.
 - **Dans l'URL** (web) : la valeur choisie est un paramètre de l'URL, comme les autres filtres de la Barre.
 - **Annonce** : le nombre de résultats est annoncé par la zone `role="status"` de la [Table](table.md) ou de la liste de l'app (`SemanticsService.announce`).
-- **Mouvement** : le passage au choisi est instantané, sans fondu de fond : une transition ne porte que la position et l'opacité (`transition-properties`). Le défilement d'un groupe de l'app ne bouge jamais seul.
+- **Mouvement** : le passage au choisi est instantané, sans fondu de fond. Le défilement d'un groupe de l'app ne bouge jamais seul.
 
 ## Rédaction
 
@@ -71,7 +71,7 @@ Une valeur sans ligne n'est pas désactivée : elle reste pressable et mène à 
 
 **Critères RGAA** (4.1.2) : 3.1, 3.2, 3.3 (couleur et contrastes), 7.1, 7.3 (scripts et clavier), 7.5 (messages de statut), 10.7 (focus visible), 11.2 (étiquettes), 11.5 (regroupement), 11.9 (intitulé des boutons) ; pour les cibles, le critère 2.5.8 de WCAG 2.2.
 
-- **Rôle** : chaque Puce est un bouton bascule, `<button type="button" aria-pressed="true|false">`, comme une Boîte de chiffres qui filtre (Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md)). En choix unique aussi : le lecteur d'écran dit « Payées, bouton bascule, activé ». Dans Flutter, `Semantics(button: true, toggled: …)`, que `FilterChip` et `ChoiceChip` donnent déjà.
+- **Rôle** : chaque Puce est un bouton bascule, `<button type="button" aria-pressed="true|false">`, comme une Carte de chiffres qui filtre (Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md)). En choix unique aussi : le lecteur d'écran dit « Payées, bouton bascule, activé ». Dans Flutter, `Semantics(button: true, toggled: …)`, que `FilterChip` et `ChoiceChip` donnent déjà.
 - **Groupe** : `role="group"`, nommé par le libellé visible (`aria-labelledby`) ; dans Flutter, un `Semantics(container: true, label: …)`.
 - **Choisie sans la couleur** : la coche `check` et `aria-pressed` disent le choix ; le passage du `surface` au `chrome` le double à l'œil (`meaning-by-color-alone`). La coche est décorative (`aria-hidden="true"`).
 - **Retirable** : seul le bouton `close` est interactif, nommé « Retirer le filtre Football » (`icon-button-without-name`) ; le libellé est du texte.
@@ -106,7 +106,7 @@ Le texte d'une Puce désactivée est exempt de contraste (WCAG 1.4.3) ; il tient
 - **À faire** · Floor · test `touch-target-too-small` : une Puce de l'app de 48 × 48 dp au moins, par son dessin ou sa zone de toucher.
 - **À éviter** · Reflex · relecture : colorer une Puce choisie à l'accent du Thème ou à la couleur d'un secteur ; elle prend l'aplat de `chrome`.
 - **À faire** · Reflex · relecture : passer à une Liste de choix ou à un Choix multiple au-delà de six valeurs.
-- **À éviter** · Floor · relecture `card-kit` : des Puces faites d'une icône au-dessus d'un libellé, rangées comme des cartes égales.
+- **À éviter** · Reflex · relecture `card-kit` : des Puces faites d'une icône au-dessus d'un libellé, rangées comme des cartes égales.
 
 ## Jetons consommés
 

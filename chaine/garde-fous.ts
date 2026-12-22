@@ -8,6 +8,7 @@
 // - `context-vocabulary.yml` : la règle ast-grep des termes « _Avoid_ », écrite depuis
 //   `vocabulaire/avoid.json`, lui-même tiré de `webisport-context/CONTEXT.md` par `pnpm vocabulaire`
 //   (récit 60).
+// - `gradient-or-glow.yml` : la règle ast-grep des ombres, écrite par `chaine/ombres.ts`.
 import { codes, type Doc, namedTables, visibleText } from '../coherence/doc.ts'
 import { rulesOf } from '../coherence/regles.ts'
 import type { AvoidList } from './vocabulaire.ts'
@@ -16,6 +17,7 @@ export const RULES = 'packages/design/rules'
 export const LEVELS = `${RULES}/levels.json`
 export const EMPTY_WORDS_RULE = `${RULES}/empty-words.yml`
 export const CONTEXT_VOCABULARY_RULE = `${RULES}/context-vocabulary.yml`
+export const GRADIENT_OR_GLOW_RULE = `${RULES}/gradient-or-glow.yml`
 export const WRITING_SHEET = 'socle/fondations/redaction.md'
 const EMPTY_WORDS_SECTION = 'Mots creux'
 
@@ -56,7 +58,7 @@ const HEADER = (source: string) =>
   `# Généré par \`pnpm design:tokens\` depuis ${source} : ne pas modifier à la main.\n`
 
 /** Une chaîne YAML entre apostrophes. */
-const q = (text: string) => `'${text.replaceAll("'", "''")}'`
+export const q = (text: string) => `'${text.replaceAll("'", "''")}'`
 
 /** Une expression écrite en clair, pour une expression régulière Rust : mot entier, apostrophe
  * droite ou typographique, espaces quelconques. */

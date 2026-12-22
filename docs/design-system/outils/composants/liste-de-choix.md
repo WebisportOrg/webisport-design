@@ -35,7 +35,7 @@ La Liste de choix fait choisir une valeur dans une liste fermée : un sport, un 
 | **à recherche** | un champ qui filtre une liste à la frappe (`Combobox` de Base UI en React) | au-delà : un pays, un Club parmi tous, un Membre ; `CountriesDropdown` y passe |
 | **compacte** | l'une ou l'autre, à `control-height-compact` (32 px) | la Barre de filtres, une ligne de Table |
 
-La **liste ouverte à recherche** se pose sous le contrôle, à sa largeur au moins, sur `surface`, au filet `field-border` et au rayon `radius-card`, sans ombre (`gradient-or-glow`, `hard-shadow-misused`) ; elle défile au-delà de huit options visibles. L'option survolée ou atteinte au clavier prend le fond `background` ; l'option choisie porte l'icône `check` à gauche et la graisse `font-weight-semibold`. Quand rien ne correspond, une ligne en `text-muted` le dit (« Aucun pays ne contient « zé » »).
+La **liste ouverte à recherche** se pose sous le contrôle, à sa largeur au moins, sur `surface`, au relief `shadow-soft`, au filet de 1 px `line` et au rayon `radius-card`, comme le [Menu](menu.md) ; elle défile au-delà de huit options visibles. L'option survolée ou atteinte au clavier prend le fond `background` ; l'option choisie porte l'icône `check` à gauche et la graisse `font-weight-semibold`. Quand rien ne correspond, une ligne en `text-muted` le dit (« Aucun pays ne contient « zé » »).
 
 Des options se rangent en groupes nommés (`<optgroup>`) quand la liste a des familles (les groupes d'une saison, par catégorie). Une option visible qu'on ne peut pas choisir (`disabled`) dit pourquoi dans son libellé (« U13 (complet) »).
 
@@ -57,7 +57,7 @@ Des options se rangent en groupes nommés (`<optgroup>`) quand la liste a des fa
 - **Contrôlée ou non** : `value` et `onChange`, ou `defaultValue`. Avec une invite et sans valeur, l'invite est affichée au départ ; une fois une valeur choisie, on ne revient à l'invite que si la Liste est facultative, par une option « Aucun » ou « Aucune ».
 - **Changement** : choisir une valeur ne lance jamais une action ni ne change d'écran (WCAG 3.2.2) ; dans une Barre de filtres, la liste filtrée se met à jour sur place.
 - **Toucher** : dans l'app, la liste s'ouvre en menu sous le contrôle ; chaque option fait au moins `target-touch` de haut.
-- **Mouvement** : la liste dessinée paraît et disparaît sans glissement ; au plus un fondu de `duration-fast`.
+- **Mouvement** : la liste dessinée paraît et disparaît sans glissement ; au plus un fondu de `duration-fast`, coupé sous le mouvement réduit.
 
 ## Rédaction
 
@@ -92,19 +92,20 @@ Des options se rangent en groupes nommés (`<optgroup>`) quand la liste a des fa
 | `field-border` | repos, filet sur le fond | `background` | 3:1 | 3,23:1 | oui |
 | `text` | option atteinte | `background` | 4,5:1 | 15,57:1 | oui |
 | `text-muted` | aucun résultat | `surface` | 4,5:1 | 6,19:1 | oui |
-| `error` | erreur | `surface` | 4,5:1 | 6,35:1 | oui |
+| `error` | erreur | `surface` | 4,5:1 | 8,11:1 | oui |
 | `text-muted` | désactivée | `background` | 4,5:1 | 5,56:1 | oui |
 | `field-border` | désactivée, bordure tiretée | `background` | 3:1 | 3,23:1 | oui |
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
 <!-- jetons:fin -->
 
-La Liste de choix ne porte aucun rôle du Thème : ses paires sont les mêmes sous tout Club. La liste ouverte du système (variante simple) suit les couleurs du navigateur, en thème clair (`color-scheme: light`). Le passage au lecteur d'écran (VoiceOver ou TalkBack, NVDA) est exigé pour que la Fiche passe Prête.
+Le relief et le filet `line` de la liste ouverte sont décoratifs. La Liste de choix ne porte aucun rôle du Thème : ses paires sont les mêmes sous tout Club. La liste ouverte du système (variante simple) suit les couleurs du navigateur, en thème clair (`color-scheme: light`). Le passage au lecteur d'écran (VoiceOver ou TalkBack, NVDA) est exigé pour que la Fiche passe Prête.
 
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : garder le `<select>` natif pour un choix fermé de quelques options, plutôt qu'une liste recodée.
 - **À éviter** · Reflex · relecture : une Liste de choix pour lancer une action, comme « Changer l'Étape » : c'est un Menu.
 - **À faire** · Reflex · relecture : le `Combobox` de Base UI pour une longue liste dans Webigestion, jamais une autre bibliothèque.
+- **À faire** · Reflex · relecture `soft-relief-misused` : le relief doux sous la liste ouverte, jamais sous le contrôle fermé.
 - **À éviter** · Reflex · relecture : une Liste de choix pour deux options, Oui et Non : c'est un Choix unique.
 - **À éviter** · Floor · relecture `meaning-by-color-alone` : une option qu'on ne peut pas choisir dite par le seul gris, sans sa raison dans le libellé.
 
@@ -117,8 +118,10 @@ La Liste de choix ne porte aucun rôle du Thème : ses paires sont les mêmes so
 | `background` | `#eef1f4` | l'option atteinte ; le fond du désactivé |
 | `text` | `#15191e` | la valeur, les options ; le filet au survol |
 | `text-muted` | `#56616e` | l'invite, le chevron, la ligne « aucun résultat » ; le désactivé |
-| `field-border` | `#7a8796` | le filet du contrôle et de la liste ; la bordure tiretée du désactivé |
-| `error` | `#ad2762` | le filet et le message d'erreur |
+| `shadow-soft` | `0 1px 2px 0 rgba(21, 25, 30, 0.05), 0 3px 10px 0 rgba(21, 25, 30, 0.07)` | le relief de la liste ouverte |
+| `line` | `#dde2e7` | le filet de la liste ouverte |
+| `field-border` | `#7a8796` | le filet du contrôle ; la bordure tiretée du désactivé |
+| `error` | `#96184f` | le filet et le message d'erreur |
 | `focus` | `#15191e` | l'anneau de focus |
 | `focus-backing` | `#ffffff` | le contre-anneau de focus |
 | `focus-width` | 2 px | l'épaisseur de l'anneau |

@@ -111,7 +111,7 @@ La forme large ou étroite suit la largeur du conteneur (requête de conteneur),
 | `colored-text` | lien, aperçu | `background` | 4,5:1 | 7,17:1 | oui |
 | `text-muted` | aperçu vide | `background` | 4,5:1 | 5,56:1 | oui |
 | `field-border` | repos, contour de la zone | `surface` | 3:1 | 3,59:1 | oui |
-| `error` | erreur | `surface` | 4,5:1 | 6,35:1 | oui |
+| `error` | erreur | `surface` | 4,5:1 | 8,11:1 | oui |
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
 <!-- jetons:fin -->
 
@@ -139,11 +139,11 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | `text` | `#15191e` | la saisie, le rendu |
 | `text-muted` | `#56616e` | l'aperçu vide |
 | `colored-text` | `#004aad` | les commandes, les liens du rendu |
-| `error` | `#ad2762` | le contour et le message d'erreur |
+| `error` | `#96184f` | le contour et le message d'erreur |
 | `font-display` | `"Fjalla One", sans-serif` | le Titre du rendu |
 | `font-text` | `"DM Sans", sans-serif` | la saisie, le Sous-titre, les paragraphes et listes du rendu |
-| `font-size-title-3` | 17 px | le Titre du rendu |
-| `line-height-title-3` | 22 px | le Titre du rendu |
+| `font-size-title-3` | 19 px | le Titre du rendu |
+| `line-height-title-3` | 24 px | le Titre du rendu |
 | `font-size-body` | 16 px | les paragraphes et le Sous-titre du rendu ; la saisie sur téléphone |
 | `line-height-body` | 24 px | les paragraphes et le Sous-titre du rendu |
 | `font-size-body-dense` | 14 px | la saisie sur le web |

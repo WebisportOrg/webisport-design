@@ -4,7 +4,7 @@ statut: Spécifiée
 identifiant: [FilterBar]
 plateformes: [php, react]
 theme: []
-resume: La rangée de contrôles posée au-dessus d'une Table, qui la restreint par une recherche, des Listes de choix, des Choix multiples et des Puces de filtre.
+resume: La rangée de contrôles posée dans sa propre Carte, compacte, au-dessus d'une Table, qui la restreint par une recherche, des Listes de choix, des Choix multiples et des Puces de filtre.
 ---
 
 # Barre de filtres
@@ -14,20 +14,20 @@ resume: La rangée de contrôles posée au-dessus d'une Table, qui la restreint 
 La Barre de filtres restreint les lignes d'une [Table](table.md) : chercher un Club par son nom, ne garder que ceux d'un Référent ou d'un sport. Elle se pose entre la [Bande de chiffres](bande-de-chiffres.md) et la Table, dans le Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md). Elle remplace `Webisport_Filter_Bar`, `table-toolbar.js` et `filter-multiselect.js` du tableau de bord.
 
 - Elle n'embarque que quatre Composants de filtre : le [Champ](champ.md) de type recherche, des [Listes de choix](liste-de-choix.md), des [Choix multiples](choix-multiple.md) et un groupe de [Puces de filtre](puces-de-filtre.md). Une plage de dates prend deux Champs date (« Du », « Au »).
-- Une Boîte de chiffres qui filtre (une étape du suivi des Clubs) reste dans la Bande de chiffres, au-dessus : la Barre ne la recopie pas.
+- Une [Carte de chiffres](carte-de-chiffres.md) qui filtre (une Étape du suivi des Clubs) reste dans la Bande de chiffres, au-dessus : la Barre ne la recopie pas.
 - Une recherche seule au-dessus d'une liste courte, sans autre filtre, est un Champ de type recherche, pas une Barre de filtres.
 - Ce qui n'est pas un filtre sort de la Barre : l'export et la création sont des [Boutons](bouton.md) de l'[En-tête de page](en-tete-de-page.md) ; le nombre de lignes par page va à la [Pagination](pagination.md), qui le garde parce qu'il change ce qu'elle compte ; la bascule entre table et cartes de `view_toggle()` disparaît, puisque la Table passe elle-même en liste.
 - Les vues enregistrées et le choix des colonnes de `table-toolbar.js` restent dans le tableau de bord, hors du design system, jusqu'à ce qu'un second Support en ait besoin : Webigestion n'en a pas l'usage en v1 (arbitrage de Victor, #24).
 
 ## Anatomie
 
-1. **Conteneur** : sans fond ni cadre, posé sur le `background` du contenu, au-dessus de la Table, séparé d'elle par `space-12`. Le prototype de Webigestion le pose ainsi, et le tableau de bord quitte sa carte « Filtrer la liste ».
+1. **Conteneur** : sa propre [Carte](carte.md), fond `surface`, rayon `radius-card`, relief `shadow-soft`, sans filet, au-dessus de celle de la Table et séparée d'elle par `space-24`. Elle est **compacte** : retrait de `space-16` à toutes les largeurs, sans titre ni pied. Les filtres se voient ainsi d'un coup d'œil, à part de la liste (ADR 0016, #63).
 2. **Recherche** : un Champ de type recherche, en premier, le plus large (au moins le double d'une Liste de choix).
 3. **Filtres** : des Listes de choix pour un filtre à une valeur, des Choix multiples compacts pour un filtre à plusieurs valeurs, chacun avec son libellé visible au-dessus (« Référent », « Catégorie ») et sa valeur par défaut « Tous » ou « Toutes ».
 4. **Puces** : au plus un groupe de Puces de filtre bascule, avec son libellé visible, pour le filtre de peu de valeurs qu'on bascule le plus souvent. Les autres filtres à plusieurs valeurs prennent un Choix multiple, même s'ils ont peu de valeurs : deux groupes de Puces côte à côte ne se distinguent plus l'un de l'autre, et chaque Puce est un arrêt de tabulation. La rangée des Filtres actifs, faite de Puces retirables, n'est pas un groupe de Puces bascule et ne compte pas.
 5. **Effacer les filtres** : un Bouton discret, présent seulement quand un filtre diffère de sa valeur par défaut. Il vient toujours en dernier, à l'œil comme au clavier : sous les contrôles, et sous les Filtres actifs quand ils sont là.
 6. **Filtres actifs** : sous les contrôles, à `space-8`, une rangée de Puces de filtre retirables, précédée du libellé « Filtres actifs » en `text-muted`, qui dit chaque valeur choisie dans un Choix multiple, dont le résumé ne les montre pas toutes : les Choix multiples dans leur ordre dans la Barre, puis leurs valeurs dans l'ordre des options. Elle ne sert qu'aux Choix multiples, comme les puces de `table-toolbar.js` : la recherche, une Liste de choix et les Puces montrent déjà leur valeur (arbitrage de Victor, #24). Sans valeur choisie, la rangée disparaît.
-7. **Choix de la vue** (facultatif) : quand la liste a plusieurs présentations (Table, Calendrier), un [Choix de la vue](choix-de-la-vue.md) compact, poussé à droite de la Barre ; il remplace `.webisport-view-toggle`. Il ne filtre rien, et « Effacer les filtres » ne le remet pas à sa valeur par défaut.
+7. **Choix de la vue** (facultatif) : quand la liste a plusieurs présentations (Table, Calendrier), un [Choix de la vue](choix-de-la-vue.md) compact, poussé à droite de la Carte ; il remplace `.webisport-view-toggle`. Il ne filtre rien, et « Effacer les filtres » ne le remet pas à sa valeur par défaut.
 
 Les contrôles sont alignés sur leur bas, séparés de `space-12` à l'horizontale et de `space-8` à la verticale quand ils passent à la ligne. Leur hauteur est la hauteur compacte du Bouton, `control-height-compact` (32 px, voir [Bouton](bouton.md)).
 
@@ -90,9 +90,9 @@ La Barre n'a pas d'état propre : chacun de ses contrôles a les siens, décrits
 <!-- jetons:debut barre-de-filtres-contrastes -->
 | Jeton | État | Sur | Seuil | Ratio | Tient |
 |---|---|---|---|---|---|
-| `text` | libellé d'un contrôle | `background` | 4,5:1 | 15,57:1 | oui |
-| `text-muted` | libellé du groupe des Filtres actifs | `background` | 4,5:1 | 5,56:1 | oui |
-| `focus` | focus d'un contrôle | `background` | 3:1 | 15,57:1 | oui |
+| `text` | libellé d'un contrôle | `surface` | 4,5:1 | 17,33:1 | oui |
+| `text-muted` | libellé du groupe des Filtres actifs | `surface` | 4,5:1 | 6,19:1 | oui |
+| `focus` | focus d'un contrôle | `surface` | 3:1 | 17,33:1 | oui |
 <!-- jetons:fin -->
 
 Les contrôles embarqués tiennent leurs paires dans leur Fiche (Champ, Liste de choix, Choix multiple, Puces de filtre, Bouton). Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
@@ -106,21 +106,27 @@ Les contrôles embarqués tiennent leurs paires dans leur Fiche (Champ, Liste de
 - **À faire** · Reflex · relecture : un Choix multiple compact pour chaque filtre à plusieurs valeurs au-delà du seul groupe de Puces de la Barre.
 - **À éviter** · Reflex · relecture : deux groupes de Puces de filtre bascule dans une même Barre, ou un filtre à plusieurs valeurs ramené à une seule pour leur faire place.
 - **À faire** · Floor · test `axe-core` : une Barre de filtres dont chaque contrôle a un nom, et que la page passe sans violation.
-- **À éviter** · Floor · relecture `card-kit` : envelopper la Barre dans une Carte « Filtrer la liste » posée au-dessus d'une Table, elle-même dans une Carte.
+- **À faire** · Reflex · relecture : la Barre dans sa propre Carte, au-dessus de celle de la Table.
+- **À éviter** · Reflex · relecture `card-kit` : la Carte de la Barre posée dans celle de la Table.
+- **À éviter** · Reflex · relecture : un titre « Filtrer la liste » en tête de la Carte, qui la grandit sans rien apprendre.
 
 ## Jetons consommés
 
 <!-- jetons:debut barre-de-filtres-jetons -->
 | Jeton | Valeur | Emploi |
 |---|---|---|
-| `background` | `#eef1f4` | le fond sur lequel la Barre se pose |
-| `text` | `#15191e` | les libellés des contrôles, posés sur `background` |
+| `surface` | `#fcfdfe` | le fond de la Carte |
+| `shadow-soft` | `0 1px 2px 0 rgba(21, 25, 30, 0.05), 0 3px 10px 0 rgba(21, 25, 30, 0.07)` | le relief de la Carte |
+| `radius-card` | 8 px | le rayon de la Carte |
+| `text` | `#15191e` | les libellés des contrôles |
 | `text-muted` | `#56616e` | le libellé « Filtres actifs » |
 | `font-text` | `"DM Sans", sans-serif` | le libellé « Filtres actifs » |
 | `font-size-caption` | 12 px | le libellé « Filtres actifs » |
 | `line-height-caption` | 16 px | le libellé « Filtres actifs » |
 | `space-8` | 8 px | l'écart vertical entre deux rangées de contrôles, l'écart des Filtres actifs aux contrôles |
-| `space-12` | 12 px | l'écart horizontal entre deux contrôles, l'écart avec la Table |
+| `space-12` | 12 px | l'écart horizontal entre deux contrôles |
+| `space-16` | 16 px | le retrait de la Carte |
+| `space-24` | 24 px | l'écart avec la Carte de la Table |
 | `control-height-compact` | 32 px | la hauteur de chaque contrôle |
 | `target-pointer` | 24 px | la cible minimale de chaque contrôle |
 | `focus` | `#15191e` | l'anneau de focus |

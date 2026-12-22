@@ -25,9 +25,9 @@ Le Choix multiple fait choisir plusieurs valeurs d'une même liste fermée, trop
 2. **Résumé** : un bouton qui a l'allure de la Liste de choix (fond `surface`, filet de 1 px `field-border`, rayon `radius-control`, marge intérieure de `space-12` à gauche, `space-8` à droite), à la hauteur du Bouton : `control-height` (40 px) sur le web, `control-height-compact` (32 px) en compact, `target-touch` (48 px) dans l'app.
 3. **Valeur** : le texte du résumé, qui dit les valeurs choisies (voir Rédaction), en `text`, sur une ligne, coupé par des points de suspension s'il déborde ; ou, sans valeur, le libellé par défaut d'un filtre (« Toutes ») ou l'invite d'un formulaire (« Choisir des catégories ») en `text-muted`.
 4. **Chevron** : l'icône `keyboard_arrow_down` de 20 px, `text-muted`, à droite, décorative ; retournée quand le Choix est ouvert.
-5. **Panneau des choix** : sous le résumé, à `space-4`, au moins à sa largeur et au plus 20 rem ; fond `surface`, filet de 1 px `field-border`, rayon `radius-card`, sans ombre (`gradient-or-glow`, `hard-shadow-misused`) ; marge intérieure de `space-8` en haut et en bas, `space-12` sur les côtés. Il défile au-delà de huit cases visibles. C'est un groupe nommé par le libellé.
+5. **Panneau des choix** : sous le résumé, à `space-4`, au moins à sa largeur et au plus 20 rem ; fond `surface`, relief `shadow-soft`, filet de 1 px `line`, rayon `radius-card`, comme le [Menu](menu.md) ; marge intérieure de `space-8` en haut et en bas, `space-12` sur les côtés. Il défile au-delà de huit cases visibles. C'est un groupe nommé par le libellé.
 6. **Recherche** (au-delà de 15 options, le seuil de la Liste de choix à recherche) : un [Champ](champ.md) de type recherche, compact, en tête du panneau, qui filtre les cases à la frappe.
-7. **Cases** : une [Case à cocher](case-a-cocher.md) par option, dans l'ordre des options, séparées de `space-8`. Des options en familles se rangent sous des sous-titres en `text-muted` (les catégories par sport).
+7. **Cases** : une [Case à cocher](case-a-cocher.md) par option, sans cadre, dans l'ordre des options, séparées de `space-4` ; cochée, sa ligne prend la Teinte du Thème. Des options en familles se rangent sous des sous-titres en `text-muted` (les catégories par sport).
 8. **Tout choisir** (formulaire seulement) : une première case « Toutes les catégories », indéterminée quand une partie des options l'est. Un filtre n'en a pas : sans valeur, il les prend déjà toutes.
 9. **Aide** et **erreur** (formulaire seulement) : sous le résumé, comme celles du Champ.
 
@@ -101,18 +101,18 @@ Une option qu'on ne peut pas choisir reste visible, désactivée comme la Case �
 | `text` | repos, valeur | `surface` | 4,5:1 | 17,33:1 | oui |
 | `text-muted` | libellé par défaut, invite, chevron | `surface` | 4,5:1 | 6,19:1 | oui |
 | `field-border` | repos, filet du résumé | `surface` | 3:1 | 3,59:1 | oui |
-| `field-border` | repos, filet du résumé et du panneau sur le fond | `background` | 3:1 | 3,23:1 | oui |
+| `field-border` | repos, filet du résumé sur le fond | `background` | 3:1 | 3,23:1 | oui |
 | `text` | survol, filet | `surface` | 3:1 | 17,33:1 | oui |
 | `text` | option, libellé d'une case | `surface` | 4,5:1 | 17,33:1 | oui |
-| `colored-text` | option cochée, case | `surface` | 3:1 | 7,98:1 | oui |
+| `colored-text` | option cochée, case et libellé | `theme-tint` | 4,5:1 | 6,61:1 | oui |
 | `text-muted` | aucun résultat, sous-titre d'une famille | `surface` | 4,5:1 | 6,19:1 | oui |
-| `error` | erreur | `surface` | 4,5:1 | 6,35:1 | oui |
+| `error` | erreur | `surface` | 4,5:1 | 8,11:1 | oui |
 | `text-muted` | désactivé | `background` | 4,5:1 | 5,56:1 | oui |
 | `field-border` | désactivé, filet tireté | `background` | 3:1 | 3,23:1 | oui |
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
 <!-- jetons:fin -->
 
-Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, la case cochée en `colored-text` est une paire déclarée de la source, à 4,5:1, vérifiée sur chaque Thème de référence (`contrast-pairs`), comme dans la Fiche de la Case à cocher. Le texte d'un Choix désactivé est exempt de contraste (WCAG 1.4.3) ; il tient pourtant 4,5:1, et le tireté le distingue sans la couleur. Le passage au lecteur d'écran (NVDA sur le web, VoiceOver ou TalkBack dans l'app) est exigé pour que la Fiche passe Prête.
+Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, la case cochée en `colored-text` sur `theme-tint` est une paire déclarée de la source, à 4,5:1, vérifiée sur chaque Thème de référence (`contrast-pairs`), comme dans la Fiche de la Case à cocher. Le texte d'un Choix désactivé est exempt de contraste (WCAG 1.4.3) ; il tient pourtant 4,5:1, et le tireté le distingue sans la couleur. Le passage au lecteur d'écran (NVDA sur le web, VoiceOver ou TalkBack dans l'app) est exigé pour que la Fiche passe Prête.
 
 ## À faire / À éviter
 
@@ -121,6 +121,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, l
 - **À faire** · Reflex · relecture : un groupe de Cases à cocher à légende, toutes visibles, quand le formulaire n'a que quelques options.
 - **À éviter** · Reflex · relecture : un résumé qui ne dit que le nombre (« 3 sélectionnés ») ; il nomme les deux premières valeurs.
 - **À faire** · Floor · test `axe-core` : un Choix multiple dont le résumé, le groupe et chaque case ont un nom, et que la page passe sans violation.
+- **À faire** · Reflex · relecture `soft-relief-misused` : le relief doux sous le panneau ouvert, jamais sous le résumé.
 - **À éviter** · Floor · relecture `colored-text-role` : des cases cochées à l'accent du Club.
 - **À faire** · Floor · test `touch-target-too-small` : des lignes de 48 dp, case et libellé, dans la page des choix de l'app.
 - **À éviter** · Floor · relecture `focus-ring` : un panneau qui piège le focus, ou un résumé dont l'anneau prend la couleur du Thème.
@@ -134,9 +135,12 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, l
 | `background` | `#eef1f4` | le fond du désactivé |
 | `text` | `#15191e` | le libellé, la valeur, les options ; le filet au survol |
 | `text-muted` | `#56616e` | le libellé par défaut, l'invite, le chevron, la ligne « aucun résultat », les sous-titres ; le désactivé |
-| `field-border` | `#7a8796` | le filet du résumé et du panneau ; le tireté du désactivé |
+| `shadow-soft` | `0 1px 2px 0 rgba(21, 25, 30, 0.05), 0 3px 10px 0 rgba(21, 25, 30, 0.07)` | le relief du panneau |
+| `line` | `#dde2e7` | le filet du panneau |
+| `theme-tint` | `#e1e7ff` | la ligne d'une case cochée, par la Case à cocher |
+| `field-border` | `#7a8796` | le filet du résumé ; le tireté du désactivé |
 | `colored-text` | `#004aad` | la case cochée, par la Case à cocher |
-| `error` | `#ad2762` | le filet et le message d'erreur |
+| `error` | `#96184f` | le filet et le message d'erreur |
 | `focus` | `#15191e` | l'anneau de focus |
 | `focus-backing` | `#ffffff` | le contre-anneau de focus |
 | `focus-width` | 2 px | l'épaisseur de l'anneau |
@@ -149,8 +153,8 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, l
 | `line-height-body` | 24 px | la valeur et les options dans l'app |
 | `radius-control` | 4 px | l'arrondi du résumé |
 | `radius-card` | 8 px | l'arrondi du panneau |
-| `space-4` | 4 px | l'écart entre le libellé et le résumé, entre le résumé et le panneau |
-| `space-8` | 8 px | la marge droite du résumé, la marge verticale du panneau, l'écart entre deux cases |
+| `space-4` | 4 px | l'écart entre le libellé et le résumé, entre le résumé et le panneau, entre deux cases |
+| `space-8` | 8 px | la marge droite du résumé, la marge verticale du panneau |
 | `space-12` | 12 px | la marge gauche du résumé, la marge latérale du panneau |
 | `control-height` | 40 px | la hauteur du résumé sur le web |
 | `control-height-compact` | 32 px | la hauteur du résumé en compact |

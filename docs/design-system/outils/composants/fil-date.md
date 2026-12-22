@@ -105,9 +105,9 @@ Le trait vertical `line` de la gouttière est décoratif et n'est pas tenu à 3:
 - **À faire** · Reflex · relecture : regrouper les éléments par jour, sous un titre de jour, le plus récent en haut.
 - **À faire** · Reflex · relecture : écrire le genre de chaque élément en toutes lettres, l'icône en double.
 - **À faire** · Reflex · relecture : replier un document long du Fil dans une Section repliable, avec son résumé d'une ligne.
-- **À éviter** · Floor · relecture `icon-on-tinted-disc` : l'icône du genre sur une pastille de couleur d'état, comme `museum-timeline-icon`.
+- **À éviter** · Reflex · relecture `icon-on-tinted-disc` : l'icône du genre sur une pastille de couleur d'état, comme `museum-timeline-icon`.
 - **À éviter** · Floor · relecture `spaced-capitals` : le titre d'un jour en petites capitales espacées, comme `museum-timeline-day`.
-- **À éviter** · Floor · relecture `card-kit` : un cadre autour de chaque élément d'un Fil posé dans une Carte.
+- **À éviter** · Reflex · relecture `card-kit` : un cadre autour de chaque élément d'un Fil posé dans une Carte.
 - **À éviter** · Reflex · relecture : un défilement infini qui rend le bas de la page inatteignable.
 
 ## Jetons consommés

@@ -10,15 +10,26 @@
 // Thèmes de référence, sans attendre que `socle.g.ts` soit réécrit.
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import type { Hex } from '../packages/design/src/theme/contrast.ts'
 import {
   declaredPairs,
   deriveThemeWith,
   KNOWN_RULE_VERSIONS,
+  type NewRole,
   type ResolvedTheme,
   RULE_VERSION,
+  roleFallbacks,
   type Socle,
 } from '../packages/design/src/theme/derive-theme.ts'
-import { type Arbitration, type Pair, RANGES, RESOLVER, type Source, type Token } from './lire.ts'
+import {
+  type Arbitration,
+  type Pair,
+  RANGES,
+  type Range,
+  RESOLVER,
+  type Source,
+  type Token,
+} from './lire.ts'
 
 export const REFERENCES = 'themes-de-reference.json'
 export const clubFile = (id: string) => `club-${id}.tokens.json`
@@ -72,25 +83,35 @@ export function checkContexts(resolver: string, references: Map<string, Referenc
 // --- Les rôles d'un Thème résolu en jetons ---------------------------------------------------------
 
 /**
- * Les fonds où le texte coloré tient l'AA : ses paires déclarées, dans chaque Gamme. Les trois
- * lavis portent le Lien d'un Avis (#55, règle de dérivation v3).
+ * Les rôles du Thème que la Publication n'a pas : elle reste en « Programme » (ADR 0016), sans
+ * Boutons teintés ni graphiques. Le trait oblique, Signature constante, sort dans les deux Gammes.
  */
-const COLORED_TEXT_BACKGROUNDS = [
-  'background',
-  'surface',
-  'success-tint',
-  'warning-tint',
-  'error-tint',
+const TOOLS_ONLY: Range[] = ['outils']
+
+/**
+ * Les fonds fixes où le texte coloré tient l'AA, dans chaque Gamme qui les a : les deux fonds clairs
+ * et les cinq lavis (ADR 0015).
+ */
+const COLORED_TEXT_BACKGROUNDS: { on: string; ranges?: Range[] }[] = [
+  { on: 'background' },
+  { on: 'surface' },
+  { on: 'success-tint' },
+  { on: 'warning-tint' },
+  { on: 'error-tint' },
+  { on: 'upcoming-tint', ranges: TOOLS_ONLY },
+  { on: 'online-tint', ranges: TOOLS_ONLY },
 ]
 
 interface RoleName {
   nom: string
   /** Le rôle du Thème résolu dont il prend la valeur. */
-  champ: keyof Pick<ResolvedTheme, 'chrome' | 'onChrome' | 'accent' | 'onAccent' | 'coloredText'>
+  champ: 'chrome' | 'onChrome' | 'accent' | 'onAccent' | 'coloredText' | NewRole
   description: string
   usage: string
   avoid: string
   contrast: Pair[]
+  /** Les seules Gammes où il sort. Absent : toutes. */
+  ranges?: Range[]
 }
 
 const ROLES: RoleName[] = [
@@ -101,7 +122,8 @@ const ROLES: RoleName[] = [
     usage:
       'Barre latérale, en-tête, navigation basse, bouton principal, Boîte de chiffres mise en avant.',
     avoid: 'Un texte sur fond clair : employer colored-text.',
-    contrast: [],
+    // La 1ʳᵉ série d'un graphique, en barre, en anneau ou en courbe.
+    contrast: [{ on: 'surface', min: 3, ranges: TOOLS_ONLY }],
   },
   {
     nom: 'on-chrome',
@@ -109,14 +131,20 @@ const ROLES: RoleName[] = [
     description: 'L’encre posée sur le chrome, calculée par la règle de dérivation.',
     usage: 'Texte et icônes sur le chrome.',
     avoid: 'Un texte sur fond clair.',
-    contrast: [{ on: 'chrome', min: 4.5 }],
+    // Sur le chrome nu, puis sous le voile du survol de la Barre latérale.
+    contrast: [
+      { on: 'chrome', min: 4.5 },
+      { on: ['chrome', 'chrome-veil'], min: 4.5, ranges: TOOLS_ONLY },
+    ],
   },
   {
     nom: 'accent',
     champ: 'accent',
     description: 'L’accent : l’autre couleur du Thème, en aplat exact, rare.',
-    usage: 'Onglet actif, trait oblique, bandes, aplat d’action rare.',
-    avoid: 'Une erreur (ADR 0002) ; un texte sur fond clair ; un bouton (ADR 0012).',
+    usage:
+      'Filet de l’entrée active du menu, bandes, onglet actif de la navigation basse des apps (ADR 0015).',
+    avoid:
+      'Une erreur (ADR 0002) ; un texte sur fond clair ; un bouton ; le trait oblique : employer theme-mark.',
     contrast: [],
   },
   {
@@ -133,11 +161,61 @@ const ROLES: RoleName[] = [
     description: 'Le texte coloré, dérivé du chrome et assombri jusqu’à l’AA (ADR 0004, 0005).',
     usage: 'Liens, onglet actif, filets et tout texte coloré sur fond clair.',
     avoid: 'Un dérivé de l’accent, qui tomberait sur l’olive ou le gris.',
-    contrast: COLORED_TEXT_BACKGROUNDS.map((on) => ({ on, min: 4.5 })),
+    contrast: [
+      ...COLORED_TEXT_BACKGROUNDS,
+      { on: 'theme-tint', ranges: TOOLS_ONLY },
+      { on: 'theme-tint-strong', ranges: TOOLS_ONLY },
+    ].map(({ on, ...ranges }) => ({ on, min: 4.5, ...ranges })),
+  },
+  {
+    nom: 'theme-tint',
+    champ: 'themeTint',
+    description: 'La Teinte du Thème : la couleur du Club, en version pâle (ADR 0015).',
+    usage:
+      'Bouton secondaire, élément actif ou coché, pastille du sujet « Club », Portrait, fond des barres et des anneaux.',
+    avoid: 'Un état, un classement ou un autre sujet ; un fond de page ou de Carte.',
+    contrast: [],
+    ranges: TOOLS_ONLY,
+  },
+  {
+    nom: 'theme-tint-strong',
+    champ: 'themeTintStrong',
+    description: 'La Teinte du Thème appuyée.',
+    usage:
+      'Survol et appui de ce qui est à la Teinte du Thème ; disque de l’étape courante (Étapes).',
+    avoid: 'Un autre fond au repos : employer theme-tint.',
+    contrast: [],
+    ranges: TOOLS_ONLY,
+  },
+  {
+    nom: 'theme-mark',
+    champ: 'themeMark',
+    description: 'Le trait oblique, sur fond clair : l’accent, ou le chrome s’il est quasi blanc.',
+    usage: 'Le trait oblique devant un titre (Signature constante).',
+    avoid: 'Un texte ; sur le chrome : employer accent.',
+    contrast: [],
+  },
+  {
+    nom: 'theme-series-2',
+    champ: 'themeSeries2',
+    description: 'La 2ᵉ série d’un graphique ; la 1ʳᵉ est le chrome.',
+    usage: 'Barre, anneau ou courbe, sur surface, nom et valeur écrits à côté.',
+    avoid: 'Un texte ; un sujet qui a sa couleur.',
+    contrast: [{ on: 'surface', min: 3 }],
+    ranges: TOOLS_ONLY,
+  },
+  {
+    nom: 'theme-series-3',
+    champ: 'themeSeries3',
+    description: 'La 3ᵉ série d’un graphique, hors courbe : elle ne tient pas 3:1 sur une Carte.',
+    usage: 'Barre ou anneau seulement, nom et valeur écrits à côté.',
+    avoid: 'Une courbe ; un texte ; une 4ᵉ série, qui passe à « Autres » en gris.',
+    contrast: [],
+    ranges: TOOLS_ONLY,
   },
 ]
 
-const hexOf = (j: Token | undefined) => (j?.type === 'color' ? j.valeur.hex : undefined)
+const hexOf = (j: Token | undefined) => (j?.type === 'color' ? (j.valeur.hex as Hex) : undefined)
 
 /** Les valeurs du Socle que la règle lit, prises dans la source (le modifier `club` retiré). */
 export function ruleFoundation(source: Source): { socle?: Socle; fautes: string[] } {
@@ -145,15 +223,23 @@ export function ruleFoundation(source: Source): { socle?: Socle; fautes: string[
   const readValue = (range: (typeof RANGES)[number], name: string) => {
     const hex = hexOf(source.appliquer({ gamme: range, club: '' }).get(name))
     if (!hex) faults.push(`${name} : couleur du Socle absente, la règle de dérivation la lit`)
-    return hex ?? ''
+    return hex ?? '#'
   }
   const foundation: Socle = {
     inkLight: readValue('outils', 'color.ink.light'),
     inkDark: readValue('outils', 'color.ink.dark'),
     fallbackChrome: readValue('outils', 'color.fallback-chrome'),
-    error: readValue('outils', 'color.error'),
+    error: readValue('outils', 'color.error-solid'),
+    background: readValue('outils', 'background'),
+    surface: readValue('outils', 'surface'),
     coloredTextBackgrounds: [
-      ...new Set(RANGES.flatMap((g) => COLORED_TEXT_BACKGROUNDS.map((r) => readValue(g, r)))),
+      ...new Set(
+        RANGES.flatMap((g) =>
+          COLORED_TEXT_BACKGROUNDS.filter(({ ranges }) => ranges?.includes(g) ?? true).map((b) =>
+            readValue(g, b.on),
+          ),
+        ),
+      ),
     ],
   }
   return faults.length > 0 ? { fautes: faults } : { socle: foundation, fautes: faults }
@@ -215,7 +301,12 @@ export function clubTokens(ref: ReferenceTheme, theme: ResolvedTheme): string {
       $value: dtcgColor(theme[role.champ]),
       $description: role.description,
       $extensions: {
-        'fr.webisport.design': { usage: role.usage, avoid: role.avoid, contrast: role.contrast },
+        'fr.webisport.design': {
+          usage: role.usage,
+          avoid: role.avoid,
+          contrast: role.contrast,
+          ...(role.ranges ? { ranges: role.ranges } : {}),
+        },
       },
     }
   return json(tokens)
@@ -223,7 +314,8 @@ export function clubTokens(ref: ReferenceTheme, theme: ResolvedTheme): string {
 
 /** `socle.g.ts` : les valeurs du Socle que la règle lit hors de la chaîne. */
 export function foundationTs(foundation: Socle): string {
-  const backgrounds = foundation.coloredTextBackgrounds.map((f) => `'${f}'`).join(', ')
+  // Une valeur par ligne, comme Biome plie un tableau trop long pour tenir sur une.
+  const backgrounds = foundation.coloredTextBackgrounds.map((f) => `    '${f}',\n`).join('')
   return `// ${HEADER}
 import type { Socle } from './derive-theme.ts'
 
@@ -233,7 +325,10 @@ export const SOCLE: Socle = {
   inkDark: '${foundation.inkDark}',
   fallbackChrome: '${foundation.fallbackChrome}',
   error: '${foundation.error}',
-  coloredTextBackgrounds: [${backgrounds}],
+  background: '${foundation.background}',
+  surface: '${foundation.surface}',
+  coloredTextBackgrounds: [
+${backgrounds}  ],
 }
 `
 }
@@ -247,10 +342,12 @@ export function vectors(
   return json({
     $comment: HEADER,
     $description:
-      'Les vecteurs de la règle de dérivation (spec #15) : pour chaque Thème de référence, les deux couleurs saisies et le Thème résolu attendu. Le contrôle serveur du plugin vérifie qu’un Thème résolu porte une version connue (knownVersions), des hex #rrggbb, et que chaque paire de pairs atteint son min par la formule WCAG 2 ; un fond en #rrggbb est un fond du Socle, sinon c’est un rôle du Thème résolu.',
+      'Les vecteurs de la règle de dérivation (spec #15) : pour chaque Thème de référence, les deux couleurs saisies et le Thème résolu attendu. Le contrôle serveur du plugin vérifie qu’un Thème résolu porte une version connue (knownVersions), des hex #rrggbb, et que chaque paire de pairs atteint son min par la formule WCAG 2 ; un fond en #rrggbb est un fond du Socle, sinon c’est un rôle du Thème résolu. Un Thème enregistré avant la version 4 s’affiche avec fallbacks : le repli de chaque rôle qui lui manque, un neutre #rrggbb ou un rôle du même Thème. fallbackChrome est le neutre foncé que prend le chrome de repli.',
     ruleVersion: RULE_VERSION,
     knownVersions: KNOWN_RULE_VERSIONS,
     pairs: declaredPairs(foundation),
+    fallbacks: roleFallbacks(foundation),
+    fallbackChrome: foundation.fallbackChrome,
     themes: [...themes].map(([id, theme]) => ({
       id,
       name: references.get(id)?.name,

@@ -15,13 +15,13 @@ La Fenêtre isole une tâche courte sans quitter l'écran : ajouter un Club, dir
 
 - Une question avant une action qu'on ne défait pas prend la [Confirmation](confirmation.md), qui repose sur la Fenêtre.
 - Une fiche qu'on consulte ou traite à côté d'une liste (une Tâche, une Publication) prend le [Panneau](panneau.md) non modal, ou la fiche en page du Modèle « Liste et sa fiche ». Jamais une Fenêtre large : son corps reste uniforme, sans Cartes, et une fiche a besoin de Blocs (ADR 0014).
-- Une tâche longue (plusieurs étapes, plusieurs sections) mérite un écran, ou le [Panneau](panneau.md) modal quand on veut la faire sans quitter la liste : un formulaire qui dépasse deux hauteurs d'écran sort de la Fenêtre. Une Fenêtre ne porte jamais d'étapes : une création en plusieurs étapes est l'[Assistant en étapes](../modeles/assistant-en-etapes.md), en page (arbitrage de Victor, #47).
+- **Un formulaire de plusieurs sections va en page** (`long-form-on-page`), dans le Modèle [Formulaire en sections](../modeles/formulaire-en-sections.md), jamais dans une Fenêtre. Une seule section trop longue pour elle, au-delà de deux hauteurs d'écran, prend le [Panneau](panneau.md) modal quand on veut la remplir sans quitter la liste. Une Fenêtre ne porte jamais d'étapes : une création en plusieurs étapes est l'[Assistant en étapes](../modeles/assistant-en-etapes.md), en page (arbitrage de Victor, #47).
 - Un message qui doit rester lisible est un [Avis](avis.md), dans la page ; jamais une Fenêtre ouverte d'office, comme la modale « Nouvelle version disponible » du tableau de bord.
 
 ## Anatomie
 
 1. **Voile** : il couvre l'écran derrière la Fenêtre (le `::backdrop` du `<dialog>`, la barrière de `showDialog` dans l'app), en `scrim`, l'encre foncée à 55 % d'opacité (Fondation [Élévation](../fondations/elevation.md)).
-2. **Conteneur** : sur `surface`, un filet de 1 px en `line` (ADR 0005 : « les dialogues se posent sur un voile, avec un filet »), rayon `radius-card`, **aucune ombre** (`hard-shadow-misused`, `gradient-or-glow`). Le voile suffit à le détacher de l'écran (Fondation [Élévation](../fondations/elevation.md)).
+2. **Conteneur** : sur `surface`, un filet de 1 px en `line` (ADR 0005 : « les dialogues se posent sur un voile, avec un filet »), rayon `radius-card`, **aucune ombre** (`soft-relief-misused`, `hard-shadow-misused`). Le voile suffit à le détacher de l'écran (Fondation [Élévation](../fondations/elevation.md)).
 3. **En-tête** : le titre (`h2`), en Fjalla One `font-size-title-2` et `line-height-title-2`, en capitales par le style ; à sa droite, le bouton Fermer, un [Bouton](bouton.md) discret à icône seule `close`. Retraits `space-16` en haut, `space-24` sur les côtés, `space-8` en bas.
 4. **Corps** : le contenu, en colonne, sur `surface`, uniforme et sans Cartes (`card-kit` : une Carte y serait une surface sur une surface), écart `space-16`, retraits `space-8` en haut, `space-24` sur les côtés, `space-16` en bas. Lui seul défile quand la Fenêtre dépasse la hauteur de l'écran ; l'en-tête et le pied restent en place.
 5. **Pied** : un filet `line` en haut, retraits `space-12` et `space-24`, les actions alignées à droite, écart `space-8` : Annuler (Bouton secondaire), puis l'action de la tâche (Bouton principal). Une action secondaire de la tâche (« Supprimer l'action ») se pose seule à gauche du pied.
@@ -50,7 +50,7 @@ Dans l'app, la Fenêtre est la même, avec les retraits de l'app et des Boutons 
 | Envoi en cours | l'action du pied passe à l'état chargement du Bouton ; les Champs restent lisibles, Annuler et Échap ferment toujours |
 | Erreur d'envoi | un Avis d'erreur en tête du corps dit ce qui s'est passé, et le focus y va ; les erreurs de champ restent sous leur Champ |
 
-L'ouverture et la fermeture sont un fondu d'opacité de `duration-fast`, sans glissement ni agrandissement (arbitrage de Victor, #24 ; une durée permise même sous le mouvement réduit, pour un seul comportement).
+L'ouverture et la fermeture sont un fondu d'opacité de `duration-fast`, sans glissement ni agrandissement (arbitrage de Victor, #24) ; sous le mouvement réduit, elles sont instantanées.
 
 ## Comportement
 
@@ -91,7 +91,7 @@ L'ouverture et la fermeture sont un fondu d'opacité de `duration-fast`, sans gl
 | `text-muted` | ouverte, aide d'un Champ | `surface` | 4,5:1 | 6,19:1 | oui |
 | `text` | bouton Fermer, repos | `surface` | 3:1 | 17,33:1 | oui |
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
-| `error` | erreur d'envoi, icône de l'Avis | `error-tint` | 3:1 | 5,15:1 | oui |
+| `error` | erreur d'envoi, icône de l'Avis | `surface` | 3:1 | 8,11:1 | oui |
 <!-- jetons:fin -->
 
 Le filet `line` du conteneur et du pied est décoratif : le voile et le changement de fond détachent la Fenêtre, comme pour les filets de la Fiche Couleur (« Échecs connus »). Le voile `scrim` est décoratif et n'a pas de paire. Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
@@ -104,7 +104,7 @@ Le filet `line` du conteneur et du pied est décoratif : le voile et le changeme
 - **À éviter** · Reflex · relecture : une Fenêtre dans une Fenêtre ; seule une Confirmation se pose sur une Fenêtre.
 - **À éviter** · Reflex · relecture : une Fenêtre multi-étapes, comme `event-wizard.js` ; elle devient un Assistant en étapes en page.
 - **À faire** · Reflex · relecture : garder la saisie quand l'envoi échoue, et dire l'erreur dans la Fenêtre.
-- **À éviter** · Floor · relecture `hard-shadow-misused` : une ombre sous la Fenêtre ; le voile et le filet suffisent.
+- **À éviter** · Reflex · relecture `soft-relief-misused` : le relief doux sous la Fenêtre ; le voile et le filet suffisent.
 - **À éviter** · Floor · relecture `reduced-motion-ignored` : une Fenêtre qui glisse ou grandit à l'ouverture sous le mouvement réduit.
 - **À éviter** · Floor · lint `deprecated-element` : `alert()` ou `confirm()` natif à la place d'une Fenêtre ou d'une Confirmation.
 

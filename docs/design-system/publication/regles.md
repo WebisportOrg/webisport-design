@@ -1,6 +1,6 @@
 # Règles de la Gamme Publication
 
-Les règles propres à la Publication : Sites publics des Clubs, webisport.com, contenus de `webisport-studio`. Elles s'ajoutent à celles du [Socle](../socle/regles.md), qu'une Gamme ne redéfinit jamais. Chaque règle a un identifiant en anglais, unique dans tout le design system, un niveau (Floor, Reflex ou Finish) et un ou plusieurs vérificateurs (`lint`, `test`, `capture`, `relecture`) ; la [Fiche Règles](../socle/fondations/regles.md) du Socle les explique. Le Floor est regroupé en tête, pour être recopié tel quel dans le skill `design-system`.
+Les règles propres à la Publication : Sites publics des Clubs, webisport.com, contenus de `webisport-studio`. Leur direction reste « Programme » (ADR 0010) jusqu'à un chantier propre ; les règles du Socle assouplies par l'ADR 0016 s'y appliquent déjà. Elles s'ajoutent à celles du [Socle](../socle/regles.md), qu'une Gamme ne redéfinit jamais. Chaque règle a un identifiant en anglais, unique dans tout le design system, un niveau (Floor, Reflex ou Finish) et un ou plusieurs vérificateurs (`lint`, `test`, `capture`, `relecture`) ; la [Fiche Règles](../socle/fondations/regles.md) du Socle les explique. Le Floor est regroupé en tête, pour être recopié tel quel dans le skill `design-system`.
 
 ## Floor
 

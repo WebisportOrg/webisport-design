@@ -30,6 +30,8 @@ Décidé à la Question [Rédaction et accessibilité](https://github.com/Webisp
 - **Publication** : le titre dit l'information, et les chiffres et fonctions sont tenus par `fonctions-et-preuves.md`.
 - **Ce qu'écrit le Club** (articles du Site public, Textes modifiables, messages aux Membres) lui appartient. Les outils l'aident seulement, avec un champ alt proposé et des textes par défaut conformes.
 
+**Amendement ([#65](https://github.com/WebisportOrg/webisport-design/issues/65), décembre 2026).** Une image produite par le paquet (les SVG des stores) écrit elle-même ses capitales, parce que le moteur qui la rend peut ignorer le style ; elle garde la casse d'origine en `aria-label`.
+
 ## Accessibilité
 
 **WCAG 2.2 AA, entièrement en Floor, sur tous les Supports des deux Gammes, E-mails compris.** Le RGAA sert de grille de critères, selon la méthode du DSFR, sans déclaration de conformité. L'obligation légale fait l'objet d'une recherche à part.

@@ -50,6 +50,28 @@ describe('pnpm design:tokens : les Thèmes de référence dans le modifier club'
     expect(read(root, 'packages/design/outils.css')).toContain('--ws-on-chrome: #ffffff;')
   })
 
+  it('écrit la teinte, le trait et les séries, du chrome ou de l’autre couleur (ADR 0015)', async () => {
+    const root = trial()
+    await designTokens(root)
+    expect(hex(root, 'jaune-ciel', 'theme-tint')).toBe('#d5ecf8')
+    expect(hex(root, 'noir-orange', 'theme-tint-strong')).toBe('#ffccb7')
+    expect(hex(root, 'rouge-fonce-blanc', 'theme-mark')).toBe('#8f1a24')
+    expect(hex(root, 'webivolley', 'theme-series-2')).toBe('#5c94a2')
+    expect(hex(root, 'webivolley', 'theme-series-3')).toBe('#91cad9')
+  })
+
+  it('refuse un Thème dont le texte coloré ne tiendrait plus sur un lavis des Outils', async () => {
+    const root = trial()
+    corrupt(root, 'outils.tokens.json', (j) => {
+      j['online-tint'].$value = '{color.online}'
+    })
+    const { fautes: faults, ecrits: writtenFiles } = await designTokens(root)
+    expect(faults.join('\n')).toMatch(
+      /colored-text sur online-tint \(outils, webisport\) : .* sous 4\.5:1/,
+    )
+    expect(writtenFiles).toEqual([])
+  })
+
   it('suit le Socle : un autre chrome de repli change le Thème résolu des Clubs qui le prennent', async () => {
     const root = trial()
     corrupt(root, 'socle.tokens.json', (j) => {
@@ -91,8 +113,8 @@ describe('pnpm design:tokens : les vecteurs pour le contrôle serveur du plugin'
     const root = trial()
     await designTokens(root)
     const vectors = readJson(root, VECTORS)
-    expect(vectors.ruleVersion).toBe(3)
-    expect(vectors.knownVersions).toEqual([1, 2, 3])
+    expect(vectors.ruleVersion).toBe(4)
+    expect(vectors.knownVersions).toEqual([4])
     expect(vectors.pairs).toContainEqual({
       foreground: 'onChrome',
       background: 'chrome',
@@ -103,22 +125,48 @@ describe('pnpm design:tokens : les vecteurs pour le contrôle serveur du plugin'
       background: '#eef1f4',
       min: 4.5,
     })
-    // Le lavis d'erreur, où se pose le Lien d'un Avis (#55).
-    expect(vectors.pairs).toContainEqual({
-      foreground: 'coloredText',
-      background: '#f2e1ea',
-      min: 4.5,
-    })
+    // Les deux teintes du Thème et les cinq lavis des Couleurs de sujet (ADR 0015).
+    for (const background of [
+      'themeTint',
+      'themeTintStrong',
+      '#c1f0d5',
+      '#ffe4c0',
+      '#ffd4e9',
+      '#bfe9f9',
+      '#f1d6fe',
+    ])
+      expect(vectors.pairs).toContainEqual({ foreground: 'coloredText', background, min: 4.5 })
+    // Les deux premières séries, le chrome puis la 2ᵉ, se tracent en courbe sur une Carte ; la 3ᵉ,
+    // jamais : elle n'a pas de paire.
+    for (const foreground of ['chrome', 'themeSeries2'])
+      expect(vectors.pairs).toContainEqual({ foreground, background: '#fcfdfe', min: 3 })
+    expect(JSON.stringify(vectors.pairs)).not.toContain('themeSeries3')
+    // Le voile du survol est un jeton des Outils, contrôlé par la chaîne : le plugin n'en sait rien.
+    expect(JSON.stringify(vectors)).not.toMatch(/veil/i)
     const ids = vectors.themes.map((t: { id: string }) => t.id)
     expect(ids).toEqual(Object.keys(readJson(root, 'tokens/themes-de-reference.json').themes))
     expect(vectors.themes[0]).toMatchObject({
       id: 'webisport',
       input: { color1: '#004aad', color2: '#da1212' },
-      theme: { version: 3, chrome: '#004aad', onChrome: '#ffffff', chromeIsFallback: false },
+      theme: { version: 4, chrome: '#004aad', onChrome: '#ffffff', chromeIsFallback: false },
     })
   })
 
-  it('chaque paire tient l’AA sur chaque vecteur, comme le plugin la recalcule', async () => {
+  it('donnent le repli de chaque rôle nouveau, et le neutre foncé du chrome de repli', async () => {
+    const root = trial()
+    await designTokens(root)
+    const vectors = readJson(root, VECTORS)
+    expect(vectors.fallbacks).toEqual({
+      themeTint: '#eef1f4',
+      themeTintStrong: '#eef1f4',
+      themeMark: 'chrome',
+      themeSeries2: 'chrome',
+      themeSeries3: 'chrome',
+    })
+    expect(vectors.fallbackChrome).toBe('#1d2530')
+  })
+
+  it('chaque paire tient son seuil sur chaque vecteur, comme le plugin la recalcule', async () => {
     const root = trial()
     await designTokens(root)
     const { pairs, themes } = readJson(root, VECTORS)

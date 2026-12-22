@@ -4,7 +4,7 @@ statut: Spécifiée
 identifiant: [Status]
 plateformes: [flutter, php, react]
 theme: []
-resume: L'état d'une chose (payé, en attente, refusé, en cours), en un libellé court sur le lavis d'une couleur d'état fixe, doublé d'une icône quand le ton est coloré.
+resume: L'état d'une chose (payé, en attente, programmé, refusé, en cours), en un libellé court et une icône toujours présente, sur le Lavis de son sujet ou sur un fond neutre.
 ---
 
 # Statut
@@ -14,21 +14,23 @@ resume: L'état d'une chose (payé, en attente, refusé, en cours), en un libell
 Le Statut dit où en est une chose : une cotisation payée, une convocation en attente de réponse, une inscription refusée, une Demo en cours de création, une échéance dépassée. Il remplace `ForfaitBadge`, `ProjectStatusBadge`, `MarketOrderStatusBadge`, `PurchaseStatusBadge`, `HouseholdAccountStatusChip`, `ConvocationPresenceBadge` et les privés `_StatusBadge`, `_StatusPill` de l'app ; les neuf `renderStatusBadge`, `getStatusBadgeClass` et la part état de `render_badge` du tableau de bord (inventaire, rang 2).
 
 - Il dit un **état**, qui change avec la vie de la chose. Un **classement** qui ne change pas (catégorie d'un membre, secteur d'un partenaire, sport d'un Club) prend l'[Étiquette](etiquette.md) ; un **nombre** posé sur une icône ou une entrée de navigation prend le [Compteur](compteur.md).
-- Sa couleur est une **couleur d'état fixe du Socle**, jamais prise au Thème du Club (Fondation [Couleur](../../socle/fondations/couleur.md)) : un Statut ne prend ni le chrome, ni l'accent, ni `colored-text`.
-- Il porte **toujours un libellé**. La couleur ne porte jamais seule le sens (WCAG 1.4.1).
+- Sa couleur est une **Couleur de sujet fixe**, ou le neutre, jamais prise au Thème du Club (Fondation [Couleur](../../socle/fondations/couleur.md)) : un Statut ne prend ni le chrome, ni la Teinte du Thème, ni l'accent, ni `colored-text`.
+- Il porte **toujours une icône et un libellé**, le neutre compris (`status-with-icon`). La couleur ne porte jamais seule le sens (WCAG 1.4.1), et l'icône le distingue d'une Étiquette, qui n'en a jamais.
 - Il ne se clique pas. Filtrer par état passe par les Puces de filtre ou par une Bande de chiffres qui filtre ; changer l'état passe par un Bouton ou un Menu.
 
 ### Choisir le ton
 
 | Ton | Pour | Exemples |
 |---|---|---|
-| succès | abouti, acquis | « Payé », « Présent », « Signé » |
-| attention | demande une action ou une réponse, bientôt dû | « En attente », « À relire », « Aujourd'hui » |
+| succès | abouti, acquis, argent reçu | « Payé », « Présent », « Signé », « Compte créé » |
+| attention | demande une action ou une réponse, bientôt dû | « En attente », « Partiellement payé », « À relire », « Aujourd'hui » |
+| à venir | daté, programmé, sans rien à faire d'ici là | « Programmée », « Demain », « jeu. 17 déc. » |
 | erreur | en échec, refusé, absent, dépassé | « Refusé », « Absent », « En retard de 7 jours » |
-| neutre | éteint, terminé, ou sans urgence | « Terminé », « Brouillon », « Demain », « jeu. 17 déc. » |
-| neutre avec icône | en cours, sans rien à faire de la part de qui lit | « En création », « Traitement en cours », « Demandée » |
+| neutre | éteint, terminé, ou en cours sans rien à faire de la part de qui lit | « Terminé », « Brouillon », « Saisie manuelle », « En création » |
 
-Il n'y a pas de ton d'information : la Fondation Couleur n'a pas de couleur d'information, pour ne pas se confondre avec le chrome bleu de nombreux Thèmes. « En cours » se dit par le ton neutre et l'icône `schedule`. Le ton neutre sert aussi à une échéance lointaine. « En attente » se distingue d'« en cours » : en attente, quelqu'un doit agir (attention) ; en cours, la chose avance seule (neutre avec icône).
+Il n'y a pas de ton d'information : la Fondation Couleur n'a pas de couleur d'information, pour ne pas se confondre avec le chrome bleu de nombreux Thèmes. « En attente » se distingue d'« en cours » : en attente, quelqu'un doit agir (attention) ; en cours, la chose avance seule (neutre). Une échéance datée est à venir, puis passe en attention le jour même et en erreur une fois dépassée.
+
+**Il n'y a pas de ton violet** : l'app et le paiement en ligne ne sont pas des états. « Compte créé » est un succès ; « Payé par l'app » est « Payé », et le mode de paiement se dit à côté.
 
 ### Les anciens tons du tableau de bord
 
@@ -40,7 +42,7 @@ Le tableau de bord emploie aujourd'hui sept classes `.webisport-badge-*`. À sa 
 | `warning` | Statut attention |
 | `danger` | Statut erreur |
 | `secondary`, `neutral`, `default` | Statut neutre |
-| `info` qui dit un état (« Traitement en cours », « Actuelle ») | Statut neutre, ou neutre avec l'icône `schedule` quand il dit « en cours » |
+| `info` qui dit un état (« Traitement en cours », « Actuelle ») | Statut neutre, avec l'icône `schedule` quand il dit « en cours » ; Statut à venir s'il dit une date |
 | `info` qui classe (catégorie d'un membre, « Gratuit », « Interne », « Créateur ») | Étiquette |
 | `primary` (couleur du Club : « Saison 2025-2026 », « Personnalisé », « Prix unitaire ») | Étiquette : la couleur d'un Club ne dit rien d'un état |
 | `small` | aucune taille réduite : le Statut a une seule taille |
@@ -49,27 +51,29 @@ Cette Fiche ne touche pas au plugin : la migration se fait dans le plugin, au Pi
 
 ## Anatomie
 
-1. **Conteneur** : le lavis du ton, rayon `radius-control`, sans bordure. Marges `space-2` en haut et en bas, `space-8` à gauche et à droite (relevées dans le prototype de Webigestion, qui donnent un Statut de 24 px de haut avec un libellé de 14 px, à la hauteur d'une Étiquette).
-2. **Icône** : Material Symbols Rounded, au contour, de 16 px, centrée sur la ligne du libellé, à gauche de lui, à `space-4` de lui, de la couleur du ton. Présente pour les tons succès, attention et erreur, et pour le neutre « en cours » ; absente du neutre simple.
-3. **Libellé** : DM Sans (`font-text`), `font-size-body-dense`, `font-weight-semibold`, `line-height-body-dense`, de la couleur du ton, sur une seule ligne, en casse normale (le libellé court d'un contrôle, arbitrage de Victor, #24).
+1. **Conteneur** : le Lavis du ton, rayon `radius-control`, sans bordure. Marges `space-2` en haut et en bas, `space-8` à gauche et à droite (relevées dans le prototype de Webigestion, qui donnent un Statut de 24 px de haut avec un libellé de 14 px, à la hauteur d'une Étiquette).
+2. **Icône** : Material Symbols Rounded, au contour, de 16 px, centrée sur la ligne du libellé, à gauche de lui, à `space-4` de lui, à l'encre du ton. Toujours présente.
+3. **Libellé** : DM Sans (`font-text`), `font-size-body-dense`, `font-weight-semibold`, `line-height-body-dense`, à l'encre du ton, sur une seule ligne, en casse normale (le libellé court d'un contrôle, arbitrage de Victor, #24).
 
-L'icône est toujours en ligne avec le libellé, jamais seule sur le lavis (`icon-on-tinted-disc`). Les conventions communes aux Composants des Outils (rayons, hauteurs, focus, désactivé) sont dans la Fiche du [Bouton](bouton.md).
+L'icône est toujours en ligne avec le libellé, jamais seule sur le Lavis (`status-with-icon`). Les conventions communes aux Composants des Outils (rayons, hauteurs, focus, désactivé) sont dans la Fiche du [Bouton](bouton.md).
 
 ## Variantes
 
-Un seul paramètre, le ton. L'icône suit le ton ; l'appelant ne la choisit pas, sauf pour le neutre « en cours ».
+Deux paramètres : le ton, et l'icône, que le ton donne par défaut.
 
-| Ton (`tone`) | Libellé et icône | Lavis | Icône |
-|---|---|---|---|
-| `success` | `success` | `success-tint` | `check_circle` |
-| `warning` | `warning` | `warning-tint` | `warning` |
-| `error` | `error` | `error-tint` | `error` |
-| `neutral` | `text` | `background` | aucune |
-| `neutral` « en cours » (`pending`) | `text` | `background` | `schedule` (arbitrage de Victor, #24 ; le dessin de chargement de `progress_activity` appelle une rotation que le Statut n'a pas) |
+| Ton (`tone`) | Libellé et icône | Fond | Icône par défaut | Icônes de remplacement |
+|---|---|---|---|---|
+| `success` | `success` | `success-tint` | `check` | aucune |
+| `warning` | `warning` | `warning-tint` | `warning` | `schedule`, pour ce qui attend (« En attente », « Partiellement payé ») |
+| `error` | `error` | `error-tint` | `error` | `close`, pour une absence ou un refus (« Absent », « Forfait ») |
+| `upcoming` | `upcoming` | `upcoming-tint` | `calendar_today` | aucune |
+| `neutral` | `text` | `background` | aucune : il en choisit toujours une | `schedule` (en cours), `check` (terminé), `edit` (brouillon, saisie manuelle), `close` (écarté, annulé) |
 
-Le neutre prend `text`, pas `text-muted` : le rôle `text-muted` ne porte jamais une information décisive, et un état en est une. Son lavis est `background`, le lavis neutre de la Fondation Couleur (celui de l'Avis d'information). Posé sur `background` (fond de l'écran), le lavis neutre se confond avec le fond : le libellé suffit, et le Statut se pose d'ordinaire sur `surface` (Carte, Table).
+La liste est courte et fermée, pour qu'une icône garde son sens d'un écran à l'autre. Un même état garde son icône partout. `schedule` ne tourne pas : le dessin de `progress_activity` appelle une rotation que le Statut n'a pas (arbitrage de Victor, #24).
 
-Il n'y a ni taille réduite, ni variante en contour, ni variante sans lavis : un même état se lit de la même façon dans l'app, le tableau de bord et Webigestion.
+Le neutre prend `text`, pas `text-muted` : le rôle `text-muted` ne porte jamais une information décisive, et un état en est une. Son fond est `background`. Posé sur le fond de l'écran, il se confond avec lui : l'icône et le libellé suffisent, et le Statut se pose d'ordinaire sur `surface` (Carte, Table).
+
+Il n'y a ni taille réduite, ni variante en contour, ni variante sans fond, ni icône seule : un même état se lit de la même façon dans l'app, le tableau de bord et Webigestion.
 
 ## États
 
@@ -91,7 +95,7 @@ Dans une Table, il se lit dans sa colonne, dont l'en-tête donne le contexte («
 ## Rédaction
 
 - **Règle** · Reflex · relecture : le libellé est un participe, un adjectif ou un nom court (« Payé », « En attente », « Refusé »), deux ou trois mots au plus, jamais une phrase.
-- **Règle** · Reflex · relecture : un même état garde le même libellé et le même ton dans tout le Support ; la table qui fait correspondre chaque état à son ton et à son libellé s'écrit une fois par Support.
+- **Règle** · Reflex · relecture : un même état garde le même libellé, le même ton et la même icône dans tout le Support ; la table qui les fait correspondre s'écrit une fois par Support.
 - **Règle** · Floor · lint `uppercase-in-source` : le libellé s'écrit en casse normale (« En retard »), jamais en capitales tapées ni par `toUpperCase()`.
 - **Règle** · Floor · relecture `fake-success` : un Statut de succès (« Envoyé », « Payé ») ne s'affiche qu'après la réponse qui le justifie.
 - **Règle** · Reflex · relecture `exclamation-mark` : pas de point d'exclamation dans un libellé (« Refusé », pas « Refusé ! »).
@@ -106,43 +110,47 @@ Dans une Table, il se lit dans sa colonne, dont l'en-tête donne le contexte («
 - **Clavier** : aucune touche ; le Statut n'est pas interactif. Le passage au lecteur d'écran se fait avec la Table ou la Carte qui le porte.
 - **Agrandissement** : le Statut grandit avec le texte et passe à la ligne entier plutôt que d'être tronqué (`text-scaling-blocked`).
 
-Contrastes par état. Le Statut n'a qu'un état, le repos ; le libellé et l'icône sont mesurés sur leur lavis. L'icône, doublée par le libellé, tient de toute façon le seuil du texte.
+Contrastes par état. Le Statut n'a qu'un état, le repos ; le libellé et l'icône sont mesurés sur leur Lavis. L'icône, doublée par le libellé, tient de toute façon le seuil du texte.
 
 <!-- jetons:debut statut-contrastes -->
 | Jeton | État | Sur | Seuil | Ratio | Tient |
 |---|---|---|---|---|---|
-| `success` | succès, libellé et icône | `success-tint` | 4,5:1 | 5,05:1 | oui |
-| `warning` | attention, libellé et icône | `warning-tint` | 4,5:1 | 5,30:1 | oui |
-| `error` | erreur, libellé et icône | `error-tint` | 4,5:1 | 5,15:1 | oui |
-| `text` | neutre, libellé et icône « en cours » | `background` | 4,5:1 | 15,57:1 | oui |
+| `success` | succès, libellé et icône | `success-tint` | 4,5:1 | 6,14:1 | oui |
+| `warning` | attention, libellé et icône | `warning-tint` | 4,5:1 | 6,50:1 | oui |
+| `error` | erreur, libellé et icône | `error-tint` | 4,5:1 | 6,23:1 | oui |
+| `upcoming` | à venir, libellé et icône | `upcoming-tint` | 4,5:1 | 6,12:1 | oui |
+| `text` | neutre, libellé et icône | `background` | 4,5:1 | 15,57:1 | oui |
 <!-- jetons:fin -->
 
-Le lavis n'a pas de seuil contre le fond qui le porte : il n'est pas la seule marque du Statut (WCAG 1.4.11 ne vise que ce qui est nécessaire pour comprendre). Il n'y a pas d'état désactivé.
+Le Lavis n'a pas de seuil contre le fond qui le porte : il n'est pas la seule marque du Statut (WCAG 1.4.11 ne vise que ce qui est nécessaire pour comprendre). Il n'y a pas d'état désactivé.
 
 ## À faire / À éviter
 
-- **À faire** · Floor · relecture `meaning-by-color-alone` : afficher « Absent » en erreur, avec l'icône `error` et son libellé.
+- **À faire** · Floor · relecture `status-with-icon` : afficher « Absent » en erreur, avec l'icône `close` et son libellé.
 - **À éviter** · Floor · relecture `meaning-by-color-alone` : une pastille de couleur sans libellé pour dire un état.
 - **À faire** · Reflex · relecture : dire « en cours » par le ton neutre et l'icône `schedule` (« En création »).
 - **À éviter** · Floor · relecture `raw-club-color` : un Statut à la couleur du Club, comme l'ancien ton `primary` ; il devient une Étiquette.
 - **À éviter** · Floor · lint `accent-as-error` : un Statut d'erreur à l'accent du Thème ; il prend `error`.
 - **À éviter** · Floor · lint `deprecated-element` : un `*Badge` ou une classe `.webisport-badge-*` pour dire un état.
 - **À faire** · Reflex · relecture : une Étiquette pour un classement qui ne change pas, un Statut pour un état.
-- **À éviter** · Floor · relecture `icon-on-tinted-disc` : l'icône seule sur le lavis, sans libellé.
+- **À éviter** · Floor · relecture `status-with-icon` : l'icône seule sur le Lavis, ou un Statut neutre sans icône.
+- **À éviter** · Floor · relecture `one-color-one-subject` : le ton à venir pour dire « en cours », ou le ton succès pour un simple « Terminé » qui n'a rien abouti.
 
 ## Jetons consommés
 
 <!-- jetons:debut statut-jetons -->
 | Jeton | Valeur | Emploi |
 |---|---|---|
-| `success` | `#136f45` | libellé et icône du ton succès |
-| `success-tint` | `#deebe6` | lavis du ton succès |
-| `warning` | `#8a4f00` | libellé et icône du ton attention |
-| `warning-tint` | `#ede6dd` | lavis du ton attention |
-| `error` | `#ad2762` | libellé et icône du ton erreur |
-| `error-tint` | `#f2e1ea` | lavis du ton erreur |
+| `success` | `#0f5f3a` | libellé et icône du ton succès |
+| `success-tint` | `#c1f0d5` | Lavis du ton succès |
+| `warning` | `#7a4300` | libellé et icône du ton attention |
+| `warning-tint` | `#ffe4c0` | Lavis du ton attention |
+| `error` | `#96184f` | libellé et icône du ton erreur |
+| `error-tint` | `#ffd4e9` | Lavis du ton erreur |
+| `upcoming` | `#0a5872` | libellé et icône du ton à venir |
+| `upcoming-tint` | `#bfe9f9` | Lavis du ton à venir |
 | `text` | `#15191e` | libellé et icône du ton neutre |
-| `background` | `#eef1f4` | lavis du ton neutre |
+| `background` | `#eef1f4` | fond du ton neutre |
 | `font-text` | `"DM Sans", sans-serif` | le libellé |
 | `font-size-body-dense` | 14 px | le libellé |
 | `font-weight-semibold` | 600 | le libellé |
@@ -150,15 +158,15 @@ Le lavis n'a pas de seuil contre le fond qui le porte : il n'est pas la seule ma
 | `space-2` | 2 px | marge haute et basse |
 | `space-4` | 4 px | écart entre l'icône et le libellé |
 | `space-8` | 8 px | marge gauche et droite |
-| `radius-control` | 4 px | l'arrondi du lavis |
+| `radius-control` | 4 px | l'arrondi du Lavis |
 <!-- jetons:fin -->
 
 ## Plateformes
 
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
-| Flutter | `WSStatus` | un `Container` décoré et une `Row` (icône, `Text`) ; ni `Chip` ni `Badge` de Material, que le garde-fou `deprecated-element` refuse | le code partagé des Applications (`webisport/lib`) ; `webisport_design` ne livre aucun widget (ADR 0011) |
-| PHP (tableau de bord) | `.ws-status`, modificateurs `.ws-status--success`, `--warning`, `--error`, `--neutral`, `--pending` | un `<span>` ; une méthode de rendu commune remplace `render_badge` et les `renderStatusBadge` | le plugin |
-| React (Webigestion) | `<Status tone="success">Payé</Status>`, `tone` parmi `success`, `warning`, `error`, `neutral`, et `pending` pour le neutre « en cours » | un `<span>` natif ; aucune primitive de Base UI (ADR 0013) | Webigestion ; le paquet ne livre aucun Composant React (ADR 0011) |
+| Flutter | `WSStatus`, avec `tone`, `label` et `icon` | un `Container` décoré et une `Row` (icône, `Text`) ; ni `Chip` ni `Badge` de Material, que le garde-fou `deprecated-element` refuse | le code partagé des Applications (`webisport/lib`) ; `webisport_design` ne livre aucun widget (ADR 0011) |
+| PHP (tableau de bord) | `.ws-status`, modificateurs `.ws-status--success`, `--warning`, `--error`, `--upcoming`, `--neutral` | un `<span>` ; une méthode de rendu commune remplace `render_badge` et les `renderStatusBadge` | le plugin |
+| React (Webigestion) | `<Status tone="success">Payé</Status>`, `<Status tone="neutral" icon="edit">Brouillon</Status>` ; `icon` est exigé par le typage pour le neutre | un `<span>` natif ; aucune primitive de Base UI (ADR 0013) | Webigestion ; le paquet ne livre aucun Composant React (ADR 0011) |
 
-Le typage de chaque plateforme n'offre que ces quatre tons : ni `info`, ni `primary`, ni couleur libre. Les couleurs viennent des rôles `--ws-*` (constantes de `tokens.g.dart` dans Flutter), jamais d'un hex.
+Le typage de chaque plateforme n'offre que ces cinq tons et les icônes de leur liste : ni `info`, ni `primary`, ni `online`, ni couleur libre. Les couleurs viennent des rôles `--ws-*` (constantes de `tokens.g.dart` dans Flutter), jamais d'un hex.

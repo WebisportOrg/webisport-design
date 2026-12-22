@@ -4,7 +4,7 @@ statut: Spécifiée
 identifiant: [Tabs]
 plateformes: [flutter, php, react]
 theme: [dérivé]
-resume: Plusieurs vues de même niveau d'une fiche ou d'un écran, une à la fois, l'onglet choisi souligné en texte coloré dérivé du chrome.
+resume: Plusieurs vues de même niveau d'une fiche ou d'un écran, une à la fois, l'onglet choisi à la Teinte du Thème, souligné.
 ---
 
 # Onglets
@@ -22,12 +22,12 @@ Les Onglets partagent une fiche ou un écran en vues de même niveau : les Écha
 
 ## Anatomie
 
-1. **Liste d'onglets** : une rangée posée sur un filet `line` de 1 px, sur toute la largeur de la zone. Écart de `space-16` entre deux onglets.
-2. **Onglet** : même hauteur que le [Bouton](bouton.md), `control-height` (40 px) sur le web, retrait de `space-4` de chaque côté ; le libellé en DM Sans `font-size-body-dense` et `line-height-body-dense`, `font-weight-semibold`, en casse normale, en `text` (le libellé d'un contrôle, arbitrage de Victor, #24). La graisse ne change pas au choix, pour que la rangée ne bouge pas.
+1. **Liste d'onglets** : une rangée posée sur un filet `line` de 1 px, sur toute la largeur de la zone. Écart de `space-4` entre deux onglets.
+2. **Onglet** : même hauteur que le [Bouton](bouton.md), `control-height` (40 px) sur le web, retrait de `space-16` de chaque côté, coins hauts au rayon `radius-control` ; le libellé en DM Sans `font-size-body-dense` et `line-height-body-dense`, `font-weight-semibold`, en casse normale, en `text` (le libellé d'un contrôle, arbitrage de Victor, #24). La graisse ne change pas au choix, pour que la rangée ne bouge pas.
 3. **Icône** (facultative) : Material Symbols Rounded de 20 px avant le libellé, au contour, pleine sur l'onglet choisi ; écart de `space-8`.
 4. **Compteur** (facultatif) : après le libellé (« Brouillons » et 3 Brouillons à relire), écart de `space-8` ; son dessin est celui du [Compteur](compteur.md).
-5. **Soulignement** : sous l'onglet choisi, posé sur le filet, de la largeur de l'onglet, 3 px en `colored-text` (relevés dans le prototype ; 2 px se perdent sous un libellé semi-gras).
-6. **Panneau** : le contenu de l'onglet choisi, seul rendu ; `space-16` le sépare de la liste.
+5. **Marque de l'onglet choisi** : le fond de l'onglet à la Teinte du Thème, `theme-tint`, et dessous, posé sur le filet, un soulignement de la largeur de l'onglet, 3 px en `colored-text` (2 px se perdent sous un libellé semi-gras). La teinte se voit de loin, le soulignement dit le choix sans elle.
+6. **Panneau** : le contenu de l'onglet choisi, seul rendu ; il est séparé de la liste par l'écart entre deux Cartes : `space-24` sur le web, `space-16` dans l'app.
 
 ## Variantes
 
@@ -45,8 +45,8 @@ Dans l'app, les Onglets ont la hauteur `target-touch` (48 px), comme toute cible
 | État | Rendu | Contraste mesuré |
 |---|---|---|
 | Repos | libellé et icône `text`, sans soulignement | `text` sur `background` ou `surface`, 4,5:1 |
-| Survol | soulignement de 3 px en `line-strong`, décoratif | le même libellé |
-| Choisi | libellé et icône `colored-text`, icône pleine, soulignement `colored-text` ; `aria-selected="true"` | `colored-text` sur `background` ou `surface`, 4,5:1 pour le libellé, 3:1 pour le soulignement |
+| Survol | soulignement de 3 px en `line-strong`, décoratif ; sur l'onglet choisi, fond `theme-tint-strong` | le même libellé |
+| Choisi | fond `theme-tint`, libellé et icône `colored-text`, icône pleine, soulignement `colored-text` ; `aria-selected="true"` | `colored-text` sur `theme-tint`, 4,5:1 pour le libellé, 3:1 pour le soulignement |
 | Focus | l'anneau double `focus` et `focus-backing` autour de l'onglet, instantané | `focus` sur `background` ou `surface`, 3:1 |
 | Appui (app) | comme le choix, sans éclaboussure d'encre | le même |
 | Désactivé | aucun : un onglet sans contenu reste choisissable et montre son [État vide](etat-vide.md) (arbitrage de Victor, #24 ; un onglet désactivé ne dit pas pourquoi ; l'État vide, si) | — |
@@ -59,7 +59,7 @@ Le choix ne repose pas sur la seule couleur : le soulignement et l'icône pleine
 - **Chargement** : un panneau qui charge ses données montre un [Squelette](squelette.md) ; le choix de l'onglet, lui, est immédiat.
 - **Adresse** : l'appelant peut refléter l'onglet choisi dans l'adresse (`?onglet=brouillons`), pour qu'un lien ouvre la fiche sur cet onglet ; les Onglets restent une `tablist`.
 - **Largeur** : en colonne étroite, la liste défile à l'horizontale, sans flèches ni fondu sur les bords ; l'onglet choisi est ramené dans la vue.
-- **Mouvement** : le soulignement glisse d'un onglet à l'autre par sa position, en `duration-medium` et `easing-enter` ; sous le mouvement réduit, il change de place sans glisser.
+- **Mouvement** : la marque glisse d'un onglet à l'autre par sa position, en `duration-medium` et `easing-enter` ; sous le mouvement réduit, elle change de place sans glisser.
 - **App** : un toucher choisit l'onglet ; le panneau change sans glissement latéral (arbitrage de Victor, #24 ; glisser d'un panneau à l'autre, comme le permet `TabBarView`, entrerait en conflit avec les listes qui défilent à l'horizontale).
 
 ## Rédaction
@@ -91,8 +91,9 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 |---|---|---|---|---|---|
 | `text` | repos | `background` | 4,5:1 | 15,57:1 | oui |
 | `text` | repos | `surface` | 4,5:1 | 17,33:1 | oui |
-| `colored-text` | choisi, libellé | `background` | 4,5:1 | 7,17:1 | oui |
-| `colored-text` | choisi, libellé | `surface` | 4,5:1 | 7,98:1 | oui |
+| `colored-text` | choisi, libellé | `theme-tint` | 4,5:1 | 6,61:1 | oui |
+| `colored-text` | choisi, libellé au survol | `theme-tint-strong` | 4,5:1 | 5,66:1 | oui |
+| `colored-text` | choisi, soulignement | `theme-tint` | 3:1 | 6,61:1 | oui |
 | `colored-text` | choisi, soulignement | `background` | 3:1 | 7,17:1 | oui |
 | `focus` | focus | `background` | 3:1 | 15,57:1 | oui |
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
@@ -101,7 +102,7 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 ## À faire / À éviter
 
 - **À faire** · Floor · relecture `colored-text-role` : souligner l'onglet choisi en `colored-text`, jamais à l'accent ni dans une teinte de l'accent.
-- **À éviter** · Floor · relecture `meaning-by-color-alone` : un onglet choisi marqué par la seule couleur de son libellé.
+- **À éviter** · Floor · relecture `meaning-by-color-alone` : un onglet choisi marqué par la seule Teinte du Thème, sans soulignement.
 - **À faire** · Finish · relecture `active-icon-filled` : l'icône pleine sur le seul onglet choisi.
 - **À éviter** · Floor · lint `gradient-or-glow` : une ombre floue sous la liste d'onglets, comme celle de `SocialTopBar`.
 - **À faire** · Floor · test `touch-target-too-small` : des onglets de 48 dp de haut dans l'app.
@@ -115,6 +116,8 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 |---|---|---|
 | `text` | `#15191e` | les libellés au repos |
 | `colored-text` | `#004aad` | le libellé, l'icône et le soulignement de l'onglet choisi |
+| `theme-tint` | `#e1e7ff` | le fond de l'onglet choisi |
+| `theme-tint-strong` | `#cad7fc` | le même, au survol |
 | `line` | `#dde2e7` | le filet sous la liste |
 | `line-strong` | `#b9c2cc` | le soulignement au survol |
 | `background` | `#eef1f4` | le fond, dans un écran |
@@ -125,20 +128,22 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 | `font-size-body-dense` | 14 px | les libellés |
 | `line-height-body-dense` | 20 px | les libellés |
 | `font-weight-semibold` | 600 | les libellés |
-| `space-4` | 4 px | le retrait d'un onglet |
+| `radius-control` | 4 px | les coins hauts d'un onglet |
+| `space-4` | 4 px | entre deux onglets |
 | `space-8` | 8 px | entre l'icône, le libellé et le Compteur |
-| `space-16` | 16 px | entre deux onglets, entre la liste et le panneau |
+| `space-16` | 16 px | le retrait d'un onglet ; entre la liste et le panneau, dans l'app |
+| `space-24` | 24 px | entre la liste et le panneau, sur le web |
 | `control-height` | 40 px | la hauteur d'un onglet sur le web |
 | `target-touch` | 48 px | la hauteur d'un onglet dans l'app |
 | `target-pointer` | 24 px | la cible minimale sur le web |
-| `duration-medium` | 180 ms | le glissement du soulignement |
-| `easing-enter` | `cubic-bezier(0.2, 0, 0, 1)` | le glissement du soulignement |
+| `duration-medium` | 180 ms | le glissement de la marque |
+| `easing-enter` | `cubic-bezier(0.2, 0, 0, 1)` | le glissement de la marque |
 <!-- jetons:fin -->
 
 ## Plateformes
 
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
-| Flutter | `WSTabs` | `TabBar` et le panneau choisi, habillés par le `TabBarTheme` du `ThemeData` de `webisport_design` (indicateur et libellé en `colored-text`, sans éclaboussure) | le code partagé des apps (`webisport/lib`), à la place de `SocialTopBar` et `TopBarItem` |
+| Flutter | `WSTabs` | `TabBar` et le panneau choisi, habillés par le `TabBarTheme` du `ThemeData` de `webisport_design` (marque à `theme-tint`, soulignement et libellé en `colored-text`, sans éclaboussure) | le code partagé des apps (`webisport/lib`), à la place de `SocialTopBar` et `TopBarItem` |
 | React | `Tabs` | variante Vue : `Tabs` de Base UI (`Tabs.Root`, `Tabs.List`, `Tabs.Tab`, `Tabs.Indicator`, `Tabs.Panel`), avec l'activation au focus, car le HTML n'a pas d'onglets natifs (ADR 0013 ; cette Fiche fait entrer la primitive) ; variante Navigation : `<nav>` et liens du routeur | Webigestion |
 | PHP | `.ws-tabs` | des `<button role="tab">` et leurs panneaux, et le clavier en JS du tableau de bord, à la place de `render_tabs`, `Webisport_Dashboard_Tabs`, `.webisport-nav-pills`, `match-kind-tabs` et `pub-type-tabs` ; la variante Navigation en liens | `plugin-webisport` |

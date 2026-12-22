@@ -4,7 +4,7 @@ statut: Spécifiée
 identifiant: [RadioGroup]
 plateformes: [flutter, php, react]
 theme: [dérivé]
-resume: Fait choisir une seule option parmi quelques-unes, toutes visibles, sous une question ; l'option choisie prend le texte dérivé du chrome.
+resume: Fait choisir une seule option parmi quelques-unes, toutes visibles, sous une question ; l'option choisie prend la Teinte du Thème et son point.
 ---
 
 # Choix unique
@@ -25,15 +25,16 @@ Le Choix unique fait choisir une option, une seule, parmi deux à cinq options q
 3. **Rond** : un cercle de la taille de la case d'une [Case à cocher](case-a-cocher.md), au rayon `radius-full`, sur `surface`, au filet de 1 px `field-border`.
 4. **Point** : choisi, le filet du rond passe à `colored-text` et un point plein de `colored-text` occupe sa moitié centrale.
 5. **Libellé** : à droite du rond, à `space-8`, en `text`, à la taille du corps de l'écran ; tout le libellé est cliquable.
-6. **Aide** d'une option (facultative) : sous son libellé, en `text-muted`, `font-size-caption`.
-7. **Aide** et **erreur** du groupe : sous la légende pour l'aide, sous les options pour l'erreur, comme celles du Champ.
+6. **Ligne** : le rond et son libellé, sur une même ligne au rayon `radius-control`, retrait de `space-8` de chaque côté. Choisie, la ligne prend la Teinte du Thème, `theme-tint`, et son libellé `colored-text`, comme une [Case à cocher](case-a-cocher.md) cochée.
+7. **Aide** d'une option (facultative) : sous son libellé, en `text-muted` (`colored-text` une fois choisie), `font-size-caption`.
+8. **Aide** et **erreur** du groupe : sous la légende pour l'aide, sous les options pour l'erreur, comme celles du Champ.
 
 ## Variantes
 
 | Variante | Effet |
 |---|---|
-| **en colonne** (défaut) | les options l'une sous l'autre, à `space-8` ; la lecture la plus sûre |
-| **en ligne** | les options côte à côte, à `space-16`, pour deux ou trois options d'un mot (Oui et Non) ; elles repassent en colonne quand la place manque |
+| **en colonne** (défaut) | les options l'une sous l'autre, à `space-4` ; la lecture la plus sûre |
+| **en ligne** | les options côte à côte, à `space-8`, chacune **encadrée** comme une Case à cocher (filet `field-border`, `colored-text` une fois choisie, retrait `space-12`, hauteur du Bouton), pour deux ou trois options d'un mot (Oui et Non) ; elles repassent en colonne quand la place manque |
 
 `CustomRadio`, qui recevait une couleur en paramètre, disparaît : le rond choisi prend toujours `colored-text`.
 
@@ -42,8 +43,8 @@ Le Choix unique fait choisir une option, une seule, parmi deux à cinq options q
 | État | Rond | Point | Libellé |
 |---|---|---|---|
 | Non choisi | `surface`, filet `field-border` | aucun | `text` |
-| Choisi | `surface`, filet `colored-text` | plein de `colored-text` | `text` |
-| Survol | le filet passe à `text` (non choisi) | inchangé | inchangé |
+| Choisi | `surface`, filet `colored-text` ; la ligne à `theme-tint` | plein de `colored-text` | `colored-text` |
+| Survol | le filet passe à `text` (non choisi) ; la ligne à `theme-tint-strong` (choisi) | inchangé | inchangé |
 | Focus | anneau `focus` et contre-anneau `focus-backing` autour du rond, instantané | inchangé | inchangé |
 | Erreur | filet `error` sur chaque rond non choisi, message d'erreur sous le groupe avec son icône, `aria-invalid="true"` sur chaque option | inchangé | inchangé |
 | Désactivé | fond `background`, bordure tiretée de 1 px `field-border` | `text-muted` | `text-muted` |
@@ -58,7 +59,7 @@ Le choix se distingue sans la couleur : seul le rond choisi porte un point.
 - **Pas de retour à vide** : une option choisie ne se décoche pas ; une réponse facultative offre une option « Je ne sais pas » ou « Aucun ».
 - **Effet** : le choix ne déclenche rien et ne change pas d'écran (WCAG 3.2.2) ; il peut faire paraître des champs liés sous le groupe, sans déplacer le focus.
 - **Toucher** : dans l'app, chaque option est une ligne d'au moins 48 dp.
-- **Mouvement** : le point paraît sans animation ; au plus un fondu de `duration-fast`, coupé sous le mouvement réduit.
+- **Mouvement** : le point paraît sans animation ; la teinte change en `duration-fast`, coupé sous le mouvement réduit.
 
 ## Rédaction
 
@@ -87,18 +88,20 @@ Le choix se distingue sans la couleur : seul le rond choisi porte un point.
 |---|---|---|---|---|---|
 | `text` | libellé | `surface` | 4,5:1 | 17,33:1 | oui |
 | `text` | libellé, sur le fond | `background` | 4,5:1 | 15,57:1 | oui |
-| `text-muted` | aide d'une option | `surface` | 4,5:1 | 6,19:1 | oui |
+| `text-muted` | aide d'une option non choisie | `surface` | 4,5:1 | 6,19:1 | oui |
+| `colored-text` | choisi, libellé et aide | `theme-tint` | 4,5:1 | 6,61:1 | oui |
+| `colored-text` | choisi, libellé au survol | `theme-tint-strong` | 4,5:1 | 5,66:1 | oui |
 | `field-border` | non choisi, filet | `surface` | 3:1 | 3,59:1 | oui |
 | `field-border` | non choisi, filet sur le fond | `background` | 3:1 | 3,23:1 | oui |
 | `colored-text` | choisi, filet et point | `surface` | 3:1 | 7,98:1 | oui |
-| `colored-text` | choisi, sur le fond | `background` | 3:1 | 7,17:1 | oui |
-| `error` | erreur | `surface` | 4,5:1 | 6,35:1 | oui |
+| `colored-text` | choisi, filet et point sur la teinte | `theme-tint` | 3:1 | 6,61:1 | oui |
+| `error` | erreur | `surface` | 4,5:1 | 8,11:1 | oui |
 | `text-muted` | désactivé, libellé et point | `background` | 4,5:1 | 5,56:1 | oui |
 | `field-border` | désactivé, bordure tiretée | `background` | 3:1 | 3,23:1 | oui |
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
 <!-- jetons:fin -->
 
-Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `colored-text` sur `surface` et `background` est une paire déclarée de la source, à 4,5:1, vérifiée sur chaque Thème de référence (`contrast-pairs`). Le passage au lecteur d'écran (VoiceOver ou TalkBack, NVDA) est exigé pour que la Fiche passe Prête.
+Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `colored-text` sur `surface`, `background` et les deux teintes est une paire déclarée de la source, à 4,5:1, vérifiée sur chaque Thème de référence (`contrast-pairs`). Le passage au lecteur d'écran (VoiceOver ou TalkBack, NVDA) est exigé pour que la Fiche passe Prête.
 
 ## À faire / À éviter
 
@@ -106,6 +109,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 - **À éviter** · Reflex · relecture : une Case à cocher pour une réponse Oui ou Non, qui confond « non » et « pas répondu ».
 - **À faire** · Reflex · relecture : une `<legend>` qui pose la question, plutôt qu'un paragraphe au-dessus du groupe.
 - **À éviter** · Floor · relecture `colored-text-role` : un rond choisi à l'accent du Club, ou à une couleur passée en paramètre comme `CustomRadio`.
+- **À éviter** · Floor · relecture `meaning-by-color-alone` : une option choisie dite par la seule Teinte du Thème, sans son point.
 - **À éviter** · Floor · test `touch-target-too-small` : un rond de l'app sans sa ligne de 48 dp, comme les `Radio` de `LicenceYesNoChoice` hors de leur libellé.
 
 ## Jetons consommés
@@ -115,11 +119,13 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 |---|---|---|
 | `surface` | `#fcfdfe` | le fond du rond |
 | `background` | `#eef1f4` | le fond du rond désactivé |
+| `theme-tint` | `#e1e7ff` | la ligne de l'option choisie |
+| `theme-tint-strong` | `#cad7fc` | la même, au survol |
 | `field-border` | `#7a8796` | le filet du rond ; la bordure tiretée du désactivé |
-| `colored-text` | `#004aad` | le filet et le point du rond choisi |
+| `colored-text` | `#004aad` | le filet et le point du rond choisi ; le libellé et le cadre de l'option choisie |
 | `text` | `#15191e` | les libellés, la légende ; le filet au survol |
 | `text-muted` | `#56616e` | l'aide d'une option ; le désactivé |
-| `error` | `#ad2762` | le filet et le message d'erreur |
+| `error` | `#96184f` | le filet et le message d'erreur |
 | `focus` | `#15191e` | l'anneau de focus |
 | `focus-backing` | `#ffffff` | le contre-anneau de focus |
 | `focus-width` | 2 px | l'épaisseur de l'anneau |
@@ -132,9 +138,12 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | `font-size-caption` | 12 px | l'aide d'une option |
 | `line-height-caption` | 16 px | l'aide d'une option |
 | `radius-full` | 9999 px | le rond et le point |
-| `space-8` | 8 px | l'écart entre le rond et le libellé ; entre deux options en colonne |
-| `space-16` | 16 px | l'écart entre deux options en ligne |
-| `duration-fast` | 100 ms | le fondu du point |
+| `radius-control` | 4 px | l'arrondi de la ligne |
+| `space-4` | 4 px | entre deux options en colonne |
+| `space-8` | 8 px | l'écart entre le rond et le libellé, entre deux options en ligne ; le retrait de la ligne |
+| `space-12` | 12 px | le retrait d'une option encadrée |
+| `control-height` | 40 px | la hauteur d'une option encadrée sur le web |
+| `duration-fast` | 100 ms | la couleur au survol et au choix |
 | `target-pointer` | 24 px | la cible minimale sur le web |
 | `target-touch` | 48 px | la cible dans l'app |
 <!-- jetons:fin -->

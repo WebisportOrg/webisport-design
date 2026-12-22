@@ -8,6 +8,8 @@
 //     Cliquet, gardé tel quel ;
 //   - le skill `design-system`, copié du paquet dans `.claude/skills/design-system/`, à sa version
 //     (ADR 0007, récit 49).
+// À une montée, il dit aussi ce qui a changé dans les règles (#67) : il compare les `regles.md` du
+// skill déjà installé, d'une version antérieure, à ceux du paquet, avant de remplacer le skill.
 // Repris de Katalyx (`garde-fous/init.ts`).
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -103,6 +105,54 @@ function hooks(root: string): void {
   writeJson(path, { ...settings, hooks: all }, before)
 }
 
+interface InstalledRule {
+  level: string
+  checkers: string
+  statement: string
+}
+
+/** Une ligne d'un `regles.md` : identifiant, niveau, vérificateurs, énoncé, source. */
+const RULE_LINE = /^\| `([a-z0-9-]+)` \| (\S+) \| ([^|]+) \| (.+) \| [^|]* \|$/gm
+
+/** Les règles du Socle et d'une Gamme, lues dans la doc d'un skill. */
+function rulesOfSkill(skillFolder: string, range: Range): Map<string, InstalledRule> {
+  const rules = new Map<string, InstalledRule>()
+  for (const part of ['socle', range]) {
+    const path = join(skillFolder, 'doc', part, 'regles.md')
+    if (!existsSync(path)) continue
+    for (const [, id = '', level = '', checkers = '', statement = ''] of readFileSync(
+      path,
+      'utf8',
+    ).matchAll(RULE_LINE))
+      rules.set(id, { level, checkers, statement })
+  }
+  return rules
+}
+
+/** Une règle retirée garde sa ligne, « Retirée » en tête de son énoncé (Fiche Règles). */
+const isRetired = (rule: InstalledRule) => /^\W*Retirée(?!\p{L})/u.test(rule.statement)
+
+/** Ce qui change entre deux jeux de règles, une ligne par règle, triées par identifiant. */
+function ruleChanges(
+  before: Map<string, InstalledRule>,
+  after: Map<string, InstalledRule>,
+): string[] {
+  const ids = [...new Set([...before.keys(), ...after.keys()])].sort()
+  return ids.flatMap((id) => {
+    const old = before.get(id)
+    const now = after.get(id)
+    if (!now || isRetired(now)) return old && !isRetired(old) ? [`${id} : retirée`] : []
+    if (!old) return [`${id} : nouvelle, ${now.level}, ${now.checkers}`]
+    const parts = [
+      old.level === now.level ? '' : `${old.level} → ${now.level}`,
+      old.checkers === now.checkers ? '' : `${old.checkers} → ${now.checkers}`,
+      old.statement === now.statement ? '' : 'énoncé changé',
+    ].filter((part) => part !== '')
+    if (parts.length === 0) return []
+    return [`${id} : ${parts.join(', ')}${old.level === now.level ? `, ${now.level}` : ''}`]
+  })
+}
+
 /** Remplace la copie du skill par celle du paquet : un fichier retiré du skill disparaît. */
 function skill(root: string): void {
   const target = join(root, SKILL_TARGET)
@@ -133,6 +183,9 @@ export function init(
     write(`usage : ${USAGE_INIT}`)
     return false
   }
+  const installed = rulesOfSkill(join(root, SKILL_TARGET), range)
+  const changes =
+    installed.size === 0 ? [] : ruleChanges(installed, rulesOfSkill(skillSource(), range))
   script(root)
   hooks(root)
   skill(root)
@@ -141,5 +194,9 @@ export function init(
   write(
     `webisport-design init : Gamme ${range}, identité ${identity}, ${rules.length} règles actives ; script design:check, hooks de ${SETTINGS}, skill ${SKILL_TARGET} et ${CONFIGURATION} à jour. Lancer « npm run design:check », et absorber l’existant d’une règle nouvelle par « npx webisport-design verifier --absorber=<règle> ».`,
   )
+  if (changes.length > 0)
+    write(
+      `Règles changées depuis le skill installé (une règle Reflex admet une Levée, une règle Floor jamais) :\n${changes.map((c) => `  ${c}`).join('\n')}`,
+    )
   return true
 }

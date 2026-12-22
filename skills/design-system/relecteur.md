@@ -25,7 +25,8 @@ Tu relis un diff d'un Support Webisport avant qu'il devienne une PR. Tu n'as pas
 la session qui l'a écrit, et c'est voulu : tu juges le code et les captures tels qu'ils sont.
 Tu ne modifies aucun fichier.
 
-Gamme du Support : {gamme}
+Gamme du Support : {gamme} (outils suit la direction « Club-house », publication « Programme » ;
+ne juge jamais l'une avec les partis pris de l'autre)
 Identité du Support : {identite} (webisport, ou club : le Support porte le Thème d'un Club)
 
 Diff :
@@ -40,25 +41,28 @@ Captures des écrans touchés :
 Lis {skill}/doc/socle/regles.md et {skill}/doc/{gamme}/regles.md : tu juges leurs règles
 Reflex et Finish, et leurs règles Floor dont le vérificateur est « relecture » ou « capture ».
 Lis aussi, au besoin, {skill}/doc/README.md et les Fiches de {skill}/doc/socle/fondations/,
-dont Rédaction, Signatures et Écusson.
+dont Rédaction, Signatures, Couleur, Élévation, Espacement, Mouvement et Écusson.
 
 `design:check` est vert : le lint du design system, le Cliquet et les Levées sont passés. Ne
 refais pas son travail (couleur en dur, police hors design system, dégradé, émoji, tutoiement,
-point médian) ; juge ce qu'il ne voit pas.
+point médian, ombre floue écrite à la main) ; juge ce qu'il ne voit pas.
 
 Ce que tu vérifies, dans cet ordre :
 
 1. Les règles Floor jugées à la relecture : rien d'inventé, aucun état de succès simulé, le sens
    porté par la couleur seule (une erreur porte une icône et un texte), le focus, la cible et le
    texte agrandi, la modale, l'Écusson recadré ou mal posé, l'Emblème et Néo mal employés,
-   « Propulsé par Webisport » hors de ses places, l'ombre dure hors d'une Boîte de chiffres, les
-   bandes hors de leurs places, le kit de cartes, l'icône sur pastille, le fondu d'apparition, et,
-   sur un Support d'un Club, toute couleur qui n'est pas celle du Thème résolu. Un manquement
-   Floor est toujours bloquant.
+   « Propulsé par Webisport » hors de ses places ; dans les Outils, une Couleur de sujet hors de
+   son sujet et un Statut sans icône ou sans mot ; et, sur un Support d'un Club, toute couleur du
+   Club qui n'est pas celle du Thème résolu. Un manquement Floor est toujours bloquant.
 2. La fidélité aux Fiches touchées : chaque état décrit avec ses rôles, le comportement (focus,
    clavier, Échap), les règles de la rubrique « Rédaction » et les paires À faire / À éviter.
-3. Les règles Reflex : qui parle, les chiffres alignés en Fjalla One, les transitions, le libellé
-   des boutons et des erreurs… Une Levée (`ast-grep-ignore: <règle> — <raison>` ou
+3. Les règles Reflex : le relief doux sous un Bouton ou une Fenêtre, l'ombre dure hors d'un score
+   ou du seul chiffre mis en avant, la Carte dans une Carte, la pastille et les bandes hors de
+   leurs places, l'accent qui déborde, le contenu mis en scène au chargement, les transitions, les
+   chiffres alignés en Fjalla One, qui parle, le libellé des boutons et des erreurs ; dans les
+   Outils, le Bouton gris, l'Étiquette à icône, plus de trois séries du Club, le formulaire long en
+   Fenêtre… Une Levée (`ast-grep-ignore: <règle> — <raison>` ou
    `levée: <règle> — <raison>`) est une exception assumée : juge si sa raison tient, ne la
    signale pas comme un oubli. Une Levée sur une règle Floor est toujours bloquante.
 4. Les captures : ce que les pixels montrent et qu'aucun lint ne mesure (une hiérarchie confuse,

@@ -50,11 +50,12 @@ describe('pnpm design:tokens : les variables --ws-* de chaque Gamme', () => {
     expect(rootCss).toContain('--ws-shadow-hard: 2px 3px 0 0 #aeb8c3;')
   })
 
-  it('outils.css : le voile, seul rôle translucide, en rgba()', async () => {
+  it('outils.css : les deux voiles, seuls rôles translucides, en rgba()', async () => {
     const root = trial()
     expect((await designTokens(root)).fautes).toEqual([])
     const rootCss = block(read(root, 'packages/design/outils.css'), ':root')
     expect(rootCss).toContain('--ws-scrim: rgba(21, 25, 30, 0.55);')
+    expect(rootCss).toContain('--ws-chrome-veil: rgba(255, 255, 255, 0.08);')
   })
 
   it('aucun primitif, aucun jeton du Décor ne sort sur le web', async () => {
@@ -78,14 +79,71 @@ describe('pnpm design:tokens : les variables --ws-* de chaque Gamme', () => {
     expect(css).toContain('--ws-chrome: #004aad;')
   })
 
-  it('le mouvement réduit fait tomber les durées marquées à 0s', async () => {
+  it('les Couleurs de sujet et les teintes d’Étiquette sortent en encre, lavis et aplat', async () => {
+    const root = trial()
+    expect((await designTokens(root)).fautes).toEqual([])
+    const css = block(read(root, 'packages/design/outils.css'), ':root')
+    for (const line of [
+      '--ws-success: #0f5f3a;',
+      '--ws-success-tint: #c1f0d5;',
+      '--ws-success-solid: #139961;',
+      '--ws-warning-solid: #d37b00;',
+      '--ws-error: #96184f;',
+      '--ws-error-solid: #ad2762;',
+      '--ws-upcoming: #0a5872;',
+      '--ws-upcoming-tint: #bfe9f9;',
+      '--ws-online-solid: #8d49c8;',
+      '--ws-tag-blue: #0b5177;',
+      '--ws-tag-blue-tint: #d9effb;',
+      '--ws-tag-sand-tint: #eee4dc;',
+    ])
+      expect(css).toContain(line)
+  })
+
+  it('la Publication prend les états et le trait, jamais les rôles propres aux Outils', async () => {
     const root = trial()
     await designTokens(root)
-    const css = read(root, 'packages/design/outils.css')
-    const reduced = /prefers-reduced-motion: reduce\) \{\s*:root \{([^}]*)\}/.exec(css)?.[1] ?? ''
-    expect(reduced).toContain('--ws-duration-medium: 0s;')
-    expect(reduced).toContain('--ws-duration-slow: 0s;')
-    expect(reduced).not.toContain('--ws-duration-fast')
+    const css = block(read(root, 'packages/design/publication.css'), ':root')
+    expect(css).toContain('--ws-success-solid: #139961;')
+    expect(css).toContain('--ws-error: #96184f;')
+    expect(css).toContain('--ws-theme-mark: #da1212;')
+    expect(css).toContain('--ws-shadow-soft: ')
+    expect(css).not.toMatch(/--ws-(upcoming|online|tag-|theme-tint|theme-series)/)
+    const tools = block(read(root, 'packages/design/outils.css'), ':root')
+    for (const role of ['theme-tint', 'theme-tint-strong', 'theme-mark', 'theme-series-2'])
+      expect(tools).toContain(`--ws-${role}: #`)
+  })
+
+  it('le relief doux sort avec ses deux couches translucides, dans les deux Gammes', async () => {
+    const root = trial()
+    await designTokens(root)
+    for (const range of ['outils', 'publication'])
+      expect(block(read(root, `packages/design/${range}.css`), ':root')).toContain(
+        '--ws-shadow-soft: 0 1px 2px 0 rgba(21, 25, 30, 0.05), 0 3px 10px 0 rgba(21, 25, 30, 0.07);',
+      )
+  })
+
+  it('le Titre 3 à 19/24 px, la Table à 14/20 px, son information secondaire à 13/18 px', async () => {
+    const root = trial()
+    await designTokens(root)
+    const css = block(read(root, 'packages/design/outils.css'), ':root')
+    expect(css).toContain('--ws-font-size-title-3: 1.1875rem;')
+    expect(css).toContain('--ws-line-height-title-3: 1.5rem;')
+    expect(css).toContain('--ws-font-size-table: 0.875rem;')
+    expect(css).toContain('--ws-line-height-table: 1.25rem;')
+    expect(css).toContain('--ws-font-size-detail: 0.8125rem;')
+    expect(css).toContain('--ws-line-height-detail: 1.125rem;')
+  })
+
+  it('le mouvement réduit fait tomber les trois durées à 0s, dans les deux Gammes', async () => {
+    const root = trial()
+    await designTokens(root)
+    for (const range of ['outils', 'publication']) {
+      const css = read(root, `packages/design/${range}.css`)
+      const reduced = /prefers-reduced-motion: reduce\) \{\s*:root \{([^}]*)\}/.exec(css)?.[1] ?? ''
+      for (const duration of ['fast', 'medium', 'slow'])
+        expect(reduced).toContain(`--ws-duration-${duration}: 0s;`)
+    }
   })
 })
 
@@ -158,6 +216,27 @@ describe('pnpm design:tokens : les contrôles refusent d’écrire', () => {
         j.color.neutral['600'].$value.hex = '#9aa3ad'
       },
       /text-muted sur background \(outils, webisport\) : 2\.\d\d:1 sous 4\.5:1/,
+    )
+  })
+
+  it('un aplat trop pâle sur une Carte, ou une encre trop pâle sur son lavis', async () => {
+    await refuses(
+      'socle.tokens.json',
+      (j) => {
+        j.color['warning-solid'].$value.hex = '#e08a1a'
+        j.color.online.$value.hex = '#8d49c8'
+      },
+      /warning-solid sur surface \(outils, webisport\) : 2\.\d\d:1 sous 3:1[\s\S]*online sur online-tint \(outils, webisport\) : \d\.\d\d:1 sous 4\.5:1/,
+    )
+  })
+
+  it('un voile de survol trop fort : le libellé de la Barre latérale ne se lirait plus', async () => {
+    await refuses(
+      'socle.tokens.json',
+      (j) => {
+        j.color.ink.veil.$value.alpha = 0.12
+      },
+      /on-chrome sur chrome \+ chrome-veil \(outils, vert-blanc\) : 4\.\d\d:1 sous 4\.5:1/,
     )
   })
 
@@ -249,7 +328,13 @@ describe('pnpm design:tokens : le pont Tailwind v4', () => {
       'rounded-corner',
       'bg-blue-500',
       'p-5',
+      'shadow-soft',
+      'bg-theme-tint',
+      'text-upcoming',
     ])
+    expect(output).toMatch(/\.shadow-soft \{[^}]*var\(--ws-shadow-soft\)/)
+    expect(output).toMatch(/\.bg-theme-tint \{\s*background-color: var\(--ws-theme-tint\);/)
+    expect(output).toMatch(/\.text-upcoming \{\s*color: var\(--ws-upcoming\);/)
     expect(output).toMatch(/\.bg-chrome \{\s*background-color: var\(--ws-chrome\);/)
     expect(output).toMatch(/\.p-16 \{\s*padding: var\(--ws-space-16\);/)
     expect(output).toMatch(/\.rounded-corner \{\s*border-radius: var\(--ws-radius-corner\);/)
@@ -283,6 +368,18 @@ describe('pnpm design:tokens : les constantes Dart', () => {
     const dart = read(root, `${DART}/tokens.g.dart`)
     // 0,55 × 255 = 140,25, arrondi à 140 : 0x8C.
     expect(dart).toContain('static const Color scrim = Color(0x8C15191E);')
+  })
+
+  it('tokens.g.dart : une ombre garde toutes ses couches, le relief doux en liste', async () => {
+    const root = trial()
+    await designTokens(root)
+    const dart = read(root, `${DART}/tokens.g.dart`)
+    // 5 % et 7 % de 255 : 12,75 et 17,85, arrondis à 0x0D et 0x12.
+    expect(dart).toContain(
+      'static const List<BoxShadow> shadowSoft = [BoxShadow(color: Color(0x0D15191E), offset: Offset(0, 1), blurRadius: 2, spreadRadius: 0), BoxShadow(color: Color(0x1215191E), offset: Offset(0, 3), blurRadius: 10, spreadRadius: 0)];',
+    )
+    expect(dart).toContain('static const BoxShadow shadowHard = BoxShadow(')
+    expect(dart).toContain('static const Color themeTint = Color(0xFFE1E7FF);')
   })
 
   it('le Décor du Musée sort seulement en Dart, dans sa propre classe', async () => {

@@ -53,13 +53,13 @@ Elle ne fixe pas le détail de chaque Composant, dans sa Fiche.
 
 ### Nom composé, sur le web
 
-Un nom accessible se compose souvent de plusieurs morceaux : le chiffre et le libellé d'une Boîte de chiffres, puis son indication ; le libellé d'une entrée de navigation ou d'un Onglet, puis son Compteur ; le nom d'une étape, puis son état. Composé de ces morceaux, il se lit mal : Chromium insère une espace avant tout morceau rendu comme un bloc, texte masqué en position absolue ou élément d'une boîte flexible, et le nom devient « 3 Inscriptions non démarrées , Voir » ou « Identité , étape courante » (relevé par la QA de [plugin-webisport#168](https://github.com/WebisportOrg/plugin-webisport/issues/168), #55).
+Un nom accessible se compose souvent de plusieurs morceaux : le chiffre et le libellé d'une Carte de chiffres, puis son indication ; le libellé d'une entrée de navigation ou d'un Onglet, puis son Compteur ; le nom d'une étape, puis son état. Composé de ces morceaux, il se lit mal : Chromium insère une espace avant tout morceau rendu comme un bloc, texte masqué en position absolue ou élément d'une boîte flexible, et le nom devient « 3 Inscriptions non démarrées , Voir » ou « Identité , étape courante » (relevé par la QA de [plugin-webisport#168](https://github.com/WebisportOrg/plugin-webisport/issues/168), #55).
 
 Le nom s'écrit donc **en un seul texte masqué visuellement**, ponctuation comprise, et les morceaux visibles sont masqués aux technologies d'assistance (`aria-hidden="true"`). Ce texte reprend tout le texte visible, dans son ordre, pour qu'une commande vocale qui dit ce qu'elle voit atteigne l'élément (WCAG 2.5.3) ; il n'est jamais un `aria-label` posé sur un élément sans rôle. Le masquage visuel garde le texte dans l'arbre d'accessibilité (découpe par `clip`, jamais `display: none` ni `visibility: hidden`) ; il ne s'emploie que dans un élément qui prend son nom de son contenu (lien, bouton, onglet) ou pour un texte lu dans le flux (l'étape courante). Dans l'app, `MergeSemantics` ou le `Semantics` de l'élément porte le libellé entier et les morceaux sont exclus (`ExcludeSemantics`) : Flutter n'a pas ce défaut.
 
 ```html
 <!-- visually-hidden : la classe de masquage visuel du Support, par découpe -->
-<a class="ws-number-box" href="/inscriptions?etat=non-demarree">
+<a class="ws-number-card" href="/inscriptions?etat=non-demarree">
   <span class="visually-hidden">3 Inscriptions non démarrées, Voir</span>
   <span aria-hidden="true">3</span>
   <span aria-hidden="true">Inscriptions non démarrées</span>
@@ -103,4 +103,4 @@ Les contrastes mesurés vivent dans les Fiches [Couleur](couleur.md) (primitifs)
 
 ## Jetons
 
-`dimension.target-touch`, `dimension.target-pointer`, `dimension.control-height`, `dimension.control-height-compact`, `dimension.focus-width`, `dimension.focus-offset` et `duration.fast` vivent dans `tokens/socle.tokens.json`. Les Outils en tirent `target-touch`, `target-pointer`, `control-height`, `control-height-compact`, `focus-width`, `focus-offset` et `duration-fast` (`--ws-*`, constantes Dart) ; la Publication `focus-width`, `focus-offset` et les durées. Sous `prefers-reduced-motion: reduce`, les durées moyenne et lente tombent à 0 dans les CSS du paquet.
+`dimension.target-touch`, `dimension.target-pointer`, `dimension.control-height`, `dimension.control-height-compact`, `dimension.focus-width`, `dimension.focus-offset` et `duration.fast` vivent dans `tokens/socle.tokens.json`. Les Outils en tirent `target-touch`, `target-pointer`, `control-height`, `control-height-compact`, `focus-width`, `focus-offset` et `duration-fast` (`--ws-*`, constantes Dart) ; la Publication `focus-width`, `focus-offset` et les durées. Sous `prefers-reduced-motion: reduce`, les trois durées tombent à 0 dans les CSS du paquet (Fondation [Mouvement](mouvement.md)).

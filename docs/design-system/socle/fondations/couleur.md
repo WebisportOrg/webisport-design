@@ -1,24 +1,48 @@
 ---
 nom: Couleur
 statut: Spécifiée
-resume: Les couleurs primitives du Socle (identité Webisport, encres, neutres, chrome de repli, états), le Thème de Club qu'elles accueillent, et les paires de contraste qu'elles tiennent.
+resume: Les couleurs du Socle (identité Webisport, encres, neutres, cinq Couleurs de sujet, teintes de classement), le Thème de Club qu'elles accueillent, une couleur pour un sujet, et les paires de contraste.
 ---
 
 # Couleur
 
 ## Rôle
 
-La Couleur fixe toutes les valeurs brutes de couleur de Webisport : les deux couleurs de l'identité et leur variante foncée, deux encres, une rampe de neutres légèrement bleutés, le chrome de repli et les trois couleurs d'état avec leur lavis. Une Gamme n'en crée aucune : elle les choisit par des rôles (`background`, `surface`, `text`, `line`, `error`…), écrits dans la source des jetons avec leur usage, ce qu'il faut éviter et leurs paires de contraste.
+La Couleur fixe toutes les valeurs brutes de couleur de Webisport : les deux couleurs de l'identité et leur variante foncée, deux encres, une rampe de neutres légèrement bleutés, le chrome de repli, cinq Couleurs de sujet en trois valeurs chacune, et quatre teintes de classement. Une Gamme n'en crée aucune : elle les choisit par des rôles (`background`, `surface`, `text`, `line`, `error`…), écrits dans la source des jetons avec leur usage, ce qu'il faut éviter et leurs paires de contraste.
 
-Le **Thème de Club** n'est pas une valeur du Socle : un Club fixe deux couleurs, et la règle de dérivation (ADR 0004 et 0006, `packages/design/src/theme/`) en calcule le Thème résolu : `chrome` et `accent` en aplats exacts, leurs encres `on-chrome` et `on-accent`, et `colored-text`, le texte coloré dérivé du chrome. Un Club ne touche jamais aux neutres, aux états, au focus ni au désactivé. L'identité Webisport passe par la même règle : le bleu fait le chrome, le rouge l'accent.
+Deux principes (ADR 0015 et 0016) :
 
-Deux points de la règle de dérivation, où le conseil s'est divisé, ont été tranchés par Victor (#21) : une couleur est quasi blanche à partir d'un ton HCT de 90, sans borne de chroma (Gemini Neon en ajoutait une sous 20) ; et quand le chrome passe au repli, l'accent est celle des deux couleurs qui contraste le plus avec le chrome de repli, où il se pose en aplat, et non plus la plus foncée (proposition d'Opus). Ce second point change les rôles : la règle passe en version 2.
+- **La couleur du Club est partout**, par des rôles que seule la dérivation calcule : le chrome, une teinte pâle, des touches d'accent.
+- **Une couleur, un sujet** : toute autre couleur dit quelque chose, la même chose sur tous les écrans. Vert, l'argent reçu ; orange, ce qui reste à traiter ; rose, ce qui est en retard. Dans les Outils, employer une de ces couleurs hors de son sujet est Floor (`one-color-one-subject`).
 
-Le texte coloré tient 4,5:1 sur chaque fond clair où il se pose : `background` et `surface`, et depuis la version 3 de la règle les trois lavis `success-tint`, `warning-tint` et `error-tint`, où se pose le Lien d'un Avis des Outils (#55). Sous un chrome proche de l'erreur, il tombait à 4,11:1 sur le lavis d'erreur ; il s'assombrit désormais un peu plus, à sa teinte, plutôt que de faire d'un Lien sur un lavis une exception à `colored-text-role`.
+Elle ne fixe pas : l'ombre dure ([Signatures](signatures.md)), le relief doux et le voile des dialogues ([Élévation](elevation.md)), l'emploi des séries dans un graphique (Fondation Graphiques des Outils), ni les rôles de chaque Gamme, qui vivent dans `tokens/outils.tokens.json` et `tokens/publication.tokens.json`. Il n'y a pas de thème sombre en v1 (ADR 0005).
 
-Elle ne fixe pas : l'ombre dure ([Signatures](signatures.md)), le voile des dialogues ([Élévation](elevation.md)), ni les rôles de chaque Gamme, qui vivent dans `tokens/outils.tokens.json` et `tokens/publication.tokens.json`. Il n'y a pas de thème sombre en v1 (ADR 0005).
+Les valeurs de l'identité sont celles de l'ADR 0002, les Couleurs de sujet et les teintes de classement celles de l'ADR 0015. Les autres ont été relevées dans les prototypes (`proto/direction-outils` au commit `2f78a3e`, noté O, et `proto/direction-publication` au commit `eef04fe`, noté P), puis tranchées par le conseil d'agents du ticket #18 (Opus 5.5, GPT 6.1 Sol, Gemini Neon) ; la colonne Provenance donne leur origine. Le désactivé, où le conseil s'est divisé, a été tranché par Victor (#21) : aucune valeur de cette Fiche ne reste « à arbitrer ».
 
-Les valeurs de l'identité sont celles de l'ADR 0002. Les autres ont été relevées dans les prototypes (`proto/direction-outils` au commit `2f78a3e`, noté O, et `proto/direction-publication` au commit `eef04fe`, noté P), puis tranchées par le conseil d'agents du ticket #18 (Opus 5.5, GPT 6.1 Sol, Gemini Neon) ; la colonne Provenance donne leur origine. Le désactivé, où le conseil s'est divisé, a été tranché par Victor (#21) : aucune valeur de cette Fiche ne reste « à arbitrer ».
+### Le Thème de Club
+
+Un Thème de Club n'est pas une valeur du Socle : un Club fixe deux couleurs, et la règle de dérivation, en version 4 (ADR 0004, 0006 et 0015, `packages/design/src/theme/`), en calcule le Thème résolu. Un Club ne touche jamais aux neutres, aux Couleurs de sujet, au focus ni au désactivé. L'identité Webisport passe par la même règle : le bleu fait le chrome, le rouge l'accent.
+
+| Rôle | Ce que c'est | Où il se pose | Gammes |
+|---|---|---|---|
+| `chrome`, `on-chrome` | la couleur la plus foncée, en aplat exact, et son encre | l'en-tête, la navigation, le Bouton principal, la 1ʳᵉ série d'un graphique | les deux |
+| `accent`, `on-accent` | l'autre couleur, en aplat exact, et son encre | des touches rares, voir plus bas | les deux |
+| `colored-text` | le texte coloré, dérivé du chrome | un lien, un onglet actif, un texte coloré sur fond clair | les deux |
+| `theme-mark` | l'accent, ou le chrome si l'accent est quasi blanc | le trait oblique, sur fond clair | les deux |
+| `theme-tint` | la Teinte du Thème, pâle | Bouton secondaire, élément actif ou coché, pastille du sujet « Club », Portrait, fond des barres et des anneaux | Outils |
+| `theme-tint-strong` | la même, appuyée | le survol et l'appui de ce qui est à la Teinte du Thème ; le disque de l'étape courante | Outils |
+| `theme-series-2`, `theme-series-3` | la 2ᵉ et la 3ᵉ série | un graphique, la 3ᵉ jamais en courbe | Outils |
+
+- **La Teinte du Thème et les séries viennent du chrome**, ou de l'autre couleur du Club quand le chrome est presque gris ou au repli : l'interface d'un Club « Jaune et ciel » ou « Noir et orange » n'est pas grise.
+- **Le texte coloré** tient 4,5:1 sur chaque fond clair où il se pose : `background`, `surface`, les deux teintes du Thème et les cinq Lavis. Il descend de ton jusque-là, à la teinte du chrome. Il n'y a pas d'autre encre du Club.
+- **L'accent est rare** (`accent-is-rare`) : le filet de l'entrée active du menu, le trait oblique, les bandes, et l'onglet actif de la navigation basse des apps. Le Bouton principal est au chrome. Quasi blanc, l'accent ne sert que sur le chrome ; `theme-mark` règle le cas du trait oblique. Le filet aux deux couleurs des E-mails du club, fixé par l'ADR 0010, reste.
+- **Un rôle qui manque** à un Thème enregistré avant la version 4 prend son repli, écrit dans les vecteurs : le fond d'écran pour les teintes, le chrome pour le trait et les séries. Un Support ne dérive jamais rien.
+
+Une couleur est quasi blanche à partir d'un ton HCT de 90. Quand le chrome passe au repli, l'accent est celle des deux couleurs qui contraste le plus avec lui (tranché par Victor, #21).
+
+### Quand la couleur du Club ressemble à un sujet
+
+Un Club vert approche du succès, un Club rouge de l'erreur, un Club bleu canard du cyan. **La teinte du Club est pâle, les Lavis des sujets sont vifs**, et l'écart ne suffit jamais seul : un Statut porte toujours une icône et un mot. On ne corrige pas la couleur d'un Club pour l'éloigner d'un sujet, et ses Boutons secondaires gardent sa teinte. La règle de dérivation avertit un Club dont une couleur est proche de l'aplat de l'erreur.
 
 ## Règles
 
@@ -27,8 +51,10 @@ Les valeurs de l'identité sont celles de l'ADR 0002. Les autres ont été relev
 - **Règle** · Floor · lint `manual-role-override` : aucun rôle n'est surchargé à la main, ni `--ws-*` redéfini hors du bloc injecté depuis le Thème résolu.
 - **Règle** · Floor · relecture `raw-club-color` : un Support d'un Club n'emploie que le Thème résolu, jamais une couleur saisie par le Club.
 - **Règle** · Floor · lint `accent-as-error` : l'accent et le rouge `#DA1212` ne signalent jamais une erreur.
-- **Règle** · Floor · relecture `meaning-by-color-alone` : une couleur d'état est toujours doublée d'une icône et d'un texte.
-- **Règle** · Reflex · relecture : l'accent est rare (onglet actif, élément de menu actif, filet, bouton d'action principal) ; l'aplat de couleur vient du chrome.
+- **Règle** · Floor · relecture `meaning-by-color-alone` : une Couleur de sujet est toujours doublée d'un mot, et un Statut d'une icône et d'un mot.
+- **Règle** · Reflex · relecture `accent-is-rare` : l'accent se limite au filet de l'entrée active, au trait oblique, aux bandes et à l'onglet actif de la navigation basse des apps ; le Bouton principal est au chrome.
+- **Règle** · Reflex · relecture : la Teinte du Thème dit « le Club », « actif » ou « cliquable », jamais un état ni un classement.
+- **Règle** · Floor · test `contrast-pairs` : l'aplat d'un sujet (`-solid`) ne porte jamais de texte ; il se pose sur `surface`.
 - **Règle** · Reflex · relecture : le chrome et l'accent ne se posent jamais l'un sur l'autre en texte ; l'accent se pose sur le chrome en aplat, avec `on-accent` dedans.
 - **Règle** · Floor · relecture `focus-ring` : le focus est l'anneau double `color.focus` et `color.focus-backing`, jamais une couleur du Thème.
 
@@ -36,7 +62,7 @@ Les valeurs de l'identité sont celles de l'ADR 0002. Les autres ont été relev
 
 ### L'identité Webisport
 
-Le bleu fait le chrome, le rouge un accent d'action rare. Le bleu nuit est la variante foncée du bleu (fonds des cartons vidéo, bloc d'ouverture de webisport.com), pas une troisième couleur.
+Le bleu fait le chrome, le rouge un accent rare. Le bleu nuit est la variante foncée du bleu (fonds des cartons vidéo, bloc d'ouverture de webisport.com), pas une troisième couleur.
 
 <!-- jetons:debut couleur-identite -->
 | Jeton | Valeur | Emploi | Provenance |
@@ -55,6 +81,7 @@ La règle de dérivation pose sur chaque aplat celle des deux encres qui contras
 | Jeton | Valeur | Emploi | Provenance |
 |---|---|---|---|
 | `color.ink.light` | `#ffffff` | l'encre sur un aplat foncé (chrome, accent foncé) | ADR 0002 ; conseil #18 |
+| `color.ink.veil` | `rgba(255, 255, 255, 0.08)` | le voile clair d'un survol sur le chrome : l'encre claire à 8 % d'opacité | tranché par Victor, #65 |
 | `color.ink.dark` | `#15191e` | le texte sur fond clair, l'encre sur un aplat clair | O:l.143, P:l.138 ; conseil #18 |
 <!-- jetons:fin -->
 
@@ -96,19 +123,63 @@ Un anneau double, fixe, jamais pris au Thème du Club (ADR 0009) : l'anneau `col
 | `color.focus-backing` | `#ffffff` | le contre-anneau, dans le décalage | ADR 0009 ; conseil #18 |
 <!-- jetons:fin -->
 
-### Les couleurs d'état
+### Les Couleurs de sujet
 
-Fixes, communes aux deux Gammes, jamais prises au Thème du Club. Chacune a un lavis, le fond d'un Statut ou d'un Avis, mélange de l'état et de la carte à 13 % (O:l.190). L'attention est assombrie par rapport au prototype (5,30:1 sur son lavis au lieu de 4,57:1). L'erreur, framboise foncé à 0° de teinte HCT, s'écarte de 26,3° du rouge `#da1212` et de 23,5° du rouge de la Démo foot (récit 42) ; la règle de dérivation avertit un Club dont une couleur est à moins de 20° de sa teinte. Il n'y a pas de couleur d'information en v1 : un Avis d'information est neutre (lavis `color.neutral.100`, icône et texte), pour ne pas se confondre avec le chrome bleu de nombreux Thèmes.
+Cinq couleurs fixes, jamais prises au Thème du Club. Chacune désigne un sujet et un seul :
 
-<!-- jetons:debut couleur-etats -->
+| Couleur | Sujet | Exemple | Gammes |
+|---|---|---|---|
+| Vert, `success` | l'argent reçu, le succès, la présence | « Encaissé 12 400 € », « Présent » | les deux |
+| Orange, `warning` | ce qui est à traiter, ce qui reste à encaisser | « À relire », « Reste 3 100 € » | les deux |
+| Rose, `error` | ce qui est en retard ou refusé, l'erreur, l'absence | « En retard », « Forfait » | les deux |
+| Cyan, `upcoming` | ce qui est à venir ou programmé | « Prochaine échéance le 12 mars » | Outils |
+| Violet, `online` | l'app et le paiement en ligne | « Compte app créé », « Payé en ligne » | Outils |
+
+Le sujet principal d'un Support (les licenciés, dans le tableau de bord) prend la couleur du Club. Un Support qui n'a pas un de ces sujets n'emploie pas sa couleur, et n'en donne pas un autre à une couleur : sans sujet, il prend le neutre ou la couleur du Club. Un sujet nouveau se décide dans le design system.
+
+Chaque couleur a **trois valeurs**, chacune à sa place :
+
+- **le nom nu est l'encre** : le texte et l'icône du sujet, sur son Lavis ou sur un fond clair ;
+- **`-tint` est le Lavis** : le fond d'un Statut ou d'une pastille, jamais celui d'un Avis ni d'une page, qu'il écraserait ;
+- **`-solid` est l'aplat** : un filet, une barre, un anneau, une courbe, sur `surface`. Il ne porte jamais de texte.
+
+<!-- jetons:debut couleur-sujets -->
 | Jeton | Valeur | Emploi | Provenance |
 |---|---|---|---|
-| `color.success` | `#136f45` | succès, présence, paiement reçu | O:l.158-161 |
-| `color.success-tint` | `#deebe6` | le lavis du succès | O:l.190 |
-| `color.warning` | `#8a4f00` | attention, en attente | O:l.158-161, assombri ; conseil #18 |
-| `color.warning-tint` | `#ede6dd` | le lavis de l'attention | O:l.190 ; conseil #18 |
-| `color.error` | `#ad2762` | erreur, refus, absence | conseil #18 |
-| `color.error-tint` | `#f2e1ea` | le lavis de l'erreur | O:l.190 ; conseil #18 |
+| `color.success` | `#0f5f3a` | l'encre : argent reçu, succès, présence | ADR 0015 |
+| `color.success-tint` | `#c1f0d5` | le Lavis | ADR 0015 |
+| `color.success-solid` | `#139961` | l'aplat | ADR 0015 |
+| `color.warning` | `#7a4300` | l'encre : à traiter, reste à encaisser | ADR 0015 |
+| `color.warning-tint` | `#ffe4c0` | le Lavis | ADR 0015 |
+| `color.warning-solid` | `#d37b00` | l'aplat | ADR 0015 |
+| `color.error` | `#96184f` | l'encre : en retard, refusé, erreur, absence | ADR 0015 |
+| `color.error-tint` | `#ffd4e9` | le Lavis | ADR 0015 |
+| `color.error-solid` | `#ad2762` | l'aplat | ADR 0015 |
+| `color.upcoming` | `#0a5872` | l'encre : à venir, programmé | ADR 0015 |
+| `color.upcoming-tint` | `#bfe9f9` | le Lavis | ADR 0015 |
+| `color.upcoming-solid` | `#1191b7` | l'aplat | ADR 0015 |
+| `color.online` | `#662493` | l'encre : l'app, le paiement en ligne | ADR 0015 |
+| `color.online-tint` | `#f1d6fe` | le Lavis | ADR 0015 |
+| `color.online-solid` | `#8d49c8` | l'aplat | ADR 0015 |
+<!-- jetons:fin -->
+
+L'aplat de l'erreur, framboise foncé à 0° de teinte HCT, s'écarte de 26,3° du rouge `#da1212` et de 23,5° du rouge de la Démo foot (récit 42) : c'est sur lui que se mesure l'avertissement d'un Club proche de l'erreur, à moins de 20°. Il n'y a pas de couleur d'information : un Avis d'information est neutre, pour ne pas se confondre avec le chrome bleu de nombreux Thèmes.
+
+### Les teintes de classement
+
+Quatre teintes fixes, sans signification, pour les Étiquettes des Outils seulement. Le Support les attribue dans une seule table : une valeur garde la sienne sur tous les écrans, et plusieurs valeurs peuvent partager la même. La valeur la plus courante d'une liste (« Joueur ») reste neutre, comme une liste que le Club saisit librement. Une Étiquette n'a ni icône, ni Teinte du Thème, ni Couleur de sujet (`tag-neutral-or-reserved`).
+
+<!-- jetons:debut couleur-classement -->
+| Jeton | Valeur | Emploi | Provenance |
+|---|---|---|---|
+| `color.tag-blue` | `#0b5177` | l'encre de la teinte bleue | ADR 0015 |
+| `color.tag-blue-tint` | `#d9effb` | son fond | ADR 0015 |
+| `color.tag-indigo` | `#4c3796` | l'encre de la teinte indigo | ADR 0015 |
+| `color.tag-indigo-tint` | `#e8e2fb` | son fond | ADR 0015 |
+| `color.tag-teal` | `#0b5a5e` | l'encre de la teinte bleu canard | ADR 0015 |
+| `color.tag-teal-tint` | `#d3f0f1` | son fond | ADR 0015 |
+| `color.tag-sand` | `#654029` | l'encre de la teinte sable | ADR 0015 |
+| `color.tag-sand-tint` | `#eee4dc` | son fond | ADR 0015 |
 <!-- jetons:fin -->
 
 ### Le désactivé
@@ -137,10 +208,25 @@ Les seuils : 4,5:1 pour un texte, 3:1 pour un texte de 24 px ou de 18,5 px gras 
 | `color.ink.light` | `color.webisport.red` | 4,5:1 | 5,15:1 | oui |
 | `color.ink.light` | `color.webisport.night` | 4,5:1 | 13,62:1 | oui |
 | `color.ink.light` | `color.fallback-chrome` | 4,5:1 | 15,44:1 | oui |
-| `color.success` | `color.success-tint` | 4,5:1 | 5,05:1 | oui |
-| `color.warning` | `color.warning-tint` | 4,5:1 | 5,30:1 | oui |
-| `color.error` | `color.error-tint` | 4,5:1 | 5,15:1 | oui |
-| `color.error` | `color.neutral.100` | 4,5:1 | 5,71:1 | oui |
+| `color.success` | `color.success-tint` | 4,5:1 | 6,14:1 | oui |
+| `color.success` | `color.neutral.100` | 4,5:1 | 6,81:1 | oui |
+| `color.warning` | `color.warning-tint` | 4,5:1 | 6,50:1 | oui |
+| `color.warning` | `color.neutral.100` | 4,5:1 | 7,04:1 | oui |
+| `color.error` | `color.error-tint` | 4,5:1 | 6,23:1 | oui |
+| `color.error` | `color.neutral.100` | 4,5:1 | 7,29:1 | oui |
+| `color.upcoming` | `color.upcoming-tint` | 4,5:1 | 6,12:1 | oui |
+| `color.upcoming` | `color.neutral.100` | 4,5:1 | 6,98:1 | oui |
+| `color.online` | `color.online-tint` | 4,5:1 | 7,05:1 | oui |
+| `color.online` | `color.neutral.100` | 4,5:1 | 8,27:1 | oui |
+| `color.success-solid` | `color.neutral.0` | 3:1 | 3,58:1 | oui |
+| `color.warning-solid` | `color.neutral.0` | 3:1 | 3,12:1 | oui |
+| `color.error-solid` | `color.neutral.0` | 3:1 | 6,35:1 | oui |
+| `color.upcoming-solid` | `color.neutral.0` | 3:1 | 3,58:1 | oui |
+| `color.online-solid` | `color.neutral.0` | 3:1 | 5,26:1 | oui |
+| `color.tag-blue` | `color.tag-blue-tint` | 4,5:1 | 7,19:1 | oui |
+| `color.tag-indigo` | `color.tag-indigo-tint` | 4,5:1 | 7,28:1 | oui |
+| `color.tag-teal` | `color.tag-teal-tint` | 4,5:1 | 6,63:1 | oui |
+| `color.tag-sand` | `color.tag-sand-tint` | 4,5:1 | 7,23:1 | oui |
 | `color.neutral.500` | `color.neutral.0` | 3:1 | 3,59:1 | oui |
 | `color.neutral.500` | `color.neutral.100` | 3:1 | 3,23:1 | oui |
 | `color.focus` | `color.neutral.100` | 3:1 | 15,57:1 | oui |
@@ -148,6 +234,8 @@ Les seuils : 4,5:1 pour un texte, 3:1 pour un texte de 24 px ou de 18,5 px gras 
 | `color.neutral.300` | `color.neutral.0` | 3:1 | 1,76:1 | non |
 | `color.neutral.200` | `color.neutral.0` | 3:1 | 1,28:1 | non |
 <!-- jetons:fin -->
+
+Un aplat ne tient pas toujours 4,5:1 : il ne porte donc jamais de texte. La 3ᵉ série d'un graphique ne tient pas 3:1 sur une Carte : elle est déclarée hors courbe, nom et valeur écrits à côté.
 
 Échecs connus : le filet appuyé et le filet décoratif ne tiennent pas 3:1. Ils ne sont donc jamais la seule limite d'un champ ou d'un bouton, qui prend `color.neutral.500` (rôle `field-border`). Le contre-anneau de focus tient sur chaque chrome par construction : tout chrome tient le blanc à 4,5:1 (ADR 0004).
 
@@ -157,12 +245,16 @@ Les seuils : 4,5:1 pour un texte, 3:1 pour un texte de 24 px ou de 18,5 px gras 
 - **À éviter** · Floor · lint `hardcoded-color` : recopier un hex du Thème d'un Club ou du Socle dans un Support.
 - **À faire** · Floor · relecture `meaning-by-color-alone` : afficher « Absent » avec l'icône d'erreur et son libellé dans un Statut.
 - **À éviter** · Floor · lint `accent-as-error` : colorer un message d'erreur à l'accent du Thème.
-- **À faire** · Reflex · relecture : poser l'onglet actif en aplat d'accent avec `on-accent`, sur le chrome.
+- **À faire** · Reflex · relecture `accent-is-rare` : poser l'onglet actif de la navigation basse d'une app en aplat d'accent avec `on-accent`, sur le chrome.
+- **À éviter** · Reflex · relecture `accent-is-rare` : un Bouton principal à l'accent ; il est au chrome.
+- **À faire** · Reflex · relecture : l'argent reçu en vert partout, du chiffre clé au graphique et au Statut « Payé ».
+- **À éviter** · Reflex · relecture : une Teinte du Thème pour dire « payé » ou pour classer une catégorie.
+- **À éviter** · Floor · test `contrast-pairs` : un texte blanc sur `success-solid` ou `warning-solid`.
 - **À éviter** · Reflex · relecture : écrire un lien à l'accent sur fond clair ; il prend `colored-text`.
 
 ## Jetons
 
-Les primitifs de cette Fiche vivent dans `tokens/socle.tokens.json` ; une Gamme les choisit par ses rôles (`background`, `surface`, `text`, `text-muted`, `line`, `line-strong`, `field-border`, `focus`, `focus-backing`, `shadow-color`, `success`, `success-tint`, `warning`, `warning-tint`, `error`, `error-tint`). Le Thème résolu ajoute `chrome`, `on-chrome`, `accent`, `on-accent` et `colored-text`.
+Les primitifs de cette Fiche vivent dans `tokens/socle.tokens.json` ; une Gamme les choisit par ses rôles (`background`, `surface`, `text`, `text-muted`, `line`, `line-strong`, `field-border`, `focus`, `focus-backing`, `shadow-color`, et `success`, `warning`, `error`, chacun avec `-tint` et `-solid`). Les Outils ont en plus `upcoming` et `online`, sous les mêmes trois formes, et `tag-blue`, `tag-indigo`, `tag-teal`, `tag-sand`, chacun avec son fond `-tint`. Le Thème résolu ajoute les rôles du tableau « Le Thème de Club ».
 
 - **Web** : variables `--ws-*` de `@webisport/design/outils.css` et `publication.css`, le pont Tailwind `@webisport/design/tailwind.css` ; les rôles du Thème sont injectés depuis le Thème résolu par le plugin.
 - **Flutter** : constantes de `webisport_design` (`tokens.g.dart`), et le `ThemeData` construit depuis le Thème résolu.

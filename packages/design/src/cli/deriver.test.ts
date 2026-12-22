@@ -29,7 +29,7 @@ describe('webisport-design deriver', () => {
     )
     expect(r.code).toBe(0)
     expect(readTheme(join(r.dossier, 'theme.json'))).toMatchObject({
-      version: 3,
+      version: 4,
       color1: '#eec21b',
       color2: '#162657',
       chrome: '#162657',
@@ -41,7 +41,7 @@ describe('webisport-design deriver', () => {
       accentNearWhite: false,
       warnings: [],
     })
-    expect(r.stdout).toContain('theme.json : Thème résolu écrit (règle v3)')
+    expect(r.stdout).toContain('theme.json : Thème résolu écrit (règle v4)')
   })
 
   it('montre les avertissements sur stderr, sans bloquer', () => {
@@ -69,11 +69,16 @@ describe('webisport-design deriver', () => {
     const folder = mkdtempSync(join(tmpdir(), 'webisport-deriver-'))
     const output = join(folder, 'theme.json')
     const args = ['deriver', '--couleur-1', '#1b32b5', '--couleur-2', '#dd3333', '--sortie', output]
-    writeFileSync(output, JSON.stringify({ version: 1, color1: '#1b32b5', color2: '#dd3333' }))
-    expect(webisportDesign(...args).stdout).toContain('Thème résolu recalculé (règle v1 → v3)')
+    for (const version of [1, 2, 3]) {
+      writeFileSync(output, JSON.stringify({ version, color1: '#1b32b5', color2: '#dd3333' }))
+      expect(webisportDesign(...args).stdout).toContain(
+        `Thème résolu recalculé (règle v${version} → v4)`,
+      )
+      expect(readTheme(output)).toMatchObject({ version: 4, themeTint: '#e6e6ff' })
+    }
     const written = readFileSync(output, 'utf8')
     const r = webisportDesign(...args)
-    expect(r.stdout).toContain('Thème résolu à jour (règle v3)')
+    expect(r.stdout).toContain('Thème résolu à jour (règle v4)')
     expect(readFileSync(output, 'utf8')).toBe(written)
   })
 

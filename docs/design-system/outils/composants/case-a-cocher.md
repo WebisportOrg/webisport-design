@@ -4,7 +4,7 @@ statut: Spécifiée
 identifiant: [Checkbox]
 plateformes: [flutter, php, react]
 theme: [dérivé]
-resume: Dit oui ou non à une option, ou en coche plusieurs dans un groupe ; cochée, elle prend le texte dérivé du chrome.
+resume: Dit oui ou non à une option, ou en coche plusieurs dans un groupe ; cochée, elle prend la Teinte du Thème et sa coche.
 ---
 
 # Case à cocher
@@ -22,17 +22,19 @@ La Case à cocher dit oui ou non à une option qui prendra effet à l'envoi d'un
 
 1. **Cible** : un `<input type="checkbox">` natif, sans apparence du système (`appearance: none`), dessiné par le Support ; avec son libellé, il couvre au moins `target-pointer` (24 px) sur le web et `target-touch` (48 dp) dans l'app.
 2. **Case** : un carré de 18 px (celui du prototype de Webigestion et de Material, lisible à côté d'un libellé de 14 à 16 px), au rayon `radius-control`, sur `surface`, au filet de 1 px `field-border`.
-3. **Coche** ou **trait** : l'icône `check` (cochée) ou `remove` (indéterminée) de Material Symbols Rounded, en `surface`, sur la case pleine de `colored-text`.
+3. **Coche** ou **trait** : l'icône `check` (cochée) ou `remove` (indéterminée) de Material Symbols Rounded, en `surface`, sur la case pleine de `colored-text`. La teinte seule serait trop pâle pour porter l'état : c'est la case pleine qui le dit.
 4. **Libellé** : un `<label>` à droite, à `space-8` de la case, en `text`, à la taille du corps de l'écran (`font-size-body-dense` sur le web, `font-size-body` dans l'app) ; tout le libellé est cliquable.
-5. **Aide** et **erreur** : sous le libellé, alignées sur lui, comme celles du [Champ](champ.md).
-6. **Groupe** (facultatif) : un `<fieldset>` et sa `<legend>`, au style du libellé d'un Champ, quand plusieurs cases répondent à une même question.
+5. **Ligne** : la case et son libellé, sur une même ligne au rayon `radius-control`, retrait de `space-8` de chaque côté. Cochée, la ligne prend la Teinte du Thème, `theme-tint`, et son libellé `colored-text`. **Encadrée**, elle porte en plus un filet de 1 px `field-border`, qui passe à `colored-text` quand elle est cochée, un retrait de `space-12` et la hauteur du [Bouton](bouton.md).
+6. **Aide** et **erreur** : sous le libellé, alignées sur lui, comme celles du [Champ](champ.md).
+7. **Groupe** (facultatif) : un `<fieldset>` et sa `<legend>`, au style du libellé d'un Champ, quand plusieurs cases répondent à une même question.
 
 ## Variantes
 
 | Variante | Effet |
 |---|---|
 | **seule** | une option, avec son libellé |
-| **en groupe** | plusieurs cases sous une légende, en colonne, à `space-8` l'une de l'autre ; en ligne seulement pour trois options courtes au plus |
+| **en groupe** | plusieurs cases sous une légende, en colonne, à `space-4` l'une de l'autre |
+| **encadrée** | un groupe d'options courtes dans un formulaire (les catégories d'un licencié), chacune dans son cadre, côte à côte à `space-8`, qui passent à la ligne |
 | **de ligne** | dans une Table, sans libellé visible : elle est nommée par la ligne (« Sélectionner FC Exemple ») ; l'en-tête porte « Tout sélectionner », qui prend l'état indéterminé |
 
 ## États
@@ -40,12 +42,14 @@ La Case à cocher dit oui ou non à une option qui prendra effet à l'envoi d'un
 | État | Case | Coche | Libellé |
 |---|---|---|---|
 | Non cochée | `surface`, filet `field-border` | aucune | `text` |
-| Cochée | pleine de `colored-text` | `check` en `surface` | `text` |
-| Indéterminée | pleine de `colored-text` | `remove` en `surface` | `text` |
-| Survol | le filet passe à `text` (non cochée) | inchangée | inchangé |
+| Cochée | pleine de `colored-text` ; la ligne à `theme-tint` | `check` en `surface` | `colored-text` |
+| Indéterminée | pleine de `colored-text`, la ligne sans teinte | `remove` en `surface` | `text` |
+| Survol | le filet passe à `text` (non cochée) ; la ligne à `theme-tint-strong` (cochée) | inchangée | inchangé |
 | Focus | anneau `focus` et contre-anneau `focus-backing` autour de la case, instantané | inchangée | inchangé |
 | Erreur | filet `error` (non cochée), message d'erreur dessous avec son icône, `aria-invalid="true"` | inchangée | inchangé |
 | Désactivée | fond `background`, bordure tiretée de 1 px `field-border` | `check` ou `remove` en `text-muted` | `text-muted` |
+
+Une case **de ligne** de Table n'a pas de ligne à elle : elle reste pleine, sans teinte, et la [Table](table.md) dit sa ligne choisie.
 
 La coche se distingue sans la couleur : cochée, la case est pleine et porte son icône ; non cochée, elle est vide. Sous le Thème d'un Club, `colored-text` est le texte dérivé du chrome (ADR 0005), jamais l'accent : un Club jaune garde une case lisible.
 
@@ -56,7 +60,7 @@ La coche se distingue sans la couleur : cochée, la case est pleine et porte son
 - **Effet** : la Case ne déclenche rien ; sa valeur part avec le formulaire. Seule exception : dans le Choix multiple d'une Barre de filtres, chaque case filtre la liste tout de suite, comme le reste de la Barre (voir [Choix multiple](choix-multiple.md)). Une case de ligne de Table fait apparaître les actions des lignes cochées, sans déplacer le focus.
 - **Contrôlée ou non** : `checked` et `onChange`, ou `defaultChecked`.
 - **Toucher** : dans l'app, la ligne entière (case et libellé) est la cible, d'au moins 48 dp de haut.
-- **Mouvement** : la coche paraît sans animation ; au plus un fondu de `duration-fast`, coupé sous le mouvement réduit.
+- **Mouvement** : la coche paraît sans animation ; la teinte change en `duration-fast`, coupé sous le mouvement réduit.
 
 ## Rédaction
 
@@ -85,18 +89,20 @@ La coche se distingue sans la couleur : cochée, la case est pleine et porte son
 |---|---|---|---|---|---|
 | `text` | libellé | `surface` | 4,5:1 | 17,33:1 | oui |
 | `text` | libellé, sur le fond | `background` | 4,5:1 | 15,57:1 | oui |
+| `colored-text` | cochée, libellé | `theme-tint` | 4,5:1 | 6,61:1 | oui |
+| `colored-text` | cochée, libellé au survol | `theme-tint-strong` | 4,5:1 | 5,66:1 | oui |
 | `field-border` | non cochée, filet | `surface` | 3:1 | 3,59:1 | oui |
 | `field-border` | non cochée, filet sur le fond | `background` | 3:1 | 3,23:1 | oui |
-| `colored-text` | cochée, case | `surface` | 3:1 | 7,98:1 | oui |
-| `colored-text` | cochée, case sur le fond | `background` | 3:1 | 7,17:1 | oui |
+| `colored-text` | cochée, case | `theme-tint` | 3:1 | 6,61:1 | oui |
+| `colored-text` | cochée, case de ligne et filet du cadre | `surface` | 3:1 | 7,98:1 | oui |
 | `surface` | cochée, coche | `colored-text` | 3:1 | 7,98:1 | oui |
-| `error` | erreur | `surface` | 4,5:1 | 6,35:1 | oui |
+| `error` | erreur | `surface` | 4,5:1 | 8,11:1 | oui |
 | `text-muted` | désactivée, libellé et coche | `background` | 4,5:1 | 5,56:1 | oui |
 | `field-border` | désactivée, bordure tiretée | `background` | 3:1 | 3,23:1 | oui |
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
 <!-- jetons:fin -->
 
-Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `colored-text` sur `surface` et `background` est une paire déclarée de la source, à 4,5:1, vérifiée sur chaque Thème de référence (`contrast-pairs`), et la coche en `surface` sur la case tient donc autant. Le passage au lecteur d'écran (VoiceOver ou TalkBack, NVDA) est exigé pour que la Fiche passe Prête.
+Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `colored-text` sur `surface`, `background` et les deux teintes est une paire déclarée de la source, à 4,5:1, vérifiée sur chaque Thème de référence (`contrast-pairs`), et la coche en `surface` sur la case tient donc autant. Le passage au lecteur d'écran (VoiceOver ou TalkBack, NVDA) est exigé pour que la Fiche passe Prête.
 
 ## À faire / À éviter
 
@@ -104,6 +110,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 - **À éviter** · Reflex · relecture : une Case à cocher pour un réglage qui prend effet tout de suite ; c'est un Interrupteur.
 - **À faire** · Floor · test `touch-target-too-small` : une ligne de 48 dp, case et libellé, comme cible dans l'app.
 - **À éviter** · Floor · relecture `colored-text-role` : une case cochée à l'accent du Club.
+- **À éviter** · Floor · relecture `meaning-by-color-alone` : une option cochée dite par la seule Teinte du Thème, sans case pleine ni coche.
 - **À éviter** · Floor · relecture `focus-ring` : un anneau de focus à la couleur du Thème autour de la case.
 
 ## Jetons consommés
@@ -113,11 +120,13 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 |---|---|---|
 | `surface` | `#fcfdfe` | le fond de la case ; la coche |
 | `background` | `#eef1f4` | le fond de la case désactivée |
+| `theme-tint` | `#e1e7ff` | la ligne d'une case cochée |
+| `theme-tint-strong` | `#cad7fc` | la même, au survol |
 | `field-border` | `#7a8796` | le filet de la case ; la bordure tiretée du désactivé |
-| `colored-text` | `#004aad` | le fond de la case cochée ou indéterminée |
+| `colored-text` | `#004aad` | le fond de la case cochée ou indéterminée ; le libellé et le cadre d'une option cochée |
 | `text` | `#15191e` | le libellé ; le filet au survol |
 | `text-muted` | `#56616e` | le libellé et la coche du désactivé |
-| `error` | `#ad2762` | le filet et le message d'erreur |
+| `error` | `#96184f` | le filet et le message d'erreur |
 | `focus` | `#15191e` | l'anneau de focus |
 | `focus-backing` | `#ffffff` | le contre-anneau de focus |
 | `focus-width` | 2 px | l'épaisseur de l'anneau |
@@ -127,9 +136,12 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | `line-height-body-dense` | 20 px | le libellé sur le web |
 | `font-size-body` | 16 px | le libellé dans l'app |
 | `line-height-body` | 24 px | le libellé dans l'app |
-| `radius-control` | 4 px | l'arrondi de la case |
-| `space-8` | 8 px | l'écart entre la case et le libellé, entre deux cases |
-| `duration-fast` | 100 ms | le fondu de la coche |
+| `radius-control` | 4 px | l'arrondi de la case et de sa ligne |
+| `space-4` | 4 px | l'écart entre deux cases en colonne |
+| `space-8` | 8 px | l'écart entre la case et le libellé, entre deux options encadrées ; le retrait de la ligne |
+| `space-12` | 12 px | le retrait d'une option encadrée |
+| `control-height` | 40 px | la hauteur d'une option encadrée sur le web |
+| `duration-fast` | 100 ms | la couleur au survol et au choix |
 | `target-pointer` | 24 px | la cible minimale sur le web |
 | `target-touch` | 48 px | la cible dans l'app |
 <!-- jetons:fin -->

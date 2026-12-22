@@ -167,11 +167,11 @@
   "success": {
     "$type": "color",
     "$value": "{color.success}",
-    "$description": "L’état réussi d’une chose.",
+    "$description": "L’encre du succès, de l’argent reçu et de la présence (ADR 0015).",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Statut et Avis de succès, avec un libellé et une icône.",
-        "avoid": "Un texte de marque ; la couleur seule pour porter le sens.",
+        "usage": "Texte et icône du sujet, sur son lavis ou un fond clair, toujours avec un mot.",
+        "avoid": "Un autre sujet ; la couleur seule pour porter le sens.",
         "contrast": [
           {
             "on": "background",
@@ -195,20 +195,37 @@
     "$description": "Le lavis du succès.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Fond d’un Statut ou d’un Avis de succès.",
-        "avoid": "Un fond de page.",
+        "usage": "Fond d’un Statut ou d’une pastille du sujet.",
+        "avoid": "Un fond d’Avis ou de page.",
         "contrast": []
+      }
+    }
+  },
+  "success-solid": {
+    "$type": "color",
+    "$value": "{color.success-solid}",
+    "$description": "L’aplat du succès.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Filet, barre, anneau ou courbe du sujet, sur surface.",
+        "avoid": "Un fond de texte : l’aplat n’en porte jamais.",
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 3
+          }
+        ]
       }
     }
   },
   "warning": {
     "$type": "color",
     "$value": "{color.warning}",
-    "$description": "L’état en attente ou à surveiller.",
+    "$description": "L’encre de ce qui est à traiter ou reste à encaisser (ADR 0015).",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Statut et Avis d’avertissement, avec un libellé et une icône.",
-        "avoid": "La couleur seule pour porter le sens.",
+        "usage": "Texte et icône du sujet, sur son lavis ou un fond clair, toujours avec un mot.",
+        "avoid": "Un autre sujet ; la couleur seule pour porter le sens.",
         "contrast": [
           {
             "on": "background",
@@ -229,23 +246,40 @@
   "warning-tint": {
     "$type": "color",
     "$value": "{color.warning-tint}",
-    "$description": "Le lavis de l’avertissement.",
+    "$description": "Le lavis de ce qui est à traiter.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Fond d’un Statut ou d’un Avis d’avertissement.",
-        "avoid": "Un fond de page.",
+        "usage": "Fond d’un Statut ou d’une pastille du sujet.",
+        "avoid": "Un fond d’Avis ou de page.",
         "contrast": []
+      }
+    }
+  },
+  "warning-solid": {
+    "$type": "color",
+    "$value": "{color.warning-solid}",
+    "$description": "L’aplat de ce qui est à traiter.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Filet, barre, anneau ou courbe du sujet, sur surface.",
+        "avoid": "Un fond de texte : l’aplat n’en porte jamais.",
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 3
+          }
+        ]
       }
     }
   },
   "error": {
     "$type": "color",
     "$value": "{color.error}",
-    "$description": "L’erreur, distincte du rouge d’accent (ADR 0002).",
+    "$description": "L’encre de l’erreur, du retard et du refus (ADR 0015).",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Message d’erreur, Statut d’échec, toujours avec une icône et un texte (ADR 0009).",
-        "avoid": "L’accent d’un Club ou de Webisport ; la couleur seule.",
+        "usage": "Texte et icône du sujet, sur son lavis ou un fond clair, toujours avec un mot.",
+        "avoid": "L’accent d’un Club ou de Webisport ; un autre sujet ; la couleur seule.",
         "contrast": [
           {
             "on": "background",
@@ -269,9 +303,26 @@
     "$description": "Le lavis de l’erreur.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Fond d’un Statut ou d’un Avis d’erreur.",
-        "avoid": "Un fond de page.",
+        "usage": "Fond d’un Statut ou d’une pastille du sujet.",
+        "avoid": "Un fond d’Avis ou de page.",
         "contrast": []
+      }
+    }
+  },
+  "error-solid": {
+    "$type": "color",
+    "$value": "{color.error-solid}",
+    "$description": "L’aplat de l’erreur.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Filet, barre, anneau ou courbe du sujet, sur surface.",
+        "avoid": "Un fond de texte : l’aplat n’en porte jamais.",
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 3
+          }
+        ]
       }
     }
   },
@@ -565,7 +616,18 @@
     "$extensions": {
       "fr.webisport.design": {
         "usage": "Les Boîtes de chiffres seulement.",
-        "avoid": "Une Carte, une Fenêtre ; toute ombre floue."
+        "avoid": "Une Carte, une Fenêtre : employer shadow-soft sous une Carte."
+      }
+    }
+  },
+  "shadow-soft": {
+    "$type": "shadow",
+    "$value": "{shadow.soft}",
+    "$description": "Le relief doux, neutre et unique, à deux couches.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Une Carte, sans filet ; ce qui flotte sur la page (Menu, liste ouverte, Annonce).",
+        "avoid": "Un Bouton, un Champ, un Statut, une Étiquette ; avec l’ombre dure."
       }
     }
   },
@@ -597,8 +659,9 @@
     "$description": "Une transition brève.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Survol, appui.",
-        "avoid": "Une apparition en fondu à l’entrée dans l’écran."
+        "usage": "Survol et appui, sur la couleur ; fondu d’un Menu, d’une Annonce, d’une Fenêtre.",
+        "avoid": "Un contenu qui se met en scène à son arrivée.",
+        "reducedMotion": true
       }
     }
   },
@@ -608,7 +671,7 @@
     "$description": "Une transition moyenne.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Ouverture d’une Fenêtre, d’un Menu.",
+        "usage": "Glissement de l’Onglet actif, d’un Panneau modal.",
         "avoid": "Une boucle.",
         "reducedMotion": true
       }
@@ -620,7 +683,7 @@
     "$description": "Une transition longue.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Déplacement d’un panneau.",
+        "usage": "Glissement du tiroir du menu.",
         "avoid": "Une boucle.",
         "reducedMotion": true
       }

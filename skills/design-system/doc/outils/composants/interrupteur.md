@@ -16,7 +16,7 @@ L'Interrupteur active ou désactive un réglage qui prend effet dès qu'on le to
 - **Une option qui part avec un formulaire**, à l'envoi, est une [Case à cocher](case-a-cocher.md) : un Interrupteur dans un formulaire laisse croire que le réglage est déjà pris.
 - **Une réponse Oui ou Non** à une question est un [Choix unique](choix-unique.md).
 - **Une action** (« Archiver ») est un [Bouton](bouton.md), même si elle se défait.
-- **Un filtre** qui s'active est une Puce de filtre ou une Boîte de chiffres pressée, pas un Interrupteur.
+- **Un filtre** qui s'active est une Puce de filtre ou une Carte de chiffres choisie, pas un Interrupteur.
 
 ## Anatomie
 
@@ -87,7 +87,7 @@ L'état se distingue sans la couleur : le bouton change de côté, et le rail pa
 | `colored-text` | actif, rail sur le fond | `background` | 3:1 | 7,17:1 | oui |
 | `surface` | actif, bouton | `colored-text` | 3:1 | 7,98:1 | oui |
 | `colored-text` | actif, icône du bouton | `surface` | 3:1 | 7,98:1 | oui |
-| `error` | erreur | `surface` | 4,5:1 | 6,35:1 | oui |
+| `error` | erreur | `surface` | 4,5:1 | 8,11:1 | oui |
 | `text-muted` | désactivé | `background` | 4,5:1 | 5,56:1 | oui |
 | `field-border` | désactivé, bordure tiretée | `background` | 3:1 | 3,23:1 | oui |
 | `focus` | focus | `surface` | 3:1 | 17,33:1 | oui |
@@ -115,7 +115,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | `text` | `#15191e` | le libellé ; le filet au survol |
 | `text-muted` | `#56616e` | le bouton inactif ; le désactivé |
 | `line` | `#dde2e7` | le filet entre deux lignes d'une liste de réglages |
-| `error` | `#ad2762` | le message d'erreur |
+| `error` | `#96184f` | le message d'erreur |
 | `focus` | `#15191e` | l'anneau de focus |
 | `focus-backing` | `#ffffff` | le contre-anneau de focus |
 | `focus-width` | 2 px | l'épaisseur de l'anneau |

@@ -1,5 +1,5 @@
 {
-  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Deux couleurs trop proches », fictif. Deux couleurs foncées de luminance voisine : avertissement à moins de 3:1. Couleurs saisies #2252a6 et #5b2c91, règle de dérivation v3 ; avertissements : low-contrast-between.",
+  "$description": "Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main. Thème de référence « Deux couleurs trop proches », fictif. Deux couleurs foncées de luminance voisine : avertissement à moins de 3:1. Couleurs saisies #2252a6 et #5b2c91, règle de dérivation v4 ; avertissements : low-contrast-between.",
   "chrome": {
     "$type": "color",
     "$value": {
@@ -13,7 +13,13 @@
       "fr.webisport.design": {
         "usage": "Barre latérale, en-tête, navigation basse, bouton principal, Boîte de chiffres mise en avant.",
         "avoid": "Un texte sur fond clair : employer colored-text.",
-        "contrast": []
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 3,
+            "ranges": ["outils"]
+          }
+        ]
       }
     }
   },
@@ -34,6 +40,11 @@
           {
             "on": "chrome",
             "min": 4.5
+          },
+          {
+            "on": ["chrome", "chrome-veil"],
+            "min": 4.5,
+            "ranges": ["outils"]
           }
         ]
       }
@@ -50,8 +61,8 @@
     "$description": "L’accent : l’autre couleur du Thème, en aplat exact, rare.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Onglet actif, trait oblique, bandes, aplat d’action rare.",
-        "avoid": "Une erreur (ADR 0002) ; un texte sur fond clair ; un bouton (ADR 0012).",
+        "usage": "Filet de l’entrée active du menu, bandes, onglet actif de la navigation basse des apps (ADR 0015).",
+        "avoid": "Une erreur (ADR 0002) ; un texte sur fond clair ; un bouton ; le trait oblique : employer theme-mark.",
         "contrast": []
       }
     }
@@ -111,8 +122,122 @@
           {
             "on": "error-tint",
             "min": 4.5
+          },
+          {
+            "on": "upcoming-tint",
+            "min": 4.5,
+            "ranges": ["outils"]
+          },
+          {
+            "on": "online-tint",
+            "min": 4.5,
+            "ranges": ["outils"]
+          },
+          {
+            "on": "theme-tint",
+            "min": 4.5,
+            "ranges": ["outils"]
+          },
+          {
+            "on": "theme-tint-strong",
+            "min": 4.5,
+            "ranges": ["outils"]
           }
         ]
+      }
+    }
+  },
+  "theme-tint": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [0.949, 0.8902, 0.9882],
+      "alpha": 1,
+      "hex": "#f2e3fc"
+    },
+    "$description": "La Teinte du Thème : la couleur du Club, en version pâle (ADR 0015).",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Bouton secondaire, élément actif ou coché, pastille du sujet « Club », Portrait, fond des barres et des anneaux.",
+        "avoid": "Un état, un classement ou un autre sujet ; un fond de page ou de Carte.",
+        "contrast": [],
+        "ranges": ["outils"]
+      }
+    }
+  },
+  "theme-tint-strong": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [0.8941, 0.8118, 0.9725],
+      "alpha": 1,
+      "hex": "#e4cff8"
+    },
+    "$description": "La Teinte du Thème appuyée.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Survol et appui de ce qui est à la Teinte du Thème ; disque de l’étape courante (Étapes).",
+        "avoid": "Un autre fond au repos : employer theme-tint.",
+        "contrast": [],
+        "ranges": ["outils"]
+      }
+    }
+  },
+  "theme-mark": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [0.1333, 0.3216, 0.651],
+      "alpha": 1,
+      "hex": "#2252a6"
+    },
+    "$description": "Le trait oblique, sur fond clair : l’accent, ou le chrome s’il est quasi blanc.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Le trait oblique devant un titre (Signature constante).",
+        "avoid": "Un texte ; sur le chrome : employer accent.",
+        "contrast": []
+      }
+    }
+  },
+  "theme-series-2": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [0.6431, 0.4588, 0.8667],
+      "alpha": 1,
+      "hex": "#a475dd"
+    },
+    "$description": "La 2ᵉ série d’un graphique ; la 1ʳᵉ est le chrome.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Barre, anneau ou courbe, sur surface, nom et valeur écrits à côté.",
+        "avoid": "Un texte ; un sujet qui a sa couleur.",
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 3
+          }
+        ],
+        "ranges": ["outils"]
+      }
+    }
+  },
+  "theme-series-3": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [0.8353, 0.702, 0.9843],
+      "alpha": 1,
+      "hex": "#d5b3fb"
+    },
+    "$description": "La 3ᵉ série d’un graphique, hors courbe : elle ne tient pas 3:1 sur une Carte.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Barre ou anneau seulement, nom et valeur écrits à côté.",
+        "avoid": "Une courbe ; un texte ; une 4ᵉ série, qui passe à « Autres » en gris.",
+        "contrast": [],
+        "ranges": ["outils"]
       }
     }
   }

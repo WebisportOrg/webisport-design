@@ -4,31 +4,33 @@ statut: Spécifiée
 identifiant: [Table]
 plateformes: [php, react]
 theme: [dérivé]
-resume: Une liste dense de fiches à comparer en colonnes, triable au clavier, à filets, qui devient une liste d'éléments quand la place manque.
+resume: Une liste de fiches à comparer en colonnes, dans sa Carte, où le nom ressort avec son information secondaire dessous ; triable au clavier, elle devient une liste d'éléments quand la place manque.
 ---
 
 # Table
 
 ## Usage
 
-La Table montre une liste de fiches à comparer en colonnes : les Clubs suivis dans Webigestion, les Membres ou les inscriptions d'un Club dans le tableau de bord. C'est le « contenu dense, en listes et tableaux à filets » de la direction « Programme » (ADR 0005). Elle remplace `render_table`, `render_sortable_table`, les dix-sept `renderTable` du tableau de bord et les tables propres à un écran.
+La Table montre une liste de fiches à comparer en colonnes : les Clubs suivis dans Webigestion, les Membres ou les inscriptions d'un Club dans le tableau de bord. On y trouve vite une personne ou un Club, parce que son nom est le plus grand texte de la ligne (ADR 0016, #63). Elle remplace `render_table`, `render_sortable_table`, les dix-sept `renderTable` du tableau de bord et les tables propres à un écran.
 
 - Une ligne par fiche, une cellule par donnée. Une cellule garde le Composant de sa donnée : un état reste un [Statut](statut.md), un classement une [Étiquette](etiquette.md), un nom de Club un [Lien](lien.md).
 - Elle se pose dans le Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md) : la [Bande de chiffres](bande-de-chiffres.md) et la [Barre de filtres](barre-de-filtres.md) au-dessus, la [Pagination](pagination.md) dessous.
-- Une rangée de cartes égales à la place d'une Table est un tic (`card-kit`) ; sur téléphone, la Table passe elle-même en liste (voir Variantes), sans devenir une grille de Cartes.
+- Une rangée de cartes égales à la place d'une Table est une dérive (`card-kit`) ; sur téléphone, la Table passe elle-même en liste (voir Variantes), sans devenir une grille de Cartes.
+- **Elle n'a qu'une densité**, sans variante compacte : pour montrer plus de lignes, on pagine ou on filtre.
 - Quelques paires libellé-valeur d'une seule fiche ne font pas une Table : c'est une [Liste de définitions](liste-de-definitions.md).
 - Elle n'existe pas dans l'app : une liste de l'app se compose de lignes, hors de cette Fiche.
 
 ## Anatomie
 
-1. **Cadre** : un fond `surface`, un filet de 1 px en `line` et le rayon `radius-card`, comme une [Carte](carte.md) ; il défile à l'horizontale si les colonnes dépassent.
+1. **Cadre** : la [Carte](carte.md) où la Table se pose, sans retrait : fond `surface`, rayon `radius-card`, relief `shadow-soft`, sans filet de contour. Les lignes vont d'un bord à l'autre. Le cadre défile à l'horizontale si les colonnes dépassent. Dans une Carte à titre (« Derniers paiements » à l'Accueil), la Table prend le cadre de cette Carte et n'en ajoute pas (`card-kit`).
 2. **Légende** : le nom de la Table (`<caption>`), visible, ou seulement lu quand l'[En-tête de page](en-tete-de-page.md) le dit déjà (« Clubs »).
-3. **En-tête** : une ligne de cellules d'en-tête en Fjalla One (`font-display`), `font-size-label` et `line-height-label`, en capitales par le style, `text-muted` ; un filet `line-strong` dessous. Un en-tête triable porte un bouton de tri (voir Comportement).
-4. **Ligne** : un filet `line` sous chaque ligne, aucun fond alterné ; sa hauteur suit son contenu, jamais fixée.
-5. **Cellule** : DM Sans (`font-text`), `font-size-table` et `line-height-table`, `text` ; retrait de `space-8` en haut et en bas, `space-12` à gauche et à droite (la densité du prototype de Webigestion, où une ligne à deux lignes de texte fait environ 52 px ; une ligne qui porte un contrôle compact, `control-height-compact` (32 px), en fait 48).
-6. **Cellule d'identité** : la première colonne. Le nom de la fiche en [Lien](lien.md) (`colored-text`, `font-weight-semibold`), et dessous, au besoin, une ligne secondaire en `text-muted` (la commune d'un Club). Pour un Club sur un écran Webisport, son Écusson ou ses initiales à gauche, à la taille de liste de la Fondation [Écusson](../../socle/fondations/ecusson.md) (24 px), décoratifs à côté du nom.
-7. **Cellule de chiffres** : alignée à droite, en Fjalla One (`font-display`) avec `tnum`, `font-size-table` (`aligned-figures`).
-8. **Colonne d'action** : la dernière colonne, sans libellé visible (son en-tête est seulement lu : « Actions »). Elle porte le [Menu](menu.md) d'actions de la ligne, ouvert par un Bouton secondaire compact libellé « Actions », suivi de l'icône `expand_more`, à la place d'un Bouton d'icône seule « ⋮ » qui passait inaperçu (Repères de clic, arbitrage de Victor, [#45](https://github.com/WebisportOrg/webisport-design/issues/45)) ; ou un seul [Bouton](bouton.md) discret, nommé par son verbe, quand la ligne n'a qu'une action ; les contrôles d'une ligne sont compacts, à `control-height-compact` (32 px).
+3. **En-tête** : une ligne de cellules d'en-tête en Fjalla One (`font-display`), `font-size-label` et `line-height-label`, en capitales par le style, `text-muted`, au retrait des cellules ; un filet `line-strong` dessous. Un en-tête triable porte un bouton de tri (voir Comportement).
+4. **Ligne** : un filet `line` entre deux lignes, aucun sous la dernière, aucun fond alterné ; sa hauteur suit son contenu, jamais fixée.
+5. **Cellule** : DM Sans (`font-text`), `font-size-table` et `line-height-table`, `text` ; retrait de `space-12` en haut et en bas, et à gauche et à droite ; `space-24` au bord gauche de la première colonne et au bord droit de la dernière (`space-16` sur téléphone), comme l'intérieur d'une Carte. Une ligne qui porte un nom et un numéro fait environ 65 px.
+6. **Information secondaire** (facultative) : dans toute cellule, une ligne sous la principale, en `font-size-detail` et `line-height-detail`, `text-muted` (le numéro d'une personne sous son nom, le mode sous un montant). Une seule par cellule, et jamais une information décisive.
+7. **Cellule d'identité** : la première colonne. Le nom de la fiche en [Lien](lien.md) (`colored-text`, `font-weight-semibold`), à `font-size-body` et `line-height-body` (16 px), plus grand que le reste de la ligne, et dessous son information secondaire (le numéro d'un licencié, la commune d'un Club). À gauche, à `space-12`, le [Portrait](portrait.md) de 32 px d'une personne ; pour un Club sur un écran Webisport, son Écusson ou ses initiales, à la taille de liste de la Fondation [Écusson](../../socle/fondations/ecusson.md) (24 px). Ils sont décoratifs à côté du nom.
+8. **Cellule de chiffres** : alignée à droite, en Fjalla One (`font-display`) avec `tnum`, `font-size-table` (`aligned-figures`).
+9. **Colonne d'action** : la dernière colonne, sans libellé visible (son en-tête est seulement lu : « Actions »). Elle porte le [Menu](menu.md) d'actions de la ligne, ouvert par un Bouton secondaire compact libellé « Actions », suivi de l'icône `expand_more`, à la place d'un Bouton d'icône seule « ⋮ » qui passait inaperçu (Repères de clic, arbitrage de Victor, [#45](https://github.com/WebisportOrg/webisport-design/issues/45)) ; ou un seul [Bouton](bouton.md) discret, nommé par son verbe, quand la ligne n'a qu'une action ; les contrôles d'une ligne sont compacts, à `control-height-compact` (32 px).
 
 ## Variantes
 
@@ -41,15 +43,16 @@ La Table montre une liste de fiches à comparer en colonnes : les Clubs suivis d
   - les autres cellules suivent, dans l'ordre des colonnes, à la ligne si elles ne tiennent pas, séparées de `space-8` à l'horizontale et de `space-4` à la verticale ;
   - une cellule dont la valeur ne se comprend pas seule garde son libellé de colonne devant elle (« Licenciés : 395 ») ; un Statut, une Étiquette ou une date se lisent seuls ;
   - une colonne déclarée secondaire n'est pas montrée en liste (elle reste dans la fiche), et une cellule sans valeur non plus ;
-  - l'élément garde le filet `line` dessous et le retrait `space-12`.
+  - l'information secondaire reste sous sa principale ;
+  - l'élément garde le filet `line` qui le sépare du suivant, `space-12` en haut et en bas et `space-16` sur les côtés.
 - **En chargement** : l'en-tête reste, des lignes de [Squelette](squelette.md) occupent le corps (cinq par défaut), et la Table se dit occupée (`aria-busy="true"`).
-- **Vide** : sans ligne, un [État vide](etat-vide.md) se pose dans le cadre, sous l'en-tête, sur toute la largeur. Quand des filtres sont actifs, il dit qu'aucune fiche ne leur correspond et porte « Effacer les filtres ».
+- **Vide** : sans ligne, un [État vide](etat-vide.md) se pose dans le cadre, sous l'en-tête, sur toute la largeur, avec sa pastille. Quand des filtres sont actifs, il dit qu'aucune fiche ne leur correspond et porte « Effacer les filtres ».
 
 ## États
 
 | Élément | État | Rendu |
 |---|---|---|
-| Ligne | repos | fond `surface`, filet `line` dessous ; aucun survol, car la ligne n'est pas une cible |
+| Ligne | repos | fond `surface`, filet `line` avant la suivante ; aucun survol, car la ligne n'est pas une cible |
 | Lien du nom | repos, survol, focus | ceux du [Lien](lien.md) |
 | En-tête triable | non trié | libellé en `colored-text`, icône `unfold_more` en `text-muted` |
 | En-tête triable | trié | libellé en `colored-text`, icône `arrow_upward` (croissant) ou `arrow_downward` (décroissant) en `colored-text` |
@@ -75,6 +78,7 @@ Le tri ne se dit pas par la couleur seule : l'icône change de forme, et `aria-s
 
 - **Règle** · Reflex · relecture : un en-tête de colonne est un nom court, sans l'unité répétée dans les cellules (« Licenciés », pas « Nombre de licenciés »).
 - **Règle** · Reflex · relecture : une valeur absente s'écrit « — », jamais une cellule vide ni « N/A ».
+- **Règle** · Reflex · relecture : une information secondaire précise la ligne sans répéter une colonne (le numéro sous le nom, pas la catégorie déjà dite à côté).
 - **Règle** · Reflex · relecture `aligned-figures` : les chiffres d'une colonne sont en Fjalla One avec `tnum`, alignés à droite.
 - **Règle** · Floor · lint `uppercase-in-source` : les en-têtes s'écrivent en casse normale (« Échéance ») ; les capitales viennent du style.
 - **Règle** · Floor · lint `narrow-nbsp-unreplaced` : un nombre formaté (« 1 284 ») sépare ses milliers par U+00A0, jamais U+202F.
@@ -103,7 +107,7 @@ Le tri ne se dit pas par la couleur seule : l'icône change de forme, et `aria-s
 | Jeton | État | Sur | Seuil | Ratio | Tient |
 |---|---|---|---|---|---|
 | `text` | cellule, repos | `surface` | 4,5:1 | 17,33:1 | oui |
-| `text-muted` | en-tête, ligne secondaire, « — » | `surface` | 4,5:1 | 6,19:1 | oui |
+| `text-muted` | en-tête, information secondaire, « — » | `surface` | 4,5:1 | 6,19:1 | oui |
 | `colored-text` | Lien du nom, bouton de tri, repos et trié | `surface` | 4,5:1 | 7,98:1 | oui |
 | `colored-text` | icône de tri, trié | `surface` | 3:1 | 7,98:1 | oui |
 | `text-muted` | icône de tri, non trié | `surface` | 3:1 | 6,19:1 | oui |
@@ -115,7 +119,9 @@ Les filets `line` et `line-strong` sont décoratifs : ils séparent les lignes, 
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture `aligned-figures` : composer la colonne « Licenciés » en Fjalla One avec `tnum`, alignée à droite.
-- **À éviter** · Floor · relecture `card-kit` : remplacer la Table par une grille de Cartes égales, sur ordinateur comme sur téléphone.
+- **À faire** · Reflex · relecture : le nom à 16 px, son numéro dessous à 13 px en `text-muted`.
+- **À éviter** · Reflex · relecture : resserrer les lignes d'une Table longue, ou ajouter une variante compacte.
+- **À éviter** · Reflex · relecture `card-kit` : remplacer la Table par une grille de Cartes égales, sur ordinateur comme sur téléphone.
 - **À faire** · Floor · relecture `colored-text-role` : écrire le nom du Club en Lien `colored-text`, jamais à l'accent du Thème.
 - **À éviter** · Reflex · relecture : un tri posé sur tout le `<th>` par un `onClick`, sans bouton ni `aria-sort`.
 - **À faire** · Reflex · relecture : mettre la colonne d'action en tête de chaque élément quand la Table passe en liste.
@@ -130,21 +136,28 @@ Les filets `line` et `line-strong` sont décoratifs : ils séparent les lignes, 
 | Jeton | Valeur | Emploi |
 |---|---|---|
 | `surface` | `#fcfdfe` | le fond du cadre et des lignes |
-| `line` | `#dde2e7` | le filet du cadre, le filet sous chaque ligne |
+| `shadow-soft` | `0 1px 2px 0 rgba(21, 25, 30, 0.05), 0 3px 10px 0 rgba(21, 25, 30, 0.07)` | le relief du cadre |
+| `line` | `#dde2e7` | le filet entre deux lignes |
 | `line-strong` | `#b9c2cc` | le filet sous l'en-tête |
 | `text` | `#15191e` | les cellules |
-| `text-muted` | `#56616e` | l'en-tête, la ligne secondaire, « — », l'icône de tri au repos |
+| `text-muted` | `#56616e` | l'en-tête, l'information secondaire, « — », l'icône de tri au repos |
 | `colored-text` | `#004aad` | le Lien du nom, le bouton de tri et son icône une fois trié |
 | `font-display` | `"Fjalla One", sans-serif` | l'en-tête, les chiffres (avec `tnum`) |
 | `font-text` | `"DM Sans", sans-serif` | les cellules |
 | `font-size-label` | 13 px | l'en-tête |
 | `line-height-label` | 16 px | l'en-tête |
-| `font-size-table` | 13 px | les cellules et leurs chiffres |
-| `line-height-table` | 18 px | les cellules |
+| `font-size-table` | 14 px | les cellules et leurs chiffres |
+| `line-height-table` | 20 px | les cellules |
+| `font-size-body` | 16 px | le nom de la fiche |
+| `line-height-body` | 24 px | le nom de la fiche |
+| `font-size-detail` | 13 px | l'information secondaire |
+| `line-height-detail` | 18 px | l'information secondaire |
 | `font-weight-semibold` | 600 | le nom de la fiche |
 | `space-4` | 4 px | l'écart vertical entre les cellules d'un élément en liste |
-| `space-8` | 8 px | le retrait vertical d'une cellule, l'écart entre l'Écusson et le nom |
-| `space-12` | 12 px | le retrait horizontal d'une cellule et d'un élément en liste |
+| `space-8` | 8 px | l'écart horizontal entre les cellules d'un élément en liste |
+| `space-12` | 12 px | le retrait d'une cellule, l'écart entre le Portrait ou l'Écusson et le nom |
+| `space-16` | 16 px | le retrait des bords sur téléphone, et d'un élément en liste |
+| `space-24` | 24 px | le retrait des bords gauche et droit de la Table |
 | `radius-card` | 8 px | le cadre |
 | `control-height-compact` | 32 px | la hauteur des contrôles d'une ligne |
 | `target-pointer` | 24 px | la cible du bouton de tri, du Lien et de la Case |
