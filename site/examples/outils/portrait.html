@@ -1,0 +1,167 @@
+<!-- exemple contenu [grille] : La photo, les initiales, ou l’icône quand le nom ne donne aucune lettre -->
+<!-- La photo -->
+<p class="ws-person">
+  <span class="ws-avatar ws-avatar--48">
+    <span aria-hidden="true">NF</span>
+    <img class="ws-avatar__photo" src="images/portrait.svg" alt="" />
+  </span>
+  Nadia Ferrand
+</p>
+
+<!-- Les initiales -->
+<p class="ws-person">
+  <span class="ws-avatar ws-avatar--48" aria-hidden="true">GA</span>
+  Gilles Aubry
+</p>
+
+<!-- L’icône -->
+<p class="ws-person">
+  <span class="ws-avatar ws-avatar--48" aria-hidden="true">
+    <span class="ws-icon ws-icon--person"></span>
+  </span>
+  Compte supprimé
+</p>
+
+<!-- exemple tailles [grille] : Les quatre tailles -->
+<!-- 24 px -->
+<p class="ws-person">
+  <span class="ws-avatar ws-avatar--24" aria-hidden="true">NF</span>
+  Nadia Ferrand
+</p>
+
+<!-- 32 px -->
+<p class="ws-person">
+  <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+  Nadia Ferrand
+</p>
+
+<!-- 48 px -->
+<p class="ws-person">
+  <span class="ws-avatar ws-avatar--48" aria-hidden="true">NF</span>
+  Nadia Ferrand
+</p>
+
+<!-- 64 px -->
+<p class="ws-person">
+  <span class="ws-avatar ws-avatar--64" aria-hidden="true">NF</span>
+  Nadia Ferrand
+</p>
+
+<!-- exemple initiales [grille] : Les deux lettres, selon ce qu’on sait de la personne -->
+<!-- Un prénom et un nom -->
+<p class="ws-person">
+  <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+  Nadia Ferrand
+</p>
+
+<!-- Un prénom composé -->
+<p class="ws-person">
+  <span class="ws-avatar ws-avatar--32" aria-hidden="true">JA</span>
+  Jean-Marc Aubry
+</p>
+
+<!-- Un prénom composé seul -->
+<p class="ws-person">
+  <span class="ws-avatar ws-avatar--32" aria-hidden="true">JM</span>
+  Jean-Marc
+</p>
+
+<!-- Un seul mot -->
+<p class="ws-person">
+  <span class="ws-avatar ws-avatar--32" aria-hidden="true">Él</span>
+  Élodie
+</p>
+
+<!-- Un nom à particule -->
+<p class="ws-person">
+  <span class="ws-avatar ws-avatar--32" aria-hidden="true">SK</span>
+  Sonia de Keller
+</p>
+
+<!-- Plus de deux mots -->
+<p class="ws-person">
+  <span class="ws-avatar ws-avatar--32" aria-hidden="true">MD</span>
+  Marie Claire Dupont
+</p>
+
+<!-- exemple fonds [ligne, chrome] : Sur le chrome, la même Teinte du Thème -->
+<p class="ws-person">
+  <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+  Nadia Ferrand
+</p>
+<p class="ws-person">
+  <span class="ws-avatar ws-avatar--32">
+    <span aria-hidden="true">NF</span>
+    <img class="ws-avatar__photo" src="images/portrait.svg" alt="" />
+  </span>
+  Nadia Ferrand
+</p>
+
+<!-- exemple etats [grille] : Le Portrait n’a que le repos ; ce qui arrive à sa photo ou à la personne ne change pas sa forme -->
+<!-- Photo qui charge, absente ou en échec -->
+<p class="ws-person">
+  <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+  Nadia Ferrand
+</p>
+
+<!-- Personne inconnue -->
+<p class="ws-person">
+  <span class="ws-avatar ws-avatar--32" aria-hidden="true">
+    <span class="ws-icon ws-icon--person"></span>
+  </span>
+  Compte supprimé
+</p>
+
+<!-- Personne inactive -->
+<p class="ws-person">
+  <span class="ws-avatar ws-avatar--32" aria-hidden="true">GA</span>
+  Gilles Aubry
+  <span class="ws-status">
+    <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+    Ancien membre
+  </span>
+</p>
+
+<!-- exemple dans-un-lien [ligne] : Dans un Lien, c’est le Lien qui porte le survol et le focus -->
+<!-- Repos -->
+<a class="ws-avatar-link" href="/membres/nadia-ferrand">
+  <span class="ws-avatar ws-avatar--48" role="img" aria-label="Nadia Ferrand">NF</span>
+</a>
+
+<!-- Focus -->
+<a class="ws-avatar-link" href="/membres/nadia-ferrand">
+  <span class="ws-avatar ws-avatar--48" role="img" aria-label="Nadia Ferrand">NF</span>
+</a>
+
+<!-- exemple seul : Sans les noms, faute de place : chaque Portrait porte le sien pour le lecteur d’écran -->
+<ul class="ws-avatar-list" aria-label="Équipiers qui suivent le Club">
+  <li>
+    <span class="ws-avatar ws-avatar--32">
+      <span aria-hidden="true">NF</span>
+      <img class="ws-avatar__photo" src="images/portrait.svg" alt="Nadia Ferrand" />
+    </span>
+  </li>
+  <li>
+    <span class="ws-avatar ws-avatar--32" role="img" aria-label="Gilles Aubry">GA</span>
+  </li>
+  <li>
+    <span class="ws-avatar ws-avatar--32" role="img" aria-label="Sonia de Keller">SK</span>
+  </li>
+</ul>
+
+<!-- exemple app [app] : Dans l’app, le profil d’une personne, puis une liste -->
+<p class="ws-person">
+  <span class="ws-avatar ws-avatar--64">
+    <span aria-hidden="true">NF</span>
+    <img class="ws-avatar__photo" src="images/portrait.svg" alt="" />
+  </span>
+  Nadia Ferrand
+</p>
+<p class="ws-person">
+  <span class="ws-avatar ws-avatar--48" aria-hidden="true">GA</span>
+  Gilles Aubry
+</p>
+<p class="ws-person">
+  <span class="ws-avatar ws-avatar--48" aria-hidden="true">SK</span>
+  Sonia de Keller
+</p>
