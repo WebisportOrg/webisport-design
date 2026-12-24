@@ -41,7 +41,7 @@ Sous 768 px de conteneur, le même mois se lit en agenda (arbitrage de l'issue #
 2. **Semaine** : un sous-titre par semaine du mois, en `text-muted`, `font-size-label`, `font-weight-semibold` (« Du 14 au 20 décembre »), sur un filet `line-strong`.
 3. **Jour** : seuls les jours qui portent un élément sont listés ; à gauche, une colonne de 48 px avec l'abréviation du jour (« mar. ») en `text-muted`, `font-size-caption`, et son numéro en `font-size-title-3` ; le jour courant y garde son disque en `chrome`. À droite, ses éléments l'un sous l'autre, tous, sans débord.
 4. **Élément** : le même qu'en grille, mais de hauteur `target-touch` (48 px), et son titre court peut tenir deux lignes.
-5. **Semaine vide** : « Rien cette semaine. », en `text-muted`, `font-size-body-dense`, sous son sous-titre, seulement une fois le mois chargé : avant, ou après un échec, on ne sait pas si elle est vide (#91).
+5. **Semaine vide** : « Rien cette semaine. », en `text-muted`, `font-size-body-dense`, sous son sous-titre, seulement une fois le mois chargé : avant, ou après un échec, on ne sait pas si elle est vide<!-- provenance:debut --> (#91)<!-- provenance:fin -->.
 
 <!-- exemple calendrier-mensuel:agenda -->
 
@@ -77,7 +77,7 @@ Le dessin n'est jamais seul à dire l'état : le nom accessible de l'élément l
 | Focus d'un élément ou d'une flèche | l'anneau `focus` de l'élément ou du Bouton |
 | Appui sur un élément | l'action du Support : ouvrir l'élément, dans un [Panneau](panneau.md) à côté du Calendrier, une [Fenêtre](fenetre.md) ou sa page |
 | Chargement d'un mois | la grille du nouveau mois paraît tout de suite, vide ; ses éléments arrivent sans [Squelette](squelette.md) s'ils viennent en moins de 500 ms, avec un Squelette d'une ligne par jour sinon. En agenda, les sous-titres des semaines paraissent seuls, puis un Squelette d'une ligne par semaine |
-| Erreur de chargement | un [Avis](avis.md) d'erreur au-dessus de la grille, avec « Réessayer » ; la grille reste, vide. En agenda, l'Avis est seul sous l'en-tête, sans les semaines ; les flèches changent toujours de mois (arbitrage de Victor, #91) |
+| Erreur de chargement | un [Avis](avis.md) d'erreur au-dessus de la grille, avec « Réessayer » ; la grille reste, vide. En agenda, l'Avis est seul sous l'en-tête, sans les semaines ; les flèches changent toujours de mois<!-- provenance:debut --> (arbitrage de Victor, #91)<!-- provenance:fin --> |
 | Mois sans élément, une fois chargé | la grille vide, et une ligne en `text-muted` sous l'en-tête : « Rien de prévu en décembre. » ; jamais d'[État vide](etat-vide.md) qui cache la grille |
 
 <!-- exemple calendrier-mensuel:etats -->

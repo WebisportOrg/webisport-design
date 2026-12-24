@@ -128,7 +128,7 @@ Le principal reste lisible sous tout Thème : `on-chrome` est l'encre que la rè
 - **Rôle et nom** : `button` natif (ou `link` sur un `<a href>`), nommé par son libellé ; un Bouton d'icône par `aria-label` (web), `tooltip` ou `Semantics(label:)` (Flutter). L'icône est `aria-hidden="true"` (`ExcludeSemantics` dans Flutter) : le nom vient du Bouton, jamais de l'icône.
 - **Bascule** : un Bouton qui reste enfoncé (un filtre) porte `aria-pressed` et garde le même libellé dans les deux états.
 - **Chargement** : la zone `role="status"` existe dès le premier rendu, pour que le lecteur d'écran la suive (WCAG 4.1.3) ; `aria-disabled` plutôt que `disabled`, pour que le focus ne se perde pas pendant l'envoi.
-- **Désactivé** : `disabled` natif (hors de l'ordre de tabulation) ; la raison se lit à côté, jamais dans une infobulle seule.
+- **Désactivé** : `disabled` natif (hors de l'ordre de tabulation) ; la raison se lit à côté, jamais dans une infobulle seule. Un Bouton pressé en série, qui arrive en butée sous le doigt (le recadrage d'un [Envoi de fichier](envoi-de-fichier.md)), porte `aria-disabled` à la place, avec le même aspect, pour garder le focus.
 
 | Touche | Effet |
 |---|---|

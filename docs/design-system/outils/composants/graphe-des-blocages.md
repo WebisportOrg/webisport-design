@@ -43,7 +43,7 @@ Une seule. Les Tâches portent trois marquages, que le Support donne :
 | Faisable | le même, avec un filet de 2 px `colored-text`, et son Statut « Faisable » |
 | Faite ou Écartée | fond `surface`, filet de 1 px `line`, sans relief, et son Statut « Faite » ou « Écartée » ; le texte garde ses couleurs et son contraste |
 
-Une Tâche Faite ou Écartée (terminée) n'est jamais atténuée par l'opacité, qui ferait passer son texte sous le contraste exigé : son filet, l'absence de relief et son Statut la disent. Elle garde le fond `surface` : sur `background`, son Étiquette et son Statut neutres, qui ont ce même fond, perdraient leur cadre (arbitrage de Victor, #89). Le Statut porte toujours son icône. Faisable ne se dit jamais par la seule couleur : le filet double et le Statut la disent ensemble.
+Une Tâche Faite ou Écartée (terminée) n'est jamais atténuée par l'opacité, qui ferait passer son texte sous le contraste exigé : son filet, l'absence de relief et son Statut la disent. Elle garde le fond `surface` : sur `background`, son Étiquette et son Statut neutres, qui ont ce même fond, perdraient leur cadre<!-- provenance:debut --> (arbitrage de Victor, #89)<!-- provenance:fin -->. Le Statut porte toujours son icône. Faisable ne se dit jamais par la seule couleur : le filet double et le Statut la disent ensemble.
 
 <!-- exemple graphe-des-blocages:marquages -->
 

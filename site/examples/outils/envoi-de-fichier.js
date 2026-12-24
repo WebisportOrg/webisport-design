@@ -156,8 +156,8 @@ function crop(frame) {
   }
   /** La position demandée, ramenée à ce que le cadre permet. */
   const within = (nextX, nextY, nextZoom) => {
-    // Au dixième : dix pas de 0,1 ramènent exactement à 1.
-    const toZoom = Math.min(3, Math.max(1, Math.round(nextZoom * 10) / 10))
+    // Au centième : des pas de 0,1 ramènent exactement à 1, et un pincement reste fluide.
+    const toZoom = Math.min(3, Math.max(1, Math.round(nextZoom * 100) / 100))
     const limit = (toZoom - 1) * 50
     const clamp = (value) => Math.min(limit, Math.max(-limit, value))
     return [clamp(nextX), clamp(nextY), toZoom]
@@ -181,10 +181,32 @@ function crop(frame) {
     place(...stepOf(e.key))
     e.preventDefault()
   })
-  frame.addEventListener('pointerdown', (e) => frame.setPointerCapture(e.pointerId))
+  // Un pointeur glisse l'image ; deux doigts l'agrandissent, selon leur écart.
+  const pointers = new Map()
+  let pinch
+  const gap = () => {
+    const [a, b] = [...pointers.values()]
+    return Math.hypot(a.x - b.x, a.y - b.y)
+  }
+  frame.addEventListener('pointerdown', (e) => {
+    frame.setPointerCapture(e.pointerId)
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    pinch = pointers.size === 2 ? { gap: gap(), zoom } : undefined
+  })
   frame.addEventListener('pointermove', (e) => {
-    if (!frame.hasPointerCapture(e.pointerId)) return
-    place(x + (e.movementX / frame.clientWidth) * 100, y + (e.movementY / frame.clientHeight) * 100)
+    const last = pointers.get(e.pointerId)
+    if (!last) return
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (pinch) place(x, y, (pinch.zoom * gap()) / pinch.gap)
+    else if (pointers.size === 1)
+      place(
+        x + ((e.clientX - last.x) / frame.clientWidth) * 100,
+        y + ((e.clientY - last.y) / frame.clientHeight) * 100,
+      )
+  })
+  frame.addEventListener('lostpointercapture', (e) => {
+    pointers.delete(e.pointerId)
+    pinch = undefined
   })
   frame.addEventListener(
     'wheel',
