@@ -1,0 +1,38 @@
+@import "./champ-textes.css";
+@import "./bouton.css";
+@import "./annonce.css";
+@import "./squelette.css";
+
+.ws-copyable-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ws-space-8);
+  min-width: 0;
+}
+
+/* Le texte se replie, garde ses sauts de ligne, et défile au-delà de douze lignes. */
+.ws-copyable-text__block {
+  max-height: calc(12lh + 2 * var(--ws-space-12));
+  padding: var(--ws-space-12);
+  overflow: hidden auto;
+  border-radius: var(--ws-radius-control);
+  background: var(--ws-background);
+  color: var(--ws-text);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.ws-copyable-text__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: var(--ws-space-8) var(--ws-space-16);
+}
+
+/* L'aide à gauche ; quand la place manque, au-dessus du Bouton, qui reste à droite. */
+.ws-copyable-text__foot .ws-field__help {
+  flex: 1 1 240px;
+}

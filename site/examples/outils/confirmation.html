@@ -1,0 +1,174 @@
+<!-- exemple destructrice [ligne, hauteur 300] : Destructrice : le Bouton danger -->
+<button type="button" class="ws-button ws-button--danger" command="show-modal" commandfor="supprimer-match">
+  <span class="ws-icon ws-icon--delete ws-button__icon" aria-hidden="true"></span>
+  <span class="ws-button__label">Supprimer le match</span>
+</button>
+<dialog class="ws-dialog ws-confirm-dialog" id="supprimer-match" role="alertdialog" aria-labelledby="supprimer-match-question" aria-describedby="supprimer-match-consequence" open>
+  <h2 class="ws-confirm-dialog__question" id="supprimer-match-question">Supprimer ce match&nbsp;?</h2>
+  <p class="ws-confirm-dialog__consequence" id="supprimer-match-consequence">Les 14 convocations de ce match seront supprimées. C’est irréversible.</p>
+  <div class="ws-confirm-dialog__actions">
+    <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="supprimer-match">
+      <span class="ws-button__label">Annuler</span>
+    </button>
+    <button type="button" class="ws-button ws-button--danger">
+      <span class="ws-icon ws-icon--delete ws-button__icon" aria-hidden="true"></span>
+      <span class="ws-button__label">Supprimer le match</span>
+    </button>
+  </div>
+</dialog>
+
+<!-- exemple importante [ligne, hauteur 300] : Importante : le Bouton principal, sans rien détruire -->
+<button type="button" class="ws-button" command="show-modal" commandfor="envoyer">
+  <span class="ws-button__label">Envoyer les convocations</span>
+</button>
+<dialog class="ws-dialog ws-confirm-dialog" id="envoyer" role="alertdialog" aria-labelledby="envoyer-question" aria-describedby="envoyer-consequence" open>
+  <h2 class="ws-confirm-dialog__question" id="envoyer-question">Envoyer les convocations&nbsp;?</h2>
+  <p class="ws-confirm-dialog__consequence" id="envoyer-consequence">Les 14 joueurs du groupe U13 recevront un message.</p>
+  <div class="ws-confirm-dialog__actions">
+    <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="envoyer">
+      <span class="ws-button__label">Annuler</span>
+    </button>
+    <button type="button" class="ws-button">
+      <span class="ws-button__label">Envoyer les convocations</span>
+    </button>
+  </div>
+</dialog>
+
+<!-- exemple en-cours [ligne, hauteur 300] : En cours : l’action attend le serveur, Annuler reste actif -->
+<button type="button" class="ws-button ws-button--danger" command="show-modal" commandfor="en-cours">
+  <span class="ws-icon ws-icon--delete ws-button__icon" aria-hidden="true"></span>
+  <span class="ws-button__label">Supprimer le match</span>
+</button>
+<dialog class="ws-dialog ws-confirm-dialog" id="en-cours" role="alertdialog" aria-labelledby="en-cours-question" aria-describedby="en-cours-consequence" open>
+  <h2 class="ws-confirm-dialog__question" id="en-cours-question">Supprimer ce match&nbsp;?</h2>
+  <p class="ws-confirm-dialog__consequence" id="en-cours-consequence">Les 14 convocations de ce match seront supprimées. C’est irréversible.</p>
+  <div class="ws-confirm-dialog__actions">
+    <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="en-cours">
+      <span class="ws-button__label">Annuler</span>
+    </button>
+    <button type="button" class="ws-button ws-button--danger" aria-busy="true" aria-disabled="true">
+      <span class="ws-icon ws-icon--delete ws-button__icon" aria-hidden="true"></span>
+      <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+      <span class="ws-button__label">Supprimer le match</span>
+    </button>
+  </div>
+  <span class="ws-visually-hidden" role="status">Suppression du match</span>
+</dialog>
+
+<!-- exemple echec [ligne, hauteur 420] : Échec : la Confirmation reste ouverte et le dit -->
+<button type="button" class="ws-button ws-button--danger" command="show-modal" commandfor="echec">
+  <span class="ws-icon ws-icon--delete ws-button__icon" aria-hidden="true"></span>
+  <span class="ws-button__label">Supprimer le match</span>
+</button>
+<dialog class="ws-dialog ws-confirm-dialog" id="echec" role="alertdialog" aria-labelledby="echec-question" aria-describedby="echec-consequence" open>
+  <h2 class="ws-confirm-dialog__question" id="echec-question">Supprimer ce match&nbsp;?</h2>
+  <p class="ws-confirm-dialog__consequence" id="echec-consequence">Les 14 convocations de ce match seront supprimées. C’est irréversible.</p>
+  <div class="ws-notice ws-notice--error" role="alert" tabindex="-1">
+    <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+    <div class="ws-notice__body">
+      <p class="ws-notice__title">Le match n’est pas supprimé</p>
+      <p>Le serveur ne répond pas&nbsp;: réessayez dans une minute.</p>
+    </div>
+  </div>
+  <div class="ws-confirm-dialog__actions">
+    <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="echec">
+      <span class="ws-button__label">Annuler</span>
+    </button>
+    <button type="button" class="ws-button ws-button--danger">
+      <span class="ws-icon ws-icon--delete ws-button__icon" aria-hidden="true"></span>
+      <span class="ws-button__label">Supprimer le match</span>
+    </button>
+  </div>
+</dialog>
+
+<!-- exemple a-essayer [ligne, hauteur 420] : À essayer : le premier envoi échoue, le second part -->
+<button type="button" class="ws-button" command="show-modal" commandfor="essai">
+  <span class="ws-button__label">Envoyer les convocations</span>
+</button>
+<dialog class="ws-dialog ws-confirm-dialog" id="essai" role="alertdialog" aria-labelledby="essai-question" aria-describedby="essai-consequence" data-running="Envoi des convocations" data-done="14 convocations envoyées" data-failed="Les convocations ne sont pas parties&nbsp;: renvoyez-les dans une minute.">
+  <h2 class="ws-confirm-dialog__question" id="essai-question">Envoyer les convocations&nbsp;?</h2>
+  <p class="ws-confirm-dialog__consequence" id="essai-consequence">Les 14 joueurs du groupe U13 recevront un message.</p>
+  <div class="ws-notice ws-notice--error" role="alert" tabindex="-1" hidden>
+    <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+    <div class="ws-notice__body">
+      <p class="ws-notice__title">Les convocations ne sont pas parties</p>
+      <p>Le serveur ne répond pas&nbsp;: réessayez dans une minute.</p>
+    </div>
+  </div>
+  <div class="ws-confirm-dialog__actions">
+    <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="essai">
+      <span class="ws-button__label">Annuler</span>
+    </button>
+    <button type="button" class="ws-button">
+      <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+      <span class="ws-button__label">Envoyer les convocations</span>
+    </button>
+  </div>
+  <span class="ws-visually-hidden" role="status"></span>
+</dialog>
+<div class="ws-toast-region" role="status"></div>
+
+<!-- exemple sur-une-fenetre [ligne, hauteur 400] : Posée sur une Fenêtre, à qui elle rend le focus -->
+<button type="button" class="ws-button ws-button--secondary" command="show-modal" commandfor="modifier-action">
+  <span class="ws-button__label">Modifier l’action</span>
+</button>
+<dialog class="ws-dialog" id="modifier-action" aria-labelledby="modifier-action-titre" open>
+  <div class="ws-dialog__head">
+    <h2 class="ws-dialog__title" id="modifier-action-titre">Modifier l’action</h2>
+    <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="modifier-action" aria-label="Fermer la fenêtre">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+  <form class="ws-dialog__form">
+    <div class="ws-dialog__body">
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="action-quoi">Prochaine action</label>
+        <input class="ws-text-field__input" id="action-quoi" type="text" required value="Appeler le Dirigeant" />
+      </div>
+    </div>
+    <div class="ws-dialog__foot">
+      <div class="ws-dialog__aside">
+        <button type="button" class="ws-button ws-button--danger" command="show-modal" commandfor="supprimer-action">
+          <span class="ws-icon ws-icon--delete ws-button__icon" aria-hidden="true"></span>
+          <span class="ws-button__label">Supprimer l’action</span>
+        </button>
+      </div>
+      <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="modifier-action">
+        <span class="ws-button__label">Annuler</span>
+      </button>
+      <button type="submit" class="ws-button">
+        <span class="ws-button__label">Enregistrer l’action</span>
+      </button>
+    </div>
+  </form>
+</dialog>
+<dialog class="ws-dialog ws-confirm-dialog" id="supprimer-action" role="alertdialog" aria-labelledby="supprimer-action-question" aria-describedby="supprimer-action-consequence">
+  <h2 class="ws-confirm-dialog__question" id="supprimer-action-question">Supprimer cette action&nbsp;?</h2>
+  <p class="ws-confirm-dialog__consequence" id="supprimer-action-consequence">Le Club n’aura plus de prochaine action. C’est irréversible.</p>
+  <div class="ws-confirm-dialog__actions">
+    <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="supprimer-action">
+      <span class="ws-button__label">Annuler</span>
+    </button>
+    <button type="button" class="ws-button ws-button--danger">
+      <span class="ws-icon ws-icon--delete ws-button__icon" aria-hidden="true"></span>
+      <span class="ws-button__label">Supprimer l’action</span>
+    </button>
+  </div>
+</dialog>
+
+<!-- exemple app [app, hauteur 400] : Dans l’app, l’une sous l’autre quand la place manque -->
+<button type="button" class="ws-button ws-button--danger" command="show-modal" commandfor="retirer">
+  <span class="ws-button__label">Retirer Nadia Ferrand</span>
+</button>
+<dialog class="ws-dialog ws-confirm-dialog" id="retirer" role="alertdialog" aria-labelledby="retirer-question" aria-describedby="retirer-consequence" open>
+  <h2 class="ws-confirm-dialog__question" id="retirer-question">Retirer Nadia Ferrand du groupe U13&nbsp;?</h2>
+  <p class="ws-confirm-dialog__consequence" id="retirer-consequence">Le groupe et ses convocations ne lui seront plus visibles.</p>
+  <div class="ws-confirm-dialog__actions">
+    <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="retirer">
+      <span class="ws-button__label">Annuler</span>
+    </button>
+    <button type="button" class="ws-button ws-button--danger">
+      <span class="ws-button__label">Retirer Nadia Ferrand</span>
+    </button>
+  </div>
+</dialog>

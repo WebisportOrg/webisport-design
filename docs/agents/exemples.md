@@ -59,7 +59,7 @@ Ce qui flotte en `position: absolute` (une liste ouverte) agrandit déjà le cad
 
 ## Son comportement
 
-Le natif d'abord (ADR 0013) : `<dialog>`, `popover`, `<details>`. Le reste va dans `site/examples/<partie>/<fiche>.js`, qui exporte une fonction :
+Le natif d'abord (ADR 0013) : `<dialog>`, `popover`, `<details>`. Une Fenêtre ou un Panneau modal s'ouvre par `command="show-modal"` et se ferme par `command="close"`, sans script ; écrit `open`, il se montre déjà ouvert, sur son voile, sans prendre le focus à la page (`fenetre.js`). Une Annonce se montre par la fonction `announce` d'`annonce.js`, avec une `.ws-toast-region` dans l'exemple. Le reste va dans `site/examples/<partie>/<fiche>.js`, qui exporte une fonction :
 
 ```js
 export default function (root) {

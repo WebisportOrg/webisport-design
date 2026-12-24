@@ -11,7 +11,7 @@ resume: Choisit ou dépose un ou plusieurs fichiers, une image à recadrer ou de
 
 ## Usage
 
-L'Envoi de fichier fait choisir, ou déposer, un fichier à envoyer : la photo d'un membre, le logo d'un partenaire, les documents d'inscription d'un Club sur le Portail Club de Webigestion (règlement intérieur, charte, autorisation parentale). Il remplace `MediaUploadButton`, `LicenceProfilePhotoPicker`, `openImagePicker`, `openCroppableMediaPicker` et les appels directs à `wp.media`. Il est né de l'Envoi d'image, élargi aux documents (PDF) pour le Portail Club (#30) : un seul Composant, deux variantes.
+L'Envoi de fichier fait choisir, ou déposer, un fichier à envoyer : la photo d'un membre, le logo d'un partenaire, les documents d'inscription d'un Club sur le Portail Club de Webigestion (règlement intérieur, charte, autorisation parentale). Il est né de l'Envoi d'image, élargi aux documents (PDF) pour le Portail Club (#30) : un seul Composant, deux variantes.
 
 - **Changer la photo d'une personne** passe par lui, posé à côté du [Portrait](portrait.md), qui ne se clique pas.
 - **Un lien vers un document** qui existe ailleurs est un [Champ](champ.md) d'adresse, pas un envoi.
@@ -25,6 +25,10 @@ L'Envoi de fichier fait choisir, ou déposer, un fichier à envoyer : la photo d
 4. **Liste des fichiers** : sous la zone, une ligne par fichier, séparées d'un filet `line` : l'icône du type (`description` pour un PDF) ou la vignette de l'image, le nom du fichier, sa taille (« 1,2 Mo »), son état, et un Bouton d'icône seule `close` nommé « Retirer reglement-interieur.pdf ».
 5. **Erreur** : sous la ligne du fichier refusé, l'icône `error` et une phrase en `error`, comme l'erreur d'un Champ.
 
+<!-- exemple envoi-de-fichier:document -->
+
+<!-- exemple envoi-de-fichier:app -->
+
 ## Variantes
 
 | Variante | Pour | Différence |
@@ -33,6 +37,8 @@ L'Envoi de fichier fait choisir, ou déposer, un fichier à envoyer : la photo d
 | **image** | une seule image qui sera montrée (une photo, un logo, un Écusson) | un fichier ; l'aperçu remplace la zone une fois l'image choisie, avec « Remplacer » et « Retirer » ; un recadrage facultatif, au rapport fixé par l'appelant (un rond pour un Portrait) |
 
 Les types acceptés, la taille maximale et le nombre de fichiers sont des paramètres du Support, jamais des valeurs du Composant : le Portail Club accepte PDF et images, 20 Mo au plus. L'aide les dit tels qu'ils sont réglés.
+
+<!-- exemple envoi-de-fichier:image -->
 
 ## États
 
@@ -49,6 +55,8 @@ Les types acceptés, la taille maximale et le nombre de fichiers sont des param�
 
 Un refus se dit par l'icône, la phrase et le filet, jamais par la couleur seule (`meaning-by-color-alone`).
 
+<!-- exemple envoi-de-fichier:zone -->
+
 ## Comportement
 
 - **Choisir** : le Bouton ouvre le sélecteur de fichiers du système (`<input type="file">` dans le web, le sélecteur d'images ou de documents du système dans l'app), filtré sur les types acceptés. Dans l'app, la variante image propose aussi l'appareil photo.
@@ -58,6 +66,10 @@ Un refus se dit par l'icône, la phrase et le filet, jamais par la couleur seule
 - **Retirer** : le Bouton de retrait enlève le fichier de la liste ; un fichier déjà envoyé est retiré du serveur aussi, sans Confirmation : une [Annonce](annonce.md) propose « Annuler » pendant sa durée, comme le retrait d'une ligne d'une [Grille de saisie](grille-de-saisie.md). Le focus passe à la ligne suivante, ou au Bouton « Choisir des fichiers » s'il n'en reste pas.
 - **Recadrer** (variante image) : le recadrage s'ouvre dans une [Fenêtre](fenetre.md), au rapport fixé, avec « Recadrer l'image » et « Annuler » ; il se règle au pointeur, au toucher, et au clavier par les flèches (déplacer) et + et − (agrandir).
 - **Mouvement** : la Barre de progression d'une ligne suit sa propre Fiche ; rien n'apparaît en fondu (`fade-in-on-entry`).
+
+<!-- exemple envoi-de-fichier:a-essayer -->
+
+<!-- exemple envoi-de-fichier:recadrage -->
 
 ## Rédaction
 
@@ -140,5 +152,9 @@ Les contrastes du Bouton et de la Barre de progression sont dans leurs Fiches. L
 | Plateforme | Nom | Où vit le code | Élément |
 |---|---|---|---|
 | Flutter | `WSFileUpload`, avec `accept`, `maxBytes`, `multiple` et `variant` | le code partagé des Applications (`webisport/lib/core/widgets/`) ; `webisport_design` ne livre aucun widget (ADR 0011) | le sélecteur du système (`file_picker`, `image_picker`) et un recadrage habillé ; reprend `AvatarImage` pour sa part envoi |
-| PHP | `.ws-file-upload` | le plugin : le rendu dans `include/dashboard/components/` ; remplace les appels directs à `wp.media` dans le tableau de bord | `<input type="file">` natif, son `<label>` et la liste des fichiers |
+| PHP | `.ws-file-upload` | le plugin : le rendu dans `include/dashboard/components/` | `<input type="file">` natif, son `<label>` et la liste des fichiers |
 | React | `<FileUpload label="Documents d'inscription" accept={['application/pdf', 'image/*']} maxBytes={20_000_000} multiple />` | Webigestion ; le paquet ne livre aucun Composant React (ADR 0011) | `<input type="file">` natif et les événements de glisser-déposer (ADR 0013) ; aucune primitive de Base UI |
+
+## Migration
+
+L'Envoi de fichier remplace `MediaUploadButton` et `LicenceProfilePhotoPicker` dans l'app, `openImagePicker`, `openCroppableMediaPicker` et les appels directs à `wp.media` dans le tableau de bord.

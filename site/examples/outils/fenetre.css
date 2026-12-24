@@ -1,0 +1,117 @@
+@import "./bouton.css";
+@import "./champ.css";
+@import "./avis.css";
+
+.ws-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(560px, calc(100vw - 2 * var(--ws-space-16)));
+  max-width: none;
+  height: fit-content;
+  max-height: calc(100dvh - 2 * var(--ws-space-24));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ws-line);
+  border-radius: var(--ws-radius-card);
+  background: var(--ws-surface);
+  color: var(--ws-text);
+}
+
+.ws-dialog--large {
+  width: min(800px, calc(100vw - 2 * var(--ws-space-16)));
+}
+
+.ws-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.ws-dialog::backdrop {
+  background: var(--ws-scrim);
+}
+
+/* Un fondu, à l'ouverture et à la fermeture ; instantané sous le mouvement réduit, par le jeton. */
+.ws-dialog,
+.ws-dialog::backdrop {
+  opacity: 0;
+  transition:
+    opacity var(--ws-duration-fast) var(--ws-easing-exit),
+    display var(--ws-duration-fast) allow-discrete,
+    overlay var(--ws-duration-fast) allow-discrete;
+}
+
+.ws-dialog[open],
+.ws-dialog[open]::backdrop {
+  opacity: 1;
+  transition-timing-function: var(--ws-easing-enter);
+}
+
+@starting-style {
+  .ws-dialog[open],
+  .ws-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* L'écran dessous est inerte, et ne défile pas. */
+body:has(.ws-dialog:modal) {
+  overflow: hidden;
+}
+
+.ws-dialog__head {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  gap: var(--ws-space-16);
+  padding: var(--ws-space-16) var(--ws-space-24) var(--ws-space-8);
+}
+
+.ws-dialog__title {
+  align-self: center;
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-2);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: var(--ws-line-height-title-2);
+  text-transform: uppercase;
+}
+
+.ws-dialog__form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Lui seul défile ; l'en-tête et le pied restent en place. */
+.ws-dialog__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--ws-space-16);
+  min-height: 0;
+  padding: var(--ws-space-8) var(--ws-space-24) var(--ws-space-16);
+  overflow-y: auto;
+}
+
+/* La largeur « large » porte deux colonnes, qui s'empilent quand la place manque. */
+.ws-dialog__columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--ws-space-24);
+  align-items: start;
+}
+
+.ws-dialog__foot {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--ws-space-8);
+  padding: var(--ws-space-12) var(--ws-space-24);
+  border-top: 1px solid var(--ws-line);
+}
+
+/* Une action secondaire de la tâche, seule à gauche. */
+.ws-dialog__aside {
+  margin-right: auto;
+}

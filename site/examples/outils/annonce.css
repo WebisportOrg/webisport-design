@@ -1,0 +1,80 @@
+@import "./bouton.css";
+
+/* La zone vivante, une fois par écran : en bas à droite, et sur toute la largeur du téléphone. */
+.ws-toast-region {
+  position: fixed;
+  right: var(--ws-space-24);
+  bottom: var(--ws-space-24);
+}
+
+.ws-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-8);
+  width: fit-content;
+  max-width: 440px;
+  padding: var(--ws-space-8) var(--ws-space-12);
+  /* Transparent, il se voit en contraste forcé, où l'aplat disparaît. */
+  border: 1px solid transparent;
+  border-radius: var(--ws-radius-control);
+  background: var(--ws-text);
+  box-shadow: var(--ws-shadow-soft);
+  color: var(--ws-surface);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+  transition: opacity var(--ws-duration-fast) var(--ws-easing-enter);
+}
+
+@starting-style {
+  .ws-toast {
+    opacity: 0;
+  }
+}
+
+.ws-toast[data-leaving] {
+  opacity: 0;
+  transition-timing-function: var(--ws-easing-exit);
+}
+
+.ws-toast__text {
+  flex: 1;
+}
+
+/* Un bouton texte : le Bouton discret prend l'encre du Club, qui ne tient pas sur cet aplat. */
+.ws-toast__action,
+.ws-toast__close {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-width: var(--ws-target-pointer);
+  min-height: var(--ws-target-pointer);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ws-radius-control);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--ws-font-weight-semibold);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 639px) {
+  .ws-toast-region {
+    right: var(--ws-space-16);
+    bottom: var(--ws-space-16);
+    left: var(--ws-space-16);
+  }
+
+  .ws-toast {
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* Dans l'app, l'action et Fermer ont la cible du toucher. */
+[data-platform="app"] :is(.ws-toast__action, .ws-toast__close) {
+  min-width: var(--ws-target-touch);
+  min-height: var(--ws-target-touch);
+}

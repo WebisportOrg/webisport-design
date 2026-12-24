@@ -1,0 +1,451 @@
+<!-- exemple non-modal [large, bord, fond, hauteur 760] : Non modal : une Tâche à côté de sa liste ; ouvrez l’autre, fermez, rouvrez -->
+<div class="ws-sheet-screen">
+  <div class="ws-sheet-screen__list">
+    <h1 class="ws-sheet-screen__title">Tâches</h1>
+    <div class="ws-table">
+      <table class="ws-table__table" role="table">
+        <caption><span class="ws-visually-hidden">Tâches</span></caption>
+        <thead class="ws-table__head" role="rowgroup">
+          <tr class="ws-table__row" role="row">
+            <th class="ws-table__header" scope="col" role="columnheader">Tâche</th>
+            <th class="ws-table__header" scope="col" role="columnheader">Statut</th>
+          </tr>
+        </thead>
+        <tbody class="ws-table__body" role="rowgroup">
+          <tr class="ws-table__row" role="row" aria-current="true">
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <a class="ws-link ws-link--standalone" href="/taches?tache=relire" data-sheet="tache-relire">Relire les Publications</a>
+            </th>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status ws-status--warning">
+                <span class="ws-icon ws-icon--warning" aria-hidden="true"></span>
+                À relire
+              </span>
+            </td>
+          </tr>
+          <tr class="ws-table__row" role="row">
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <a class="ws-link ws-link--standalone" href="/taches?tache=visuels" data-sheet="tache-visuels">Produire les visuels</a>
+            </th>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status">
+                <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+                En cours
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <aside class="ws-sheet" id="tache-relire" aria-labelledby="tache-relire-titre">
+    <header class="ws-sheet__head">
+      <a class="ws-link ws-link--standalone ws-sheet__back" href="/taches">Revenir à la liste des Tâches</a>
+      <div class="ws-sheet__heading">
+        <h2 class="ws-sheet__title" id="tache-relire-titre" tabindex="-1">Relire les Publications</h2>
+        <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon ws-sheet__close" aria-label="Fermer le panneau">
+          <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="ws-sheet__tags">
+        <span class="ws-status ws-status--warning">
+          <span class="ws-icon ws-icon--warning" aria-hidden="true"></span>
+          À relire
+        </span>
+        <span class="ws-tag">Décision</span>
+      </div>
+      <div class="ws-sheet__meta">
+        <span class="ws-person"><span class="ws-avatar" aria-hidden="true">NF</span>Nadia Ferrand</span>
+        <span>Échéance&nbsp;: 18&nbsp;décembre</span>
+      </div>
+      <div class="ws-sheet__actions">
+        <button type="button" class="ws-button">
+          <span class="ws-button__label">Prendre la Tâche</span>
+        </button>
+        <button type="button" class="ws-button ws-button--secondary">
+          <span class="ws-button__label">Ajouter une remarque</span>
+        </button>
+        <button type="button" class="ws-button ws-button--secondary" id="tache-relire-actions" popovertarget="tache-relire-actions-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="tache-relire-actions-menu">
+          <span class="ws-button__label">Actions</span>
+          <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+        </button>
+        <div class="ws-menu" id="tache-relire-actions-menu" popover role="menu" aria-labelledby="tache-relire-actions">
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la Tâche</button>
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Écarter la Tâche</button>
+        </div>
+      </div>
+    </header>
+    <div class="ws-sheet__body">
+      <section class="ws-card ws-card--highlight" aria-labelledby="tache-relire-bloc-0">
+        <div class="ws-section-title ws-section-title--card">
+          <h3 class="ws-section-title__text" id="tache-relire-bloc-0">À faire</h3>
+        </div>
+        <div class="ws-card__body">
+          <p>Relire les huit Publications de janvier, puis dire lesquelles partent.</p>
+        </div>
+      </section>
+      <section class="ws-card" aria-labelledby="tache-relire-bloc-1">
+        <div class="ws-section-title ws-section-title--card">
+          <h3 class="ws-section-title__text" id="tache-relire-bloc-1">Blocages</h3>
+        </div>
+        <div class="ws-card__body">
+          <p>Attend «&nbsp;Produire les visuels&nbsp;». Débloque «&nbsp;Programmer l’envoi&nbsp;».</p>
+        </div>
+      </section>
+      <section class="ws-card" aria-labelledby="tache-relire-bloc-2">
+        <div class="ws-section-title ws-section-title--card">
+          <h3 class="ws-section-title__text" id="tache-relire-bloc-2">Historique</h3>
+        </div>
+        <div class="ws-card__body">
+          <p>Créée le 1er&nbsp;décembre par Nadia Ferrand.</p>
+          <p>Relue une première fois le 10&nbsp;décembre.</p>
+        </div>
+      </section>
+    </div>
+  </aside>
+  <aside class="ws-sheet" id="tache-visuels" aria-labelledby="tache-visuels-titre" hidden>
+    <header class="ws-sheet__head">
+      <a class="ws-link ws-link--standalone ws-sheet__back" href="/taches">Revenir à la liste des Tâches</a>
+      <div class="ws-sheet__heading">
+        <h2 class="ws-sheet__title" id="tache-visuels-titre" tabindex="-1">Produire les visuels</h2>
+        <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon ws-sheet__close" aria-label="Fermer le panneau">
+          <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="ws-sheet__tags">
+        <span class="ws-status">
+          <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+          En cours
+        </span>
+        <span class="ws-tag">Production</span>
+        <span class="ws-tag">Par un Agent</span>
+      </div>
+      <div class="ws-sheet__meta">
+        <span class="ws-person"><span class="ws-avatar" aria-hidden="true">SR</span>Sami Roux</span>
+        <span>Échéance&nbsp;: 15&nbsp;décembre</span>
+      </div>
+      <div class="ws-sheet__actions">
+        <button type="button" class="ws-button">
+          <span class="ws-button__label">Marquer comme faite</span>
+        </button>
+        <button type="button" class="ws-button ws-button--secondary">
+          <span class="ws-button__label">Ajouter une remarque</span>
+        </button>
+        <button type="button" class="ws-button ws-button--secondary" id="tache-visuels-actions" popovertarget="tache-visuels-actions-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="tache-visuels-actions-menu">
+          <span class="ws-button__label">Actions</span>
+          <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+        </button>
+        <div class="ws-menu" id="tache-visuels-actions-menu" popover role="menu" aria-labelledby="tache-visuels-actions">
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la Tâche</button>
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Écarter la Tâche</button>
+        </div>
+      </div>
+    </header>
+    <div class="ws-sheet__body">
+      <section class="ws-card ws-card--highlight" aria-labelledby="tache-visuels-bloc-0">
+        <div class="ws-section-title ws-section-title--card">
+          <h3 class="ws-section-title__text" id="tache-visuels-bloc-0">À faire</h3>
+        </div>
+        <div class="ws-card__body">
+          <p>Un visuel par Publication, d’après la ligne éditoriale.</p>
+        </div>
+      </section>
+      <section class="ws-card" aria-labelledby="tache-visuels-bloc-1">
+        <div class="ws-section-title ws-section-title--card">
+          <h3 class="ws-section-title__text" id="tache-visuels-bloc-1">Historique</h3>
+        </div>
+        <div class="ws-card__body">
+          <p>Créée le 1er&nbsp;décembre par Nadia Ferrand.</p>
+        </div>
+      </section>
+    </div>
+  </aside>
+</div>
+
+<!-- exemple modal [ligne, hauteur 560] : Modal, au bord droit, sur le voile : une seule section -->
+<button type="button" class="ws-button" command="show-modal" commandfor="compte-rendu">
+  <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+  <span class="ws-button__label">Ajouter un compte rendu</span>
+</button>
+<dialog class="ws-sheet ws-sheet--modal" id="compte-rendu" aria-labelledby="compte-rendu-titre" open>
+  <header class="ws-sheet__head">
+    <div class="ws-sheet__heading">
+      <h2 class="ws-sheet__title" id="compte-rendu-titre" tabindex="-1">Ajouter un compte rendu</h2>
+      <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="compte-rendu" aria-label="Fermer le panneau">
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+  <form class="ws-sheet__form">
+    <div class="ws-sheet__body">
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="compte-rendu-titre-champ">Titre</label>
+        <input class="ws-text-field__input" id="compte-rendu-titre-champ" type="text" required value="Réunion du 14&nbsp;décembre" />
+      </div>
+      <div class="ws-text-field ws-text-field--multiline">
+        <label class="ws-field__label" for="compte-rendu-texte">Compte rendu</label>
+        <textarea class="ws-text-field__input" id="compte-rendu-texte" rows="3">Mercredi, réunion avec les Dirigeants. Le tournoi change de gymnase.</textarea>
+      </div>
+    </div>
+    <div class="ws-sheet__foot">
+      <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="compte-rendu">
+        <span class="ws-button__label">Annuler</span>
+      </button>
+      <button type="submit" class="ws-button">
+        <span class="ws-button__label">Ajouter le compte rendu</span>
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<!-- exemple modal-en-cours [ligne, hauteur 560] : Pendant l’envoi, Annuler et Échap ferment toujours -->
+<button type="button" class="ws-button" command="show-modal" commandfor="en-cours">
+  <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+  <span class="ws-button__label">Ajouter un compte rendu</span>
+</button>
+<dialog class="ws-sheet ws-sheet--modal" id="en-cours" aria-labelledby="en-cours-titre" open>
+  <header class="ws-sheet__head">
+    <div class="ws-sheet__heading">
+      <h2 class="ws-sheet__title" id="en-cours-titre" tabindex="-1">Ajouter un compte rendu</h2>
+      <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="en-cours" aria-label="Fermer le panneau">
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+  <form class="ws-sheet__form">
+    <div class="ws-sheet__body">
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="en-cours-titre-champ">Titre</label>
+        <input class="ws-text-field__input" id="en-cours-titre-champ" type="text" required value="Réunion du 14&nbsp;décembre" />
+      </div>
+      <div class="ws-text-field ws-text-field--multiline">
+        <label class="ws-field__label" for="en-cours-texte">Compte rendu</label>
+        <textarea class="ws-text-field__input" id="en-cours-texte" rows="3">Mercredi, réunion avec les Dirigeants. Le tournoi change de gymnase.</textarea>
+      </div>
+    </div>
+    <div class="ws-sheet__foot">
+      <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="en-cours">
+        <span class="ws-button__label">Annuler</span>
+      </button>
+      <button type="submit" class="ws-button" aria-busy="true" aria-disabled="true">
+        <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+        <span class="ws-button__label">Ajouter le compte rendu</span>
+      </button>
+      <span class="ws-visually-hidden" role="status">Ajout du compte rendu</span>
+    </div>
+  </form>
+</dialog>
+
+<!-- exemple modal-erreur [ligne, hauteur 560] : L’envoi a échoué : l’Avis en tête, la saisie gardée -->
+<button type="button" class="ws-button" command="show-modal" commandfor="en-erreur">
+  <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+  <span class="ws-button__label">Ajouter un compte rendu</span>
+</button>
+<dialog class="ws-sheet ws-sheet--modal" id="en-erreur" aria-labelledby="en-erreur-titre" open>
+  <header class="ws-sheet__head">
+    <div class="ws-sheet__heading">
+      <h2 class="ws-sheet__title" id="en-erreur-titre" tabindex="-1">Ajouter un compte rendu</h2>
+      <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="en-erreur" aria-label="Fermer le panneau">
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+  <form class="ws-sheet__form">
+    <div class="ws-sheet__body">
+      <div class="ws-notice ws-notice--error" role="alert" tabindex="-1">
+        <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+        <div class="ws-notice__body">
+          <p class="ws-notice__title">Le compte rendu n’est pas ajouté</p>
+          <p>Le serveur ne répond pas&nbsp;: votre saisie est gardée, réessayez dans une minute.</p>
+        </div>
+      </div>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="en-erreur-titre-champ">Titre</label>
+        <input class="ws-text-field__input" id="en-erreur-titre-champ" type="text" required value="Réunion du 14&nbsp;décembre" />
+      </div>
+      <div class="ws-text-field ws-text-field--multiline">
+        <label class="ws-field__label" for="en-erreur-texte">Compte rendu</label>
+        <textarea class="ws-text-field__input" id="en-erreur-texte" rows="3">Mercredi, réunion avec les Dirigeants. Le tournoi change de gymnase.</textarea>
+      </div>
+    </div>
+    <div class="ws-sheet__foot">
+      <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="en-erreur">
+        <span class="ws-button__label">Annuler</span>
+      </button>
+      <button type="submit" class="ws-button">
+        <span class="ws-button__label">Ajouter le compte rendu</span>
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<!-- exemple modal-a-essayer [ligne, hauteur 560] : À essayer : l’envoi échoue une fois, puis réussit -->
+<button type="button" class="ws-button" command="show-modal" commandfor="essai">
+  <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+  <span class="ws-button__label">Ajouter un compte rendu</span>
+</button>
+<dialog class="ws-sheet ws-sheet--modal" id="essai" aria-labelledby="essai-titre">
+  <header class="ws-sheet__head">
+    <div class="ws-sheet__heading">
+      <h2 class="ws-sheet__title" id="essai-titre" tabindex="-1">Ajouter un compte rendu</h2>
+      <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="essai" aria-label="Fermer le panneau">
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+  <form class="ws-sheet__form" data-sending="Ajout du compte rendu">
+    <div class="ws-sheet__body">
+      <div class="ws-notice ws-notice--error" role="alert" tabindex="-1" hidden>
+        <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+        <div class="ws-notice__body">
+          <p class="ws-notice__title">Le compte rendu n’est pas ajouté</p>
+          <p>Le serveur ne répond pas&nbsp;: votre saisie est gardée, réessayez dans une minute.</p>
+        </div>
+      </div>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="essai-titre-champ">Titre</label>
+        <input class="ws-text-field__input" id="essai-titre-champ" type="text" required autofocus value="Réunion du 14&nbsp;décembre" />
+      </div>
+      <div class="ws-text-field ws-text-field--multiline">
+        <label class="ws-field__label" for="essai-texte">Compte rendu</label>
+        <textarea class="ws-text-field__input" id="essai-texte" rows="3">Mercredi, réunion avec les Dirigeants. Le tournoi change de gymnase.</textarea>
+      </div>
+    </div>
+    <div class="ws-sheet__foot">
+      <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="essai">
+        <span class="ws-button__label">Annuler</span>
+      </button>
+      <button type="submit" class="ws-button">
+        <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+        <span class="ws-button__label">Ajouter le compte rendu</span>
+      </button>
+      <span class="ws-visually-hidden" role="status"></span>
+    </div>
+  </form>
+</dialog>
+
+<!-- exemple etats : Le chargement, l’erreur et la fiche introuvable -->
+<!-- Chargement -->
+<aside class="ws-sheet" aria-label="Tâche" aria-busy="true">
+  <div class="ws-sheet__head" aria-hidden="true">
+    <span class="ws-skeleton ws-skeleton--line" style="width: 56%"></span>
+    <span class="ws-skeleton ws-skeleton--line" style="width: 32%"></span>
+  </div>
+  <div class="ws-sheet__body" aria-hidden="true">
+    <span class="ws-skeleton ws-skeleton--block" style="width: 100%; height: 112px"></span>
+    <span class="ws-skeleton ws-skeleton--block" style="width: 100%; height: 112px"></span>
+  </div>
+</aside>
+
+<!-- Erreur de chargement -->
+<aside class="ws-sheet" id="echouee" aria-labelledby="echouee-titre">
+  <header class="ws-sheet__head">
+    <div class="ws-sheet__heading">
+      <h2 class="ws-sheet__title" id="echouee-titre" tabindex="-1">Relire les Publications</h2>
+      <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" aria-label="Fermer le panneau">
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+  <div class="ws-sheet__body">
+    <div class="ws-notice ws-notice--error" role="alert">
+      <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+      <div class="ws-notice__body">
+        <p class="ws-notice__title">La Tâche n’a pas pu se charger</p>
+        <p>Vérifiez la connexion, puis rechargez-la.</p>
+      </div>
+      <div class="ws-notice__action">
+        <button type="button" class="ws-button ws-button--secondary">
+          <span class="ws-button__label">Recharger la Tâche</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Fiche introuvable -->
+<aside class="ws-sheet" id="introuvable" aria-labelledby="introuvable-titre">
+  <header class="ws-sheet__head">
+    <div class="ws-sheet__heading">
+      <h2 class="ws-sheet__title" id="introuvable-titre" tabindex="-1">Tâche introuvable</h2>
+      <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" aria-label="Fermer le panneau">
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+  <div class="ws-sheet__body">
+    <div class="ws-empty-state">
+      <span class="ws-empty-state__disc" aria-hidden="true"><span class="ws-icon ws-icon--search_off"></span></span>
+      <h3 class="ws-empty-state__title">Cette Tâche n’existe plus</h3>
+      <p class="ws-empty-state__text">Elle a été supprimée, ou son adresse est incomplète.</p>
+      <div class="ws-empty-state__action">
+        <a class="ws-button ws-button--secondary" href="/taches">
+          <span class="ws-button__label">Revenir à la liste des Tâches</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- exemple app [app, bord, fond] : Dans l’app, un écran poussé : le retour est dans le chrome de l’Enveloppe -->
+<aside class="ws-sheet" id="app" aria-labelledby="app-titre">
+  <header class="ws-sheet__head">
+    <div class="ws-sheet__heading">
+      <h1 class="ws-sheet__title" id="app-titre" tabindex="-1">Relire les Publications</h1>
+    </div>
+    <div class="ws-sheet__tags">
+      <span class="ws-status ws-status--warning">
+        <span class="ws-icon ws-icon--warning" aria-hidden="true"></span>
+        À relire
+      </span>
+      <span class="ws-tag">Décision</span>
+    </div>
+    <div class="ws-sheet__meta">
+      <span class="ws-person"><span class="ws-avatar" aria-hidden="true">NF</span>Nadia Ferrand</span>
+      <span>Échéance&nbsp;: 18&nbsp;décembre</span>
+    </div>
+    <div class="ws-sheet__actions">
+      <button type="button" class="ws-button">
+        <span class="ws-button__label">Prendre la Tâche</span>
+      </button>
+      <button type="button" class="ws-button ws-button--secondary">
+        <span class="ws-button__label">Ajouter une remarque</span>
+      </button>
+      <button type="button" class="ws-button ws-button--secondary" id="app-actions" popovertarget="app-actions-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="app-actions-menu">
+        <span class="ws-button__label">Actions</span>
+        <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+      </button>
+      <div class="ws-menu" id="app-actions-menu" popover role="menu" aria-labelledby="app-actions">
+        <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la Tâche</button>
+        <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Écarter la Tâche</button>
+      </div>
+    </div>
+  </header>
+  <div class="ws-sheet__body">
+    <section class="ws-card ws-card--highlight" aria-labelledby="app-bloc-0">
+      <div class="ws-section-title ws-section-title--card">
+        <h2 class="ws-section-title__text" id="app-bloc-0">À faire</h2>
+      </div>
+      <div class="ws-card__body">
+        <p>Relire les huit Publications de janvier, puis dire lesquelles partent.</p>
+      </div>
+    </section>
+    <section class="ws-card" aria-labelledby="app-bloc-1">
+      <div class="ws-section-title ws-section-title--card">
+        <h2 class="ws-section-title__text" id="app-bloc-1">Blocages</h2>
+      </div>
+      <div class="ws-card__body">
+        <p>Attend «&nbsp;Produire les visuels&nbsp;». Débloque «&nbsp;Programmer l’envoi&nbsp;».</p>
+      </div>
+    </section>
+    <section class="ws-card" aria-labelledby="app-bloc-2">
+      <div class="ws-section-title ws-section-title--card">
+        <h2 class="ws-section-title__text" id="app-bloc-2">Historique</h2>
+      </div>
+      <div class="ws-card__body">
+        <p>Créée le 1er&nbsp;décembre par Nadia Ferrand.</p>
+        <p>Relue une première fois le 10&nbsp;décembre.</p>
+      </div>
+    </section>
+  </div>
+</aside>

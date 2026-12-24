@@ -11,7 +11,7 @@ resume: Dit où en est ce qui se compte (« 9 sur 39 », « 76 % »), par un lib
 
 ## Usage
 
-La Barre de progression dit quelle part d'un total est atteinte : les Actions qu'un Club a terminées dans son Intégration, sur le Portail Club comme dans la fiche du Club de Webigestion (« 9 sur 39 »), les cotisations encaissées (« 76 % »), les échéances payées (« 1 sur 3 »). Elle a deux formes, la barre et l'anneau, qui disent la même chose. Elle remplace `.webisport-progress` du tableau de bord. Passée de P2 à P1 : Webigestion l'emploie sur le Portail et dans la vue équipe d'une Intégration (#30).
+La Barre de progression dit quelle part d'un total est atteinte : les Actions qu'un Club a terminées dans son Intégration, sur le Portail Club comme dans la fiche du Club de Webigestion (« 9 sur 39 »), les cotisations encaissées (« 76 % »), les échéances payées (« 1 sur 3 »). Elle a deux formes, la barre et l'anneau, qui disent la même chose. Passée de P2 à P1 : Webigestion l'emploie sur le Portail et dans la vue équipe d'une Intégration (#30).
 
 - **Un chargement** ne prend pas de Barre de progression : le [Squelette](squelette.md) tient la place de ce qui charge. La Barre n'a pas d'état indéterminé.
 - **Un parcours en étapes nommées**, où l'on avance d'écran en écran, prend les Étapes.
@@ -37,7 +37,11 @@ La Barre se pose sur `surface`, donc dans une [Carte](carte.md) : c'est là que 
 | **Barre** (défaut) | une progression qu'on suit ; plusieurs mesures à comparer, l'une sous l'autre | un rail de `space-8` de haut, au rayon `radius-full`, sur toute la largeur du conteneur ; le libellé à gauche et la valeur à droite, au-dessus, à `space-4` ; le remplissage part de la gauche et garde au moins la largeur de sa hauteur |
 | **Anneau** | une part dans une ligne ou à côté d'un montant, quand la place est étroite | un cercle de 56 px, au trait de 6 px ; le remplissage part du haut, dans le sens des aiguilles d'une montre ; la valeur au centre, à `font-size-label` et `line-height-label` ; le libellé et son détail à droite, à `space-12` |
 
+<!-- exemple barre-de-progression:barre -->
+
 L'anneau n'est pas un Composant à part, et ne montre jamais plus d'une part. Une valeur trop longue pour son centre (« 128 sur 340 ») s'écrit à droite, sous le libellé, et le centre reste vide.
+
+<!-- exemple barre-de-progression:anneau -->
 
 ### Le sujet
 
@@ -49,6 +53,8 @@ L'anneau n'est pas un Composant à part, et ne montre jamais plus d'une part. Un
 | `error` | `error-solid` | `error-tint` | la part en retard |
 | `upcoming` | `upcoming-solid` | `upcoming-tint` | la part programmée |
 | `online` | `online-solid` | `online-tint` | la part payée par l'app |
+
+<!-- exemple barre-de-progression:sujets -->
 
 La couleur dit **ce qu'on compte**, jamais si le résultat est bon : une Barre des encaissements est verte à 10 % comme à 90 %. Un retard ou un blocage se dit à côté, par un [Statut](statut.md).
 
@@ -67,6 +73,8 @@ La couleur dit **ce qu'on compte**, jamais si le résultat est bon : une Barre d
 
 Une petite part se voit toujours sans arrondir la valeur : « 2 % » garde un trait visible. Une part qui n'est pas entière ne s'écrit jamais « 100 % », ni une part commencée « 0 % ».
 
+<!-- exemple barre-de-progression:etats -->
+
 La Barre n'est pas interactive : ni survol, ni focus, ni appui, ni désactivé. Elle n'a pas d'état d'erreur : ce qui bloque se dit par un Statut ou un [Avis](avis.md).
 
 ## Comportement
@@ -75,6 +83,8 @@ La Barre n'est pas interactive : ni survol, ni focus, ni appui, ni désactivé. 
 - **Mise à jour** : quand la personne vient d'agir (une Action terminée), le remplissage de la barre glisse jusqu'à sa nouvelle place en `duration-medium`, `easing-enter`, par sa position dans le rail qui le coupe, pas par sa largeur (`transition-properties`). L'anneau change d'un coup. Sous le mouvement réduit, tout est instantané. La valeur écrite change en même temps.
 - **Annonce** : la Barre n'annonce rien seule. L'action qui fait avancer le travail dit son résultat (une [Annonce](annonce.md) après la réponse du serveur) ; la valeur se lit à la visite suivante de la Barre.
 - **Agrandissement** : le libellé et la valeur passent à la ligne avant de se couper ; le rail garde sa hauteur. L'anneau est dessiné en `rem` et grandit avec sa valeur.
+
+<!-- exemple barre-de-progression:a-essayer -->
 
 ## Rédaction
 
@@ -158,3 +168,7 @@ Le diamètre de l'anneau (56 px) et son trait (6 px) sont propres à ce Composan
 | Flutter | `WSProgressBar`, avec `label`, `value`, `max`, `subject` et `shape` | le code partagé des Applications (`webisport/lib/core/widgets/`) ; `webisport_design` ne livre aucun widget (ADR 0011) | `LinearProgressIndicator` ou `CircularProgressIndicator` habillé, sous un `Semantics` |
 | PHP | `.ws-progress`, modificateurs `--ring`, `--success`, `--warning`, `--error`, `--upcoming`, `--online` | le plugin : le rendu dans `include/dashboard/components/`, la feuille du tableau de bord pour les styles | `<progress>` natif masqué visuellement, le dessin (deux `<span>`, ou un SVG écrit à la main) et la valeur écrite |
 | React | `<ProgressBar label="Ce que le Club a terminé" value={9} max={39} subject="theme" shape="bar" />` | Webigestion ; le paquet ne livre aucun Composant React (ADR 0011) | le même balisage (ADR 0013) ; la primitive `Progress` de Base UI n'entre pas, puisque le natif suffit |
+
+## Migration
+
+La Barre de progression remplace `.webisport-progress` du tableau de bord.

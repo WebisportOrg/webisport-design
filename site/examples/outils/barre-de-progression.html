@@ -1,0 +1,182 @@
+<!-- exemple barre : La barre, avec son libellé et sa valeur toujours écrite -->
+<div class="ws-progress" style="--progress: 23.1">
+  <div class="ws-progress__head">
+    <span class="ws-progress__label" id="integration">Ce que le Club a terminé</span>
+    <span class="ws-progress__value" aria-hidden="true">9 sur 39</span>
+  </div>
+  <progress class="ws-visually-hidden" value="9" max="39" aria-labelledby="integration" aria-valuetext="9 sur 39"></progress>
+  <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+</div>
+<div class="ws-progress ws-progress--success" style="--progress: 76">
+  <div class="ws-progress__head">
+    <span class="ws-progress__label" id="cotisations">Cotisations encaissées</span>
+    <span class="ws-progress__value" aria-hidden="true">76&nbsp;% de 13&nbsp;740&nbsp;€ attendus</span>
+  </div>
+  <progress class="ws-visually-hidden" value="76" max="100" aria-labelledby="cotisations" aria-valuetext="76&nbsp;% de 13&nbsp;740&nbsp;€ attendus"></progress>
+  <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+</div>
+
+<!-- exemple anneau : L’anneau, dans une place étroite -->
+<!-- La valeur au centre -->
+<div class="ws-progress ws-progress--ring ws-progress--success" style="--progress: 33.3">
+  <div class="ws-progress__ring" aria-hidden="true">
+    <svg class="ws-progress__drawing" viewBox="0 0 56 56">
+      <circle cx="28" cy="28" r="25" />
+      <circle class="ws-progress__part" cx="28" cy="28" r="25" pathLength="100" />
+    </svg>
+    <span class="ws-progress__value" aria-hidden="true">1 sur 3</span>
+  </div>
+  <div>
+    <p class="ws-progress__label" id="echeances">Échéances payées</p>
+    <p class="ws-progress__detail">Prochaine le 5&nbsp;janvier</p>
+  </div>
+  <progress class="ws-visually-hidden" value="1" max="3" aria-labelledby="echeances" aria-valuetext="1 sur 3"></progress>
+</div>
+
+<!-- Une valeur trop longue pour le centre s’écrit sous le libellé -->
+<div class="ws-progress ws-progress--ring" style="--progress: 37.6">
+  <div class="ws-progress__ring" aria-hidden="true">
+    <svg class="ws-progress__drawing" viewBox="0 0 56 56">
+      <circle cx="28" cy="28" r="25" />
+      <circle class="ws-progress__part" cx="28" cy="28" r="25" pathLength="100" />
+    </svg>
+  </div>
+  <div>
+    <p class="ws-progress__label" id="licences">Licences renouvelées</p>
+    <span class="ws-progress__value" aria-hidden="true">128 sur 340</span>
+    <p class="ws-progress__detail">Saison 2026-2027</p>
+  </div>
+  <progress class="ws-visually-hidden" value="128" max="340" aria-labelledby="licences" aria-valuetext="128 sur 340"></progress>
+</div>
+
+<!-- exemple sujets [grille] : Le sujet donne la couleur -->
+<!-- Le Thème (défaut) -->
+<div class="ws-progress" style="--progress: 23">
+  <div class="ws-progress__head">
+    <span class="ws-progress__label" id="sujet-0">Ce que le Club a terminé</span>
+    <span class="ws-progress__value" aria-hidden="true">23&nbsp;%</span>
+  </div>
+  <progress class="ws-visually-hidden" value="23" max="100" aria-labelledby="sujet-0" aria-valuetext="23&nbsp;%"></progress>
+  <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+</div>
+
+<!-- Succès -->
+<div class="ws-progress ws-progress--success" style="--progress: 76">
+  <div class="ws-progress__head">
+    <span class="ws-progress__label" id="sujet-1">Cotisations encaissées</span>
+    <span class="ws-progress__value" aria-hidden="true">76&nbsp;%</span>
+  </div>
+  <progress class="ws-visually-hidden" value="76" max="100" aria-labelledby="sujet-1" aria-valuetext="76&nbsp;%"></progress>
+  <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+</div>
+
+<!-- Attention -->
+<div class="ws-progress ws-progress--warning" style="--progress: 18">
+  <div class="ws-progress__head">
+    <span class="ws-progress__label" id="sujet-2">Dossiers à traiter</span>
+    <span class="ws-progress__value" aria-hidden="true">18&nbsp;%</span>
+  </div>
+  <progress class="ws-visually-hidden" value="18" max="100" aria-labelledby="sujet-2" aria-valuetext="18&nbsp;%"></progress>
+  <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+</div>
+
+<!-- Erreur -->
+<div class="ws-progress ws-progress--error" style="--progress: 6">
+  <div class="ws-progress__head">
+    <span class="ws-progress__label" id="sujet-3">Cotisations en retard</span>
+    <span class="ws-progress__value" aria-hidden="true">6&nbsp;%</span>
+  </div>
+  <progress class="ws-visually-hidden" value="6" max="100" aria-labelledby="sujet-3" aria-valuetext="6&nbsp;%"></progress>
+  <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+</div>
+
+<!-- À venir -->
+<div class="ws-progress ws-progress--upcoming" style="--progress: 42">
+  <div class="ws-progress__head">
+    <span class="ws-progress__label" id="sujet-4">Prélèvements programmés</span>
+    <span class="ws-progress__value" aria-hidden="true">42&nbsp;%</span>
+  </div>
+  <progress class="ws-visually-hidden" value="42" max="100" aria-labelledby="sujet-4" aria-valuetext="42&nbsp;%"></progress>
+  <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+</div>
+
+<!-- En ligne -->
+<div class="ws-progress ws-progress--online" style="--progress: 58">
+  <div class="ws-progress__head">
+    <span class="ws-progress__label" id="sujet-5">Payé par l’app</span>
+    <span class="ws-progress__value" aria-hidden="true">58&nbsp;%</span>
+  </div>
+  <progress class="ws-visually-hidden" value="58" max="100" aria-labelledby="sujet-5" aria-valuetext="58&nbsp;%"></progress>
+  <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+</div>
+
+<!-- exemple etats : Chaque état -->
+<!-- Vide -->
+<div class="ws-progress" style="--progress: 0">
+  <div class="ws-progress__head">
+    <span class="ws-progress__label" id="etat-vide">Ce que le Club a terminé</span>
+    <span class="ws-progress__value" aria-hidden="true">0 sur 39</span>
+  </div>
+  <progress class="ws-visually-hidden" value="0" max="39" aria-labelledby="etat-vide" aria-valuetext="0 sur 39"></progress>
+  <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill" data-empty></span></span>
+</div>
+
+<!-- En cours -->
+<div class="ws-progress" style="--progress: 23.1">
+  <div class="ws-progress__head">
+    <span class="ws-progress__label" id="etat-cours">Ce que le Club a terminé</span>
+    <span class="ws-progress__value" aria-hidden="true">9 sur 39</span>
+  </div>
+  <progress class="ws-visually-hidden" value="9" max="39" aria-labelledby="etat-cours" aria-valuetext="9 sur 39"></progress>
+  <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+</div>
+
+<!-- Une petite part se voit toujours -->
+<div class="ws-progress ws-progress--success" style="--progress: 2">
+  <div class="ws-progress__head">
+    <span class="ws-progress__label" id="etat-petite">Cotisations encaissées</span>
+    <span class="ws-progress__value" aria-hidden="true">2&nbsp;%</span>
+  </div>
+  <progress class="ws-visually-hidden" value="2" max="100" aria-labelledby="etat-petite" aria-valuetext="2&nbsp;%"></progress>
+  <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+</div>
+
+<!-- Terminé, avec un Statut quand la fin compte -->
+<div class="ws-progress" style="--progress: 100">
+  <div class="ws-progress__head">
+    <span class="ws-progress__label" id="etat-termine">Ce que le Club a terminé</span>
+    <span class="ws-progress__value" aria-hidden="true">39 sur 39</span>
+  </div>
+  <progress class="ws-visually-hidden" value="39" max="39" aria-labelledby="etat-termine" aria-valuetext="39 sur 39"></progress>
+  <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+</div>
+<p>
+  <span class="ws-status ws-status--success">
+    <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+    Intégration terminée
+  </span>
+</p>
+
+<!-- Chargement -->
+<div role="group" aria-label="Ce que le Club a terminé" aria-busy="true">
+  <div aria-hidden="true">
+    <span class="ws-skeleton ws-skeleton--line" style="width: 40%"></span>
+    <span class="ws-skeleton" style="width: 100%; height: 8px"></span>
+  </div>
+</div>
+
+<!-- exemple a-essayer : À essayer : la part glisse quand des Actions se terminent -->
+<div class="ws-progress" style="--progress: 23.1">
+  <div class="ws-progress__head">
+    <span class="ws-progress__label" id="essai">Ce que le Club a terminé</span>
+    <span class="ws-progress__value" aria-hidden="true">9 sur 39</span>
+  </div>
+  <progress class="ws-visually-hidden" value="9" max="39" aria-labelledby="essai" aria-valuetext="9 sur 39"></progress>
+  <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+</div>
+<p>
+  <button type="button" class="ws-button ws-button--secondary" data-advance>
+    <span class="ws-button__label">Terminer cinq Actions</span>
+  </button>
+</p>
+<span class="ws-visually-hidden" role="status"></span>

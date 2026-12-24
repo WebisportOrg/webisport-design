@@ -11,7 +11,7 @@ resume: Fait passer les mêmes données d'une présentation à une autre (Table,
 
 ## Usage
 
-Le Choix de la vue fait passer les mêmes données d'une présentation à une autre : l'onglet Tâches d'un Chantier de Webigestion, de la [Table](table.md) au [Graphe des blocages](graphe-des-blocages.md) (#36) ; la liste des entraînements du tableau de bord, de la Table au [Calendrier mensuel](calendrier-mensuel.md). Il remplace `.webisport-view-toggle` et `render_view_toggle` de la Barre de filtres du tableau de bord.
+Le Choix de la vue fait passer les mêmes données d'une présentation à une autre : l'onglet Tâches d'un Chantier de Webigestion, de la [Table](table.md) au [Graphe des blocages](graphe-des-blocages.md) (#36) ; la liste des entraînements du tableau de bord, de la Table au [Calendrier mensuel](calendrier-mensuel.md).
 
 - **Des contenus différents** (les Tâches, les Pages, le Journal) sont des [Onglets](onglets.md). Le Choix de la vue ne se pose jamais sous des Onglets pour en imiter un second rang : il ne change que la présentation, et les données restent les mêmes.
 - **Réduire une liste** est l'affaire des [Puces de filtre](puces-de-filtre.md) ou de la [Barre de filtres](barre-de-filtres.md) : une vue ne retire aucun élément.
@@ -28,11 +28,15 @@ Le Choix de la vue fait passer les mêmes données d'une présentation à une au
 
 Le Choix de la vue se pose au-dessus de la vue qu'il commande, à droite, sur la ligne des actions de la vue (à côté de « Ajouter une Tâche »), ou en fin de Barre de filtres.
 
+<!-- exemple choix-de-la-vue:vues -->
+
 ## Variantes
 
 Une seule. La taille suit celle des Boutons voisins : standard, ou compacte dans une Barre de filtres.
 
-Il n'existe pas de variante icône seule (arbitrage de Victor, #36) : `.webisport-view-toggle`, qui ne montrait que des icônes et un `title`, prend un libellé à sa migration. Une icône ne dit pas seule la différence entre une Table et un Graphe.
+<!-- exemple choix-de-la-vue:tailles -->
+
+Il n'existe pas de variante icône seule (arbitrage de Victor, #36) : une icône ne dit pas seule la différence entre une Table et un Graphe.
 
 ## États
 
@@ -45,6 +49,8 @@ Il n'existe pas de variante icône seule (arbitrage de Victor, #36) : `.webispor
 | Désactivé | aucun : une vue qu'on ne peut pas proposer n'a pas de segment ; quand il n'en reste qu'une, le Choix de la vue disparaît |
 
 Le choix ne repose pas sur la seule couleur : l'icône pleine le double, et le radio coché le dit au lecteur d'écran (WCAG 1.4.1).
+
+<!-- exemple choix-de-la-vue:etats -->
 
 ## Comportement
 
@@ -131,5 +137,9 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 
 | Plateforme | Nom | Où vit le code | Élément |
 |---|---|---|---|
-| PHP | `.ws-view-switch` | le plugin : le rendu dans `include/dashboard/components/`, à la place de `render_view_toggle` de `Webisport_Filter_Bar` ; la feuille du tableau de bord pour les styles | `<fieldset>`, `<legend>` et `<input type="radio">` natifs |
+| PHP | `.ws-view-switch` | le plugin : le rendu dans `include/dashboard/components/` ; la feuille du tableau de bord pour les styles | `<fieldset>`, `<legend>` et `<input type="radio">` natifs |
 | React | `<ViewSwitch legend="Vue des Tâches" value={vue} onChange={…} options={[{ value: 'table', label: 'Table', icon: 'table' }, …]} />` | Webigestion ; le paquet ne livre aucun Composant React (ADR 0011) | `<fieldset>` et `<input type="radio">` natifs (ADR 0013) ; aucune primitive de Base UI ; l'adresse par le routeur, le choix retenu dans `localStorage` |
+
+## Migration
+
+Le Choix de la vue remplace `.webisport-view-toggle` et `render_view_toggle` de la Barre de filtres du tableau de bord (`Webisport_Filter_Bar`). `.webisport-view-toggle`, qui ne montrait que des icônes et un `title`, prend un libellé à sa migration.

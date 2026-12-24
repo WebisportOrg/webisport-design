@@ -1,0 +1,198 @@
+<!-- exemple vues [fond] : La même liste de Tâches, en Table ou en Graphe -->
+<div class="ws-view-switch-bar">
+  <fieldset class="ws-view-switch" data-from="768">
+    <legend class="ws-visually-hidden">Vue des Tâches</legend>
+    <label class="ws-view-switch__segment">
+      <input class="ws-visually-hidden" type="radio" name="vue" value="table" checked />
+      <span class="ws-icon ws-icon--table ws-view-switch__icon" aria-hidden="true"></span>
+      <span class="ws-icon ws-icon--table-plein ws-view-switch__icon--chosen" aria-hidden="true"></span>
+      Table
+    </label>
+    <label class="ws-view-switch__segment">
+      <input class="ws-visually-hidden" type="radio" name="vue" value="graphe" />
+      <span class="ws-icon ws-icon--account_tree ws-view-switch__icon" aria-hidden="true"></span>
+      <span class="ws-icon ws-icon--account_tree-plein ws-view-switch__icon--chosen" aria-hidden="true"></span>
+      Graphe
+    </label>
+  </fieldset>
+  <button type="button" class="ws-button">
+    <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+    <span class="ws-button__label">Ajouter une Tâche</span>
+  </button>
+</div>
+<div data-view="table">
+  <div class="ws-table">
+    <table class="ws-table__table" role="table">
+      <caption><span class="ws-visually-hidden">Tâches</span></caption>
+      <thead class="ws-table__head" role="rowgroup">
+        <tr class="ws-table__row" role="row">
+          <th class="ws-table__header" scope="col" role="columnheader">Tâche</th>
+          <th class="ws-table__header" scope="col" role="columnheader">Statut</th>
+          <th class="ws-table__header" scope="col" role="columnheader">Bloquée par</th>
+        </tr>
+      </thead>
+      <tbody class="ws-table__body" role="rowgroup">
+        <tr class="ws-table__row" role="row">
+          <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+            <a class="ws-link ws-link--standalone" href="/chantiers/janvier?tache=photos">Choisir les photos</a>
+          </th>
+          <td class="ws-table__cell" role="cell">
+            <span class="ws-status">
+              <span class="ws-icon ws-icon--play_arrow" aria-hidden="true"></span>
+              Faisable
+            </span>
+          </td>
+          <td class="ws-table__cell ws-table__cell--empty" role="cell">Aucune Tâche</td>
+        </tr>
+        <tr class="ws-table__row" role="row">
+          <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+            <a class="ws-link ws-link--standalone" href="/chantiers/janvier?tache=visuels">Produire les visuels</a>
+          </th>
+          <td class="ws-table__cell" role="cell">
+            <span class="ws-status">
+              <span class="ws-icon ws-icon--lock" aria-hidden="true"></span>
+              Bloquée
+            </span>
+          </td>
+          <td class="ws-table__cell" role="cell">Choisir les photos</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div data-view="graphe" hidden>
+  <div class="ws-blocking-graph">
+    <p class="ws-blocking-graph__help">Chaque colonne attend la précédente. Survolez une Tâche, ou atteignez-la au clavier, pour voir ce qu’elle attend et ce qu’elle débloque.</p>
+    <div class="ws-blocking-graph__area" role="region" aria-label="Graphe des blocages">
+      <div class="ws-blocking-graph__waves">
+        <svg class="ws-blocking-graph__arrows" aria-hidden="true"></svg>
+        <section class="ws-blocking-graph__wave" aria-labelledby="graphe-vague-1">
+          <div class="ws-section-title">
+            <h3 class="ws-section-title__text" id="graphe-vague-1">Sans blocage</h3>
+          </div>
+          <ul class="ws-blocking-graph__tasks">
+            <li class="ws-blocking-graph__task ws-blocking-graph__task--ready" id="graphe-photos">
+              <a class="ws-link ws-link--standalone" href="/chantiers/janvier?tache=photos" aria-describedby="graphe-photos-blocages">Choisir les photos</a>
+              <div class="ws-blocking-graph__tags">
+                <span class="ws-tag">Décision</span>
+              </div>
+              <span class="ws-status">
+                <span class="ws-icon ws-icon--play_arrow" aria-hidden="true"></span>
+                Faisable
+              </span>
+              <p class="ws-blocking-graph__link">Débloque «&nbsp;Produire les visuels&nbsp;»</p>
+              <span id="graphe-photos-blocages" hidden>Débloque&nbsp;: Produire les visuels.</span>
+            </li>
+          </ul>
+        </section>
+        <section class="ws-blocking-graph__wave" aria-labelledby="graphe-vague-2">
+          <div class="ws-section-title">
+            <h3 class="ws-section-title__text" id="graphe-vague-2">Vague 2</h3>
+          </div>
+          <ul class="ws-blocking-graph__tasks">
+            <li class="ws-blocking-graph__task" id="graphe-visuels" data-blocked-by="graphe-photos">
+              <a class="ws-link ws-link--standalone" href="/chantiers/janvier?tache=visuels" aria-describedby="graphe-visuels-blocages">Produire les visuels</a>
+              <div class="ws-blocking-graph__tags">
+                <span class="ws-tag">Production</span>
+                <span class="ws-tag">Par un Agent</span>
+              </div>
+              <span class="ws-status">
+                <span class="ws-icon ws-icon--lock" aria-hidden="true"></span>
+                Bloquée
+              </span>
+              <p class="ws-blocking-graph__link">Bloquée par «&nbsp;Choisir les photos&nbsp;»</p>
+              <span id="graphe-visuels-blocages" hidden>Bloquée par&nbsp;: Choisir les photos.</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- exemple etats : Chaque état -->
+<!-- Repos, la Table choisie -->
+<fieldset class="ws-view-switch">
+  <legend class="ws-visually-hidden">Vue des entraînements</legend>
+  <label class="ws-view-switch__segment">
+    <input class="ws-visually-hidden" type="radio" name="repos" value="table" checked />
+    <span class="ws-icon ws-icon--table ws-view-switch__icon" aria-hidden="true"></span>
+    <span class="ws-icon ws-icon--table-plein ws-view-switch__icon--chosen" aria-hidden="true"></span>
+    Table
+  </label>
+  <label class="ws-view-switch__segment">
+    <input class="ws-visually-hidden" type="radio" name="repos" value="calendrier" />
+    <span class="ws-icon ws-icon--calendar_month ws-view-switch__icon" aria-hidden="true"></span>
+    <span class="ws-icon ws-icon--calendar_month-plein ws-view-switch__icon--chosen" aria-hidden="true"></span>
+    Calendrier
+  </label>
+</fieldset>
+
+<!-- Survol d’un segment non choisi -->
+<fieldset class="ws-view-switch">
+  <legend class="ws-visually-hidden">Vue des entraînements</legend>
+  <label class="ws-view-switch__segment">
+    <input class="ws-visually-hidden" type="radio" name="survol" value="table" checked />
+    <span class="ws-icon ws-icon--table ws-view-switch__icon" aria-hidden="true"></span>
+    <span class="ws-icon ws-icon--table-plein ws-view-switch__icon--chosen" aria-hidden="true"></span>
+    Table
+  </label>
+  <label class="ws-view-switch__segment">
+    <input class="ws-visually-hidden" type="radio" name="survol" value="calendrier" />
+    <span class="ws-icon ws-icon--calendar_month ws-view-switch__icon" aria-hidden="true"></span>
+    <span class="ws-icon ws-icon--calendar_month-plein ws-view-switch__icon--chosen" aria-hidden="true"></span>
+    Calendrier
+  </label>
+</fieldset>
+
+<!-- Focus sur le segment choisi -->
+<fieldset class="ws-view-switch">
+  <legend class="ws-visually-hidden">Vue des entraînements</legend>
+  <label class="ws-view-switch__segment">
+    <input class="ws-visually-hidden" type="radio" name="focus" value="table" checked />
+    <span class="ws-icon ws-icon--table ws-view-switch__icon" aria-hidden="true"></span>
+    <span class="ws-icon ws-icon--table-plein ws-view-switch__icon--chosen" aria-hidden="true"></span>
+    Table
+  </label>
+  <label class="ws-view-switch__segment">
+    <input class="ws-visually-hidden" type="radio" name="focus" value="calendrier" />
+    <span class="ws-icon ws-icon--calendar_month ws-view-switch__icon" aria-hidden="true"></span>
+    <span class="ws-icon ws-icon--calendar_month-plein ws-view-switch__icon--chosen" aria-hidden="true"></span>
+    Calendrier
+  </label>
+</fieldset>
+
+<!-- exemple tailles : La taille suit celle des Boutons voisins -->
+<!-- Standard, 40 px -->
+<fieldset class="ws-view-switch">
+  <legend class="ws-visually-hidden">Vue des entraînements</legend>
+  <label class="ws-view-switch__segment">
+    <input class="ws-visually-hidden" type="radio" name="standard" value="table" checked />
+    <span class="ws-icon ws-icon--table ws-view-switch__icon" aria-hidden="true"></span>
+    <span class="ws-icon ws-icon--table-plein ws-view-switch__icon--chosen" aria-hidden="true"></span>
+    Table
+  </label>
+  <label class="ws-view-switch__segment">
+    <input class="ws-visually-hidden" type="radio" name="standard" value="calendrier" />
+    <span class="ws-icon ws-icon--calendar_month ws-view-switch__icon" aria-hidden="true"></span>
+    <span class="ws-icon ws-icon--calendar_month-plein ws-view-switch__icon--chosen" aria-hidden="true"></span>
+    Calendrier
+  </label>
+</fieldset>
+
+<!-- Compacte, 32 px, dans une Barre de filtres -->
+<fieldset class="ws-view-switch ws-view-switch--compact">
+  <legend class="ws-visually-hidden">Vue des entraînements</legend>
+  <label class="ws-view-switch__segment">
+    <input class="ws-visually-hidden" type="radio" name="compacte" value="table" />
+    <span class="ws-icon ws-icon--table ws-view-switch__icon" aria-hidden="true"></span>
+    <span class="ws-icon ws-icon--table-plein ws-view-switch__icon--chosen" aria-hidden="true"></span>
+    Table
+  </label>
+  <label class="ws-view-switch__segment">
+    <input class="ws-visually-hidden" type="radio" name="compacte" value="calendrier" checked />
+    <span class="ws-icon ws-icon--calendar_month ws-view-switch__icon" aria-hidden="true"></span>
+    <span class="ws-icon ws-icon--calendar_month-plein ws-view-switch__icon--chosen" aria-hidden="true"></span>
+    Calendrier
+  </label>
+</fieldset>

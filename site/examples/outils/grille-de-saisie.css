@@ -1,0 +1,109 @@
+@import "./champ.css";
+@import "./liste-de-choix.css";
+@import "./bouton.css";
+@import "./avis.css";
+@import "./lien.css";
+@import "./annonce.css";
+@import "./table.css";
+
+.ws-editable-grid {
+  container-type: inline-size;
+  /* Tient ses textes seulement lus : posés ailleurs, ils feraient déborder la page. */
+  position: relative;
+}
+
+.ws-editable-grid__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ws-editable-grid__caption {
+  padding-bottom: var(--ws-space-8);
+  font-weight: var(--ws-font-weight-semibold);
+  text-align: start;
+}
+
+.ws-editable-grid__header {
+  padding: var(--ws-space-8) var(--ws-space-4);
+  border-bottom: 1px solid var(--ws-line-strong);
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-label);
+  font-weight: var(--ws-font-weight-semibold);
+  line-height: var(--ws-line-height-label);
+}
+
+.ws-editable-grid__cell {
+  padding: var(--ws-space-8) var(--ws-space-4);
+  vertical-align: top;
+}
+
+.ws-editable-grid__row + .ws-editable-grid__row > .ws-editable-grid__cell {
+  border-top: 1px solid var(--ws-line);
+}
+
+.ws-editable-grid__cell--remove {
+  width: var(--ws-control-height-compact);
+}
+
+/* L'en-tête de la colonne dit déjà le libellé à l'œil. */
+.ws-editable-grid__cell .ws-field__label {
+  display: none;
+}
+
+.ws-editable-grid__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ws-space-8) var(--ws-space-12);
+  margin-top: var(--ws-space-12);
+}
+
+/* Étroite, chaque ligne devient un bloc : ses Champs l'un sous l'autre, le retrait en tête, à droite. */
+@container (width < 640px) {
+  .ws-editable-grid__table,
+  .ws-editable-grid__table > tbody,
+  .ws-editable-grid__caption {
+    display: block;
+  }
+
+  .ws-editable-grid__head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ws-editable-grid__row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ws-space-12);
+    padding: var(--ws-space-16) 0;
+  }
+
+  .ws-editable-grid__row + .ws-editable-grid__row {
+    border-top: 1px solid var(--ws-line);
+  }
+
+  .ws-editable-grid__row > .ws-editable-grid__cell.ws-editable-grid__cell {
+    padding: 0;
+    border: 0;
+  }
+
+  .ws-editable-grid__row > .ws-editable-grid__cell:first-child {
+    margin-right: calc(var(--ws-control-height-compact) + var(--ws-space-8));
+  }
+
+  /* À la hauteur du premier Champ, sous son libellé. */
+  .ws-editable-grid__cell--remove {
+    position: absolute;
+    top: calc(var(--ws-space-16) + var(--ws-line-height-body-dense) + var(--ws-space-4));
+    right: 0;
+  }
+
+  .ws-editable-grid__cell .ws-field__label {
+    display: block;
+  }
+}
