@@ -125,34 +125,32 @@ export function Frame({
   const box = useRef<HTMLDivElement>(null)
   const chosenTheme = useTheme()
   const theme = given ?? chosenTheme
-  const [height, setHeight] = useState(minimum ?? START)
   const [scale, setScale] = useState(1)
-  const reduced = useRef(false)
+  const reduced = scale < 1
+  // La hauteur annoncée ne vaut que pour le cadre qui l'a mesurée. Celle qu'il prenait à l'étroit, avant
+  // que la page ne soit active, peut arriver après le passage à sa vraie largeur : elle le garderait trop haut.
+  const [measured, setMeasured] = useState<{ reduced: boolean; height: number }>()
+  const height = measured?.reduced === reduced ? measured.height : (minimum ?? START)
 
   const send = () => frame.current?.contentWindow?.postMessage({ theme }, location.origin)
   useEffect(send, [theme])
   useEffect(() => {
     const listen = (e: MessageEvent) => {
       if (e.source !== frame.current?.contentWindow || e.data?.example !== address) return
-      if (typeof e.data.height === 'number') setHeight(e.data.height)
+      if (typeof e.data.height === 'number') setMeasured({ reduced, height: e.data.height })
     }
     window.addEventListener('message', listen)
     return () => window.removeEventListener('message', listen)
-  }, [address])
+  }, [address, reduced])
   useEffect(() => {
     if (!full || !box.current) return
     const observer = new ResizeObserver(([entry]) => {
       const width = entry?.contentRect.width ?? full
-      const next = width < NARROW ? 1 : Math.min(1, width / full)
-      setScale(next)
-      // Une fois à sa vraie largeur, l'écran se mesure de nouveau, depuis sa hauteur de départ : celle
-      // qu'il prenait à l'étroit, avant que la page ne soit active, le garderait trop haut.
-      if (next < 1 !== reduced.current) setHeight(minimum ?? START)
-      reduced.current = next < 1
+      setScale(width < NARROW ? 1 : Math.min(1, width / full))
     })
     observer.observe(box.current)
     return () => observer.disconnect()
-  }, [full, minimum])
+  }, [full])
 
   return (
     <>
@@ -160,17 +158,17 @@ export function Frame({
         ref={box}
         className="site-frame"
         data-size={phone ? 'phone' : full ? 'wide' : undefined}
-        style={scale < 1 ? { height: height * scale } : undefined}
+        style={reduced ? { height: height * scale } : undefined}
       >
         <iframe
           // À une autre largeur, un cadre neuf : le précédent mesurait la sienne.
-          key={scale < 1 ? 'reduced' : 'full'}
+          key={reduced ? 'reduced' : 'full'}
           ref={frame}
           src={address}
           title={title}
           loading="lazy"
           onLoad={send}
-          style={scale < 1 ? { height, width: full, transform: `scale(${scale})` } : { height }}
+          style={reduced ? { height, width: full, transform: `scale(${scale})` } : { height }}
         />
       </div>
       {/* Sans script, le cadre ne connaît pas la hauteur de son exemple : son adresse le montre entier. */}
