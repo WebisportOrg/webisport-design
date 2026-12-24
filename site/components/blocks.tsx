@@ -107,8 +107,7 @@ function sampleOf(
   const size = `${pixels}px`
   if (/radius/.test(token)) return { kind: 'radius', style: { borderTopLeftRadius: size } }
   if (/font-size/.test(token)) return { kind: 'text', style: { fontSize: size } }
-  if (/space|target|control-height|width|height/.test(token))
-    return { kind: 'length', style: { width: size } }
+  if (/space|target|control-height/.test(token)) return { kind: 'length', style: { width: size } }
   return undefined
 }
 

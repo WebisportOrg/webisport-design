@@ -38,7 +38,7 @@ a {
 
 code {
   padding: 0 var(--ws-space-4);
-  background: var(--ws-background);
+  background: var(--ws-line);
   border-radius: var(--ws-radius-control);
   overflow-wrap: anywhere;
 }
@@ -348,8 +348,7 @@ a.site-tree__entry:hover,
   text-wrap: pretty;
 }
 
-.site-source,
-.site-date {
+.site-source {
   padding-top: var(--ws-space-12);
 }
 
@@ -537,8 +536,8 @@ a.site-tree__entry:hover,
   vertical-align: top;
 }
 
-.site-table td > code:only-child,
-.site-table td > a > code {
+/* Une cellule n'étire pas ses codes : le tableau défile plutôt que de couper une valeur. */
+.site-table code {
   overflow-wrap: normal;
 }
 
@@ -1053,5 +1052,9 @@ a.site-tree__entry:hover,
 
   .home-figures {
     gap: var(--ws-space-8);
+  }
+
+  .home-figures :is(strong, .home-figures__label) {
+    display: block;
   }
 }

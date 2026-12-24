@@ -12,9 +12,10 @@ import { serve } from '../site/verification/server.ts'
 
 const REPO = join(import.meta.dirname, '..')
 const PORT = Number(process.env.SITE_PORT ?? 4321)
+/** Chaque écran, et jusqu'où il descend. La page Couleur descend jusqu'à ses échantillons. */
 const SCREENS = [
-  ['bureau', { width: 1440, height: 3000 }],
-  ['telephone', { width: 390, height: 3000 }],
+  ['bureau', { width: 1440, height: 3000, couleur: 5600 }],
+  ['telephone', { width: 390, height: 3000, couleur: 7600 }],
 ] as const
 
 const args = process.argv.slice(2)
@@ -36,10 +37,11 @@ if (captures) {
   const folder = resolve(captures)
   mkdirSync(folder, { recursive: true })
   const browser = await chromium.launch()
-  for (const [screen, viewport] of SCREENS) {
-    const page = await browser.newPage({ viewport, reducedMotion: 'reduce' })
+  for (const [screen, { width, height, couleur }] of SCREENS) {
+    const page = await browser.newPage({ reducedMotion: 'reduce' })
     for (const [skin] of SKINS)
       for (const [id, address] of SKINNED_PAGES) {
+        await page.setViewportSize({ width, height: id === 'couleur' ? couleur : height })
         await page.goto(`${site.origin}${address}?habillage=${skin}`)
         await page.addStyleTag({ content: '.skin-switcher { display: none }' })
         await page.evaluate(() => document.fonts.ready)

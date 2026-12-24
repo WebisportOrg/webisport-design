@@ -2,6 +2,11 @@
    forment un seul chrome, comme la Barre latérale de Webigestion, avec l'entrée courante en blanc au
    filet d'accent. Le contenu est clair : une Carte par rubrique, détachée du fond par le relief doux. */
 html[data-skin="tableau-de-bord"] {
+  /* Les codes se posent ici sur la surface, plus claire que le fond. */
+  & code {
+    background: var(--ws-background);
+  }
+
   & .site-header {
     padding: var(--ws-space-8) var(--ws-space-24) var(--ws-space-8) var(--ws-space-16);
     background: var(--ws-chrome);

@@ -3,6 +3,11 @@
    son coin de 24 px. Dessous, une seule feuille blanche, sans Cartes : le blanc et les grands
    numéros séparent les rubriques. */
 html[data-skin="grand-chrome"] {
+  /* Les codes se posent ici sur la surface, plus claire que le fond. */
+  & code {
+    background: var(--ws-background);
+  }
+
   & body {
     background: var(--ws-surface);
   }
@@ -94,7 +99,7 @@ html[data-skin="grand-chrome"] {
     padding-top: var(--ws-space-32);
   }
 
-  & .site-identity code {
+  & .site-sheet__head code {
     background: var(--ws-chrome-veil);
   }
 

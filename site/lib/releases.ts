@@ -9,7 +9,7 @@
 // Hors ligne ou limitée par GitHub, la lecture se replie (`available: false`) et la page renvoie aux
 // Releases. Au déploiement, `required` fait échouer le build plutôt que de publier sans Nouveautés.
 import { Marked } from 'marked'
-import { REPOSITORY } from './sheet.ts'
+import { REPOSITORY, typeset } from './sheet.ts'
 
 export interface Release {
   version: string
@@ -79,7 +79,7 @@ function readNotes(body: string): Pick<Release, 'html' | 'comparison'> {
     const change = GENERATED.exec(line.trim())
     return [change ? `* [${(change[1] ?? '').replace(EMOJI, '')}](${change[2]})` : line]
   })
-  const html = (md.parse(kept.join('\n')) as string).trim()
+  const html = typeset(md.parse(kept.join('\n')) as string).trim()
   return comparison ? { html, comparison } : { html }
 }
 
