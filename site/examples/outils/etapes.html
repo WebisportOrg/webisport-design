@@ -43,7 +43,11 @@
       <div class="ws-card__body">
         <div class="ws-text-field">
           <label class="ws-field__label" for="nom">Nom de l’événement</label>
-          <input class="ws-text-field__input" id="nom" type="text" required value="Tournoi de printemps" />
+          <input class="ws-text-field__input" id="nom" type="text" required value="Tournoi de printemps" aria-describedby="nom-erreur" />
+          <p class="ws-field__error" id="nom-erreur" hidden>
+            <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+            Le nom manque&nbsp;: écrivez-le.
+          </p>
         </div>
       </div>
     </section>
@@ -55,7 +59,11 @@
       <div class="ws-card__body">
         <div class="ws-text-field">
           <label class="ws-field__label" for="lieu">Lieu</label>
-          <input class="ws-text-field__input" id="lieu" type="text" required />
+          <input class="ws-text-field__input" id="lieu" type="text" required aria-describedby="lieu-erreur" />
+          <p class="ws-field__error" id="lieu-erreur" hidden>
+            <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+            Le lieu manque&nbsp;: écrivez-le.
+          </p>
         </div>
       </div>
     </section>
@@ -67,7 +75,11 @@
       <div class="ws-card__body">
         <div class="ws-text-field">
           <label class="ws-field__label" for="jour">Jour</label>
-          <input class="ws-text-field__input" id="jour" type="date" required />
+          <input class="ws-text-field__input" id="jour" type="date" required aria-describedby="jour-erreur" />
+          <p class="ws-field__error" id="jour-erreur" hidden>
+            <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+            Le jour manque&nbsp;: choisissez-le.
+          </p>
         </div>
       </div>
     </section>

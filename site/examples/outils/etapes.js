@@ -55,6 +55,9 @@ export default function (root) {
     form.addEventListener('submit', () => {
       sent = true
       paint()
+      // Chaque Champ dit son erreur, comme à sa sortie.
+      for (const input of form.querySelectorAll('input:invalid'))
+        input.dispatchEvent(new Event('change'))
       form.querySelector('input:invalid')?.focus()
     })
   }
