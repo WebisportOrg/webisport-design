@@ -1,0 +1,101 @@
+@import "./liste-de-choix.css";
+
+.ws-pagination {
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ws-space-8) var(--ws-space-24);
+}
+
+.ws-pagination__range {
+  flex: 1;
+  color: var(--ws-text-muted);
+}
+
+/* « Lignes par page », sur une ligne. */
+.ws-pagination .ws-select {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--ws-space-8);
+}
+
+.ws-pagination__pages {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ws-pagination__page,
+.ws-pagination__step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ws-space-4);
+  min-width: var(--ws-control-height-compact);
+  min-height: var(--ws-control-height-compact);
+  border: 1px solid transparent;
+  border-radius: var(--ws-radius-control);
+  color: var(--ws-text);
+  text-decoration: none;
+}
+
+.ws-pagination__page {
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-label);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ws-line-height-label);
+}
+
+.ws-pagination__step {
+  padding: 0 var(--ws-space-8);
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+:is(.ws-pagination__page, .ws-pagination__step)[href]:hover {
+  background: var(--ws-surface);
+}
+
+.ws-pagination__page[aria-current] {
+  border-color: var(--ws-field-border);
+  background: var(--ws-surface);
+}
+
+.ws-pagination__step[aria-disabled] {
+  border: 1px dashed var(--ws-field-border);
+  background: var(--ws-background);
+  color: var(--ws-text-muted);
+}
+
+.ws-pagination__gap {
+  width: var(--ws-control-height-compact);
+  color: var(--ws-text-muted);
+  text-align: center;
+}
+
+.ws-pagination__short {
+  display: none;
+  padding: 0 var(--ws-space-8);
+}
+
+/* L'étendue prend sa ligne quand les pages ne tiennent plus à côté. */
+@container (max-width: 719px) {
+  .ws-pagination__range {
+    flex-basis: 100%;
+  }
+}
+
+/* Étroite : Précédente et Suivante en icônes, et « Page 3 sur 12 » entre elles. */
+@container (max-width: 479px) {
+  .ws-pagination__number,
+  .ws-pagination__step-label {
+    display: none;
+  }
+
+  .ws-pagination__short {
+    display: block;
+  }
+}
