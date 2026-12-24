@@ -13,6 +13,7 @@ export type IconName =
   | 'close'
   | 'edit'
   | 'error'
+  | 'expand_more'
   | 'menu'
   | 'open_in_new'
   | 'palette'

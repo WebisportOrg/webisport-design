@@ -1,0 +1,190 @@
+'use client'
+// Ce qui bouge dans un exemple : le Thème choisi pour la page, l'iframe qui prend la hauteur de son
+// contenu, et la copie du code. Sans JavaScript, chaque cadre montre l'identité Webisport.
+import { type ReactNode, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
+import { THEME_KEY, WEBISPORT } from '../lib/theme.ts'
+
+// --- Le Thème de la page --------------------------------------------------------------------------
+
+const listeners = new Set<() => void>()
+let chosen: string | undefined
+
+/** Le Thème gardé d'une page à l'autre ; aucun si le navigateur refuse de garder. */
+function stored(): string | null {
+  try {
+    return localStorage.getItem(THEME_KEY)
+  } catch {
+    return null
+  }
+}
+
+const currentTheme = () => {
+  chosen ??= stored() ?? WEBISPORT
+  return chosen
+}
+
+function chooseTheme(id: string) {
+  chosen = id
+  try {
+    localStorage.setItem(THEME_KEY, id)
+  } catch {
+    // Le choix vaut alors pour cette page seulement.
+  }
+  for (const listener of listeners) listener()
+}
+
+const useTheme = () =>
+  useSyncExternalStore(
+    (listener) => {
+      listeners.add(listener)
+      return () => listeners.delete(listener)
+    },
+    currentTheme,
+    () => WEBISPORT,
+  )
+
+export interface ThemeChoice {
+  id: string
+  name: string
+  /** Le cas difficile qu'il représente. */
+  case: string
+}
+
+/** Le sélecteur : il change tous les exemples de la page (récits 38 et 39). */
+export function ThemePicker({ themes, chevron }: { themes: ThemeChoice[]; chevron: ReactNode }) {
+  const id = useId()
+  const theme = useTheme()
+  const choice = themes.find((t) => t.id === theme)
+  useEffect(() => {
+    if (!choice) chooseTheme(WEBISPORT)
+  }, [choice])
+  const [identity, ...references] = themes
+  return (
+    <div className="site-theme" data-pagefind-ignore>
+      <label htmlFor={id}>Thème des exemples</label>
+      <span className="site-theme__control">
+        <select
+          id={id}
+          value={theme}
+          onChange={(e) => chooseTheme(e.target.value)}
+          aria-describedby={`${id}-cas`}
+        >
+          {identity && <option value={identity.id}>{identity.name}</option>}
+          <optgroup label="Thèmes de référence, fictifs">
+            {references.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.name}
+              </option>
+            ))}
+          </optgroup>
+        </select>
+        {chevron}
+      </span>
+      <p id={`${id}-cas`}>{choice?.case}</p>
+    </div>
+  )
+}
+
+/** Ce qui dépend de l'identité que porte l'exemple : l'Emblème, ou l'Écusson d'un Club. */
+export function ByIdentity({ webisport, club }: { webisport: ReactNode; club: ReactNode }) {
+  return useTheme() === WEBISPORT ? webisport : club
+}
+
+// --- Le cadre -------------------------------------------------------------------------------------
+
+/** La largeur d'un écran de bureau, à laquelle un exemple `large` se montre, réduit à la colonne. */
+const DESKTOP = 1280
+/** Sous cette largeur, un exemple `large` ne se réduit plus : il prend celle du téléphone. */
+const NARROW = 640
+
+export function Frame({
+  address,
+  title,
+  size,
+  height: minimum,
+}: {
+  address: string
+  title: string
+  size: 'column' | 'app' | 'large'
+  height?: number | undefined
+}) {
+  const frame = useRef<HTMLIFrameElement>(null)
+  const box = useRef<HTMLDivElement>(null)
+  const theme = useTheme()
+  const [height, setHeight] = useState(minimum ?? 160)
+  const [scale, setScale] = useState(1)
+
+  const send = () => frame.current?.contentWindow?.postMessage({ theme }, location.origin)
+  useEffect(send, [theme])
+  useEffect(() => {
+    const listen = (e: MessageEvent) => {
+      if (e.source !== frame.current?.contentWindow || e.data?.example !== address) return
+      if (typeof e.data.height === 'number') setHeight(e.data.height)
+    }
+    window.addEventListener('message', listen)
+    return () => window.removeEventListener('message', listen)
+  }, [address])
+  useEffect(() => {
+    if (size !== 'large' || !box.current) return
+    const observer = new ResizeObserver(([entry]) => {
+      const width = entry?.contentRect.width ?? DESKTOP
+      setScale(width < NARROW ? 1 : Math.min(1, width / DESKTOP))
+    })
+    observer.observe(box.current)
+    return () => observer.disconnect()
+  }, [size])
+
+  return (
+    <div
+      ref={box}
+      className="site-frame"
+      data-size={size}
+      style={scale < 1 ? { height: height * scale } : undefined}
+    >
+      <iframe
+        ref={frame}
+        src={address}
+        title={title}
+        loading="lazy"
+        onLoad={send}
+        style={scale < 1 ? { height, width: DESKTOP, transform: `scale(${scale})` } : { height }}
+      />
+    </div>
+  )
+}
+
+// --- La copie -------------------------------------------------------------------------------------
+
+/** Copie le code montré à côté de lui. « Copié » attend la réponse du navigateur (`fake-success`). */
+export function Copy({ label }: { label: string }) {
+  const [state, setState] = useState<'ready' | 'copied' | 'refused'>('ready')
+  useEffect(() => {
+    if (state === 'ready') return
+    const timer = setTimeout(() => setState('ready'), 3000)
+    return () => clearTimeout(timer)
+  }, [state])
+  return (
+    <>
+      <button
+        type="button"
+        className="site-button"
+        aria-label={`Copier le HTML : ${label}`}
+        onClick={async (e) => {
+          const code = e.currentTarget.closest('.site-example__code')?.querySelector('pre')
+          try {
+            await navigator.clipboard.writeText(code?.textContent ?? '')
+            setState('copied')
+          } catch {
+            setState('refused')
+          }
+        }}
+      >
+        Copier
+      </button>
+      <span role="status">
+        {state === 'copied' && 'HTML copié'}
+        {state === 'refused' && 'La copie a échoué : sélectionnez le code.'}
+      </span>
+    </>
+  )
+}

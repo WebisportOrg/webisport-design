@@ -1,0 +1,64 @@
+@import "./bouton.css";
+@import "./ecusson.css";
+
+.ws-counter {
+  flex: none;
+  display: inline-block;
+  min-width: calc(var(--ws-line-height-label) + 2 * var(--ws-space-2));
+  padding: var(--ws-space-2) var(--ws-space-4);
+  border-radius: var(--ws-radius-full);
+  background: var(--ws-text);
+  color: var(--ws-surface);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-label);
+  font-weight: var(--ws-font-weight-regular);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ws-line-height-label);
+  text-align: center;
+}
+
+.ws-counter--on-chrome {
+  background: var(--ws-surface);
+  color: var(--ws-text);
+}
+
+/* Sur le coin haut droit de l'icône, qu'il ne couvre pas plus qu'au quart. */
+.ws-button:has(> .ws-counter--overlay) {
+  position: relative;
+}
+
+.ws-counter--overlay {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+}
+
+/* L'entrée qui le porte, réduite à son libellé : la sienne est celle de la Barre latérale ou des
+   Onglets. */
+.ws-counter-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ws-space-8);
+  min-height: var(--ws-control-height);
+  padding: 0 var(--ws-space-12);
+  border-radius: var(--ws-radius-control);
+  color: inherit;
+  font-weight: var(--ws-font-weight-semibold);
+  text-decoration: none;
+}
+
+/* La barre haute de l'app, réduite à l'identité et au panier. */
+.ws-counter-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-12);
+}
+
+.ws-counter-bar p {
+  flex: 1;
+  margin: 0;
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-3);
+  line-height: var(--ws-line-height-title-3);
+  text-transform: uppercase;
+}

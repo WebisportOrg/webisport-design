@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev --port 4321",
-    "build": "next build && pagefind --site out --output-subdir pagefind",
-    "design:check": "node ../packages/design/src/cli/bin.ts verifier"
+    "dev": "node examples/build.ts --watch & next dev --port 4321",
+    "build": "node examples/build.ts && next build && pagefind --site out --output-subdir pagefind",
+    "design:check": "node verification/design-check.ts"
   },
   "dependencies": {
     "@webisport/design": "workspace:*",

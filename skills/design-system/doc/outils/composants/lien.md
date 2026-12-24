@@ -11,7 +11,7 @@ resume: Mène ailleurs (une fiche, un écran, un site web, un numéro à appeler
 
 ## Usage
 
-Le Lien mène ailleurs : à la fiche d'un Club, à un autre écran, à un site web, à une adresse e-mail ou à un numéro à appeler. Il remplace `.webisport-link`, les liens stylés à la main du tableau de bord et `textButtonLinkStype` quand il mène ailleurs. Il est passé en P1 parce que le tableau de bord l'emploie et que Webigestion en a besoin dès « Ma journée » (#26).
+Le Lien mène ailleurs : à la fiche d'un Club, à un autre écran, à un site web, à une adresse e-mail ou à un numéro à appeler.<!-- provenance:debut --> Il est passé en P1 parce que le tableau de bord l'emploie et que Webigestion en a besoin dès « Ma journée » (#26).<!-- provenance:fin -->
 
 - **Le nom d'une chose qui a sa fiche est un Lien** : le nom d'un Club dans « Ma journée », dans la Table ou dans une carte du suivi des Clubs ; le nom d'un Membre dans une liste.
 - **Un Lien n'est pas un [Bouton](bouton.md).** Ce qui agit ici (enregistrer, ouvrir une Fenêtre, marquer comme faite) est un Bouton, même s'il a l'allure d'un texte : c'est alors un Bouton discret. Ce qui mène ailleurs est un Lien (`button-or-link`). Seule l'ouverture de la page où une action commence (« Ajouter un licencié ») prend l'allure d'un Bouton, rendu alors sur un `<a href>`.
@@ -32,7 +32,15 @@ Le Lien mène ailleurs : à la fiche d'un Club, à un autre écran, à un site w
 | **isolé** | `colored-text`, `font-weight-semibold`, toujours souligné (Repères de clic, arbitrage de Victor, [#45](https://github.com/WebisportOrg/webisport-design/issues/45) ; seul sur sa ligne, un nom en `colored-text` se confondait avec du texte) | un lien seul sur sa ligne : le nom d'un Club dans une liste, le lien de retour de l'En-tête de page, un numéro de téléphone ou une adresse e-mail dans une fiche |
 | **sur le chrome** | `on-chrome`, toujours souligné | un lien posé sur le chrome (pied de la Barre latérale, barre haute) ; jamais `colored-text`, qui ne tient pas sur le chrome |
 
+<!-- exemple lien:dans-le-texte -->
+
+<!-- exemple lien:isole -->
+
+<!-- exemple lien:sur-le-chrome -->
+
 Un Lien posé sur un nom en Fjalla One (le nom d'un Club en tête de sa carte) garde Fjalla One, ses capitales par le style et sa graisse unique ; il ne prend que la couleur et le soulignement de sa variante. Un Lien posé dans un [Avis](avis.md) est sur `surface`, comme dans toute Carte.
+
+<!-- exemple lien:nom-en-titre -->
 
 Un Lien n'a pas de couleur de lien visité (arbitrage de Victor, #24 ; dans un outil, on revient chaque jour aux mêmes fiches, et une seconde couleur dirait moins que le Statut ou la date de la ligne). Il n'a pas non plus de flèche, ni tapée dans le texte (`template-arrow`), ni en icône, à une exception : le lien de retour de l'[En-tête de page](en-tete-de-page.md), que précède l'icône `arrow_back`, décorative (arbitrage de Victor, #31 ; une convention attendue pour remonter d'un niveau).
 
@@ -45,6 +53,10 @@ Un Lien n'a pas de couleur de lien visité (arbitrage de Victor, #24 ; dans un o
 | Appui | comme le survol | comme le survol | comme le survol |
 | Focus | anneau `focus` et contre-anneau `focus-backing` autour du texte, instantané ; sur plusieurs lignes, l'anneau entoure chaque morceau | idem | idem |
 
+<!-- exemple lien:etats -->
+
+<!-- exemple lien:focus-sur-le-chrome -->
+
 Un Lien n'a pas d'état désactivé : une destination qui n'existe pas encore s'écrit en texte, sans lien. Un Lien n'a pas d'état de chargement : la page ou l'écran qu'il ouvre montre le sien.
 
 ## Comportement
@@ -56,6 +68,8 @@ Un Lien n'a pas d'état désactivé : une destination qui n'existe pas encore s'
 - **Toucher** : dans l'app, un Lien isolé a une cible d'au moins `target-touch` (48 dp) ; un lien dans un texte long de l'app reste rare.
 - **Dans l'app** : un Lien vers un écran de l'app navigue dans l'app ; un Lien vers un site web ouvre le navigateur du système.
 - **Mouvement** : le soulignement paraît sans transition.
+
+<!-- exemple lien:nouvel-onglet -->
 
 ## Rédaction
 
@@ -126,3 +140,7 @@ Un Lien n'a pas d'état désactivé : une destination qui n'existe pas encore s'
 | Flutter | `WSLink` | le code partagé des Applications (`webisport/lib/core/widgets/`) ; `webisport_design` ne livre aucun widget, seulement le `ThemeData` (ADR 0011) | une zone cliquable sous `Semantics(link: true)` pour le Lien isolé, un `TextSpan` à `recognizer` dans un `Text.rich` pour le lien dans le texte ; le `Link` de `url_launcher` pour une adresse web |
 | PHP | `.ws-link`, avec `--standalone`, `--on-chrome` | le plugin : la feuille du tableau de bord ; aucun rendu PHP propre, le Lien est un `<a>` qui porte la classe | `<a href>` natif |
 | React | `<Link>` | Webigestion (le paquet ne livre aucun Composant React, ADR 0011) | `<a href>` natif (ADR 0013), ou le lien du routeur de Webigestion, qui rend un `<a href>` ; aucune primitive de Base UI |
+
+## Migration
+
+Le Lien remplace `.webisport-link`, les liens stylés à la main du tableau de bord et `textButtonLinkStype` quand il mène ailleurs.

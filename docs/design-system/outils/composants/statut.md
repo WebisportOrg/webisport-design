@@ -11,7 +11,7 @@ resume: L'état d'une chose (payé, en attente, programmé, refusé, en cours), 
 
 ## Usage
 
-Le Statut dit où en est une chose : une cotisation payée, une convocation en attente de réponse, une inscription refusée, une Demo en cours de création, une échéance dépassée. Il remplace `ForfaitBadge`, `ProjectStatusBadge`, `MarketOrderStatusBadge`, `PurchaseStatusBadge`, `HouseholdAccountStatusChip`, `ConvocationPresenceBadge` et les privés `_StatusBadge`, `_StatusPill` de l'app ; les neuf `renderStatusBadge`, `getStatusBadgeClass` et la part état de `render_badge` du tableau de bord (inventaire, rang 2).
+Le Statut dit où en est une chose : une cotisation payée, une convocation en attente de réponse, une inscription refusée, une Demo en cours de création, une échéance dépassée.
 
 - Il dit un **état**, qui change avec la vie de la chose. Un **classement** qui ne change pas (catégorie d'un membre, secteur d'un partenaire, sport d'un Club) prend l'[Étiquette](etiquette.md) ; un **nombre** posé sur une icône ou une entrée de navigation prend le [Compteur](compteur.md).
 - Sa couleur est une **Couleur de sujet fixe**, ou le neutre, jamais prise au Thème du Club (Fondation [Couleur](../../socle/fondations/couleur.md)) : un Statut ne prend ni le chrome, ni la Teinte du Thème, ni l'accent, ni `colored-text`.
@@ -33,23 +33,6 @@ Il n'y a pas de ton d'information : la Fondation Couleur n'a pas de couleur d'in
 
 **Il n'y a pas de ton violet** : l'app et le paiement en ligne ne sont pas des états. « Compte créé » est un succès ; « Payé par l'app » est « Payé », et le mode de paiement se dit à côté.
 
-### Les anciens tons du tableau de bord
-
-Le tableau de bord emploie aujourd'hui sept classes `.webisport-badge-*`. À sa migration (Pilote du tableau de bord, ADR 0011), chacune devient :
-
-| Ancien ton | Devient |
-|---|---|
-| `success` | Statut succès |
-| `warning` | Statut attention |
-| `danger` | Statut erreur |
-| `secondary`, `neutral`, `default` | Statut neutre |
-| `info` qui dit un état (« Traitement en cours », « Actuelle ») | Statut neutre, avec l'icône `schedule` quand il dit « en cours » ; Statut à venir s'il dit une date |
-| `info` qui classe (catégorie d'un membre, « Gratuit », « Interne », « Créateur ») | Étiquette |
-| `primary` (couleur du Club : « Saison 2025-2026 », « Personnalisé », « Prix unitaire ») | Étiquette : la couleur d'un Club ne dit rien d'un état |
-| `small` | aucune taille réduite : le Statut a une seule taille |
-
-Cette Fiche ne touche pas au plugin : la migration se fait dans le plugin, au Pilote du tableau de bord, et le garde-fou `deprecated-element` y signale chaque `.webisport-badge*` restant.
-
 ## Anatomie
 
 1. **Conteneur** : le Lavis du ton, rayon `radius-control`, sans bordure. Marges `space-2` en haut et en bas, `space-8` à gauche et à droite (relevées dans le prototype de Webigestion, qui donnent un Statut de 24 px de haut avec un libellé de 14 px, à la hauteur d'une Étiquette).
@@ -70,6 +53,10 @@ Deux paramètres : le ton, et l'icône, que le ton donne par défaut.
 | `upcoming` | `upcoming` | `upcoming-tint` | `calendar_today` | aucune |
 | `neutral` | `text` | `background` | aucune : il en choisit toujours une | celles du tableau ci-dessous |
 
+<!-- exemple statut:tons -->
+
+<!-- exemple statut:icones-de-remplacement -->
+
 **Les icônes du neutre.** Le neutre couvre toute la vie d'une chose : son icône dit où elle en est. Chacune a un seul sens.
 
 | Icône | Sens | Exemples |
@@ -82,6 +69,8 @@ Deux paramètres : le ton, et l'icône, que le ton donne par défaut.
 | `check` | terminé | « Terminé », « Clos » |
 | `close` | écarté, annulé | « Écartée », « Sans objet » |
 | `help` | pas de réponse connue | « Inconnu » |
+
+<!-- exemple statut:icones-du-neutre -->
 
 `circle`, `play_arrow`, `lock` et `help` sont entrées avec le premier Support qui en avait l'usage, Webigestion (arbitrage de Victor, #73). « Bloquée » ne prend pas `block`, un sens interdit qui se lit « refusé ».
 
@@ -116,6 +105,8 @@ Dans une Table, il se lit dans sa colonne, dont l'en-tête donne le contexte («
 - **Règle** · Floor · relecture `fake-success` : un Statut de succès (« Envoyé », « Payé ») ne s'affiche qu'après la réponse qui le justifie.
 - **Règle** · Reflex · relecture `exclamation-mark` : pas de point d'exclamation dans un libellé (« Refusé », pas « Refusé ! »).
 - **Règle** · Reflex · relecture : une échéance dit le temps qui reste ou qui manque (« Aujourd'hui », « Demain », « En retard de 4 jours ») ; au-delà, la date courte (« jeu. 17 déc. »).
+
+<!-- exemple statut:echeances -->
 
 ## Accessibilité
 
@@ -182,7 +173,28 @@ Le Lavis n'a pas de seuil contre le fond qui le porte : il n'est pas la seule ma
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
 | Flutter | `WSStatus`, avec `tone`, `label` et `icon` | un `Container` décoré et une `Row` (icône, `Text`) ; ni `Chip` ni `Badge` de Material, que le garde-fou `deprecated-element` refuse | le code partagé des Applications (`webisport/lib`) ; `webisport_design` ne livre aucun widget (ADR 0011) |
-| PHP (tableau de bord) | `.ws-status`, modificateurs `.ws-status--success`, `--warning`, `--error`, `--upcoming`, `--neutral` | un `<span>` ; une méthode de rendu commune remplace `render_badge` et les `renderStatusBadge` | le plugin |
+| PHP (tableau de bord) | `.ws-status`, modificateurs `.ws-status--success`, `--warning`, `--error`, `--upcoming`, `--neutral` | un `<span>`, par une méthode de rendu commune | le plugin |
 | React (Webigestion) | `<Status tone="success">Payé</Status>`, `<Status tone="neutral" icon="edit">Brouillon</Status>` ; `icon` est exigé par le typage pour le neutre | un `<span>` natif ; aucune primitive de Base UI (ADR 0013) | Webigestion ; le paquet ne livre aucun Composant React (ADR 0011) |
 
 Le typage de chaque plateforme n'offre que ces cinq tons et les icônes de leur liste : ni `info`, ni `primary`, ni `online`, ni couleur libre. Les couleurs viennent des rôles `--ws-*` (constantes de `tokens.g.dart` dans Flutter), jamais d'un hex.
+
+## Migration
+
+Le Statut remplace `ForfaitBadge`, `ProjectStatusBadge`, `MarketOrderStatusBadge`, `PurchaseStatusBadge`, `HouseholdAccountStatusChip`, `ConvocationPresenceBadge` et les privés `_StatusBadge`, `_StatusPill` de l'app ; les neuf `renderStatusBadge`, `getStatusBadgeClass` et la part état de `render_badge` du tableau de bord (inventaire, rang 2). Dans le plugin, une méthode de rendu commune remplace `render_badge` et les `renderStatusBadge`.
+
+### Les anciens tons du tableau de bord
+
+Le tableau de bord emploie aujourd'hui sept classes `.webisport-badge-*`. À sa migration (Pilote du tableau de bord, ADR 0011), chacune devient :
+
+| Ancien ton | Devient |
+|---|---|
+| `success` | Statut succès |
+| `warning` | Statut attention |
+| `danger` | Statut erreur |
+| `secondary`, `neutral`, `default` | Statut neutre |
+| `info` qui dit un état (« Traitement en cours », « Actuelle ») | Statut neutre, avec l'icône `schedule` quand il dit « en cours » ; Statut à venir s'il dit une date |
+| `info` qui classe (catégorie d'un membre, « Gratuit », « Interne », « Créateur ») | Étiquette |
+| `primary` (couleur du Club : « Saison 2025-2026 », « Personnalisé », « Prix unitaire ») | Étiquette : la couleur d'un Club ne dit rien d'un état |
+| `small` | aucune taille réduite : le Statut a une seule taille |
+
+Cette Fiche ne touche pas au plugin : la migration se fait dans le plugin, au Pilote du tableau de bord, et le garde-fou `deprecated-element` y signale chaque `.webisport-badge*` restant.

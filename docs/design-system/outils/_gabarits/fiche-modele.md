@@ -11,6 +11,8 @@ resume: Une phrase qui dit le problème que résout le Modèle.
 
 Recopier ce fichier dans `outils/modeles/<nom-en-ascii>.md`, au statut **Brouillon**. Le front-matter suit la ligne du Modèle dans [l'inventaire](../inventaire.md). Un Modèle a une Fiche et un exemple, jamais de code dans un paquet (ADR 0012). Retirer ces consignes, puis remplir chaque rubrique sans en changer ni le titre ni l'ordre.
 
+Une Fiche Spécifiée ou Prête appelle aussi ses exemples, par `<!-- exemple <fiche>:<exemple> -->`, sous le texte qu'ils illustrent ([comment les écrire](https://github.com/WebisportOrg/webisport-design/blob/main/docs/agents/exemples.md)).
+
 #### Statut
 
 - **Brouillon** : la Fiche s'écrit ; une rubrique peut rester vide, une valeur peut rester une proposition « à arbitrer ».

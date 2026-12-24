@@ -11,7 +11,7 @@ resume: Une saisie (texte court ou long, date, mois, couleur, recherche), avec s
 
 ## Usage
 
-Le Champ recueille une saisie : un nom, un numéro, une adresse e-mail, un message, une date, un mois, une couleur, une recherche. Il remplace les `TextFormField` bruts de l'app, les « Form Elements » et les `.pr-*`, `.wsa-input`, `.footclub-form-*`, `.webisport-input`, `.webisport-textarea` et `.webisport-color-input` du tableau de bord, les `type="date"` et les `showDatePicker` bruts. Son type recherche remplace `ClubSearchField`, `WikiSearchBar`, `PartnerSearchBar`, `InscriptionsSearchField` et `VendorProductSearch`.
+Le Champ recueille une saisie : un nom, un numéro, une adresse e-mail, un message, une date, un mois, une couleur, une recherche.
 
 - **Un choix dans une liste fermée** prend la [Liste de choix](liste-de-choix.md) ; un oui ou non, la [Case à cocher](case-a-cocher.md) ; un choix exclusif parmi quelques options visibles, le [Choix unique](choix-unique.md).
 - **Une recherche** prend toujours le type recherche, seul au-dessus d'une liste courte, ou en tête d'une [Barre de filtres](barre-de-filtres.md).
@@ -23,7 +23,7 @@ Le Champ recueille une saisie : un nom, un numéro, une adresse e-mail, un messa
 1. **Libellé** : un `<label>` relié au champ, au-dessus, en DM Sans `font-weight-semibold`, `font-size-body-dense` et `line-height-body-dense`, en casse normale (le libellé d'un contrôle, arbitrage de Victor, #24 ; voir les conventions du [Bouton](bouton.md)), `text`. Toujours visible.
 2. **Champ** : un `<input>` natif de son type (ou un `<textarea>` pour le texte long), sur `surface`, au filet de 1 px `field-border`, au rayon `radius-control`, de la même hauteur que le Bouton (`control-height`, 40 px, sur le web ; `control-height-compact`, 32 px, en compact ; `target-touch`, 48 px, dans l'app), avec une marge intérieure horizontale de `space-12`. La saisie est en `text`, à `font-size-body-dense` sur le web, `font-size-body` dans l'app et sur téléphone (Safari sur iOS agrandit la page au focus de tout champ de moins de 16 px).
 3. **Icône de tête** (recherche, date) : une icône Material Symbols Rounded de 20 px, `text-muted`, décorative.
-4. **Bouton d'icône de queue** (facultatif) : « Effacer la recherche », « Afficher le mot de passe », « Choisir la date au calendrier » (app), un Bouton d'icône compact, nommé.
+4. **Bouton d'icône de queue** (facultatif) : « Effacer la recherche », « Afficher le mot de passe », « Choisir la date au calendrier » (app), un Bouton d'icône compact, nommé, en `text-muted` comme l'icône de tête : le Champ ne porte aucun rôle du Thème.
 5. **Aide** (facultative) : une phrase sous le champ, `font-size-caption`, `text-muted`, à `space-4` du champ.
 6. **Erreur** (facultative) : l'icône `error` de 16 px et une phrase en `error`, `font-size-table`, à la place de l'aide tant qu'elle dure (arbitrage de Victor, #24 ; remplacer l'aide évite deux lignes sous un champ étroit).
 
@@ -33,25 +33,37 @@ Le Champ recueille une saisie : un nom, un numéro, une adresse e-mail, un messa
 
 Le type natif dit le clavier et l'aide à la saisie : `text`, `email`, `tel`, `url`, `password`. Un numéro qui n'est pas une quantité (téléphone, numéro d'affiliation, code postal) n'est jamais `type="number"` : il prend `type="text"` ou `tel` et `inputmode="numeric"`. Le mot de passe a un Bouton d'icône de queue « Afficher le mot de passe », bouton bascule (`aria-pressed`). La largeur du champ dit la longueur attendue : un code postal n'occupe pas la ligne.
 
+<!-- exemple champ:texte-court -->
+
 ### Recherche
 
 `type="search"`, l'icône `search` en tête, et le Bouton d'icône « Effacer la recherche » (`close`) en queue dès que le champ n'est pas vide. Le libellé reste visible (« Rechercher un Club ») ; l'invite peut donner un exemple de ce qu'on peut chercher (« Nom, ville ou Dirigeant »). Le Champ ne filtre rien lui-même : il rend la saisie, et l'appelant filtre à la frappe (liste chargée) ou à Entrée (recherche sur le serveur). Le nombre de résultats se dit par la liste ou la Barre de filtres, pas par le Champ.
+
+<!-- exemple champ:recherche -->
 
 ### Texte long
 
 Un `<textarea>` qui grandit avec son contenu, de trois lignes au départ jusqu'à dix, puis défile (arbitrage de Victor, #24 ; trois lignes montrent qu'on peut écrire long sans prendre la place d'une Fenêtre ; dix tiennent un message à un Dirigeant dans un écran de portable). Il n'a pas de poignée de redimensionnement. Sur le web, il prend `field-sizing: content` là où le navigateur le connaît, avec une hauteur minimale et maximale ; sinon un script recalcule sa hauteur à la saisie. Entrée y passe à la ligne : il n'envoie jamais le formulaire.
 
+<!-- exemple champ:texte-long -->
+
 ### Date
 
 Le sélecteur natif : `<input type="date">` sur le web, qui affiche la date au format du navigateur et rend `AAAA-MM-JJ` ; dans l'app, un champ qui accepte la saisie `JJ/MM/AAAA` et ouvre `showDatePicker`, en français, par son Bouton d'icône « Choisir la date au calendrier ». Des raccourcis (« Demain », « Dans une semaine ») ne font pas partie du Champ : ce sont des Boutons secondaires compacts posés dessous, qui le remplissent. Une plage de dates prend deux Champs date (« Du », « Au »).
+
+<!-- exemple champ:date -->
 
 ### Mois
 
 Une date connue au mois seulement (« AG en juin ») : deux [Listes de choix](liste-de-choix.md) côte à côte, le mois puis l'année, dans un `<fieldset>` dont la `<legend>` est le libellé du Champ (« Date de l'AG »). Chaque liste a son libellé, « Mois » et « Année », et une invite (« Choisir un mois ») ; les mois s'écrivent en toutes lettres et en minuscules (« juin »). Les années vont de l'année précédente à deux ans après l'année en cours, plus l'année déjà enregistrée si elle sort de cette plage (arbitrage de Victor, #24 ; la plage couvre une AG passée à rattraper et une échéance de saison). La valeur stockée est `AAAA-MM`. Les deux listes se remplissent ensemble ou restent vides ensemble. `<input type="month">` n'est pas employé : Firefox et Safari pour ordinateur ne le connaissent pas, et l'affichent en texte libre.
 
+<!-- exemple champ:mois -->
+
 ### Couleur
 
 Pour les deux couleurs d'un Club, et toute couleur que l'on saisit (la couleur d'un secteur de partenaire dans le tableau de bord). Une **pastille**, un `<input type="color">` natif de la hauteur du champ, carré, au rayon `radius-control` et au filet `field-border` (pour qu'un blanc se voie), qui ouvre le nuancier du système ; et à côté, un Champ texte qui porte la valeur hexadécimale, saisissable (`#1a2b3c`). Les deux se suivent : un choix au nuancier écrit la valeur, une valeur valide recolore la pastille. La valeur s'enregistre en minuscules, avec son `#` ; une saisie sans `#` le reçoit. Il n'y a pas d'aperçu du Thème dérivé : la règle de dérivation s'applique à l'enregistrement (ADR 0006).
+
+<!-- exemple champ:couleur -->
 
 La couleur de la pastille est une donnée, jamais un rôle : elle ne colore rien d'autre de l'écran. Sur un écran à l'identité Webisport (la fiche d'un Club dans Webigestion), elle montre la couleur saisie par le Club : la Fondation [Écusson](../../socle/fondations/ecusson.md) permet cet aperçu, à côté des initiales qui remplacent un Écusson, et rien d'autre. Le tableau de bord garde son sélecteur des couleurs du Thème, hors inventaire.
 
@@ -66,6 +78,8 @@ La couleur de la pastille est une donnée, jamais un rôle : elle ne colore rien
 | Erreur | filet `error`, message d'erreur dessous avec son icône, `aria-invalid="true"` |
 | Désactivé | fond `background`, bordure tiretée de 1 px `field-border`, saisie et libellé en `text-muted` ; `disabled` natif |
 
+<!-- exemple champ:etats -->
+
 L'erreur n'est jamais dite par le seul filet : l'icône et la phrase l'accompagnent toujours (`meaning-by-color-alone`). Le désactivé est exempt de contraste (WCAG 1.4.3) ; il tient quand même 4,5:1, et la bordure tiretée le distingue sans la couleur.
 
 ## Comportement
@@ -78,6 +92,8 @@ L'erreur n'est jamais dite par le seul filet : l'icône et la phrase l'accompagn
 - **Mois** : choisir un mois sans année (ou l'inverse) laisse le Champ incomplet ; l'erreur le dit à l'envoi.
 - **Couleur** : une valeur hexadécimale invalide laisse la pastille à la dernière valeur valide, et l'erreur apparaît à la sortie du champ.
 - **Toucher** : dans l'app, le champ et ses Boutons d'icône font au moins `target-touch` ; le clavier qui s'ouvre suit le type (`TextInputType.emailAddress`, `phone`, `number`).
+
+<!-- exemple champ:app -->
 
 ## Rédaction
 
@@ -182,3 +198,7 @@ Le Champ ne porte aucun rôle du Thème : ses paires sont les mêmes sous tout C
 | React | `<TextField>`, ses variantes par la prop `variant` (`search`, `multiline`, `date`, `month`, `color`) | Webigestion (le paquet ne livre aucun Composant React, ADR 0011) | les mêmes éléments natifs (ADR 0013) ; aucune primitive de Base UI |
 
 L'`InputDecorationTheme` du paquet borde aujourd'hui le champ de `line-strong`, qui ne tient pas 3:1 (1,76:1) : il doit passer à `field-border`.
+
+## Migration
+
+Le Champ remplace les `TextFormField` bruts de l'app, les « Form Elements » et les `.pr-*`, `.wsa-input`, `.footclub-form-*`, `.webisport-input`, `.webisport-textarea` et `.webisport-color-input` du tableau de bord, les `type="date"` et les `showDatePicker` bruts. Son type recherche remplace `ClubSearchField`, `WikiSearchBar`, `PartnerSearchBar`, `InscriptionsSearchField` et `VendorProductSearch`.

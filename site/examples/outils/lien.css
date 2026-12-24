@@ -1,0 +1,57 @@
+.ws-link {
+  color: var(--ws-colored-text);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Sur plusieurs lignes, l'anneau de focus entoure chaque morceau. */
+.ws-link:focus-visible {
+  border-radius: var(--ws-radius-control);
+  box-decoration-break: clone;
+}
+
+.ws-link__icon.ws-icon {
+  width: 1lh;
+  height: 1lh;
+  margin-inline: 0 var(--ws-space-4);
+  vertical-align: bottom;
+}
+
+/* Un nouvel onglet se dit en queue. */
+.ws-link__icon.ws-icon--open_in_new {
+  margin-inline: var(--ws-space-4) 0;
+}
+
+/* Seul sur sa ligne : le nom d'un Club dans une liste, un numéro dans une fiche. */
+.ws-link--standalone {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ws-target-pointer);
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.ws-link--on-chrome {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ws-target-pointer);
+  color: var(--ws-on-chrome);
+}
+
+/* Posé sur un nom en Fjalla One, il en garde la police, les capitales et la graisse. */
+.ws-link__title {
+  margin: 0;
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-3);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: var(--ws-line-height-title-3);
+  text-transform: uppercase;
+}
+
+.ws-link__title .ws-link {
+  font-weight: inherit;
+}
+
+/* Dans l'app, un Lien isolé a la cible du toucher. */
+[data-platform="app"] .ws-link--standalone {
+  min-height: var(--ws-target-touch);
+}

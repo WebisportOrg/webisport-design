@@ -20,6 +20,8 @@ const dead = new Set<string>()
 let count = 0
 for (const [file, html] of contents) {
   const from = relative(OUTPUT, file)
+  // Les adresses d'un exemple sont fictives : son cadre ne les suit pas.
+  if (from.startsWith('exemples/')) continue
   const folder = `/${posix.dirname(from)}/`
   for (const [, raw = ''] of html.matchAll(/<a\s[^>]*?href="([^"]*)"/g)) {
     const href = raw.replace(/&amp;/g, '&')

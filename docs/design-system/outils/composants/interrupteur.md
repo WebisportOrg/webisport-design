@@ -11,7 +11,7 @@ resume: Active ou désactive un réglage qui prend effet tout de suite, sans bou
 
 ## Usage
 
-L'Interrupteur active ou désactive un réglage qui prend effet dès qu'on le touche : recevoir les rappels de convocation, publier une page, ouvrir les inscriptions. Il remplace `.webisport-switch-*` du tableau de bord et ses six copies (`pr-toggle-*`, `club-emails-switch`…), et les `Switch` et `SwitchListTile` bruts de l'app.
+L'Interrupteur active ou désactive un réglage qui prend effet dès qu'on le touche : recevoir les rappels de convocation, publier une page, ouvrir les inscriptions.
 
 - **Une option qui part avec un formulaire**, à l'envoi, est une [Case à cocher](case-a-cocher.md) : un Interrupteur dans un formulaire laisse croire que le réglage est déjà pris.
 - **Une réponse Oui ou Non** à une question est un [Choix unique](choix-unique.md).
@@ -30,7 +30,11 @@ La ligne entière (libellé et rail) est la cible : au moins `target-pointer` (2
 
 ## Variantes
 
-L'Interrupteur n'a pas de variante. Il se pose seul (un réglage en tête de page) ou en liste de réglages, une ligne par réglage. Les six copies du tableau de bord, de tailles et de couleurs différentes, se ramènent à lui.
+L'Interrupteur n'a pas de variante. Il se pose seul (un réglage en tête de page) ou en liste de réglages, une ligne par réglage.
+
+<!-- exemple interrupteur:reglages -->
+
+<!-- exemple interrupteur:seul -->
 
 ## États
 
@@ -44,6 +48,8 @@ L'Interrupteur n'a pas de variante. Il se pose seul (un réglage en tête de pag
 | Erreur | l'Interrupteur revient à l'état d'avant ; le message d'erreur se pose sous le libellé, avec son icône | inchangé | inchangé |
 | Désactivé | fond `background`, bordure tiretée de 1 px `field-border` | `text-muted` | `text-muted` ; `disabled` natif |
 
+<!-- exemple interrupteur:etats -->
+
 L'état se distingue sans la couleur : le bouton change de côté, et le rail passe du vide au plein.
 
 ## Comportement
@@ -53,6 +59,10 @@ L'état se distingue sans la couleur : le bouton change de côté, et le rail pa
 - **Réglage lourd** : un réglage qui touche d'autres personnes (fermer les inscriptions à tous les Parents) passe par une [Confirmation](confirmation.md) avant de basculer ; l'Interrupteur ne bascule qu'après l'accord.
 - **Mouvement** : le bouton glisse d'un bord à l'autre en `duration-fast`, `easing-enter` ; sous le mouvement réduit, il change de côté sans glisser.
 - **Toucher** : dans l'app, toute la ligne bascule, d'au moins 48 dp de haut.
+
+<!-- exemple interrupteur:refus -->
+
+<!-- exemple interrupteur:app -->
 
 ## Rédaction
 
@@ -141,3 +151,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | Flutter | `WSSwitch` | le code partagé des Applications (`webisport/lib/core/widgets/`) ; `webisport_design` ne livre aucun widget, seulement le `ThemeData` (ADR 0011) | `Switch` (avec `thumbIcon`) ou `SwitchListTile`, habillés par le `ThemeData` |
 | PHP | `.ws-switch` | le plugin : le rendu dans `include/dashboard/components/`, la feuille du tableau de bord pour les styles | `<input type="checkbox" role="switch">` natif et son `<label>` |
 | React | `<Switch>` | Webigestion (le paquet ne livre aucun Composant React, ADR 0011) | `<input type="checkbox" role="switch">` natif (ADR 0013) ; le `Switch` de Base UI n'entre pas, puisque le natif suffit |
+
+## Migration
+
+L'Interrupteur remplace `.webisport-switch-*` du tableau de bord et ses six copies (`pr-toggle-*`, `club-emails-switch`…), et les `Switch` et `SwitchListTile` bruts de l'app. Les six copies du tableau de bord, de tailles et de couleurs différentes, se ramènent à lui.

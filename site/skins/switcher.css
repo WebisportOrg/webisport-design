@@ -28,26 +28,3 @@ html[data-skin="grand-chrome"] .skin-switcher a[data-for="grand-chrome"] {
   font-weight: var(--ws-font-weight-bold);
   text-decoration: none;
 }
-
-/* Les variantes du Bouton que seul l'aperçu provisoire montre. */
-.site-button[data-variant="primary"] {
-  gap: var(--ws-space-8);
-}
-
-.site-button[data-variant="quiet"] {
-  background: transparent;
-}
-
-.site-button[data-variant="danger"] {
-  background: var(--ws-surface);
-  border: 1px solid var(--ws-error);
-  color: var(--ws-error);
-}
-
-.site-button[data-variant="quiet"]:hover {
-  text-decoration: underline;
-}
-
-.site-button[data-variant="danger"]:hover {
-  background: var(--ws-error-tint);
-}

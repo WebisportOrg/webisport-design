@@ -1,0 +1,133 @@
+.ws-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ws-space-8);
+  min-height: var(--ws-control-height);
+  margin: 0;
+  padding: var(--ws-space-8) var(--ws-space-16);
+  /* Transparent, il se voit en contraste forcé, où les fonds disparaissent. */
+  border: 1px solid transparent;
+  border-radius: var(--ws-radius-control);
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
+  font-family: var(--ws-font-text);
+  font-size: var(--ws-font-size-body-dense);
+  font-weight: var(--ws-font-weight-semibold);
+  line-height: var(--ws-line-height-body-dense);
+  text-align: center;
+  text-decoration: none;
+  transition: background-color var(--ws-duration-fast);
+  cursor: pointer;
+}
+
+/* Le principal et le discret soulignent leur libellé : aucun rôle ne fonce le chrome. */
+.ws-button:is(:hover, :active) .ws-button__label {
+  text-decoration: underline;
+}
+
+.ws-button--secondary {
+  background: var(--ws-theme-tint);
+  color: var(--ws-colored-text);
+}
+
+.ws-button--secondary:is(:hover, :active) {
+  background: var(--ws-theme-tint-strong);
+}
+
+.ws-button--quiet {
+  background: transparent;
+  color: var(--ws-colored-text);
+}
+
+.ws-button--danger {
+  border-color: var(--ws-error);
+  background: var(--ws-surface);
+  color: var(--ws-error);
+}
+
+.ws-button--danger:is(:hover, :active) {
+  background: var(--ws-error-tint);
+}
+
+.ws-button--on-chrome {
+  border-color: var(--ws-on-chrome);
+  background: transparent;
+  color: var(--ws-on-chrome);
+}
+
+.ws-button--on-chrome:is(:hover, :active) {
+  background: var(--ws-chrome-veil);
+}
+
+/* Ceux dont le fond répond au survol ne soulignent pas leur libellé. */
+:is(.ws-button--secondary, .ws-button--danger, .ws-button--on-chrome):is(:hover, :active)
+  .ws-button__label {
+  text-decoration: none;
+}
+
+.ws-button--compact {
+  min-height: var(--ws-control-height-compact);
+  padding: var(--ws-space-4) var(--ws-space-12);
+}
+
+.ws-button--icon {
+  width: var(--ws-control-height);
+  padding: 0;
+}
+
+.ws-button--icon.ws-button--compact {
+  width: var(--ws-control-height-compact);
+}
+
+/* Le bouton Fermer d'une Fenêtre ou d'un Panneau range ce qu'on a ouvert : il laisse la couleur du
+   Club aux actions. */
+.ws-button--close {
+  color: var(--ws-text);
+}
+
+.ws-button:disabled {
+  border: 1px dashed var(--ws-field-border);
+  background: var(--ws-background);
+  color: var(--ws-text-muted);
+  cursor: not-allowed;
+}
+
+.ws-button:disabled .ws-button__label {
+  text-decoration: none;
+}
+
+.ws-button[aria-busy="true"] {
+  cursor: progress;
+}
+
+/* L'indicateur prend la place de l'icône, et de rien s'il n'y en a pas. */
+.ws-button:not([aria-busy="true"]) .ws-button__spinner,
+.ws-button[aria-busy="true"] .ws-button__icon {
+  display: none;
+}
+
+.ws-button__spinner {
+  animation: ws-spin 1s linear infinite;
+}
+
+@keyframes ws-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-button__spinner {
+    animation: none;
+  }
+}
+
+/* Dans l'app, la hauteur et la cible sont celles du toucher. */
+[data-platform="app"] .ws-button {
+  min-height: var(--ws-target-touch);
+}
+
+[data-platform="app"] .ws-button--icon {
+  width: var(--ws-target-touch);
+}

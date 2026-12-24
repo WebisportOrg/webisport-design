@@ -14,6 +14,7 @@ Un workspace pnpm (ADR 0007) : la racine, privée, porte la source (`tokens/`), 
 - `pnpm verifier:rapide` : biome, typecheck, Vitest et le `design:check` du site, pendant un ticket. Il ne remplace pas la commande entière.
 - `pnpm site` : le site en développement, sur http://localhost:4321 (la recherche n'y a pas d'index).
 - `pnpm site:verifier` : `design:check`, la construction, les liens et les ancres, puis Playwright et axe. `pnpm site:verifier bouton socle/elevation --themes webisport,jaune-bleu-nuit` s'en tient à ces Fiches et, pour leurs exemples, à ces Thèmes ; un Thème se nomme par son `id` de `packages/design/derivation/vecteurs.json`.
+- `pnpm site:exemples bouton champ` : une planche des exemples de ces Fiches, à relire pendant qu'on les écrit (`--themes <ids>`, `--telephone`).
 - `pnpm site:habillages` : construit et sert les deux variantes d'habillage à comparer (jetable, `site/skins/`) ; `--captures <dossier>` en écrit les captures.
 - `pnpm design:tokens` : régénère les sorties depuis `tokens/` (rien n'est écrit si un contrôle échoue). À lancer après toute modification de la source ou d'une Fiche, puis commiter le résultat : le test de dérive refuse sinon.
 - `pnpm planches` : écrit les Planches du Socle dans `node_modules/.cache/planches/`, depuis les sorties de la chaîne (`--captures` pour des PNG). Elles ne sont jamais comparées par capture.
@@ -25,6 +26,7 @@ Un workspace pnpm (ADR 0007) : la racine, privée, porte la source (`tokens/`), 
 - La règle de dérivation du Thème de Club n'existe qu'une fois, dans `packages/design/src/theme/` (ADR 0006). Les Thèmes de référence s'écrivent dans `tokens/themes-de-reference.json` (deux couleurs chacun, plus un contexte du modifier `club` dans le resolver) ; `pnpm design:tokens` en écrit les `tokens/club-*.tokens.json` et les vecteurs du plugin, à ne jamais modifier à la main.
 - Les garde-fous (ADR 0008) : la commande `webisport-design` (`packages/design/src/cli/`, `src/guardrails/`) et ses règles ast-grep `packages/design/rules/<règle>.yml`, un document par langage (`dart`, `php`, `css`, `tsx`, qui lit aussi JS, et `html`, qui lit le HTML d'un fichier PHP hors de ses balises), d'identifiant `<règle>/<langage>`. Une règle `lint` d'un `regles.md` a son fichier, et l'inverse (test de la doc). `levels.json`, `empty-words.yml`, `context-vocabulary.yml` et `gradient-or-glow.yml` (`chaine/ombres.ts`) sont écrits par `pnpm design:tokens`, jamais à la main. Chaque règle a ses Supports factices `src/guardrails/fixtures/<règle>/fails.*` et `passes.*`, en code fictif, sans donnée de Club réel. Appeler le binaire ast-grep du paquet, jamais `sg` du PATH (util-linux).
 - Le site ne lit une Fiche que par `site/lib/sheet.ts`, et ne porte aucun texte de Fiche. Une phrase qui raconte d'où vient une valeur se met entre `<!-- provenance:debut -->` et `<!-- provenance:fin -->` : le site la masque, l'agent la lit. En début de ligne, chaque balise est seule sur sa ligne. Ce qu'une Fiche remplace va dans sa rubrique « Migration », facultative et en dernier.
+- Les exemples des Composants et des Modèles vivent dans `site/examples/<partie>/<fiche>.{html,css,js}`, et les Fiches les appellent par `<!-- exemple <fiche>:<exemple> -->`. Une Fiche Spécifiée ou Prête naît avec les siens. Pour en écrire : [`docs/agents/exemples.md`](docs/agents/exemples.md).
 - Identifiants de code en anglais ; doc, messages et commentaires en français (spec #15).
 
 ## Conventions
@@ -38,6 +40,10 @@ Docs, tickets et ADR en français.
 Messages de commit au format [gitmoji](https://gitmoji.dev) : un emoji Unicode en tête, puis un résumé court (ex. `✨ Ajoute les jetons de couleur`). Utiliser l'emoji Unicode, pas le shortcode.
 
 ## Agent skills
+
+### Exemples du site
+
+Illustrer un Composant ou un Modèle : ses fichiers, sa feuille, son comportement, sa vérification. See `docs/agents/exemples.md`.
 
 ### Issue tracker
 

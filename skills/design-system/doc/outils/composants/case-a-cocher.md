@@ -11,7 +11,7 @@ resume: Dit oui ou non à une option, ou en coche plusieurs dans un groupe ; coc
 
 ## Usage
 
-La Case à cocher dit oui ou non à une option qui prendra effet à l'envoi d'un formulaire (« Envoyer une copie au Dirigeant »), ou coche plusieurs options d'un groupe (les jours d'entraînement), ou sélectionne une ligne de [Table](table.md). Elle remplace les cases brutes de l'app (`Checkbox`, `CheckboxListTile`) et du tableau de bord (`.webisport-form-checkbox`, `.webisport-checkbox-item`).
+La Case à cocher dit oui ou non à une option qui prendra effet à l'envoi d'un formulaire (« Envoyer une copie au Dirigeant »), ou coche plusieurs options d'un groupe (les jours d'entraînement), ou sélectionne une ligne de [Table](table.md).
 
 - **Un réglage qui prend effet tout de suite**, sans bouton d'envoi, est un [Interrupteur](interrupteur.md).
 - **Un choix exclusif** (une option parmi plusieurs) est un [Choix unique](choix-unique.md), même entre deux options.
@@ -37,6 +37,14 @@ La Case à cocher dit oui ou non à une option qui prendra effet à l'envoi d'un
 | **encadrée** | un groupe d'options courtes dans un formulaire (les catégories d'un licencié), chacune dans son cadre, côte à côte à `space-8`, qui passent à la ligne |
 | **de ligne** | dans une Table, sans libellé visible : elle est nommée par la ligne (« Sélectionner FC Exemple ») ; l'en-tête porte « Tout sélectionner », qui prend l'état indéterminé |
 
+<!-- exemple case-a-cocher:groupe -->
+
+<!-- exemple case-a-cocher:seule -->
+
+<!-- exemple case-a-cocher:encadree -->
+
+<!-- exemple case-a-cocher:de-ligne -->
+
 ## États
 
 | État | Case | Coche | Libellé |
@@ -48,6 +56,8 @@ La Case à cocher dit oui ou non à une option qui prendra effet à l'envoi d'un
 | Focus | anneau `focus` et contre-anneau `focus-backing` autour de la case, instantané | inchangée | inchangé |
 | Erreur | filet `error` (non cochée), message d'erreur dessous avec son icône, `aria-invalid="true"` | inchangée | inchangé |
 | Désactivée | fond `background`, bordure tiretée de 1 px `field-border` | `check` ou `remove` en `text-muted` | `text-muted` |
+
+<!-- exemple case-a-cocher:etats -->
 
 Une case **de ligne** de Table n'a pas de ligne à elle : elle reste pleine, sans teinte, et la [Table](table.md) dit sa ligne choisie.
 
@@ -61,6 +71,8 @@ La coche se distingue sans la couleur : cochée, la case est pleine et porte son
 - **Contrôlée ou non** : `checked` et `onChange`, ou `defaultChecked`.
 - **Toucher** : dans l'app, la ligne entière (case et libellé) est la cible, d'au moins 48 dp de haut.
 - **Mouvement** : la coche paraît sans animation ; la teinte change en `duration-fast`, coupé sous le mouvement réduit.
+
+<!-- exemple case-a-cocher:app -->
 
 ## Rédaction
 
@@ -153,3 +165,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | Flutter | `WSCheckbox` | le code partagé des Applications (`webisport/lib/core/widgets/`) ; `webisport_design` ne livre aucun widget, seulement le `ThemeData` (ADR 0011) | `Checkbox` (avec `tristate`) dans une ligne cliquable, ou `CheckboxListTile`, habillés par le `ThemeData` |
 | PHP | `.ws-checkbox` | le plugin : le rendu dans `include/dashboard/components/`, la feuille du tableau de bord pour les styles | `<input type="checkbox">` natif et son `<label>` ; `<fieldset>` pour un groupe |
 | React | `<Checkbox>` | Webigestion (le paquet ne livre aucun Composant React, ADR 0011) | `<input type="checkbox">` natif (ADR 0013) ; aucune primitive de Base UI |
+
+## Migration
+
+La Case à cocher remplace les cases brutes de l'app (`Checkbox`, `CheckboxListTile`) et du tableau de bord (`.webisport-form-checkbox`, `.webisport-checkbox-item`).

@@ -1,0 +1,65 @@
+/* La mise en page d'un exemple dans son cadre, réglée par les options de son ouverture
+   (`docs/agents/exemples.md`). Elle n'appartient à aucun Composant : le site ne la montre pas. */
+
+/* Positionné, pour que ce qui flotte dans l'exemple compte dans la hauteur annoncée. */
+body {
+  position: relative;
+}
+
+.example {
+  padding: var(--ws-space-24);
+}
+
+.example[data-ground="fond"] {
+  background: var(--ws-background);
+}
+
+.example[data-ground="chrome"] {
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
+}
+
+.example--flush {
+  padding: 0;
+}
+
+.example,
+.example-case__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-16);
+}
+
+/* En ligne : les éléments se suivent et passent à la ligne, dans l'exemple ou dans chaque cas. */
+.example[data-layout="ligne"]:not(:has(> .example-case)),
+.example[data-layout="ligne"] .example-case__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* En grille : les cas, ou les éléments, côte à côte. */
+.example[data-layout="grille"] {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 208px), 1fr));
+  align-items: start;
+}
+
+.example:has(> .example-case) {
+  gap: var(--ws-space-24);
+}
+
+.example-case {
+  min-width: 0;
+  margin: 0;
+}
+
+.example-case figcaption {
+  padding-bottom: var(--ws-space-8);
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+}
+
+.example[data-ground="chrome"] .example-case figcaption {
+  color: var(--ws-on-chrome);
+}
