@@ -51,3 +51,7 @@ La rubrique « Accessibilité » commence par une ligne qui cite les critères d
 ## À faire / À éviter
 
 <!-- Au moins deux paires, une règle par puce, au format des règles. -->
+
+## Migration
+
+<!-- Facultative, et toujours en dernier : ce que le Modèle remplace dans les Supports, et ce qui disparaît à la migration. Le site de documentation la montre repliée. La retirer si elle est vide. -->

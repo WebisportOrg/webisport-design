@@ -66,6 +66,39 @@ describe('rubriques : la forme et le statut des Fiches et des gabarits', () => {
     ])
   })
 
+  it('accepte une rubrique « Migration », facultative et en dernier (spec #78, récit 24)', () => {
+    const doc = docOf({
+      'socle/fondations/a.md': sheetOf('nom: A\nstatut: Spécifiée', [...FOUNDATION, 'Migration'], {
+        Accessibilité: ACCESSIBILITY,
+      }),
+      'outils/composants/b.md': sheetOf('nom: B\nstatut: Brouillon', [
+        ...TOOLS_COMPONENT,
+        'Migration',
+      ]),
+    })
+    expect(checkSections(doc)).toEqual([])
+  })
+
+  it('refuse une « Migration » ailleurs qu’en dernier, ou vide dans une Fiche Spécifiée', () => {
+    const doc = docOf({
+      'socle/fondations/a.md': sheetOf('nom: A\nstatut: Brouillon', ['Migration', ...FOUNDATION]),
+      'socle/fondations/b.md': sheetOf('nom: B\nstatut: Brouillon', [
+        ...FOUNDATION,
+        'Migration',
+        'Notes',
+      ]),
+      'socle/fondations/c.md': sheetOf('nom: C\nstatut: Spécifiée', [...FOUNDATION, 'Migration'], {
+        Accessibilité: ACCESSIBILITY,
+        Migration: '',
+      }),
+    })
+    expect(checkSections(doc)).toEqual([
+      'socle/fondations/a.md : rubrique n° 1 « Migration » au lieu de « Rôle »',
+      'socle/fondations/b.md : rubrique « Notes » en trop après « Migration »',
+      'socle/fondations/c.md : rubrique « Migration » vide alors que la Fiche est Spécifiée',
+    ])
+  })
+
   it('une Fiche Spécifiée ou Prête a toutes ses rubriques remplies, pas une Brouillon', () => {
     const doc = docOf({
       'socle/fondations/a.md': sheetOf('nom: A\nstatut: Brouillon', FOUNDATION, { Jetons: '' }),

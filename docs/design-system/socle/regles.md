@@ -2,7 +2,9 @@
 
 Les règles qui valent pour tout Support Webisport, quelle que soit sa Gamme. Chacune a un identifiant stable, un niveau, un ou plusieurs vérificateurs, un énoncé et sa source. Un garde-fou qui échoue donne l'identifiant de sa règle : on la retrouve ici, ou dans `outils/regles.md` ou `publication/regles.md`, en cherchant ce nom. La [Fiche Règles](fondations/regles.md) explique les niveaux, les Levées et le Cliquet.
 
+<!-- provenance:debut -->
 Ce fichier reprend le crible hallmark tel que Katalyx l'a déjà analysé (`docs/research/hallmark.md` du dépôt `katalyx-design`, numéros de `skills/hallmark/references/gates.md` du dépôt [Nutlope/hallmark](https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92)), limité à ce qui vaut pour Webisport, et y ajoute les dérives nommées par les ADR. L'ADR 0016 a rejugé ce crible pour « Club-house ». Les ADR sont dans [docs/adr/](https://github.com/WebisportOrg/webisport-design/tree/main/docs/adr).
+<!-- provenance:fin -->
 
 ### Lire ce fichier
 

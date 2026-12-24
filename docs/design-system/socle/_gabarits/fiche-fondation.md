@@ -67,3 +67,7 @@ La rubrique « Accessibilité » commence par une ligne qui cite les critères d
 ## Jetons
 
 <!-- Les jetons que la Fondation définit, et comment les Supports les consomment (variables --ws-*, Tailwind, constantes Dart, table des E-mails). -->
+
+## Migration
+
+<!-- Facultative, et toujours en dernier : ce que la Fondation remplace dans les Supports, et ce qui disparaît à la migration. Le site de documentation la montre repliée. La retirer si elle est vide. -->
