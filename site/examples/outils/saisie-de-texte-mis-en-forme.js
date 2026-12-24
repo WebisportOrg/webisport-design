@@ -1,6 +1,9 @@
 // Le Markdown restreint : la barre de commandes et ses raccourcis posent ou retirent la syntaxe dans la
 // zone, et l'aperçu la suit. Rien d'autre que la liste fermée de la Fiche n'est interprété, et aucun HTML
-// n'est jamais rendu.
+// n'est jamais rendu. La variante Visuelle a son propre fichier.
+import { commandOf, installToolbar } from './barre-de-commandes.js'
+import { mountVisual } from './saisie-visuelle.js'
+
 const escape = (text) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -126,8 +129,7 @@ function edit(area) {
   }
 
   area.addEventListener('keydown', (e) => {
-    const modifier = (e.altKey ? 'Alt+' : '') + (e.shiftKey ? 'Shift+' : '')
-    const command = (e.ctrlKey || e.metaKey) && SHORTCUTS[modifier + e.code]
+    const command = commandOf(e, SHORTCUTS)
     if (command) {
       e.preventDefault()
       run(command)
@@ -153,37 +155,16 @@ function edit(area) {
   return run
 }
 
-export default function (root) {
-  for (const field of root.querySelectorAll('.ws-rich-text-field')) {
+export default function (root, signal) {
+  mountVisual(root, signal)
+  for (const field of root.querySelectorAll(
+    '.ws-rich-text-field:not(.ws-rich-text-field--visual)',
+  )) {
     const area = field.querySelector('textarea')
     const preview = field.querySelector('.ws-rich-text-field__preview')
     const run = edit(area)
 
-    // La barre : un seul arrêt de tabulation, les flèches passent d'une commande à l'autre.
-    const toolbar = field.querySelector('[role="toolbar"]')
-    const commands = [...toolbar.querySelectorAll('[data-command]')]
-    const point = (button) => {
-      for (const c of commands) c.tabIndex = c === button ? 0 : -1
-    }
-    toolbar.addEventListener('click', (e) => {
-      const button = e.target.closest('[data-command]')
-      if (!button) return
-      point(button)
-      run(button.dataset.command)
-    })
-    toolbar.addEventListener('keydown', (e) => {
-      const at = commands.indexOf(e.target.closest('[data-command]'))
-      const target = {
-        ArrowRight: commands[(at + 1) % commands.length],
-        ArrowLeft: commands.at(at - 1),
-        Home: commands[0],
-        End: commands.at(-1),
-      }[e.key]
-      if (!target) return
-      e.preventDefault()
-      point(target)
-      target.focus()
-    })
+    installToolbar(field.querySelector('[role="toolbar"]'), { run })
 
     let pause
     area.addEventListener('input', () => {

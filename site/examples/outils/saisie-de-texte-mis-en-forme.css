@@ -3,8 +3,10 @@
 @import "./lien.css";
 @import "./onglets.css";
 @import "./section-repliable.css";
+@import "./fenetre.css";
+@import "./menu.css";
 
-/* --- La Lecture : le Markdown restreint, rendu ---------------------------------------------------- */
+/* --- La Lecture, du Markdown restreint ou du HTML -------------------------------------------------- */
 
 .ws-rich-text {
   color: var(--ws-text);
@@ -18,21 +20,23 @@
 }
 
 .ws-rich-text > * + * {
-  margin-top: var(--ws-space-12);
+  margin-top: var(--ws-space-8);
 }
 
-.ws-rich-text > * + :is(.ws-rich-text__title, .ws-rich-text__subtitle) {
-  margin-top: var(--ws-space-24);
+.ws-rich-text > * + :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: var(--ws-space-16);
 }
 
-.ws-rich-text__title {
+.ws-rich-text__title,
+.ws-rich-text-field__zone h2 {
   font-family: var(--ws-font-display);
   font-size: var(--ws-font-size-title-3);
   font-weight: var(--ws-font-weight-regular);
   line-height: var(--ws-line-height-title-3);
 }
 
-.ws-rich-text__subtitle {
+.ws-rich-text__subtitle,
+.ws-rich-text-field__zone :is(h3, h4, h5, h6) {
   font-size: var(--ws-font-size-body);
   font-weight: var(--ws-font-weight-semibold);
   line-height: var(--ws-line-height-body);
@@ -48,6 +52,50 @@
 
 .ws-rich-text__empty {
   color: var(--ws-text-muted);
+}
+
+/* Le titre 1 hérité, un cran au-dessus du Titre : on voit qu'il est autre. */
+.ws-rich-text__heading,
+.ws-rich-text-field__zone h1 {
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-2);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: var(--ws-line-height-title-2);
+}
+
+.ws-rich-text a {
+  color: var(--ws-colored-text);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.ws-rich-text blockquote {
+  padding-left: var(--ws-space-16);
+  border-left: var(--ws-space-4) solid var(--ws-line-strong);
+}
+
+.ws-rich-text :is(blockquote, th, td, li) > * {
+  margin-block: 0;
+}
+
+/* Hérités : aucune commande ne les crée, et ils ne débordent jamais. */
+.ws-rich-text img {
+  max-width: 100%;
+  height: auto;
+}
+
+.ws-rich-text table {
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+.ws-rich-text :is(th, td) {
+  padding: var(--ws-space-8) var(--ws-space-12);
+  border: 1px solid var(--ws-line);
+}
+
+.ws-rich-text pre {
+  white-space: pre-wrap;
 }
 
 /* --- La Saisie ------------------------------------------------------------------------------------- */
@@ -126,4 +174,70 @@
   .ws-rich-text-field__toolbar {
     grid-column: 1 / -1;
   }
+}
+
+/* --- La Visuelle : le texte se met en forme dans la zone, en HTML ----------------------------------- */
+
+/* Collée en haut de ce qui défile : les commandes d'un long texte restent sous la main. */
+.ws-rich-text-field--visual .ws-rich-text-field__toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--ws-surface);
+}
+
+/* Une commande enfoncée : la Teinte du Thème, et un filet qui la dit sans la couleur. */
+.ws-button[data-command][aria-pressed="true"] {
+  border-color: var(--ws-colored-text);
+  background: var(--ws-theme-tint);
+}
+
+.ws-button[data-command][aria-pressed="true"]:is(:hover, :active) {
+  background: var(--ws-theme-tint-strong);
+}
+
+/* Rien à défaire : la commande s'efface, sans le cadre tireté d'un Bouton, qui dominerait la barre. */
+.ws-button[data-command][aria-disabled="true"] {
+  border-color: transparent;
+  background: transparent;
+}
+
+/* Étroite, elle passe à la ligne entre deux groupes, que l'écart seul sépare. */
+@container (width < 480px) {
+  .ws-rich-text-field--visual .ws-rich-text-field__toolbar {
+    column-gap: var(--ws-space-12);
+  }
+
+  .ws-rich-text-field--visual .ws-rich-text-field__group {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* Elle grandit avec le texte, sans plafond : jamais un défilement dans celui de la page. */
+.ws-rich-text-field__zone {
+  min-height: calc(8lh + 2 * var(--ws-space-8) + 2px);
+  padding: var(--ws-space-8) var(--ws-space-12);
+  border: 1px solid var(--ws-field-border);
+  border-radius: var(--ws-radius-control);
+  background: var(--ws-surface);
+}
+
+.ws-rich-text-field--reduced .ws-rich-text-field__zone {
+  min-height: calc(4lh + 2 * var(--ws-space-8) + 2px);
+}
+
+.ws-rich-text-field__zone:hover {
+  border-color: var(--ws-text);
+}
+
+.ws-rich-text-field__zone[aria-invalid="true"] {
+  border-color: var(--ws-error);
+}
+
+/* Des blocs qu'on déplace : leur liste appartient à l'écran qui l'emploie. */
+.ws-rich-text-field__blocks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-24);
 }

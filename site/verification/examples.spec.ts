@@ -401,6 +401,214 @@ test('en agenda, un chargement échoué ne montre que le mois et l’Avis', asyn
   await expect(page.getByRole('button', { name: 'Afficher le mois suivant' })).toBeVisible()
 })
 
+test.describe('la Saisie de texte mis en forme, variante Visuelle', () => {
+  test.skip(
+    !covers('saisie-de-texte-mis-en-forme'),
+    'la vérification ne porte pas sur la Saisie de texte mis en forme',
+  )
+  const open = async (page: Page, name: string) => {
+    await page.goto(`/exemples/outils/saisie-de-texte-mis-en-forme/${name}/`)
+    await expect(page.locator('html')).toHaveAttribute('data-ready', 'true')
+  }
+  const html = (zone: Locator) => zone.evaluate((el) => el.innerHTML.trim())
+  const command = (field: Locator, name: string) => field.getByRole('button', { name, exact: true })
+  /** L'éditeur vide des états, où l'on écrit comme une personne. */
+  const blank = async (page: Page) => {
+    await open(page, 'visuelle-etats')
+    const field = page.locator('.ws-rich-text-field').first()
+    const zone = field.getByRole('textbox', { name: 'Résultat' })
+    await zone.click()
+    return { field, zone, dialog: page.getByRole('dialog') }
+  }
+  const paste = (zone: Locator, types: Record<string, string>) =>
+    zone.evaluate((el, data) => {
+      const clipboardData = new DataTransfer()
+      for (const [type, value] of Object.entries(data)) clipboardData.setData(type, value)
+      el.dispatchEvent(new ClipboardEvent('paste', { clipboardData, cancelable: true }))
+    }, types)
+
+  test('une commande met en forme sans syntaxe, se dit enfoncée, et s’annule', async ({ page }) => {
+    const { field, zone } = await blank(page)
+    await page.keyboard.type('Tournoi')
+    await page.keyboard.press('Shift+Home')
+    const bold = command(field, 'Mettre en gras')
+    await expect(bold).toHaveAttribute('aria-pressed', 'false')
+    await bold.click()
+    await expect(bold).toHaveAttribute('aria-pressed', 'true')
+    await expect(zone).toBeFocused()
+    await expect(zone.locator('b, strong')).toHaveText('Tournoi')
+    await command(field, 'Annuler la dernière modification').click()
+    await expect(bold).toHaveAttribute('aria-pressed', 'false')
+    await expect(zone).toHaveText('Tournoi')
+    await expect(zone.locator('b, strong')).toHaveCount(0)
+
+    await command(field, 'Mettre en titre').click()
+    await expect(zone.getByRole('heading', { level: 2 })).toHaveText('Tournoi')
+    await command(field, 'Effacer la mise en forme').click()
+    await expect(zone.getByRole('heading')).toHaveCount(0)
+
+    const bullets = command(field, 'Faire une liste à puces')
+    await bullets.click()
+    await expect(zone.locator(':scope > ul > li')).toHaveText('Tournoi')
+    await bullets.click()
+    await expect(zone.locator(':scope > p')).toHaveText('Tournoi')
+  })
+
+  test('au clavier : Tab sort de la zone, Alt + F10 mène à la barre, Échap en revient', async ({
+    page,
+  }) => {
+    const { field, zone } = await blank(page)
+    await page.keyboard.type('Tournoi')
+    await page.keyboard.press('Alt+F10')
+    await expect(command(field, 'Mettre en titre')).toBeFocused()
+    await page.keyboard.press('ArrowRight')
+    await expect(command(field, 'Mettre en sous-titre')).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(zone).toBeFocused()
+    await page.keyboard.type(' annuel')
+    await page.keyboard.press('Tab')
+    await expect(zone).not.toBeFocused()
+    await expect(zone).toHaveText('Tournoi annuel')
+    // Sur un clavier français, AltGr + 3 écrit `#` : ce n'est pas Ctrl + Alt + 3.
+    await zone.evaluate((el) =>
+      el.dispatchEvent(
+        new KeyboardEvent('keydown', {
+          code: 'Digit3',
+          key: '#',
+          ctrlKey: true,
+          altKey: true,
+          modifierAltGraph: true,
+          bubbles: true,
+        }),
+      ),
+    )
+    await expect(zone.getByRole('heading')).toHaveCount(0)
+  })
+
+  test('un lien s’écrit, se corrige et se retire dans sa Fenêtre', async ({ page }) => {
+    const { field, zone, dialog } = await blank(page)
+    await page.keyboard.type('Inscrivez-vous')
+    await page.keyboard.press('Shift+Home')
+    await page.keyboard.press('ControlOrMeta+k')
+    await expect(dialog).toHaveAccessibleName('Insérer un lien')
+    const address = dialog.getByRole('textbox', { name: 'Adresse' })
+    await expect(address).toBeFocused()
+    await expect(dialog.getByRole('textbox', { name: 'Texte du lien' })).toHaveValue(
+      'Inscrivez-vous',
+    )
+    for (const refused of ['', 'ici', 'javascript:alert(1)']) {
+      await address.fill(refused)
+      await dialog.getByRole('button', { name: 'Insérer le lien' }).click()
+      await expect(address).toHaveAttribute('aria-invalid', 'true')
+    }
+    await address.fill('example.com/tournoi')
+    await page.keyboard.press('Enter')
+    await expect(dialog).toBeHidden()
+    const link = zone.getByRole('link', { name: 'Inscrivez-vous' })
+    await expect(link).toHaveAttribute('href', 'https://example.com/tournoi')
+    await expect(zone).toBeFocused()
+
+    for (const [written, complete] of [
+      ['nadia@example.com', 'mailto:nadia@example.com'],
+      ['06 00 00 00 00', 'tel:0600000000'],
+    ] as const) {
+      await command(field, 'Modifier le lien').click()
+      await expect(dialog).toHaveAccessibleName('Modifier le lien')
+      await address.fill(written)
+      await dialog.getByRole('button', { name: 'Enregistrer le lien' }).click()
+      await expect(link).toHaveAttribute('href', complete)
+    }
+    await command(field, 'Modifier le lien').click()
+    await dialog.getByRole('button', { name: 'Retirer le lien' }).click()
+    await expect(link).toHaveCount(0)
+    await expect(zone).toHaveText('Inscrivez-vous')
+  })
+
+  test('une page web collée est ramenée à ce que la barre sait faire', async ({ page }) => {
+    const { zone } = await blank(page)
+    await paste(zone, {
+      'text/plain': 'Le tournoi',
+      'text/html': `<style>p { color: red }</style><h1 style="color: red">Le tournoi</h1>
+        <div><span style="font-weight: 700">Samedi</span>, <b>au stade</b></div>
+        <ul><li>le matin<ul><li>les U13</li></ul></li></ul>
+        <table><tr><td>Buvette</td></tr></table><img src="x.png" alt="">
+        <p><a href="javascript:alert(1)">non</a> <a href="tel:0600000000" class="x">oui</a></p>`,
+    })
+    await expect(zone.getByRole('heading', { level: 2 })).toHaveText('Le tournoi')
+    await expect(zone.getByRole('heading', { level: 1 })).toHaveCount(0)
+    await expect(zone.locator('b, strong')).toHaveText('au stade')
+    await expect(zone.locator('li li')).toHaveText('les U13')
+    await expect(zone.getByText('Buvette')).toBeVisible()
+    await expect(zone.locator('table, img, style, script, [style], [class]')).toHaveCount(0)
+    await expect(zone.getByRole('link')).toHaveText('oui')
+  })
+
+  test('un texte hérité s’ouvre et se quitte sans changer', async ({ page }) => {
+    await open(page, 'heritee')
+    const zone = page.getByRole('textbox', { name: 'Contenu' })
+    const before = await zone.innerHTML()
+    await zone.getByRole('heading', { level: 1 }).click()
+    const title = page.getByRole('button', { name: 'Mettre en titre' })
+    await expect(title).toHaveAttribute('aria-pressed', 'false')
+    await page.keyboard.press('Tab')
+    expect(await zone.innerHTML()).toBe(before)
+
+    await title.click()
+    await expect(zone.getByRole('heading', { level: 1 })).toHaveCount(0)
+    await expect(zone.getByRole('heading', { level: 2 })).toHaveText([
+      'La saison en images',
+      'Les moments forts',
+    ])
+    await expect(zone.locator('[style*="center"], table, img')).toHaveCount(3)
+  })
+
+  test('« Insérer » écrit une variable, ou un lien quand c’est une adresse', async ({ page }) => {
+    await open(page, 'reduite')
+    const zone = page.getByRole('textbox', { name: 'Texte de l’e-mail' })
+    const insert = page.getByRole('button', { name: 'Insérer', exact: true })
+    await zone.click()
+    await page.keyboard.press('ControlOrMeta+End')
+    await page.keyboard.press('Enter')
+    await insert.click()
+    await page.getByRole('menuitem', { name: 'Le nom du Club' }).click()
+    await expect(zone).toBeFocused()
+    await expect(zone.locator(':scope > :last-child')).toHaveText('{nom du club}')
+
+    await page.keyboard.type(' ')
+    await insert.click()
+    await page.getByRole('menuitem', { name: 'Un lien vers l’application' }).click()
+    const dialog = page.getByRole('dialog')
+    await expect(dialog.getByRole('textbox', { name: 'Adresse' })).toHaveValue(
+      "{lien de l'application}",
+    )
+    await dialog.getByRole('textbox', { name: 'Texte du lien' }).fill('Ouvrez l’application')
+    await page.keyboard.press('Enter')
+    await expect(
+      zone.getByRole('link', { name: 'Ouvrez l’application', exact: true }),
+    ).toHaveAttribute('href', "{lien de l'application}")
+  })
+
+  test('un bloc déplacé garde son texte, sa sélection et son annulation', async ({ page }) => {
+    await open(page, 'visuelle-blocs')
+    const block = page.locator('[data-block]', { hasText: 'Déroulé' })
+    const zone = block.getByRole('textbox')
+    await zone.click()
+    await page.keyboard.press('End')
+    await page.keyboard.type(' Venez')
+    await page.keyboard.press('Shift+ControlOrMeta+ArrowLeft')
+    const up = block.getByRole('button', { name: 'Monter Déroulé' })
+    await up.click()
+    await expect(page.getByRole('textbox').first()).toHaveAccessibleName('Déroulé')
+    await expect(up).toBeFocused()
+    await command(block, 'Mettre en gras').click()
+    await expect(zone.locator('b, strong')).toHaveText('Venez')
+    await page.keyboard.press('ControlOrMeta+z')
+    await expect(zone.locator('b, strong')).toHaveCount(0)
+    await page.keyboard.press('ControlOrMeta+z')
+    await expect(zone).toHaveText('Les séances ont lieu le mercredi.')
+  })
+})
+
 test.describe('un écran entier dans la page de sa Fiche', () => {
   test.skip(!covers('enveloppe'), 'la vérification ne porte pas sur l’Enveloppe')
 
