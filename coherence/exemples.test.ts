@@ -90,7 +90,7 @@ describe('exemples : les balises des Fiches et leurs fragments', () => {
     })
     expect(checkExamples(doc)).toEqual([
       'site/examples/outils/bouton.html:5 : l’exemple « variantes » est écrit deux fois',
-      'site/examples/outils/bouton.html:7 : option « tablette » inconnue (ligne, grille, chrome, fond, bord, app, telephone, large, hauteur <px>)',
+      'site/examples/outils/bouton.html:7 : option « tablette » inconnue (ligne, grille, chrome, fond, bord, app, telephone, large, largeur <px>, hauteur <px>)',
       'site/examples/outils/bouton.html:9 : ouverture mal formée, attendu <!-- exemple <nom> [options] : <titre> --> : <!-- exemple sans titre -->',
       'site/examples/outils/bouton.html : aucune Fiche ne cite l’exemple « tailles »',
       'site/examples/outils/bouton.html : aucune Fiche ne cite l’exemple « app »',
@@ -160,7 +160,7 @@ describe('la lecture d’un fichier d’exemples', () => {
         '<!-- Survol -->',
         '<button>Deux</button>',
         '',
-        '<!-- exemple app [app, hauteur 560] : Dans l’app -->',
+        '<!-- exemple app [app, largeur 880, hauteur 560] : Dans l’app -->',
         '<p>Trois</p>',
         '',
       ].join('\n'),
@@ -173,7 +173,14 @@ describe('la lecture d’un fichier d’exemples', () => {
         options: ['ligne', 'chrome'],
         code: '<button>Un</button>\n\n<!-- Survol -->\n<button>Deux</button>',
       },
-      { name: 'app', title: 'Dans l’app', options: ['app'], height: 560, code: '<p>Trois</p>' },
+      {
+        name: 'app',
+        title: 'Dans l’app',
+        options: ['app'],
+        width: 880,
+        height: 560,
+        code: '<p>Trois</p>',
+      },
     ])
   })
 })

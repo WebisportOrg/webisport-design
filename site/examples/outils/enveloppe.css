@@ -185,10 +185,9 @@
   background: var(--ws-background);
 }
 
-/* À cheval, à gauche : la moitié sur le chrome. Il appartient au contenu, et part avec lui. */
-.ws-app__crest.ws-crest {
-  --crest-size: 56px;
-  margin-top: calc(-1 * (var(--crest-size) / 2 + var(--ws-space-16) + var(--ws-space-4)));
+/* À cheval, à gauche. Il appartient au contenu, et part avec lui. */
+.ws-app__crest {
+  margin-top: calc(-1 * var(--ws-space-16));
 }
 
 .ws-app__nav {

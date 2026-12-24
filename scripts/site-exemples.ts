@@ -13,14 +13,13 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { chromium } from '@playwright/test'
-import { exampleFile, type Option, readFragments } from '../coherence/exemples.ts'
+import { exampleFile, readFragments } from '../coherence/exemples.ts'
 import { frameAddress } from '../site/lib/examples.ts'
+import { COLUMN, isPhone, PHONE, PHONE_COLUMN, widthOf } from '../site/lib/widths.ts'
 import { ALL_SHEETS, ALL_THEMES, isNamed } from '../site/verification/scope.ts'
 import { serve } from '../site/verification/server.ts'
 
 const REPO = join(import.meta.dirname, '..')
-/** La largeur de la colonne de lecture du site, et celle d'un exemple au téléphone. */
-const WIDTHS = { desktop: 860, phone: 358 }
 
 function stop(message: string): never {
   console.error(`site:exemples : ${message}`)
@@ -55,14 +54,14 @@ const folder = values.dossier
   ? resolve(values.dossier)
   : mkdtempSync(join(tmpdir(), 'webisport-exemples-'))
 mkdirSync(folder, { recursive: true })
-const widthOf = (options: Option[]) => {
-  if (options.includes('app') || options.includes('telephone')) return 390
-  return options.includes('large') && !values.telephone ? 1280 : width - 18
-}
-const width = values.telephone ? WIDTHS.phone : WIDTHS.desktop
+// Au téléphone, un exemple prend la largeur de l'écran, comme dans la page.
+const width = values.telephone ? PHONE_COLUMN : COLUMN
 const { origin, close } = await serve(0, join(REPO, 'site/public'))
 const browser = await chromium.launch()
-const page = await browser.newPage({ viewport: { width, height: 400 }, reducedMotion: 'reduce' })
+const page = await browser.newPage({
+  viewport: { width: Math.max(width, PHONE) + 18, height: 400 },
+  reducedMotion: 'reduce',
+})
 page.on('pageerror', (e) => console.error(`erreur : ${e.message}`))
 page.on('response', (r) => r.status() >= 400 && console.error(`${r.status()} : ${r.url()}`))
 for (const { part, slug, fragments } of sheets)
@@ -70,11 +69,12 @@ for (const { part, slug, fragments } of sheets)
     await page.goto(`${origin}/exemples/base.css`)
     await page.setContent(
       fragments
-        .map(
-          ({ name, title, options }) =>
-            `<p style="font: 12px sans-serif">${name} : ${title}</p>
-             <iframe src="${origin}${frameAddress(part, slug, name)}?theme=${theme}" style="display: block; border: 1px dashed; width: ${widthOf(options)}px"></iframe>`,
-        )
+        .map((fragment) => {
+          const { name, title } = fragment
+          const shown = values.telephone && !isPhone(fragment) ? width : widthOf(fragment)
+          return `<p style="font: 12px sans-serif">${name} : ${title}</p>
+             <iframe src="${origin}${frameAddress(part, slug, name)}?theme=${theme}" style="display: block; border: 1px dashed; width: ${shown}px"></iframe>`
+        })
         .join(''),
     )
     await page.waitForLoadState('networkidle')

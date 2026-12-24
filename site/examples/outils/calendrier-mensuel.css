@@ -1,6 +1,7 @@
 @import "./bouton.css";
 @import "./fenetre.css";
 @import "./avis.css";
+@import "./carte.css";
 @import "./squelette.css";
 
 /* Il se règle sur la largeur de la Carte où il se pose, pas sur celle de l'écran. */

@@ -1,5 +1,6 @@
 // Les Onglets d'une même page, selon le motif `tablist` de l'APG : un seul dans l'ordre du Tab, les flèches
-// choisissent en boucle, Début et Fin vont aux extrêmes. La marque glisse depuis l'onglet quitté.
+// choisissent en boucle, Début et Fin vont aux extrêmes. La marque glisse depuis l'onglet quitté. Le script
+// cache lui-même les autres panneaux : sans lui, tous se lisent, l'un sous l'autre.
 export default function (root) {
   for (const list of root.querySelectorAll('.ws-tabs__list[role="tablist"]')) {
     const tabs = [...list.querySelectorAll('[role="tab"]')]
@@ -27,16 +28,18 @@ export default function (root) {
     }
     const choose = (tab) => {
       const before = tabs.find((t) => t.ariaSelected === 'true')
-      if (tab === before) return
       for (const t of tabs) {
         t.ariaSelected = String(t === tab)
         t.tabIndex = t === tab ? 0 : -1
         const panel = panelOf(t)
         if (panel) panel.hidden = t !== tab
       }
+      if (tab === before) return
       tab.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-      slide(before, tab)
+      if (before) slide(before, tab)
     }
+    const chosen = tabs.find((t) => t.ariaSelected === 'true')
+    if (chosen) choose(chosen)
     list.addEventListener('click', (e) => {
       const tab = e.target.closest('[role="tab"]')
       if (tab) choose(tab)

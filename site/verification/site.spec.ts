@@ -36,6 +36,16 @@ test.describe('chaque Fiche a sa page', () => {
           `^https://github\\.com/WebisportOrg/webisport-design/blob/v${version.replaceAll('.', '\\.')}/docs/design-system/${sheet.part}/\\w+/${sheet.slug}\\.md$`,
         ),
       )
+      // Le nom du Composant sur chaque plateforme, jamais ses props ni un « Oui » (récit 33).
+      const names = await page
+        .getByRole('main')
+        .locator('dl')
+        .first()
+        .locator('code')
+        .allTextContents()
+      expect(names.filter((name) => !/^(\.ws-[\w-]+|<?[A-Z]\w*>?)$/.test(name))).toEqual([])
+      if (sheet.kind === 'composant')
+        await expect(page.getByRole('main').locator('dl').first()).not.toContainText('Oui')
       const tree = page.getByRole('navigation', { name: 'Toutes les Fiches' })
       await expect(tree.locator('[aria-current="page"]')).toHaveText(sheet.name)
       const toc = page.getByRole('navigation', { name: 'Sur cette page' })
@@ -328,6 +338,36 @@ test.describe('le site entier', () => {
     expect(outside).toEqual([])
   })
 
+  test('la recherche se ferme par Échap depuis un résultat, et dès qu’on la quitte', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    const field = page.getByRole('searchbox', { name: 'Rechercher dans le design system' })
+    const results = page.getByRole('search').getByRole('listitem')
+    await search(page, 'bouton')
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Escape')
+    await expect(results).toHaveCount(0)
+    await expect(field).toBeFocused()
+
+    const links = (await search(page, 'bouton')).getByRole('link')
+    await links.last().focus()
+    await page.keyboard.press('Tab')
+    await expect(results).toHaveCount(0)
+    // Quittée, elle garde sa recherche : y revenir la rouvre.
+    await field.focus()
+    await expect(results.first()).toBeVisible()
+    await page.getByRole('heading', { level: 1 }).click()
+    await expect(results).toHaveCount(0)
+  })
+
+  test('l’arbre s’ouvre sur l’entrée de la page', async ({ page }) => {
+    await page.goto('/outils/titre-de-section/')
+    const tree = page.getByRole('navigation', { name: 'Toutes les Fiches' })
+    await expect(tree.locator('[aria-current="page"]')).toBeInViewport()
+    expect(await page.evaluate(() => scrollY)).toBe(0)
+  })
+
   test('au clavier : un lien mène au contenu, et l’arbre s’ouvre', async ({ page }) => {
     await page.goto('/socle/couleur/')
     await page.keyboard.press('Tab')
@@ -376,6 +416,20 @@ test.describe('le site entier', () => {
         .click()
       await expect(tree.getByRole('link', { name: 'Écusson' })).toBeVisible()
       expect(await axeViolations(page)).toEqual([])
+    })
+
+    test('Échap ferme le menu et rend le focus à son bouton', async ({ page }) => {
+      await page.goto('/socle/couleur/')
+      const button = page
+        .getByRole('banner')
+        .locator('summary')
+        .filter({ hasText: /^Menu$/ })
+      const tree = page.getByRole('navigation', { name: 'Toutes les Fiches' })
+      await button.press('Enter')
+      await tree.getByRole('link', { name: 'Écusson' }).focus()
+      await page.keyboard.press('Escape')
+      await expect(tree).toBeHidden()
+      await expect(button).toBeFocused()
     })
 
     test('les résultats de la recherche tiennent dans l’écran', async ({ page }) => {

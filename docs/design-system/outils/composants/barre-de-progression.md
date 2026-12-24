@@ -11,7 +11,7 @@ resume: Dit où en est ce qui se compte (« 9 sur 39 », « 76 % »), par un lib
 
 ## Usage
 
-La Barre de progression dit quelle part d'un total est atteinte : les Actions qu'un Club a terminées dans son Intégration, sur le Portail Club comme dans la fiche du Club de Webigestion (« 9 sur 39 »), les cotisations encaissées (« 76 % »), les échéances payées (« 1 sur 3 »). Elle a deux formes, la barre et l'anneau, qui disent la même chose. Passée de P2 à P1 : Webigestion l'emploie sur le Portail et dans la vue équipe d'une Intégration (#30).
+La Barre de progression dit quelle part d'un total est atteinte : les Actions qu'un Club a terminées dans son Intégration, sur le Portail Club comme dans la fiche du Club de Webigestion (« 9 sur 39 »), les cotisations encaissées (« 76 % »), les échéances payées (« 1 sur 3 »). Elle a deux formes, la barre et l'anneau, qui disent la même chose.<!-- provenance:debut --> Passée de P2 à P1 : Webigestion l'emploie sur le Portail et dans la vue équipe d'une Intégration (#30).<!-- provenance:fin -->
 
 - **Un chargement** ne prend pas de Barre de progression : le [Squelette](squelette.md) tient la place de ce qui charge. La Barre n'a pas d'état indéterminé.
 - **Un parcours en étapes nommées**, où l'on avance d'écran en écran, prend les Étapes.

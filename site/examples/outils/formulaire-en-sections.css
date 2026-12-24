@@ -41,3 +41,10 @@
 .ws-form__guide {
   margin-top: var(--ws-space-12);
 }
+
+/* Étroit, le Bouton principal passe en premier. */
+@container (max-width: 639px) {
+  .ws-form__buttons > [type="submit"] {
+    order: -1;
+  }
+}

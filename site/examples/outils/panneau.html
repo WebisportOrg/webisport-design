@@ -387,65 +387,81 @@
   </div>
 </aside>
 
-<!-- exemple app [app, bord, fond] : Dans l’app, un écran poussé : le retour est dans le chrome de l’Enveloppe -->
-<aside class="ws-sheet" id="app" aria-labelledby="app-titre">
-  <header class="ws-sheet__head">
-    <div class="ws-sheet__heading">
-      <h1 class="ws-sheet__title" id="app-titre" tabindex="-1">Relire les Publications</h1>
-    </div>
-    <div class="ws-sheet__tags">
-      <span class="ws-status ws-status--warning">
-        <span class="ws-icon ws-icon--warning" aria-hidden="true"></span>
-        À relire
-      </span>
-      <span class="ws-tag">Décision</span>
-    </div>
-    <div class="ws-sheet__meta">
-      <span class="ws-person"><span class="ws-avatar" aria-hidden="true">NF</span>Nadia Ferrand</span>
-      <span>Échéance&nbsp;: 18&nbsp;décembre</span>
-    </div>
-    <div class="ws-sheet__actions">
-      <button type="button" class="ws-button">
-        <span class="ws-button__label">Prendre la Tâche</span>
+<!-- exemple app [app, bord, fond, hauteur 700] : Dans l’app, un écran poussé : le retour est dans le chrome de l’Enveloppe -->
+<div class="ws-app">
+  <header class="ws-app__chrome">
+    <div class="ws-app__tools">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon" aria-label="Revenir à la liste des Tâches">
+        <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
       </button>
-      <button type="button" class="ws-button ws-button--secondary">
-        <span class="ws-button__label">Ajouter une remarque</span>
-      </button>
-      <button type="button" class="ws-button ws-button--secondary" id="app-actions" popovertarget="app-actions-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="app-actions-menu">
-        <span class="ws-button__label">Actions</span>
-        <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
-      </button>
-      <div class="ws-menu" id="app-actions-menu" popover role="menu" aria-labelledby="app-actions">
-        <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la Tâche</button>
-        <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Écarter la Tâche</button>
-      </div>
     </div>
+    <p class="ws-app__title">Tâche</p>
+    <svg class="ws-page-header__bands" viewBox="0 0 96 70" aria-hidden="true">
+      <g class="ws-page-header__accent"><path d="M3.8 8.4 55.7 24" /><path d="M67.7 27.6h.01" /></g>
+      <path d="M13.4 34.3 67.2 50.4" /><path d="M79.2 54h.01" />
+      <path d="M3.8 60.2 61.4 77.5" /><path d="M73.4 81.1h.01" />
+    </svg>
   </header>
-  <div class="ws-sheet__body">
-    <section class="ws-card ws-card--highlight" aria-labelledby="app-bloc-0">
-      <div class="ws-section-title ws-section-title--card">
-        <h2 class="ws-section-title__text" id="app-bloc-0">À faire</h2>
+  <main class="ws-sheet" id="app" aria-labelledby="app-titre">
+    <header class="ws-sheet__head">
+      <span class="ws-crest ws-crest--straddling ws-app__crest"><img src="{{identite.image}}" alt="{{identite.alt}}" /></span>
+      <div class="ws-sheet__heading">
+        <h1 class="ws-sheet__title" id="app-titre" tabindex="-1">Relire les Publications</h1>
       </div>
-      <div class="ws-card__body">
-        <p>Relire les huit Publications de janvier, puis dire lesquelles partent.</p>
+      <div class="ws-sheet__tags">
+        <span class="ws-status ws-status--warning">
+          <span class="ws-icon ws-icon--warning" aria-hidden="true"></span>
+          À relire
+        </span>
+        <span class="ws-tag">Décision</span>
       </div>
-    </section>
-    <section class="ws-card" aria-labelledby="app-bloc-1">
-      <div class="ws-section-title ws-section-title--card">
-        <h2 class="ws-section-title__text" id="app-bloc-1">Blocages</h2>
+      <div class="ws-sheet__meta">
+        <span class="ws-person"><span class="ws-avatar" aria-hidden="true">NF</span>Nadia Ferrand</span>
+        <span>Échéance&nbsp;: 18&nbsp;décembre</span>
       </div>
-      <div class="ws-card__body">
-        <p>Attend «&nbsp;Produire les visuels&nbsp;». Débloque «&nbsp;Programmer l’envoi&nbsp;».</p>
+      <div class="ws-sheet__actions">
+        <button type="button" class="ws-button">
+          <span class="ws-button__label">Prendre la Tâche</span>
+        </button>
+        <button type="button" class="ws-button ws-button--secondary">
+          <span class="ws-button__label">Ajouter une remarque</span>
+        </button>
+        <button type="button" class="ws-button ws-button--secondary" id="app-actions" popovertarget="app-actions-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="app-actions-menu">
+          <span class="ws-button__label">Actions</span>
+          <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+        </button>
+        <div class="ws-menu" id="app-actions-menu" popover role="menu" aria-labelledby="app-actions">
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la Tâche</button>
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Écarter la Tâche</button>
+        </div>
       </div>
-    </section>
-    <section class="ws-card" aria-labelledby="app-bloc-2">
-      <div class="ws-section-title ws-section-title--card">
-        <h2 class="ws-section-title__text" id="app-bloc-2">Historique</h2>
-      </div>
-      <div class="ws-card__body">
-        <p>Créée le 1er&nbsp;décembre par Nadia Ferrand.</p>
-        <p>Relue une première fois le 10&nbsp;décembre.</p>
-      </div>
-    </section>
-  </div>
-</aside>
+    </header>
+    <div class="ws-sheet__body">
+      <section class="ws-card ws-card--highlight" aria-labelledby="app-bloc-0">
+        <div class="ws-section-title ws-section-title--card">
+          <h2 class="ws-section-title__text" id="app-bloc-0">À faire</h2>
+        </div>
+        <div class="ws-card__body">
+          <p>Relire les huit Publications de janvier, puis dire lesquelles partent.</p>
+        </div>
+      </section>
+      <section class="ws-card" aria-labelledby="app-bloc-1">
+        <div class="ws-section-title ws-section-title--card">
+          <h2 class="ws-section-title__text" id="app-bloc-1">Blocages</h2>
+        </div>
+        <div class="ws-card__body">
+          <p>Attend «&nbsp;Produire les visuels&nbsp;». Débloque «&nbsp;Programmer l’envoi&nbsp;».</p>
+        </div>
+      </section>
+      <section class="ws-card" aria-labelledby="app-bloc-2">
+        <div class="ws-section-title ws-section-title--card">
+          <h2 class="ws-section-title__text" id="app-bloc-2">Historique</h2>
+        </div>
+        <div class="ws-card__body">
+          <p>Créée le 1er&nbsp;décembre par Nadia Ferrand.</p>
+          <p>Relue une première fois le 10&nbsp;décembre.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>

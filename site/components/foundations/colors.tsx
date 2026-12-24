@@ -3,23 +3,13 @@
 // Fiches, les couleurs peintes de la source des jetons.
 import type { CSSProperties } from 'react'
 import { capitalized } from '../../../coherence/doc.ts'
-import { THEME_ROLES, valueOf } from '../../lib/data.ts'
+import { valueOf } from '../../lib/data.ts'
 import { typeset } from '../../lib/typeset.ts'
 import { Icon, type IconName } from '../icon.tsx'
 import { rowsOf, type VisualProps } from './rows.ts'
 import { PairSample, Swatches } from './swatches.tsx'
 
 export const ColorSwatches = ({ table }: VisualProps) => <Swatches swatches={rowsOf(table)} />
-
-/** Le nuancier des rôles d'un Thème, avec ce que la source en dit. */
-export const roleSwatches = (values: [string, string][]) => {
-  const byRole = new Map(values)
-  return THEME_ROLES.map(({ role, description }) => {
-    // L'encre d'un aplat est le rôle `on-…` du même nom.
-    const ink = byRole.get(`on-${role}`)
-    return { token: role, value: byRole.get(role) ?? '', use: description, ...(ink ? { ink } : {}) }
-  })
-}
 
 const SUBJECT_ICONS: Record<string, IconName> = {
   success: 'check_circle',

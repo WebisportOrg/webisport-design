@@ -3,18 +3,18 @@
 // ou le précède ; un visuel sans jeton suit le premier tableau d'un titre. Un visuel qui ne trouve plus
 // sa place fait échouer la construction.
 import type { ComponentType } from 'react'
-import { referenceTheme } from '../../lib/data.ts'
-import type { Block, Part, SheetPage } from '../../lib/sheet.ts'
+import { referenceTheme, THEME_ROLES } from '../../lib/data.ts'
+import type { Block, Part, SheetPage, Table } from '../../lib/sheet.ts'
 import { themeRoles, WEBISPORT } from '../../lib/theme.ts'
 import { Series, SubjectBars } from './charts.tsx'
-import { ColorSwatches, Contrasts, roleSwatches, Subjects } from './colors.tsx'
+import { ColorSwatches, Contrasts, Subjects } from './colors.tsx'
 import { Crests } from './crest.tsx'
 import { Planes } from './elevation.tsx'
 import { Radii, Spaces, Targets } from './measures.tsx'
 import { Motion } from './motion.tsx'
 import type { VisualProps } from './rows.ts'
 import { Bands, Corner, HardShadow, ObliqueMark } from './signatures.tsx'
-import { Swatches } from './swatches.tsx'
+import { roleSwatches, Swatches } from './swatches.tsx'
 import { Families, LineHeights, PublicationSizes, ToolSizes } from './typography.tsx'
 
 interface Visual {
@@ -57,7 +57,7 @@ const Roles = () => (
   <>
     <Swatches
       label="Les rôles, à l’identité Webisport"
-      swatches={roleSwatches(themeRoles(referenceTheme(WEBISPORT).theme))}
+      swatches={roleSwatches(THEME_ROLES, themeRoles(referenceTheme(WEBISPORT).theme))}
     />
     <p className="fd-note">
       Ces valeurs sont celles de l’identité Webisport. La page{' '}
@@ -67,16 +67,17 @@ const Roles = () => (
   </>
 )
 
-/** Un visuel sans famille de jetons : après le premier tableau qui suit ce titre. */
-const AFTER_HEADING: Record<string, ComponentType> = {
+/** Un visuel sans famille de jetons : après le premier tableau qui suit ce titre, dont il lit les valeurs. */
+type TableVisual = ComponentType<{ table: Table }>
+const AFTER_HEADING: Record<string, TableVisual> = {
   '/socle/couleur/#le-thème-de-club': Roles,
   '/socle/ecusson/#échelle-ou-valeurs': Crests,
   '/outils/bouton/#conventions-communes-des-contrôles': Radii,
 }
 
 /** Les visuels sans jeton d'une Fiche, par le bloc qu'ils suivent. */
-export function visualsAfter(page: SheetPage): Map<Block, ComponentType> {
-  const placed = new Map<Block, ComponentType>()
+export function visualsAfter(page: SheetPage): Map<Block, TableVisual> {
+  const placed = new Map<Block, TableVisual>()
   const waiting = new Map(
     Object.entries(AFTER_HEADING).filter(([place]) => place.startsWith(`${page.address}#`)),
   )

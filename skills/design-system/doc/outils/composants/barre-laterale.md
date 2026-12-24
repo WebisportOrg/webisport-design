@@ -65,7 +65,7 @@ Largeur : 240 px dépliée, de quoi tenir « Club des partenaires » et son Comp
 | Focus | l'anneau double `focus` et `focus-backing`, instantané ; sur le chrome, c'est le contre-anneau `focus-backing` qui se voit | `focus-backing` sur `chrome`, `focus` sur `surface`, 3:1 |
 | Désactivé | aucun : une entrée que la personne ne peut pas ouvrir n'est pas montrée | — |
 
-**Le voile ne s'emploie pas plus fort.** La chaîne contrôle le libellé sur le chrome voilé, sous chaque Thème de référence, et n'écrit rien s'il passe sous 4,5:1 (`contrast-pairs`). Au 12 % du prototype, il tombait à 4,23:1 sous « Vert et blanc » et à 4,43:1 sous « Rouge proche de l'erreur » ; à 8 %, le plus bas est 4,56:1. Un Club hors de ces Thèmes, dont le chrome tient le blanc à 4,5:1 tout juste, passerait un peu dessous le temps du survol.
+**Le voile ne s'emploie pas plus fort.** La chaîne contrôle le libellé sur le chrome voilé, sous chaque Thème de référence, et n'écrit rien s'il passe sous 4,5:1 (`contrast-pairs`). Au 12 %<!-- provenance:debut --> du prototype<!-- provenance:fin -->, il tombait à 4,23:1 sous « Vert et blanc » et à 4,43:1 sous « Rouge proche de l'erreur » ; à 8 %, le plus bas est 4,56:1. Un Club hors de ces Thèmes, dont le chrome tient le blanc à 4,5:1 tout juste, passerait un peu dessous le temps du survol.
 
 Le filet d'accent est décoratif : sous « Deux couleurs trop proches », il se voit à peine sur le chrome, et la forme blanche suffit. Un accent blanc y est permis, puisqu'il est sur le chrome.
 

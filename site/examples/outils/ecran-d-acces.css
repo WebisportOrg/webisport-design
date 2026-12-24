@@ -52,10 +52,9 @@
   color: var(--ws-text);
 }
 
-/* L'Écusson ou l'Emblème, à cheval, à gauche : la moitié sur le chrome. */
-.ws-access__crest.ws-crest {
-  --crest-size: 56px;
-  margin-top: calc(-1 * (var(--crest-size) / 2 + var(--ws-space-4) + var(--ws-space-16)));
+/* L'Écusson ou l'Emblème, à cheval sur le bord du contenu, à gauche. */
+.ws-access__crest {
+  margin-top: calc(-1 * var(--ws-space-16));
 }
 
 .ws-access__title {
@@ -115,12 +114,17 @@
       var(--ws-radius-card);
   }
 
-  .ws-access__crest.ws-crest {
-    margin-top: calc(-1 * (var(--crest-size) / 2 + var(--ws-space-4) + var(--ws-space-24)));
+  .ws-access__crest {
+    margin-top: calc(-1 * var(--ws-space-24));
   }
 }
 
 [data-platform="app"] .ws-access {
   font-size: var(--ws-font-size-body);
   line-height: var(--ws-line-height-body);
+}
+
+/* Le contenu est déjà une surface : un Avis y perd son relief, comme dans une Carte. */
+.ws-access__content .ws-notice:not(:focus-visible) {
+  box-shadow: none;
 }

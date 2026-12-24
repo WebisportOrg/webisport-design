@@ -11,7 +11,7 @@ resume: Une fiche ou une tâche longue le long du bord droit : non modal, à cô
 
 ## Usage
 
-Le Panneau montre une fiche le long du bord droit de l'écran, sans quitter la liste d'où on l'a ouverte. Il passe de P2 à P1 avec l'ADR 0014. Il a deux variantes :
+Le Panneau montre une fiche le long du bord droit de l'écran, sans quitter la liste d'où on l'a ouverte.<!-- provenance:debut --> Il passe de P2 à P1 avec l'ADR 0014.<!-- provenance:fin --> Il a deux variantes :
 
 - **Non modal** (défaut) : on **lit et on traite une fiche** à côté d'une liste ou d'un kanban, et on passe d'une fiche à l'autre sans fermer le Panneau. C'est la variante « fiche en Panneau » du Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md) : une Tâche, une Publication.
 - **Modal** : une **tâche qui interrompt la liste et qui est trop longue pour une Fenêtre** (une seule section, mais un texte long à saisir), qu'on veut faire sans quitter l'écran, comme « Nouvelle Tâche » ou « Ajouter un compte rendu ». Ce n'est jamais une fiche qu'on lit.

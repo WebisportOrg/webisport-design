@@ -28,7 +28,7 @@ export default function (root) {
       const suffix = `-n${++created}`
       const own = new Set([...row.querySelectorAll('[id]')].map((e) => e.id))
       for (const element of row.querySelectorAll('[id], [for], [aria-labelledby]'))
-        for (const name of ['id', 'for', 'aria-labelledby']) {
+        for (const name of ['id', 'for', 'aria-labelledby', 'aria-describedby']) {
           const value = element.getAttribute(name)
           if (value)
             element.setAttribute(
@@ -36,10 +36,9 @@ export default function (root) {
               value.replace(/\S+/g, (id) => (own.has(id) ? id + suffix : id)),
             )
         }
-      for (const error of row.querySelectorAll('.ws-field__error')) error.remove()
+      for (const error of row.querySelectorAll('.ws-field__error')) error.hidden = true
       for (const cell of cells(row)) {
         cell.removeAttribute('aria-invalid')
-        cell.removeAttribute('aria-describedby')
         if (cell.matches('select')) cell.selectedIndex = 0
         else cell.value = ''
       }

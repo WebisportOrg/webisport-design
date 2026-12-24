@@ -1,7 +1,7 @@
 // Le tiroir et la variante repliée. Le tiroir est un `<dialog>` : le natif donne l'inertie de la page,
 // Échap et le retour du focus. Le même panneau y passe le temps qu'il est ouvert, et rien n'est écrit deux
 // fois. Un Support garde aussi le choix de replier dans le navigateur.
-export default function (root) {
+export default function (root, signal) {
   for (const sidebar of root.querySelectorAll('.ws-sidebar')) {
     const panel = sidebar.querySelector('.ws-sidebar__panel')
     const drawer = sidebar.querySelector('.ws-sidebar__drawer')
@@ -26,8 +26,12 @@ export default function (root) {
     drawer.addEventListener('click', (e) => {
       if (e.target === drawer || e.target.closest('[data-close], a')) drawer.close()
     })
-    matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
-      if (e.matches && drawer.open) drawer.close()
-    })
+    matchMedia('(min-width: 1024px)').addEventListener(
+      'change',
+      (e) => {
+        if (e.matches && drawer.open) drawer.close()
+      },
+      { signal },
+    )
   }
 }

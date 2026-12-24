@@ -78,8 +78,15 @@ ol.site-bullets {
   gap: var(--ws-space-8);
 }
 
+/* Il se replie à la ligne, une adresse longue comprise, sans défiler (Texte à copier). */
 .site-command .site-code {
   padding: var(--ws-space-12) var(--ws-space-16);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.site-command code > span {
+  white-space: nowrap;
 }
 
 .site-command [role="status"] {

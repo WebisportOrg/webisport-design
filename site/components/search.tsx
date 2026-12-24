@@ -2,7 +2,7 @@
 // La recherche plein texte (récits 4 et 5) : Pagefind, indexé au build et lu dans le navigateur, sans
 // service extérieur. L'index n'existe que sur le site construit : sous `next dev`, le champ le dit.
 // Repris de Katalyx (`site/app/composants/recherche.tsx`).
-import { type ReactNode, useId, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 
 interface Result {
   url: string
@@ -35,6 +35,18 @@ export function Search({ icon }: { icon: ReactNode }) {
   const latest = useRef(0)
   const [query, setQuery] = useState('')
   const [state, setState] = useState<State>({ kind: 'empty' })
+  /** Les résultats flottent sur la page : ils se ferment dès qu'on les quitte, et la recherche reste. */
+  const [open, setOpen] = useState(false)
+  const box = useRef<HTMLElement>(null)
+  const input = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const leave = (e: PointerEvent) => {
+      if (!box.current?.contains(e.target as Node)) setOpen(false)
+    }
+    document.addEventListener('pointerdown', leave)
+    return () => document.removeEventListener('pointerdown', leave)
+  }, [open])
 
   const load = () => {
     pagefind.current ??= import(/* webpackIgnore: true */ /* turbopackIgnore: true */ INDEX).then(
@@ -47,6 +59,7 @@ export function Search({ icon }: { icon: ReactNode }) {
   const search = async (text: string) => {
     const number = ++latest.current
     setQuery(text)
+    setOpen(true)
     if (text.trim() === '') return setState({ kind: 'empty' })
     setState({ kind: 'searching' })
     const index = await load()
@@ -71,27 +84,39 @@ export function Search({ icon }: { icon: ReactNode }) {
         : ''
 
   return (
-    <search className="site-search">
+    <search
+      ref={box}
+      className="site-search"
+      onKeyDown={(e) => {
+        if (e.key !== 'Escape') return
+        void search('')
+        input.current?.focus()
+      }}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false)
+      }}
+    >
       <label htmlFor={id} className="sr-only">
         Rechercher dans le design system
       </label>
       {icon}
       <input
+        ref={input}
         id={id}
         type="search"
         placeholder="Rechercher"
         autoComplete="off"
         value={query}
-        onFocus={() => void load()}
-        onChange={(e) => void search(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === 'Escape') void search('')
+        onFocus={() => {
+          void load()
+          setOpen(true)
         }}
+        onChange={(e) => void search(e.target.value)}
       />
       <p role="status" className="sr-only">
         {message}
       </p>
-      {state.kind !== 'empty' && (
+      {open && state.kind !== 'empty' && (
         <div className="site-search__panel">
           {/* Ce que le statut annonce déjà ne se répète pas aux lecteurs d'écran. */}
           <p className="site-search__message" aria-hidden={state.kind !== 'searching'}>

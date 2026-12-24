@@ -3,6 +3,7 @@
 @import "./table.css";
 @import "./menu.css";
 @import "./etat-vide.css";
+@import "./enveloppe.css";
 
 .ws-sheet {
   display: flex;
@@ -205,4 +206,15 @@ body:has(.ws-sheet--modal:modal) {
 [data-platform="app"] .ws-sheet {
   font-size: var(--ws-font-size-body);
   line-height: var(--ws-line-height-body);
+}
+
+/* Écran poussé, il se pose sous le chrome, avec le coin du contenu. */
+.ws-app > .ws-sheet {
+  flex: 1;
+  margin-top: calc(-1 * var(--ws-radius-corner));
+  border-radius: 0 var(--ws-radius-corner) 0 0;
+}
+
+.ws-app > .ws-sheet > .ws-sheet__head {
+  border-radius: inherit;
 }

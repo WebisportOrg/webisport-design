@@ -5,6 +5,7 @@
 @import "./lien.css";
 @import "./annonce.css";
 @import "./table.css";
+@import "./carte.css";
 
 .ws-editable-grid {
   container-type: inline-size;

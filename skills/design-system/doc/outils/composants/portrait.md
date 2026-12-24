@@ -66,7 +66,10 @@ Une seule variante, la taille. La couleur ne varie pas d'une personne à l'autre
 
 <!-- exemple portrait:app -->
 
-Les quatre tailles sont relevées dans le prototype de Webigestion (24 px) et dans `AvatarImage` (64 px) (arbitrage de Victor, #24). 64 px n'est pas un cran de l'échelle : cette taille demande un jeton, à ajouter à la source au code du Pilote des apps.
+<!-- provenance:debut -->
+Les quatre tailles sont relevées dans le prototype de Webigestion (24 px) et dans `AvatarImage` (64 px) (arbitrage de Victor, #24).
+<!-- provenance:fin -->
+64 px n'est pas un cran de l'échelle : cette taille demande un jeton, à ajouter à la source au code du Pilote des apps.
 
 Les initiales sont en Fjalla One (`font-display`), à interlettrage nul, à la taille du rôle donné par le tableau ; les initiales d'un Club prennent le même rôle à côté égal (Fondation [Écusson](../../socle/fondations/ecusson.md)).
 

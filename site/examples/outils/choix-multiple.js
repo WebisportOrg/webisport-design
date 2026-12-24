@@ -1,6 +1,6 @@
 // Ce que `<details>` ne donne pas au Choix multiple : le résumé à jour, dans l'ordre des options, « Tout
 // choisir », la recherche, Échap, et la fermeture quand le focus ou un appui le quitte.
-const plain = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+import { plain } from './texte.js'
 
 /** « U11, U13 et 2 autres » : deux valeurs au plus, puis le reste en nombre. */
 function summaryOf(values) {
@@ -8,7 +8,7 @@ function summaryOf(values) {
   return values.slice(0, 2).join(', ') + (rest > 0 ? ` et ${rest} autre${rest > 1 ? 's' : ''}` : '')
 }
 
-export default function (root) {
+export default function (root, signal) {
   for (const picker of root.querySelectorAll('.ws-choice-picker')) {
     const details = picker.querySelector('.ws-choice-picker__details')
     const summary = picker.querySelector('.ws-choice-picker__summary')
@@ -44,9 +44,13 @@ export default function (root) {
     picker.addEventListener('focusout', (e) => {
       if (e.relatedTarget && !picker.contains(e.relatedTarget)) details.open = false
     })
-    root.ownerDocument.addEventListener('pointerdown', (e) => {
-      if (!picker.contains(e.target)) details.open = false
-    })
+    root.ownerDocument.addEventListener(
+      'pointerdown',
+      (e) => {
+        if (!picker.contains(e.target)) details.open = false
+      },
+      { signal },
+    )
 
     if (!search) continue
     const empty = picker.querySelector('.ws-choice-picker__empty')

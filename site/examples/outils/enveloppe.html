@@ -170,7 +170,7 @@
     </svg>
   </header>
   <main class="ws-app__main">
-    <span class="ws-crest ws-app__crest"><img src="{{identite.image}}" alt="{{identite.alt}}" /></span>
+    <span class="ws-crest ws-crest--straddling ws-app__crest"><img src="{{identite.image}}" alt="{{identite.alt}}" /></span>
     <section class="ws-card" aria-labelledby="samedi">
       <div class="ws-section-title ws-section-title--card">
         <h2 class="ws-section-title__text" id="samedi">Samedi, U13</h2>
@@ -238,13 +238,13 @@
   </nav>
 </div>
 
-<!-- exemple page-seule [large, bord, fond, hauteur 720] : Page seule : une barre haute, sans navigation, et le contenu centré ; le Club se montre par ses initiales -->
-<div class="ws-shell ws-shell--single">
+<!-- exemple page-seule [large, bord, fond, hauteur 720] : Page seule : une barre haute, sans navigation, et le contenu centré ; elle garde l’identité Webisport sous tout Thème, et le Club se montre par ses initiales -->
+<div class="ws-shell ws-shell--single" data-theme="webisport">
   <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
   <header class="ws-shell__bar">
-    <a class="ws-sidebar__brand" href="/" aria-label="{{identite.nom}}, accueil">
-      <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
-      <span class="ws-sidebar__name">{{identite.nom}}</span>
+    <a class="ws-sidebar__brand" href="/" aria-label="Webisport, accueil">
+      <span class="ws-crest"><img src="images/embleme.svg" alt="" /></span>
+      <span class="ws-sidebar__name">Webisport</span>
     </a>
     <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
       Nadia Ferrand

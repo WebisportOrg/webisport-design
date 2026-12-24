@@ -6,6 +6,11 @@ const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js')
 
 /** Les règles de page, qui ne jugent pas un exemple : un morceau d'écran, sans titre ni repères. */
 const OF_PAGES = ['landmark-one-main', 'page-has-heading-one', 'region', 'heading-order']
+/**
+ * Un nom pris à un en-tête masqué à l'œil, comme le demande la Grille de saisie en forme étroite : axe ne le
+ * compte pas dès que le Champ a aussi une erreur en description. La règle `label` exige toujours un nom.
+ */
+const FALSE_POSITIVE = ['label-title-only']
 /** Les règles qui lisent une couleur : les seules dont un Thème, sur le même HTML, change le verdict. */
 const OF_COLORS = ['color-contrast', 'link-in-text-block']
 
@@ -17,7 +22,11 @@ export async function axeViolations(
   if (!(await page.evaluate(() => 'axe' in window))) await page.addScriptTag({ path: AXE })
   const options = {
     page: {},
-    example: { rules: Object.fromEntries(OF_PAGES.map((id) => [id, { enabled: false }])) },
+    example: {
+      rules: Object.fromEntries(
+        [...OF_PAGES, ...FALSE_POSITIVE].map((id) => [id, { enabled: false }]),
+      ),
+    },
     colors: { runOnly: OF_COLORS },
   }[scope]
   return page.evaluate(async (options) => {

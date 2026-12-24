@@ -35,7 +35,7 @@ export default function (root) {
     const names = [...lists[0].querySelectorAll('.ws-stepper__name')].map((n) => n.textContent)
     const folded = wizard.querySelector('.ws-stepper--folded .ws-disclosure__title')
     const rank = root.querySelector('[data-rank]')
-    let current = steps.findIndex((form) => !form.hidden)
+    let current = 0
     /** La plus loin atteinte : les suivantes sont à venir, et ne se cliquent pas. */
     let reached = current
 
@@ -85,7 +85,9 @@ export default function (root) {
       title.scrollIntoView({ block: 'nearest' })
     }
 
+    // Le script cache lui-même les autres étapes : sans lui, toutes se lisent, l'une sous l'autre.
     for (const [i, form] of steps.entries()) {
+      form.hidden = i !== current
       form.addEventListener('submit', () => {
         if (i < steps.length - 1) {
           if (!summarize(form)) open(i + 1)

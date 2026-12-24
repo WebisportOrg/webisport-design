@@ -3,8 +3,12 @@
 // Fiches, les règles, le Glossaire et les Nouveautés la partagent.
 import type { ReactNode } from 'react'
 import type { Section } from '../lib/sheet.ts'
+import { showCurrent } from '../lib/tree-place.ts'
+import { Icon } from './icon.tsx'
 import { Shell } from './shell.tsx'
 import { Tree } from './tree.tsx'
+
+const PLACE_TREE = `(${showCurrent})(document.querySelector('.site-page__tree > .site-tree'))`
 
 export function ReadingPage({
   current,
@@ -24,6 +28,8 @@ export function ReadingPage({
       <div className="site-page">
         <div className="site-page__tree">
           <Tree current={current} />
+          {/* Joué dès que l'arbre est lu, avant le premier affichage. */}
+          <script dangerouslySetInnerHTML={{ __html: PLACE_TREE }} />
         </div>
         <main id="contenu" className="site-page__main">
           <article className="site-sheet" data-pagefind-body>
@@ -32,21 +38,33 @@ export function ReadingPage({
           </article>
         </main>
         <div className="site-page__toc">
-          <nav className="site-toc" aria-label="Sur cette page">
-            <p className="site-toc__title">Sur cette page</p>
-            <ul>
-              {toc.map(([anchor, title]) => (
-                <li key={anchor}>
-                  <a href={`#${anchor}`}>{title}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          {toc.length > 0 && (
+            <nav className="site-toc" aria-label="Sur cette page">
+              <p className="site-toc__title">Sur cette page</p>
+              <ul>
+                {toc.map(([anchor, title]) => (
+                  <li key={anchor}>
+                    <a href={`#${anchor}`}>{title}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
         </div>
       </div>
     </Shell>
   )
 }
+
+/** Le Lien de retour d'une page sous une autre (Fiche En-tête de page). */
+export const BackLink = ({ href, children }: { href: string; children: ReactNode }) => (
+  <p className="site-back">
+    <a href={href}>
+      <Icon name="arrow_back" />
+      {children}
+    </a>
+  </p>
+)
 
 /** Le titre de la page, son surtitre et son résumé. */
 export function PageTitle({

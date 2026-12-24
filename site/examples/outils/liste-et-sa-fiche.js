@@ -1,7 +1,7 @@
 // La liste suit ses filtres : une Carte de la Bande, la recherche et les Listes de choix la restreignent
 // ensemble, tout filtre ramène à la première page, et une région `role="status"` dit le résultat. Les
 // chiffres de la Bande suivent les autres filtres. Un Support garde aussi tout cela dans son adresse.
-const plain = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+import { plain } from './texte.js'
 
 export default function (root) {
   for (const page of root.querySelectorAll('[data-page-size]')) {

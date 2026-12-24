@@ -11,7 +11,7 @@ resume: Une liste de lignes courtes de texte libre, qu'on ajoute par un Champ au
 
 ## Usage
 
-La Liste de lignes tient des lignes courtes de texte libre, que l'équipe ajoute et retire une à une : les listes « Pas encore précisé » et « Hors du Chantier » de l'Aperçu d'un Chantier de Webigestion (#36). Chaque ligne est une phrase ; elle peut porter une mention (la Tâche Écartée qui y a conduit) et un ou deux gestes (« En faire une Tâche », « Retirer »). Elle n'est employée que par Webigestion : elle entre en P1 par l'amendement de l'ADR 0012.
+La Liste de lignes tient des lignes courtes de texte libre, que l'équipe ajoute et retire une à une : les listes « Pas encore précisé » et « Hors du Chantier » de l'Aperçu d'un Chantier de Webigestion (#36). Chaque ligne est une phrase ; elle peut porter une mention (la Tâche Écartée qui y a conduit) et un ou deux gestes (« En faire une Tâche », « Retirer »). Elle n'est employée que par Webigestion<!-- provenance:debut --> : elle entre en P1 par l'amendement de l'ADR 0012<!-- provenance:fin -->.
 
 - **Des éléments de plusieurs champs** (une catégorie, un tarif) se saisissent dans une [Grille de saisie](grille-de-saisie.md), qui suit l'enregistrement de son formulaire ; la Liste de lignes enregistre chaque geste seul.
 - **Un texte long** ou mis en forme est un [Champ](champ.md) de texte long, ou une [Saisie de texte mis en forme](saisie-de-texte-mis-en-forme.md).
@@ -62,6 +62,8 @@ Le Support fixe les gestes d'une liste : « Retirer » seul, ou « Retirer » et
 | Lecture | le texte et les mentions, sans gestes |
 
 <!-- exemple liste-de-lignes:etats -->
+
+<!-- exemple liste-de-lignes:refus -->
 
 ## Comportement
 

@@ -49,7 +49,7 @@ const escape = (text: string) =>
 const { themes } = JSON.parse(readFileSync(join(PACKAGE, 'derivation/vecteurs.json'), 'utf8')) as {
   themes: { id: string; input: { color1: string; color2: string }; theme: ResolvedTheme }[]
 }
-const jetons = readFileSync(join(PACKAGE, 'outils.css'), 'utf8')
+const tokensCss = readFileSync(join(PACKAGE, 'outils.css'), 'utf8')
 
 // --- Les feuilles ---------------------------------------------------------------------------------
 
@@ -163,7 +163,7 @@ function build(): number {
   write(
     'base.css',
     [
-      jetons,
+      tokensCss,
       ...themes.map(({ id, theme }) => themeCss(id, theme)),
       ...icons.map((f) => {
         const name = basename(f, '.svg')

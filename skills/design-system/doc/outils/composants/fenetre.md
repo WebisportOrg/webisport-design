@@ -39,7 +39,7 @@ Les hauteurs des Boutons et des Champs sont celles de leur Fiche (voir [Bouton](
 | défaut | 560 px | un formulaire court : ajouter un Club, modifier une action |
 | large | 800 px | un contenu à deux colonnes ou un aperçu : relire un brouillon de message |
 
-Les largeurs, 560 et 800 px, sont celles du prototype de Webigestion ; elles n'ont pas de jeton. Sous ces largeurs, la Fenêtre garde `space-16` de chaque côté de l'écran, et sa hauteur maximale laisse `space-24` en haut et en bas. La [Confirmation](confirmation.md) a sa propre largeur.
+Les largeurs, 560 et 800 px,<!-- provenance:debut --> sont celles du prototype de Webigestion ; elles<!-- provenance:fin --> n'ont pas de jeton. Sous ces largeurs, la Fenêtre garde `space-16` de chaque côté de l'écran, et sa hauteur maximale laisse `space-24` en haut et en bas. La [Confirmation](confirmation.md) a sa propre largeur.
 
 <!-- exemple fenetre:large -->
 

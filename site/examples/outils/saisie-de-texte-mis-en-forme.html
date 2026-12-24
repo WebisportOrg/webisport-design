@@ -1,4 +1,4 @@
-<!-- exemple saisie : La barre, la zone et son aperçu, côte à côte quand la place le permet -->
+<!-- exemple saisie [largeur 880] : La barre, la zone et son aperçu, côte à côte quand la place le permet -->
 <div class="ws-text-field ws-text-field--multiline ws-rich-text-field">
   <label class="ws-field__label" for="ligne">Ligne éditoriale</label>
   <div class="ws-rich-text-field__layout">
@@ -48,7 +48,7 @@ On parle **aux familles**, sans jargon.
 
 Tout suit [la charte du Club](https://example.com/charte).</textarea>
     </div>
-    <div class="ws-rich-text-field__panel" id="ligne-apercu" hidden>
+    <div class="ws-rich-text-field__panel" id="ligne-apercu">
       <div class="ws-rich-text ws-rich-text-field__preview" role="region" aria-label="Aperçu de Ligne éditoriale">
         <h2 class="ws-rich-text__title">Le ton</h2>
         <p>On parle <strong>aux familles</strong>, sans jargon.</p>
@@ -140,7 +140,7 @@ On parle **aux familles**, sans jargon.
 
 Tout suit [la charte du Club](https://example.com/charte).</textarea>
     </div>
-    <div class="ws-rich-text-field__panel" id="etroite-apercu" hidden>
+    <div class="ws-rich-text-field__panel" id="etroite-apercu">
       <div class="ws-rich-text ws-rich-text-field__preview" role="region" aria-label="Aperçu de Ligne éditoriale">
         <h2 class="ws-rich-text__title">Le ton</h2>
         <p>On parle <strong>aux familles</strong>, sans jargon.</p>
@@ -174,7 +174,7 @@ Tout suit [la charte du Club](https://example.com/charte).</textarea>
         <button type="button" class="ws-tabs__tab" role="tab" id="etroite-apercu-onglet-apercu" aria-selected="true" aria-controls="etroite-apercu-apercu">Aperçu</button>
       </div>
     </div>
-    <div class="ws-rich-text-field__panel" id="etroite-apercu-saisie" hidden>
+    <div class="ws-rich-text-field__panel" id="etroite-apercu-saisie">
       <div class="ws-rich-text-field__toolbar" role="toolbar" aria-label="Mise en forme" aria-controls="etroite-apercu">
         <div class="ws-rich-text-field__group">
           <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en titre" aria-keyshortcuts="Control+Alt+2 Meta+Alt+2" data-command="title">
@@ -278,7 +278,7 @@ Tout suit [la charte du Club](https://example.com/charte).</textarea>
       </div>
       <textarea class="ws-text-field__input" id="vide" rows="8" required aria-describedby="vide-erreur"></textarea>
     </div>
-    <div class="ws-rich-text-field__panel" id="vide-apercu" hidden>
+    <div class="ws-rich-text-field__panel" id="vide-apercu">
       <div class="ws-rich-text ws-rich-text-field__preview" role="region" aria-label="Aperçu de Brief">
         <p class="ws-rich-text__empty">Rien à prévisualiser pour l’instant.</p>
       </div>
@@ -329,7 +329,7 @@ Tout suit [la charte du Club](https://example.com/charte).</textarea>
       </div>
       <textarea class="ws-text-field__input" id="erreur" rows="8" required aria-describedby="erreur-erreur" aria-invalid="true"></textarea>
     </div>
-    <div class="ws-rich-text-field__panel" id="erreur-apercu" hidden>
+    <div class="ws-rich-text-field__panel" id="erreur-apercu">
       <div class="ws-rich-text ws-rich-text-field__preview" role="region" aria-label="Aperçu de Ligne éditoriale">
         <p class="ws-rich-text__empty">Rien à prévisualiser pour l’instant.</p>
       </div>

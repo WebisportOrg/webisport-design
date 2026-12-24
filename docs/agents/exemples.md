@@ -42,16 +42,19 @@ Les options, entre crochets et séparées par des virgules :
 | `app` | une forme propre à l'app : largeur de téléphone, et la mention que ce n'est pas le widget Flutter |
 | `telephone` | la forme web d'un téléphone, à 390 px, sans la mention de l'app |
 | `large` | un écran de bureau de 1280 px, réduit à la colonne, avec un lien pour l'ouvrir à sa taille : un Modèle. Sa forme de téléphone est un autre exemple |
+| `largeur <px>` | la même chose à une autre largeur : la forme large d'un Composant qui ne tient pas dans la colonne, dont le cadre fait 806 px, soit 758 sans sa marge |
 | `hauteur <px>` | une hauteur minimale : la place d'une Fenêtre ou d'un Panneau, qui ne pousse pas la page |
 
 Ce qui flotte en `position: absolute` (une liste ouverte) agrandit déjà le cadre tout seul. `hauteur` sert à ce qui est `fixed` ou dans la couche du dessus (`<dialog>`, `popover`).
 
 ## Sa feuille
 
-- Les classes `.ws-*` de la rubrique « Plateformes », `.ws-<identifiant>` si la Fiche n'a pas de version PHP. Seulement des variables `--ws-*`.
+- Les classes `.ws-*` de la rubrique « Plateformes », `.ws-<identifiant>` si la Fiche n'a pas de version PHP. Ses valeurs viennent seulement des variables `--ws-*`.
+- **Une variable locale** (`--rail`, `--crest-size`) est permise pour trois emplois : une valeur que ses variantes changent, une mesure de la Fiche employée deux fois dans la feuille, ou une donnée que le HTML donne (`--progress`). Elle se déclare sur la classe du Composant ou l'une de ses parties, sans préfixe `--ws-`, réservé aux jetons ; elle prend un jeton, ou une mesure que la Fiche écrit sans jeton.
 - Le CSS du plugin (`assets/outils/composants/composants.css`) est un bon départ, relu face à la Fiche et sans `.ws-outils`, sans ce qui lui est propre. Ce dépôt est public et le plugin privé : rien d'autre n'en sort.
 - **Réemployer la feuille d'un autre** : `@import "./bouton.css";` en tête de la sienne. Une feuille importée amène les siennes et son JavaScript. Un Composant ne se redessine jamais dans un autre ; un Modèle importe tout ce qu'il assemble, et sa feuille ne porte que la mise en page.
 - **Une feuille sans Fiche** sert à plusieurs : `champ-textes.css` (libellé, aide et erreur d'un contrôle), `ecusson.css` (l'Écusson sur sa pastille, et celui d'un Club dans une liste), `compteur-dessin.css` (le Compteur, dans une entrée ou un onglet), `formulaire-en-etapes.css` (les Étapes, la colonne de lecture et le pied d'un formulaire long, avec son résumé des erreurs et son enregistrement).
+- **Une forme par largeur** : la vérification refuse un seuil de largeur (`@container`, `@media`) dont les exemples de la Fiche ne montrent pas les deux côtés, au bureau ou au téléphone.
 - **L'app** : la section `[data-platform="app"]` en fin de feuille, pour les seules mesures qui changent (`target-touch`, corps de 16 px).
 - `base.css` vaut partout : la police, l'anneau de focus, `ws-visually-hidden`, `ws-icon`.
 
@@ -67,7 +70,7 @@ export default function (root) {
 }
 ```
 
-Elle reçoit l'exemple, et se rappelle quand le Thème change l'identité montrée : ne rien chercher hors de `root`, et poser ses écouteurs sur les éléments de l'exemple, jamais sur `root`, qui les garderait en double. Un Menu dont le déclencheur porte `aria-expanded="true"` s'ouvre au montage : c'est ainsi qu'un exemple le montre ouvert, avec l'option `hauteur`. L'exemple doit se lire sans elle. Un lien et un formulaire ne mènent nulle part, le cadre les retient.
+Elle reçoit l'exemple, et se rappelle quand le Thème change l'identité montrée : ne rien chercher hors de `root`, et poser ses écouteurs sur les éléments de l'exemple, jamais sur `root`, qui les garderait en double. Ce qui doit s'écouter ailleurs (un appui hors du Composant, `matchMedia`) prend le `signal` reçu en second (`addEventListener(…, { signal })`), qui s'éteint au remontage. Ce que deux comportements partagent s'importe d'un fichier voisin (`texte.js`). Un Menu dont le déclencheur porte `aria-expanded="true"` s'ouvre au montage : c'est ainsi qu'un exemple le montre ouvert, avec l'option `hauteur`. **L'exemple se lit sans elle** : le HTML ne cache pas un panneau d'Onglet, une vue ou une étape que seul le script montrerait ; c'est le script qui les cache, à son montage. Un état (une erreur, un « Enregistrement… ») et une autre page (la fiche d'une autre ligne) peuvent rester `hidden`. Un lien et un formulaire ne mènent nulle part, le cadre les retient.
 
 ## Le contenu
 
@@ -87,6 +90,8 @@ pnpm site:exemples bouton --telephone                # à largeur de téléphone
 ```
 
 La commande donne le chemin de chaque image. La relire face à la Fiche, variante par variante et état par état, puis essayer le comportement avec `pnpm site` : aucun test ne compare un rendu.
+
+Une planche a la largeur de la vraie colonne : `site/lib/widths.ts` la donne à la commande, à la page et à la vérification.
 
 ```sh
 pnpm exec vitest run coherence/doc.test.ts           # balises, classes et icônes

@@ -176,9 +176,9 @@
           <div class="ws-progress ws-progress--success" style="--progress: 76">
             <div class="ws-progress__head">
               <span class="ws-progress__label" id="encaisse">Cotisations encaissées</span>
-              <span class="ws-progress__value" aria-hidden="true">76&nbsp;%</span>
+              <span class="ws-progress__value" aria-hidden="true">76&nbsp;% de 13&nbsp;740&nbsp;€ attendus</span>
             </div>
-            <progress class="ws-visually-hidden" value="76" max="100" aria-labelledby="encaisse" aria-valuetext="76&nbsp;%"></progress>
+            <progress class="ws-visually-hidden" value="76" max="100" aria-labelledby="encaisse" aria-valuetext="76&nbsp;% de 13&nbsp;740&nbsp;€ attendus"></progress>
             <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
           </div>
           <div class="ws-definition-list">
@@ -273,7 +273,7 @@
               <p class="ws-home__detail">1 chèque, 100&nbsp;€</p>
             </div>
             <span class="ws-status ws-status--upcoming">
-              <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+              <span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span>
               Programmée
             </span>
           </li>
@@ -284,6 +284,7 @@
           <h2 class="ws-section-title__text" id="modes">Modes de paiement</h2>
         </div>
         <div class="ws-card__body">
+          <p class="ws-card__secondary">Part des 10&nbsp;400&nbsp;€ encaissés</p>
           <div class="ws-progress ws-progress--ring ws-progress--online" style="--progress: 91">
             <div class="ws-progress__ring" aria-hidden="true">
               <svg class="ws-progress__drawing" viewBox="0 0 56 56">
@@ -440,7 +441,7 @@
               <td class="ws-table__cell ws-table__cell--numeric" role="cell">100&nbsp;€</td>
               <td class="ws-table__cell" role="cell">
                 <span class="ws-status ws-status--upcoming">
-                  <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+                  <span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span>
                   Programmé
                 </span>
               </td>
@@ -648,9 +649,9 @@
         <div class="ws-progress ws-progress--success" style="--progress: 76">
           <div class="ws-progress__head">
             <span class="ws-progress__label" id="encaisse">Cotisations encaissées</span>
-            <span class="ws-progress__value" aria-hidden="true">76&nbsp;%</span>
+            <span class="ws-progress__value" aria-hidden="true">76&nbsp;% de 13&nbsp;740&nbsp;€ attendus</span>
           </div>
-          <progress class="ws-visually-hidden" value="76" max="100" aria-labelledby="encaisse" aria-valuetext="76&nbsp;%"></progress>
+          <progress class="ws-visually-hidden" value="76" max="100" aria-labelledby="encaisse" aria-valuetext="76&nbsp;% de 13&nbsp;740&nbsp;€ attendus"></progress>
           <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
         </div>
         <div class="ws-definition-list">
@@ -736,7 +737,7 @@
     </svg>
   </header>
   <main class="ws-app__main">
-    <span class="ws-crest ws-app__crest"><img src="{{identite.image}}" alt="{{identite.alt}}" /></span>
+    <span class="ws-crest ws-crest--straddling ws-app__crest"><img src="{{identite.image}}" alt="{{identite.alt}}" /></span>
     <div class="ws-notice ws-notice--warning">
       <span class="ws-icon ws-icon--warning ws-notice__icon" aria-hidden="true"></span>
       <div class="ws-notice__body">

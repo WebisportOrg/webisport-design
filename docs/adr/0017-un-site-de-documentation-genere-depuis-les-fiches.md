@@ -37,9 +37,10 @@ Les règles entières de chaque partie ont leur page, `/<partie>/toutes-les-regl
 
 **Un exemple est un fragment HTML nommé, avec une feuille CSS par Fiche, écrit dans ce dépôt pour la doc** (`site/examples/`). Il ne part pas dans le paquet : la page le dit, et la Fiche fait foi. Une Fiche l'appelle par une balise invisible sur GitHub, `<!-- exemple <composant>:<exemple> -->`, et la première donne l'aperçu de tête.
 
-- **Chaque exemple a sa page statique**, que la Fiche monte dans un iframe : son CSS est isolé de celui du site, et sa largeur de téléphone est vraie. Il se lit sans JavaScript.
+- **Chaque exemple a sa page statique**, que la Fiche monte dans un iframe : son CSS est isolé de celui du site, et sa largeur de téléphone est vraie. Il se lit sans JavaScript : le script cache lui-même les panneaux qu'il fait alterner.
 - **Une seule page vaut pour tous les Thèmes.** Les Thèmes de référence, pris aux vecteurs de dérivation, sont dans la feuille des cadres ; le sélecteur de la page en change sur place, sans recharger. Le choix reste dans le navigateur, d'une page à l'autre.
 - **Une feuille en réemploie une autre par `@import`** : un Composant ne se redessine pas dans un autre, ni dans un Modèle.
+- **Chaque forme d'une feuille se voit.** Un exemple dont la forme large ne tient pas dans la colonne se met en page à sa largeur, puis se réduit. La vérification refuse un seuil de largeur qu'aucun exemple de la Fiche ne franchit.
 - **Les états se montrent sans pointeur** : la feuille servie applique aussi le survol, l'appui et le focus dans un cas qui les nomme. axe mesure donc leurs contrastes sous chaque Thème. Le CSS montré reste celui qui est écrit.
 - **Toute Fiche Spécifiée ou Prête de Composant ou de Modèle a son exemple** : le contrôle de la doc refuse les autres. La liste d'attente du début est vide, et retirée ; une Fiche nouvelle naît avec le sien.
 
