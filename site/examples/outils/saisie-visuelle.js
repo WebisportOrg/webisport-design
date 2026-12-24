@@ -1,6 +1,5 @@
 // La variante Visuelle : la barre et ses raccourcis mettent en forme le texte à l'écran, en HTML. Le moteur
-// du tableau de bord est TinyMCE ; cet exemple l'imite avec l'édition du navigateur, sans l'embarquer. Il n'en
-// joue pas tout : un passage copié dans l'éditeur y perd sa mise en forme héritée en se recollant.
+// du tableau de bord est TinyMCE ; cet exemple l'imite avec l'édition du navigateur, sans l'embarquer.
 import { commandOf, installToolbar } from './barre-de-commandes.js'
 
 const SHORTCUTS = {
@@ -28,6 +27,8 @@ const PRESSED = {
   numbers: 'ol',
   quote: 'blockquote',
 }
+const BLOCKS = 'p, h1, h2, h3, h4, h5, h6, blockquote, ul, ol, table, pre'
+/** Ce qui entoure directement le texte. */
 const BLOCK = 'p, h1, h2, h3, h4, h5, h6, blockquote, li, pre, td'
 
 const escape = (text) =>
@@ -72,11 +73,13 @@ function linkDialog(root) {
     const wrong = [address, text].find((field) => field.ariaInvalid === 'true')
     if (wrong) return wrong.focus()
     const { apply } = current
+    current = undefined
     dialog.close()
     apply({ address: complete, text: text.value.trim() })
   })
   remove.addEventListener('click', () => {
     const { apply } = current ?? {}
+    current = undefined
     dialog.close()
     apply?.({})
   })
@@ -97,8 +100,8 @@ function linkDialog(root) {
     show(address, false)
     show(text, false)
     dialog.showModal()
-    // L'adresse déjà là, il reste à écrire le texte.
-    ;(link.address && !link.text ? text : address).focus()
+    // « Insérer » a déjà choisi l'adresse : il reste le texte.
+    ;(link.addressChosen ? text : address).focus()
   }
 }
 
@@ -194,8 +197,19 @@ const pathOf = (zone, node) => {
   return path
 }
 const nodeAt = (zone, path) => path.reduce((node, i) => node?.childNodes[i], zone)
+const pathsOf = (zone, { start, end }) => ({
+  start: { path: pathOf(zone, start.node), offset: start.offset },
+  end: { path: pathOf(zone, end.node), offset: end.offset },
+})
+const nodesAt = (zone, { start, end }) => ({
+  start: { node: nodeAt(zone, start.path), offset: start.offset },
+  end: { node: nodeAt(zone, end.path), offset: end.offset },
+})
 
 // --- L'éditeur ---
+
+/** Le type d'un passage copié dans un éditeur : le complet accepte celui du réduit, jamais l'inverse. */
+const OWN = { full: 'text/x-ws-rich-text', reduced: 'text/x-ws-rich-text-reduced' }
 
 function install(field, openLink) {
   const zone = field.querySelector('[contenteditable]')
@@ -210,25 +224,30 @@ function install(field, openLink) {
     const selection = getSelection()
     if (!selection.rangeCount || !zone.contains(selection.anchorNode)) return
     const { startContainer, startOffset, endContainer, endOffset } = selection.getRangeAt(0)
-    last = [startContainer, startOffset, endContainer, endOffset]
-    if (zone.contains(endContainer))
-      history.select([
-        pathOf(zone, startContainer),
-        startOffset,
-        pathOf(zone, endContainer),
-        endOffset,
-      ])
+    if (!zone.contains(endContainer)) return
+    last = {
+      start: { node: startContainer, offset: startOffset },
+      end: { node: endContainer, offset: endOffset },
+    }
+    history.select(pathsOf(zone, last))
   }
   const back = () => {
     const kept = last
     zone.focus({ preventScroll: true })
-    if (kept?.every((at) => typeof at === 'number' || (at && zone.contains(at))))
-      getSelection().setBaseAndExtent(...kept)
+    if (!zone.contains(kept?.start.node ?? null) || !zone.contains(kept.end.node ?? null)) return
+    getSelection().setBaseAndExtent(
+      kept.start.node,
+      kept.start.offset,
+      kept.end.node,
+      kept.end.offset,
+    )
   }
+  /** L'élément qui entoure le curseur, dans la zone. */
   const around = (selector) => {
-    const node = last?.[0]
-    const el = node?.nodeType === Node.ELEMENT_NODE ? (node.childNodes[last[1]] ?? node) : node
-    const found = (el?.nodeType === Node.ELEMENT_NODE ? el : el?.parentElement)?.closest(selector)
+    if (!last) return undefined
+    const { node, offset } = last.start
+    const at = node.nodeType === Node.ELEMENT_NODE ? (node.childNodes[offset] ?? node) : node
+    const found = (at.nodeType === Node.ELEMENT_NODE ? at : at.parentElement)?.closest(selector)
     return found && zone.contains(found) && found !== zone ? found : undefined
   }
   const exec = (command, value) => document.execCommand(command, false, value)
@@ -261,29 +280,25 @@ function install(field, openLink) {
   }
   const travel = (by) => {
     if (!history.can[by < 0 ? 'undo' : 'redo']()) return
-    const selection = history.go(by)
-    last = undefined
-    if (selection) {
-      const [start, startOffset, end, endOffset] = selection
-      last = [nodeAt(zone, start), startOffset, nodeAt(zone, end), endOffset]
-    }
+    const paths = history.go(by)
+    last = paths && nodesAt(zone, paths)
     back()
   }
 
-  const link = (address = '') => {
+  /** Ouvre la Fenêtre ; `variable` est l'adresse que « Insérer » a déjà choisie. */
+  const link = (variable) => {
     const existing = around('a')
-    if (existing) {
-      getSelection().selectAllChildren(existing)
-      keep()
-    }
-    const text = String(getSelection())
+    const text = existing?.textContent ?? String(getSelection())
     openLink({
       editing: Boolean(existing),
-      address: address || (existing?.getAttribute('href') ?? ''),
+      address: variable ?? existing?.getAttribute('href') ?? '',
       text,
+      addressChosen: Boolean(variable),
       leave: back,
       apply(result) {
         back()
+        // Le lien entier change, et seulement ici : renoncer laisse le curseur où il était.
+        if (existing) getSelection().selectAllChildren(existing)
         if (!result.address) exec('unlink')
         // Le texte inchangé garde sa mise en forme.
         else if (result.text === text) exec('createLink', result.address)
@@ -291,6 +306,69 @@ function install(field, openLink) {
         changed()
       },
     })
+  }
+
+  /** Pose des blocs à côté de celui du curseur, qu'ils coupent ou remplacent, jamais dedans. */
+  const insert = (html) => {
+    const { content } = Object.assign(document.createElement('template'), { innerHTML: html })
+    if (!getSelection().isCollapsed) exec('delete')
+    keep()
+    const block = around('p, h1, h2, h3, h4, h5, h6')
+    if (!content.querySelector(BLOCKS) || !block || around('li, td, th'))
+      return exec('insertHTML', html)
+    // Un texte sans bloc, entre deux blocs, prend un paragraphe.
+    for (const node of [...content.childNodes]) {
+      if (node.nodeType === Node.ELEMENT_NODE && node.matches(BLOCKS)) continue
+      if (!node.textContent.trim() && !node.querySelector?.('img')) node.remove()
+      else {
+        const paragraph = document.createElement('p')
+        node.replaceWith(paragraph)
+        paragraph.append(node)
+      }
+    }
+    const added = content.lastChild
+    const rest = getSelection().getRangeAt(0)
+    rest.setEndAfter(block)
+    const tail = rest.extractContents().firstChild
+    block.after(content)
+    if (tail?.textContent.trim()) added.after(tail)
+    if (!block.textContent.trim() && !block.querySelector('img')) block.remove()
+    getSelection().selectAllChildren(added)
+    getSelection().collapseToEnd()
+  }
+
+  /** Sort d'une citation depuis une ligne vide ; ce qui la suit reste cité. */
+  const leaveQuote = () => {
+    const quote = around('blockquote')
+    const line = quote && (around('p') ?? quote)
+    if (!line || line.textContent.trim()) return false
+    const paragraph = document.createElement('p')
+    paragraph.append(document.createElement('br'))
+    quote.after(paragraph)
+    if (line !== quote) {
+      const rest = document.createElement('blockquote')
+      while (line.nextSibling) rest.append(line.nextSibling)
+      if (rest.textContent.trim()) paragraph.after(rest)
+      line.remove()
+    }
+    if (!quote.textContent.trim()) quote.remove()
+    getSelection().collapse(paragraph, 0)
+    changed()
+    return true
+  }
+
+  /** Le passage choisi, avec son bloc s'il l'est en entier : un titre recopié reste un titre. */
+  const selectedHtml = () => {
+    const block = around(BLOCK)
+    if (
+      block &&
+      !block.matches('li, td') &&
+      String(getSelection()).trim() === block.innerText.trim()
+    )
+      return block.outerHTML
+    const holder = document.createElement('div')
+    holder.append(getSelection().getRangeAt(0).cloneContents())
+    return holder.innerHTML
   }
 
   const run = (command) => {
@@ -342,12 +420,12 @@ function install(field, openLink) {
       bar.focus()
       return
     }
-    // Dans une citation, une ligne vide en sort.
-    if (e.key === 'Enter' && !e.shiftKey && around('blockquote')?.textContent.trim() === '') {
-      e.preventDefault()
-      exec('formatBlock', 'p')
-      changed()
-      return
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      keep()
+      if (leaveQuote()) {
+        e.preventDefault()
+        return
+      }
     }
     const command = commandOf(e, SHORTCUTS)
     if (!command) return
@@ -367,14 +445,29 @@ function install(field, openLink) {
   zone.addEventListener('input', (e) =>
     changed(/^(?:insertText|insertComp|delete)/.test(e.inputType)),
   )
+  // Ce qui se copie ici se reconnaît au collage, et s'y recolle tel quel.
+  for (const type of ['copy', 'cut'])
+    zone.addEventListener(type, (e) => {
+      if (getSelection().isCollapsed) return
+      e.preventDefault()
+      keep()
+      const html = selectedHtml()
+      e.clipboardData.setData('text/plain', String(getSelection()))
+      e.clipboardData.setData('text/html', html)
+      e.clipboardData.setData(reduced ? OWN.reduced : OWN.full, html)
+      if (type === 'cut') exec('delete')
+    })
   zone.addEventListener('paste', (e) => {
     e.preventDefault()
     const plain = e.clipboardData.getData('text/plain')
     const html = e.clipboardData.getData('text/html')
+    const own =
+      e.clipboardData.getData(OWN.reduced) || (!reduced && e.clipboardData.getData(OWN.full))
     const address = plain.trim()
-    if (!getSelection().isCollapsed && /^(?:https?:\/\/|mailto:|tel:)\S+$/i.test(address))
+    if (own) insert(own)
+    else if (!getSelection().isCollapsed && /^(?:https?:\/\/|mailto:|tel:)\S+$/i.test(address))
       exec('createLink', address)
-    else if (html) exec('insertHTML', cleanPaste(html, reduced))
+    else if (html) insert(cleanPaste(html, reduced))
     else exec('insertText', plain)
     changed()
   })
@@ -397,7 +490,7 @@ function install(field, openLink) {
       refresh()
     },
     /** Retirer un nœud du document y efface la sélection : elle se remet, le focus où il était. */
-    around(move) {
+    keepDuring(move) {
       const kept = last
       const focused = document.activeElement
       move()
@@ -414,7 +507,7 @@ function installMoves(block, editor) {
     const button = e.target.closest('[data-move]')
     if (!button || button.ariaDisabled === 'true') return
     const { parentElement: list, previousElementSibling, nextElementSibling } = block
-    editor.around(() => {
+    editor.keepDuring(() => {
       const next =
         button.dataset.move === 'up'
           ? previousElementSibling

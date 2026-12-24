@@ -518,6 +518,20 @@ test.describe('la Saisie de texte mis en forme, variante Visuelle', () => {
       await dialog.getByRole('button', { name: 'Enregistrer le lien' }).click()
       await expect(link).toHaveAttribute('href', complete)
     }
+    // Y renoncer laisse le curseur où il était : la frappe suivante ne remplace pas le lien.
+    await zone.click()
+    await page.keyboard.press('Home')
+    await page.keyboard.press('ArrowRight')
+    await page.keyboard.press('ControlOrMeta+k')
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+    await expect(zone).toBeFocused()
+    await page.keyboard.type('X')
+    await expect(link).toHaveCount(0)
+    await expect(zone).toHaveText('IXnscrivez-vous')
+    await page.keyboard.press('Backspace')
+    await expect(link).toHaveCount(1)
+
     await command(field, 'Modifier le lien').click()
     await dialog.getByRole('button', { name: 'Retirer le lien' }).click()
     await expect(link).toHaveCount(0)
@@ -541,6 +555,50 @@ test.describe('la Saisie de texte mis en forme, variante Visuelle', () => {
     await expect(zone.getByText('Buvette')).toBeVisible()
     await expect(zone.locator('table, img, style, script, [style], [class]')).toHaveCount(0)
     await expect(zone.getByRole('link')).toHaveText('oui')
+    await expect(zone.locator('p :is(p, h2, ul)')).toHaveCount(0)
+  })
+
+  test('un passage copié dans l’éditeur s’y recolle tel quel', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await open(page, 'heritee')
+    const zone = page.getByRole('textbox', { name: 'Contenu' })
+    await zone.click()
+    await page.keyboard.press('ControlOrMeta+a')
+    await page.keyboard.press('ControlOrMeta+x')
+    await expect(zone).toHaveText('')
+    await expect(zone.locator('table, img')).toHaveCount(0)
+    await page.keyboard.press('ControlOrMeta+v')
+    await expect(zone.getByRole('heading', { level: 1 })).toHaveText('La saison en images')
+    await expect(zone.locator('[style*="center"]')).toHaveText('Un texte centré, comme il l’était.')
+    await expect(zone.locator('table, img')).toHaveCount(2)
+    // Aucun bloc dans un titre ni dans un paragraphe.
+    await expect(zone.locator(':is(h1, h2, h3, p) :is(h1, h2, h3, p, ul, table)')).toHaveCount(0)
+
+    const words = zone.getByText('Les moments forts')
+    await words.click()
+    await page.keyboard.press('Home')
+    await page.keyboard.press('Shift+End')
+    await page.keyboard.press('ControlOrMeta+c')
+    await page.keyboard.press('End')
+    await page.keyboard.press('ControlOrMeta+v')
+    await expect(zone.getByRole('heading', { level: 2 })).toHaveText([
+      'Les moments forts',
+      'Les moments forts',
+    ])
+    await page.keyboard.press('ControlOrMeta+z')
+    await expect(words).toHaveCount(1)
+  })
+
+  test('dans une citation, Entrée la poursuit, et en sort d’une ligne vide', async ({ page }) => {
+    const { field, zone } = await blank(page)
+    await command(field, 'Mettre en citation').click()
+    await page.keyboard.type('On vient pour jouer.')
+    await page.keyboard.press('Enter')
+    await expect(command(field, 'Mettre en citation')).toHaveAttribute('aria-pressed', 'true')
+    await page.keyboard.press('Enter')
+    await page.keyboard.type('La suite')
+    await expect(zone.locator('blockquote')).toHaveText('On vient pour jouer.')
+    await expect(zone.locator(':scope > p')).toHaveText('La suite')
   })
 
   test('un texte hérité s’ouvre et se quitte sans changer', async ({ page }) => {
@@ -581,6 +639,7 @@ test.describe('la Saisie de texte mis en forme, variante Visuelle', () => {
     await expect(dialog.getByRole('textbox', { name: 'Adresse' })).toHaveValue(
       "{lien de l'application}",
     )
+    await expect(dialog.getByRole('textbox', { name: 'Texte du lien' })).toBeFocused()
     await dialog.getByRole('textbox', { name: 'Texte du lien' }).fill('Ouvrez l’application')
     await page.keyboard.press('Enter')
     await expect(

@@ -97,7 +97,7 @@ Les contenus d'avant la Visuelle portent davantage. **Elle s'affiche et se garde
    - `undo` (« Annuler la dernière modification »), `redo` (« Rétablir la modification »), `format_clear` (« Effacer la mise en forme »).
 3. **Zone de saisie** : le texte mis en forme, éditable, sur `surface`, au filet `field-border` et au rayon `radius-control` du Champ, retraits `space-8` et `space-12`. Il a la typographie et les couleurs de la Lecture, donc `font-size-body` sur tout écran. La zone fait au moins 8 lignes, 4 pour la réduite, et **grandit avec le texte, sans plafond** : elle ne défile jamais dans la page qui défile (arbitrage de Victor, #93).
 4. **Aide** ou **Erreur** : celles du Champ, sous la zone.
-5. **Raccourcis clavier** : une [Section repliable](section-repliable.md) simple, fermée au départ, qui les liste. Quand un écran a plusieurs éditeurs, le premier la porte seul.
+5. **Raccourcis clavier** : une [Section repliable](section-repliable.md) simple, fermée au départ, qui liste ceux de l'éditeur, la réduite comprise. Quand un écran a plusieurs éditeurs, le premier la porte seul.
 6. **Fenêtre du lien** : une [Fenêtre](fenetre.md) à deux Champs, « Adresse » puis « Texte du lien ». Une seule sert à tous les éditeurs de la page. Elle est hors du formulaire de l'écran : un formulaire n'en contient pas un autre.
 
 La **barre reste collée** en haut de ce qui défile (la page ou le corps du Panneau), sous ce qui y est déjà collé, tant que sa zone est à l'écran : les commandes d'un long article restent sous la main.
@@ -192,11 +192,11 @@ Ceux que la Visuelle ajoute, ou change :
 
 **Lien**
 
-- La commande, ou Ctrl + K, ouvre la Fenêtre, remplie de ce qui est sélectionné, le focus sur « Adresse », ou sur « Texte du lien » si l'adresse est déjà connue. Jamais une boîte du navigateur.
+- La commande, ou Ctrl + K, ouvre la Fenêtre, remplie de ce qui est sélectionné, le focus sur « Adresse », ou sur « Texte du lien » quand « Insérer » a déjà choisi l'adresse. Jamais une boîte du navigateur.
 - Dans un lien, elle s'intitule « Modifier le lien », et « Retirer le lien » est seul à gauche de son pied. Le texte reste, sans le lien.
 - **L'adresse se complète** : `example.com` devient `https://example.com`, une adresse e-mail prend `mailto:`, un numéro de téléphone `tel:`. Toute autre est refusée, sous le Champ. Une adresse héritée d'une autre forme se garde tant qu'on ne la change pas.
 - Un texte inchangé garde sa mise en forme ; un lien a toujours un texte.
-- Fermer la Fenêtre rend le focus **au texte**, la sélection gardée, et non à la commande.
+- Fermer la Fenêtre rend le focus **au texte**, et non à la commande. Y renoncer (Annuler, Échap) remet la sélection telle qu'elle était : un curseur posé dans un lien n'en sélectionne pas tout le texte.
 - Une adresse collée sur une sélection en fait un lien.
 
 **Variables** (réduite)
