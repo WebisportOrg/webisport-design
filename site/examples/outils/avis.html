@@ -1,0 +1,129 @@
+<!-- exemple tons [fond] : Les quatre tons -->
+<!-- Neutre -->
+<div class="ws-notice" role="status">
+  <span class="ws-icon ws-icon--info ws-notice__icon" aria-hidden="true"></span>
+  <div class="ws-notice__body">
+    <p class="ws-notice__title">La messagerie du Club est désactivée</p>
+    <p>Les Membres ne reçoivent plus de message dans l’app.</p>
+  </div>
+</div>
+
+<!-- Succès -->
+<div class="ws-notice ws-notice--success" role="status">
+  <span class="ws-icon ws-icon--check_circle ws-notice__icon" aria-hidden="true"></span>
+  <div class="ws-notice__body">
+    <p class="ws-notice__title">Import terminé</p>
+    <p>42 licenciés ajoutés, 3 déjà connus.</p>
+  </div>
+</div>
+
+<!-- Attention -->
+<div class="ws-notice ws-notice--warning" role="status">
+  <span class="ws-icon ws-icon--warning ws-notice__icon" aria-hidden="true"></span>
+  <div class="ws-notice__body">
+    <p class="ws-notice__title">Doublon possible</p>
+    <p>V.B.C. Briancelle a le même code postal et le même Dirigeant.</p>
+  </div>
+</div>
+
+<!-- Erreur -->
+<div class="ws-notice ws-notice--error" role="alert">
+  <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+  <div class="ws-notice__body">
+    <p class="ws-notice__title">Le message n’est pas parti</p>
+    <p>La messagerie ne répond pas&nbsp;: attendez une minute, puis renvoyez-le.</p>
+  </div>
+</div>
+
+<!-- exemple action [fond] : Une action au plus -->
+<!-- Un Bouton secondaire, qui agit ici -->
+<div class="ws-notice ws-notice--warning" role="status">
+  <span class="ws-icon ws-icon--warning ws-notice__icon" aria-hidden="true"></span>
+  <div class="ws-notice__body">
+    <p class="ws-notice__title">Doublon possible</p>
+    <p>V.B.C. Briancelle a le même code postal et le même Dirigeant.</p>
+  </div>
+  <div class="ws-notice__action">
+    <button type="button" class="ws-button ws-button--secondary">
+      <span class="ws-button__label">Comparer les fiches</span>
+    </button>
+  </div>
+</div>
+
+<!-- Un Lien, qui mène ailleurs -->
+<div class="ws-notice" role="status">
+  <span class="ws-icon ws-icon--info ws-notice__icon" aria-hidden="true"></span>
+  <div class="ws-notice__body">
+    <p class="ws-notice__title">Ce Club est déjà suivi</p>
+    <p>Il a été ajouté le 12&nbsp;mars par Nadia Ferrand.</p>
+  </div>
+  <div class="ws-notice__action">
+    <a class="ws-link ws-link--standalone" href="/clubs/briancelle">Voir la fiche de V.B.C. Briancelle</a>
+  </div>
+</div>
+
+<!-- Un Bouton qui l’écarte sans régler sa cause -->
+<div class="ws-notice ws-notice--warning" role="status">
+  <span class="ws-icon ws-icon--warning ws-notice__icon" aria-hidden="true"></span>
+  <div class="ws-notice__body">
+    <p class="ws-notice__title">Deux licenciés portent le même nom</p>
+    <p>Ils n’ont pas la même date de naissance.</p>
+  </div>
+  <div class="ws-notice__action">
+    <button type="button" class="ws-button ws-button--secondary">
+      <span class="ws-button__label">Ignorer ce doublon</span>
+    </button>
+  </div>
+</div>
+
+<!-- exemple colonne-etroite [grille, fond] : Dans une colonne étroite, l’action passe sous le texte -->
+<div class="ws-notice ws-notice--warning" role="status">
+  <span class="ws-icon ws-icon--warning ws-notice__icon" aria-hidden="true"></span>
+  <div class="ws-notice__body">
+    <p class="ws-notice__title">Doublon possible</p>
+    <p>V.B.C. Briancelle a le même code postal.</p>
+  </div>
+  <div class="ws-notice__action">
+    <button type="button" class="ws-button ws-button--secondary">
+      <span class="ws-button__label">Comparer les fiches</span>
+    </button>
+  </div>
+</div>
+<div class="ws-notice" role="status">
+  <span class="ws-icon ws-icon--info ws-notice__icon" aria-hidden="true"></span>
+  <div class="ws-notice__body">
+    <p class="ws-notice__title">Ce Club est déjà suivi</p>
+    <p>Il a été ajouté le 12&nbsp;mars.</p>
+  </div>
+  <div class="ws-notice__action">
+    <a class="ws-link ws-link--standalone" href="/clubs/briancelle">Voir la fiche du Club</a>
+  </div>
+</div>
+<div class="ws-notice ws-notice--success" role="status">
+  <span class="ws-icon ws-icon--check_circle ws-notice__icon" aria-hidden="true"></span>
+  <div class="ws-notice__body">
+    <p class="ws-notice__title">Import terminé</p>
+    <p>42 licenciés ajoutés, 3 déjà connus.</p>
+  </div>
+</div>
+
+<!-- exemple app [app, fond] : Dans l’app -->
+<div class="ws-notice ws-notice--error" role="alert">
+  <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+  <div class="ws-notice__body">
+    <p class="ws-notice__title">La convocation n’est pas partie</p>
+    <p>Le téléphone n’a plus de réseau&nbsp;: renvoyez-la une fois connecté.</p>
+  </div>
+  <div class="ws-notice__action">
+    <button type="button" class="ws-button ws-button--secondary">
+      <span class="ws-button__label">Renvoyer la convocation</span>
+    </button>
+  </div>
+</div>
+<div class="ws-notice" role="status">
+  <span class="ws-icon ws-icon--info ws-notice__icon" aria-hidden="true"></span>
+  <div class="ws-notice__body">
+    <p class="ws-notice__title">La messagerie du Club est désactivée</p>
+    <p>Un Dirigeant peut la réactiver dans les réglages du Club.</p>
+  </div>
+</div>

@@ -1,0 +1,95 @@
+@import "./bouton.css";
+@import "./lien.css";
+
+/* Une Carte blanche au filet de son sujet. Elle se règle sur la largeur de sa colonne. */
+.ws-notice {
+  --icon: 20px;
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--ws-space-12);
+  padding: var(--ws-space-16);
+  overflow: clip;
+  border-radius: var(--ws-radius-card);
+  background: var(--ws-surface);
+  box-shadow: var(--ws-shadow-soft);
+  color: var(--ws-text);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+/* Dans une Carte, une Fenêtre ou un Panneau modal, elle perd son relief, jamais son anneau de focus. */
+:is(.ws-card, .ws-dialog, .ws-sheet--modal) .ws-notice:not(:focus-visible) {
+  box-shadow: none;
+}
+
+.ws-notice::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--ws-space-4);
+  background: var(--ws-line-strong);
+}
+
+.ws-notice--success::before {
+  background: var(--ws-success-solid);
+}
+
+.ws-notice--warning::before {
+  background: var(--ws-warning-solid);
+}
+
+.ws-notice--error::before {
+  background: var(--ws-error-solid);
+}
+
+.ws-notice--success .ws-notice__icon {
+  color: var(--ws-success);
+}
+
+.ws-notice--warning .ws-notice__icon {
+  color: var(--ws-warning);
+}
+
+.ws-notice--error .ws-notice__icon {
+  color: var(--ws-error);
+}
+
+.ws-notice__body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--ws-space-4);
+  min-width: 0;
+}
+
+.ws-notice__title {
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+/* Sous 480 px, l'action passe sous le texte, alignée sur lui. */
+@container (width < 30rem) {
+  .ws-notice__action {
+    flex-basis: 100%;
+    padding-left: calc(var(--icon) + var(--ws-space-12));
+  }
+}
+
+/* En contraste forcé, les fonds disparaissent : le cadre devient un filet. */
+@media (forced-colors: active) {
+  .ws-notice {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* Dans l'app, le corps fait 16 px. */
+[data-platform="app"] .ws-notice {
+  font-size: var(--ws-font-size-body);
+  line-height: var(--ws-line-height-body);
+}
+
+[data-platform="app"] .ws-notice__icon {
+  margin-top: calc((var(--ws-line-height-body) - var(--icon)) / 2);
+}
