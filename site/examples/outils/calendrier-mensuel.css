@@ -1,0 +1,256 @@
+@import "./bouton.css";
+@import "./fenetre.css";
+@import "./avis.css";
+@import "./squelette.css";
+
+/* Il se règle sur la largeur de la Carte où il se pose, pas sur celle de l'écran. */
+.ws-calendar {
+  container-type: inline-size;
+  position: relative;
+}
+
+.ws-calendar__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ws-space-8);
+  margin-bottom: var(--ws-space-12);
+}
+
+.ws-calendar__month {
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-2);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: var(--ws-line-height-title-2);
+}
+
+.ws-calendar > .ws-notice {
+  margin-bottom: var(--ws-space-12);
+}
+
+.ws-calendar__empty {
+  margin-bottom: var(--ws-space-12);
+  color: var(--ws-text-muted);
+}
+
+/* --- La grille ------------------------------------------------------------------------------- */
+
+.ws-calendar__week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.ws-calendar__weekday {
+  padding: var(--ws-space-8) var(--ws-space-4);
+  border-bottom: 1px solid var(--ws-line-strong);
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-label);
+  line-height: var(--ws-line-height-label);
+}
+
+.ws-calendar__day {
+  min-width: 0;
+  min-height: 112px;
+  padding: var(--ws-space-4);
+  border-bottom: 1px solid var(--ws-line);
+}
+
+.ws-calendar__day + .ws-calendar__day {
+  border-left: 1px solid var(--ws-line);
+}
+
+.ws-calendar__day--outside {
+  background: var(--ws-background);
+}
+
+/* L'anneau d'un jour passe par-dessus ses voisins. */
+.ws-calendar__day:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+.ws-calendar__number {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-bottom: var(--ws-space-4);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-label);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.ws-calendar__day--outside .ws-calendar__number {
+  color: var(--ws-text-muted);
+}
+
+.ws-calendar__number--today.ws-calendar__number {
+  border-radius: var(--ws-radius-full);
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
+}
+
+.ws-calendar__items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* --- Un élément, à la couleur de son état ------------------------------------------------------ */
+
+.ws-calendar__item {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-4);
+  width: 100%;
+  min-height: var(--ws-target-pointer);
+  margin: 0;
+  padding: var(--ws-space-2) var(--ws-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--ws-radius-control);
+  background: var(--ws-background);
+  color: var(--ws-text);
+  font-family: var(--ws-font-text);
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+  text-align: start;
+  cursor: pointer;
+}
+
+.ws-calendar__item--upcoming {
+  background: var(--ws-upcoming-tint);
+  color: var(--ws-upcoming);
+}
+
+.ws-calendar__item--success {
+  background: var(--ws-success-tint);
+  color: var(--ws-success);
+}
+
+.ws-calendar__item--warning {
+  background: var(--ws-warning-tint);
+  color: var(--ws-warning);
+}
+
+.ws-calendar__item--error {
+  background: var(--ws-error-tint);
+  color: var(--ws-error);
+}
+
+.ws-calendar__item--draft {
+  border: 1px dashed var(--ws-field-border);
+  background: var(--ws-surface);
+}
+
+/* Le filet du survol est à l'encre de l'état. */
+.ws-calendar__item:hover {
+  border: 1px solid currentColor;
+}
+
+.ws-calendar__item .ws-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.ws-calendar__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Sa fiche est ouverte à côté du Calendrier. */
+.ws-calendar__item[aria-current] .ws-calendar__title {
+  text-decoration: underline;
+}
+
+.ws-calendar__more.ws-button {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: var(--ws-target-pointer);
+  padding: 0 var(--ws-space-4);
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+}
+
+/* --- L'agenda, sous 768 px, et la Fenêtre d'un jour ----------------------------------------------- */
+
+.ws-calendar__agenda {
+  display: none;
+}
+
+:is(.ws-calendar__agenda, .ws-dialog) .ws-calendar__items {
+  gap: var(--ws-space-4);
+}
+
+:is(.ws-calendar__agenda, .ws-dialog) .ws-calendar__item {
+  min-height: var(--ws-target-touch);
+  padding-inline: var(--ws-space-8);
+}
+
+:is(.ws-calendar__agenda, .ws-dialog) .ws-calendar__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+}
+
+.ws-calendar__agenda-title {
+  margin-bottom: var(--ws-space-8);
+  padding-bottom: var(--ws-space-8);
+  border-bottom: 1px solid var(--ws-line-strong);
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-label);
+  font-weight: var(--ws-font-weight-semibold);
+  line-height: var(--ws-line-height-label);
+}
+
+.ws-calendar__agenda-week + .ws-calendar__agenda-week {
+  margin-top: var(--ws-space-24);
+}
+
+.ws-calendar__agenda-day {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+}
+
+.ws-calendar__agenda-day + .ws-calendar__agenda-day {
+  margin-top: var(--ws-space-12);
+}
+
+.ws-calendar__agenda-date {
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-caption);
+  line-height: var(--ws-line-height-caption);
+}
+
+.ws-calendar__agenda-date .ws-calendar__number {
+  place-items: center start;
+  width: 32px;
+  height: 32px;
+  color: var(--ws-text);
+  font-size: var(--ws-font-size-title-3);
+}
+
+.ws-calendar__agenda-date .ws-calendar__number--today {
+  place-items: center;
+  color: var(--ws-on-chrome);
+}
+
+.ws-calendar__nothing {
+  color: var(--ws-text-muted);
+}
+
+@container (width < 768px) {
+  .ws-calendar__grid {
+    display: none;
+  }
+
+  .ws-calendar__agenda {
+    display: block;
+  }
+}

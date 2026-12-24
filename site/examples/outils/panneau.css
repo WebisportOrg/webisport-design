@@ -1,0 +1,208 @@
+@import "./fenetre.css";
+@import "./carte.css";
+@import "./table.css";
+@import "./menu.css";
+@import "./etat-vide.css";
+
+.ws-sheet {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--ws-text);
+}
+
+.ws-sheet__head {
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-8);
+  padding: var(--ws-space-16) var(--ws-space-24);
+  border-bottom: 1px solid var(--ws-line);
+  background: var(--ws-surface);
+}
+
+.ws-sheet__heading {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ws-space-16);
+}
+
+.ws-sheet__title {
+  align-self: center;
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-2);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: var(--ws-line-height-title-2);
+  text-transform: uppercase;
+}
+
+.ws-sheet__tags,
+.ws-sheet__meta,
+.ws-sheet__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ws-space-8);
+}
+
+.ws-sheet__meta {
+  gap: var(--ws-space-8) var(--ws-space-16);
+  color: var(--ws-text-muted);
+}
+
+/* Il défile seul, l'en-tête reste. Non modal, ses Blocs sont des Cartes sur le fond de l'écran. */
+.ws-sheet__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--ws-space-16);
+  min-height: 0;
+  padding: var(--ws-space-16) var(--ws-space-24);
+  overflow-y: auto;
+  background: var(--ws-background);
+}
+
+.ws-sheet__body > * {
+  flex: none;
+}
+
+/* --- À côté de la liste ------------------------------------------------------------------------ */
+
+.ws-sheet-screen {
+  background: var(--ws-background);
+}
+
+.ws-sheet-screen__list {
+  min-width: 0;
+  padding: var(--ws-space-24);
+}
+
+.ws-sheet-screen__title {
+  margin-bottom: var(--ws-space-16);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-1);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: var(--ws-line-height-title-1);
+  text-transform: uppercase;
+}
+
+/* La ligne de la fiche montrée. */
+.ws-sheet-screen .ws-table__row[aria-current="true"] {
+  background: var(--ws-background);
+}
+
+/* Large, il pousse la liste. Étroit, il prend toute la place, et un Lien ramène à elle. */
+@media (min-width: 1280px) {
+  .ws-sheet-screen:has(> .ws-sheet:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 560px;
+    height: 100dvh;
+  }
+
+  .ws-sheet-screen > .ws-sheet {
+    min-height: 0;
+    border-left: 1px solid var(--ws-line);
+  }
+
+  .ws-sheet__back {
+    display: none;
+  }
+}
+
+@media (max-width: 1279px) {
+  .ws-sheet-screen:has(> .ws-sheet:not([hidden])) .ws-sheet-screen__list,
+  .ws-sheet-screen .ws-sheet__close {
+    display: none;
+  }
+}
+
+/* --- Modal, au bord droit, sur le voile ---------------------------------------------------------- */
+
+.ws-sheet--modal {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(560px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-left: 1px solid var(--ws-line);
+  background: var(--ws-surface);
+}
+
+.ws-sheet--modal:not([open]) {
+  display: none;
+}
+
+/* Il glisse depuis la droite ; sous le mouvement réduit, la durée du jeton est nulle. */
+.ws-sheet--modal,
+.ws-sheet--modal::backdrop {
+  transition:
+    translate var(--ws-duration-medium) var(--ws-easing-exit),
+    opacity var(--ws-duration-medium) var(--ws-easing-exit),
+    display var(--ws-duration-medium) allow-discrete,
+    overlay var(--ws-duration-medium) allow-discrete;
+}
+
+.ws-sheet--modal {
+  translate: 100% 0;
+}
+
+.ws-sheet--modal::backdrop {
+  background: var(--ws-scrim);
+  opacity: 0;
+}
+
+.ws-sheet--modal[open] {
+  translate: 0 0;
+  transition-timing-function: var(--ws-easing-enter);
+}
+
+.ws-sheet--modal[open]::backdrop {
+  opacity: 1;
+  transition-timing-function: var(--ws-easing-enter);
+}
+
+@starting-style {
+  .ws-sheet--modal[open] {
+    translate: 100% 0;
+  }
+
+  .ws-sheet--modal[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+body:has(.ws-sheet--modal:modal) {
+  overflow: hidden;
+}
+
+.ws-sheet__form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Une seule section, sans cadre. */
+.ws-sheet--modal .ws-sheet__body {
+  background: var(--ws-surface);
+}
+
+.ws-sheet__foot {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--ws-space-8);
+  padding: var(--ws-space-12) var(--ws-space-24);
+  border-top: 1px solid var(--ws-line);
+}
+
+[data-platform="app"] .ws-sheet {
+  font-size: var(--ws-font-size-body);
+  line-height: var(--ws-line-height-body);
+}

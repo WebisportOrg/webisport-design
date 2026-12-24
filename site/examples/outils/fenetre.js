@@ -1,8 +1,9 @@
-// Une Fenêtre s'ouvre et se ferme par le natif : `command="show-modal"` appelle `showModal()`, Échap et
-// `command="close"` la ferment, et le navigateur rend le focus au déclencheur. Restent ici l'exemple
-// déjà ouvert, et l'envoi, dont le serveur répond en 2 s : il refuse une fois, puis accepte.
+// Une Fenêtre, ou un Panneau modal, s'ouvre et se ferme par le natif : `command="show-modal"` appelle
+// `showModal()`, Échap et `command="close"` la ferment, et le navigateur rend le focus au déclencheur.
+// Restent ici l'exemple déjà ouvert, et l'envoi, dont le serveur répond en 2 s : il refuse une fois,
+// puis accepte.
 export default function (root) {
-  for (const dialog of root.querySelectorAll('.ws-dialog')) {
+  for (const dialog of root.querySelectorAll('.ws-dialog, .ws-sheet--modal')) {
     // Déjà ouverte, elle devient modale sans prendre le focus à la page : inerte, elle n'en a pas.
     if (dialog.open && !dialog.matches(':modal')) {
       dialog.open = false
