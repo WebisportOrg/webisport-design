@@ -32,7 +32,7 @@ import {
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
-import { contrastOf } from '../chaine/contrast.ts'
+import { contrastOf, writtenRatio } from '../chaine/contrast.ts'
 import { type Range, readSource, type Source, type Token } from '../chaine/lire.ts'
 import { cssValue } from '../chaine/sorties.ts'
 import {
@@ -42,6 +42,7 @@ import {
   storeFeatureGraphic,
   storeScreenshot,
 } from '../packages/design/src/crest/templates.ts'
+import { bands, EMBLEM_MIN, emblemWithZone, NEO_MIN, ring } from './rendus.ts'
 
 const REPO = join(import.meta.dirname, '..')
 export const OUTPUT = join(REPO, 'node_modules/.cache/planches')
@@ -106,8 +107,7 @@ async function context(): Promise<Context> {
 const escapeText = (t: string) =>
   t.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
-const ratio = (before: string, backdrop: string) =>
-  `${(Math.floor(contrastOf(before, backdrop) * 100) / 100).toFixed(2).replace('.', ',')}:1`
+const ratio = (before: string, backdrop: string) => writtenRatio(contrastOf(before, backdrop))
 
 /** Une longueur de la chaîne (`1.1875rem`, `5px`) en pixels, telle que les Fiches l'écrivent. */
 const pixels = (length: string) =>
@@ -161,30 +161,6 @@ function crestOf(t: ResolvedThemeEntry, size: number, c: Context): string {
   return `<svg class="ecusson" width="${size}" height="${Math.round(size * 1.15)}" viewBox="0 0 40 46" role="img" aria-label="Écusson du club fictif ${escapeText(t.name)}"><path d="M20 1.5 L38 6.5 V22 C38 34 30 41 20 44.5 C10 41 2 34 2 22 V6.5 Z" fill="${backdrop}" stroke="${t.input.color2}" stroke-width="2.6"/><text x="20" y="27" text-anchor="middle" font-family="Fjalla One" font-size="14" fill="${ink}">${escapeText(initials)}</text></svg>`
 }
 
-/**
- * Les bandes diagonales (Signature 4), d'après `bands()` des prototypes : traits obliques à bouts
- * ronds, chacun suivi d'un point. La pente vient de `number.band-slope`.
- */
-function bands(
-  c: Context,
-  w: number,
-  h: number,
-  colors: string[],
-  n: number,
-  thickness: number,
-): string {
-  const slope = Number(c.css('number.band-slope'))
-  const strokes = Array.from({ length: n }, (_, i) => {
-    const y = h * (0.12 + (0.74 * i) / Math.max(n - 1, 1))
-    const x1 = w * (0.04 + 0.1 * (i % 2))
-    const x2 = w * (0.58 + (0.12 * ((2 * i) % 3)) / 2)
-    const y2 = y + (x2 - x1) * slope
-    const color = colors[Math.floor((i * colors.length) / n)] ?? colors[0]
-    return `<line x1="${x1.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${thickness}" stroke-linecap="round"/><circle cx="${(x2 + 1.5 * thickness).toFixed(1)}" cy="${(y2 + 0.45 * thickness).toFixed(1)}" r="${(0.55 * thickness).toFixed(1)}" fill="${color}"/>`
-  })
-  return `<svg class="bandes" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${strokes.join('')}</svg>`
-}
-
 const ICONS = {
   check: 'M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z',
   alerte: 'M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z',
@@ -197,6 +173,9 @@ const ICONS = {
 } as const
 const icon = (name: keyof typeof ICONS, size = 16) =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${ICONS[name]}"/></svg>`
+
+/** La pente des bandes (Signature 4). */
+const slopeOf = (c: Context) => Number(c.css('number.band-slope'))
 
 /** Le trait oblique debout (Signature constante), au rôle `theme-mark` ; `section` : celui du Site public. */
 const obliqueMark = (c: Context, section = false) => {
@@ -419,26 +398,6 @@ ${reds}
   )
 }
 
-/**
- * Un anneau : la part `value` (sur 1) de chaque série, l'une après l'autre, sur un rail à la Teinte du
- * Thème ; deux parts qui se touchent sont séparées par `space-2` de `surface` (Fiche Graphiques).
- */
-function ring(parts: { color: string; value: number }[], size = 96): string {
-  const r = 40
-  const turn = 2 * Math.PI * r
-  let start = 0
-  const separators: string[] = []
-  const arcs = parts.map(({ color, value }) => {
-    const arc = `<circle cx="50" cy="50" r="${r}" fill="none" stroke="${color}" stroke-width="14" stroke-dasharray="${(value * turn).toFixed(2)} ${turn.toFixed(2)}" stroke-dashoffset="${(-start * turn).toFixed(2)}" transform="rotate(-90 50 50)"/>`
-    separators.push(
-      `<path d="M${50 + r - 8} 50h16" stroke="var(--ws-surface)" style="stroke-width:calc(var(--ws-space-2) * ${100 / size})" transform="rotate(${(start * 360 - 90).toFixed(2)} 50 50)"/>`,
-    )
-    start += value
-    return arc
-  })
-  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true" style="flex:none"><circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--ws-theme-tint)" stroke-width="14"/>${arcs.join('')}${separators.join('')}</svg>`
-}
-
 /** Les Fondations de « Club-house » réunies sous un Thème : rôles, texte, sujets, séries, relief, trait. */
 function themePanel(t: ResolvedThemeEntry, c: Context): string {
   const r = t.theme
@@ -606,7 +565,7 @@ function appScreen(t: ResolvedThemeEntry, c: Context): string {
   return `<div style="background:var(--ws-background);border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--ws-line)">
 <div style="position:relative;height:118px;background:var(--ws-chrome);color:var(--ws-on-chrome);padding:16px">
 <div class="fj" style="font-size:24px">Matchs</div><div style="font-size:12px">Calendrier U13</div>
-<div style="position:absolute;right:-6px;top:28px">${bands(c, 96, 70, [t.theme.accent, rule, rule], 3, 8)}</div>
+<div style="position:absolute;right:-6px;top:28px">${bands({ width: 96, height: 70, colors: [t.theme.accent, rule, rule], count: 3, thickness: 8, slope: slopeOf(c) })}</div>
 <div style="position:absolute;left:16px;bottom:-26px;z-index:2">${crestOf(t, 48, c)}</div>
 </div>
 <div style="background:var(--ws-background);border-radius:0 24px 0 0;margin-top:-24px;position:relative;padding:60px 16px 16px">
@@ -657,7 +616,7 @@ function signaturesBoard(c: Context): string {
     (
       t,
     ) => `<div style="position:relative;overflow:hidden;background:var(--ws-chrome);color:var(--ws-on-chrome);border-radius:8px;height:200px;padding:20px">
-<div style="position:absolute;right:-116px;top:-10px">${bands(c, 220, 210, [t.theme.accent, t.theme.onChrome], 5, 16)}</div>
+<div style="position:absolute;right:-116px;top:-10px">${bands({ width: 220, height: 210, colors: [t.theme.accent, t.theme.onChrome], count: 5, thickness: 16, slope: slopeOf(c) })}</div>
 <div class="fj" style="position:relative;font-size:14px;margin-bottom:6px">Prochain match</div>
 <div class="fj" style="position:relative;font-size:34px;line-height:1;max-width:60%">US Exemple<br>contre<br>FC Fictif</div>
 <span class="numbox ombre" style="position:relative;margin-top:10px;padding:4px 10px;font-size:20px;color:var(--ws-text)">Sam. 12 · 15:00</span></div>`,
@@ -798,12 +757,8 @@ function identityBoard(c: Context): string {
   const white = c.css('color.ink.light')
   const img = (f: string, style = '') => `<img src="./identite/${f}" style="${style}" alt="">`
   const layer = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain'
-  // L'Emblème à sa taille minimale et au-dessus, sa zone de protection (un quart de sa taille) en pointillé.
-  const zoneValue = (t: number, backdrop: string, badge = false) => {
-    const z = t / 4
-    const emblem = `<span style="display:block;outline:1px dashed ${c.css('color.neutral.500')};outline-offset:${z}px;${badge ? `background:${white};border-radius:50%;box-shadow:0 0 0 ${z}px ${white}` : ''}">${img('embleme.svg', `display:block;width:${t}px`)}</span>`
-    return `<span style="display:inline-flex;flex-direction:column;align-items:center;gap:${z + 6}px;padding:${z + 8}px;background:${backdrop}"><span>${emblem}</span><span class="avert" style="margin:0;${backdrop === white ? '' : `color:${white}`}">${t} px</span></span>`
-  }
+  const zoneValue = (t: number, backdrop: string, badge = false) =>
+    `<span style="display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:8px;background:${backdrop}">${emblemWithZone({ src: './identite/embleme.svg', size: t, line: c.css('color.neutral.500'), ...(badge ? { badge: white } : {}) })}<span class="avert" style="margin:0;${backdrop === white ? '' : `color:${white}`}">${t} px</span></span>`
   const neo = (f: string, t: number, backdrop: string) =>
     `<span style="display:inline-flex;flex-direction:column;align-items:center;padding:12px;background:${backdrop}">${img(f, `width:${t}px`)}<span class="avert" style="margin:4px 0 0;color:${backdrop === night ? light : 'inherit'}">${t} px</span></span>`
   return page(
@@ -829,15 +784,15 @@ ${confront('Néo, membres clairs', source('mascotte.html', `<div style="${layer}
 <h2>L'Emblème : taille minimale et zone de protection</h2>
 <p class="note">ADR 0010 : 24 px au moins, une zone de protection d'un quart de sa taille (en pointillé), sur fond clair ou sur une pastille blanche posée sur le bleu, le bleu nuit ou une photo.</p>
 <div class="panneau" style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end">
-${[24, 32, 48, 96].map((t) => zoneValue(t, white)).join('')}
-${[24, 48].map((t) => zoneValue(t, blue, true)).join('')}
-${[24, 48].map((t) => zoneValue(t, night, true)).join('')}
+${[EMBLEM_MIN, 32, 48, 96].map((t) => zoneValue(t, white)).join('')}
+${[EMBLEM_MIN, 48].map((t) => zoneValue(t, blue, true)).join('')}
+${[EMBLEM_MIN, 48].map((t) => zoneValue(t, night, true)).join('')}
 </div>
 <h2>Néo : taille minimale, fonds foncés et fonds clairs</h2>
 <p class="note">ADR 0010 : 96 px au moins (en dessous, le visage se perd). Membres clairs sur fond foncé ; membres bleu nuit sur fond clair.</p>
 <div class="panneau" style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end">
-${[96, 144, 240].map((t) => neo('neo.svg', t, night)).join('')}
-${[96, 144, 240].map((t) => neo('neo-membres-bleu-nuit.svg', t, white)).join('')}
+${[NEO_MIN, 144, 240].map((t) => neo('neo.svg', t, night)).join('')}
+${[NEO_MIN, 144, 240].map((t) => neo('neo-membres-bleu-nuit.svg', t, white)).join('')}
 ${neo('neo-membres-bleu-nuit.svg', 144, c.css('color.neutral.100'))}
 </div>`,
   )
