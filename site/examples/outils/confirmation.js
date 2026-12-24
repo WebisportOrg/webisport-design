@@ -23,6 +23,8 @@ export default function (root) {
       setTimeout(() => {
         wait(false)
         trigger.disabled = false
+        // Désactivé, il avait perdu le focus que la fermeture lui rendait.
+        if (document.activeElement === document.body) trigger.focus()
         const succeeds = refused
         refused = !refused
         if (succeeds) {
