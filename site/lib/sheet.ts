@@ -42,8 +42,9 @@ import { readTags, type Tag } from '../../coherence/exemples.ts'
 import { readInventory } from '../../coherence/inventaires.ts'
 import { RULES_HEADER } from '../../coherence/regles.ts'
 import designPackage from '../../packages/design/package.json' with { type: 'json' }
+import { typeset } from './typeset.ts'
 
-export { PARTS, type Part }
+export { PARTS, type Part, typeset }
 export type Kind = SheetType
 export type Level = 'Floor' | 'Reflex' | 'Finish'
 
@@ -164,10 +165,11 @@ const RULES = /^docs\/design-system\/(socle|outils|publication)\/regles\.md$/
 /** Un fichier de ce dépôt cité par son adresse sur GitHub, sur une branche. */
 const ON_BRANCH = `${REPOSITORY}/blob/main/`
 
-/** Un lien de la doc : une Fiche ou des règles vers leur page, le reste vers GitHub, au tag. */
+/** Un lien de la doc : une Fiche ou des règles vers leur page, une page du site telle quelle, le reste
+ * vers GitHub, au tag. */
 function rewrite(href: string, from: string, github: string): string {
   const onBranch = href.startsWith(ON_BRANCH)
-  if (!onBranch && /^([a-z][a-z+.-]*:|#)/i.test(href)) return href
+  if (!onBranch && /^([a-z][a-z+.-]*:|#|\/)/i.test(href)) return href
   const i = href.indexOf('#')
   const [path, hash] = i < 0 ? [href, ''] : [href.slice(0, i), href.slice(i)]
   const target = onBranch
@@ -214,33 +216,10 @@ const CODE_OR_REFERENCES = new RegExp(
   'g',
 )
 
-const withoutHistory = (md: string) =>
+export const withoutHistory = (md: string) =>
   md
     .replace(PROVENANCE, '')
     .replace(CODE_OR_REFERENCES, (_, code: string | undefined) => code ?? '')
-
-// --- La typographie française (`french-typography`) ------------------------------------------------
-
-/** Ce qui ne se compose pas : le code et les balises, avec leurs adresses. */
-const NOT_TEXT = /(<code\b[\s\S]*?<\/code>|<[^>]+>)/
-
-/**
- * Le texte tel qu'il se montre : les Fiches s'écrivent avec des espaces et des apostrophes simples,
- * le site pose les insécables et l'apostrophe typographique. Prend du HTML ou du texte seul.
- */
-export const typeset = (html: string) =>
-  html
-    .split(NOT_TEXT)
-    .map((part, i) =>
-      i % 2 === 1
-        ? part
-        : part
-            .replace(/&#39;|'/g, '’')
-            .replace(/« /g, '«\u00a0')
-            .replace(/ (?=[»;:!?])/g, '\u00a0')
-            .replace(/(\d) (?=(?:px|dp|pt|mm|ms|s|€|%)(?![\p{L}\d]))/gu, '$1\u00a0'),
-    )
-    .join('')
 
 // --- La lecture -----------------------------------------------------------------------------------
 
@@ -251,6 +230,10 @@ const RULE =
 function parser(from: string, github: string) {
   const md = new Marked({
     gfm: true,
+    renderer: {
+      // Une Fiche n'écrit pas de balise dans une phrase : « Écusson du <Club> » nomme ce qui s'y met.
+      html: (t) => (t.block ? t.text : t.text.replace(/</g, '&lt;').replace(/>/g, '&gt;')),
+    },
     walkTokens(t) {
       if (t.type === 'link') t.href = rewrite(t.href, from, github)
     },
@@ -465,6 +448,10 @@ export function readSheet(
     },
   }
 }
+
+/** Les rubriques d'un texte écrit pour le site, lues comme celles d'une Fiche. */
+export const readSections = (body: string, from: string): Section[] =>
+  split(body, from, GITHUB).sections
 
 /** Les règles d'une partie, depuis son `regles.md` (récit 22). */
 export function readRules(

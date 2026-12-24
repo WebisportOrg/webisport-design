@@ -5,14 +5,16 @@
 //   pnpm site:verifier                                          tout le site
 //   pnpm site:verifier bouton socle/elevation                   ces Fiches seulement
 //   pnpm site:verifier bouton --themes webisport,jaune-bleu-nuit  et leurs exemples sous ces Thèmes
+//   pnpm site:verifier themes-de-club bien-demarrer             ces pages écrites à la main
 //
-// Une Fiche se nomme par son fichier, avec sa partie quand il y en a deux. Un Thème, par son `id` des
+// Une Fiche se nomme par son fichier, avec sa partie quand il y en a deux ; une page écrite à la main,
+// par son adresse (`principes`, `themes-de-club`, `bien-demarrer`, `contribuer`). Un Thème, par son `id` des
 // vecteurs (`packages/design/derivation/vecteurs.json`). La construction, `design:check` et les liens
 // portent toujours sur tout le site : ils durent quelques secondes. Le site se sert sur un port libre.
 import { spawn } from 'node:child_process'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { ALL_SHEETS, ALL_THEMES, isNamed } from '../site/verification/scope.ts'
+import { ALL_SHEETS, ALL_THEMES, isHandwritten, isNamed } from '../site/verification/scope.ts'
 import { serve } from '../site/verification/server.ts'
 
 const REPO = join(import.meta.dirname, '..')
@@ -27,9 +29,9 @@ const { positionals: sheets, values } = parseArgs({
   options: { themes: { type: 'string', default: '' } },
 })
 const themes = values.themes.split(',').filter(Boolean)
-for (const name of sheets) {
+for (const name of sheets.filter((name) => !isHandwritten(name))) {
   const matches = ALL_SHEETS.filter((e) => isNamed(e, name))
-  if (matches.length === 0) stop(`aucune Fiche « ${name} »`)
+  if (matches.length === 0) stop(`aucune Fiche ni page « ${name} »`)
   if (matches.length > 1)
     stop(`« ${name} » nomme ${matches.map((e) => `${e.part}/${e.slug}`).join(' et ')} : précisez`)
 }

@@ -1,9 +1,12 @@
 // La page d'une Fiche (spec #78) : son identité, l'aperçu, « Ce qui ne se négocie pas », puis les
-// rubriques dans l'ordre de la Fiche, et « Migration » repliée en dernier.
+// rubriques dans l'ordre de la Fiche, et « Migration » repliée en dernier. Une Fondation y gagne ses
+// visuels (`components/foundations/`).
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { Fragment } from 'react'
 import { LEVELS_ADDRESS, LevelTag, Prose, RenderBlock } from '../../../components/blocks.tsx'
-import { Preview } from '../../../components/example.tsx'
+import { PageThemePicker, Preview, ThemeStyles } from '../../../components/example.tsx'
+import { stageOf, visualsAfter } from '../../../components/foundations/index.tsx'
 import { Icon } from '../../../components/icon.tsx'
 import { KIND_NAMES, PART_NAMES, platformName } from '../../../components/labels.ts'
 import { PageSection, PageTitle, ReadingPage } from '../../../components/reading-page.tsx'
@@ -31,6 +34,8 @@ export default async function SheetRoute({ params }: Props) {
   const page = pageOf(part, slug)
   if (!page) notFound()
   const { migration } = page
+  const stage = stageOf(page.address)
+  const visuals = visualsAfter(page)
   const hasFloor = page.floor.do.length + page.floor.avoid.length > 0
   const sections = [
     ...(hasFloor ? [FLOOR] : []),
@@ -54,12 +59,21 @@ export default async function SheetRoute({ params }: Props) {
     >
       <Notice page={page} />
       {page.preview && <Preview part={page.part} tag={page.preview} />}
+      {page.kind === 'fondation' && <ThemeStyles />}
+      {stage === 'picker' && <PageThemePicker />}
+      {stage && stage !== 'picker' && <Preview part={stage.part} tag={stage} />}
       {hasFloor && <Floor page={page} />}
       {page.sections.map((s) => (
         <PageSection key={s.anchor} section={s}>
-          {s.blocks.map((b, i) => (
-            <RenderBlock key={i} block={b} part={page.part} title={s.title} />
-          ))}
+          {s.blocks.map((b, i) => {
+            const Visual = visuals.get(b)
+            return (
+              <Fragment key={i}>
+                <RenderBlock block={b} part={page.part} title={s.title} />
+                {Visual && <Visual />}
+              </Fragment>
+            )
+          })}
         </PageSection>
       ))}
       {migration && (

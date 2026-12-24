@@ -8,7 +8,7 @@
 //   /exemples/base.css                          les jetons, chaque Thème, les icônes et la base
 //
 // Une seule page vaut pour tous les Thèmes : ils sont dans la feuille de base, et `frame.js` en change
-// sur place. Rien n'est à inscrire ici : un exemple se découvre par ses fichiers.
+// sur place, ou en reçoit un que la page a calculé. Rien n'est à inscrire ici : un exemple se découvre par ses fichiers.
 import {
   cpSync,
   existsSync,
@@ -21,9 +21,10 @@ import {
 } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import { type Fragment, ICON_FOLDERS, readSheetImports } from '../../coherence/exemples.ts'
+import type { ResolvedTheme } from '../../packages/design/src/theme/index.ts'
 import { codeFor, frameAddress, readExamples, showsIdentity } from '../lib/examples.ts'
 import { PARTS, type Part } from '../lib/sheet.ts'
-import { THEME_KEY, WEBISPORT } from '../lib/theme.ts'
+import { THEME_KEY, themeCss, WEBISPORT } from '../lib/theme.ts'
 
 const HERE = import.meta.dirname
 const REPO = join(HERE, '../..')
@@ -45,27 +46,10 @@ const escape = (text: string) =>
 
 // --- Les Thèmes -----------------------------------------------------------------------------------
 
-interface Vector {
-  id: string
-  input: { color1: string; color2: string }
-  theme: Record<string, unknown>
-}
-
 const { themes } = JSON.parse(readFileSync(join(PACKAGE, 'derivation/vecteurs.json'), 'utf8')) as {
-  themes: Vector[]
+  themes: { id: string; input: { color1: string; color2: string }; theme: ResolvedTheme }[]
 }
 const jetons = readFileSync(join(PACKAGE, 'outils.css'), 'utf8')
-
-/** `themeSeries2` : `--ws-theme-series-2`. */
-const variableOf = (role: string) =>
-  `--ws-${role.replace(/([a-z])([A-Z0-9])/g, '$1-$2').toLowerCase()}`
-
-/** Les rôles d'un Thème résolu, tels que les vecteurs les donnent : ceux que la feuille connaît. */
-const themeCss = ({ id, theme }: Vector) =>
-  `[data-theme="${id}"] {\n${Object.entries(theme)
-    .filter(([role]) => jetons.includes(`${variableOf(role)}:`))
-    .map(([role, value]) => `  ${variableOf(role)}: ${value};\n`)
-    .join('')}}\n`
 
 // --- Les feuilles ---------------------------------------------------------------------------------
 
@@ -180,7 +164,7 @@ function build(): number {
     'base.css',
     [
       jetons,
-      ...themes.map(themeCss),
+      ...themes.map(({ id, theme }) => themeCss(id, theme)),
       ...icons.map((f) => {
         const name = basename(f, '.svg')
         return `.ws-icon--${name} { mask-image: url("/exemples/icones/${name}.svg"); }`
@@ -193,7 +177,7 @@ function build(): number {
 
   cpSync(join(HERE, 'images'), join(OUTPUT, 'images'), { recursive: true })
   cpSync(join(PACKAGE, 'identite/embleme.svg'), join(OUTPUT, 'images/embleme.svg'))
-  rmSync(join(OUTPUT, 'images/ecusson.svg'))
+  // `images/ecusson.svg` reste tel quel : `frame.js` y pose les deux couleurs d'un Thème calculé.
   for (const { id, input } of themes)
     write(
       `images/ecusson-${id}.svg`,

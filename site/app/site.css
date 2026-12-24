@@ -1,7 +1,8 @@
 /* Le site de documentation (ADR 0017) : un Support de la Gamme Outils, à l'identité Webisport. Une
    seule feuille importée, le pont Tailwind des Outils ; aucune valeur ici, seulement ses variables
-   `--ws-*`. L'habillage est neutre en attendant celui que Victor retient (#80, #85) ; les deux
-   variantes à comparer sont dans `skins/`, et ne changent pas la structure des pages. */
+   `--ws-*`. L'habillage « Tableau de bord » (#80) : la couleur est dans la navigation, la barre de tête
+   et l'arbre forment un seul chrome, comme la Barre latérale de Webigestion ; le contenu est clair,
+   une Carte par rubrique, détachée du fond par le relief doux. */
 @import "@webisport/design/tailwind.css";
 
 /* --- La base ------------------------------------------------------------------------------------ */
@@ -38,7 +39,7 @@ a {
 
 code {
   padding: 0 var(--ws-space-4);
-  background: var(--ws-line);
+  background: var(--ws-background);
   border-radius: var(--ws-radius-control);
   overflow-wrap: anywhere;
 }
@@ -86,23 +87,26 @@ details[open] > summary > .site-icon {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ws-space-12) var(--ws-space-24);
-  padding: var(--ws-space-12) var(--ws-space-24);
-  background: var(--ws-surface);
-  border-bottom: 1px solid var(--ws-line);
+  padding: var(--ws-space-8) var(--ws-space-24) var(--ws-space-8) var(--ws-space-16);
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
 }
 
 .site-brand {
   display: flex;
   align-items: center;
-  gap: var(--ws-space-4);
+  gap: var(--ws-space-12);
   min-height: var(--ws-control-height);
-  color: var(--ws-text);
+  color: inherit;
   text-decoration: none;
 }
 
-/* L'Emblème garde autour de lui un quart de sa taille (`emblem-altered`). */
+/* L'Emblème se pose sur une pastille blanche, qui garde libre autour de lui un quart de sa taille
+   (`emblem-altered`, ADR 0010). */
 .site-brand__emblem {
   padding: var(--ws-space-8);
+  background: var(--ws-focus-backing);
+  border-radius: var(--ws-radius-full);
 }
 
 .site-brand__name {
@@ -130,7 +134,7 @@ details[open] > summary > .site-icon {
   min-height: var(--ws-control-height);
   padding: 0 var(--ws-space-12);
   border-radius: var(--ws-radius-control);
-  color: var(--ws-text);
+  color: inherit;
   font-size: var(--ws-font-size-body-dense);
   font-weight: var(--ws-font-weight-semibold);
   line-height: var(--ws-line-height-body-dense);
@@ -138,14 +142,13 @@ details[open] > summary > .site-icon {
 }
 
 .site-nav a:hover {
-  background: var(--ws-background);
+  background: var(--ws-chrome-veil);
 }
 
-/* L'élément actif : la Teinte du Thème et un soulignement, jamais la couleur seule. */
+/* L'élément actif : une forme blanche sur le chrome, comme l'entrée courante de l'arbre. */
 .site-nav a[aria-current] {
-  background: var(--ws-theme-tint);
+  background: var(--ws-surface);
   color: var(--ws-colored-text);
-  text-decoration: underline;
 }
 
 .site-search {
@@ -167,7 +170,7 @@ details[open] > summary > .site-icon {
   height: var(--ws-control-height);
   padding: 0 var(--ws-space-12) 0 var(--ws-space-32);
   background: var(--ws-surface);
-  border: 1px solid var(--ws-field-border);
+  border: 1px solid var(--ws-surface);
   border-radius: var(--ws-radius-control);
   color: var(--ws-text);
   font-size: var(--ws-font-size-body-dense);
@@ -194,6 +197,7 @@ details[open] > summary > .site-icon {
   border: 1px solid var(--ws-line);
   border-radius: var(--ws-radius-card);
   box-shadow: var(--ws-shadow-soft);
+  color: var(--ws-text);
   font-size: var(--ws-font-size-body-dense);
   line-height: var(--ws-line-height-body-dense);
 }
@@ -214,7 +218,7 @@ details[open] > summary > .site-icon {
 }
 
 .site-version {
-  color: var(--ws-text-muted);
+  color: inherit;
   font-size: var(--ws-font-size-detail);
   line-height: var(--ws-line-height-detail);
 }
@@ -270,7 +274,7 @@ details[open] > summary > .site-icon {
   display: block;
   padding: var(--ws-space-4) var(--ws-space-8) var(--ws-space-4) var(--ws-space-24);
   border-radius: var(--ws-radius-control);
-  color: var(--ws-text);
+  color: inherit;
   text-decoration: none;
 }
 
@@ -278,33 +282,36 @@ details[open] > summary > .site-icon {
   font-weight: var(--ws-font-weight-semibold);
 }
 
-.site-tree__entry--upcoming {
-  color: var(--ws-text-muted);
-}
-
 .site-tree__note {
   font-size: var(--ws-font-size-caption);
 }
 
-a.site-tree__entry:hover,
-.site-tree summary:hover {
-  background: var(--ws-surface);
+.site-tree :is(a.site-tree__entry, summary):hover {
+  background: var(--ws-chrome-veil);
 }
 
+/* L'entrée courante de la Barre latérale : une forme blanche, un filet d'accent à sa gauche. */
 .site-tree a.site-tree__entry[aria-current] {
-  background: var(--ws-theme-tint);
+  padding-left: calc(var(--ws-space-24) - 4px);
+  background: var(--ws-surface);
+  border-left: 4px solid var(--ws-accent);
   color: var(--ws-colored-text);
   font-weight: var(--ws-font-weight-semibold);
-  text-decoration: underline;
 }
 
 /* --- La page de lecture ------------------------------------------------------------------------- */
 
 .site-page {
   display: grid;
-  grid-template-columns: 264px minmax(0, 1fr) 216px;
+  grid-template-columns: 280px minmax(0, 1fr) 216px;
   gap: var(--ws-space-32);
-  padding: 0 var(--ws-space-24);
+  padding-right: var(--ws-space-24);
+}
+
+/* L'arbre, au chrome jusqu'en bas de la page. */
+.site-page__tree {
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
 }
 
 .site-page__tree > .site-tree,
@@ -314,6 +321,12 @@ a.site-tree__entry:hover,
   max-height: 100vh;
   overflow-y: auto;
   padding: var(--ws-space-24) 0;
+}
+
+.site-page__tree > .site-tree {
+  padding-inline: var(--ws-space-16);
+  scrollbar-color: var(--ws-on-chrome) transparent;
+  scrollbar-width: thin;
 }
 
 .site-page__main {
@@ -336,8 +349,8 @@ a.site-tree__entry:hover,
 
 .site-title {
   font-family: var(--ws-font-display);
-  font-size: var(--ws-font-size-title-1);
-  line-height: var(--ws-line-height-title-1);
+  font-size: var(--ws-font-size-display);
+  line-height: var(--ws-line-height-display);
   text-transform: uppercase;
   text-wrap: balance;
 }
@@ -359,13 +372,25 @@ a.site-tree__entry:hover,
   gap: var(--ws-space-4);
 }
 
+/* L'identité de la Fiche : une rangée de cases, comme une Liste de définitions. */
 .site-identity {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--ws-space-12) var(--ws-space-32);
-  padding-top: var(--ws-space-16);
+  margin-top: var(--ws-space-24);
+  padding: var(--ws-space-16) 0;
+  background: var(--ws-surface);
+  border-radius: var(--ws-radius-card);
+  box-shadow: var(--ws-shadow-soft);
   font-size: var(--ws-font-size-body-dense);
   line-height: var(--ws-line-height-body-dense);
+}
+
+.site-identity > div {
+  flex: 1 1 auto;
+  padding: 0 var(--ws-space-24);
+}
+
+.site-identity > div + div {
+  border-left: 1px solid var(--ws-line);
 }
 
 .site-identity dt {
@@ -398,22 +423,30 @@ a.site-tree__entry:hover,
   color: var(--ws-success);
 }
 
+/* Un Avis : une surface, le filet de son sujet à gauche. Dans une rubrique, il perd son relief. */
 .site-notice {
   display: flex;
   gap: var(--ws-space-12);
   margin-top: var(--ws-space-24);
-  padding: var(--ws-space-16);
+  padding: var(--ws-space-12) var(--ws-space-16);
   background: var(--ws-surface);
-  border: 1px solid var(--ws-warning-solid);
-  border-radius: var(--ws-radius-card);
+  border: 1px solid var(--ws-line);
+  border-left: 4px solid var(--ws-line-strong);
+  border-radius: var(--ws-radius-control);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
 }
 
-.site-notice .site-icon {
+.site-notice[data-tone="warning"] {
+  border-left-color: var(--ws-warning-solid);
+}
+
+.site-notice[data-tone="warning"] .site-icon {
   color: var(--ws-warning);
 }
 
 .site-notice[data-tone="error"] {
-  border-color: var(--ws-error-solid);
+  border-left-color: var(--ws-error-solid);
 }
 
 .site-notice[data-tone="error"] .site-icon {
@@ -422,15 +455,35 @@ a.site-tree__entry:hover,
 
 /* --- Les rubriques ------------------------------------------------------------------------------ */
 
-.site-section,
-.site-floor,
-.site-introduction {
-  margin-top: var(--ws-space-32);
+/* Une Carte par rubrique : `site-card` porte la surface et le relief, partout où le site en pose une. */
+:is(
+  .site-card,
+  .site-section,
+  .site-floor,
+  .site-introduction,
+  .site-preview,
+  .site-migration,
+  .home-kind,
+  .home-news
+) {
+  padding: var(--ws-space-24);
+  background: var(--ws-surface);
+  border-radius: var(--ws-radius-card);
+  box-shadow: var(--ws-shadow-soft);
+}
+
+:is(.site-section, .site-floor, .site-introduction, .site-preview, .site-migration) {
+  margin-top: var(--ws-space-24);
+}
+
+/* « Ce qui ne se négocie pas » est l'information principale : la Carte Mise en avant. */
+.site-floor {
+  border: 1px solid var(--ws-colored-text);
 }
 
 .site-section__title {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--ws-space-8);
   padding-bottom: var(--ws-space-12);
   font-family: var(--ws-font-display);
@@ -451,9 +504,18 @@ a.site-tree__entry:hover,
   transform: skewX(var(--ws-band-marker-skew));
 }
 
+/* Le numéro d'une rubrique, dans le disque des sections d'un formulaire. */
 .site-section__number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--ws-theme-tint);
+  border-radius: var(--ws-radius-full);
   color: var(--ws-colored-text);
-  font-size: var(--ws-font-size-title-3);
+  font-size: var(--ws-font-size-label);
+  line-height: var(--ws-line-height-label);
 }
 
 .site-section__body > * + *,
@@ -519,7 +581,7 @@ a.site-tree__entry:hover,
 
 .site-table th {
   padding: var(--ws-space-8) var(--ws-space-12);
-  border-bottom: 1px solid var(--ws-line-strong);
+  background: var(--ws-background);
   font-family: var(--ws-font-display);
   font-size: var(--ws-font-size-label);
   font-weight: var(--ws-font-weight-regular);
@@ -539,6 +601,11 @@ a.site-tree__entry:hover,
 /* Une cellule n'étire pas ses codes : le tableau défile plutôt que de couper une valeur. */
 .site-table code {
   overflow-wrap: normal;
+}
+
+/* Un échantillon plus haut que son texte : la ligne entière se centre sur lui. */
+.site-table tr:has(.site-sample, .fd-pair) td {
+  vertical-align: middle;
 }
 
 .site-token {
@@ -603,7 +670,8 @@ a.site-tree__entry:hover,
 
 /* --- Les exemples ------------------------------------------------------------------------------- */
 
-/* Le sélecteur reste en vue : on compare un exemple d'un Club à l'autre sans remonter. */
+/* Le sélecteur reste en vue : on compare un exemple d'un Club à l'autre sans remonter. Il flotte sur la
+   page qui défile dessous : une surface, le relief doux et un filet (Fondation Élévation). */
 .site-theme {
   position: sticky;
   z-index: 1;
@@ -613,9 +681,11 @@ a.site-tree__entry:hover,
   align-items: center;
   gap: var(--ws-space-4) var(--ws-space-12);
   margin-top: var(--ws-space-24);
-  padding: var(--ws-space-8) 0;
-  background: var(--ws-background);
-  border-bottom: 1px solid var(--ws-line-strong);
+  padding: var(--ws-space-12) var(--ws-space-24);
+  background: var(--ws-surface);
+  border: 1px solid var(--ws-line);
+  border-radius: var(--ws-radius-card);
+  box-shadow: var(--ws-shadow-soft);
   font-size: var(--ws-font-size-body-dense);
   line-height: var(--ws-line-height-body-dense);
 }
@@ -664,14 +734,15 @@ html:has(.site-theme) {
   line-height: var(--ws-line-height-caption);
 }
 
-.site-preview {
-  margin-top: var(--ws-space-16);
+/* L'aperçu est lui-même la Carte : son cadre n'a pas de filet. */
+.site-preview > .site-frame {
+  border: 0;
 }
 
 .site-frame {
   overflow: hidden;
   background: var(--ws-surface);
-  border: 1px solid var(--ws-line-strong);
+  border: 1px solid var(--ws-line);
   border-radius: var(--ws-radius-card);
 }
 
@@ -848,13 +919,6 @@ html:has(.site-theme) {
   color: var(--ws-colored-text);
 }
 
-.site-migration {
-  margin-top: var(--ws-space-32);
-  padding: var(--ws-space-16);
-  background: var(--ws-surface);
-  border-radius: var(--ws-radius-card);
-}
-
 .site-migration summary {
   display: flex;
   flex-wrap: wrap;
@@ -884,7 +948,10 @@ html:has(.site-theme) {
 
 .site-toc__title {
   padding: var(--ws-space-8) 0;
-  font-weight: var(--ws-font-weight-semibold);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-label);
+  line-height: var(--ws-line-height-label);
+  text-transform: uppercase;
 }
 
 .site-toc a {
@@ -907,6 +974,11 @@ html:has(.site-theme) {
   gap: var(--ws-space-4) var(--ws-space-16);
   padding: var(--ws-space-12) 0;
   border-bottom: 1px solid var(--ws-line);
+}
+
+.site-entries li:last-child {
+  padding-bottom: 0;
+  border: 0;
 }
 
 .site-entries :is(a, .site-entries__upcoming) {
@@ -985,11 +1057,22 @@ html:has(.site-theme) {
   padding-top: var(--ws-space-24);
 }
 
+/* Les chiffres clés, en Cartes de chiffres : la pastille, le chiffre, le filet du sujet « Club ». */
 .home-figures {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--ws-space-16);
   padding-top: var(--ws-space-32);
+}
+
+.home-figures > li {
+  display: grid;
+  justify-items: center;
+  padding: var(--ws-space-16) var(--ws-space-16) var(--ws-space-12);
+  background: var(--ws-surface);
+  border-bottom: 4px solid var(--ws-chrome);
+  border-radius: var(--ws-radius-card);
+  box-shadow: var(--ws-shadow-soft);
 }
 
 .home-figures strong {
@@ -1001,26 +1084,27 @@ html:has(.site-theme) {
 }
 
 .home-figures__disc {
-  display: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--ws-space-8);
+  background: var(--ws-theme-tint);
+  border-radius: var(--ws-radius-full);
+  color: var(--ws-colored-text);
+}
+
+.home-figures__label {
+  font-size: var(--ws-font-size-body-dense);
+  font-weight: var(--ws-font-weight-semibold);
 }
 
 .home-section {
   padding-top: var(--ws-space-48);
 }
 
-.home-starts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: var(--ws-space-24);
-}
-
-.home-starts a {
-  font-weight: var(--ws-font-weight-semibold);
-}
-
-.home-part {
-  padding: var(--ws-space-24) 0;
-  border-top: 1px solid var(--ws-line-strong);
+.home-part + .home-part {
+  padding-top: var(--ws-space-32);
 }
 
 .home-part__intro h3 {
@@ -1045,7 +1129,7 @@ html:has(.site-theme) {
 }
 
 .home-kind h4 {
-  padding-bottom: var(--ws-space-4);
+  padding-bottom: var(--ws-space-12);
   font-weight: var(--ws-font-weight-semibold);
 }
 
@@ -1056,6 +1140,8 @@ html:has(.site-theme) {
 
 .home-kind li {
   padding: var(--ws-space-4) 0;
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
   break-inside: avoid;
 }
 
@@ -1065,6 +1151,25 @@ html:has(.site-theme) {
 
 .home-news p + p {
   padding-top: var(--ws-space-8);
+}
+
+/* Les Composants prennent la place, les Fondations et les Modèles tiennent en une colonne. */
+@media (min-width: 1024px) {
+  .home-part__kinds:has([data-kind="composant"]) {
+    grid-template: auto 1fr / minmax(0, 3fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .home-kind[data-kind="composant"] {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .home-part__kinds:has([data-kind="composant"])
+    .home-kind:is([data-kind="fondation"], [data-kind="modele"])
+    ul {
+    columns: auto;
+  }
 }
 
 /* --- Le pied de page ---------------------------------------------------------------------------- */
@@ -1096,7 +1201,7 @@ html:has(.site-theme) {
 
 @media (max-width: 1279px) {
   .site-page {
-    grid-template-columns: 248px minmax(0, 1fr);
+    grid-template-columns: 264px minmax(0, 1fr);
   }
 
   .site-page__toc {
@@ -1163,8 +1268,10 @@ html:has(.site-theme) {
     display: grid;
     gap: var(--ws-space-24);
     padding: var(--ws-space-16);
-    background: var(--ws-surface);
-    border-bottom: 1px solid var(--ws-line);
+    max-height: 80vh;
+    overflow-y: auto;
+    background: var(--ws-chrome);
+    border-top: 1px solid var(--ws-on-chrome);
     box-shadow: var(--ws-shadow-soft);
   }
 
@@ -1219,7 +1326,46 @@ html:has(.site-theme) {
     gap: var(--ws-space-8);
   }
 
-  .home-figures :is(strong, .home-figures__label) {
-    display: block;
+  .home-figures > li {
+    padding: var(--ws-space-12) var(--ws-space-4);
+  }
+
+  .site-title {
+    font-size: var(--ws-font-size-title-1);
+    line-height: var(--ws-line-height-title-1);
+  }
+
+  /* L'intérieur d'une Carte passe à 16 px sur téléphone (Fondation Espacement). */
+  :is(
+    .site-card,
+    .site-section,
+    .site-floor,
+    .site-introduction,
+    .site-preview,
+    .site-migration,
+    .home-kind,
+    .home-news
+  ) {
+    padding: var(--ws-space-16);
+  }
+
+  .site-identity {
+    display: grid;
+    gap: var(--ws-space-12);
+  }
+
+  .site-identity > div {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: center;
+    padding: 0 var(--ws-space-16);
+  }
+
+  .site-identity > div + div {
+    border: 0;
+  }
+
+  .site-theme {
+    padding: var(--ws-space-8) var(--ws-space-16);
   }
 }

@@ -4,8 +4,11 @@
 // Releases de GitHub (`releases.ts`). Repris de Katalyx (`site/lib/donnees.ts`).
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { isPrimitive, readSource, type Token, tokensOf as tokenNames } from '../../chaine/lire.ts'
+import { cssValue } from '../../chaine/sorties.ts'
 import { readDoc, sheets } from '../../coherence/doc.ts'
 import { type Fragment, readSheetImports, type Tag } from '../../coherence/exemples.ts'
+import type { ResolvedTheme } from '../../packages/design/src/theme/index.ts'
 import { type ExampleSheet, readExamples } from './examples.ts'
 import { loadReleases, type Releases } from './releases.ts'
 import {
@@ -22,7 +25,10 @@ import {
   type Term,
   typeset,
   VERSION,
+  withoutHistory,
 } from './sheet.ts'
+import { readTasks } from './tasks.ts'
+import { roleOf, WEBISPORT } from './theme.ts'
 
 const REPO = join(process.cwd(), '..')
 const doc = readDoc(REPO)
@@ -74,33 +80,42 @@ const RULE_ADDRESSES = new Map(
 )
 export const ruleAddress = (identifier: string) => RULE_ADDRESSES.get(identifier)
 
-// --- Les jetons consommés (récit 34) --------------------------------------------------------------
+// --- Les jetons ----------------------------------------------------------------------------------
 
-interface TokenGroup {
-  [name: string]: TokenGroup | unknown
-}
-
-/** Les jetons d'un fichier de la source, avec leur valeur brute (`{color.neutral.0}`). */
-function readTokens(file: string): Map<string, unknown> {
-  const found = new Map<string, unknown>()
-  const walk = (group: TokenGroup, prefix: string) => {
-    for (const [name, value] of Object.entries(group)) {
-      if (name.startsWith('$') || typeof value !== 'object' || value === null) continue
-      if ('$value' in value) found.set(`${prefix}${name}`, value.$value)
-      else walk(value as TokenGroup, `${prefix}${name}.`)
-    }
-  }
-  walk(JSON.parse(readRepo(`tokens/${file}.tokens.json`)) as TokenGroup, '')
+const source = await readSource(join(REPO, 'tokens'))
+/** Les jetons d'une partie sous l'identité Webisport ; le Socle ne nomme que des primitifs. */
+export const tokensOf = (part: Part) =>
+  source.appliquer({ gamme: part === 'socle' ? 'outils' : part, club: WEBISPORT })
+export function token(name: string, part: Part = 'outils'): Token {
+  const found = tokensOf(part).get(name)
+  if (!found) throw new Error(`${name} : jeton absent de la source`)
   return found
 }
-
-const ROLES: Partial<Record<Part, Map<string, unknown>>> = {
-  outils: readTokens('outils'),
-  publication: readTokens('publication'),
+/** La valeur CSS d'un jeton. */
+export const valueOf = (name: string, part: Part = 'outils') => cssValue(token(name, part))
+/** Une mesure en pixels, comme les Fiches l'écrivent. */
+export function pixelsOf(name: string, part: Part = 'outils'): number {
+  const t = token(name, part)
+  if (t.type !== 'dimension') throw new Error(`${name} : ce n’est pas une mesure`)
+  return t.valeur.value
 }
-/** Les rôles du Thème résolu : ils n'ont pas de primitive, la Fiche Couleur les explique. */
-const THEME_ROLES = readTokens('club-webisport')
+
+/** Les rôles du Thème résolu, tels que la source les décrit. */
+export const THEME_ROLES = tokenNames(source.fichiers.get('club-webisport.tokens.json')).map(
+  (role) => {
+    const { description = '', ext } = token(role)
+    const written = (text: string) => typeset(withoutHistory(text))
+    return { role, description: written(description), usage: written(ext.usage ?? '') }
+  },
+)
+const isThemeRole = (name: string) => THEME_ROLES.some((r) => r.role === name)
+
+// --- Les jetons consommés (récit 34) --------------------------------------------------------------
+
+/** Les rôles du Thème résolu n'ont pas de primitive : la Fiche Couleur les explique. */
 const THEME_ADDRESS = '/socle/couleur/#le-thème-de-club'
+/** Trois arrondis n'ont pas encore de Fondation (#86) : la Fiche Bouton en dit l'emploi pour tous. */
+const RADIUS_ADDRESS = '/outils/bouton/#conventions-communes-des-contrôles'
 
 /** L'endroit où une Fondation du Socle donne chaque primitive : sa page et son sous-titre. */
 const PRIMITIVE_ADDRESSES = new Map(
@@ -121,22 +136,76 @@ const PRIMITIVE_ADDRESSES = new Map(
 )
 
 /** La Fondation d'un jeton qu'une Fiche de Gamme consomme. */
-export function foundationOf(part: Part, token: string): string | undefined {
-  if (THEME_ROLES.has(token)) return part === 'socle' ? undefined : THEME_ADDRESS
-  const primitive = /^\{(.+)\}$/.exec(String(ROLES[part]?.get(token) ?? ''))?.[1]
-  return primitive ? PRIMITIVE_ADDRESSES.get(primitive) : undefined
+export function foundationOf(part: Part, name: string): string | undefined {
+  if (part === 'socle') return undefined
+  if (isThemeRole(name)) return THEME_ADDRESS
+  const primitive = tokensOf(part).get(name)?.alias ?? ''
+  return (
+    PRIMITIVE_ADDRESSES.get(primitive) ??
+    (primitive.startsWith('dimension.radius-') ? RADIUS_ADDRESS : undefined)
+  )
 }
 
 // --- Les exemples (récits 27 à 40) ----------------------------------------------------------------
 
-/** L'identité Webisport puis chaque Thème de référence, avec le cas qu'il éprouve. */
-export const THEMES = Object.entries(
-  (
-    JSON.parse(readRepo('tokens/themes-de-reference.json')) as {
-      themes: Record<string, { name: string; case: string }>
-    }
-  ).themes,
-).map(([id, { name, case: hardCase }]) => ({ id, name, case: typeset(hardCase) }))
+/** Un Thème de référence : ses deux couleurs, le cas qu'il éprouve et son Thème résolu. */
+export interface ReferenceTheme {
+  id: string
+  name: string
+  case: string
+  input: { color1: string; color2: string }
+  theme: ResolvedTheme
+}
+
+const { themes: vectors, pairs } = JSON.parse(
+  readRepo('packages/design/derivation/vecteurs.json'),
+) as {
+  themes: Omit<ReferenceTheme, 'case'>[]
+  pairs: { foreground: string; background: string; min: number }[]
+}
+const { themes: references } = JSON.parse(readRepo('tokens/themes-de-reference.json')) as {
+  themes: Record<string, { case: string }>
+}
+
+/** L'identité Webisport puis chaque Thème de référence, pris aux vecteurs du paquet. */
+export const THEMES: ReferenceTheme[] = vectors.map(({ id, name, input, theme }) => ({
+  id,
+  name,
+  input,
+  theme,
+  case: typeset(references[id]?.case ?? ''),
+}))
+/** Ce que le sélecteur en demande. */
+export const THEME_CHOICES = THEMES.map(({ id, name, case: hardCase }) => ({
+  id,
+  name,
+  case: hardCase,
+}))
+export function referenceTheme(id: string): ReferenceTheme {
+  const theme = THEMES.find((t) => t.id === id)
+  if (!theme) throw new Error(`${id} : aucun Thème de référence`)
+  return theme
+}
+
+/** Les paires que tout Thème résolu tient, par leurs rôles ; un fond du Socle a son nom et sa valeur. */
+export const THEME_PAIRS = pairs.map(({ foreground, background, min }) => {
+  const fixed = background.startsWith('#')
+  const role = fixed
+    ? [...tokensOf('outils').values()].find(
+        (t) => !isPrimitive(t.nom) && t.type === 'color' && cssValue(t) === background,
+      )?.nom
+    : roleOf(background)
+  if (!role) throw new Error(`${background} : aucun rôle des Outils n’a cette couleur`)
+  return {
+    foreground: roleOf(foreground),
+    background: role,
+    ...(fixed ? { fixed: background } : {}),
+    min,
+  }
+})
+
+/** « Bien démarrer », ses commandes à la version du site. */
+export const TASKS = readTasks(REPO, referenceTheme('jaune-bleu-nuit').input)
 
 const exampleSheets = new Map<string, ExampleSheet>()
 
