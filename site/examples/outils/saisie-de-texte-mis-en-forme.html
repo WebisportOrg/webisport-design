@@ -364,3 +364,998 @@ Tout suit [la charte du Club](https://example.com/charte).</textarea>
   <p>Un *mot en italique*, un `code` et une ![image](photo.jpg) restent tels quels.</p>
   <p>&gt; Une citation aussi.</p>
 </div>
+
+<!-- exemple visuelle : La Visuelle : le texte se met en forme à l’écran, sans syntaxe -->
+<div class="ws-text-field ws-rich-text-field ws-rich-text-field--visual">
+  <span class="ws-field__label" id="visuelle-libelle">Description</span>
+  <div class="ws-rich-text-field__toolbar" role="toolbar" aria-label="Mise en forme de Description" aria-controls="visuelle">
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en titre" title="Mettre en titre" aria-pressed="false" aria-keyshortcuts="Control+Alt+2 Meta+Alt+2" data-command="title">
+        <span class="ws-icon ws-icon--title" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en sous-titre" title="Mettre en sous-titre" aria-pressed="false" aria-keyshortcuts="Control+Alt+3 Meta+Alt+3" data-command="subtitle" tabindex="-1">
+        <span class="ws-icon ws-icon--text_fields" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en gras" title="Mettre en gras" aria-pressed="false" aria-keyshortcuts="Control+B Meta+B" data-command="bold" tabindex="-1">
+        <span class="ws-icon ws-icon--format_bold" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en italique" title="Mettre en italique" aria-pressed="false" aria-keyshortcuts="Control+I Meta+I" data-command="italic" tabindex="-1">
+        <span class="ws-icon ws-icon--format_italic" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Souligner" title="Souligner" aria-pressed="false" aria-keyshortcuts="Control+U Meta+U" data-command="underline" tabindex="-1">
+        <span class="ws-icon ws-icon--format_underlined" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Faire une liste à puces" title="Faire une liste à puces" aria-pressed="false" aria-keyshortcuts="Control+Shift+8 Meta+Shift+8" data-command="bullets" tabindex="-1">
+        <span class="ws-icon ws-icon--format_list_bulleted" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Faire une liste numérotée" title="Faire une liste numérotée" aria-pressed="false" aria-keyshortcuts="Control+Shift+7 Meta+Shift+7" data-command="numbers" tabindex="-1">
+        <span class="ws-icon ws-icon--format_list_numbered" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en citation" title="Mettre en citation" aria-pressed="false" aria-keyshortcuts="Control+Shift+9 Meta+Shift+9" data-command="quote" tabindex="-1">
+        <span class="ws-icon ws-icon--format_quote" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Insérer un lien" title="Insérer un lien" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" data-command="link" tabindex="-1">
+        <span class="ws-icon ws-icon--link" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Annuler la dernière modification" title="Annuler la dernière modification" aria-disabled="true" aria-keyshortcuts="Control+Z Meta+Z" data-command="undo" tabindex="-1">
+        <span class="ws-icon ws-icon--undo" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Rétablir la modification" title="Rétablir la modification" aria-disabled="true" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z" data-command="redo" tabindex="-1">
+        <span class="ws-icon ws-icon--redo" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Effacer la mise en forme" title="Effacer la mise en forme" data-command="clear" tabindex="-1">
+        <span class="ws-icon ws-icon--format_clear" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="ws-rich-text ws-rich-text-field__zone" id="visuelle" contenteditable="true" role="textbox" aria-multiline="true" tabindex="0" aria-labelledby="visuelle-libelle" aria-describedby="visuelle-aide visuelle-clavier">
+    <h2>Un tournoi pour les familles</h2>
+    <p>Le Club réunit <strong>douze équipes</strong> au stade des Lavandes, <em>de 10&nbsp;h à 17&nbsp;h</em>.</p>
+    <h3>Ce qu’on y trouve</h3>
+    <ul>
+      <li>une buvette tenue par les parents</li>
+      <li>un atelier pour les plus jeunes</li>
+    </ul>
+    <blockquote>On vient pour jouer, on reste pour l’ambiance.</blockquote>
+    <p>Pour aider, <a href="https://example.com/benevoles">inscrivez-vous comme bénévole</a>.</p>
+  </div>
+  <p class="ws-visually-hidden" id="visuelle-clavier">Alt + F10 mène à la barre de mise en forme, Échap en revient.</p>
+  <p class="ws-field__help" id="visuelle-aide">Ce texte se lit dans l’application du Club et sur son site.</p>
+  <details class="ws-disclosure ws-disclosure--simple">
+    <summary class="ws-disclosure__summary">
+      <span class="ws-icon ws-icon--chevron_right ws-disclosure__chevron" aria-hidden="true"></span>
+      <span class="ws-disclosure__text"><span class="ws-disclosure__title">Raccourcis clavier</span></span>
+    </summary>
+    <div class="ws-disclosure__content">
+      <ul class="ws-rich-text-field__help">
+        <li>Aller à la barre de mise en forme&nbsp;: Alt + F10, puis Échap pour en revenir</li>
+        <li>Titre et sous-titre&nbsp;: Ctrl + Alt + 2 et Ctrl + Alt + 3</li>
+        <li>Gras, italique, souligné&nbsp;: Ctrl + B, Ctrl + I, Ctrl + U</li>
+        <li>Listes à puces et numérotée&nbsp;: Ctrl + Maj + 8 et Ctrl + Maj + 7</li>
+        <li>Citation&nbsp;: Ctrl + Maj + 9</li>
+        <li>Lien&nbsp;: Ctrl + K</li>
+        <li>Annuler et rétablir&nbsp;: Ctrl + Z et Ctrl + Maj + Z</li>
+        <li>Aller à la ligne sans changer de paragraphe&nbsp;: Maj + Entrée</li>
+      </ul>
+      <p>Sur Mac, ⌘ remplace Ctrl, et Option remplace Alt.</p>
+    </div>
+  </details>
+</div>
+
+<dialog class="ws-dialog" data-link-dialog id="visuelle-lien" aria-labelledby="visuelle-lien-titre">
+  <div class="ws-dialog__head">
+    <h2 class="ws-dialog__title" id="visuelle-lien-titre">Insérer un lien</h2>
+    <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="visuelle-lien" aria-label="Fermer la fenêtre">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+  <form class="ws-dialog__form" novalidate>
+    <div class="ws-dialog__body">
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="visuelle-lien-adresse">Adresse</label>
+        <input class="ws-text-field__input" id="visuelle-lien-adresse" name="address" type="text" inputmode="url" autocomplete="off" required aria-describedby="visuelle-lien-adresse-aide visuelle-lien-adresse-erreur" />
+        <p class="ws-field__help" id="visuelle-lien-adresse-aide">Une page web, une adresse e-mail ou un numéro de téléphone.</p>
+        <p class="ws-field__error" id="visuelle-lien-adresse-erreur" hidden>
+          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+          Cette adresse n’est pas reconnue. Écrivez une page web, une adresse e-mail ou un numéro de téléphone.
+        </p>
+      </div>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="visuelle-lien-texte">Texte du lien</label>
+        <input class="ws-text-field__input" id="visuelle-lien-texte" name="text" type="text" autocomplete="off" required aria-describedby="visuelle-lien-texte-erreur" />
+        <p class="ws-field__error" id="visuelle-lien-texte-erreur" hidden>
+          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+          Le texte du lien est vide. Écrivez où il mène.
+        </p>
+      </div>
+    </div>
+    <div class="ws-dialog__foot">
+      <button type="button" class="ws-button ws-button--quiet ws-dialog__aside" data-remove hidden>
+        <span class="ws-button__label">Retirer le lien</span>
+      </button>
+      <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="visuelle-lien">
+        <span class="ws-button__label">Annuler</span>
+      </button>
+      <button type="submit" class="ws-button">
+        <span class="ws-button__label">Insérer le lien</span>
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<!-- exemple visuelle-telephone [telephone] : Sur téléphone, la barre passe à la ligne entre deux groupes -->
+<div class="ws-text-field ws-rich-text-field ws-rich-text-field--visual">
+  <span class="ws-field__label" id="mobile-libelle">Description</span>
+  <div class="ws-rich-text-field__toolbar" role="toolbar" aria-label="Mise en forme de Description" aria-controls="mobile">
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en titre" title="Mettre en titre" aria-pressed="false" aria-keyshortcuts="Control+Alt+2 Meta+Alt+2" data-command="title">
+        <span class="ws-icon ws-icon--title" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en sous-titre" title="Mettre en sous-titre" aria-pressed="false" aria-keyshortcuts="Control+Alt+3 Meta+Alt+3" data-command="subtitle" tabindex="-1">
+        <span class="ws-icon ws-icon--text_fields" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en gras" title="Mettre en gras" aria-pressed="false" aria-keyshortcuts="Control+B Meta+B" data-command="bold" tabindex="-1">
+        <span class="ws-icon ws-icon--format_bold" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en italique" title="Mettre en italique" aria-pressed="false" aria-keyshortcuts="Control+I Meta+I" data-command="italic" tabindex="-1">
+        <span class="ws-icon ws-icon--format_italic" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Souligner" title="Souligner" aria-pressed="false" aria-keyshortcuts="Control+U Meta+U" data-command="underline" tabindex="-1">
+        <span class="ws-icon ws-icon--format_underlined" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Faire une liste à puces" title="Faire une liste à puces" aria-pressed="false" aria-keyshortcuts="Control+Shift+8 Meta+Shift+8" data-command="bullets" tabindex="-1">
+        <span class="ws-icon ws-icon--format_list_bulleted" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Faire une liste numérotée" title="Faire une liste numérotée" aria-pressed="false" aria-keyshortcuts="Control+Shift+7 Meta+Shift+7" data-command="numbers" tabindex="-1">
+        <span class="ws-icon ws-icon--format_list_numbered" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en citation" title="Mettre en citation" aria-pressed="false" aria-keyshortcuts="Control+Shift+9 Meta+Shift+9" data-command="quote" tabindex="-1">
+        <span class="ws-icon ws-icon--format_quote" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Insérer un lien" title="Insérer un lien" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" data-command="link" tabindex="-1">
+        <span class="ws-icon ws-icon--link" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Annuler la dernière modification" title="Annuler la dernière modification" aria-disabled="true" aria-keyshortcuts="Control+Z Meta+Z" data-command="undo" tabindex="-1">
+        <span class="ws-icon ws-icon--undo" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Rétablir la modification" title="Rétablir la modification" aria-disabled="true" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z" data-command="redo" tabindex="-1">
+        <span class="ws-icon ws-icon--redo" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Effacer la mise en forme" title="Effacer la mise en forme" data-command="clear" tabindex="-1">
+        <span class="ws-icon ws-icon--format_clear" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="ws-rich-text ws-rich-text-field__zone" id="mobile" contenteditable="true" role="textbox" aria-multiline="true" tabindex="0" aria-labelledby="mobile-libelle" aria-describedby="mobile-clavier">
+    <h2>Un tournoi pour les familles</h2>
+    <p>Le Club réunit <strong>douze équipes</strong> au stade des Lavandes, <em>de 10&nbsp;h à 17&nbsp;h</em>.</p>
+    <h3>Ce qu’on y trouve</h3>
+    <ul>
+      <li>une buvette tenue par les parents</li>
+      <li>un atelier pour les plus jeunes</li>
+    </ul>
+    <blockquote>On vient pour jouer, on reste pour l’ambiance.</blockquote>
+    <p>Pour aider, <a href="https://example.com/benevoles">inscrivez-vous comme bénévole</a>.</p>
+  </div>
+  <p class="ws-visually-hidden" id="mobile-clavier">Alt + F10 mène à la barre de mise en forme, Échap en revient.</p>
+  <details class="ws-disclosure ws-disclosure--simple">
+    <summary class="ws-disclosure__summary">
+      <span class="ws-icon ws-icon--chevron_right ws-disclosure__chevron" aria-hidden="true"></span>
+      <span class="ws-disclosure__text"><span class="ws-disclosure__title">Raccourcis clavier</span></span>
+    </summary>
+    <div class="ws-disclosure__content">
+      <ul class="ws-rich-text-field__help">
+        <li>Aller à la barre de mise en forme&nbsp;: Alt + F10, puis Échap pour en revenir</li>
+        <li>Titre et sous-titre&nbsp;: Ctrl + Alt + 2 et Ctrl + Alt + 3</li>
+        <li>Gras, italique, souligné&nbsp;: Ctrl + B, Ctrl + I, Ctrl + U</li>
+        <li>Listes à puces et numérotée&nbsp;: Ctrl + Maj + 8 et Ctrl + Maj + 7</li>
+        <li>Citation&nbsp;: Ctrl + Maj + 9</li>
+        <li>Lien&nbsp;: Ctrl + K</li>
+        <li>Annuler et rétablir&nbsp;: Ctrl + Z et Ctrl + Maj + Z</li>
+        <li>Aller à la ligne sans changer de paragraphe&nbsp;: Maj + Entrée</li>
+      </ul>
+      <p>Sur Mac, ⌘ remplace Ctrl, et Option remplace Alt.</p>
+    </div>
+  </details>
+</div>
+
+<dialog class="ws-dialog" data-link-dialog id="mobile-lien" aria-labelledby="mobile-lien-titre">
+  <div class="ws-dialog__head">
+    <h2 class="ws-dialog__title" id="mobile-lien-titre">Insérer un lien</h2>
+    <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="mobile-lien" aria-label="Fermer la fenêtre">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+  <form class="ws-dialog__form" novalidate>
+    <div class="ws-dialog__body">
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="mobile-lien-adresse">Adresse</label>
+        <input class="ws-text-field__input" id="mobile-lien-adresse" name="address" type="text" inputmode="url" autocomplete="off" required aria-describedby="mobile-lien-adresse-aide mobile-lien-adresse-erreur" />
+        <p class="ws-field__help" id="mobile-lien-adresse-aide">Une page web, une adresse e-mail ou un numéro de téléphone.</p>
+        <p class="ws-field__error" id="mobile-lien-adresse-erreur" hidden>
+          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+          Cette adresse n’est pas reconnue. Écrivez une page web, une adresse e-mail ou un numéro de téléphone.
+        </p>
+      </div>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="mobile-lien-texte">Texte du lien</label>
+        <input class="ws-text-field__input" id="mobile-lien-texte" name="text" type="text" autocomplete="off" required aria-describedby="mobile-lien-texte-erreur" />
+        <p class="ws-field__error" id="mobile-lien-texte-erreur" hidden>
+          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+          Le texte du lien est vide. Écrivez où il mène.
+        </p>
+      </div>
+    </div>
+    <div class="ws-dialog__foot">
+      <button type="button" class="ws-button ws-button--quiet ws-dialog__aside" data-remove hidden>
+        <span class="ws-button__label">Retirer le lien</span>
+      </button>
+      <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="mobile-lien">
+        <span class="ws-button__label">Annuler</span>
+      </button>
+      <button type="submit" class="ws-button">
+        <span class="ws-button__label">Insérer le lien</span>
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<!-- exemple reduite : La Visuelle réduite, pour le texte d’un E-mail du club, et ses variables -->
+<div class="ws-text-field ws-rich-text-field ws-rich-text-field--visual ws-rich-text-field--reduced">
+  <span class="ws-field__label" id="reduite-libelle">Texte de l’e-mail</span>
+  <div class="ws-rich-text-field__toolbar" role="toolbar" aria-label="Mise en forme de Texte de l’e-mail" aria-controls="reduite">
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en gras" title="Mettre en gras" aria-pressed="false" aria-keyshortcuts="Control+B Meta+B" data-command="bold">
+        <span class="ws-icon ws-icon--format_bold" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en italique" title="Mettre en italique" aria-pressed="false" aria-keyshortcuts="Control+I Meta+I" data-command="italic" tabindex="-1">
+        <span class="ws-icon ws-icon--format_italic" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Faire une liste à puces" title="Faire une liste à puces" aria-pressed="false" aria-keyshortcuts="Control+Shift+8 Meta+Shift+8" data-command="bullets" tabindex="-1">
+        <span class="ws-icon ws-icon--format_list_bulleted" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Faire une liste numérotée" title="Faire une liste numérotée" aria-pressed="false" aria-keyshortcuts="Control+Shift+7 Meta+Shift+7" data-command="numbers" tabindex="-1">
+        <span class="ws-icon ws-icon--format_list_numbered" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Insérer un lien" title="Insérer un lien" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" data-command="link" tabindex="-1">
+        <span class="ws-icon ws-icon--link" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--compact" id="reduite-inserer" popovertarget="reduite-variables" aria-haspopup="menu" aria-expanded="false" aria-controls="reduite-variables" tabindex="-1">
+        <span class="ws-button__label">Insérer</span>
+        <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+      </button>
+      <div class="ws-menu" id="reduite-variables" popover role="menu" aria-labelledby="reduite-inserer">
+        <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1" data-variable="{prénom}">
+          <span>
+            Le prénom
+            <span class="ws-menu__detail">{prénom}</span>
+          </span>
+        </button>
+        <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1" data-variable="{nom du club}">
+          <span>
+            Le nom du Club
+            <span class="ws-menu__detail">{nom du club}</span>
+          </span>
+        </button>
+        <div class="ws-menu__separator" role="separator"></div>
+        <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1" data-variable="{lien de l&#39;application}" data-address>
+          <span>
+            Un lien vers l’application
+            <span class="ws-menu__detail">{lien de l&#39;application}</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="ws-rich-text ws-rich-text-field__zone" id="reduite" contenteditable="true" role="textbox" aria-multiline="true" tabindex="0" aria-labelledby="reduite-libelle" aria-describedby="reduite-aide reduite-clavier">
+    <p>Bonjour {prénom},</p>
+    <p>Bienvenue au Club&nbsp;: votre inscription est <strong>enregistrée</strong>.</p>
+    <p>Pour suivre les matchs, <a href="{lien de l&#39;application}">ouvrez l’application du Club</a>.</p>
+  </div>
+  <p class="ws-visually-hidden" id="reduite-clavier">Alt + F10 mène à la barre de mise en forme, Échap en revient.</p>
+  <p class="ws-field__help" id="reduite-aide">Le prénom et le nom du Club sont remplacés à l’envoi.</p>
+  <details class="ws-disclosure ws-disclosure--simple">
+    <summary class="ws-disclosure__summary">
+      <span class="ws-icon ws-icon--chevron_right ws-disclosure__chevron" aria-hidden="true"></span>
+      <span class="ws-disclosure__text"><span class="ws-disclosure__title">Raccourcis clavier</span></span>
+    </summary>
+    <div class="ws-disclosure__content">
+      <ul class="ws-rich-text-field__help">
+        <li>Aller à la barre de mise en forme&nbsp;: Alt + F10, puis Échap pour en revenir</li>
+        <li>Gras et italique&nbsp;: Ctrl + B et Ctrl + I</li>
+        <li>Listes à puces et numérotée&nbsp;: Ctrl + Maj + 8 et Ctrl + Maj + 7</li>
+        <li>Lien&nbsp;: Ctrl + K</li>
+        <li>Annuler et rétablir&nbsp;: Ctrl + Z et Ctrl + Maj + Z</li>
+        <li>Aller à la ligne sans changer de paragraphe&nbsp;: Maj + Entrée</li>
+      </ul>
+      <p>Sur Mac, ⌘ remplace Ctrl, et Option remplace Alt.</p>
+    </div>
+  </details>
+</div>
+
+<dialog class="ws-dialog" data-link-dialog id="reduite-lien" aria-labelledby="reduite-lien-titre">
+  <div class="ws-dialog__head">
+    <h2 class="ws-dialog__title" id="reduite-lien-titre">Insérer un lien</h2>
+    <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="reduite-lien" aria-label="Fermer la fenêtre">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+  <form class="ws-dialog__form" novalidate>
+    <div class="ws-dialog__body">
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="reduite-lien-adresse">Adresse</label>
+        <input class="ws-text-field__input" id="reduite-lien-adresse" name="address" type="text" inputmode="url" autocomplete="off" required aria-describedby="reduite-lien-adresse-aide reduite-lien-adresse-erreur" />
+        <p class="ws-field__help" id="reduite-lien-adresse-aide">Une page web, une adresse e-mail ou un numéro de téléphone.</p>
+        <p class="ws-field__error" id="reduite-lien-adresse-erreur" hidden>
+          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+          Cette adresse n’est pas reconnue. Écrivez une page web, une adresse e-mail ou un numéro de téléphone.
+        </p>
+      </div>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="reduite-lien-texte">Texte du lien</label>
+        <input class="ws-text-field__input" id="reduite-lien-texte" name="text" type="text" autocomplete="off" required aria-describedby="reduite-lien-texte-erreur" />
+        <p class="ws-field__error" id="reduite-lien-texte-erreur" hidden>
+          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+          Le texte du lien est vide. Écrivez où il mène.
+        </p>
+      </div>
+    </div>
+    <div class="ws-dialog__foot">
+      <button type="button" class="ws-button ws-button--quiet ws-dialog__aside" data-remove hidden>
+        <span class="ws-button__label">Retirer le lien</span>
+      </button>
+      <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="reduite-lien">
+        <span class="ws-button__label">Annuler</span>
+      </button>
+      <button type="submit" class="ws-button">
+        <span class="ws-button__label">Insérer le lien</span>
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<!-- exemple visuelle-etats : Vide, en erreur, sans son moteur, et une commande enfoncée -->
+<!-- Vide -->
+<div class="ws-text-field ws-rich-text-field ws-rich-text-field--visual">
+  <span class="ws-field__label" id="visuelle-vide-libelle">Résultat</span>
+  <div class="ws-rich-text-field__toolbar" role="toolbar" aria-label="Mise en forme de Résultat" aria-controls="visuelle-vide">
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en titre" title="Mettre en titre" aria-pressed="false" aria-keyshortcuts="Control+Alt+2 Meta+Alt+2" data-command="title">
+        <span class="ws-icon ws-icon--title" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en sous-titre" title="Mettre en sous-titre" aria-pressed="false" aria-keyshortcuts="Control+Alt+3 Meta+Alt+3" data-command="subtitle" tabindex="-1">
+        <span class="ws-icon ws-icon--text_fields" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en gras" title="Mettre en gras" aria-pressed="false" aria-keyshortcuts="Control+B Meta+B" data-command="bold" tabindex="-1">
+        <span class="ws-icon ws-icon--format_bold" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en italique" title="Mettre en italique" aria-pressed="false" aria-keyshortcuts="Control+I Meta+I" data-command="italic" tabindex="-1">
+        <span class="ws-icon ws-icon--format_italic" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Souligner" title="Souligner" aria-pressed="false" aria-keyshortcuts="Control+U Meta+U" data-command="underline" tabindex="-1">
+        <span class="ws-icon ws-icon--format_underlined" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Faire une liste à puces" title="Faire une liste à puces" aria-pressed="false" aria-keyshortcuts="Control+Shift+8 Meta+Shift+8" data-command="bullets" tabindex="-1">
+        <span class="ws-icon ws-icon--format_list_bulleted" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Faire une liste numérotée" title="Faire une liste numérotée" aria-pressed="false" aria-keyshortcuts="Control+Shift+7 Meta+Shift+7" data-command="numbers" tabindex="-1">
+        <span class="ws-icon ws-icon--format_list_numbered" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en citation" title="Mettre en citation" aria-pressed="false" aria-keyshortcuts="Control+Shift+9 Meta+Shift+9" data-command="quote" tabindex="-1">
+        <span class="ws-icon ws-icon--format_quote" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Insérer un lien" title="Insérer un lien" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" data-command="link" tabindex="-1">
+        <span class="ws-icon ws-icon--link" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Annuler la dernière modification" title="Annuler la dernière modification" aria-disabled="true" aria-keyshortcuts="Control+Z Meta+Z" data-command="undo" tabindex="-1">
+        <span class="ws-icon ws-icon--undo" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Rétablir la modification" title="Rétablir la modification" aria-disabled="true" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z" data-command="redo" tabindex="-1">
+        <span class="ws-icon ws-icon--redo" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Effacer la mise en forme" title="Effacer la mise en forme" data-command="clear" tabindex="-1">
+        <span class="ws-icon ws-icon--format_clear" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="ws-rich-text ws-rich-text-field__zone" id="visuelle-vide" contenteditable="true" role="textbox" aria-multiline="true" tabindex="0" aria-labelledby="visuelle-vide-libelle" aria-describedby="visuelle-vide-clavier">
+    <p><br /></p>
+  </div>
+  <p class="ws-visually-hidden" id="visuelle-vide-clavier">Alt + F10 mène à la barre de mise en forme, Échap en revient.</p>
+</div>
+
+<!-- Erreur -->
+<div class="ws-text-field ws-rich-text-field ws-rich-text-field--visual">
+  <span class="ws-field__label" id="visuelle-erreur-libelle">Description du projet</span>
+  <div class="ws-rich-text-field__toolbar" role="toolbar" aria-label="Mise en forme de Description du projet" aria-controls="visuelle-erreur">
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en titre" title="Mettre en titre" aria-pressed="false" aria-keyshortcuts="Control+Alt+2 Meta+Alt+2" data-command="title">
+        <span class="ws-icon ws-icon--title" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en sous-titre" title="Mettre en sous-titre" aria-pressed="false" aria-keyshortcuts="Control+Alt+3 Meta+Alt+3" data-command="subtitle" tabindex="-1">
+        <span class="ws-icon ws-icon--text_fields" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en gras" title="Mettre en gras" aria-pressed="false" aria-keyshortcuts="Control+B Meta+B" data-command="bold" tabindex="-1">
+        <span class="ws-icon ws-icon--format_bold" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en italique" title="Mettre en italique" aria-pressed="false" aria-keyshortcuts="Control+I Meta+I" data-command="italic" tabindex="-1">
+        <span class="ws-icon ws-icon--format_italic" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Souligner" title="Souligner" aria-pressed="false" aria-keyshortcuts="Control+U Meta+U" data-command="underline" tabindex="-1">
+        <span class="ws-icon ws-icon--format_underlined" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Faire une liste à puces" title="Faire une liste à puces" aria-pressed="false" aria-keyshortcuts="Control+Shift+8 Meta+Shift+8" data-command="bullets" tabindex="-1">
+        <span class="ws-icon ws-icon--format_list_bulleted" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Faire une liste numérotée" title="Faire une liste numérotée" aria-pressed="false" aria-keyshortcuts="Control+Shift+7 Meta+Shift+7" data-command="numbers" tabindex="-1">
+        <span class="ws-icon ws-icon--format_list_numbered" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en citation" title="Mettre en citation" aria-pressed="false" aria-keyshortcuts="Control+Shift+9 Meta+Shift+9" data-command="quote" tabindex="-1">
+        <span class="ws-icon ws-icon--format_quote" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Insérer un lien" title="Insérer un lien" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" data-command="link" tabindex="-1">
+        <span class="ws-icon ws-icon--link" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Annuler la dernière modification" title="Annuler la dernière modification" aria-disabled="true" aria-keyshortcuts="Control+Z Meta+Z" data-command="undo" tabindex="-1">
+        <span class="ws-icon ws-icon--undo" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Rétablir la modification" title="Rétablir la modification" aria-disabled="true" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z" data-command="redo" tabindex="-1">
+        <span class="ws-icon ws-icon--redo" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Effacer la mise en forme" title="Effacer la mise en forme" data-command="clear" tabindex="-1">
+        <span class="ws-icon ws-icon--format_clear" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="ws-rich-text ws-rich-text-field__zone" id="visuelle-erreur" contenteditable="true" role="textbox" aria-multiline="true" tabindex="0" aria-labelledby="visuelle-erreur-libelle" aria-describedby="visuelle-erreur-erreur visuelle-erreur-clavier" aria-required="true" aria-invalid="true">
+    <p><br /></p>
+  </div>
+  <p class="ws-visually-hidden" id="visuelle-erreur-clavier">Alt + F10 mène à la barre de mise en forme, Échap en revient.</p>
+  <p class="ws-field__error" id="visuelle-erreur-erreur">
+    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+    La description est vide. Écrivez au moins un paragraphe.
+  </p>
+</div>
+
+<!-- Moteur absent -->
+<div class="ws-text-field">
+  <span class="ws-field__label">Présentation</span>
+  <div class="ws-notice ws-notice--error" role="alert">
+    <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+    <div class="ws-notice__body">
+      <p>La mise en forme ne s’est pas chargée. Rechargez la page pour modifier ce texte.</p>
+    </div>
+  </div>
+  <div class="ws-rich-text">
+    <p>Le Club ouvre une section pour les plus jeunes.</p>
+  </div>
+</div>
+
+<!-- Commande enfoncée -->
+<button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en gras" title="Mettre en gras" aria-pressed="true" aria-keyshortcuts="Control+B Meta+B" data-command="bold">
+  <span class="ws-icon ws-icon--format_bold" aria-hidden="true"></span>
+</button>
+
+<!-- Commande enfoncée, au survol -->
+<button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en gras" title="Mettre en gras" aria-pressed="true" aria-keyshortcuts="Control+B Meta+B" data-command="bold">
+  <span class="ws-icon ws-icon--format_bold" aria-hidden="true"></span>
+</button>
+
+<dialog class="ws-dialog" data-link-dialog id="visuelle-etats-lien" aria-labelledby="visuelle-etats-lien-titre">
+  <div class="ws-dialog__head">
+    <h2 class="ws-dialog__title" id="visuelle-etats-lien-titre">Insérer un lien</h2>
+    <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="visuelle-etats-lien" aria-label="Fermer la fenêtre">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+  <form class="ws-dialog__form" novalidate>
+    <div class="ws-dialog__body">
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="visuelle-etats-lien-adresse">Adresse</label>
+        <input class="ws-text-field__input" id="visuelle-etats-lien-adresse" name="address" type="text" inputmode="url" autocomplete="off" required aria-describedby="visuelle-etats-lien-adresse-aide visuelle-etats-lien-adresse-erreur" />
+        <p class="ws-field__help" id="visuelle-etats-lien-adresse-aide">Une page web, une adresse e-mail ou un numéro de téléphone.</p>
+        <p class="ws-field__error" id="visuelle-etats-lien-adresse-erreur" hidden>
+          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+          Cette adresse n’est pas reconnue. Écrivez une page web, une adresse e-mail ou un numéro de téléphone.
+        </p>
+      </div>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="visuelle-etats-lien-texte">Texte du lien</label>
+        <input class="ws-text-field__input" id="visuelle-etats-lien-texte" name="text" type="text" autocomplete="off" required aria-describedby="visuelle-etats-lien-texte-erreur" />
+        <p class="ws-field__error" id="visuelle-etats-lien-texte-erreur" hidden>
+          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+          Le texte du lien est vide. Écrivez où il mène.
+        </p>
+      </div>
+    </div>
+    <div class="ws-dialog__foot">
+      <button type="button" class="ws-button ws-button--quiet ws-dialog__aside" data-remove hidden>
+        <span class="ws-button__label">Retirer le lien</span>
+      </button>
+      <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="visuelle-etats-lien">
+        <span class="ws-button__label">Annuler</span>
+      </button>
+      <button type="submit" class="ws-button">
+        <span class="ws-button__label">Insérer le lien</span>
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<!-- exemple visuelle-lien [hauteur 440] : La Fenêtre du lien, sur un lien qui existe -->
+<div class="ws-text-field ws-rich-text-field ws-rich-text-field--visual">
+  <span class="ws-field__label" id="lien-libelle">Description</span>
+  <div class="ws-rich-text-field__toolbar" role="toolbar" aria-label="Mise en forme de Description" aria-controls="lien">
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en titre" title="Mettre en titre" aria-pressed="false" aria-keyshortcuts="Control+Alt+2 Meta+Alt+2" data-command="title">
+        <span class="ws-icon ws-icon--title" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en sous-titre" title="Mettre en sous-titre" aria-pressed="false" aria-keyshortcuts="Control+Alt+3 Meta+Alt+3" data-command="subtitle" tabindex="-1">
+        <span class="ws-icon ws-icon--text_fields" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en gras" title="Mettre en gras" aria-pressed="false" aria-keyshortcuts="Control+B Meta+B" data-command="bold" tabindex="-1">
+        <span class="ws-icon ws-icon--format_bold" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en italique" title="Mettre en italique" aria-pressed="false" aria-keyshortcuts="Control+I Meta+I" data-command="italic" tabindex="-1">
+        <span class="ws-icon ws-icon--format_italic" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Souligner" title="Souligner" aria-pressed="false" aria-keyshortcuts="Control+U Meta+U" data-command="underline" tabindex="-1">
+        <span class="ws-icon ws-icon--format_underlined" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Faire une liste à puces" title="Faire une liste à puces" aria-pressed="false" aria-keyshortcuts="Control+Shift+8 Meta+Shift+8" data-command="bullets" tabindex="-1">
+        <span class="ws-icon ws-icon--format_list_bulleted" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Faire une liste numérotée" title="Faire une liste numérotée" aria-pressed="false" aria-keyshortcuts="Control+Shift+7 Meta+Shift+7" data-command="numbers" tabindex="-1">
+        <span class="ws-icon ws-icon--format_list_numbered" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en citation" title="Mettre en citation" aria-pressed="false" aria-keyshortcuts="Control+Shift+9 Meta+Shift+9" data-command="quote" tabindex="-1">
+        <span class="ws-icon ws-icon--format_quote" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Insérer un lien" title="Insérer un lien" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" data-command="link" tabindex="-1">
+        <span class="ws-icon ws-icon--link" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Annuler la dernière modification" title="Annuler la dernière modification" aria-disabled="true" aria-keyshortcuts="Control+Z Meta+Z" data-command="undo" tabindex="-1">
+        <span class="ws-icon ws-icon--undo" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Rétablir la modification" title="Rétablir la modification" aria-disabled="true" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z" data-command="redo" tabindex="-1">
+        <span class="ws-icon ws-icon--redo" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Effacer la mise en forme" title="Effacer la mise en forme" data-command="clear" tabindex="-1">
+        <span class="ws-icon ws-icon--format_clear" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="ws-rich-text ws-rich-text-field__zone" id="lien" contenteditable="true" role="textbox" aria-multiline="true" tabindex="0" aria-labelledby="lien-libelle" aria-describedby="lien-clavier">
+    <p>Pour aider, <a href="https://example.com/benevoles">inscrivez-vous comme bénévole</a>.</p>
+  </div>
+  <p class="ws-visually-hidden" id="lien-clavier">Alt + F10 mène à la barre de mise en forme, Échap en revient.</p>
+</div>
+
+<dialog class="ws-dialog" data-link-dialog id="lien-lien" aria-labelledby="lien-lien-titre" open>
+  <div class="ws-dialog__head">
+    <h2 class="ws-dialog__title" id="lien-lien-titre">Modifier le lien</h2>
+    <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="lien-lien" aria-label="Fermer la fenêtre">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+  <form class="ws-dialog__form" novalidate>
+    <div class="ws-dialog__body">
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="lien-lien-adresse">Adresse</label>
+        <input class="ws-text-field__input" id="lien-lien-adresse" name="address" type="text" inputmode="url" autocomplete="off" required value="https://example.com/benevoles" aria-describedby="lien-lien-adresse-aide lien-lien-adresse-erreur" />
+        <p class="ws-field__help" id="lien-lien-adresse-aide">Une page web, une adresse e-mail ou un numéro de téléphone.</p>
+        <p class="ws-field__error" id="lien-lien-adresse-erreur" hidden>
+          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+          Cette adresse n’est pas reconnue. Écrivez une page web, une adresse e-mail ou un numéro de téléphone.
+        </p>
+      </div>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="lien-lien-texte">Texte du lien</label>
+        <input class="ws-text-field__input" id="lien-lien-texte" name="text" type="text" autocomplete="off" required value="inscrivez-vous comme bénévole" aria-describedby="lien-lien-texte-erreur" />
+        <p class="ws-field__error" id="lien-lien-texte-erreur" hidden>
+          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+          Le texte du lien est vide. Écrivez où il mène.
+        </p>
+      </div>
+    </div>
+    <div class="ws-dialog__foot">
+      <button type="button" class="ws-button ws-button--quiet ws-dialog__aside" data-remove>
+        <span class="ws-button__label">Retirer le lien</span>
+      </button>
+      <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="lien-lien">
+        <span class="ws-button__label">Annuler</span>
+      </button>
+      <button type="submit" class="ws-button">
+        <span class="ws-button__label">Enregistrer le lien</span>
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<!-- exemple heritee : La mise en forme héritée s’affiche et se garde -->
+<!-- Dans la zone de saisie -->
+<div class="ws-text-field ws-rich-text-field ws-rich-text-field--visual">
+  <span class="ws-field__label" id="heritee-libelle">Contenu</span>
+  <div class="ws-rich-text-field__toolbar" role="toolbar" aria-label="Mise en forme de Contenu" aria-controls="heritee">
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en titre" title="Mettre en titre" aria-pressed="false" aria-keyshortcuts="Control+Alt+2 Meta+Alt+2" data-command="title">
+        <span class="ws-icon ws-icon--title" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en sous-titre" title="Mettre en sous-titre" aria-pressed="false" aria-keyshortcuts="Control+Alt+3 Meta+Alt+3" data-command="subtitle" tabindex="-1">
+        <span class="ws-icon ws-icon--text_fields" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en gras" title="Mettre en gras" aria-pressed="false" aria-keyshortcuts="Control+B Meta+B" data-command="bold" tabindex="-1">
+        <span class="ws-icon ws-icon--format_bold" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en italique" title="Mettre en italique" aria-pressed="false" aria-keyshortcuts="Control+I Meta+I" data-command="italic" tabindex="-1">
+        <span class="ws-icon ws-icon--format_italic" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Souligner" title="Souligner" aria-pressed="false" aria-keyshortcuts="Control+U Meta+U" data-command="underline" tabindex="-1">
+        <span class="ws-icon ws-icon--format_underlined" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Faire une liste à puces" title="Faire une liste à puces" aria-pressed="false" aria-keyshortcuts="Control+Shift+8 Meta+Shift+8" data-command="bullets" tabindex="-1">
+        <span class="ws-icon ws-icon--format_list_bulleted" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Faire une liste numérotée" title="Faire une liste numérotée" aria-pressed="false" aria-keyshortcuts="Control+Shift+7 Meta+Shift+7" data-command="numbers" tabindex="-1">
+        <span class="ws-icon ws-icon--format_list_numbered" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en citation" title="Mettre en citation" aria-pressed="false" aria-keyshortcuts="Control+Shift+9 Meta+Shift+9" data-command="quote" tabindex="-1">
+        <span class="ws-icon ws-icon--format_quote" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Insérer un lien" title="Insérer un lien" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" data-command="link" tabindex="-1">
+        <span class="ws-icon ws-icon--link" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-rich-text-field__group">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Annuler la dernière modification" title="Annuler la dernière modification" aria-disabled="true" aria-keyshortcuts="Control+Z Meta+Z" data-command="undo" tabindex="-1">
+        <span class="ws-icon ws-icon--undo" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Rétablir la modification" title="Rétablir la modification" aria-disabled="true" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z" data-command="redo" tabindex="-1">
+        <span class="ws-icon ws-icon--redo" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Effacer la mise en forme" title="Effacer la mise en forme" data-command="clear" tabindex="-1">
+        <span class="ws-icon ws-icon--format_clear" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="ws-rich-text ws-rich-text-field__zone" id="heritee" contenteditable="true" role="textbox" aria-multiline="true" tabindex="0" aria-labelledby="heritee-libelle" aria-describedby="heritee-clavier">
+    <h1>La saison en images</h1>
+    <h2>Les moments forts</h2>
+    <p style="text-align: center">Un texte centré, comme il l’était.</p>
+    <ul>
+      <li>
+        Les équipes
+        <ul>
+          <li>les U13</li>
+          <li>les seniors</li>
+        </ul>
+      </li>
+    </ul>
+    <table>
+      <tbody>
+        <tr>
+          <th scope="row">Matchs joués</th>
+          <td>22</td>
+        </tr>
+        <tr>
+          <th scope="row">Buts marqués</th>
+          <td>41</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><img src="images/portrait.svg" alt="Portrait dessiné de Nadia Ferrand" width="96" height="96" /></p>
+  </div>
+  <p class="ws-visually-hidden" id="heritee-clavier">Alt + F10 mène à la barre de mise en forme, Échap en revient.</p>
+</div>
+
+<!-- En Lecture -->
+<div class="ws-rich-text">
+  <h2 class="ws-rich-text__heading">La saison en images</h2>
+  <h3 class="ws-rich-text__title">Les moments forts</h3>
+  <p style="text-align: center">Un texte centré, comme il l’était.</p>
+  <ul>
+    <li>
+      Les équipes
+      <ul>
+        <li>les U13</li>
+        <li>les seniors</li>
+      </ul>
+    </li>
+  </ul>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">Matchs joués</th>
+        <td>22</td>
+      </tr>
+      <tr>
+        <th scope="row">Buts marqués</th>
+        <td>41</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><img src="images/portrait.svg" alt="Portrait dessiné de Nadia Ferrand" width="96" height="96" /></p>
+</div>
+
+<dialog class="ws-dialog" data-link-dialog id="heritee-lien" aria-labelledby="heritee-lien-titre">
+  <div class="ws-dialog__head">
+    <h2 class="ws-dialog__title" id="heritee-lien-titre">Insérer un lien</h2>
+    <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="heritee-lien" aria-label="Fermer la fenêtre">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+  <form class="ws-dialog__form" novalidate>
+    <div class="ws-dialog__body">
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="heritee-lien-adresse">Adresse</label>
+        <input class="ws-text-field__input" id="heritee-lien-adresse" name="address" type="text" inputmode="url" autocomplete="off" required aria-describedby="heritee-lien-adresse-aide heritee-lien-adresse-erreur" />
+        <p class="ws-field__help" id="heritee-lien-adresse-aide">Une page web, une adresse e-mail ou un numéro de téléphone.</p>
+        <p class="ws-field__error" id="heritee-lien-adresse-erreur" hidden>
+          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+          Cette adresse n’est pas reconnue. Écrivez une page web, une adresse e-mail ou un numéro de téléphone.
+        </p>
+      </div>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="heritee-lien-texte">Texte du lien</label>
+        <input class="ws-text-field__input" id="heritee-lien-texte" name="text" type="text" autocomplete="off" required aria-describedby="heritee-lien-texte-erreur" />
+        <p class="ws-field__error" id="heritee-lien-texte-erreur" hidden>
+          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+          Le texte du lien est vide. Écrivez où il mène.
+        </p>
+      </div>
+    </div>
+    <div class="ws-dialog__foot">
+      <button type="button" class="ws-button ws-button--quiet ws-dialog__aside" data-remove hidden>
+        <span class="ws-button__label">Retirer le lien</span>
+      </button>
+      <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="heritee-lien">
+        <span class="ws-button__label">Annuler</span>
+      </button>
+      <button type="submit" class="ws-button">
+        <span class="ws-button__label">Insérer le lien</span>
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<!-- exemple visuelle-blocs : Deux textes dans des blocs qu’on déplace : ni le texte ni la sélection ne se perdent -->
+<div class="ws-rich-text-field__blocks">
+  <div data-block>
+    <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Monter Présentation" aria-disabled="true" data-move="up">
+      <span class="ws-icon ws-icon--arrow_upward" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Descendre Présentation" data-move="down">
+      <span class="ws-icon ws-icon--arrow_downward" aria-hidden="true"></span>
+    </button>
+    <div class="ws-text-field ws-rich-text-field ws-rich-text-field--visual">
+      <span class="ws-field__label" id="bloc-1-libelle">Présentation</span>
+      <div class="ws-rich-text-field__toolbar" role="toolbar" aria-label="Mise en forme de Présentation" aria-controls="bloc-1">
+        <div class="ws-rich-text-field__group">
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en titre" title="Mettre en titre" aria-pressed="false" aria-keyshortcuts="Control+Alt+2 Meta+Alt+2" data-command="title">
+            <span class="ws-icon ws-icon--title" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en sous-titre" title="Mettre en sous-titre" aria-pressed="false" aria-keyshortcuts="Control+Alt+3 Meta+Alt+3" data-command="subtitle" tabindex="-1">
+            <span class="ws-icon ws-icon--text_fields" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="ws-rich-text-field__group">
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en gras" title="Mettre en gras" aria-pressed="false" aria-keyshortcuts="Control+B Meta+B" data-command="bold" tabindex="-1">
+            <span class="ws-icon ws-icon--format_bold" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en italique" title="Mettre en italique" aria-pressed="false" aria-keyshortcuts="Control+I Meta+I" data-command="italic" tabindex="-1">
+            <span class="ws-icon ws-icon--format_italic" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Souligner" title="Souligner" aria-pressed="false" aria-keyshortcuts="Control+U Meta+U" data-command="underline" tabindex="-1">
+            <span class="ws-icon ws-icon--format_underlined" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="ws-rich-text-field__group">
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Faire une liste à puces" title="Faire une liste à puces" aria-pressed="false" aria-keyshortcuts="Control+Shift+8 Meta+Shift+8" data-command="bullets" tabindex="-1">
+            <span class="ws-icon ws-icon--format_list_bulleted" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Faire une liste numérotée" title="Faire une liste numérotée" aria-pressed="false" aria-keyshortcuts="Control+Shift+7 Meta+Shift+7" data-command="numbers" tabindex="-1">
+            <span class="ws-icon ws-icon--format_list_numbered" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en citation" title="Mettre en citation" aria-pressed="false" aria-keyshortcuts="Control+Shift+9 Meta+Shift+9" data-command="quote" tabindex="-1">
+            <span class="ws-icon ws-icon--format_quote" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="ws-rich-text-field__group">
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Insérer un lien" title="Insérer un lien" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" data-command="link" tabindex="-1">
+            <span class="ws-icon ws-icon--link" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="ws-rich-text-field__group">
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Annuler la dernière modification" title="Annuler la dernière modification" aria-disabled="true" aria-keyshortcuts="Control+Z Meta+Z" data-command="undo" tabindex="-1">
+            <span class="ws-icon ws-icon--undo" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Rétablir la modification" title="Rétablir la modification" aria-disabled="true" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z" data-command="redo" tabindex="-1">
+            <span class="ws-icon ws-icon--redo" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Effacer la mise en forme" title="Effacer la mise en forme" data-command="clear" tabindex="-1">
+            <span class="ws-icon ws-icon--format_clear" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="ws-rich-text ws-rich-text-field__zone" id="bloc-1" contenteditable="true" role="textbox" aria-multiline="true" tabindex="0" aria-labelledby="bloc-1-libelle" aria-describedby="bloc-1-clavier">
+        <p>Le Club ouvre une section pour les plus jeunes.</p>
+      </div>
+      <p class="ws-visually-hidden" id="bloc-1-clavier">Alt + F10 mène à la barre de mise en forme, Échap en revient.</p>
+      <details class="ws-disclosure ws-disclosure--simple">
+        <summary class="ws-disclosure__summary">
+          <span class="ws-icon ws-icon--chevron_right ws-disclosure__chevron" aria-hidden="true"></span>
+          <span class="ws-disclosure__text"><span class="ws-disclosure__title">Raccourcis clavier</span></span>
+        </summary>
+        <div class="ws-disclosure__content">
+          <ul class="ws-rich-text-field__help">
+            <li>Aller à la barre de mise en forme&nbsp;: Alt + F10, puis Échap pour en revenir</li>
+            <li>Titre et sous-titre&nbsp;: Ctrl + Alt + 2 et Ctrl + Alt + 3</li>
+            <li>Gras, italique, souligné&nbsp;: Ctrl + B, Ctrl + I, Ctrl + U</li>
+            <li>Listes à puces et numérotée&nbsp;: Ctrl + Maj + 8 et Ctrl + Maj + 7</li>
+            <li>Citation&nbsp;: Ctrl + Maj + 9</li>
+            <li>Lien&nbsp;: Ctrl + K</li>
+            <li>Annuler et rétablir&nbsp;: Ctrl + Z et Ctrl + Maj + Z</li>
+            <li>Aller à la ligne sans changer de paragraphe&nbsp;: Maj + Entrée</li>
+          </ul>
+          <p>Sur Mac, ⌘ remplace Ctrl, et Option remplace Alt.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div data-block>
+    <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Monter Déroulé" data-move="up">
+      <span class="ws-icon ws-icon--arrow_upward" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Descendre Déroulé" aria-disabled="true" data-move="down">
+      <span class="ws-icon ws-icon--arrow_downward" aria-hidden="true"></span>
+    </button>
+    <div class="ws-text-field ws-rich-text-field ws-rich-text-field--visual">
+      <span class="ws-field__label" id="bloc-2-libelle">Déroulé</span>
+      <div class="ws-rich-text-field__toolbar" role="toolbar" aria-label="Mise en forme de Déroulé" aria-controls="bloc-2">
+        <div class="ws-rich-text-field__group">
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en titre" title="Mettre en titre" aria-pressed="false" aria-keyshortcuts="Control+Alt+2 Meta+Alt+2" data-command="title">
+            <span class="ws-icon ws-icon--title" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en sous-titre" title="Mettre en sous-titre" aria-pressed="false" aria-keyshortcuts="Control+Alt+3 Meta+Alt+3" data-command="subtitle" tabindex="-1">
+            <span class="ws-icon ws-icon--text_fields" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="ws-rich-text-field__group">
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en gras" title="Mettre en gras" aria-pressed="false" aria-keyshortcuts="Control+B Meta+B" data-command="bold" tabindex="-1">
+            <span class="ws-icon ws-icon--format_bold" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en italique" title="Mettre en italique" aria-pressed="false" aria-keyshortcuts="Control+I Meta+I" data-command="italic" tabindex="-1">
+            <span class="ws-icon ws-icon--format_italic" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Souligner" title="Souligner" aria-pressed="false" aria-keyshortcuts="Control+U Meta+U" data-command="underline" tabindex="-1">
+            <span class="ws-icon ws-icon--format_underlined" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="ws-rich-text-field__group">
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Faire une liste à puces" title="Faire une liste à puces" aria-pressed="false" aria-keyshortcuts="Control+Shift+8 Meta+Shift+8" data-command="bullets" tabindex="-1">
+            <span class="ws-icon ws-icon--format_list_bulleted" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Faire une liste numérotée" title="Faire une liste numérotée" aria-pressed="false" aria-keyshortcuts="Control+Shift+7 Meta+Shift+7" data-command="numbers" tabindex="-1">
+            <span class="ws-icon ws-icon--format_list_numbered" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Mettre en citation" title="Mettre en citation" aria-pressed="false" aria-keyshortcuts="Control+Shift+9 Meta+Shift+9" data-command="quote" tabindex="-1">
+            <span class="ws-icon ws-icon--format_quote" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="ws-rich-text-field__group">
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Insérer un lien" title="Insérer un lien" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" data-command="link" tabindex="-1">
+            <span class="ws-icon ws-icon--link" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="ws-rich-text-field__group">
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Annuler la dernière modification" title="Annuler la dernière modification" aria-disabled="true" aria-keyshortcuts="Control+Z Meta+Z" data-command="undo" tabindex="-1">
+            <span class="ws-icon ws-icon--undo" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Rétablir la modification" title="Rétablir la modification" aria-disabled="true" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z" data-command="redo" tabindex="-1">
+            <span class="ws-icon ws-icon--redo" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Effacer la mise en forme" title="Effacer la mise en forme" data-command="clear" tabindex="-1">
+            <span class="ws-icon ws-icon--format_clear" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="ws-rich-text ws-rich-text-field__zone" id="bloc-2" contenteditable="true" role="textbox" aria-multiline="true" tabindex="0" aria-labelledby="bloc-2-libelle" aria-describedby="bloc-2-clavier">
+        <p>Les séances ont lieu le mercredi.</p>
+      </div>
+      <p class="ws-visually-hidden" id="bloc-2-clavier">Alt + F10 mène à la barre de mise en forme, Échap en revient.</p>
+    </div>
+  </div>
+</div>
+
+<dialog class="ws-dialog" data-link-dialog id="blocs-lien" aria-labelledby="blocs-lien-titre">
+  <div class="ws-dialog__head">
+    <h2 class="ws-dialog__title" id="blocs-lien-titre">Insérer un lien</h2>
+    <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="blocs-lien" aria-label="Fermer la fenêtre">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+  <form class="ws-dialog__form" novalidate>
+    <div class="ws-dialog__body">
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="blocs-lien-adresse">Adresse</label>
+        <input class="ws-text-field__input" id="blocs-lien-adresse" name="address" type="text" inputmode="url" autocomplete="off" required aria-describedby="blocs-lien-adresse-aide blocs-lien-adresse-erreur" />
+        <p class="ws-field__help" id="blocs-lien-adresse-aide">Une page web, une adresse e-mail ou un numéro de téléphone.</p>
+        <p class="ws-field__error" id="blocs-lien-adresse-erreur" hidden>
+          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+          Cette adresse n’est pas reconnue. Écrivez une page web, une adresse e-mail ou un numéro de téléphone.
+        </p>
+      </div>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="blocs-lien-texte">Texte du lien</label>
+        <input class="ws-text-field__input" id="blocs-lien-texte" name="text" type="text" autocomplete="off" required aria-describedby="blocs-lien-texte-erreur" />
+        <p class="ws-field__error" id="blocs-lien-texte-erreur" hidden>
+          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+          Le texte du lien est vide. Écrivez où il mène.
+        </p>
+      </div>
+    </div>
+    <div class="ws-dialog__foot">
+      <button type="button" class="ws-button ws-button--quiet ws-dialog__aside" data-remove hidden>
+        <span class="ws-button__label">Retirer le lien</span>
+      </button>
+      <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="blocs-lien">
+        <span class="ws-button__label">Annuler</span>
+      </button>
+      <button type="submit" class="ws-button">
+        <span class="ws-button__label">Insérer le lien</span>
+      </button>
+    </div>
+  </form>
+</dialog>
