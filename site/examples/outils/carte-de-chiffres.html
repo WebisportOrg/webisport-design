@@ -1,0 +1,191 @@
+<!-- exemple lecture [grille, fond] : En lecture : la pastille et le filet à la couleur du sujet -->
+<div class="ws-number-card ws-number-card--success">
+  <span class="ws-visually-hidden">10&nbsp;400&nbsp;€ Encaissé, 54&nbsp;licenciés</span>
+  <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--euro"></span></span>
+  <span class="ws-number-card__value" aria-hidden="true">10&nbsp;400&nbsp;€</span>
+  <span class="ws-number-card__label" aria-hidden="true">Encaissé</span>
+  <span class="ws-number-card__detail" aria-hidden="true">54&nbsp;licenciés</span>
+</div>
+<div class="ws-number-card ws-number-card--warning">
+  <span class="ws-visually-hidden">3&nbsp;340&nbsp;€ Reste à encaisser, 16&nbsp;licenciés</span>
+  <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--hourglass_empty"></span></span>
+  <span class="ws-number-card__value" aria-hidden="true">3&nbsp;340&nbsp;€</span>
+  <span class="ws-number-card__label" aria-hidden="true">Reste à encaisser</span>
+  <span class="ws-number-card__detail" aria-hidden="true">16&nbsp;licenciés</span>
+</div>
+
+<!-- exemple sujets [grille, fond] : Les six sujets, chacun toujours à sa couleur -->
+<div class="ws-number-card">
+  <span class="ws-visually-hidden">70 Licenciés, saison 2026-2027</span>
+  <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--groups"></span></span>
+  <span class="ws-number-card__value" aria-hidden="true">70</span>
+  <span class="ws-number-card__label" aria-hidden="true">Licenciés</span>
+  <span class="ws-number-card__detail" aria-hidden="true">saison 2026-2027</span>
+</div>
+<div class="ws-number-card ws-number-card--success">
+  <span class="ws-visually-hidden">12 Présents</span>
+  <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--how_to_reg"></span></span>
+  <span class="ws-number-card__value" aria-hidden="true">12</span>
+  <span class="ws-number-card__label" aria-hidden="true">Présents</span>
+</div>
+<div class="ws-number-card ws-number-card--warning">
+  <span class="ws-visually-hidden">3&nbsp;340&nbsp;€ Reste à encaisser</span>
+  <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--hourglass_empty"></span></span>
+  <span class="ws-number-card__value" aria-hidden="true">3&nbsp;340&nbsp;€</span>
+  <span class="ws-number-card__label" aria-hidden="true">Reste à encaisser</span>
+</div>
+<div class="ws-number-card ws-number-card--error">
+  <span class="ws-visually-hidden">2 Absents</span>
+  <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--person_off"></span></span>
+  <span class="ws-number-card__value" aria-hidden="true">2</span>
+  <span class="ws-number-card__label" aria-hidden="true">Absents</span>
+</div>
+<div class="ws-number-card ws-number-card--upcoming">
+  <span class="ws-visually-hidden">100&nbsp;€ Programmé</span>
+  <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--event"></span></span>
+  <span class="ws-number-card__value" aria-hidden="true">100&nbsp;€</span>
+  <span class="ws-number-card__label" aria-hidden="true">Programmé</span>
+</div>
+<div class="ws-number-card ws-number-card--online">
+  <span class="ws-visually-hidden">70 Comptes app</span>
+  <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--smartphone"></span></span>
+  <span class="ws-number-card__value" aria-hidden="true">70</span>
+  <span class="ws-number-card__label" aria-hidden="true">Comptes app</span>
+</div>
+
+<!-- exemple acces [grille, fond] : En accès : toute la Carte est un lien, et « Voir » le dit -->
+<a class="ws-number-card" href="/licencies">
+  <span class="ws-visually-hidden">70 Licenciés, saison 2026-2027, Voir</span>
+  <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--groups"></span></span>
+  <span class="ws-number-card__value" aria-hidden="true">70</span>
+  <span class="ws-number-card__label" aria-hidden="true">Licenciés</span>
+  <span class="ws-number-card__detail" aria-hidden="true">saison 2026-2027</span>
+  <span class="ws-number-card__cue" aria-hidden="true"><span class="ws-icon ws-icon--arrow_forward"></span><span class="ws-number-card__cue-text">Voir</span></span>
+</a>
+<a class="ws-number-card ws-number-card--success" href="/paiements">
+  <span class="ws-visually-hidden">10&nbsp;400&nbsp;€ Encaissé, 54&nbsp;licenciés, Voir</span>
+  <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--euro"></span></span>
+  <span class="ws-number-card__value" aria-hidden="true">10&nbsp;400&nbsp;€</span>
+  <span class="ws-number-card__label" aria-hidden="true">Encaissé</span>
+  <span class="ws-number-card__detail" aria-hidden="true">54&nbsp;licenciés</span>
+  <span class="ws-number-card__cue" aria-hidden="true"><span class="ws-icon ws-icon--arrow_forward"></span><span class="ws-number-card__cue-text">Voir</span></span>
+</a>
+
+<!-- exemple compacte [grille, fond] : Compacte, elle filtre : pressez une Carte, puis pressez-la de nouveau -->
+<button type="button" class="ws-number-card ws-number-card--compact" aria-pressed="false">
+  <span class="ws-visually-hidden">6 À contacter</span>
+  <span class="ws-number-card__value" aria-hidden="true">6</span>
+  <span class="ws-number-card__label" aria-hidden="true">À contacter</span>
+  <span class="ws-number-card__cue ws-number-card__cue--off" aria-hidden="true"><span class="ws-icon ws-icon--filter_alt"></span><span class="ws-number-card__cue-text">Filtrer</span></span>
+  <span class="ws-number-card__cue ws-number-card__cue--on" aria-hidden="true"><span class="ws-icon ws-icon--check"></span><span class="ws-number-card__cue-text">Filtre actif</span></span>
+</button>
+<button type="button" class="ws-number-card ws-number-card--compact ws-number-card--success" aria-pressed="false">
+  <span class="ws-visually-hidden">54 Payé</span>
+  <span class="ws-number-card__value" aria-hidden="true">54</span>
+  <span class="ws-number-card__label" aria-hidden="true">Payé</span>
+  <span class="ws-number-card__cue ws-number-card__cue--off" aria-hidden="true"><span class="ws-icon ws-icon--filter_alt"></span><span class="ws-number-card__cue-text">Filtrer</span></span>
+  <span class="ws-number-card__cue ws-number-card__cue--on" aria-hidden="true"><span class="ws-icon ws-icon--check"></span><span class="ws-number-card__cue-text">Filtre actif</span></span>
+</button>
+<button type="button" class="ws-number-card ws-number-card--compact ws-number-card--error" aria-pressed="true">
+  <span class="ws-visually-hidden">4 En retard</span>
+  <span class="ws-number-card__value" aria-hidden="true">4</span>
+  <span class="ws-number-card__label" aria-hidden="true">En retard</span>
+  <span class="ws-number-card__cue ws-number-card__cue--off" aria-hidden="true"><span class="ws-icon ws-icon--filter_alt"></span><span class="ws-number-card__cue-text">Filtrer</span></span>
+  <span class="ws-number-card__cue ws-number-card__cue--on" aria-hidden="true"><span class="ws-icon ws-icon--check"></span><span class="ws-number-card__cue-text">Filtre actif</span></span>
+</button>
+
+<!-- exemple etats [grille, fond] : Chaque état d’une Carte pressable, et le chargement -->
+<!-- Accès, repos -->
+<a class="ws-number-card" href="/licencies">
+  <span class="ws-visually-hidden">70 Licenciés, Voir</span>
+  <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--groups"></span></span>
+  <span class="ws-number-card__value" aria-hidden="true">70</span>
+  <span class="ws-number-card__label" aria-hidden="true">Licenciés</span>
+  <span class="ws-number-card__cue" aria-hidden="true"><span class="ws-icon ws-icon--arrow_forward"></span><span class="ws-number-card__cue-text">Voir</span></span>
+</a>
+
+<!-- Accès, survol et appui -->
+<a class="ws-number-card" href="/licencies">
+  <span class="ws-visually-hidden">70 Licenciés, Voir</span>
+  <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--groups"></span></span>
+  <span class="ws-number-card__value" aria-hidden="true">70</span>
+  <span class="ws-number-card__label" aria-hidden="true">Licenciés</span>
+  <span class="ws-number-card__cue" aria-hidden="true"><span class="ws-icon ws-icon--arrow_forward"></span><span class="ws-number-card__cue-text">Voir</span></span>
+</a>
+
+<!-- Accès, focus -->
+<a class="ws-number-card" href="/licencies">
+  <span class="ws-visually-hidden">70 Licenciés, Voir</span>
+  <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--groups"></span></span>
+  <span class="ws-number-card__value" aria-hidden="true">70</span>
+  <span class="ws-number-card__label" aria-hidden="true">Licenciés</span>
+  <span class="ws-number-card__cue" aria-hidden="true"><span class="ws-icon ws-icon--arrow_forward"></span><span class="ws-number-card__cue-text">Voir</span></span>
+</a>
+
+<!-- Compacte, repos -->
+<button type="button" class="ws-number-card ws-number-card--compact" aria-pressed="false">
+  <span class="ws-visually-hidden">6 À contacter</span>
+  <span class="ws-number-card__value" aria-hidden="true">6</span>
+  <span class="ws-number-card__label" aria-hidden="true">À contacter</span>
+  <span class="ws-number-card__cue ws-number-card__cue--off" aria-hidden="true"><span class="ws-icon ws-icon--filter_alt"></span><span class="ws-number-card__cue-text">Filtrer</span></span>
+  <span class="ws-number-card__cue ws-number-card__cue--on" aria-hidden="true"><span class="ws-icon ws-icon--check"></span><span class="ws-number-card__cue-text">Filtre actif</span></span>
+</button>
+
+<!-- Compacte, survol et appui -->
+<button type="button" class="ws-number-card ws-number-card--compact" aria-pressed="false">
+  <span class="ws-visually-hidden">6 À contacter</span>
+  <span class="ws-number-card__value" aria-hidden="true">6</span>
+  <span class="ws-number-card__label" aria-hidden="true">À contacter</span>
+  <span class="ws-number-card__cue ws-number-card__cue--off" aria-hidden="true"><span class="ws-icon ws-icon--filter_alt"></span><span class="ws-number-card__cue-text">Filtrer</span></span>
+  <span class="ws-number-card__cue ws-number-card__cue--on" aria-hidden="true"><span class="ws-icon ws-icon--check"></span><span class="ws-number-card__cue-text">Filtre actif</span></span>
+</button>
+
+<!-- Compacte, focus -->
+<button type="button" class="ws-number-card ws-number-card--compact" aria-pressed="false">
+  <span class="ws-visually-hidden">6 À contacter</span>
+  <span class="ws-number-card__value" aria-hidden="true">6</span>
+  <span class="ws-number-card__label" aria-hidden="true">À contacter</span>
+  <span class="ws-number-card__cue ws-number-card__cue--off" aria-hidden="true"><span class="ws-icon ws-icon--filter_alt"></span><span class="ws-number-card__cue-text">Filtrer</span></span>
+  <span class="ws-number-card__cue ws-number-card__cue--on" aria-hidden="true"><span class="ws-icon ws-icon--check"></span><span class="ws-number-card__cue-text">Filtre actif</span></span>
+</button>
+
+<!-- Choisie -->
+<button type="button" class="ws-number-card ws-number-card--compact" aria-pressed="true">
+  <span class="ws-visually-hidden">6 À contacter</span>
+  <span class="ws-number-card__value" aria-hidden="true">6</span>
+  <span class="ws-number-card__label" aria-hidden="true">À contacter</span>
+  <span class="ws-number-card__cue ws-number-card__cue--off" aria-hidden="true"><span class="ws-icon ws-icon--filter_alt"></span><span class="ws-number-card__cue-text">Filtrer</span></span>
+  <span class="ws-number-card__cue ws-number-card__cue--on" aria-hidden="true"><span class="ws-icon ws-icon--check"></span><span class="ws-number-card__cue-text">Filtre actif</span></span>
+</button>
+
+<!-- Choisie, survol -->
+<button type="button" class="ws-number-card ws-number-card--compact" aria-pressed="true">
+  <span class="ws-visually-hidden">6 À contacter</span>
+  <span class="ws-number-card__value" aria-hidden="true">6</span>
+  <span class="ws-number-card__label" aria-hidden="true">À contacter</span>
+  <span class="ws-number-card__cue ws-number-card__cue--off" aria-hidden="true"><span class="ws-icon ws-icon--filter_alt"></span><span class="ws-number-card__cue-text">Filtrer</span></span>
+  <span class="ws-number-card__cue ws-number-card__cue--on" aria-hidden="true"><span class="ws-icon ws-icon--check"></span><span class="ws-number-card__cue-text">Filtre actif</span></span>
+</button>
+
+<!-- Chargement -->
+<div class="ws-number-card" role="group" aria-busy="true">
+  <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--groups"></span></span>
+  <span class="ws-number-card__value" aria-hidden="true"><span class="ws-skeleton ws-skeleton--line" style="width: 64px"></span></span>
+  <span class="ws-number-card__label">Licenciés</span>
+</div>
+
+<!-- exemple app [app, fond] : Dans l’app, par deux -->
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+  <div class="ws-number-card ws-number-card--success">
+    <span class="ws-visually-hidden">12 Présents</span>
+    <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--how_to_reg"></span></span>
+    <span class="ws-number-card__value" aria-hidden="true">12</span>
+    <span class="ws-number-card__label" aria-hidden="true">Présents</span>
+  </div>
+  <div class="ws-number-card ws-number-card--error">
+    <span class="ws-visually-hidden">2 Absents</span>
+    <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--person_off"></span></span>
+    <span class="ws-number-card__value" aria-hidden="true">2</span>
+    <span class="ws-number-card__label" aria-hidden="true">Absents</span>
+  </div>
+</div>

@@ -1,0 +1,163 @@
+@import "./squelette.css";
+
+/* Un filet de 4 px à la couleur du sujet, dans l'arrondi de la Carte. */
+.ws-number-card {
+  --subject: var(--ws-chrome);
+  --subject-tint: var(--ws-theme-tint);
+  --subject-ink: var(--ws-colored-text);
+  --edge: 1px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: var(--ws-space-16);
+  overflow: clip;
+  border: var(--edge) solid transparent;
+  border-radius: var(--ws-radius-card);
+  background: var(--ws-surface);
+  box-shadow: var(--ws-shadow-soft);
+  color: var(--ws-text);
+  font-family: var(--ws-font-text);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+  text-align: center;
+  text-decoration: none;
+}
+
+.ws-number-card::after {
+  content: "";
+  position: absolute;
+  /* Il couvre le bord transparent. */
+  inset: auto calc(-1 * var(--edge)) calc(-1 * var(--edge));
+  height: 4px;
+  background: var(--subject);
+}
+
+/* Une Carte compacte dont la valeur n'est pas un sujet garde un filet neutre. */
+.ws-number-card--compact {
+  --subject: var(--ws-line-strong);
+}
+
+.ws-number-card--success {
+  --subject: var(--ws-success-solid);
+  --subject-tint: var(--ws-success-tint);
+  --subject-ink: var(--ws-success);
+}
+
+.ws-number-card--warning {
+  --subject: var(--ws-warning-solid);
+  --subject-tint: var(--ws-warning-tint);
+  --subject-ink: var(--ws-warning);
+}
+
+.ws-number-card--error {
+  --subject: var(--ws-error-solid);
+  --subject-tint: var(--ws-error-tint);
+  --subject-ink: var(--ws-error);
+}
+
+.ws-number-card--upcoming {
+  --subject: var(--ws-upcoming-solid);
+  --subject-tint: var(--ws-upcoming-tint);
+  --subject-ink: var(--ws-upcoming);
+}
+
+.ws-number-card--online {
+  --subject: var(--ws-online-solid);
+  --subject-tint: var(--ws-online-tint);
+  --subject-ink: var(--ws-online);
+}
+
+.ws-number-card__disc {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: var(--ws-space-8);
+  border-radius: var(--ws-radius-full);
+  background: var(--subject-tint);
+  color: var(--subject-ink);
+}
+
+.ws-number-card__disc .ws-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.ws-number-card__value {
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-1);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ws-line-height-title-1);
+  white-space: nowrap;
+  transition: color var(--ws-duration-fast);
+}
+
+.ws-number-card__label {
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.ws-number-card__detail {
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+}
+
+/* L'indication dit ce que fait le clic ; elle s'aligne au bas des Cartes voisines. */
+.ws-number-card__cue {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-4);
+  margin-top: auto;
+  padding-top: var(--ws-space-4);
+  color: var(--ws-colored-text);
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.ws-number-card__cue .ws-icon {
+  width: 16px;
+  height: 16px;
+}
+
+:is(a, button).ws-number-card {
+  cursor: pointer;
+}
+
+:is(a, button).ws-number-card:is(:hover, :active) .ws-number-card__value {
+  color: var(--ws-colored-text);
+}
+
+:is(a, button).ws-number-card:is(:hover, :active) .ws-number-card__cue-text {
+  text-decoration: underline;
+}
+
+/* Compacte, elle filtre : sans pastille ni détail. */
+.ws-number-card--compact {
+  padding: var(--ws-space-12) var(--ws-space-8);
+  transition: background-color var(--ws-duration-fast);
+}
+
+.ws-number-card--compact .ws-number-card__value {
+  font-size: var(--ws-font-size-title-2);
+  line-height: var(--ws-line-height-title-2);
+}
+
+/* Choisie, elle passe à la Teinte du Thème, et laisse la couleur de son sujet. */
+.ws-number-card.ws-number-card--compact[aria-pressed="true"] {
+  --subject: var(--ws-colored-text);
+  background: var(--ws-theme-tint);
+  color: var(--ws-colored-text);
+}
+
+.ws-number-card.ws-number-card--compact[aria-pressed="true"]:is(:hover, :active) {
+  background: var(--ws-theme-tint-strong);
+}
+
+/* L'indication suit le choix. */
+.ws-number-card[aria-pressed="true"] .ws-number-card__cue--off,
+.ws-number-card[aria-pressed="false"] .ws-number-card__cue--on {
+  display: none;
+}
