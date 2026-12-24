@@ -1,0 +1,289 @@
+<!-- exemple complet [fond] : Dans une Carte, par jour, du plus récent au plus ancien, des genres mêlés -->
+<section class="ws-card ws-timeline" aria-labelledby="echanges">
+  <div class="ws-section-title ws-section-title--card">
+    <h2 class="ws-section-title__text" id="echanges">Échanges</h2>
+    <div class="ws-section-title__action">
+      <button type="button" class="ws-button ws-button--secondary ws-button--compact">
+        <span class="ws-button__label">Noter un Échange</span>
+      </button>
+    </div>
+  </div>
+  <h3 class="ws-timeline__day">Aujourd’hui</h3>
+  <ol class="ws-timeline__items">
+    <li class="ws-timeline__item">
+      <span class="ws-icon ws-icon--call ws-timeline__icon" aria-hidden="true"></span>
+      <div class="ws-timeline__content">
+        <p>
+          <span class="ws-timeline__kind">Appel</span>
+          avec Nadia Ferrand
+        </p>
+        <p class="ws-timeline__author">
+          <span class="ws-avatar ws-avatar--24" aria-hidden="true">Fa</span>
+          Farid
+          <time datetime="2026-12-15T14:30">14&nbsp;h&nbsp;30</time>
+        </p>
+        <p>Le Club veut une app avant la reprise, et demande une présentation au bureau.</p>
+      </div>
+    </li>
+    <li class="ws-timeline__item">
+      <span class="ws-icon ws-icon--mail ws-timeline__icon" aria-hidden="true"></span>
+      <div class="ws-timeline__content">
+        <p>
+          <span class="ws-timeline__kind">E-mail</span>
+          à Nadia Ferrand
+        </p>
+        <p class="ws-timeline__author">
+          <span class="ws-avatar ws-avatar--24" aria-hidden="true">Fa</span>
+          Agent de Farid
+          <time datetime="2026-12-15T09:12">9&nbsp;h&nbsp;12</time>
+        </p>
+        <p>Proposition de deux dates pour le rendez-vous.</p>
+        <p>
+          <span class="ws-status ws-status--warning">
+            <span class="ws-icon ws-icon--visibility" aria-hidden="true"></span>
+            À relire
+          </span>
+        </p>
+      </div>
+    </li>
+  </ol>
+  <h3 class="ws-timeline__day">Vendredi 11&nbsp;décembre</h3>
+  <ol class="ws-timeline__items">
+    <li class="ws-timeline__item ws-timeline__item--event">
+      <span class="ws-icon ws-icon--history ws-timeline__icon" aria-hidden="true"></span>
+      <p>Étape&nbsp;: Contacté, puis Rendez-vous, Farid, <time datetime="2026-12-11T14:02">14&nbsp;h&nbsp;02</time></p>
+    </li>
+    <li class="ws-timeline__item">
+      <span class="ws-icon ws-icon--edit_note ws-timeline__icon" aria-hidden="true"></span>
+      <div class="ws-timeline__content">
+        <div class="ws-timeline__head">
+          <p>
+            <span class="ws-timeline__kind">Note</span>
+            sur les disponibilités du Club
+          </p>
+          <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="note" popovertarget="note-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="note-menu" aria-label="Actions pour la note de Sonia de Keller">
+            <span class="ws-button__label">Actions</span>
+            <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+          </button>
+          <div class="ws-menu ws-menu--end" id="note-menu" popover role="menu" aria-labelledby="note">
+            <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la note</button>
+            <div class="ws-menu__separator" role="separator"></div>
+            <button type="button" class="ws-menu__item ws-menu__item--danger" role="menuitem" tabindex="-1">
+              <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+              Supprimer la note
+            </button>
+          </div>
+        </div>
+        <p class="ws-timeline__author">
+          <span class="ws-avatar ws-avatar--24" aria-hidden="true">SK</span>
+          Sonia de Keller
+          <time datetime="2026-12-11T10:20">10&nbsp;h&nbsp;20</time>
+        </p>
+        <p>Le bureau se réunit le mardi soir.</p>
+      </div>
+    </li>
+    <li class="ws-timeline__item ws-timeline__item--event">
+      <span class="ws-icon ws-icon--history ws-timeline__icon" aria-hidden="true"></span>
+      <p>Fiche créée, Webigestion, <time datetime="2026-12-11T09:00">9&nbsp;h</time></p>
+    </li>
+  </ol>
+</section>
+
+<!-- exemple variantes [fond] : Les trois sortes d’éléments -->
+<!-- Élément complet -->
+<div class="ws-card">
+  <ol class="ws-timeline__items">
+    <li class="ws-timeline__item">
+      <span class="ws-icon ws-icon--call ws-timeline__icon" aria-hidden="true"></span>
+      <div class="ws-timeline__content">
+        <p>
+          <span class="ws-timeline__kind">Appel</span>
+          avec Nadia Ferrand
+        </p>
+        <p class="ws-timeline__author">
+          <span class="ws-avatar ws-avatar--24" aria-hidden="true">Fa</span>
+          Farid
+          <time datetime="2026-12-15T14:30">14&nbsp;h&nbsp;30</time>
+        </p>
+        <p>Le Club veut une app avant la reprise, et demande une présentation au bureau.</p>
+      </div>
+    </li>
+  </ol>
+</div>
+
+<!-- Événement -->
+<div class="ws-card">
+  <ol class="ws-timeline__items">
+    <li class="ws-timeline__item ws-timeline__item--event">
+      <span class="ws-icon ws-icon--history ws-timeline__icon" aria-hidden="true"></span>
+      <p>Étape&nbsp;: Contacté, puis Rendez-vous, Farid, <time datetime="2026-12-11T14:02">14&nbsp;h&nbsp;02</time></p>
+    </li>
+  </ol>
+</div>
+
+<!-- Document, replié -->
+<div class="ws-card">
+  <ol class="ws-timeline__items">
+    <li class="ws-timeline__item">
+      <span class="ws-icon ws-icon--description ws-timeline__icon" aria-hidden="true"></span>
+      <div class="ws-timeline__content">
+        <details class="ws-disclosure ws-disclosure--simple">
+          <summary class="ws-disclosure__summary">
+            <span class="ws-icon ws-icon--chevron_right ws-disclosure__chevron" aria-hidden="true"></span>
+            <span class="ws-disclosure__text">
+              <span class="ws-disclosure__title">Préparation&nbsp;: rendez-vous du 17&nbsp;décembre</span>
+              <span class="ws-disclosure__detail">Agent de Farid, 14&nbsp;déc., interne</span>
+            </span>
+          </summary>
+          <div class="ws-disclosure__content">
+            <p>Le Club compare deux offres, et veut voir les convocations.</p>
+          </div>
+        </details>
+      </div>
+    </li>
+  </ol>
+</div>
+
+<!-- exemple suite [fond] : La suite à la demande, à essayer : le focus va au premier élément ajouté -->
+<section class="ws-card ws-timeline" aria-labelledby="journal">
+  <div class="ws-section-title ws-section-title--card">
+    <h2 class="ws-section-title__text" id="journal">Journal</h2>
+  </div>
+  <h3 class="ws-timeline__day">Vendredi 11&nbsp;décembre</h3>
+  <ol class="ws-timeline__items">
+    <li class="ws-timeline__item">
+      <span class="ws-icon ws-icon--edit_note ws-timeline__icon" aria-hidden="true"></span>
+      <div class="ws-timeline__content">
+        <div class="ws-timeline__head">
+          <p>
+            <span class="ws-timeline__kind">Note</span>
+            sur les disponibilités du Club
+          </p>
+          <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="note-suite" popovertarget="note-suite-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="note-suite-menu" aria-label="Actions pour la note de Sonia de Keller">
+            <span class="ws-button__label">Actions</span>
+            <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+          </button>
+          <div class="ws-menu ws-menu--end" id="note-suite-menu" popover role="menu" aria-labelledby="note-suite">
+            <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la note</button>
+            <div class="ws-menu__separator" role="separator"></div>
+            <button type="button" class="ws-menu__item ws-menu__item--danger" role="menuitem" tabindex="-1">
+              <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+              Supprimer la note
+            </button>
+          </div>
+        </div>
+        <p class="ws-timeline__author">
+          <span class="ws-avatar ws-avatar--24" aria-hidden="true">SK</span>
+          Sonia de Keller
+          <time datetime="2026-12-11T10:20">10&nbsp;h&nbsp;20</time>
+        </p>
+        <p>Le bureau se réunit le mardi soir.</p>
+      </div>
+    </li>
+    <li class="ws-timeline__item ws-timeline__item--event">
+      <span class="ws-icon ws-icon--history ws-timeline__icon" aria-hidden="true"></span>
+      <p>Étape&nbsp;: Contacté, puis Rendez-vous, Farid, <time datetime="2026-12-11T14:02">14&nbsp;h&nbsp;02</time></p>
+    </li>
+  </ol>
+  <div class="ws-timeline__more">
+    <button type="button" class="ws-button ws-button--quiet" data-more>
+      <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+      <span class="ws-button__label">Afficher les éléments plus anciens</span>
+    </button>
+    <span class="ws-visually-hidden" aria-live="polite"></span>
+  </div>
+</section>
+<template>
+  <h3 class="ws-timeline__day">Lundi 30&nbsp;novembre</h3>
+  <ol class="ws-timeline__items">
+    <li class="ws-timeline__item">
+      <span class="ws-icon ws-icon--call ws-timeline__icon" aria-hidden="true"></span>
+      <div class="ws-timeline__content">
+        <p>
+          <span class="ws-timeline__kind">Appel</span>
+          avec Nadia Ferrand
+        </p>
+        <p class="ws-timeline__author">
+          <span class="ws-avatar ws-avatar--24" aria-hidden="true">Fa</span>
+          Farid
+          <time datetime="2026-11-30T16:00">16&nbsp;h</time>
+        </p>
+        <p>Premier contact, à rappeler en décembre.</p>
+      </div>
+    </li>
+    <li class="ws-timeline__item ws-timeline__item--event">
+      <span class="ws-icon ws-icon--history ws-timeline__icon" aria-hidden="true"></span>
+      <p>Demande de Demo, Nadia Ferrand, <time datetime="2026-11-30T11:45">11&nbsp;h&nbsp;45</time></p>
+    </li>
+  </ol>
+</template>
+
+<!-- exemple etats [fond] : En chargement, vide, et en erreur -->
+<!-- Chargement -->
+<section class="ws-card" aria-label="Échanges" aria-busy="true">
+  <ol class="ws-timeline__items" aria-hidden="true">
+    <li class="ws-timeline__item">
+      <span class="ws-skeleton ws-skeleton--round" style="width: 20px; height: 20px"></span>
+      <div class="ws-timeline__content">
+        <span class="ws-skeleton ws-skeleton--line" style="width: 40%"></span>
+        <span class="ws-skeleton ws-skeleton--line" style="width: 24%"></span>
+        <span class="ws-skeleton ws-skeleton--line" style="width: 80%"></span>
+      </div>
+    </li>
+    <li class="ws-timeline__item">
+      <span class="ws-skeleton ws-skeleton--round" style="width: 20px; height: 20px"></span>
+      <div class="ws-timeline__content">
+        <span class="ws-skeleton ws-skeleton--line" style="width: 40%"></span>
+        <span class="ws-skeleton ws-skeleton--line" style="width: 24%"></span>
+        <span class="ws-skeleton ws-skeleton--line" style="width: 80%"></span>
+      </div>
+    </li>
+    <li class="ws-timeline__item">
+      <span class="ws-skeleton ws-skeleton--round" style="width: 20px; height: 20px"></span>
+      <div class="ws-timeline__content">
+        <span class="ws-skeleton ws-skeleton--line" style="width: 40%"></span>
+        <span class="ws-skeleton ws-skeleton--line" style="width: 24%"></span>
+        <span class="ws-skeleton ws-skeleton--line" style="width: 80%"></span>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- Vide -->
+<section class="ws-card" aria-label="Échanges, sans élément">
+  <div class="ws-empty-state">
+    <span class="ws-empty-state__disc" aria-hidden="true"><span class="ws-icon ws-icon--chat"></span></span>
+    <h3 class="ws-empty-state__title">Aucun Échange noté pour ce Club</h3>
+    <p class="ws-empty-state__text">Un appel, un e-mail ou un rendez-vous noté se range ici.</p>
+    <div class="ws-empty-state__action">
+      <button type="button" class="ws-button ws-button--secondary">
+        <span class="ws-button__label">Noter un Échange</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Erreur de chargement -->
+<div class="ws-notice ws-notice--error" role="alert">
+  <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+  <div class="ws-notice__body">
+    <p class="ws-notice__title">Les Échanges n’ont pas pu se charger</p>
+    <p>Vérifiez la connexion, puis réessayez.</p>
+  </div>
+  <div class="ws-notice__action">
+    <button type="button" class="ws-button ws-button--secondary">
+      <span class="ws-button__label">Réessayer de charger les Échanges</span>
+    </button>
+  </div>
+</div>
+
+<!-- Suite en chargement -->
+<div>
+  <div class="ws-timeline__more">
+    <button type="button" class="ws-button ws-button--quiet" aria-busy="true" aria-disabled="true">
+      <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+      <span class="ws-button__label">Afficher les éléments plus anciens</span>
+    </button>
+    <span class="ws-visually-hidden" aria-live="polite"></span>
+  </div>
+</div>
