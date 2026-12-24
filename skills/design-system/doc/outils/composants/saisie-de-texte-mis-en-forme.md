@@ -11,7 +11,7 @@ resume: Un texte long mis en forme légèrement (titres, listes, gras, liens), s
 
 ## Usage
 
-La Saisie de texte mis en forme fait écrire un document court, mis en forme sans plus : les Pages d'un Chantier de Webigestion (brief, ligne éditoriale, trame), que l'équipe écrit et que les Agents lisent avant d'écrire (#34) ; le contenu d'un projet dans le tableau de bord. Elle remplace l'éditeur TinyMCE des projets du tableau de bord, et le champ multiligne des Pages du prototype de Webigestion.
+La Saisie de texte mis en forme fait écrire un document court, mis en forme sans plus : les Pages d'un Chantier de Webigestion (brief, ligne éditoriale, trame), que l'équipe écrit et que les Agents lisent avant d'écrire (#34) ; le contenu d'un projet dans le tableau de bord.
 
 - **Un texte sans mise en forme** (un message, une remarque, une note) est un [Champ](champ.md) de texte long.
 - **Une mise en forme riche** (image, tableau, couleur, colonnes) n'existe pas dans les Outils : un tel document se fait dans la Gamme Publication ou dans WordPress.
@@ -41,6 +41,8 @@ Toute autre syntaxe (`#` seul, italique, image, tableau, citation, code, HTML) e
 6. **Aide** : une [Section repliable](section-repliable.md) sous la zone, fermée au départ, qui liste chaque mise en forme, sa syntaxe et son raccourci clavier.
 7. **Erreur** : celle du Champ, sous la zone.
 
+<!-- exemple saisie-de-texte-mis-en-forme:saisie -->
+
 ## Variantes
 
 | Variante | Pour | Ce qui change |
@@ -50,6 +52,10 @@ Toute autre syntaxe (`#` seul, italique, image, tableau, citation, code, HTML) e
 | Lecture | un texte qu'on lit, hors saisie (une Page d'un Chantier ouverte, ce que lit un Agent dans l'écran) | le rendu seul, sur le fond de son conteneur, sans cadre, sans libellé ni barre ; le premier niveau de titre suit le niveau que fixe le Support (`h2` par défaut, sous le titre de la page) |
 
 La forme large ou étroite suit la largeur du conteneur (requête de conteneur), pas celle de l'écran : une Saisie dans une [Fenêtre](fenetre.md) étroite d'un grand écran prend la forme étroite.
+
+<!-- exemple saisie-de-texte-mis-en-forme:etroite -->
+
+<!-- exemple saisie-de-texte-mis-en-forme:lecture -->
 
 ## États
 
@@ -63,6 +69,8 @@ La forme large ou étroite suit la largeur du conteneur (requête de conteneur),
 | Erreur | celle du Champ : filet et message en `error`, `aria-invalid="true"` sur la zone |
 | Désactivé ou en lecture seule | la variante Lecture, au lieu d'une zone grisée |
 | Enregistrement | celui de son formulaire (au fil de la saisie dans un [Formulaire en sections](../modeles/formulaire-en-sections.md)) ; la Saisie n'enregistre rien seule |
+
+<!-- exemple saisie-de-texte-mis-en-forme:etats -->
 
 ## Comportement
 
@@ -166,3 +174,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 |---|---|---|---|
 | PHP | `.ws-rich-text-field`, et `.ws-rich-text` pour la Lecture | le plugin : le rendu dans `include/dashboard/components/`, le comportement de la barre dans `assets/dist/js/dashboard/components/`, la feuille du tableau de bord pour les styles ; le rendu Markdown côté serveur, avec la même liste fermée, et converti en HTML à l'enregistrement là où WordPress l'attend | `<textarea>` natif, barre `role="toolbar"` écrite à la main (ADR 0013), Onglets `.ws-tabs` |
 | React | `<RichTextField label="Ligne éditoriale" value={markdown} onChange={…} />` et `<RichText value={markdown} headingLevel={2} />` pour la Lecture | Webigestion ; le paquet ne livre aucun Composant React (ADR 0011) | `<textarea>` natif ; `Toolbar` de Base UI pour la barre de commandes (ADR 0013 ; cette Fiche fait entrer la primitive) ; `Tabs` de Base UI en forme étroite ; un analyseur Markdown réglé sur la liste fermée, sans HTML brut |
+
+## Migration
+
+La Saisie de texte mis en forme remplace l'éditeur TinyMCE des projets du tableau de bord, et le champ multiligne des Pages du prototype de Webigestion.
