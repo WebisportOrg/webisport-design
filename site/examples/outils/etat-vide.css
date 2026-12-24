@@ -1,0 +1,84 @@
+@import "./bouton.css";
+
+.ws-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ws-space-8);
+  padding: var(--ws-space-24);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+  text-align: center;
+}
+
+/* Il remplace tout le contenu d'un écran, et non celui d'une section. */
+.ws-empty-state--screen {
+  padding: var(--ws-space-48);
+}
+
+.ws-empty-state__disc {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--ws-radius-full);
+  background: var(--ws-theme-tint);
+  color: var(--ws-colored-text);
+}
+
+.ws-empty-state__disc .ws-icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* Un chargement échoué. */
+.ws-empty-state--failed .ws-empty-state__disc {
+  background: var(--ws-error-tint);
+  color: var(--ws-error);
+}
+
+.ws-empty-state__title {
+  color: var(--ws-text);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-3);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: var(--ws-line-height-title-3);
+  text-transform: uppercase;
+}
+
+.ws-empty-state__text {
+  max-width: 44ch;
+  color: var(--ws-text-muted);
+}
+
+.ws-empty-state__action {
+  margin-top: var(--ws-space-8);
+}
+
+/* Le petit groupe de bandes, dans l'app seulement : à l'écart de la pastille et du titre. */
+.ws-empty-state__bands {
+  width: 120px;
+  height: 56px;
+  margin-bottom: var(--ws-space-32);
+  overflow: visible;
+  fill: var(--ws-chrome);
+  stroke: var(--ws-chrome);
+  stroke-width: 0;
+}
+
+.ws-empty-state__bands path {
+  fill: none;
+  stroke-width: 8px;
+  stroke-linecap: round;
+}
+
+.ws-empty-state__bands .ws-empty-state__mark {
+  fill: var(--ws-theme-mark);
+  stroke: var(--ws-theme-mark);
+}
+
+/* Dans l'app, le corps fait 16 px. */
+[data-platform="app"] .ws-empty-state {
+  font-size: var(--ws-font-size-body);
+  line-height: var(--ws-line-height-body);
+}

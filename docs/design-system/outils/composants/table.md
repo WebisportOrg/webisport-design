@@ -11,7 +11,7 @@ resume: Une liste de fiches à comparer en colonnes, dans sa Carte, où le nom r
 
 ## Usage
 
-La Table montre une liste de fiches à comparer en colonnes : les Clubs suivis dans Webigestion, les Membres ou les inscriptions d'un Club dans le tableau de bord. On y trouve vite une personne ou un Club, parce que son nom est le plus grand texte de la ligne (ADR 0016, #63). Elle remplace `render_table`, `render_sortable_table`, les dix-sept `renderTable` du tableau de bord et les tables propres à un écran.
+La Table montre une liste de fiches à comparer en colonnes : les Clubs suivis dans Webigestion, les Membres ou les inscriptions d'un Club dans le tableau de bord. On y trouve vite une personne ou un Club, parce que son nom est le plus grand texte de la ligne (ADR 0016, #63).
 
 - Une ligne par fiche, une cellule par donnée. Une cellule garde le Composant de sa donnée : un état reste un [Statut](statut.md), un classement une [Étiquette](etiquette.md), un nom de Club un [Lien](lien.md).
 - Elle se pose dans le Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md) : la [Bande de chiffres](bande-de-chiffres.md) et la [Barre de filtres](barre-de-filtres.md) au-dessus, la [Pagination](pagination.md) dessous.
@@ -30,7 +30,13 @@ La Table montre une liste de fiches à comparer en colonnes : les Clubs suivis d
 6. **Information secondaire** (facultative) : dans toute cellule, une ligne sous la principale, en `font-size-detail` et `line-height-detail`, `text-muted` (le numéro d'une personne sous son nom, le mode sous un montant). Une seule par cellule, et jamais une information décisive.
 7. **Cellule d'identité** : la première colonne. Le nom de la fiche en [Lien](lien.md) (`colored-text`, `font-weight-semibold`), à `font-size-body` et `line-height-body` (16 px), plus grand que le reste de la ligne, et dessous son information secondaire (le numéro d'un licencié, la commune d'un Club). À gauche, à `space-12`, le [Portrait](portrait.md) de 32 px d'une personne ; pour un Club sur un écran Webisport, son Écusson ou ses initiales, à la taille de liste de la Fondation [Écusson](../../socle/fondations/ecusson.md) (24 px). Ils sont décoratifs à côté du nom.
 8. **Cellule de chiffres** : alignée à droite, en Fjalla One (`font-display`) avec `tnum`, `font-size-table` (`aligned-figures`).
-9. **Colonne d'action** : la dernière colonne, sans libellé visible (son en-tête est seulement lu : « Actions »). Elle porte le [Menu](menu.md) d'actions de la ligne, ouvert par un Bouton secondaire compact libellé « Actions », suivi de l'icône `expand_more`, à la place d'un Bouton d'icône seule « ⋮ » qui passait inaperçu (Repères de clic, arbitrage de Victor, [#45](https://github.com/WebisportOrg/webisport-design/issues/45)) ; ou un seul [Bouton](bouton.md) discret, nommé par son verbe, quand la ligne n'a qu'une action. **Quand des lignes attendent un geste précis** (« Vérifier ») parmi d'autres actions, le Menu seul le cacherait : la colonne porte ce geste en Bouton secondaire, puis le Menu « Actions » en Bouton discret, à `space-8`, pour que le geste ressorte ; un seul geste par ligne, jamais en Bouton principal. Dans cette Table, « Actions » reste discret sur toutes les lignes, même celles sans geste attendu (arbitrage de Victor, #73). Les contrôles d'une ligne sont compacts, à `control-height-compact` (32 px).
+9. **Colonne d'action** : la dernière colonne, sans libellé visible (son en-tête est seulement lu : « Actions »). Elle porte le [Menu](menu.md) d'actions de la ligne, ouvert par un Bouton secondaire compact libellé « Actions », suivi de l'icône `expand_more` (Repères de clic, arbitrage de Victor, [#45](https://github.com/WebisportOrg/webisport-design/issues/45)) ; ou un seul [Bouton](bouton.md) discret, nommé par son verbe, quand la ligne n'a qu'une action. **Quand des lignes attendent un geste précis** (« Vérifier ») parmi d'autres actions, le Menu seul le cacherait : la colonne porte ce geste en Bouton secondaire, puis le Menu « Actions » en Bouton discret, à `space-8`, pour que le geste ressorte ; un seul geste par ligne, jamais en Bouton principal. Dans cette Table, « Actions » reste discret sur toutes les lignes, même celles sans geste attendu (arbitrage de Victor, #73). Les contrôles d'une ligne sont compacts, à `control-height-compact` (32 px).
+
+<!-- exemple table:simple -->
+
+<!-- exemple table:geste-attendu -->
+
+<!-- exemple table:dans-une-carte -->
 
 ## Variantes
 
@@ -47,6 +53,16 @@ La Table montre une liste de fiches à comparer en colonnes : les Clubs suivis d
   - l'élément garde le filet `line` qui le sépare du suivant, `space-12` en haut et en bas et `space-16` sur les côtés.
 - **En chargement** : l'en-tête reste, des lignes de [Squelette](squelette.md) occupent le corps (cinq par défaut), et la Table se dit occupée (`aria-busy="true"`).
 - **Vide** : sans ligne, un [État vide](etat-vide.md) se pose dans le cadre, sous l'en-tête, sur toute la largeur, avec sa pastille. Quand des filtres sont actifs, il dit qu'aucune fiche ne leur correspond et porte « Effacer les filtres ».
+
+<!-- exemple table:triable -->
+
+<!-- exemple table:avec-cases -->
+
+<!-- exemple table:en-liste -->
+
+<!-- exemple table:chargement -->
+
+<!-- exemple table:vide -->
 
 ## États
 
@@ -73,6 +89,8 @@ Le tri ne se dit pas par la couleur seule : l'icône change de forme, et `aria-s
 - **Passage en liste** : une requête de conteneur (`@container`) change la mise en page ; le contenu, son ordre dans le code et son ordre de tabulation ne changent pas. La colonne d'action, dernière dans le code et première à l'œil en liste, reste juste après la cellule d'identité dans l'ordre de tabulation, parce qu'aucune cellule entre les deux ne porte d'élément interactif ; si l'une en porte, la colonne d'action se place dans le code juste après la cellule d'identité.
 - **Mouvement** : aucun. Le tri et le chargement remplacent les lignes sans transition (`fade-in-on-entry`).
 - **Agrandissement** : à 200 %, la Table passe en liste avant de défiler dans deux directions.
+
+<!-- exemple table:defilement -->
 
 ## Rédaction
 
@@ -175,6 +193,10 @@ Les filets `line` et `line-strong` sont décoratifs : ils séparent les lignes, 
 | Plateforme | Nom | Où vit le code | Sur quoi il repose |
 |---|---|---|---|
 | React | `Table` | Webigestion (le paquet ne livre aucun Composant React, ADR 0011) | `<table>` natif ; `<button>` natif pour le tri ; la [Case à cocher](case-a-cocher.md) sur `<input type="checkbox">` ; le [Menu](menu.md) de la colonne d'action sur le `Menu` de Base UI (ADR 0013) |
-| PHP | `.ws-table` | le plugin, à la place de `render_table`, `render_sortable_table` et des `renderTable` de `core.js` et des sections | le même balisage, rendu en PHP ou en JS ; le tri par lien ou par bouton qui recharge la page dans l'URL ; le Menu de la colonne d'action écrit au clavier sur `<button>` et `popover`, selon la Fiche du Menu |
+| PHP | `.ws-table` | le plugin | le même balisage, rendu en PHP ou en JS ; le tri par lien ou par bouton qui recharge la page dans l'URL ; le Menu de la colonne d'action écrit au clavier sur `<button>` et `popover`, selon la Fiche du Menu |
 
 La Table n'existe pas dans Flutter (`webisport_design` ne livre aucun widget, ADR 0011) : les listes de l'app sont des lignes, hors de cette Fiche. Le passage en liste repose sur une requête de conteneur CSS sur les deux plateformes web.
+
+## Migration
+
+La Table remplace `render_table`, `render_sortable_table`, les dix-sept `renderTable` du tableau de bord (dans `core.js` et les sections) et les tables propres à un écran. Le Bouton compact « Actions » remplace un Bouton d'icône seule « ⋮ », qui passait inaperçu.

@@ -1,0 +1,769 @@
+<!-- exemple simple [fond] : Simple : le nom ressort, son information secondaire dessous, et les actions au bout de la ligne -->
+<div class="ws-table">
+  <table class="ws-table__table" role="table">
+    <caption><span class="ws-visually-hidden">Licenciés</span></caption>
+    <thead class="ws-table__head" role="rowgroup">
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__header" scope="col" role="columnheader">Licencié</th>
+        <th class="ws-table__header" scope="col" role="columnheader">Catégorie</th>
+        <th class="ws-table__header ws-table__header--numeric" scope="col" role="columnheader">Cotisation</th>
+        <th class="ws-table__header" scope="col" role="columnheader">Paiement</th>
+        <th class="ws-table__header" scope="col" role="columnheader"><span class="ws-visually-hidden">Actions</span></th>
+      </tr>
+    </thead>
+    <tbody class="ws-table__body" role="rowgroup">
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+          <div class="ws-table__identity">
+            <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+            <div>
+              <a class="ws-link ws-link--standalone" href="/licencies/nadia-ferrand">Nadia Ferrand</a>
+              <span class="ws-table__detail">Licence 2546&nbsp;0012</span>
+            </div>
+          </div>
+        </th>
+        <td class="ws-table__cell" role="cell"><span class="ws-tag">Seniors</span></td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell">
+          180&nbsp;€
+          <span class="ws-table__detail">par carte</span>
+        </td>
+        <td class="ws-table__cell" role="cell">
+          <span class="ws-status ws-status--success">
+            <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+            Payée
+          </span>
+        </td>
+        <td class="ws-table__cell ws-table__cell--actions" role="cell">
+          <div class="ws-table__actions">
+            <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="simple-nadia-ferrand" popovertarget="simple-nadia-ferrand-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="simple-nadia-ferrand-menu" aria-label="Actions pour Nadia Ferrand">
+              <span class="ws-button__label">Actions</span>
+              <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+            </button>
+            <div class="ws-menu ws-menu--end" id="simple-nadia-ferrand-menu" popover role="menu" aria-labelledby="simple-nadia-ferrand">
+              <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+              <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Envoyer un rappel</button>
+            </div>
+          </div>
+        </td>
+      </tr>
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+          <div class="ws-table__identity">
+            <span class="ws-avatar ws-avatar--32" aria-hidden="true">GA</span>
+            <div>
+              <a class="ws-link ws-link--standalone" href="/licencies/gilles-aubry">Gilles Aubry</a>
+              <span class="ws-table__detail">Licence 2546&nbsp;0047</span>
+            </div>
+          </div>
+        </th>
+        <td class="ws-table__cell" role="cell"><span class="ws-tag">U15</span></td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell">
+          120&nbsp;€
+          <span class="ws-table__detail">par chèque</span>
+        </td>
+        <td class="ws-table__cell" role="cell">
+          <span class="ws-status ws-status--warning">
+            <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+            En attente
+          </span>
+        </td>
+        <td class="ws-table__cell ws-table__cell--actions" role="cell">
+          <div class="ws-table__actions">
+            <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="simple-gilles-aubry" popovertarget="simple-gilles-aubry-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="simple-gilles-aubry-menu" aria-label="Actions pour Gilles Aubry">
+              <span class="ws-button__label">Actions</span>
+              <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+            </button>
+            <div class="ws-menu ws-menu--end" id="simple-gilles-aubry-menu" popover role="menu" aria-labelledby="simple-gilles-aubry">
+              <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+              <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Envoyer un rappel</button>
+            </div>
+          </div>
+        </td>
+      </tr>
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+          <div class="ws-table__identity">
+            <span class="ws-avatar ws-avatar--32" aria-hidden="true">SK</span>
+            <div>
+              <a class="ws-link ws-link--standalone" href="/licencies/sonia-de-keller">Sonia de Keller</a>
+              <span class="ws-table__detail">Licence 2546&nbsp;0103</span>
+            </div>
+          </div>
+        </th>
+        <td class="ws-table__cell" role="cell"><span class="ws-tag">U13</span></td>
+        <td class="ws-table__cell ws-table__cell--empty ws-table__cell--numeric" role="cell">
+          <span aria-hidden="true">—</span>
+          <span class="ws-visually-hidden">non renseigné</span>
+        </td>
+        <td class="ws-table__cell" role="cell">
+          <span class="ws-status ws-status--error">
+            <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+            En retard
+          </span>
+        </td>
+        <td class="ws-table__cell ws-table__cell--actions" role="cell">
+          <div class="ws-table__actions">
+            <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="simple-sonia-de-keller" popovertarget="simple-sonia-de-keller-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="simple-sonia-de-keller-menu" aria-label="Actions pour Sonia de Keller">
+              <span class="ws-button__label">Actions</span>
+              <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+            </button>
+            <div class="ws-menu ws-menu--end" id="simple-sonia-de-keller-menu" popover role="menu" aria-labelledby="simple-sonia-de-keller">
+              <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+              <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Envoyer un rappel</button>
+            </div>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- exemple triable [fond] : Triable : pressez un en-tête, et pressez-le de nouveau pour inverser l’ordre -->
+<div class="ws-table">
+  <table class="ws-table__table" role="table">
+    <caption><span class="ws-visually-hidden">Clubs suivis</span></caption>
+    <thead class="ws-table__head" role="rowgroup">
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__header" scope="col" role="columnheader">
+          <button type="button" class="ws-table__sort">
+            <span class="ws-table__sort-label">Club</span>
+            <span class="ws-icon ws-icon--unfold_more" aria-hidden="true"></span>
+          </button>
+        </th>
+        <th class="ws-table__header" scope="col" role="columnheader" aria-sort="ascending">
+          <button type="button" class="ws-table__sort">
+            <span class="ws-table__sort-label">Échéance</span>
+            <span class="ws-icon ws-icon--arrow_upward" aria-hidden="true"></span>
+          </button>
+        </th>
+        <th class="ws-table__header ws-table__header--numeric" scope="col" role="columnheader">
+          <button type="button" class="ws-table__sort">
+            <span class="ws-table__sort-label">Licenciés</span>
+            <span class="ws-icon ws-icon--unfold_more" aria-hidden="true"></span>
+          </button>
+        </th>
+      </tr>
+    </thead>
+    <tbody class="ws-table__body" role="rowgroup">
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+          <div class="ws-table__identity">
+            <span class="ws-club-initials" data-theme="vert-blanc" aria-hidden="true">FE</span>
+            <div>
+              <a class="ws-link ws-link--standalone" href="/clubs/fc-exemple">FC Exemple</a>
+              <span class="ws-table__detail">Valbourg</span>
+            </div>
+          </div>
+        </th>
+        <td class="ws-table__cell" role="cell"><time datetime="2027-01-14">14&nbsp;janv. 2027</time></td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Licenciés&nbsp;:</span> 1&nbsp;284</td>
+      </tr>
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+          <div class="ws-table__identity">
+            <img class="ws-club-crest" src="images/ecusson-jaune-bleu-nuit.svg" alt="" />
+            <div>
+              <a class="ws-link ws-link--standalone" href="/clubs/as-port-lavande">A.S. Port-Lavande</a>
+              <span class="ws-table__detail">Port-Lavande</span>
+            </div>
+          </div>
+        </th>
+        <td class="ws-table__cell" role="cell"><time datetime="2027-01-22">22&nbsp;janv. 2027</time></td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Licenciés&nbsp;:</span> 395</td>
+      </tr>
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+          <div class="ws-table__identity">
+            <span class="ws-club-initials" data-theme="noir-orange" aria-hidden="true">VB</span>
+            <div>
+              <a class="ws-link ws-link--standalone" href="/clubs/vbc-briancelle">V.B.C. Briancelle</a>
+              <span class="ws-table__detail">Briancelle</span>
+            </div>
+          </div>
+        </th>
+        <td class="ws-table__cell" role="cell"><time datetime="2027-02-03">3&nbsp;févr. 2027</time></td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Licenciés&nbsp;:</span> 86</td>
+      </tr>
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+          <div class="ws-table__identity">
+            <span class="ws-club-initials" data-theme="rouge-fonce-blanc" aria-hidden="true">UV</span>
+            <div>
+              <a class="ws-link ws-link--standalone" href="/clubs/us-de-valbourg">U.S. de Valbourg</a>
+              <span class="ws-table__detail">Valbourg</span>
+            </div>
+          </div>
+        </th>
+        <td class="ws-table__cell" role="cell"><time datetime="2027-03-18">18&nbsp;mars 2027</time></td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Licenciés&nbsp;:</span> 512</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="ws-visually-hidden" role="status" data-sorted="4&nbsp;Clubs, triés par"></p>
+
+<!-- exemple avec-cases [fond] : Avec cases : la Case d’en-tête coche tout, et une barre porte les actions groupées -->
+<div>
+  <div class="ws-table-selection">
+    <span role="status">2&nbsp;licenciés cochés</span>
+    <button type="button" class="ws-button ws-button--secondary ws-button--compact">
+      <span class="ws-button__label">Envoyer un rappel</span>
+    </button>
+  </div>
+  <div class="ws-table">
+    <table class="ws-table__table" role="table">
+      <caption><span class="ws-visually-hidden">Licenciés à importer</span></caption>
+      <thead class="ws-table__head" role="rowgroup">
+        <tr class="ws-table__row" role="row">
+          <th class="ws-table__header ws-table__header--select" scope="col" role="columnheader">
+            <label class="ws-checkbox ws-checkbox--row">
+              <input class="ws-checkbox__input" type="checkbox" aria-label="Cocher tous les licenciés" data-selects="licencies" />
+            </label>
+          </th>
+          <th class="ws-table__header" scope="col" role="columnheader">Licencié</th>
+          <th class="ws-table__header" scope="col" role="columnheader">Catégorie</th>
+          <th class="ws-table__header" scope="col" role="columnheader">Paiement</th>
+        </tr>
+      </thead>
+      <tbody class="ws-table__body" role="rowgroup">
+        <tr class="ws-table__row" role="row">
+          <td class="ws-table__cell ws-table__cell--select" role="cell">
+            <label class="ws-checkbox ws-checkbox--row">
+              <input class="ws-checkbox__input" type="checkbox" name="licencies" aria-label="Cocher Nadia Ferrand" checked />
+            </label>
+          </td>
+          <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+            <div class="ws-table__identity">
+              <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+              <div>
+                <a class="ws-link ws-link--standalone" href="/licencies/nadia-ferrand">Nadia Ferrand</a>
+                <span class="ws-table__detail">Licence 2546&nbsp;0012</span>
+              </div>
+            </div>
+          </th>
+          <td class="ws-table__cell" role="cell"><span class="ws-tag">Seniors</span></td>
+          <td class="ws-table__cell" role="cell">
+            <span class="ws-status ws-status--success">
+              <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+              Payée
+            </span>
+          </td>
+        </tr>
+        <tr class="ws-table__row" role="row">
+          <td class="ws-table__cell ws-table__cell--select" role="cell">
+            <label class="ws-checkbox ws-checkbox--row">
+              <input class="ws-checkbox__input" type="checkbox" name="licencies" aria-label="Cocher Gilles Aubry" checked />
+            </label>
+          </td>
+          <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+            <div class="ws-table__identity">
+              <span class="ws-avatar ws-avatar--32" aria-hidden="true">GA</span>
+              <div>
+                <a class="ws-link ws-link--standalone" href="/licencies/gilles-aubry">Gilles Aubry</a>
+                <span class="ws-table__detail">Licence 2546&nbsp;0047</span>
+              </div>
+            </div>
+          </th>
+          <td class="ws-table__cell" role="cell"><span class="ws-tag">U15</span></td>
+          <td class="ws-table__cell" role="cell">
+            <span class="ws-status ws-status--warning">
+              <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+              En attente
+            </span>
+          </td>
+        </tr>
+        <tr class="ws-table__row" role="row">
+          <td class="ws-table__cell ws-table__cell--select" role="cell">
+            <label class="ws-checkbox ws-checkbox--row">
+              <input class="ws-checkbox__input" type="checkbox" name="licencies" aria-label="Cocher Sonia de Keller" />
+            </label>
+          </td>
+          <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+            <div class="ws-table__identity">
+              <span class="ws-avatar ws-avatar--32" aria-hidden="true">SK</span>
+              <div>
+                <a class="ws-link ws-link--standalone" href="/licencies/sonia-de-keller">Sonia de Keller</a>
+                <span class="ws-table__detail">Licence 2546&nbsp;0103</span>
+              </div>
+            </div>
+          </th>
+          <td class="ws-table__cell" role="cell"><span class="ws-tag">U13</span></td>
+          <td class="ws-table__cell" role="cell">
+            <span class="ws-status ws-status--error">
+              <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+              En retard
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- exemple geste-attendu [fond] : Des lignes attendent un geste : son Bouton ressort, et « Actions » reste discret partout -->
+<div class="ws-table">
+  <table class="ws-table__table ws-table__table--gesture" role="table">
+    <caption><span class="ws-visually-hidden">Inscriptions</span></caption>
+    <thead class="ws-table__head" role="rowgroup">
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__header" scope="col" role="columnheader">Licencié</th>
+        <th class="ws-table__header" scope="col" role="columnheader">Inscription</th>
+        <th class="ws-table__header" scope="col" role="columnheader"><span class="ws-visually-hidden">Actions</span></th>
+      </tr>
+    </thead>
+    <tbody class="ws-table__body" role="rowgroup">
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+          <div class="ws-table__identity">
+            <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+            <div>
+              <a class="ws-link ws-link--standalone" href="/licencies/nadia-ferrand" id="nadia-ferrand">Nadia Ferrand</a>
+              <span class="ws-table__detail">Licence 2546&nbsp;0012</span>
+            </div>
+          </div>
+        </th>
+        <td class="ws-table__cell" role="cell">
+          <span class="ws-status ws-status--warning">
+            <span class="ws-icon ws-icon--visibility" aria-hidden="true"></span>
+            À vérifier
+          </span>
+        </td>
+        <td class="ws-table__cell ws-table__cell--actions" role="cell">
+          <div class="ws-table__actions">
+            <button type="button" class="ws-button ws-button--secondary ws-button--compact" aria-describedby="nadia-ferrand">
+              <span class="ws-button__label">Vérifier</span>
+            </button>
+            <button type="button" class="ws-button ws-button--quiet ws-button--compact" id="geste-nadia-ferrand" popovertarget="geste-nadia-ferrand-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="geste-nadia-ferrand-menu" aria-label="Actions pour Nadia Ferrand">
+              <span class="ws-button__label">Actions</span>
+              <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+            </button>
+            <div class="ws-menu ws-menu--end" id="geste-nadia-ferrand-menu" popover role="menu" aria-labelledby="geste-nadia-ferrand">
+              <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+              <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Envoyer un rappel</button>
+            </div>
+          </div>
+        </td>
+      </tr>
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+          <div class="ws-table__identity">
+            <span class="ws-avatar ws-avatar--32" aria-hidden="true">GA</span>
+            <div>
+              <a class="ws-link ws-link--standalone" href="/licencies/gilles-aubry" id="gilles-aubry">Gilles Aubry</a>
+              <span class="ws-table__detail">Licence 2546&nbsp;0047</span>
+            </div>
+          </div>
+        </th>
+        <td class="ws-table__cell" role="cell">
+          <span class="ws-status ws-status--success">
+            <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+            Vérifiée
+          </span>
+        </td>
+        <td class="ws-table__cell ws-table__cell--actions" role="cell">
+          <div class="ws-table__actions">
+            <button type="button" class="ws-button ws-button--quiet ws-button--compact" id="geste-gilles-aubry" popovertarget="geste-gilles-aubry-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="geste-gilles-aubry-menu" aria-label="Actions pour Gilles Aubry">
+              <span class="ws-button__label">Actions</span>
+              <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+            </button>
+            <div class="ws-menu ws-menu--end" id="geste-gilles-aubry-menu" popover role="menu" aria-labelledby="geste-gilles-aubry">
+              <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+              <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Envoyer un rappel</button>
+            </div>
+          </div>
+        </td>
+      </tr>
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+          <div class="ws-table__identity">
+            <span class="ws-avatar ws-avatar--32" aria-hidden="true">SK</span>
+            <div>
+              <a class="ws-link ws-link--standalone" href="/licencies/sonia-de-keller" id="sonia-de-keller">Sonia de Keller</a>
+              <span class="ws-table__detail">Licence 2546&nbsp;0103</span>
+            </div>
+          </div>
+        </th>
+        <td class="ws-table__cell" role="cell">
+          <span class="ws-status ws-status--warning">
+            <span class="ws-icon ws-icon--visibility" aria-hidden="true"></span>
+            À vérifier
+          </span>
+        </td>
+        <td class="ws-table__cell ws-table__cell--actions" role="cell">
+          <div class="ws-table__actions">
+            <button type="button" class="ws-button ws-button--secondary ws-button--compact" aria-describedby="sonia-de-keller">
+              <span class="ws-button__label">Vérifier</span>
+            </button>
+            <button type="button" class="ws-button ws-button--quiet ws-button--compact" id="geste-sonia-de-keller" popovertarget="geste-sonia-de-keller-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="geste-sonia-de-keller-menu" aria-label="Actions pour Sonia de Keller">
+              <span class="ws-button__label">Actions</span>
+              <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+            </button>
+            <div class="ws-menu ws-menu--end" id="geste-sonia-de-keller-menu" popover role="menu" aria-labelledby="geste-sonia-de-keller">
+              <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+              <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Envoyer un rappel</button>
+            </div>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- exemple en-liste [fond] : En liste, dès que la Table a moins de 640 px : l’action passe en tête, la colonne secondaire et les valeurs absentes disparaissent -->
+<div style="max-width: 440px">
+  <div class="ws-table">
+    <table class="ws-table__table" role="table">
+      <caption><span class="ws-visually-hidden">Licenciés</span></caption>
+      <thead class="ws-table__head" role="rowgroup">
+        <tr class="ws-table__row" role="row">
+          <th class="ws-table__header" scope="col" role="columnheader">Licencié</th>
+          <th class="ws-table__header" scope="col" role="columnheader">Catégorie</th>
+          <th class="ws-table__header" scope="col" role="columnheader">Licence</th>
+          <th class="ws-table__header ws-table__header--numeric" scope="col" role="columnheader">Cotisation</th>
+          <th class="ws-table__header" scope="col" role="columnheader">Paiement</th>
+          <th class="ws-table__header" scope="col" role="columnheader"><span class="ws-visually-hidden">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody class="ws-table__body" role="rowgroup">
+        <tr class="ws-table__row" role="row">
+          <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+            <div class="ws-table__identity">
+              <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+              <div>
+                <a class="ws-link ws-link--standalone" href="/licencies/nadia-ferrand">Nadia Ferrand</a>
+                <span class="ws-table__detail">Licence 2546&nbsp;0012</span>
+              </div>
+            </div>
+          </th>
+          <td class="ws-table__cell" role="cell"><span class="ws-tag">Seniors</span></td>
+          <td class="ws-table__cell ws-table__cell--secondary" role="cell">Compétition</td>
+          <td class="ws-table__cell ws-table__cell--numeric" role="cell">
+            180&nbsp;€
+            <span class="ws-table__detail">par carte</span>
+          </td>
+          <td class="ws-table__cell" role="cell">
+            <span class="ws-status ws-status--success">
+              <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+              Payée
+            </span>
+          </td>
+          <td class="ws-table__cell ws-table__cell--actions" role="cell">
+            <div class="ws-table__actions">
+              <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="liste-nadia-ferrand" popovertarget="liste-nadia-ferrand-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="liste-nadia-ferrand-menu" aria-label="Actions pour Nadia Ferrand">
+                <span class="ws-button__label">Actions</span>
+                <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+              </button>
+              <div class="ws-menu ws-menu--end" id="liste-nadia-ferrand-menu" popover role="menu" aria-labelledby="liste-nadia-ferrand">
+                <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+                <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Envoyer un rappel</button>
+              </div>
+            </div>
+          </td>
+        </tr>
+        <tr class="ws-table__row" role="row">
+          <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+            <div class="ws-table__identity">
+              <span class="ws-avatar ws-avatar--32" aria-hidden="true">GA</span>
+              <div>
+                <a class="ws-link ws-link--standalone" href="/licencies/gilles-aubry">Gilles Aubry</a>
+                <span class="ws-table__detail">Licence 2546&nbsp;0047</span>
+              </div>
+            </div>
+          </th>
+          <td class="ws-table__cell" role="cell"><span class="ws-tag">U15</span></td>
+          <td class="ws-table__cell ws-table__cell--secondary" role="cell">Compétition</td>
+          <td class="ws-table__cell ws-table__cell--numeric" role="cell">
+            120&nbsp;€
+            <span class="ws-table__detail">par chèque</span>
+          </td>
+          <td class="ws-table__cell" role="cell">
+            <span class="ws-status ws-status--warning">
+              <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+              En attente
+            </span>
+          </td>
+          <td class="ws-table__cell ws-table__cell--actions" role="cell">
+            <div class="ws-table__actions">
+              <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="liste-gilles-aubry" popovertarget="liste-gilles-aubry-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="liste-gilles-aubry-menu" aria-label="Actions pour Gilles Aubry">
+                <span class="ws-button__label">Actions</span>
+                <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+              </button>
+              <div class="ws-menu ws-menu--end" id="liste-gilles-aubry-menu" popover role="menu" aria-labelledby="liste-gilles-aubry">
+                <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+                <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Envoyer un rappel</button>
+              </div>
+            </div>
+          </td>
+        </tr>
+        <tr class="ws-table__row" role="row">
+          <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+            <div class="ws-table__identity">
+              <span class="ws-avatar ws-avatar--32" aria-hidden="true">SK</span>
+              <div>
+                <a class="ws-link ws-link--standalone" href="/licencies/sonia-de-keller">Sonia de Keller</a>
+                <span class="ws-table__detail">Licence 2546&nbsp;0103</span>
+              </div>
+            </div>
+          </th>
+          <td class="ws-table__cell" role="cell"><span class="ws-tag">U13</span></td>
+          <td class="ws-table__cell ws-table__cell--secondary" role="cell">Compétition</td>
+          <td class="ws-table__cell ws-table__cell--empty ws-table__cell--numeric" role="cell">
+            <span aria-hidden="true">—</span>
+            <span class="ws-visually-hidden">non renseigné</span>
+          </td>
+          <td class="ws-table__cell" role="cell">
+            <span class="ws-status ws-status--error">
+              <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+              En retard
+            </span>
+          </td>
+          <td class="ws-table__cell ws-table__cell--actions" role="cell">
+            <div class="ws-table__actions">
+              <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="liste-sonia-de-keller" popovertarget="liste-sonia-de-keller-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="liste-sonia-de-keller-menu" aria-label="Actions pour Sonia de Keller">
+                <span class="ws-button__label">Actions</span>
+                <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+              </button>
+              <div class="ws-menu ws-menu--end" id="liste-sonia-de-keller-menu" popover role="menu" aria-labelledby="liste-sonia-de-keller">
+                <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+                <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Envoyer un rappel</button>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- exemple dans-une-carte [fond] : Dans une Carte à titre, la Table prend son cadre -->
+<section class="ws-card ws-card--table" aria-labelledby="paiements-titre">
+  <div class="ws-section-title ws-section-title--card">
+    <h2 class="ws-section-title__text" id="paiements-titre">Derniers paiements</h2>
+    <div class="ws-section-title__action">
+      <a class="ws-link ws-link--standalone" href="/paiements">Voir tous les paiements</a>
+    </div>
+  </div>
+  <div class="ws-table">
+    <table class="ws-table__table" role="table">
+      <caption><span class="ws-visually-hidden">Derniers paiements</span></caption>
+      <thead class="ws-table__head" role="rowgroup">
+        <tr class="ws-table__row" role="row">
+          <th class="ws-table__header" scope="col" role="columnheader">Licencié</th>
+          <th class="ws-table__header" scope="col" role="columnheader">Date</th>
+          <th class="ws-table__header ws-table__header--numeric" scope="col" role="columnheader">Montant</th>
+        </tr>
+      </thead>
+      <tbody class="ws-table__body" role="rowgroup">
+        <tr class="ws-table__row" role="row">
+          <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+            <div class="ws-table__identity">
+              <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+              <div>
+                <a class="ws-link ws-link--standalone" href="/licencies/nadia-ferrand">Nadia Ferrand</a>
+                <span class="ws-table__detail">par carte</span>
+              </div>
+            </div>
+          </th>
+          <td class="ws-table__cell" role="cell"><time datetime="2027-01-12">12&nbsp;janv.</time></td>
+          <td class="ws-table__cell ws-table__cell--numeric" role="cell">180&nbsp;€</td>
+        </tr>
+        <tr class="ws-table__row" role="row">
+          <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+            <div class="ws-table__identity">
+              <span class="ws-avatar ws-avatar--32" aria-hidden="true">GA</span>
+              <div>
+                <a class="ws-link ws-link--standalone" href="/licencies/gilles-aubry">Gilles Aubry</a>
+                <span class="ws-table__detail">par chèque</span>
+              </div>
+            </div>
+          </th>
+          <td class="ws-table__cell" role="cell"><time datetime="2027-01-09">9&nbsp;janv.</time></td>
+          <td class="ws-table__cell ws-table__cell--numeric" role="cell">1&nbsp;120&nbsp;€</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- exemple chargement [fond] : En chargement : l’en-tête reste, et cinq lignes de Squelette tiennent la place -->
+<div class="ws-table">
+  <table class="ws-table__table" role="table" aria-busy="true">
+    <caption><span class="ws-visually-hidden">Licenciés</span></caption>
+    <thead class="ws-table__head" role="rowgroup">
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__header" scope="col" role="columnheader">Licencié</th>
+        <th class="ws-table__header" scope="col" role="columnheader">Catégorie</th>
+        <th class="ws-table__header" scope="col" role="columnheader">Paiement</th>
+      </tr>
+    </thead>
+    <tbody class="ws-table__body" role="rowgroup" aria-hidden="true">
+      <tr class="ws-table__row" role="row">
+        <td class="ws-table__cell ws-table__cell--identity" role="cell">
+          <div class="ws-table__identity">
+            <span class="ws-skeleton ws-skeleton--round" style="width: 32px; height: 32px"></span>
+            <div>
+              <span class="ws-skeleton ws-skeleton--line" style="width: 120px"></span>
+              <span class="ws-skeleton ws-skeleton--line" style="width: 112px"></span>
+            </div>
+          </div>
+        </td>
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 64px"></span></td>
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 88px"></span></td>
+      </tr>
+      <tr class="ws-table__row" role="row">
+        <td class="ws-table__cell ws-table__cell--identity" role="cell">
+          <div class="ws-table__identity">
+            <span class="ws-skeleton ws-skeleton--round" style="width: 32px; height: 32px"></span>
+            <div>
+              <span class="ws-skeleton ws-skeleton--line" style="width: 96px"></span>
+              <span class="ws-skeleton ws-skeleton--line" style="width: 112px"></span>
+            </div>
+          </div>
+        </td>
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 64px"></span></td>
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 88px"></span></td>
+      </tr>
+      <tr class="ws-table__row" role="row">
+        <td class="ws-table__cell ws-table__cell--identity" role="cell">
+          <div class="ws-table__identity">
+            <span class="ws-skeleton ws-skeleton--round" style="width: 32px; height: 32px"></span>
+            <div>
+              <span class="ws-skeleton ws-skeleton--line" style="width: 136px"></span>
+              <span class="ws-skeleton ws-skeleton--line" style="width: 112px"></span>
+            </div>
+          </div>
+        </td>
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 64px"></span></td>
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 88px"></span></td>
+      </tr>
+      <tr class="ws-table__row" role="row">
+        <td class="ws-table__cell ws-table__cell--identity" role="cell">
+          <div class="ws-table__identity">
+            <span class="ws-skeleton ws-skeleton--round" style="width: 32px; height: 32px"></span>
+            <div>
+              <span class="ws-skeleton ws-skeleton--line" style="width: 104px"></span>
+              <span class="ws-skeleton ws-skeleton--line" style="width: 112px"></span>
+            </div>
+          </div>
+        </td>
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 64px"></span></td>
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 88px"></span></td>
+      </tr>
+      <tr class="ws-table__row" role="row">
+        <td class="ws-table__cell ws-table__cell--identity" role="cell">
+          <div class="ws-table__identity">
+            <span class="ws-skeleton ws-skeleton--round" style="width: 32px; height: 32px"></span>
+            <div>
+              <span class="ws-skeleton ws-skeleton--line" style="width: 120px"></span>
+              <span class="ws-skeleton ws-skeleton--line" style="width: 112px"></span>
+            </div>
+          </div>
+        </td>
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 64px"></span></td>
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 88px"></span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- exemple vide [fond] : Vide, parce que des filtres sont actifs -->
+<div class="ws-table">
+  <table class="ws-table__table" role="table">
+    <caption><span class="ws-visually-hidden">Licenciés</span></caption>
+    <thead class="ws-table__head" role="rowgroup">
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__header" scope="col" role="columnheader">Licencié</th>
+        <th class="ws-table__header" scope="col" role="columnheader">Catégorie</th>
+        <th class="ws-table__header" scope="col" role="columnheader">Paiement</th>
+      </tr>
+    </thead>
+    <tbody class="ws-table__body" role="rowgroup">
+      <tr class="ws-table__row" role="row">
+        <td class="ws-table__cell ws-table__cell--whole" role="cell" colspan="3">
+          <div class="ws-empty-state">
+            <span class="ws-empty-state__disc" aria-hidden="true"><span class="ws-icon ws-icon--search_off"></span></span>
+            <h2 class="ws-empty-state__title">Aucun licencié ne correspond à ces filtres</h2>
+            <p class="ws-empty-state__text">Retirez un filtre, ou cherchez un autre nom.</p>
+            <div class="ws-empty-state__action">
+              <button type="button" class="ws-button ws-button--secondary">
+                <span class="ws-button__label">Effacer les filtres</span>
+              </button>
+            </div>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- exemple defilement [fond] : Des colonnes qui dépassent : le cadre prend le focus, et les flèches le font défiler -->
+<div class="ws-table" tabindex="0" role="region" aria-labelledby="defilement-legende">
+  <table class="ws-table__table" role="table">
+    <caption class="ws-table__caption" id="defilement-legende">Présences aux séances</caption>
+    <thead class="ws-table__head" role="rowgroup">
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__header" scope="col" role="columnheader">Licencié</th>
+        <th class="ws-table__header ws-table__header--numeric" scope="col" role="columnheader">Août</th>
+        <th class="ws-table__header ws-table__header--numeric" scope="col" role="columnheader">Septembre</th>
+        <th class="ws-table__header ws-table__header--numeric" scope="col" role="columnheader">Octobre</th>
+        <th class="ws-table__header ws-table__header--numeric" scope="col" role="columnheader">Novembre</th>
+        <th class="ws-table__header ws-table__header--numeric" scope="col" role="columnheader">Décembre</th>
+        <th class="ws-table__header ws-table__header--numeric" scope="col" role="columnheader">Janvier</th>
+        <th class="ws-table__header ws-table__header--numeric" scope="col" role="columnheader">Février</th>
+        <th class="ws-table__header ws-table__header--numeric" scope="col" role="columnheader">Mars</th>
+        <th class="ws-table__header ws-table__header--numeric" scope="col" role="columnheader">Avril</th>
+        <th class="ws-table__header ws-table__header--numeric" scope="col" role="columnheader">Mai</th>
+        <th class="ws-table__header ws-table__header--numeric" scope="col" role="columnheader">Juin</th>
+        <th class="ws-table__header ws-table__header--numeric" scope="col" role="columnheader">Juillet</th>
+      </tr>
+    </thead>
+    <tbody class="ws-table__body" role="rowgroup">
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+          <div class="ws-table__identity">
+            <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+            <div>
+              <a class="ws-link ws-link--standalone" href="/licencies/nadia-ferrand">Nadia&nbsp;Ferrand</a>
+              <span class="ws-table__detail">Licence&nbsp;2546&nbsp;0012</span>
+            </div>
+          </div>
+        </th>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Août&nbsp;:</span> 2</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Septembre&nbsp;:</span> 5</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Octobre&nbsp;:</span> 8</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Novembre&nbsp;:</span> 2</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Décembre&nbsp;:</span> 5</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Janvier&nbsp;:</span> 8</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Février&nbsp;:</span> 2</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Mars&nbsp;:</span> 5</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Avril&nbsp;:</span> 8</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Mai&nbsp;:</span> 2</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Juin&nbsp;:</span> 5</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Juillet&nbsp;:</span> 8</td>
+      </tr>
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+          <div class="ws-table__identity">
+            <span class="ws-avatar ws-avatar--32" aria-hidden="true">GA</span>
+            <div>
+              <a class="ws-link ws-link--standalone" href="/licencies/gilles-aubry">Gilles&nbsp;Aubry</a>
+              <span class="ws-table__detail">Licence&nbsp;2546&nbsp;0047</span>
+            </div>
+          </div>
+        </th>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Août&nbsp;:</span> 9</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Septembre&nbsp;:</span> 3</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Octobre&nbsp;:</span> 6</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Novembre&nbsp;:</span> 9</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Décembre&nbsp;:</span> 3</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Janvier&nbsp;:</span> 6</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Février&nbsp;:</span> 9</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Mars&nbsp;:</span> 3</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Avril&nbsp;:</span> 6</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Mai&nbsp;:</span> 9</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Juin&nbsp;:</span> 3</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Juillet&nbsp;:</span> 6</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
