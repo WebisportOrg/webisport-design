@@ -1,0 +1,1429 @@
+/* Le site de documentation (ADR 0017) : un Support de la Gamme Outils, à l'identité Webisport. Une
+   seule feuille importée, le pont Tailwind des Outils ; aucune valeur ici, seulement ses variables
+   `--ws-*`. L'habillage « Tableau de bord » (#80) : la couleur est dans la navigation, la barre de tête
+   et l'arbre forment un seul chrome, comme la Barre latérale de Webigestion ; le contenu est clair,
+   une Carte par rubrique, détachée du fond par le relief doux. */
+@import "@webisport/design/tailwind.css";
+
+/* --- La base ------------------------------------------------------------------------------------ */
+
+html {
+  scroll-padding-top: var(--ws-space-24);
+}
+
+body {
+  background: var(--ws-background);
+  color: var(--ws-text);
+  font-family: var(--ws-font-text);
+  font-size: var(--ws-font-size-body);
+  line-height: var(--ws-line-height-body);
+}
+
+/* L'anneau double du Socle (`focus-ring`), instantané. */
+:focus-visible {
+  outline: var(--ws-focus-width) solid var(--ws-focus);
+  outline-offset: var(--ws-focus-offset);
+  box-shadow: 0 0 0 var(--ws-focus-offset) var(--ws-focus-backing);
+}
+
+a {
+  color: var(--ws-colored-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Le Socle n'a pas de police à chasse fixe : un code reste en DM Sans, sur un fond (Texte à copier). Ses
+   ligatures feraient une flèche d'un nom comme `arrow_upward`, qu'on ne pourrait plus recopier. */
+:is(code, pre) {
+  font-family: var(--ws-font-text);
+  font-variant-ligatures: none;
+}
+
+code {
+  padding: 0 var(--ws-space-4);
+  background: var(--ws-background);
+  border-radius: var(--ws-radius-control);
+  overflow-wrap: anywhere;
+}
+
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary > .site-icon {
+  transition: rotate var(--ws-duration-fast) var(--ws-easing-enter);
+}
+
+details[open] > summary > .site-icon {
+  rotate: 90deg;
+}
+
+.site-icon {
+  flex: none;
+}
+
+.site-skip {
+  position: absolute;
+  z-index: 3;
+  inset: var(--ws-space-8) auto auto var(--ws-space-8);
+  padding: var(--ws-space-8) var(--ws-space-16);
+  background: var(--ws-surface);
+  border-radius: var(--ws-radius-control);
+}
+
+.site-skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+/* --- La barre de tête --------------------------------------------------------------------------- */
+
+.site-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ws-space-12) var(--ws-space-24);
+  padding: var(--ws-space-8) var(--ws-space-24) var(--ws-space-8) var(--ws-space-16);
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-12);
+  min-height: var(--ws-control-height);
+  color: inherit;
+  text-decoration: none;
+}
+
+/* L'Emblème se pose sur une pastille blanche, qui garde libre autour de lui un quart de sa taille
+   (`emblem-altered`, ADR 0010). */
+.site-brand__emblem {
+  padding: var(--ws-space-8);
+  background: var(--ws-focus-backing);
+  border-radius: var(--ws-radius-full);
+}
+
+.site-brand__name {
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-3);
+  line-height: var(--ws-line-height-title-3);
+  text-transform: uppercase;
+}
+
+.site-brand__name span {
+  display: block;
+  font-size: var(--ws-font-size-label);
+  line-height: var(--ws-line-height-label);
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ws-space-4);
+}
+
+.site-nav a {
+  display: flex;
+  align-items: center;
+  min-height: var(--ws-control-height);
+  padding: 0 var(--ws-space-12);
+  border-radius: var(--ws-radius-control);
+  color: inherit;
+  font-size: var(--ws-font-size-body-dense);
+  font-weight: var(--ws-font-weight-semibold);
+  line-height: var(--ws-line-height-body-dense);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  background: var(--ws-chrome-veil);
+}
+
+/* L'élément actif : une forme blanche sur le chrome, comme l'entrée courante de l'arbre. */
+.site-nav a[aria-current] {
+  background: var(--ws-surface);
+  color: var(--ws-colored-text);
+}
+
+.site-search {
+  display: flex;
+  align-items: center;
+  flex: 0 1 280px;
+  margin-left: auto;
+  color: var(--ws-text-muted);
+}
+
+.site-search > .site-icon {
+  position: absolute;
+  margin-left: var(--ws-space-8);
+  pointer-events: none;
+}
+
+.site-search input {
+  width: 100%;
+  height: var(--ws-control-height);
+  padding: 0 var(--ws-space-12) 0 var(--ws-space-32);
+  background: var(--ws-surface);
+  border: 1px solid var(--ws-surface);
+  border-radius: var(--ws-radius-control);
+  color: var(--ws-text);
+  font-size: var(--ws-font-size-body-dense);
+}
+
+.site-search input::placeholder {
+  color: var(--ws-text-muted);
+  opacity: 1;
+}
+
+/* Le bouton d'effacement du navigateur prend sa couleur à lui : Échap vide le champ. */
+.site-search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.site-search__panel {
+  position: absolute;
+  inset: 100% var(--ws-space-24) auto auto;
+  width: min(480px, 100% - 2 * var(--ws-space-24));
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: var(--ws-space-16);
+  background: var(--ws-surface);
+  border: 1px solid var(--ws-line);
+  border-radius: var(--ws-radius-card);
+  box-shadow: var(--ws-shadow-soft);
+  color: var(--ws-text);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+.site-search__panel li {
+  padding: var(--ws-space-12) 0 0;
+}
+
+.site-search__panel li a {
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.site-search__panel mark {
+  background: transparent;
+  color: var(--ws-text);
+  font-weight: var(--ws-font-weight-bold);
+  text-decoration: underline;
+}
+
+.site-version {
+  color: inherit;
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+}
+
+.site-menu {
+  display: none;
+}
+
+/* --- L'arbre ------------------------------------------------------------------------------------ */
+
+.site-tree {
+  display: grid;
+  gap: var(--ws-space-24);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+.site-tree__title {
+  padding: 0 var(--ws-space-8) var(--ws-space-4);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-3);
+  line-height: var(--ws-line-height-title-3);
+  text-transform: uppercase;
+}
+
+.site-tree__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-tree__title a:hover {
+  text-decoration: underline;
+}
+
+.site-tree summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-4);
+  min-height: var(--ws-control-height-compact);
+  border-radius: var(--ws-radius-control);
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.site-tree__count {
+  margin-left: auto;
+  padding-right: var(--ws-space-8);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-label);
+  font-weight: var(--ws-font-weight-regular);
+}
+
+.site-tree__entry {
+  display: block;
+  padding: var(--ws-space-4) var(--ws-space-8) var(--ws-space-4) var(--ws-space-24);
+  border-radius: var(--ws-radius-control);
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-tree__entry--rules {
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.site-tree__note {
+  font-size: var(--ws-font-size-caption);
+}
+
+.site-tree :is(a.site-tree__entry, summary):hover {
+  background: var(--ws-chrome-veil);
+}
+
+/* L'entrée courante de la Barre latérale : une forme blanche, un filet d'accent à sa gauche. */
+.site-tree a.site-tree__entry[aria-current] {
+  padding-left: calc(var(--ws-space-24) - 4px);
+  background: var(--ws-surface);
+  border-left: 4px solid var(--ws-accent);
+  color: var(--ws-colored-text);
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+/* --- La page de lecture ------------------------------------------------------------------------- */
+
+.site-page {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr) 216px;
+  gap: var(--ws-space-32);
+  padding-right: var(--ws-space-24);
+}
+
+/* L'arbre, au chrome jusqu'en bas de la page. */
+.site-page__tree {
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
+}
+
+.site-page__tree > .site-tree,
+.site-toc {
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: var(--ws-space-24) 0;
+}
+
+.site-page__tree > .site-tree {
+  padding-inline: var(--ws-space-16);
+  scrollbar-color: var(--ws-on-chrome) transparent;
+  scrollbar-width: thin;
+}
+
+.site-page__main {
+  min-width: 0;
+  padding: var(--ws-space-32) 0 var(--ws-space-48);
+}
+
+.site-sheet {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.site-kicker {
+  padding-bottom: var(--ws-space-4);
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-body-dense);
+  font-weight: var(--ws-font-weight-semibold);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+/* Le Lien de retour, sa flèche à la taille de son texte (En-tête de page). */
+.site-back {
+  padding-bottom: var(--ws-space-12);
+  font-size: var(--ws-font-size-body-dense);
+  font-weight: var(--ws-font-weight-semibold);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+.site-back a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ws-space-4);
+}
+
+.site-back .site-icon {
+  width: 1em;
+  height: 1em;
+}
+
+.site-title {
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-display);
+  line-height: var(--ws-line-height-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.site-summary {
+  max-width: 68ch;
+  padding-top: var(--ws-space-8);
+  text-wrap: pretty;
+}
+
+.site-source {
+  padding-top: var(--ws-space-12);
+}
+
+.site-source a,
+.site-identity dd a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ws-space-4);
+}
+
+/* L'identité de la Fiche : une rangée de cases, comme une Liste de définitions. */
+.site-identity {
+  display: flex;
+  margin-top: var(--ws-space-24);
+  padding: var(--ws-space-16) 0;
+  background: var(--ws-surface);
+  border-radius: var(--ws-radius-card);
+  box-shadow: var(--ws-shadow-soft);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+.site-identity > div {
+  flex: 1 1 auto;
+  padding: 0 var(--ws-space-24);
+}
+
+.site-identity > div + div {
+  border-left: 1px solid var(--ws-line);
+}
+
+.site-identity dt {
+  padding-bottom: var(--ws-space-2);
+  color: var(--ws-text-muted);
+}
+
+.site-identity dd {
+  display: flex;
+  align-items: center;
+  min-height: var(--ws-target-pointer);
+}
+
+.site-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ws-space-4);
+  padding: var(--ws-space-2) var(--ws-space-8);
+  background: var(--ws-background);
+  border-radius: var(--ws-radius-control);
+  color: var(--ws-text);
+  font-size: var(--ws-font-size-body-dense);
+  font-weight: var(--ws-font-weight-semibold);
+  line-height: var(--ws-line-height-body-dense);
+  white-space: nowrap;
+}
+
+.site-status[data-tone="success"] {
+  background: var(--ws-success-tint);
+  color: var(--ws-success);
+}
+
+/* Un Avis : une surface, le filet de son sujet à gauche. Dans une rubrique, il perd son relief. */
+.site-notice {
+  display: flex;
+  gap: var(--ws-space-12);
+  margin-top: var(--ws-space-24);
+  padding: var(--ws-space-12) var(--ws-space-16);
+  background: var(--ws-surface);
+  border: 1px solid var(--ws-line);
+  border-left: 4px solid var(--ws-line-strong);
+  border-radius: var(--ws-radius-control);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+.site-notice[data-tone="warning"] {
+  border-left-color: var(--ws-warning-solid);
+}
+
+.site-notice[data-tone="warning"] .site-icon {
+  color: var(--ws-warning);
+}
+
+.site-notice[data-tone="error"] {
+  border-left-color: var(--ws-error-solid);
+}
+
+.site-notice[data-tone="error"] .site-icon {
+  color: var(--ws-error);
+}
+
+/* --- Les rubriques ------------------------------------------------------------------------------ */
+
+/* Une Carte par rubrique : `site-card` porte la surface et le relief, partout où le site en pose une. */
+:is(
+  .site-card,
+  .site-section,
+  .site-floor,
+  .site-introduction,
+  .site-preview,
+  .site-migration,
+  .home-kind,
+  .home-news
+) {
+  padding: var(--ws-space-24);
+  background: var(--ws-surface);
+  border-radius: var(--ws-radius-card);
+  box-shadow: var(--ws-shadow-soft);
+}
+
+:is(.site-section, .site-floor, .site-introduction, .site-preview, .site-migration) {
+  margin-top: var(--ws-space-24);
+}
+
+/* « Ce qui ne se négocie pas » est l'information principale : la Carte Mise en avant. */
+.site-floor {
+  border: 1px solid var(--ws-colored-text);
+}
+
+.site-section__title {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-8);
+  padding-bottom: var(--ws-space-12);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-2);
+  line-height: var(--ws-line-height-title-2);
+  text-transform: uppercase;
+}
+
+/* Le trait oblique, une Signature constante : sa géométrie vient des jetons. */
+.site-section__name::before,
+.home-part__intro h3::before {
+  content: "";
+  display: inline-block;
+  width: var(--ws-band-marker-width);
+  height: var(--ws-band-marker-height);
+  margin-right: var(--ws-space-8);
+  background: var(--ws-theme-mark);
+  transform: skewX(var(--ws-band-marker-skew));
+}
+
+/* Le numéro d'une rubrique, dans le disque des sections d'un formulaire. */
+.site-section__number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--ws-theme-tint);
+  border-radius: var(--ws-radius-full);
+  color: var(--ws-colored-text);
+  font-size: var(--ws-font-size-label);
+  line-height: var(--ws-line-height-label);
+}
+
+.site-section__body > * + *,
+.site-introduction > * + *,
+.site-migration > div > * + * {
+  margin-top: var(--ws-space-12);
+}
+
+.site-subtitle {
+  padding-top: var(--ws-space-12);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-3);
+  line-height: var(--ws-line-height-title-3);
+  text-transform: uppercase;
+}
+
+.site-prose {
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+
+.site-prose :is(ul, ol) {
+  display: grid;
+  gap: var(--ws-space-8);
+  padding-left: var(--ws-space-24);
+  list-style: disc;
+}
+
+.site-prose ol {
+  list-style: decimal;
+}
+
+.site-prose li > :is(ul, ol) {
+  padding-top: var(--ws-space-8);
+}
+
+.site-prose li::marker {
+  color: var(--ws-colored-text);
+}
+
+/* Une adresse longue passe à la ligne. */
+.site-prose a {
+  overflow-wrap: anywhere;
+}
+
+.site-prose strong {
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.site-prose :is(h2, h3, h4, h5) {
+  padding: var(--ws-space-16) 0 var(--ws-space-4);
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.site-prose p + p {
+  padding-top: var(--ws-space-8);
+}
+
+.site-table {
+  overflow-x: auto;
+}
+
+.site-table table {
+  width: 100%;
+  font-size: var(--ws-font-size-table);
+  line-height: var(--ws-line-height-table);
+}
+
+.site-table th {
+  padding: var(--ws-space-8) var(--ws-space-12);
+  background: var(--ws-background);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-label);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: var(--ws-line-height-label);
+  text-align: left;
+  text-transform: uppercase;
+  vertical-align: bottom;
+}
+
+.site-table td {
+  min-width: 96px;
+  padding: var(--ws-space-8) var(--ws-space-12);
+  border-bottom: 1px solid var(--ws-line);
+  vertical-align: top;
+}
+
+/* Une cellule n'étire pas ses codes : le tableau défile plutôt que de couper une valeur. */
+.site-table code {
+  overflow-wrap: normal;
+}
+
+/* Un échantillon plus haut que son texte : la ligne entière se centre sur lui. */
+.site-table tr:has(.site-sample, .fd-pair) td {
+  vertical-align: middle;
+}
+
+.site-token {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-8);
+}
+
+.site-sample {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  background: var(--ws-surface);
+  border-radius: var(--ws-radius-control);
+}
+
+.site-sample[data-kind="color"] {
+  border: 1px solid var(--ws-line-strong);
+}
+
+.site-sample[data-kind="shadow-soft"] {
+  overflow: visible;
+  box-shadow: var(--ws-shadow-soft);
+}
+
+.site-sample[data-kind="shadow-hard"] {
+  overflow: visible;
+  box-shadow: var(--ws-shadow-hard);
+}
+
+.site-sample[data-kind="radius"] {
+  background: var(--ws-theme-tint);
+  border: solid var(--ws-colored-text);
+  border-width: 2px 0 0 2px;
+  border-radius: 0;
+}
+
+.site-sample[data-kind="length"] {
+  height: 8px;
+  max-width: 48px;
+  background: var(--ws-colored-text);
+  border-radius: 0;
+}
+
+.site-code {
+  overflow-x: auto;
+  padding: var(--ws-space-16);
+  background: var(--ws-background);
+  border: 1px solid var(--ws-line);
+  border-radius: var(--ws-radius-card);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+.site-code code {
+  padding: 0;
+  background: transparent;
+}
+
+/* --- Les exemples ------------------------------------------------------------------------------- */
+
+/* Le sélecteur reste en vue : on compare un exemple d'un Club à l'autre sans remonter. Il flotte sur la
+   page qui défile dessous : une surface, le relief doux et un filet (Fondation Élévation). */
+.site-theme {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 280px) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ws-space-4) var(--ws-space-12);
+  margin-top: var(--ws-space-24);
+  padding: var(--ws-space-12) var(--ws-space-24);
+  background: var(--ws-surface);
+  border: 1px solid var(--ws-line);
+  border-radius: var(--ws-radius-card);
+  box-shadow: var(--ws-shadow-soft);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+html:has(.site-theme) {
+  scroll-padding-top: calc(var(--ws-control-height) + var(--ws-space-32));
+}
+
+.site-theme label {
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.site-theme__control {
+  position: relative;
+  display: block;
+}
+
+.site-theme select {
+  width: 100%;
+  min-height: var(--ws-control-height);
+  padding: 0 var(--ws-space-32) 0 var(--ws-space-12);
+  background: var(--ws-surface);
+  border: 1px solid var(--ws-field-border);
+  border-radius: var(--ws-radius-control);
+  color: var(--ws-text);
+  text-overflow: ellipsis;
+  appearance: none;
+}
+
+.site-theme select:hover {
+  border-color: var(--ws-text);
+}
+
+.site-theme__control .site-icon {
+  position: absolute;
+  inset-block: 0;
+  right: var(--ws-space-8);
+  margin-block: auto;
+  color: var(--ws-text-muted);
+  pointer-events: none;
+}
+
+.site-theme p {
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-caption);
+  line-height: var(--ws-line-height-caption);
+}
+
+/* L'aperçu est lui-même la Carte : son cadre n'a pas de filet. */
+.site-preview > .site-frame {
+  border: 0;
+}
+
+.site-frame {
+  overflow: hidden;
+  background: var(--ws-surface);
+  border: 1px solid var(--ws-line);
+  border-radius: var(--ws-radius-card);
+}
+
+.site-frame[data-size="phone"] {
+  width: 100%;
+  max-width: 392px;
+  margin-inline: auto;
+}
+
+.site-frame iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  transform-origin: 0 0;
+}
+
+.site-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-12);
+  padding-block: var(--ws-space-12);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+.site-example figcaption {
+  display: grid;
+  gap: var(--ws-space-4);
+}
+
+.site-example figcaption strong {
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.site-example :is(figcaption span, .site-example__note, .site-example__bar span) {
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+}
+
+.site-example__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-12);
+  padding-bottom: var(--ws-space-8);
+}
+
+.site-example__bar p {
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.site-example__bar .site-button {
+  min-height: var(--ws-control-height-compact);
+  padding: var(--ws-space-4) var(--ws-space-12);
+}
+
+.site-example .site-code {
+  max-height: 320px;
+  overflow: auto;
+}
+
+.site-example__detail summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-4);
+  min-height: var(--ws-target-pointer);
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.site-example__detail > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-8);
+  padding-top: var(--ws-space-8);
+}
+
+/* Une forme large se réduit à la colonne tant qu'elle y reste lisible (`NARROW`) ; dessous, la note dit
+   où la voir. */
+.site-preview,
+.site-example {
+  container: site-example / inline-size;
+}
+
+.site-frame__whole {
+  padding-top: var(--ws-space-8);
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+}
+
+.site-wide-note {
+  display: none;
+  padding-top: var(--ws-space-8);
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+}
+
+.site-example > .site-wide-note {
+  padding-top: 0;
+}
+
+@container site-example (width < 642px) {
+  .site-wide-note {
+    display: block;
+  }
+}
+
+/* --- Les règles --------------------------------------------------------------------------------- */
+
+.site-rules {
+  display: grid;
+  gap: var(--ws-space-16);
+}
+
+.site-rule + .site-rule {
+  padding-top: var(--ws-space-16);
+  border-top: 1px solid var(--ws-line);
+}
+
+.site-rule:target {
+  background: var(--ws-theme-tint);
+}
+
+.site-rule__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ws-space-8);
+  padding-bottom: var(--ws-space-4);
+}
+
+.site-rule__kind {
+  font-size: var(--ws-font-size-body-dense);
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+/* Le niveau est une Étiquette : ses teintes classent, elles ne disent rien d'un état. */
+.site-level {
+  padding: var(--ws-space-2) var(--ws-space-8);
+  background: var(--ws-tag-sand-tint);
+  border-radius: var(--ws-radius-control);
+  color: var(--ws-tag-sand);
+  font-size: var(--ws-font-size-body-dense);
+  font-weight: var(--ws-font-weight-semibold);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+.site-level[data-level="Floor"] {
+  background: var(--ws-tag-indigo-tint);
+  color: var(--ws-tag-indigo);
+}
+
+.site-level[data-level="Reflex"] {
+  background: var(--ws-tag-teal-tint);
+  color: var(--ws-tag-teal);
+}
+
+.site-rule__detail {
+  max-width: 72ch;
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+}
+
+.site-rule__detail summary {
+  display: inline-block;
+  min-height: var(--ws-target-pointer);
+  padding-top: var(--ws-space-4);
+  text-decoration: underline;
+}
+
+.site-rule__detail p {
+  padding-top: var(--ws-space-4);
+}
+
+.site-floor__columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--ws-space-24) var(--ws-space-32);
+}
+
+.site-floor__title {
+  padding-bottom: var(--ws-space-8);
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.site-floor__level {
+  padding-bottom: var(--ws-space-16);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+.site-floor__columns ul {
+  display: grid;
+  gap: var(--ws-space-12);
+}
+
+.site-floor__columns li {
+  display: flex;
+  gap: var(--ws-space-8);
+}
+
+.site-floor__columns .site-icon {
+  margin-top: var(--ws-space-2);
+  color: var(--ws-colored-text);
+}
+
+.site-migration summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ws-space-8);
+}
+
+.site-migration h2 {
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.site-migration summary > span {
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-body-dense);
+}
+
+.site-migration > div {
+  padding-top: var(--ws-space-12);
+}
+
+/* --- Sur cette page ----------------------------------------------------------------------------- */
+
+.site-toc {
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+}
+
+.site-toc__title {
+  padding: var(--ws-space-8) 0;
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-label);
+  line-height: var(--ws-line-height-label);
+  text-transform: uppercase;
+}
+
+.site-toc a {
+  display: block;
+  padding: var(--ws-space-4) 0;
+  color: var(--ws-text-muted);
+  text-decoration: none;
+}
+
+.site-toc a:hover {
+  color: var(--ws-colored-text);
+  text-decoration: underline;
+}
+
+/* --- Les index et le Glossaire ------------------------------------------------------------------ */
+
+.site-entries li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--ws-space-4) var(--ws-space-16);
+  padding: var(--ws-space-12) 0;
+  border-bottom: 1px solid var(--ws-line);
+}
+
+.site-entries li:last-child {
+  padding-bottom: 0;
+  border: 0;
+}
+
+.site-entries :is(a, .site-entries__upcoming) {
+  justify-self: start;
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.site-entries__upcoming {
+  color: var(--ws-text-muted);
+}
+
+.site-entries p {
+  grid-column: 1 / -1;
+  max-width: 72ch;
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+.site-glossary > div {
+  padding: var(--ws-space-12) 0;
+  border-bottom: 1px solid var(--ws-line);
+}
+
+.site-glossary dt {
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.site-glossary__avoid {
+  padding-top: var(--ws-space-4);
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+}
+
+/* --- Les Boutons du site ------------------------------------------------------------------------ */
+
+.site-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ws-control-height);
+  padding: var(--ws-space-8) var(--ws-space-16);
+  background: var(--ws-theme-tint);
+  border-radius: var(--ws-radius-control);
+  color: var(--ws-colored-text);
+  font-size: var(--ws-font-size-body-dense);
+  font-weight: var(--ws-font-weight-semibold);
+  line-height: var(--ws-line-height-body-dense);
+  text-decoration: none;
+}
+
+.site-button:hover {
+  background: var(--ws-theme-tint-strong);
+}
+
+.site-button[data-variant="primary"] {
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
+}
+
+.site-button[data-variant="primary"]:hover {
+  text-decoration: underline;
+}
+
+/* --- L'Accueil ---------------------------------------------------------------------------------- */
+
+.home {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--ws-space-48) var(--ws-space-24);
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ws-space-8);
+  padding-top: var(--ws-space-24);
+}
+
+/* Les chiffres clés, en Cartes de chiffres : la pastille, le chiffre, le filet du sujet « Club ». */
+.home-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ws-space-16);
+  padding-top: var(--ws-space-32);
+}
+
+.home-figures > li {
+  display: grid;
+  justify-items: center;
+  padding: var(--ws-space-16) var(--ws-space-16) var(--ws-space-12);
+  background: var(--ws-surface);
+  border-bottom: 4px solid var(--ws-chrome);
+  border-radius: var(--ws-radius-card);
+  box-shadow: var(--ws-shadow-soft);
+}
+
+.home-figures strong {
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-1);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: var(--ws-line-height-title-1);
+  font-feature-settings: "tnum";
+}
+
+.home-figures__disc {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--ws-space-8);
+  background: var(--ws-theme-tint);
+  border-radius: var(--ws-radius-full);
+  color: var(--ws-colored-text);
+}
+
+.home-figures__label {
+  font-size: var(--ws-font-size-body-dense);
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.home-section {
+  padding-top: var(--ws-space-48);
+}
+
+.home-part + .home-part {
+  padding-top: var(--ws-space-32);
+}
+
+.home-part__intro h3 {
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-3);
+  line-height: var(--ws-line-height-title-3);
+  text-transform: uppercase;
+}
+
+.home-part__intro p {
+  max-width: 72ch;
+  padding-top: var(--ws-space-4);
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+.home-part__kinds {
+  display: grid;
+  gap: var(--ws-space-24);
+  padding-top: var(--ws-space-16);
+}
+
+.home-kind h4 {
+  padding-bottom: var(--ws-space-12);
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.home-kind ul {
+  columns: 240px;
+  column-gap: var(--ws-space-24);
+}
+
+.home-kind li {
+  padding: var(--ws-space-4) 0;
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+  break-inside: avoid;
+}
+
+.home-upcoming {
+  color: var(--ws-text-muted);
+}
+
+.home-news p + p {
+  padding-top: var(--ws-space-8);
+}
+
+/* Les Composants prennent la place, les Fondations et les Modèles tiennent en une colonne. */
+@media (min-width: 1024px) {
+  .home-part__kinds:has([data-kind="composant"]) {
+    grid-template: auto 1fr / minmax(0, 3fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .home-kind[data-kind="composant"] {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .home-part__kinds:has([data-kind="composant"])
+    .home-kind:is([data-kind="fondation"], [data-kind="modele"])
+    ul {
+    columns: auto;
+  }
+}
+
+/* --- Le pied de page ---------------------------------------------------------------------------- */
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-32);
+  padding: var(--ws-space-32) var(--ws-space-24);
+  background: var(--ws-surface);
+  border-top: 1px solid var(--ws-line);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+.site-footer img {
+  flex: none;
+  width: 96px;
+}
+
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ws-space-8) var(--ws-space-24);
+  padding-top: var(--ws-space-12);
+}
+
+/* --- Les écrans étroits ------------------------------------------------------------------------- */
+
+@media (max-width: 1279px) {
+  .site-page {
+    grid-template-columns: 264px minmax(0, 1fr);
+  }
+
+  .site-page__toc {
+    display: none;
+  }
+}
+
+/* Le point de rupture large du Modèle Enveloppe : sous 1024 px, la navigation passe dans un menu. */
+@media (max-width: 1023px) {
+  .site-page {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 var(--ws-space-16);
+  }
+
+  .site-page__tree,
+  .site-header > .site-nav {
+    display: none;
+  }
+
+  .site-header {
+    gap: var(--ws-space-8) var(--ws-space-12);
+    padding: var(--ws-space-8) var(--ws-space-16);
+  }
+
+  .site-search {
+    order: 1;
+    flex: 1 0 100%;
+  }
+
+  .site-search input {
+    height: var(--ws-target-touch);
+    font-size: var(--ws-font-size-body);
+  }
+
+  .site-search__panel {
+    inset-inline: var(--ws-space-16);
+    width: auto;
+  }
+
+  .site-version {
+    margin-left: auto;
+  }
+
+  .site-menu {
+    display: block;
+  }
+
+  .site-menu summary {
+    display: flex;
+    align-items: center;
+    gap: var(--ws-space-4);
+    min-height: var(--ws-target-touch);
+    padding: 0 var(--ws-space-4);
+    font-weight: var(--ws-font-weight-semibold);
+  }
+
+  .site-menu[open] > summary > .site-icon {
+    rotate: none;
+  }
+
+  .site-menu__panel {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    gap: var(--ws-space-24);
+    padding: var(--ws-space-16);
+    max-height: 80vh;
+    overflow-y: auto;
+    background: var(--ws-chrome);
+    border-top: 1px solid var(--ws-on-chrome);
+    box-shadow: var(--ws-shadow-soft);
+  }
+
+  .site-menu__panel .site-nav ul {
+    display: grid;
+  }
+
+  .site-menu__panel :is(.site-tree summary, .site-nav a) {
+    min-height: var(--ws-target-touch);
+  }
+
+  .site-menu__panel .site-tree__entry {
+    padding-block: var(--ws-space-12);
+  }
+
+  .home {
+    padding: var(--ws-space-32) var(--ws-space-16);
+  }
+
+  .site-theme {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .site-theme select {
+    min-height: var(--ws-target-touch);
+    font-size: var(--ws-font-size-body);
+  }
+
+  .site-theme p {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 639px) {
+  /* Le sélecteur y prend trois lignes. */
+  html:has(.site-theme) {
+    scroll-padding-top: calc(var(--ws-target-touch) + var(--ws-space-48) + var(--ws-space-32));
+  }
+
+  .site-footer {
+    align-items: flex-start;
+    gap: var(--ws-space-16);
+    padding: var(--ws-space-24) var(--ws-space-16);
+  }
+
+  .site-footer img {
+    width: 64px;
+    height: auto;
+  }
+
+  .home-figures {
+    gap: var(--ws-space-8);
+  }
+
+  .home-figures > li {
+    padding: var(--ws-space-12) var(--ws-space-4);
+  }
+
+  .site-title {
+    font-size: var(--ws-font-size-title-1);
+    line-height: var(--ws-line-height-title-1);
+  }
+
+  /* L'intérieur d'une Carte passe à 16 px sur téléphone (Fondation Espacement). */
+  :is(
+    .site-card,
+    .site-section,
+    .site-floor,
+    .site-introduction,
+    .site-preview,
+    .site-migration,
+    .home-kind,
+    .home-news
+  ) {
+    padding: var(--ws-space-16);
+  }
+
+  .site-identity {
+    display: grid;
+    gap: var(--ws-space-12);
+  }
+
+  .site-identity > div {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: center;
+    padding: 0 var(--ws-space-16);
+  }
+
+  .site-identity > div + div {
+    border: 0;
+  }
+
+  .site-theme {
+    padding: var(--ws-space-8) var(--ws-space-16);
+  }
+}

@@ -1,0 +1,82 @@
+@import "./lien.css";
+@import "./squelette.css";
+@import "./statut.css";
+
+.ws-definition-list {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+
+/* Empilée : le terme au-dessus de sa valeur, tant que la Liste a moins de 480 px. */
+.ws-definition-list__pairs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+}
+
+.ws-definition-list__pair {
+  display: grid;
+  gap: var(--ws-space-4) var(--ws-space-16);
+  padding: var(--ws-space-12) 0;
+}
+
+.ws-definition-list__pair + .ws-definition-list__pair {
+  border-top: 1px solid var(--ws-line);
+}
+
+.ws-definition-list__pair:first-child {
+  padding-top: 0;
+}
+
+.ws-definition-list__pair:last-child {
+  padding-bottom: 0;
+}
+
+.ws-definition-list__term {
+  color: var(--ws-text-muted);
+}
+
+.ws-definition-list__value {
+  margin: 0;
+}
+
+/* Un code se lit caractère par caractère, tel qu'il est écrit. */
+.ws-definition-list__value--code {
+  font-family: var(--ws-font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.ws-definition-list__missing {
+  color: var(--ws-text-muted);
+}
+
+/* En ligne : la colonne des termes prend la largeur du plus long, au plus 40 %. */
+@container (min-width: 480px) {
+  .ws-definition-list__pairs {
+    grid-template-columns: fit-content(40%) minmax(0, 1fr);
+    column-gap: var(--ws-space-16);
+  }
+
+  .ws-definition-list__pair {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+}
+
+/* Dans l'app, elle reste en ligne sur un téléphone, et s'empile sous 320 px. */
+[data-platform="app"] .ws-definition-list {
+  font-size: var(--ws-font-size-body);
+  line-height: var(--ws-line-height-body);
+}
+
+@container (min-width: 320px) {
+  [data-platform="app"] .ws-definition-list__pairs {
+    grid-template-columns: fit-content(40%) minmax(0, 1fr);
+    column-gap: var(--ws-space-16);
+  }
+
+  [data-platform="app"] .ws-definition-list__pair {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+}

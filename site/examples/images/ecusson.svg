@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 46" width="400" height="460">
+  <!-- L'Écusson fictif de l'A.S. Port-Lavande, Club inventé, tracé à la main : le bouclier des
+       Planches et un phare. La construction y pose les deux couleurs de chaque Thème de référence. -->
+  <path d="M20 1.5 38 6.5V22C38 34 30 41 20 44.5 10 41 2 34 2 22V6.5Z" fill="{{couleur-1}}" stroke="{{couleur-2}}" stroke-width="2.6" />
+  <path d="M17 15h6l2 19h-10zM16 10h8v4h-8zM20 6.5l4 2.7h-8zM10 11l4.5.5v1l-4.5.5zM30 11l-4.5.5v1l4.5.5z" fill="{{couleur-2}}" />
+</svg>

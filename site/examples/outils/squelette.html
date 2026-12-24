@@ -1,0 +1,99 @@
+<!-- exemple formes : Les trois formes -->
+<!-- Lignes : un paragraphe, la dernière plus courte -->
+<div aria-hidden="true">
+  <span class="ws-skeleton ws-skeleton--line" style="width: 92%"></span>
+  <span class="ws-skeleton ws-skeleton--line" style="width: 100%"></span>
+  <span class="ws-skeleton ws-skeleton--line" style="width: 56%"></span>
+</div>
+
+<!-- Bloc : une Carte, une image -->
+<div aria-hidden="true">
+  <span class="ws-skeleton ws-skeleton--block" style="width: 208px; height: 112px"></span>
+</div>
+
+<!-- Rond : un Portrait -->
+<div aria-hidden="true">
+  <span class="ws-skeleton ws-skeleton--round" style="width: 32px; height: 32px"></span>
+</div>
+
+<!-- exemple rangees : Une rangée composée, répétée autant que la place attendue le demande -->
+<section aria-label="Membres du groupe U13" aria-busy="true">
+  <div aria-hidden="true">
+    <div class="ws-skeleton-row">
+      <span class="ws-skeleton ws-skeleton--round" style="width: 32px; height: 32px"></span>
+      <div>
+        <span class="ws-skeleton ws-skeleton--line" style="width: 40%"></span>
+        <span class="ws-skeleton ws-skeleton--line" style="width: 24%"></span>
+      </div>
+    </div>
+    <div class="ws-skeleton-row">
+      <span class="ws-skeleton ws-skeleton--round" style="width: 32px; height: 32px"></span>
+      <div>
+        <span class="ws-skeleton ws-skeleton--line" style="width: 32%"></span>
+        <span class="ws-skeleton ws-skeleton--line" style="width: 20%"></span>
+      </div>
+    </div>
+    <div class="ws-skeleton-row">
+      <span class="ws-skeleton ws-skeleton--round" style="width: 32px; height: 32px"></span>
+      <div>
+        <span class="ws-skeleton ws-skeleton--line" style="width: 44%"></span>
+        <span class="ws-skeleton ws-skeleton--line" style="width: 16%"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- exemple a-essayer : À essayer : rien pendant 500 ms, puis les Squelettes, puis le contenu -->
+<p>
+  <button type="button" data-reload class="ws-button ws-button--secondary">
+    <span class="ws-button__label">Recharger la liste</span>
+  </button>
+</p>
+<section aria-label="Membres du groupe U13" data-loading>
+  <div>
+    <div class="ws-skeleton-row">
+      <span class="ws-avatar" aria-hidden="true">NF</span>
+      <div>
+        <p>Nadia Ferrand</p>
+        <p>Dirigeante</p>
+      </div>
+    </div>
+    <div class="ws-skeleton-row">
+      <span class="ws-avatar" aria-hidden="true">LM</span>
+      <div>
+        <p>Léa Martin</p>
+        <p>Entraîneuse</p>
+      </div>
+    </div>
+    <div class="ws-skeleton-row">
+      <span class="ws-avatar" aria-hidden="true">SR</span>
+      <div>
+        <p>Sami Roux</p>
+        <p>Bénévole</p>
+      </div>
+    </div>
+  </div>
+  <div aria-hidden="true" hidden>
+    <div class="ws-skeleton-row">
+      <span class="ws-skeleton ws-skeleton--round" style="width: 32px; height: 32px"></span>
+      <div>
+        <span class="ws-skeleton ws-skeleton--line" style="width: 40%"></span>
+        <span class="ws-skeleton ws-skeleton--line" style="width: 24%"></span>
+      </div>
+    </div>
+    <div class="ws-skeleton-row">
+      <span class="ws-skeleton ws-skeleton--round" style="width: 32px; height: 32px"></span>
+      <div>
+        <span class="ws-skeleton ws-skeleton--line" style="width: 32%"></span>
+        <span class="ws-skeleton ws-skeleton--line" style="width: 20%"></span>
+      </div>
+    </div>
+    <div class="ws-skeleton-row">
+      <span class="ws-skeleton ws-skeleton--round" style="width: 32px; height: 32px"></span>
+      <div>
+        <span class="ws-skeleton ws-skeleton--line" style="width: 44%"></span>
+        <span class="ws-skeleton ws-skeleton--line" style="width: 16%"></span>
+      </div>
+    </div>
+  </div>
+</section>

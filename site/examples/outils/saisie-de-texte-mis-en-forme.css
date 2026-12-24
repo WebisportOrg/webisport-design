@@ -1,0 +1,129 @@
+@import "./champ.css";
+@import "./bouton.css";
+@import "./lien.css";
+@import "./onglets.css";
+@import "./section-repliable.css";
+
+/* --- La Lecture : le Markdown restreint, rendu ---------------------------------------------------- */
+
+.ws-rich-text {
+  color: var(--ws-text);
+  font-size: var(--ws-font-size-body);
+  line-height: var(--ws-line-height-body);
+  overflow-wrap: anywhere;
+}
+
+.ws-rich-text > * {
+  margin: 0;
+}
+
+.ws-rich-text > * + * {
+  margin-top: var(--ws-space-12);
+}
+
+.ws-rich-text > * + :is(.ws-rich-text__title, .ws-rich-text__subtitle) {
+  margin-top: var(--ws-space-24);
+}
+
+.ws-rich-text__title {
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-3);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: var(--ws-line-height-title-3);
+}
+
+.ws-rich-text__subtitle {
+  font-size: var(--ws-font-size-body);
+  font-weight: var(--ws-font-weight-semibold);
+  line-height: var(--ws-line-height-body);
+}
+
+.ws-rich-text strong {
+  font-weight: var(--ws-font-weight-bold);
+}
+
+.ws-rich-text :is(ul, ol) {
+  padding-left: var(--ws-space-24);
+}
+
+.ws-rich-text__empty {
+  color: var(--ws-text-muted);
+}
+
+/* --- La Saisie ------------------------------------------------------------------------------------- */
+
+.ws-rich-text-field {
+  container-type: inline-size;
+}
+
+.ws-rich-text-field__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-8) var(--ws-space-16);
+}
+
+.ws-rich-text-field__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-8);
+}
+
+.ws-rich-text-field__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ws-space-4);
+  padding-bottom: var(--ws-space-8);
+  border-bottom: 1px solid var(--ws-line);
+}
+
+.ws-rich-text-field__group {
+  display: flex;
+  gap: var(--ws-space-4);
+}
+
+.ws-rich-text-field__group + .ws-rich-text-field__group {
+  padding-left: var(--ws-space-4);
+  border-left: 1px solid var(--ws-line);
+}
+
+/* Un document, pas un message : de huit à vingt-quatre lignes, puis la zone défile. */
+.ws-rich-text-field.ws-text-field--multiline .ws-text-field__input {
+  min-height: calc(8lh + 2 * var(--ws-space-8) + 2px);
+  max-height: calc(24lh + 2 * var(--ws-space-8) + 2px);
+}
+
+.ws-rich-text-field__preview {
+  padding: var(--ws-space-16);
+  border-radius: var(--ws-radius-control);
+  background: var(--ws-background);
+}
+
+.ws-rich-text-field__help {
+  margin: 0;
+  padding-left: var(--ws-space-16);
+}
+
+.ws-rich-text-field__help code {
+  font-family: inherit;
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+/* Large : la barre au-dessus, la zone à gauche et l'aperçu à droite, sans Onglets. */
+@container (width >= 768px) {
+  .ws-rich-text-field__layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ws-rich-text-field__layout > .ws-tabs {
+    display: none;
+  }
+
+  /* L'onglet masqué à la forme étroite se montre ici, à côté de l'autre. */
+  .ws-rich-text-field__layout > .ws-rich-text-field__panel.ws-rich-text-field__panel {
+    display: contents;
+  }
+
+  .ws-rich-text-field__toolbar {
+    grid-column: 1 / -1;
+  }
+}

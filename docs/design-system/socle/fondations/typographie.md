@@ -15,7 +15,7 @@ La Typographie fixe les familles, les graisses, les tailles et les interlignes d
 - DM Sans n'a pas l'espace fine insécable U+202F : les formats de nombre du Socle la remplacent par U+00A0 (récit 36).
 - Les polices viennent du paquet (`@webisport/design/polices/`, TTF embarqués dans `webisport_design`), jamais de Google Fonts.
 
-Elle ne fixe pas : l'interlettrage des capitales, toujours nul ([Signatures](signatures.md)), ni la composition de chaque Composant. Les tailles des Outils sont celles de l'ADR 0005, sauf le Titre 3, passé de 17 à 19 px, et le texte de Table, de 13 à 14 px (#63) ; les interlignes des Outils et l'échelle du Site public, relevés dans les prototypes, ont été tranchés par le conseil d'agents du ticket #18 ; le corps et le titre de section du Site public et les échelles de la vidéo, de l'A4 et de la diapositive, où le conseil s'est divisé, ont été tranchés par Victor (#21).
+Elle ne fixe pas : l'interlettrage des capitales, toujours nul ([Signatures](signatures.md)), ni la composition de chaque Composant.<!-- provenance:debut --> Les tailles des Outils sont celles de l'ADR 0005, sauf le Titre 3, passé de 17 à 19 px, et le texte de Table, de 13 à 14 px (#63) ; les interlignes des Outils et l'échelle du Site public, relevés dans les prototypes, ont été tranchés par le conseil d'agents du ticket #18 ; le corps et le titre de section du Site public et les échelles de la vidéo, de l'A4 et de la diapositive, où le conseil s'est divisé, ont été tranchés par Victor (#21).<!-- provenance:fin -->
 
 ## Règles
 
@@ -80,7 +80,7 @@ Qui prend quoi, dans les Outils :
 | Titre d'écran ; chiffre clé | Titre 1, 30/36 px |
 | Titre de l'en-tête d'un formulaire long | Affiche, 44/48 px |
 | Titre de section | Titre 2, 22/28 px |
-| Titre de Carte, nom d'équipe, question d'une Confirmation, titre d'un État vide | Titre 3, 19/24 px, partout : le 17 px n'existe plus |
+| Titre de Carte, nom d'équipe, question d'une Confirmation, titre d'un État vide | Titre 3, 19/24 px, partout<!-- provenance:debut --> : le 17 px n'existe plus<!-- provenance:fin --> |
 | En-tête de Table, titre de groupe, Compteur | petites capitales, Fjalla One 13/16 px |
 | Libellé d'un contrôle, d'un Statut ou d'une Étiquette | DM Sans 14/20 px, en casse normale |
 | Texte d'une Table | DM Sans 14/20 px |
@@ -90,7 +90,7 @@ Qui prend quoi, dans les Outils :
 
 ### L'échelle de la Publication
 
-La source ne porte encore que l'échelle du Site public, relevée dans P. Sous 600 px de large, le titre du bloc en Affiche passe à 44 px (`dimension.font-size-display-44`), le titre de page à 30 px. Le corps de page est celui des Outils, 16 px à l'interligne de 24 px (`dimension.font-size-text-16`, `dimension.line-height-24`), et non les 15 px de P ; le titre de section garde ses 26 px, que Gemini Neon retirait (30, 26 et 22 px se distinguent mal) : tranché par Victor, #21.
+La source ne porte encore que l'échelle du Site public<!-- provenance:debut -->, relevée dans P<!-- provenance:fin -->. Sous 600 px de large, le titre du bloc en Affiche passe à 44 px (`dimension.font-size-display-44`), le titre de page à 30 px. Le corps de page est celui des Outils, 16 px à l'interligne de 24 px (`dimension.font-size-text-16`, `dimension.line-height-24`)<!-- provenance:debut -->, et non les 15 px de P<!-- provenance:fin --> ; le titre de section garde ses 26 px<!-- provenance:debut -->, que Gemini Neon retirait (30, 26 et 22 px se distinguent mal) : tranché par Victor, #21<!-- provenance:fin -->.
 
 <!-- jetons:debut typographie-publication -->
 | Jeton | Valeur | Emploi | Provenance |
@@ -103,9 +103,9 @@ La source ne porte encore que l'échelle du Site public, relevée dans P. Sous 6
 
 ### Vidéo 1080p, A4, diapositive
 
-La spec #15 demande une échelle par rendu. Les maquettes de P (640 × 360, soit le 1080p au tiers) donnent des pistes (P:l.455-475), aucune pour l'A4. Les trois membres du conseil ont proposé des échelles différentes ; Victor a retenu celle d'Opus pour la vidéo, celles de GPT 6.1 Sol pour l'A4 et la diapositive (#21). Elles n'entrent dans la source qu'avec le premier Support qui les rend (les contenus de `webisport-studio`) : la source n'a pas encore d'unité en points.
+La spec #15 demande une échelle par rendu.<!-- provenance:debut --> Les maquettes de P (640 × 360, soit le 1080p au tiers) donnent des pistes (P:l.455-475), aucune pour l'A4. Les trois membres du conseil ont proposé des échelles différentes ; Victor a retenu celle d'Opus pour la vidéo, celles de GPT 6.1 Sol pour l'A4 et la diapositive (#21).<!-- provenance:fin --> Elles n'entrent dans la source qu'avec le premier Support qui les rend (les contenus de `webisport-studio`) : la source n'a pas encore d'unité en points.
 
-**Vidéo 1080p** (1920 × 1080 px, Opus) : les relevés de P multipliés par 3, arrondis au cran de 12, sauf les sous-titres, tenus lisibles sur un téléphone. Fjalla One sauf mention.
+**Vidéo 1080p** (1920 × 1080 px<!-- provenance:debut -->, Opus<!-- provenance:fin -->) :<!-- provenance:debut --> les relevés de P multipliés par 3,<!-- provenance:fin --> arrondis au cran de 12, sauf les sous-titres, tenus lisibles sur un téléphone. Fjalla One sauf mention.
 
 | Rôle | Taille |
 |---|---|
@@ -118,7 +118,7 @@ La spec #15 demande une échelle par rendu. Les maquettes de P (640 × 360, soit
 | sous-titres (DM Sans, deux lignes au plus) | 48 px |
 | mention | 36 px |
 
-**A4** (210 × 297 mm, en points, GPT 6.1 Sol) : une échelle de document, sans conversion des pixels du web ; marge de page 18 mm, colonne de lecture de 60 à 75 caractères. À vérifier sur une impression à 100 % avant la Gamme Prête.
+**A4** (210 × 297 mm, en points<!-- provenance:debut -->, GPT 6.1 Sol<!-- provenance:fin -->) : une échelle de document, sans conversion des pixels du web ; marge de page 18 mm, colonne de lecture de 60 à 75 caractères. À vérifier sur une impression à 100 % avant la Gamme Prête.
 
 | Rôle | Famille | Taille / interligne |
 |---|---|---|
@@ -130,7 +130,7 @@ La spec #15 demande une échelle par rendu. Les maquettes de P (640 × 360, soit
 | tableau | DM Sans | 10 / 14 pt |
 | légende, pied de page | DM Sans | 9 / 12 pt |
 
-**Diapositive** (1920 × 1080 px, GPT 6.1 Sol) : la maquette 640 × 360 de P multipliée par 3, l'interligne des listes ramené de 1,7 à 1,5. Un contenu trop long se réduit avant la police ; une présentation en PDF garde ces proportions en 16:9.
+**Diapositive** (1920 × 1080 px<!-- provenance:debut -->, GPT 6.1 Sol<!-- provenance:fin -->) :<!-- provenance:debut --> la maquette 640 × 360 de P multipliée par 3,<!-- provenance:fin --> l'interligne des listes ramené de 1,7 à 1,5. Un contenu trop long se réduit avant la police ; une présentation en PDF garde ces proportions en 16:9.
 
 | Rôle | Famille | Taille / interligne |
 |---|---|---|

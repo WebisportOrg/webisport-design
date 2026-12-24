@@ -1,0 +1,441 @@
+/* Les pages écrites à la main : leurs listes, leurs commandes, la page des Thèmes de Club et son outil. */
+
+.site-text {
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+
+.site-text strong,
+.site-bullets strong {
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.site-bullets {
+  display: grid;
+  gap: var(--ws-space-8);
+  max-width: 72ch;
+  padding-left: var(--ws-space-24);
+  list-style: disc;
+}
+
+ol.site-bullets {
+  list-style: decimal;
+}
+
+.site-bullets li::marker {
+  color: var(--ws-colored-text);
+}
+
+/* La dernière ligne d'une liste laisse à la Carte le soin de sa marge. */
+:is(.site-facts > div, .site-links > li):last-child {
+  padding-bottom: 0;
+}
+
+/* Un terme et ce qu'on en dit, en Liste de définitions. */
+.site-facts > div {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  gap: var(--ws-space-4) var(--ws-space-24);
+  padding: var(--ws-space-12) 0;
+}
+
+.site-facts > div + div {
+  border-top: 1px solid var(--ws-line);
+}
+
+.site-facts dt {
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.site-facts dd {
+  max-width: 64ch;
+}
+
+/* Des liens et leur phrase, l'un sous l'autre. */
+.site-links > li {
+  padding: var(--ws-space-12) 0;
+}
+
+.site-links > li + li {
+  border-top: 1px solid var(--ws-line);
+}
+
+.site-links a {
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.site-links p {
+  padding-top: var(--ws-space-2);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+/* Une commande et son Bouton, sur la même ligne tant qu'elle y tient. */
+.site-command {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--ws-space-8);
+}
+
+/* Il se replie à la ligne, une adresse longue comprise, sans défiler (Texte à copier). */
+.site-command .site-code {
+  padding: var(--ws-space-12) var(--ws-space-16);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.site-command code > span {
+  white-space: nowrap;
+}
+
+.site-command [role="status"] {
+  grid-column: 1 / -1;
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+}
+
+.site-command [role="status"]:empty {
+  position: absolute;
+}
+
+/* --- Bien démarrer ------------------------------------------------------------------------------ */
+
+.start {
+  display: grid;
+  grid-template-columns: 144px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ws-space-32);
+}
+
+.start > img {
+  height: auto;
+}
+
+/* --- L'Accueil ---------------------------------------------------------------------------------- */
+
+.home-ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  align-items: start;
+  gap: var(--ws-space-24);
+  padding-top: var(--ws-space-32);
+}
+
+/* L'écran montré emplit sa Carte : elle est son cadre. */
+.home-screen.site-preview {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* --- Les Thèmes de Club ------------------------------------------------------------------------- */
+
+.theme-chip {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--ws-line-strong);
+  border-radius: var(--ws-radius-control);
+  vertical-align: middle;
+}
+
+.theme-chips {
+  display: flex;
+  gap: var(--ws-space-4);
+}
+
+.theme-steps {
+  display: grid;
+}
+
+.theme-steps > li {
+  display: grid;
+  grid-template-columns: 152px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ws-space-8) var(--ws-space-24);
+  padding: var(--ws-space-16) 0;
+}
+
+.theme-steps > li + li {
+  border-top: 1px solid var(--ws-line);
+}
+
+.theme-steps strong {
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.theme-steps p {
+  max-width: 64ch;
+}
+
+.theme-steps .theme-chip {
+  width: 100%;
+  height: 56px;
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-2);
+}
+
+.theme-references {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr));
+  gap: var(--ws-space-32) var(--ws-space-24);
+  padding-top: var(--ws-space-8);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+.theme-references h3 {
+  padding-top: var(--ws-space-12);
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.theme-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ws-space-4) var(--ws-space-8);
+  padding: var(--ws-space-4) 0 var(--ws-space-8);
+}
+
+/* Un écran des Outils en petit, aux seuls rôles du Thème. */
+.theme-mini {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  min-height: 128px;
+  overflow: hidden;
+  background: var(--ws-background);
+  border: 1px solid var(--ws-line);
+  border-radius: var(--ws-radius-card);
+  font-size: var(--ws-font-size-caption);
+  line-height: var(--ws-line-height-caption);
+}
+
+.theme-mini > :first-child {
+  display: grid;
+  align-content: start;
+  gap: var(--ws-space-4);
+  padding: var(--ws-space-8);
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
+}
+
+.theme-mini > :first-child > span {
+  padding: var(--ws-space-4) var(--ws-space-8);
+}
+
+/* L'Écusson, sur sa pastille claire. */
+.theme-mini > :first-child > span:has(img) {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: var(--ws-surface);
+  border-radius: var(--ws-radius-full);
+}
+
+.theme-mini > :first-child > span:last-child {
+  background: var(--ws-surface);
+  border-left: 4px solid var(--ws-accent);
+  border-radius: var(--ws-radius-control);
+  color: var(--ws-colored-text);
+}
+
+.theme-mini > :last-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  align-items: center;
+  gap: var(--ws-space-8) var(--ws-space-12);
+  margin: var(--ws-space-12);
+  padding: var(--ws-space-12);
+  background: var(--ws-surface);
+  border-radius: var(--ws-radius-card);
+  box-shadow: var(--ws-shadow-soft);
+}
+
+.theme-mini .fd-title {
+  flex: 1 0 100%;
+}
+
+.theme-mini__button {
+  padding: var(--ws-space-4) var(--ws-space-8);
+  background: var(--ws-theme-tint);
+  border-radius: var(--ws-radius-control);
+  color: var(--ws-colored-text);
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.theme-mini__link {
+  color: var(--ws-colored-text);
+  text-decoration: underline;
+}
+
+/* --- L'outil à deux couleurs -------------------------------------------------------------------- */
+
+.tool {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-16);
+}
+
+.tool__inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ws-space-16) var(--ws-space-32);
+}
+
+.tool-field {
+  display: grid;
+  align-content: start;
+  gap: var(--ws-space-4);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+.tool-field > label {
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.tool-field > div {
+  display: flex;
+  gap: var(--ws-space-8);
+}
+
+.tool-field :is(input, select) {
+  min-height: var(--ws-control-height);
+  background: var(--ws-surface);
+  border: 1px solid var(--ws-field-border);
+  border-radius: var(--ws-radius-control);
+  color: var(--ws-text);
+}
+
+.tool-field :is(input, select):hover {
+  border-color: var(--ws-text);
+}
+
+.tool-field input[type="text"] {
+  padding: 0 var(--ws-space-12);
+}
+
+.tool-field input[aria-invalid="true"] {
+  border-color: var(--ws-error);
+}
+
+/* La pastille montre une donnée, jamais un rôle : son filet garde un blanc visible (Fiche Champ). */
+.tool-field input[type="color"] {
+  width: var(--ws-control-height);
+  height: var(--ws-control-height);
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.tool-field input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.tool-field input[type="color"]::-webkit-color-swatch {
+  border: 0;
+}
+
+.tool-field select {
+  width: 100%;
+  min-width: 232px;
+  padding: 0 var(--ws-space-32) 0 var(--ws-space-12);
+  appearance: none;
+}
+
+.tool-field__error {
+  display: flex;
+  gap: var(--ws-space-4);
+  max-width: 280px;
+  color: var(--ws-error);
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+}
+
+.tool__status {
+  padding-top: var(--ws-space-16);
+  border-top: 1px solid var(--ws-line);
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.tool__notices {
+  display: grid;
+  gap: var(--ws-space-8);
+}
+
+.tool .site-notice {
+  margin-top: 0;
+}
+
+/* L'écran d'ensemble sur toute la largeur ; dessous, l'app à côté de Composants seuls. */
+.tool__previews {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 392px;
+  align-items: start;
+  gap: var(--ws-space-24);
+}
+
+.tool__previews > :first-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .tool__previews {
+    grid-template-rows: auto auto auto auto 1fr;
+  }
+
+  .tool__previews > [data-size="phone"] {
+    grid-row: 2 / -1;
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 1023px) {
+  .tool-field :is(input, select) {
+    min-height: var(--ws-target-touch);
+    font-size: var(--ws-font-size-body);
+  }
+
+  .tool-field input[type="color"] {
+    width: var(--ws-target-touch);
+    height: var(--ws-target-touch);
+  }
+}
+
+@media (max-width: 767px) {
+  .tool__previews {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .site-facts > div,
+  .theme-steps > li,
+  .site-command,
+  .start {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-command .site-button {
+    justify-self: start;
+  }
+
+  .theme-steps .theme-chip {
+    height: 40px;
+  }
+
+  /* Néo garde ses 96 px (`emblem-altered`). */
+  .start > img {
+    width: 96px;
+  }
+
+  .tool-field,
+  .tool-field input[type="text"] {
+    flex: 1 1 100%;
+  }
+}

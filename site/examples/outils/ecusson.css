@@ -1,0 +1,64 @@
+/* L'Écusson d'un Club, ou l'Emblème sur un Support de Webisport, sur sa pastille claire (Fondation
+   Écusson) : elle le porte sur tout chrome. Il n'est jamais recoloré, recadré ni ombré. */
+
+/* La taille est la largeur de l'image, jamais celle de la pastille : un rond qui laisse autour de l'image,
+   haute au plus de 1,15 fois sa largeur, 4 px jusqu'à 40 px d'Écusson, 8 au-delà. */
+.ws-crest {
+  --crest-size: 38px;
+  --crest-margin: var(--ws-space-4);
+  box-sizing: content-box;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--crest-size) * 1.15 + 2 * var(--crest-margin));
+  aspect-ratio: 1;
+  border: 1px solid var(--ws-line);
+  border-radius: var(--ws-radius-full);
+  background: var(--ws-surface);
+}
+
+.ws-crest img {
+  display: block;
+  width: var(--crest-size);
+  height: auto;
+}
+
+/* À cheval sur le chrome et le contenu : la moitié sur le chrome. */
+.ws-crest--straddling {
+  --crest-size: 56px;
+  --crest-margin: var(--ws-space-8);
+  margin-bottom: calc(var(--crest-size) / -2);
+  translate: 0 -50%;
+}
+
+/* Un Club parmi d'autres, sur un écran à l'identité Webisport : son Écusson tel quel, à sa taille de
+   liste, ou ses initiales, carrées, sur le chrome de son Thème résolu. */
+.ws-club-crest,
+.ws-club-initials {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.ws-club-crest {
+  object-fit: contain;
+}
+
+.ws-club-initials {
+  display: grid;
+  place-items: center;
+  border-radius: var(--ws-radius-control);
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-label);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: 1;
+}
+
+/* En tête de la fiche d'un Club, à la taille du Portrait d'une personne. */
+.ws-club-initials--64 {
+  width: 64px;
+  height: 64px;
+  font-size: var(--ws-font-size-title-2);
+}

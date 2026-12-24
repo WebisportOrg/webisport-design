@@ -11,7 +11,7 @@ resume: La seule rangée de Cartes de chiffres d'un écran, égales entre elles,
 
 ## Usage
 
-La Bande de chiffres porte les chiffres clés d'un écran d'ensemble, dans une rangée de [Cartes de chiffres](carte-de-chiffres.md) égales, une seule par écran : c'est la règle `key-figures-band` (ADR 0016). Elle remplace `PresenceRow`, `render_stat_card` et `.webisport-stat-cards-row`, `memberships-stats-grid`, `partners-kpi-row` et `museum-stat-row`.
+La Bande de chiffres porte les chiffres clés d'un écran d'ensemble, dans une rangée de [Cartes de chiffres](carte-de-chiffres.md) égales, une seule par écran : c'est la règle `key-figures-band` (ADR 0016).
 
 Elle a trois emplois, un seul par Bande :
 
@@ -42,9 +42,17 @@ Une Carte dont on n'a pas l'information ne s'affiche pas, et les autres prennent
 
 Aucune Carte n'est mise en avant : elles sont égales. Une Bande ne mêle pas ses emplois.
 
+<!-- exemple bande-de-chiffres:acces -->
+
+<!-- exemple bande-de-chiffres:lecture -->
+
+<!-- exemple bande-de-chiffres:filtre -->
+
 **Largeur** : c'est la place du contenu qui décide, pas celle de l'écran. La Bande passe sur plusieurs rangées par une requête de conteneur, quand une Carte tomberait sous 160 px, ou 120 px en Filtre. Le nombre de colonnes suit alors un diviseur du nombre de Cartes, pour des rangées pleines : six Cartes passent à trois colonnes puis à deux, huit à quatre puis à deux. Deux colonnes sont le minimum : sur un téléphone étroit, deux Cartes se partagent la largeur, même un peu sous 160 px ; il n'en reste qu'une par rangée que si un chiffre ou un libellé ne tient plus, le texte agrandi. Un nombre impair laisse sa dernière Carte à sa largeur, à gauche. L'écart reste `space-16`. Tous les chiffres restent visibles : jamais de défilement de côté (arbitrage de Victor, #24).
 
 Sur un téléphone, dans l'app comme sur le web, les Cartes vont donc par deux. Sur un grand écran, six Cartes d'Accès demandent 1 040 px de contenu pour tenir sur une rangée ; avec moins, elles vont par trois.
+
+<!-- exemple bande-de-chiffres:app -->
 
 ## États
 
@@ -53,6 +61,8 @@ La Bande n'a pas d'état propre ; ses Cartes ont les leurs (voir la [Carte de ch
 - **Chargement** : chaque Carte montre un [Squelette](squelette.md) à la place de son chiffre ; la Bande garde sa place, pour que la suite ne saute pas.
 - **Erreur** : si les chiffres ne se chargent pas, la Bande se retire et un [Avis](avis.md) d'erreur le dit à sa place ; jamais des Cartes à « 0 » qui mentiraient.
 - **Filtre actif** : la Carte choisie à la Teinte du Thème, avec « Filtre actif ». Si un filtre de la Barre de filtres est actif aussi, les chiffres comptent la liste qu'il laisse.
+
+<!-- exemple bande-de-chiffres:chargement -->
 
 ## Comportement
 
@@ -120,8 +130,12 @@ Les couleurs, le relief et la typographie sont ceux de la [Carte de chiffres](ca
 
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
-| Flutter | `WSNumberBand` | des `WSNumberCard` de même largeur sous `Semantics(container: true)`, en rangées selon un `LayoutBuilder` ; elle remplace `PresenceRow` | code partagé des Applications, `webisport/lib/core/widgets/` (`webisport_design` ne livre aucun widget, ADR 0011) |
-| PHP | `.ws-number-band`, modificateur `--filter` | `<ul>` en lecture et en accès, `<div role="group">` de `<button aria-pressed>` en filtre, grille CSS et requête de conteneur ; elle remplace `render_stat_card`, `.webisport-stat-cards-row`, `memberships-stats-grid`, `partners-kpi-row`, `museum-stat-row` | le plugin, tableau de bord |
+| Flutter | `WSNumberBand` | des `WSNumberCard` de même largeur sous `Semantics(container: true)`, en rangées selon un `LayoutBuilder` | code partagé des Applications, `webisport/lib/core/widgets/` (`webisport_design` ne livre aucun widget, ADR 0011) |
+| PHP | `.ws-number-band`, modificateur `--filter` | `<ul>` en lecture et en accès, `<div role="group">` de `<button aria-pressed>` en filtre, grille CSS et requête de conteneur | le plugin, tableau de bord |
 | React | `NumberBand` | `<ul>` ou `<div role="group">` natifs ; ni `ToggleGroup` ni autre primitive de Base UI, puisque les Cartes sont des boutons bascule indépendants (ADR 0013) | Webigestion (le paquet ne livre aucun Composant React) |
 
 Les conventions communes (rayons, focus, typographie, espacements) sont celles de la Fiche [Bouton](bouton.md).
+
+## Migration
+
+La Bande de chiffres remplace `PresenceRow` dans l'app, et `render_stat_card`, `.webisport-stat-cards-row`, `memberships-stats-grid`, `partners-kpi-row` et `museum-stat-row` dans le tableau de bord.

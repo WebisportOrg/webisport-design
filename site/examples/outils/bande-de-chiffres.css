@@ -1,0 +1,76 @@
+@import "./carte-de-chiffres.css";
+@import "./titre-de-section.css";
+
+.ws-number-band {
+  container-type: inline-size;
+}
+
+/* Deux colonnes au moins, puis autant qu'un diviseur du nombre de Cartes en laisse tenir. */
+.ws-number-band__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ws-space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Un chiffre ou un libellé agrandi ne tient plus à deux de front. */
+@container (max-width: 16rem) {
+  .ws-number-band__cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 160 px par Carte, et 16 px d'écart. */
+@container (min-width: 512px) {
+  .ws-number-band__cards--3,
+  .ws-number-band__cards--5,
+  .ws-number-band__cards--6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 688px) {
+  .ws-number-band__cards--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 864px) {
+  .ws-number-band__cards--5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 1040px) {
+  .ws-number-band__cards--6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* En filtre, 120 px par Carte compacte. */
+@container (min-width: 392px) {
+  .ws-number-band--filter .ws-number-band__cards--6,
+  .ws-number-band--filter .ws-number-band__cards--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 528px) {
+  .ws-number-band--filter :is(.ws-number-band__cards--4, .ws-number-band__cards--8) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 800px) {
+  .ws-number-band--filter .ws-number-band__cards--6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 1072px) {
+  .ws-number-band--filter .ws-number-band__cards--8 {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}

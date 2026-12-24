@@ -11,7 +11,7 @@ resume: Un message qui reste dans la page, au-dessus du contenu qu'il concerne, 
 
 ## Usage
 
-L'Avis dit, dans la page, quelque chose qui doit rester lisible tant que sa cause dure : un doublon possible, une messagerie désactivée, un envoi refusé, plusieurs erreurs dans un formulaire. Il se pose **au-dessus d'un contenu qui existe**. Il remplace la part bandeau de `StatusMessage` (retiré, `deprecated-element`), `MessagingDisabledNotice`, `ClubUpgradeAlert`, « Info Box », `form-error-banner` et les `*-banner` du tableau de bord.
+L'Avis dit, dans la page, quelque chose qui doit rester lisible tant que sa cause dure : un doublon possible, une messagerie désactivée, un envoi refusé, plusieurs erreurs dans un formulaire. Il se pose **au-dessus d'un contenu qui existe**.
 
 - Il se pose au-dessus de ce qu'il concerne : sous l'En-tête de page, en tête d'une fiche, en tête d'un formulaire ou d'une Fenêtre, ou sous le Champ dont la valeur le déclenche (« Ce Club existe peut-être déjà », sous le nom du Club).
 - Un message bref après une action, qui peut disparaître, est une [Annonce](annonce.md).
@@ -27,13 +27,21 @@ L'Avis dit, dans la page, quelque chose qui doit rester lisible tant que sa caus
 4. **Texte** facultatif : le détail ou quoi faire, à l'encre `text`, sous le titre. Le titre et le texte gardent toute la largeur entre l'icône et le bord, ou l'action.
 5. **Action** facultative, **une seule** : un [Bouton](bouton.md) secondaire, ou un [Lien](lien.md) si l'action mène ailleurs (« Comparer les fiches » est un Bouton à la Teinte du Thème qui ouvre une Fenêtre ; « Voir la fiche de V.B.C. Briancelle » est un Lien). Jamais une action d'icône seule, jamais deux actions.
 
+<!-- exemple avis:action -->
+
 **Dans une Carte, une Fenêtre ou un Panneau modal**, l'Avis garde son filet et son icône et perd son relief, pour ne pas faire une Carte dans une Carte (`card-kit`).
 
+<!-- exemple fenetre:erreur -->
+
 Taille du texte : `font-size-body-dense` dans le tableau de bord et Webigestion, `font-size-body` dans l'app.
+
+<!-- exemple avis:app -->
 
 ### L'action dans une colonne étroite
 
 L'Avis est un **conteneur de requête** (`container-type: inline-size`) : il se règle sur la largeur de la colonne où il se pose, pas sur celle de l'écran. Large, l'action se pose à droite du texte, alignée en haut ; dans un conteneur de moins de 480 px, le seuil de ce qui seulement s'empile (arbitrage de Victor, #24 ; un Bouton de 200 px y laisse encore 250 px au texte), l'action passe **sous le texte**, alignée sur lui, et le texte garde toute la largeur. Dans l'app, un `LayoutBuilder` applique le même seuil.
+
+<!-- exemple avis:colonne-etroite -->
 
 ## Variantes
 
@@ -43,6 +51,8 @@ L'Avis est un **conteneur de requête** (`container-type: inline-size`) : il se 
 | succès | `success-solid` | `success` | `check_circle` | `status` | un résultat qui reste à lire (un import fini, avec ses chiffres) |
 | attention | `warning-solid` | `warning` | `warning` | `status` | à vérifier avant d'agir (« Doublon possible ») |
 | erreur | `error-solid` | `error` | `error` | `alert` | un échec qui bloque (« Le message n'est pas parti ») |
+
+<!-- exemple avis:tons -->
 
 L'Avis d'information est **neutre** : la Fondation Couleur n'a pas de couleur d'information, pour ne pas se confondre avec le chrome bleu de nombreux Thèmes. Aucun ton n'est à l'accent, au chrome ni à la Teinte du Thème. Le filet prend la couleur du sujet parce qu'il la désigne (`one-color-one-subject`) : c'est la même que sur la Carte de chiffres ou le Statut voisins. Les icônes sont au contour ; le succès prend `check_circle`, et non le `check` du Statut (#73).
 
@@ -139,6 +149,10 @@ Les ratios de l'action sont calculés sous le Thème Webisport ; sous le Thème 
 
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
-| Flutter | `WSNotice` | un `Container` habillé et un `LayoutBuilder` pour le seuil de largeur, `Semantics(liveRegion: true)` | le code partagé des Applications (`webisport/lib/core/`), à la place de `StatusMessage`, `MessagingDisabledNotice` et `ClubUpgradeAlert` ; le paquet ne livre aucun widget (ADR 0011) |
-| PHP | `.ws-notice` | une `div` à `role="status"` ou `role="alert"`, `container-type: inline-size` | le plugin, à la place de « Info Box », `form-error-banner` et des `*-banner` |
+| Flutter | `WSNotice` | un `Container` habillé et un `LayoutBuilder` pour le seuil de largeur, `Semantics(liveRegion: true)` | le code partagé des Applications (`webisport/lib/core/`) ; le paquet ne livre aucun widget (ADR 0011) |
+| PHP | `.ws-notice` | une `div` à `role="status"` ou `role="alert"`, `container-type: inline-size` | le plugin |
 | React | `Notice` | une `div` native à rôle, `container-type: inline-size` ; aucune primitive de Base UI (ADR 0013) | Webigestion ; le paquet ne livre aucun Composant React |
+
+## Migration
+
+L'Avis remplace la part bandeau de `StatusMessage` (retiré, `deprecated-element`), `MessagingDisabledNotice` et `ClubUpgradeAlert` dans l'app ; « Info Box », `form-error-banner` et les `*-banner` dans le tableau de bord.

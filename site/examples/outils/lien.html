@@ -1,0 +1,48 @@
+<!-- exemple dans-le-texte : Dans le texte -->
+<p>
+  La <a class="ws-link" href="/convocations/samedi">convocation du samedi</a> part demain à 18&nbsp;h.
+</p>
+
+<!-- exemple isole [ligne] : Isolé : le nom d’un Club, un numéro, une adresse e-mail -->
+<a class="ws-link ws-link--standalone" href="/clubs/briancelle">V.B.C. Briancelle</a>
+<a class="ws-link ws-link--standalone" href="tel:+33600000041" aria-label="06&nbsp;00&nbsp;00&nbsp;00&nbsp;41, appeler Nadia Ferrand">
+  <span class="ws-icon ws-icon--call ws-link__icon" aria-hidden="true"></span>06&nbsp;00&nbsp;00&nbsp;00&nbsp;41
+</a>
+<a class="ws-link ws-link--standalone" href="mailto:nadia.ferrand@example.com" aria-label="nadia.ferrand@example.com, écrire un e-mail à Nadia Ferrand">
+  <span class="ws-icon ws-icon--mail ws-link__icon" aria-hidden="true"></span>nadia.ferrand@example.com
+</a>
+
+<!-- exemple nom-en-titre : Sur un nom en Fjalla One, en tête d’une carte -->
+<h3 class="ws-link__title">
+  <a class="ws-link" href="/clubs/port-lavande">A.S. Port-Lavande</a>
+</h3>
+
+<!-- exemple sur-le-chrome [ligne, chrome] : Sur le chrome -->
+<a class="ws-link ws-link--on-chrome" href="/aide">Voir l’aide</a>
+
+<!-- exemple etats [ligne] : Repos et focus : au survol, rien ne change -->
+<!-- Repos, dans le texte -->
+<p>
+  La <a class="ws-link" href="/convocations/samedi">convocation du samedi</a> part demain à 18&nbsp;h.
+</p>
+
+<!-- Focus, dans le texte et sur plusieurs lignes -->
+<p style="max-width: 400px">
+  La <a class="ws-link" href="/convocations/samedi">convocation du samedi, envoyée aux Parents des deux équipes de l’école de football,</a> part demain à 18&nbsp;h.
+</p>
+
+<!-- Repos, isolé -->
+<a class="ws-link ws-link--standalone" href="/clubs/briancelle">V.B.C. Briancelle</a>
+
+<!-- Focus, isolé -->
+<a class="ws-link ws-link--standalone" href="/clubs/briancelle">V.B.C. Briancelle</a>
+
+<!-- exemple focus-sur-le-chrome [ligne, chrome] : Le focus sur le chrome -->
+<!-- Focus -->
+<a class="ws-link ws-link--on-chrome" href="/aide">Voir l’aide</a>
+
+<!-- exemple nouvel-onglet [ligne] : Un site web s’ouvre dans un nouvel onglet, et le dit -->
+<a class="ws-link ws-link--standalone" href="https://demo.example.com/" target="_blank" rel="noopener">
+  <span class="ws-visually-hidden">Demo du FC Exemple (nouvel onglet)</span>
+  <span aria-hidden="true">Demo du FC Exemple</span><span class="ws-icon ws-icon--open_in_new ws-link__icon" aria-hidden="true"></span>
+</a>

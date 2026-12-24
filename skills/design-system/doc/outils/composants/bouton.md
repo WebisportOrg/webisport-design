@@ -11,7 +11,7 @@ resume: Déclenche une action ici (enregistrer, ouvrir une Fenêtre, supprimer) 
 
 ## Usage
 
-Le Bouton déclenche une action sur l'écran où l'on est : enregistrer, ajouter un Club, marquer une action comme faite, ouvrir une Fenêtre, supprimer. Il remplace `WhiteButton`, `GreenButton`, `WSTheme.filledButton*` (`filledButtonPrimaryStyle`, `filledButtonSecondaryStyle`, `filledButtonWhiteStyle`), `textButtonLinkStype` quand il déclenche une action, les `FilledButton` bruts de l'app, les `.webisport-btn*` et `.wsa-btn` du tableau de bord, `render_button` et `render_icon_button`.
+Le Bouton déclenche une action sur l'écran où l'on est : enregistrer, ajouter un Club, marquer une action comme faite, ouvrir une Fenêtre, supprimer.
 
 - **Une action principale par vue** : le Bouton principal, en aplat de chrome. Les autres actions sont secondaires (à la Teinte du Thème) ou discrètes (en texte dérivé). Aucun Bouton n'est à l'accent (`accent-is-rare`) : sous un Thème jaune, chaque action porterait la couleur la plus voyante du Club (ADR 0012).
 - **Aucun Bouton n'est gris** (`grey-button`) : le gris ne dit que le désactivé, et ce qui se clique porte la couleur du Club.
@@ -32,7 +32,7 @@ Le **Bouton d'icône** n'a que le conteneur, carré, et l'icône, centrée ; son
 
 ### Conventions communes des contrôles
 
-Les Fiches de la Gamme Outils s'y réfèrent sans les répéter. Les hauteurs et le libellé ont été tranchés par Victor (#24) ; ils sont écrits ici, une seule fois.
+Les Fiches de la Gamme Outils s'y réfèrent sans les répéter.<!-- provenance:debut --> Les hauteurs et le libellé ont été tranchés par Victor (#24) ; ils sont écrits ici, une seule fois.<!-- provenance:fin -->
 
 | Convention | Valeur | Source |
 |---|---|---|
@@ -60,18 +60,26 @@ Les Fiches de la Gamme Outils s'y réfèrent sans les répéter. Les hauteurs et
 | **danger** | `surface` | 1 px `error` | `error` | une action qui détruit (« Supprimer le Club ») ; jamais en aplat, jamais à l'accent |
 | **sur le chrome** | aucun | 1 px `on-chrome` | `on-chrome` | une action posée sur le chrome : « Ouvrir l'Assistant » dans la [Barre latérale](barre-laterale.md) ; jamais sur un fond clair |
 
+<!-- exemple bouton:variantes -->
+
+<!-- exemple bouton:sur-le-chrome -->
+
 | Taille | Hauteur | Emploi |
 |---|---|---|
 | **standard** | `control-height` (40 px) sur le web, `target-touch` (48 px) dans l'app (voir les conventions) | le cas courant |
 | **compact** | `control-height-compact` (32 px) | la Barre de filtres, une ligne de Table, un pied de Carte dense, l'action d'un [Titre de section](titre-de-section.md), les gestes d'une [Liste de lignes](liste-de-lignes.md), « Copier » d'un [Texte à copier](texte-a-copier.md) ; jamais dans l'app |
 
+<!-- exemple bouton:tailles -->
+
 **Le bouton Fermer fait exception** : dans l'en-tête d'une [Fenêtre](fenetre.md) ou d'un [Panneau](panneau.md), le Bouton d'icône discret `close` est en `text`, pas en `colored-text`. Il range ce qu'on a ouvert, et ne dispute pas la couleur du Club aux actions (#73).
+
+<!-- exemple bouton:fermer -->
 
 Le secondaire garde la teinte du Club sous tout Thème, même sous un Club rouge : une action destructrice se reconnaît à son verbe, à son icône, à son filet et à sa Confirmation (ADR 0015). En contraste forcé (`forced-colors`), où les fonds disparaissent, le principal et le secondaire reçoivent un filet.
 
-Une **largeur pleine** (le Bouton occupe toute la largeur de son conteneur) sert dans l'app, en pied de formulaire, et remplace `.webisport-btn-block` ; ce n'est pas une variante, mais une mise en page.
+Une **largeur pleine** (le Bouton occupe toute la largeur de son conteneur) sert dans l'app, en pied de formulaire ; ce n'est pas une variante, mais une mise en page.
 
-Disparaissent à la migration : les variantes `warning`, `success`, `info` et `outline-*` du tableau de bord (une couleur d'état ne fait pas une action), `GreenButton` et `WhiteButton` (le principal est au chrome, le secondaire à la Teinte du Thème).
+<!-- exemple bouton:app -->
 
 ## États
 
@@ -83,6 +91,8 @@ Disparaissent à la migration : les variantes `warning`, `success`, `info` et `o
 | Focus | anneau `focus` autour, contre-anneau `focus-backing` dans le décalage, au clavier seulement (`:focus-visible`), instantané | idem | idem | idem |
 | Désactivé | fond `background`, bordure tiretée de 1 px `field-border`, libellé `text-muted` ; hors de l'ordre de tabulation | idem | idem : le discret prend le fond et la bordure tiretée du désactivé, seul signe de l'état sans la couleur (Fondation Couleur) | idem |
 | Chargement | l'indicateur tourne à la place de l'icône ; libellé inchangé ; `aria-busy="true"` et `aria-disabled="true"`, clics ignorés ; le Bouton reste atteignable | idem | idem | idem |
+
+<!-- exemple bouton:etats -->
 
 **Sur le chrome**, le repos a un filet et un libellé `on-chrome`, sans fond ; le survol et l'appui posent le voile clair de la [Barre latérale](barre-laterale.md) ; le focus se voit par le contre-anneau `focus-backing`.
 
@@ -96,6 +106,10 @@ Le principal reste lisible sous tout Thème : `on-chrome` est l'encre que la rè
 - **Pointeur** : la cible fait au moins `target-pointer` (24 px) ; le Bouton standard du web fait `control-height` (40 px), le compact `control-height-compact` (32 px).
 - **Toucher** : dans l'app, au moins `target-touch` (48 × 48 dp), par le dessin ou par une zone élargie (`touch-target-too-small`) ; jamais `shrinkWrap` avec `Size.zero`.
 - **Mouvement** : l'indicateur tourne en continu tant que l'action dure, puis s'arrête ; sous le mouvement réduit, il ne tourne pas, et seule la zone d'annonce dit le chargement. Le fond change en `duration-fast` au survol et à l'appui. Aucune transition de taille, aucun relief, aucun rebond.
+
+<!-- exemple bouton:chargement -->
+
+<!-- exemple bouton:ouvrir-une-page -->
 
 ## Rédaction
 
@@ -195,7 +209,13 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | Plateforme | Nom | Où vit le code | Élément |
 |---|---|---|---|
 | Flutter | `WSButton` | le code partagé des Applications (`webisport/lib/core/widgets/`) ; `webisport_design` ne livre aucun widget (ADR 0011), seulement le `ThemeData` | `FilledButton` (principal), `FilledButton.tonal` (secondaire), `OutlinedButton` (danger, sur le chrome), `TextButton` (discret), habillés par le `ThemeData` du paquet ; `IconButton` pour le Bouton d'icône |
-| PHP | `.ws-button`, avec `.ws-button--secondary`, `--quiet`, `--danger`, `--on-chrome`, `--compact`, `--icon` | le plugin : le rendu dans `include/dashboard/components/` (`Webisport_Dashboard_Actions::button`, qui remplace `render_button` et `render_icon_button`), la feuille du tableau de bord pour les styles | `<button type="button">` natif, `<a href>` pour ouvrir la page où l'action commence |
+| PHP | `.ws-button`, avec `.ws-button--secondary`, `--quiet`, `--danger`, `--on-chrome`, `--compact`, `--icon`, et `--close` pour le bouton Fermer | le plugin : le rendu dans `include/dashboard/components/` (`Webisport_Dashboard_Actions::button`), la feuille du tableau de bord pour les styles | `<button type="button">` natif, `<a href>` pour ouvrir la page où l'action commence |
 | React | `<Button>` | Webigestion (le paquet ne livre aucun Composant React, ADR 0011) | `<button>` natif (ADR 0013) ; l'ouverture d'une page passe par la prop `render`, qui reçoit le `<a>` ou le lien du routeur |
 
 Le `ThemeData` de `webisport_design` habille déjà les boutons de Material en `radius-control` et `target-touch`, avec un secondaire encore en filet : le widget de l'app pose lui-même le fond `theme-tint` et le libellé `colored-text` du secondaire, et le libellé en DM Sans demi-gras à `font-size-body-dense`, et non en Fjalla One (voir les conventions).
+
+## Migration
+
+Le Bouton remplace `WhiteButton`, `GreenButton`, `WSTheme.filledButton*` (`filledButtonPrimaryStyle`, `filledButtonSecondaryStyle`, `filledButtonWhiteStyle`), `textButtonLinkStype` quand il déclenche une action, les `FilledButton` bruts de l'app, les `.webisport-btn*` et `.wsa-btn` du tableau de bord, `render_button` et `render_icon_button` (remplacés par `Webisport_Dashboard_Actions::button`). Sa largeur pleine remplace `.webisport-btn-block`.
+
+Disparaissent à la migration : les variantes `warning`, `success`, `info` et `outline-*` du tableau de bord (une couleur d'état ne fait pas une action), `GreenButton` et `WhiteButton` (le principal est au chrome, le secondaire à la Teinte du Thème).

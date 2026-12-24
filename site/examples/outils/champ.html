@@ -1,0 +1,216 @@
+<!-- exemple texte-court [grille] : Nom, e-mail, téléphone, code postal et mot de passe -->
+<div class="ws-text-field">
+  <label class="ws-field__label" for="nom">Nom officiel</label>
+  <input class="ws-text-field__input" id="nom" type="text" required placeholder="U.S. de Valbourg" aria-describedby="nom-aide" />
+  <p class="ws-field__help" id="nom-aide">Comme l’écrit la fédération.</p>
+</div>
+<div class="ws-text-field">
+  <label class="ws-field__label" for="email">Adresse e-mail</label>
+  <input class="ws-text-field__input" id="email" type="email" required autocomplete="email" value="nadia.ferrand@example.com" />
+</div>
+<div class="ws-text-field">
+  <label class="ws-field__label" for="telephone">Téléphone (facultatif)</label>
+  <input class="ws-text-field__input" id="telephone" type="tel" autocomplete="tel" value="06&nbsp;00&nbsp;00&nbsp;00&nbsp;41" />
+</div>
+<div class="ws-text-field">
+  <label class="ws-field__label" for="code-postal">Code postal</label>
+  <input class="ws-text-field__input" id="code-postal" type="text" inputmode="numeric" size="5" required autocomplete="postal-code" value="00000" />
+</div>
+<div class="ws-text-field">
+  <label class="ws-field__label" for="mot-de-passe">Mot de passe</label>
+  <div class="ws-text-field__control">
+    <input class="ws-text-field__input" id="mot-de-passe" type="password" required autocomplete="current-password" value="un-mot-de-passe" />
+    <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact ws-text-field__action" aria-label="Afficher le mot de passe" aria-pressed="false">
+      <span class="ws-icon ws-icon--visibility" aria-hidden="true"></span>
+    </button>
+  </div>
+</div>
+
+<!-- exemple recherche [grille] : Une recherche, vide puis remplie : Échap et le Bouton la vident -->
+<!-- Vide -->
+<div class="ws-text-field ws-text-field--search">
+  <label class="ws-field__label" for="recherche-vide">Rechercher un Club</label>
+  <div class="ws-text-field__control">
+    <span class="ws-icon ws-icon--search ws-text-field__icon" aria-hidden="true"></span>
+    <input class="ws-text-field__input" id="recherche-vide" type="search" placeholder="Nom, ville ou Dirigeant" />
+    <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact ws-text-field__action" aria-label="Effacer la recherche" hidden>
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+</div>
+
+<!-- Remplie -->
+<div class="ws-text-field ws-text-field--search">
+  <label class="ws-field__label" for="recherche-remplie">Rechercher un Club</label>
+  <div class="ws-text-field__control">
+    <span class="ws-icon ws-icon--search ws-text-field__icon" aria-hidden="true"></span>
+    <input class="ws-text-field__input" id="recherche-remplie" type="search" value="Briancelle" placeholder="Nom, ville ou Dirigeant" />
+    <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact ws-text-field__action" aria-label="Effacer la recherche">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+</div>
+
+<!-- Compacte, 32 px -->
+<div class="ws-text-field ws-text-field--search ws-text-field--compact">
+  <label class="ws-field__label" for="recherche-compacte">Rechercher un Club</label>
+  <div class="ws-text-field__control">
+    <span class="ws-icon ws-icon--search ws-text-field__icon" aria-hidden="true"></span>
+    <input class="ws-text-field__input" id="recherche-compacte" type="search" value="Valbourg" placeholder="Nom, ville ou Dirigeant" />
+    <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact ws-text-field__action" aria-label="Effacer la recherche">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+</div>
+
+<!-- exemple texte-long : Un texte long, qui grandit de trois à dix lignes -->
+<div class="ws-text-field ws-text-field--multiline">
+  <label class="ws-field__label" for="message">Message au Dirigeant</label>
+  <textarea class="ws-text-field__input" id="message" rows="3" aria-describedby="message-aide">Bonjour Nadia,
+Le stage de printemps commence lundi.</textarea>
+  <p class="ws-field__help" id="message-aide">Il part par e-mail, avec votre nom.</p>
+</div>
+
+<!-- exemple date : Une date et ses raccourcis, puis une plage de dates -->
+<div class="ws-text-field">
+  <label class="ws-field__label" for="echeance">Échéance</label>
+  <input class="ws-text-field__input" id="echeance" type="date" required value="2026-03-14" />
+  <div class="ws-text-field__shortcuts">
+    <button type="button" class="ws-button ws-button--secondary ws-button--compact" data-days="1">
+      <span class="ws-button__label">Demain</span>
+    </button>
+    <button type="button" class="ws-button ws-button--secondary ws-button--compact" data-days="7">
+      <span class="ws-button__label">Dans une semaine</span>
+    </button>
+  </div>
+</div>
+<div class="ws-text-field__range">
+  <div class="ws-text-field">
+    <label class="ws-field__label" for="du">Du</label>
+    <input class="ws-text-field__input" id="du" type="date" value="2026-04-13" />
+  </div>
+  <div class="ws-text-field">
+    <label class="ws-field__label" for="au">Au</label>
+    <input class="ws-text-field__input" id="au" type="date" value="2026-04-17" />
+  </div>
+</div>
+
+<!-- exemple mois : Un mois et son année -->
+<fieldset class="ws-text-field ws-text-field--month">
+  <legend class="ws-field__label">Date de l’AG</legend>
+  <div class="ws-text-field__control">
+    <div class="ws-select">
+      <label class="ws-field__label" for="ag-mois">Mois</label>
+      <div class="ws-select__control">
+        <select class="ws-select__input" id="ag-mois">
+          <option value="">Choisir un mois</option>
+          <option value="01">janvier</option>
+          <option value="02">février</option>
+          <option value="03">mars</option>
+          <option value="04">avril</option>
+          <option value="05">mai</option>
+          <option value="06" selected>juin</option>
+          <option value="07">juillet</option>
+          <option value="08">août</option>
+          <option value="09">septembre</option>
+          <option value="10">octobre</option>
+          <option value="11">novembre</option>
+          <option value="12">décembre</option>
+        </select>
+        <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="ws-select">
+      <label class="ws-field__label" for="ag-annee">Année</label>
+      <div class="ws-select__control">
+        <select class="ws-select__input" id="ag-annee">
+          <option value="">Choisir une année</option>
+          <option>2025</option>
+          <option>2026</option>
+          <option selected>2027</option>
+          <option>2028</option>
+        </select>
+        <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+</fieldset>
+
+<!-- exemple couleur : Une couleur : la pastille et la valeur se suivent -->
+<div class="ws-text-field ws-text-field--color">
+  <label class="ws-field__label" for="couleur">Couleur principale</label>
+  <div class="ws-text-field__control">
+    <input class="ws-text-field__swatch" type="color" value="#eec21b" aria-label="Nuancier de Couleur principale" />
+    <input class="ws-text-field__input" id="couleur" type="text" size="9" required value="#eec21b" spellcheck="false" aria-describedby="couleur-erreur" />
+  </div>
+  <p class="ws-field__error" id="couleur-erreur" hidden>
+    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+    Cette couleur n’est pas un code hexadécimal&nbsp;: écrivez-la sous la forme #1a2b3c.
+  </p>
+</div>
+
+<!-- exemple etats [grille] : Chaque état -->
+<!-- Repos -->
+<div class="ws-text-field">
+  <label class="ws-field__label" for="etat-repos">Nom officiel</label>
+  <input class="ws-text-field__input" id="etat-repos" type="text" placeholder="U.S. de Valbourg" />
+</div>
+
+<!-- Survol -->
+<div class="ws-text-field">
+  <label class="ws-field__label" for="etat-survol">Nom officiel</label>
+  <input class="ws-text-field__input" id="etat-survol" type="text" placeholder="U.S. de Valbourg" />
+</div>
+
+<!-- Focus -->
+<div class="ws-text-field">
+  <label class="ws-field__label" for="etat-focus">Nom officiel</label>
+  <input class="ws-text-field__input" id="etat-focus" type="text" placeholder="U.S. de Valbourg" />
+</div>
+
+<!-- Rempli -->
+<div class="ws-text-field">
+  <label class="ws-field__label" for="etat-rempli">Nom officiel</label>
+  <input class="ws-text-field__input" id="etat-rempli" type="text" value="A.S. Port-Lavande" />
+</div>
+
+<!-- Erreur : corrigez la saisie, elle part -->
+<div class="ws-text-field">
+  <label class="ws-field__label" for="etat-erreur">Adresse e-mail</label>
+  <input class="ws-text-field__input" id="etat-erreur" type="email" required value="contact.valbourg" aria-invalid="true" aria-describedby="etat-erreur-message" />
+  <p class="ws-field__error" id="etat-erreur-message">
+    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+    Cette adresse n’a pas de @&nbsp;: ajoutez-le.
+  </p>
+</div>
+
+<!-- Désactivé -->
+<div class="ws-text-field">
+  <label class="ws-field__label" for="etat-desactive">Nom officiel</label>
+  <input class="ws-text-field__input" id="etat-desactive" type="text" value="A.S. Port-Lavande" disabled />
+</div>
+
+<!-- exemple app [app] : Dans l’app : la date se saisit, ou se choisit au calendrier -->
+<div class="ws-text-field">
+  <label class="ws-field__label" for="app-nom">Nom de l’événement</label>
+  <input class="ws-text-field__input" id="app-nom" type="text" value="Stage de printemps" />
+</div>
+<div class="ws-text-field">
+  <label class="ws-field__label" for="app-date">Date de l’événement</label>
+  <div class="ws-text-field__control">
+    <input class="ws-text-field__input" id="app-date" type="text" inputmode="numeric" placeholder="14/03/2026" />
+    <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact ws-text-field__action" aria-label="Choisir la date au calendrier">
+      <span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span>
+    </button>
+  </div>
+</div>
+<div class="ws-text-field ws-text-field--search">
+  <label class="ws-field__label" for="app-lieu">Rechercher un lieu</label>
+  <div class="ws-text-field__control">
+    <span class="ws-icon ws-icon--search ws-text-field__icon" aria-hidden="true"></span>
+    <input class="ws-text-field__input" id="app-lieu" type="search" value="Gymnase" />
+    <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact ws-text-field__action" aria-label="Effacer la recherche">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+</div>

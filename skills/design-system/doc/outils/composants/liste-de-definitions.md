@@ -11,9 +11,9 @@ resume: Les données d'une fiche, en paires terme et valeur, une paire par ligne
 
 ## Usage
 
-La Liste de définitions montre les données d'une fiche, une paire par donnée : l'identité d'un Club dans Webigestion (Identifiant, Nom d'usage, Ville, Site, Référent), le détail d'une inscription ou d'un paiement dans le tableau de bord, les informations d'un événement dans l'app. Elle remplace `render_spec_panel`, `render_info_grid` et « Info List ».
+La Liste de définitions montre les données d'une fiche, une paire par donnée : l'identité d'un Club dans Webigestion (Identifiant, Nom d'usage, Ville, Site, Référent), le détail d'une inscription ou d'un paiement dans le tableau de bord, les informations d'un événement dans l'app.
 
-- Elle se pose dans une [Carte](carte.md), sous un [Titre de section](titre-de-section.md), ou à même la page. Les groupes de `render_spec_panel` deviennent plusieurs Listes, chacune sous son Titre de section : la Liste ne porte pas de titre.
+- Elle se pose dans une [Carte](carte.md), sous un [Titre de section](titre-de-section.md), ou à même la page. La Liste ne porte pas de titre : plusieurs groupes de données font plusieurs Listes, chacune sous son Titre de section.
 - Une valeur peut être un texte, un [Lien](lien.md) (un site, une adresse e-mail, un numéro de téléphone), un [Statut](statut.md) ou une [Étiquette](etiquette.md).
 - Des données à comparer d'une fiche à l'autre vont dans une [Table](table.md). Une donnée à modifier sur place est un [Champ](champ.md), dans un formulaire.
 - Les chiffres clés d'un écran vont dans une [Bande de chiffres](bande-de-chiffres.md), pas dans une Liste.
@@ -29,9 +29,15 @@ Le corps suit le Support : `font-size-body-dense` et `line-height-body-dense` (1
 
 ## Variantes
 
-- **En ligne** (défaut) : le terme à gauche, la valeur à droite. La colonne des termes prend la largeur du plus long terme, au plus 40 % de la Liste ; au-delà, le terme passe à la ligne (arbitrage de Victor, #24 ; 40 % tient « Nom d'usage » et « Licenciés » dans une Carte de 280 px comme dans la capture A2, sans écraser les valeurs).
+- **En ligne** (défaut) : le terme à gauche, la valeur à droite. La colonne des termes prend la largeur du plus long terme, au plus 40 % de la Liste ; au-delà, le terme passe à la ligne (arbitrage de Victor, #24 ; 40 % tient « Nom d'usage » et « Licenciés » dans une Carte de 280 px<!-- provenance:debut --> comme dans la capture A2<!-- provenance:fin -->, sans écraser les valeurs).
 - **Empilée** : le terme au-dessus de sa valeur, avec un écart `space-4`. Elle s'applique d'elle-même quand la Liste dispose de moins de 480 px, par une requête de conteneur, pas d'écran, comme l'Avis : c'est le seuil de ce qui seulement s'empile (arbitrage de Victor, #24). Dans l'app, sur un téléphone, la Liste est en ligne tant qu'elle tient, empilée sous 320 dp.
-- **Code** : une valeur qui est un code ou un numéro à lire caractère par caractère (identifiant d'un Club, numéro d'affiliation) passe en Fjalla One avec `tnum`, comme dans la capture A2 (arbitrage de Victor, #24 ; ces codes ne s'alignent pas d'une ligne à l'autre, et la règle `aligned-figures` ne les exige pas ; Fjalla One les distingue du texte et rend les chiffres tabulaires). Pas de capitales forcées : le code s'écrit tel qu'il est.
+- **Code** : une valeur qui est un code ou un numéro à lire caractère par caractère (identifiant d'un Club, numéro d'affiliation) passe en Fjalla One avec `tnum`<!-- provenance:debut -->, comme dans la capture A2<!-- provenance:fin --> (arbitrage de Victor, #24 ; ces codes ne s'alignent pas d'une ligne à l'autre, et la règle `aligned-figures` ne les exige pas ; Fjalla One les distingue du texte et rend les chiffres tabulaires). Pas de capitales forcées : le code s'écrit tel qu'il est.
+
+<!-- exemple liste-de-definitions:en-ligne -->
+
+<!-- exemple liste-de-definitions:empilee -->
+
+<!-- exemple liste-de-definitions:app -->
 
 ## États
 
@@ -39,6 +45,8 @@ La Liste n'a pas d'état interactif. Ses valeurs gardent le leur : un Lien a son
 
 - **Valeur absente** : un tiret cadratin « — » en `text-muted`, lu « Non renseigné » par les technologies d'assistance (arbitrage de Victor, #24 ; le tiret garde la colonne lisible d'un coup d'œil ; seul, un lecteur d'écran le lit « tiret » ou le tait). Jamais une case vide, ni « N/A ».
 - **Chargement** : la Liste prend un [Squelette](squelette.md) par valeur, les termes restent affichés.
+
+<!-- exemple liste-de-definitions:chargement -->
 
 ## Comportement
 
@@ -110,7 +118,11 @@ Le filet `line` entre les paires est décoratif : il ne délimite aucun composan
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
 | Flutter | `WSDefinitionList` | une `Column` de paires `MergeSemantics`, en `Row` ou en `Column` selon un `LayoutBuilder` | code partagé des Applications, `webisport/lib/core/widgets/` (`webisport_design` ne livre aucun widget, ADR 0011) |
-| PHP | `.ws-definition-list` | `<dl>` natif, requête de conteneur pour l'empilée ; une méthode de rendu remplace `render_spec_panel` et `render_info_grid` | le plugin, tableau de bord |
+| PHP | `.ws-definition-list` | `<dl>` natif, requête de conteneur pour l'empilée | le plugin, tableau de bord |
 | React | `DefinitionList` | `<dl>` natif, aucune primitive de Base UI (ADR 0013) | Webigestion (le paquet ne livre aucun Composant React) |
 
 Les conventions communes (rayons, focus, typographie, espacements) sont celles de la Fiche [Bouton](bouton.md).
+
+## Migration
+
+La Liste de définitions remplace `render_spec_panel` et `render_info_grid` (par une méthode de rendu), et « Info List ». Les groupes de `render_spec_panel` deviennent plusieurs Listes, chacune sous son Titre de section.

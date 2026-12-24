@@ -1,0 +1,188 @@
+<!-- exemple groupe : En groupe, sous une légende -->
+<fieldset class="ws-checkbox-group">
+  <legend class="ws-field__label">Jours d’entraînement</legend>
+  <div class="ws-checkbox-group__options">
+    <label class="ws-checkbox">
+      <input class="ws-checkbox__input" type="checkbox" name="jours" value="lundi" />
+      lundi
+    </label>
+    <label class="ws-checkbox">
+      <input class="ws-checkbox__input" type="checkbox" name="jours" value="mardi" checked />
+      mardi
+    </label>
+    <label class="ws-checkbox">
+      <input class="ws-checkbox__input" type="checkbox" name="jours" value="mercredi" />
+      mercredi
+    </label>
+    <label class="ws-checkbox">
+      <input class="ws-checkbox__input" type="checkbox" name="jours" value="jeudi" checked />
+      jeudi
+    </label>
+    <label class="ws-checkbox">
+      <input class="ws-checkbox__input" type="checkbox" name="jours" value="vendredi" />
+      vendredi
+    </label>
+  </div>
+</fieldset>
+
+<!-- exemple seule : Seule, avec son aide -->
+<div class="ws-checkbox-field">
+  <label class="ws-checkbox">
+    <input class="ws-checkbox__input" type="checkbox" aria-describedby="copie-aide" />
+    Envoyer une copie au Dirigeant
+  </label>
+  <p class="ws-field__help" id="copie-aide">Il la reçoit à l’adresse e-mail de sa fiche.</p>
+</div>
+
+<!-- exemple encadree : Encadrée, pour des options courtes dans un formulaire -->
+<fieldset class="ws-checkbox-group">
+  <legend class="ws-field__label">Catégories</legend>
+  <div class="ws-checkbox-group__options">
+    <label class="ws-checkbox ws-checkbox--framed">
+      <input class="ws-checkbox__input" type="checkbox" name="categories" />
+      U11
+    </label>
+    <label class="ws-checkbox ws-checkbox--framed">
+      <input class="ws-checkbox__input" type="checkbox" name="categories" checked />
+      U13
+    </label>
+    <label class="ws-checkbox ws-checkbox--framed">
+      <input class="ws-checkbox__input" type="checkbox" name="categories" />
+      U15
+    </label>
+    <label class="ws-checkbox ws-checkbox--framed">
+      <input class="ws-checkbox__input" type="checkbox" name="categories" />
+      Seniors
+    </label>
+    <label class="ws-checkbox ws-checkbox--framed">
+      <input class="ws-checkbox__input" type="checkbox" name="categories" checked />
+      Dirigeant
+    </label>
+  </div>
+</fieldset>
+
+<!-- exemple de-ligne [ligne] : De ligne, dans une Table : « Tout sélectionner » est indéterminé quand une partie des lignes est cochée -->
+<table>
+  <thead>
+    <tr>
+      <th scope="col">
+        <label class="ws-checkbox ws-checkbox--row">
+          <input class="ws-checkbox__input" type="checkbox" aria-label="Tout sélectionner" data-selects="clubs" />
+        </label>
+      </th>
+      <th scope="col">Club</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <label class="ws-checkbox ws-checkbox--row">
+          <input class="ws-checkbox__input" type="checkbox" name="clubs" aria-label="Sélectionner A.S. Port-Lavande" checked />
+        </label>
+      </td>
+      <td>A.S. Port-Lavande</td>
+    </tr>
+    <tr>
+      <td>
+        <label class="ws-checkbox ws-checkbox--row">
+          <input class="ws-checkbox__input" type="checkbox" name="clubs" aria-label="Sélectionner FC Exemple" />
+        </label>
+      </td>
+      <td>FC Exemple</td>
+    </tr>
+    <tr>
+      <td>
+        <label class="ws-checkbox ws-checkbox--row">
+          <input class="ws-checkbox__input" type="checkbox" name="clubs" aria-label="Sélectionner V.B.C. Briancelle" />
+        </label>
+      </td>
+      <td>V.B.C. Briancelle</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- exemple etats [grille] : Chaque état -->
+<!-- Non cochée -->
+<label class="ws-checkbox">
+  <input class="ws-checkbox__input" type="checkbox" />
+  Envoyer une copie
+</label>
+
+<!-- Cochée -->
+<label class="ws-checkbox">
+  <input class="ws-checkbox__input" type="checkbox" checked />
+  Envoyer une copie
+</label>
+
+<!-- Indéterminée -->
+<label class="ws-checkbox">
+  <input class="ws-checkbox__input" type="checkbox" data-indeterminate />
+  Tous les jours
+</label>
+
+<!-- Non cochée, au survol -->
+<label class="ws-checkbox">
+  <input class="ws-checkbox__input" type="checkbox" />
+  Envoyer une copie
+</label>
+
+<!-- Cochée, au survol -->
+<label class="ws-checkbox">
+  <input class="ws-checkbox__input" type="checkbox" checked />
+  Envoyer une copie
+</label>
+
+<!-- Focus -->
+<label class="ws-checkbox">
+  <input class="ws-checkbox__input" type="checkbox" />
+  Envoyer une copie
+</label>
+
+<!-- Erreur -->
+<div class="ws-checkbox-field">
+  <label class="ws-checkbox">
+    <input class="ws-checkbox__input" type="checkbox" required aria-invalid="true" aria-describedby="conditions-erreur" />
+    J’accepte les conditions
+  </label>
+  <p class="ws-field__error" id="conditions-erreur">
+    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+    Les conditions ne sont pas acceptées&nbsp;: cochez la case pour continuer.
+  </p>
+</div>
+
+<!-- Désactivée, non cochée -->
+<label class="ws-checkbox">
+  <input class="ws-checkbox__input" type="checkbox" disabled />
+  Envoyer une copie
+</label>
+
+<!-- Désactivée, cochée -->
+<label class="ws-checkbox">
+  <input class="ws-checkbox__input" type="checkbox" checked disabled />
+  Envoyer une copie
+</label>
+
+<!-- Désactivée, indéterminée -->
+<label class="ws-checkbox">
+  <input class="ws-checkbox__input" type="checkbox" data-indeterminate disabled />
+  Tous les jours
+</label>
+
+<!-- exemple app [app] : Dans l’app, une ligne de 48 px -->
+<fieldset class="ws-checkbox-group">
+  <legend class="ws-field__label">Jours d’entraînement</legend>
+  <div class="ws-checkbox-group__options">
+    <label class="ws-checkbox">
+      <input class="ws-checkbox__input" type="checkbox" name="jours" />
+      lundi
+    </label>
+    <label class="ws-checkbox">
+      <input class="ws-checkbox__input" type="checkbox" name="jours" checked />
+      mercredi
+    </label>
+    <label class="ws-checkbox">
+      <input class="ws-checkbox__input" type="checkbox" name="jours" />
+      vendredi
+    </label>
+  </div>
+</fieldset>

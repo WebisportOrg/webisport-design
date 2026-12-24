@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 120" width="96" height="120">
+  <!-- Une photo fictive : une personne dessinée à la main devant un terrain, plus haute que large pour
+       que le Portrait la recadre. Personne de réel. -->
+  <path d="M0 0h96v120H0z" fill="#cfe0ea" />
+  <path d="M0 58h96v62H0z" fill="#7fa77c" />
+  <path d="M0 58h96v3H0z" fill="#eef4ee" />
+  <path d="M27 52c-3-20 7-32 21-32s24 12 21 32l3 22H24z" fill="#3b2a24" />
+  <path d="M40 66h16v18H40z" fill="#c58f6e" />
+  <path d="M14 120c0-26 12-38 26-40 4 5 12 5 16 0 14 2 26 14 26 40z" fill="#33506b" />
+  <path d="M35 48c0-12 5-19 13-19s13 7 13 19-6 21-13 21-13-9-13-21z" fill="#dba684" />
+  <path d="M33 47c0-14 7-22 15-22 9 0 15 8 15 22-6-3-10-8-12-13-4 6-10 11-18 13z" fill="#3b2a24" />
+  <path d="M42 58c3 4 9 4 12 0" fill="none" stroke="#7a4433" stroke-width="2" stroke-linecap="round" />
+  <path d="M41.5 48.5h2M52.5 48.5h2" stroke="#2b1f1b" stroke-width="3" stroke-linecap="round" />
+</svg>

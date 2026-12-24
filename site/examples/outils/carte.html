@@ -1,0 +1,105 @@
+<!-- exemple simple [fond] : Un en-tête et son action, un corps, un pied -->
+<section class="ws-card" aria-labelledby="interlocuteurs">
+  <div class="ws-section-title ws-section-title--card">
+    <h2 class="ws-section-title__text" id="interlocuteurs">Interlocuteurs</h2>
+    <div class="ws-section-title__action">
+      <button type="button" class="ws-button ws-button--secondary ws-button--compact">
+        <span class="ws-button__label">Noter un Échange</span>
+      </button>
+    </div>
+  </div>
+  <div class="ws-card__body">
+    <p>Nadia Ferrand, Interlocuteur principal</p>
+    <p class="ws-card__secondary">Joignable le matin au 06&nbsp;00&nbsp;00&nbsp;00&nbsp;12</p>
+  </div>
+  <div class="ws-card__footer">
+    <button type="button" class="ws-button ws-button--quiet">
+      <span class="ws-button__label">Ajouter un Interlocuteur</span>
+    </button>
+  </div>
+</section>
+
+<!-- exemple mise-en-avant [fond] : Mise en avant : la seule Carte qui porte l’information principale de l’écran -->
+<section class="ws-card ws-card--highlight" aria-labelledby="prochaine-action">
+  <div class="ws-section-title ws-section-title--card">
+    <h2 class="ws-section-title__text" id="prochaine-action">Prochaine action</h2>
+  </div>
+  <div class="ws-card__body">
+    <p>Rappeler Nadia Ferrand pour fixer la date de la présentation.</p>
+    <p class="ws-card__secondary">Vendredi 12&nbsp;mars</p>
+  </div>
+  <div class="ws-card__footer">
+    <button type="button" class="ws-button">
+      <span class="ws-button__label">Marquer comme faite</span>
+    </button>
+    <button type="button" class="ws-button ws-button--secondary">
+      <span class="ws-button__label">Modifier l’action</span>
+    </button>
+  </div>
+</section>
+
+<!-- exemple liste [fond] : Dans une liste, chaque Carte est un élément, à sa propre hauteur ; étroite, son action passe sous le titre -->
+<ul class="ws-card-list">
+  <li class="ws-card">
+    <div class="ws-section-title ws-section-title--card">
+      <h2 class="ws-section-title__text">Identité</h2>
+      <div class="ws-section-title__action">
+        <button type="button" class="ws-button ws-button--secondary ws-button--compact">
+          <span class="ws-button__label">Modifier l’identité</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-definition-list">
+      <dl class="ws-definition-list__pairs">
+        <div class="ws-definition-list__pair">
+          <dt class="ws-definition-list__term">Nom d’usage</dt>
+          <dd class="ws-definition-list__value">FC Exemple</dd>
+        </div>
+        <div class="ws-definition-list__pair">
+          <dt class="ws-definition-list__term">Ville</dt>
+          <dd class="ws-definition-list__value">Valbourg</dd>
+        </div>
+      </dl>
+    </div>
+  </li>
+  <li class="ws-card">
+    <div class="ws-section-title ws-section-title--card">
+      <h2 class="ws-section-title__text">Brouillon</h2>
+    </div>
+    <div class="ws-card__body">
+      <p>
+        <span class="ws-status ws-status--warning">
+          <span class="ws-icon ws-icon--warning" aria-hidden="true"></span>
+          À relire
+        </span>
+      </p>
+      <p>Bonjour, merci pour votre accueil de mardi.</p>
+    </div>
+  </li>
+</ul>
+
+<!-- exemple app [app, fond] : Dans l’app : un retrait et un écart de 16 px -->
+<ul class="ws-card-list">
+  <li class="ws-card">
+    <div class="ws-section-title ws-section-title--card">
+      <h2 class="ws-section-title__text">Lieu du match</h2>
+    </div>
+    <div class="ws-card__body">
+      <p>Stade municipal de Valbourg</p>
+      <p class="ws-card__secondary">Rendez-vous à 13&nbsp;h&nbsp;30</p>
+    </div>
+  </li>
+  <li class="ws-card">
+    <div class="ws-section-title ws-section-title--card">
+      <h2 class="ws-section-title__text">Convocation</h2>
+    </div>
+    <div class="ws-card__body">
+      <p>Vous êtes convoqué pour samedi.</p>
+    </div>
+    <div class="ws-card__footer">
+      <button type="button" class="ws-button">
+        <span class="ws-button__label">Confirmer ma présence</span>
+      </button>
+    </div>
+  </li>
+</ul>

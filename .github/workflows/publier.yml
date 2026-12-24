@@ -3,7 +3,8 @@
 # npmjs en trusted publishing (OIDC, avec provenance, sans aucun jeton npm), sous `next` en 0.x et
 # `latest` à partir de la v1, puis crée la Release. Le paquet Dart `webisport_design` est tiré par
 # git au tag : rien à publier pour lui. La première 0.x est publiée à la main (récit 108) ; le
-# paquet est ensuite relié à ce workflow sur npmjs. Repris de Katalyx (`.github/workflows/publier.yml`).
+# paquet est ensuite relié à ce workflow sur npmjs. Après la Release, le site de documentation est
+# construit et déployé sur GitHub Pages (spec #78, ADR 0017). Repris de Katalyx (`.github/workflows/publier.yml`).
 name: publier
 
 on:
@@ -63,3 +64,42 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "${GITHUB_REF_NAME}" --verify-tag --generate-notes ${{ steps.version.outputs.dist-tag == 'next' && '--prerelease' || '' }}
+
+  # Le site décrit la dernière version : une `0.x` le déploie, bien que sa Release soit marquée
+  # préversion ; un tag à suffixe (`v1.0.0-rc.1`) ne le déploie pas. Il se construit après la
+  # Release, dont il lit les notes pour ses Nouveautés, exigées ici sans le repli hors ligne.
+  construire-le-site:
+    needs: publier
+    if: ${{ !contains(github.ref_name, '-') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Construire le site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SITE_RELEASES_REQUIRED: "1"
+        run: pnpm --filter webisport-design-site build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/out
+
+  deployer-le-site:
+    needs: construire-le-site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v5

@@ -11,7 +11,7 @@ resume: Fait choisir une seule option parmi quelques-unes, toutes visibles, sous
 
 ## Usage
 
-Le Choix unique fait choisir une option, une seule, parmi deux à cinq options qu'on gagne à voir ensemble : Oui ou Non, un mode de paiement, le format d'un entraînement. Il remplace `CustomRadio`, `LicenceYesNoChoice`, les `RadioListTile` bruts de l'app et les `.webisport-radio-item` du tableau de bord.
+Le Choix unique fait choisir une option, une seule, parmi deux à cinq options qu'on gagne à voir ensemble : Oui ou Non, un mode de paiement, le format d'un entraînement.
 
 - **Plus de cinq options**, ou des options longues, prennent la [Liste de choix](liste-de-choix.md) (arbitrage de Victor, #24 ; au-delà de cinq, le groupe prend plus de place qu'il n'aide à comparer).
 - **Plusieurs options à la fois** prennent des [Cases à cocher](case-a-cocher.md).
@@ -36,7 +36,9 @@ Le Choix unique fait choisir une option, une seule, parmi deux à cinq options q
 | **en colonne** (défaut) | les options l'une sous l'autre, à `space-4` ; la lecture la plus sûre |
 | **en ligne** | les options côte à côte, à `space-8`, chacune **encadrée** comme une Case à cocher (filet `field-border`, `colored-text` une fois choisie, retrait `space-12`, hauteur du Bouton), pour deux ou trois options d'un mot (Oui et Non) ; elles repassent en colonne quand la place manque |
 
-`CustomRadio`, qui recevait une couleur en paramètre, disparaît : le rond choisi prend toujours `colored-text`.
+<!-- exemple choix-unique:en-colonne -->
+
+<!-- exemple choix-unique:en-ligne -->
 
 ## États
 
@@ -49,6 +51,8 @@ Le Choix unique fait choisir une option, une seule, parmi deux à cinq options q
 | Erreur | filet `error` sur chaque rond non choisi, message d'erreur sous le groupe avec son icône, `aria-invalid="true"` sur chaque option | inchangé | inchangé |
 | Désactivé | fond `background`, bordure tiretée de 1 px `field-border` | `text-muted` | `text-muted` |
 
+<!-- exemple choix-unique:etats -->
+
 Le choix se distingue sans la couleur : seul le rond choisi porte un point.
 
 ## Comportement
@@ -60,6 +64,8 @@ Le choix se distingue sans la couleur : seul le rond choisi porte un point.
 - **Effet** : le choix ne déclenche rien et ne change pas d'écran (WCAG 3.2.2) ; il peut faire paraître des champs liés sous le groupe, sans déplacer le focus.
 - **Toucher** : dans l'app, chaque option est une ligne d'au moins 48 dp.
 - **Mouvement** : le point paraît sans animation ; la teinte change en `duration-fast`, coupé sous le mouvement réduit.
+
+<!-- exemple choix-unique:app -->
 
 ## Rédaction
 
@@ -155,3 +161,9 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | Flutter | `WSRadioGroup` | le code partagé des Applications (`webisport/lib/core/widgets/`) ; `webisport_design` ne livre aucun widget, seulement le `ThemeData` (ADR 0011) | `RadioGroup` et `Radio` (ou `RadioListTile`), habillés par le `ThemeData` |
 | PHP | `.ws-radio-group` | le plugin : le rendu dans `include/dashboard/components/`, la feuille du tableau de bord pour les styles | `<fieldset>`, `<legend>` et `<input type="radio">` natifs |
 | React | `<RadioGroup>` | Webigestion (le paquet ne livre aucun Composant React, ADR 0011) | `<fieldset>` et `<input type="radio">` natifs (ADR 0013) ; aucune primitive de Base UI |
+
+## Migration
+
+Le Choix unique remplace `CustomRadio`, `LicenceYesNoChoice`, les `RadioListTile` bruts de l'app et les `.webisport-radio-item` du tableau de bord.
+
+`CustomRadio`, qui recevait une couleur en paramètre, disparaît : le rond choisi prend toujours `colored-text`.

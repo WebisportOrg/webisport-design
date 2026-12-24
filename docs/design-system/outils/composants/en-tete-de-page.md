@@ -11,7 +11,7 @@ resume: En haut du contenu d'une page web des Outils, le seul titre de niveau 1,
 
 ## Usage
 
-L'En-tête de page ouvre le contenu de chaque page du tableau de bord et de Webigestion, dans le Modèle [Enveloppe](../modeles/enveloppe.md) : il dit où l'on est et ce qu'on peut y faire. Il remplace `render_header` et le « Section Header » de Vuexy ; `convocation-detail-header` et `museum-dossier-header`, des identités de fiche, passent dans la Carte de gauche de leur fiche.
+L'En-tête de page ouvre le contenu de chaque page du tableau de bord et de Webigestion, dans le Modèle [Enveloppe](../modeles/enveloppe.md) : il dit où l'on est et ce qu'on peut y faire.
 
 - Un par page, en haut du contenu ; il porte le seul `h1`.
 - **La fiche en page d'une chose sans Écusson ni Portrait** (un Chantier) garde l'En-tête de page : son nom, son lien de retour, son état et ses actions y sont (#73).
@@ -33,6 +33,10 @@ L'En-tête de page ouvre le contenu de chaque page du tableau de bord et de Webi
 
 La variante Page se pose sur `background`, sans Carte ni filet ; `space-24` la sépare du contenu.
 
+<!-- exemple en-tete-de-page:page -->
+
+<!-- exemple en-tete-de-page:etat -->
+
 ## Variantes
 
 | Variante | Pour | Parties |
@@ -49,7 +53,11 @@ La variante Page se pose sur `background`, sans Carte ni filet ; `space-24` la s
 - **Le chevauchement** : l'aplat descend de `space-48` sous la ligne du titre, et la première rangée de Cartes monte d'autant sur lui. C'est ce qui relie le formulaire à son en-tête.
 - **Aucune action** : celles d'un formulaire suivent sa dernière section. C'est le seul groupe de bandes de l'écran (`bands-misused`).
 
+<!-- exemple en-tete-de-page:chrome -->
+
 **En colonne étroite**, les actions passent sous le titre, alignées à gauche, par une **requête de conteneur** sur l'En-tête et non par une requête d'écran : sa largeur dépend de la Barre latérale, dépliée, repliée ou en tiroir. La bascule se fait sous 640 px de large, le seuil de ce qui change de disposition (arbitrage de Victor, #24) : c'est là que deux Boutons ne tiennent plus à côté d'un titre de 24 caractères. Le titre garde toute sa largeur.
+
+<!-- exemple en-tete-de-page:etroite -->
 
 ## États
 
@@ -146,5 +154,9 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
 | React | `PageHeader` | un `<header>` en tête de `<main>`, son `<h1>` et le Lien de retour ; la requête de conteneur en CSS (`container-type: inline-size`) ; aucune primitive de Base UI (ADR 0013) | Webigestion |
-| PHP | `.ws-page-header`, avec `--chrome` | le même HTML, rendu par le plugin à la place de `render_header`, des en-têtes de page faits main | `plugin-webisport`, `include/dashboard/` |
+| PHP | `.ws-page-header`, avec `--chrome` | le même HTML, rendu par le plugin | `plugin-webisport`, `include/dashboard/` |
 | Flutter | — | pas d'En-tête de page : le titre de l'écran vit dans le chrome de l'Enveloppe | — |
+
+## Migration
+
+L'En-tête de page remplace `render_header`, les en-têtes de page faits main et le « Section Header » de Vuexy. `convocation-detail-header` et `museum-dossier-header`, des identités de fiche, passent dans la Carte de gauche de leur fiche.

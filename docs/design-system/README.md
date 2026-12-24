@@ -19,7 +19,8 @@ Dans chaque dossier : `regles.md` (Floor en tête), `_gabarits/` (les patrons de
 - **Le Socle n'a aucun Composant.** Un élément présent dans les deux Gammes a une Fiche dans chacune.
 - **Toute valeur brute vit dans le Socle** (ADR 0002) : une Gamme choisit parmi elles et leur donne un rôle.
 - **La frontière se lit dans le chemin** : le Socle ne lie aucune Gamme, et une Gamme ne lie pas l'autre.
-- **Une Fiche porte un statut** : Brouillon, Spécifiée, Prête ou Dépréciée. Une Fiche Spécifiée ou Prête a toutes ses rubriques remplies.
+- **Une Fiche porte un statut** : Brouillon, Spécifiée, Prête ou Dépréciée. Une Fiche Spécifiée ou Prête a toutes ses rubriques remplies. « Migration », facultative et toujours en dernier, dit ce que la Fiche remplace.
+- **Une Fiche de Composant ou de Modèle appelle ses exemples** par `<!-- exemple <composant>:<exemple> -->`, dans la rubrique qu'ils illustrent : le site de documentation les montre.
 - **Les valeurs d'une Fiche viennent de la source** (`tokens/`) : `pnpm design:tokens` réécrit ses colonnes de valeurs entre les balises `jetons:debut` et `jetons:fin`.
 
 Les tests de la doc (`coherence/`) vérifient ce rangement, les statuts et les rubriques, l'unicité des identifiants de règles, et l'accord des inventaires et des Fiches.

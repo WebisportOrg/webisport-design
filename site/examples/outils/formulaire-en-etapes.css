@@ -1,0 +1,126 @@
+/* La mise en page que partagent le Formulaire en sections et l'Assistant en étapes : les Étapes à
+   gauche, une colonne de lecture, le pied et l'état de l'enregistrement. Elle n'a pas de Fiche. */
+@import "./etapes.css";
+@import "./avis.css";
+@import "./annonce.css";
+@import "./bouton.css";
+@import "./carte.css";
+@import "./champ.css";
+@import "./titre-de-section.css";
+
+.ws-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--ws-space-24);
+  margin: 0;
+}
+
+.ws-form__column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-24);
+  width: 100%;
+  max-width: 720px;
+}
+
+/* Les Étapes ont deux balisages : en colonne au-dessus du point de rupture large, repliées dessous.
+   Celui qui ne sert pas n'est pas montré, ni lu. */
+@media (max-width: 1023px) {
+  .ws-form > .ws-stepper.ws-card {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ws-form:has(> .ws-stepper) {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .ws-form > .ws-stepper--folded {
+    display: none;
+  }
+}
+
+/* Jusqu'à trois Champs courts et liés par ligne, au-dessus de 640 px de section. */
+.ws-form__fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-16);
+}
+
+.ws-form__line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--ws-space-16);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ws-form__line .ws-text-field__input {
+  width: 100%;
+}
+
+@container (min-width: 640px) {
+  .ws-form__line--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ws-form__line--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Le pied, dans le flux, sans Carte : il ne colle jamais au bas de l'écran. */
+.ws-form__foot {
+  container-type: inline-size;
+}
+
+.ws-form__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ws-space-12);
+}
+
+.ws-form__state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ws-space-4);
+  min-height: var(--ws-control-height-compact);
+  color: var(--ws-text-muted);
+}
+
+.ws-form__state[data-failed] {
+  color: var(--ws-error);
+}
+
+.ws-form__state:not([data-failed]) > :is(.ws-icon, .ws-button) {
+  display: none;
+}
+
+/* Étroit : les Boutons en largeur pleine, l'état dessous. */
+@container (max-width: 639px) {
+  .ws-form__buttons > * {
+    flex: 1 1 100%;
+  }
+
+  .ws-form__state {
+    order: 1;
+    justify-content: center;
+  }
+}
+
+/* Le résumé des erreurs, une par ligne. */
+.ws-form__errors {
+  display: grid;
+  gap: var(--ws-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

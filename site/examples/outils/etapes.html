@@ -1,0 +1,383 @@
+<!-- exemple libre [fond] : Libres, à gauche d’un formulaire en sections : remplissez-le, puis envoyez-le -->
+<form class="ws-stepper-form" novalidate>
+  <nav class="ws-card ws-stepper" aria-label="Sections du formulaire">
+    <ol class="ws-stepper__steps">
+      <li>
+        <a class="ws-stepper__step ws-stepper__step--done" href="#identite" aria-current="step">
+          <span class="ws-stepper__mark" aria-hidden="true">1</span>
+          <span class="ws-stepper__text" aria-hidden="true">
+            <span class="ws-stepper__name">Identité</span>
+            <span class="ws-stepper__note" hidden>à corriger</span>
+          </span>
+          <span class="ws-visually-hidden">Identité, étape courante, faite</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-stepper__step ws-stepper__step--upcoming" href="#adresse">
+          <span class="ws-stepper__mark" aria-hidden="true">2</span>
+          <span class="ws-stepper__text" aria-hidden="true">
+            <span class="ws-stepper__name">Adresse</span>
+            <span class="ws-stepper__note" hidden>à corriger</span>
+          </span>
+          <span class="ws-visually-hidden">Adresse, à venir</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-stepper__step ws-stepper__step--upcoming" href="#date">
+          <span class="ws-stepper__mark" aria-hidden="true">3</span>
+          <span class="ws-stepper__text" aria-hidden="true">
+            <span class="ws-stepper__name">Date et heure</span>
+            <span class="ws-stepper__note" hidden>à corriger</span>
+          </span>
+          <span class="ws-visually-hidden">Date et heure, à venir</span>
+        </a>
+      </li>
+    </ol>
+  </nav>
+  <div class="ws-stepper-form__sections">
+    <section class="ws-card" aria-labelledby="identite">
+      <div class="ws-section-title ws-section-title--card ws-section-title--numbered">
+        <span class="ws-section-title__number" aria-hidden="true">1</span>
+        <h2 class="ws-section-title__text" id="identite" tabindex="-1">Identité</h2>
+      </div>
+      <div class="ws-card__body">
+        <div class="ws-text-field">
+          <label class="ws-field__label" for="nom">Nom de l’événement</label>
+          <input class="ws-text-field__input" id="nom" type="text" required value="Tournoi de printemps" aria-describedby="nom-erreur" />
+          <p class="ws-field__error" id="nom-erreur" hidden>
+            <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+            Le nom manque&nbsp;: écrivez-le.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="ws-card" aria-labelledby="adresse">
+      <div class="ws-section-title ws-section-title--card ws-section-title--numbered">
+        <span class="ws-section-title__number" aria-hidden="true">2</span>
+        <h2 class="ws-section-title__text" id="adresse" tabindex="-1">Adresse</h2>
+      </div>
+      <div class="ws-card__body">
+        <div class="ws-text-field">
+          <label class="ws-field__label" for="lieu">Lieu</label>
+          <input class="ws-text-field__input" id="lieu" type="text" required aria-describedby="lieu-erreur" />
+          <p class="ws-field__error" id="lieu-erreur" hidden>
+            <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+            Le lieu manque&nbsp;: écrivez-le.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="ws-card" aria-labelledby="date">
+      <div class="ws-section-title ws-section-title--card ws-section-title--numbered">
+        <span class="ws-section-title__number" aria-hidden="true">3</span>
+        <h2 class="ws-section-title__text" id="date" tabindex="-1">Date et heure</h2>
+      </div>
+      <div class="ws-card__body">
+        <div class="ws-text-field">
+          <label class="ws-field__label" for="jour">Jour</label>
+          <input class="ws-text-field__input" id="jour" type="date" required aria-describedby="jour-erreur" />
+          <p class="ws-field__error" id="jour-erreur" hidden>
+            <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+            Le jour manque&nbsp;: choisissez-le.
+          </p>
+        </div>
+      </div>
+    </section>
+    <div>
+      <button type="submit" class="ws-button">
+        <span class="ws-button__label">Créer l’événement</span>
+      </button>
+    </div>
+  </div>
+</form>
+
+<!-- exemple dans-l-ordre [fond] : Dans l’ordre d’un assistant : une étape à venir ne se clique pas -->
+<nav class="ws-card ws-stepper ws-stepper--ordered" aria-label="Étapes">
+  <ol class="ws-stepper__steps">
+    <li>
+      <a class="ws-stepper__step ws-stepper__step--done" href="/inscription/club">
+        <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+        <span class="ws-stepper__text" aria-hidden="true">
+          <span class="ws-stepper__name">Club</span>
+        </span>
+        <span class="ws-visually-hidden">Club, faite</span>
+      </a>
+    </li>
+    <li>
+      <a class="ws-stepper__step ws-stepper__step--done" href="/inscription/licence">
+        <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+        <span class="ws-stepper__text" aria-hidden="true">
+          <span class="ws-stepper__name">Licence</span>
+        </span>
+        <span class="ws-visually-hidden">Licence, faite</span>
+      </a>
+    </li>
+    <li>
+      <span class="ws-stepper__step ws-stepper__step--upcoming" aria-current="step">
+        <span class="ws-stepper__mark" aria-hidden="true">3</span>
+        <span class="ws-stepper__text" aria-hidden="true">
+          <span class="ws-stepper__name">Documents</span>
+        </span>
+        <span class="ws-visually-hidden">Documents, étape courante</span>
+      </span>
+    </li>
+    <li>
+      <span class="ws-stepper__step ws-stepper__step--upcoming">
+        <span class="ws-stepper__mark" aria-hidden="true">4</span>
+        <span class="ws-stepper__text" aria-hidden="true">
+          <span class="ws-stepper__name">Paiement</span>
+        </span>
+        <span class="ws-visually-hidden">Paiement, à venir</span>
+      </span>
+    </li>
+  </ol>
+</nav>
+
+<!-- exemple etats [grille] : Chaque état -->
+<!-- Courante -->
+<ol class="ws-stepper__steps">
+  <li>
+    <a class="ws-stepper__step ws-stepper__step--upcoming" href="#" aria-current="step">
+      <span class="ws-stepper__mark" aria-hidden="true">2</span>
+      <span class="ws-stepper__text" aria-hidden="true">
+        <span class="ws-stepper__name">Adresse</span>
+      </span>
+      <span class="ws-visually-hidden">Adresse, étape courante</span>
+    </a>
+  </li>
+</ol>
+
+<!-- Faite -->
+<ol class="ws-stepper__steps">
+  <li>
+    <a class="ws-stepper__step ws-stepper__step--done" href="#">
+      <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+      <span class="ws-stepper__text" aria-hidden="true">
+        <span class="ws-stepper__name">Identité</span>
+      </span>
+      <span class="ws-visually-hidden">Identité, faite</span>
+    </a>
+  </li>
+</ol>
+
+<!-- À venir -->
+<ol class="ws-stepper__steps">
+  <li>
+    <a class="ws-stepper__step ws-stepper__step--upcoming" href="#">
+      <span class="ws-stepper__mark" aria-hidden="true">3</span>
+      <span class="ws-stepper__text" aria-hidden="true">
+        <span class="ws-stepper__name">Date et heure</span>
+      </span>
+      <span class="ws-visually-hidden">Date et heure, à venir</span>
+    </a>
+  </li>
+</ol>
+
+<!-- À venir, dans un assistant -->
+<ol class="ws-stepper__steps">
+  <li>
+    <span class="ws-stepper__step ws-stepper__step--upcoming">
+      <span class="ws-stepper__mark" aria-hidden="true">4</span>
+      <span class="ws-stepper__text" aria-hidden="true">
+        <span class="ws-stepper__name">Paiement</span>
+      </span>
+      <span class="ws-visually-hidden">Paiement, à venir</span>
+    </span>
+  </li>
+</ol>
+
+<!-- À corriger -->
+<ol class="ws-stepper__steps">
+  <li>
+    <a class="ws-stepper__step ws-stepper__step--invalid" href="#">
+      <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--error"></span></span>
+      <span class="ws-stepper__text" aria-hidden="true">
+        <span class="ws-stepper__name">Adresse</span>
+        <span class="ws-stepper__note">à corriger</span>
+      </span>
+      <span class="ws-visually-hidden">Adresse, à corriger</span>
+    </a>
+  </li>
+</ol>
+
+<!-- Courante et à corriger -->
+<ol class="ws-stepper__steps">
+  <li>
+    <a class="ws-stepper__step ws-stepper__step--invalid" href="#" aria-current="step">
+      <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--error"></span></span>
+      <span class="ws-stepper__text" aria-hidden="true">
+        <span class="ws-stepper__name">Adresse</span>
+        <span class="ws-stepper__note">à corriger</span>
+      </span>
+      <span class="ws-visually-hidden">Adresse, étape courante, à corriger</span>
+    </a>
+  </li>
+</ol>
+
+<!-- Survol -->
+<ol class="ws-stepper__steps">
+  <li>
+    <a class="ws-stepper__step ws-stepper__step--upcoming" href="#">
+      <span class="ws-stepper__mark" aria-hidden="true">3</span>
+      <span class="ws-stepper__text" aria-hidden="true">
+        <span class="ws-stepper__name">Date et heure</span>
+      </span>
+      <span class="ws-visually-hidden">Date et heure, à venir</span>
+    </a>
+  </li>
+</ol>
+
+<!-- Focus -->
+<ol class="ws-stepper__steps">
+  <li>
+    <a class="ws-stepper__step ws-stepper__step--upcoming" href="#">
+      <span class="ws-stepper__mark" aria-hidden="true">3</span>
+      <span class="ws-stepper__text" aria-hidden="true">
+        <span class="ws-stepper__name">Date et heure</span>
+      </span>
+      <span class="ws-visually-hidden">Date et heure, à venir</span>
+    </a>
+  </li>
+</ol>
+
+<!-- exemple repliee [fond] : Repliée, sous 1024 px : son résumé dit où l’on est -->
+<!-- Fermée -->
+<nav class="ws-stepper ws-stepper--folded" aria-label="Étapes">
+  <details class="ws-disclosure">
+    <summary class="ws-disclosure__summary">
+      <span class="ws-icon ws-icon--chevron_right ws-disclosure__chevron" aria-hidden="true"></span>
+      <span class="ws-disclosure__text"><span class="ws-disclosure__title">Étape 3 sur 4&nbsp;: Documents</span></span>
+    </summary>
+    <div class="ws-disclosure__content">
+      <ol class="ws-stepper__steps">
+        <li>
+          <a class="ws-stepper__step ws-stepper__step--done" href="/inscription/club">
+            <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+            <span class="ws-stepper__text" aria-hidden="true">
+              <span class="ws-stepper__name">Club</span>
+            </span>
+            <span class="ws-visually-hidden">Club, faite</span>
+          </a>
+        </li>
+        <li>
+          <a class="ws-stepper__step ws-stepper__step--done" href="/inscription/licence">
+            <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+            <span class="ws-stepper__text" aria-hidden="true">
+              <span class="ws-stepper__name">Licence</span>
+            </span>
+            <span class="ws-visually-hidden">Licence, faite</span>
+          </a>
+        </li>
+        <li>
+          <span class="ws-stepper__step ws-stepper__step--upcoming" aria-current="step">
+            <span class="ws-stepper__mark" aria-hidden="true">3</span>
+            <span class="ws-stepper__text" aria-hidden="true">
+              <span class="ws-stepper__name">Documents</span>
+            </span>
+            <span class="ws-visually-hidden">Documents, étape courante</span>
+          </span>
+        </li>
+        <li>
+          <span class="ws-stepper__step ws-stepper__step--upcoming">
+            <span class="ws-stepper__mark" aria-hidden="true">4</span>
+            <span class="ws-stepper__text" aria-hidden="true">
+              <span class="ws-stepper__name">Paiement</span>
+            </span>
+            <span class="ws-visually-hidden">Paiement, à venir</span>
+          </span>
+        </li>
+      </ol>
+    </div>
+  </details>
+</nav>
+
+<!-- Dépliée, au-dessus d’un formulaire en sections -->
+<nav class="ws-stepper ws-stepper--folded" aria-label="Sections du formulaire">
+  <details class="ws-disclosure" open>
+    <summary class="ws-disclosure__summary">
+      <span class="ws-icon ws-icon--chevron_right ws-disclosure__chevron" aria-hidden="true"></span>
+      <span class="ws-disclosure__text"><span class="ws-disclosure__title">Étape 2 sur 3&nbsp;: Adresse</span></span>
+    </summary>
+    <div class="ws-disclosure__content">
+      <ol class="ws-stepper__steps">
+        <li>
+          <a class="ws-stepper__step ws-stepper__step--done" href="#">
+            <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+            <span class="ws-stepper__text" aria-hidden="true">
+              <span class="ws-stepper__name">Identité</span>
+            </span>
+            <span class="ws-visually-hidden">Identité, faite</span>
+          </a>
+        </li>
+        <li>
+          <a class="ws-stepper__step ws-stepper__step--upcoming" href="#" aria-current="step">
+            <span class="ws-stepper__mark" aria-hidden="true">2</span>
+            <span class="ws-stepper__text" aria-hidden="true">
+              <span class="ws-stepper__name">Adresse</span>
+            </span>
+            <span class="ws-visually-hidden">Adresse, étape courante</span>
+          </a>
+        </li>
+        <li>
+          <a class="ws-stepper__step ws-stepper__step--upcoming" href="#">
+            <span class="ws-stepper__mark" aria-hidden="true">3</span>
+            <span class="ws-stepper__text" aria-hidden="true">
+              <span class="ws-stepper__name">Date et heure</span>
+            </span>
+            <span class="ws-visually-hidden">Date et heure, à venir</span>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </details>
+</nav>
+
+<!-- exemple app [app, fond] : Dans l’app, toujours repliée, avec des lignes de 48 px -->
+<nav class="ws-stepper ws-stepper--folded" aria-label="Étapes">
+  <details class="ws-disclosure" open>
+    <summary class="ws-disclosure__summary">
+      <span class="ws-icon ws-icon--chevron_right ws-disclosure__chevron" aria-hidden="true"></span>
+      <span class="ws-disclosure__text"><span class="ws-disclosure__title">Étape 3 sur 4&nbsp;: Documents</span></span>
+    </summary>
+    <div class="ws-disclosure__content">
+      <ol class="ws-stepper__steps">
+        <li>
+          <a class="ws-stepper__step ws-stepper__step--done" href="/inscription/club">
+            <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+            <span class="ws-stepper__text" aria-hidden="true">
+              <span class="ws-stepper__name">Club</span>
+            </span>
+            <span class="ws-visually-hidden">Club, faite</span>
+          </a>
+        </li>
+        <li>
+          <a class="ws-stepper__step ws-stepper__step--done" href="/inscription/licence">
+            <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+            <span class="ws-stepper__text" aria-hidden="true">
+              <span class="ws-stepper__name">Licence</span>
+            </span>
+            <span class="ws-visually-hidden">Licence, faite</span>
+          </a>
+        </li>
+        <li>
+          <span class="ws-stepper__step ws-stepper__step--upcoming" aria-current="step">
+            <span class="ws-stepper__mark" aria-hidden="true">3</span>
+            <span class="ws-stepper__text" aria-hidden="true">
+              <span class="ws-stepper__name">Documents</span>
+            </span>
+            <span class="ws-visually-hidden">Documents, étape courante</span>
+          </span>
+        </li>
+        <li>
+          <span class="ws-stepper__step ws-stepper__step--upcoming">
+            <span class="ws-stepper__mark" aria-hidden="true">4</span>
+            <span class="ws-stepper__text" aria-hidden="true">
+              <span class="ws-stepper__name">Paiement</span>
+            </span>
+            <span class="ws-visually-hidden">Paiement, à venir</span>
+          </span>
+        </li>
+      </ol>
+    </div>
+  </details>
+</nav>

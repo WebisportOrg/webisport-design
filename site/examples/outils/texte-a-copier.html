@@ -1,0 +1,66 @@
+<!-- exemple invite [hauteur 320] : Une invite, à copier d’un geste -->
+<div class="ws-copyable-text">
+  <p class="ws-field__label" id="invite">Invite</p>
+  <div class="ws-copyable-text__block" aria-labelledby="invite">Lis la Tâche «&nbsp;Produire les visuels&nbsp;» du Chantier «&nbsp;Publications de janvier&nbsp;», puis propose un visuel par Publication.
+
+La ligne éditoriale est à https://example.com/chantiers/publications-de-janvier/pages/ligne-editoriale</div>
+  <div class="ws-copyable-text__foot">
+    <p class="ws-field__help">Dans T3 Code, Claude Code ou Codex, collez-la dans une nouvelle session.</p>
+    <button type="button" class="ws-button ws-button--secondary ws-button--compact" data-copied="Invite copiée">
+      <span class="ws-icon ws-icon--content_copy ws-button__icon" aria-hidden="true"></span>
+      <span class="ws-button__label">Copier l’invite</span>
+    </button>
+  </div>
+</div>
+<div class="ws-toast-region" role="status"></div>
+
+<!-- exemple long [hauteur 400] : Au-delà de douze lignes, le bloc défile, au clavier aussi -->
+<div class="ws-copyable-text">
+  <p class="ws-field__label" id="message">Message</p>
+  <div class="ws-copyable-text__block" aria-labelledby="message" role="region" tabindex="0">Bonjour à tous,
+
+Le stage de printemps commence lundi. Voici ce qu’il faut savoir&nbsp;:
+
+- rendez-vous à 9&nbsp;h au gymnase, et retour à 17&nbsp;h&nbsp;;
+- repas tiré du sac le midi, goûter fourni&nbsp;;
+- baskets propres, gourde et tenue de rechange&nbsp;;
+- certificat médical à jour.
+
+Les groupes sont affichés à l’entrée. Chaque Entraîneur appelle les siens à l’arrivée.
+
+Un joueur absent le lundi garde sa place jusqu’au mardi matin. Prévenez Nadia Ferrand par la messagerie du Club.
+
+Le mercredi, tout le monde part au tournoi de Valbourg. Le car quitte le gymnase à 8&nbsp;h&nbsp;30.
+
+Bonne semaine,
+Nadia Ferrand</div>
+  <div class="ws-copyable-text__foot">
+    <button type="button" class="ws-button ws-button--secondary ws-button--compact" data-copied="Message copié">
+      <span class="ws-icon ws-icon--content_copy ws-button__icon" aria-hidden="true"></span>
+      <span class="ws-button__label">Copier le message</span>
+    </button>
+  </div>
+</div>
+<div class="ws-toast-region" role="status"></div>
+
+<!-- exemple echec [hauteur 340] : À essayer : le navigateur refuse, le texte se sélectionne -->
+<div class="ws-copyable-text">
+  <p class="ws-field__label" id="refusee">Invite</p>
+  <div class="ws-copyable-text__block" aria-labelledby="refusee">Lis la Tâche «&nbsp;Produire les visuels&nbsp;» du Chantier «&nbsp;Publications de janvier&nbsp;», puis propose un visuel par Publication.
+
+La ligne éditoriale est à https://example.com/chantiers/publications-de-janvier/pages/ligne-editoriale</div>
+  <div class="ws-copyable-text__foot">
+    <p class="ws-field__help">Dans T3 Code, Claude Code ou Codex, collez-la dans une nouvelle session.</p>
+    <button type="button" class="ws-button ws-button--secondary ws-button--compact" data-copied="Invite copiée" data-refused>
+      <span class="ws-icon ws-icon--content_copy ws-button__icon" aria-hidden="true"></span>
+      <span class="ws-button__label">Copier l’invite</span>
+    </button>
+  </div>
+</div>
+<div class="ws-toast-region" role="status"></div>
+
+<!-- exemple chargement : Le texte charge, son Bouton paraît avec lui -->
+<div class="ws-copyable-text" role="group" aria-labelledby="chargement" aria-busy="true">
+  <p class="ws-field__label" id="chargement">Invite</p>
+  <div class="ws-copyable-text__block" aria-hidden="true"><span class="ws-skeleton ws-skeleton--line" style="width: 92%"></span><span class="ws-skeleton ws-skeleton--line" style="width: 100%"></span><span class="ws-skeleton ws-skeleton--line" style="width: 56%"></span></div>
+</div>

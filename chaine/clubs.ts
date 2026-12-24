@@ -43,6 +43,8 @@ export interface ReferenceTheme {
   color2: string
   /** Le cas difficile de la règle que ce Thème reproduit. */
   case: string
+  /** D'où il vient, pour le mainteneur : le site montre `case`, jamais elle. */
+  provenance?: string
   arbitration?: Arbitration
 }
 

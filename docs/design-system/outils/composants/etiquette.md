@@ -11,12 +11,11 @@ resume: Une marque qui classe une chose (catégorie, sport, rôle, secteur), neu
 
 ## Usage
 
-L'Étiquette classe une chose : la catégorie d'un membre, le sport d'un Club, le secteur d'un partenaire, la catégorie d'un article du wiki, le rôle d'un interlocuteur (« Principal »). Elle remplace `PartnerSectorBadge`, `WikiCategoryBadge`, `WikiInternalBadge` et les puces de rôle de l'app ; `renderScopeBadge`, `getTypeBadgeClass` et la part neutre de `render_badge` du tableau de bord (inventaire, rang 2).
+L'Étiquette classe une chose : la catégorie d'un membre, le sport d'un Club, le secteur d'un partenaire, la catégorie d'un article du wiki, le rôle d'un interlocuteur (« Principal »).
 
 - Elle dit un **classement**, qui ne change pas avec la vie de la chose. Un **état** (payé, en attente, refusé, en cours) prend le [Statut](statut.md) ; un **nombre** sur une icône prend le [Compteur](compteur.md).
 - Elle est **neutre, ou prend une teinte de classement** (`tag-neutral-or-reserved`) : quatre teintes fixes, réservées aux Étiquettes et sans signification, qui aident à repérer les valeurs d'une colonne. Elle ne prend jamais une Couleur de sujet, qui ferait croire à un état, ni la Teinte du Thème, qui dit « actif » ou « cliquable » et la ferait prendre pour un Bouton secondaire.
 - Elle n'a **jamais d'icône** : un Statut en a toujours une, et les deux ne se confondent pas.
-- Elle reprend les anciens tons `primary` (couleur du Club) et `info` du tableau de bord quand ils classent : « Saison 2025-2026 », « Personnalisé », « Gratuit », « Interne », une catégorie de membre. La correspondance complète est dans la Fiche du [Statut](statut.md).
 - Plusieurs Étiquettes se suivent sur une ligne, séparées par `space-4`, et passent à la ligne entières.
 - Elle ne se clique pas. Filtrer par catégorie passe par les Puces de filtre ou une Liste de choix ; une catégorie qu'on retire d'une sélection est une Puce de filtre, pas une Étiquette.
 
@@ -39,6 +38,8 @@ Un seul paramètre, la teinte.
 | `teal` | `tag-teal-tint` | `tag-teal` |
 | `sand` | `tag-sand-tint` | `tag-sand` |
 
+<!-- exemple etiquette:teintes -->
+
 ### Attribuer les teintes
 
 - **Une seule table par Support** : une valeur garde sa teinte sur tous les écrans. Aucun écran ne choisit la sienne.
@@ -46,6 +47,10 @@ Un seul paramètre, la teinte.
 - **Plusieurs valeurs peuvent partager une teinte** : quatre teintes ne suffisent pas à toutes les catégories d'un club, et le libellé fait la différence. On regroupe ce qui se ressemble (« U13 » et « U13 F » en `blue`).
 - **Une liste saisie librement par le Club reste neutre** : personne n'en tient la table.
 - La teinte n'a **aucune signification** : pas de légende, et aucun texte n'y renvoie.
+
+<!-- exemple etiquette:teintes-partagees -->
+
+<!-- exemple etiquette:avec-un-statut -->
 
 Exemple, pour les catégories d'un club : « U6 » en `teal`, « U13 » en `blue`, « Seniors » en `indigo`, « Dirigeant » en `sand`.
 
@@ -64,6 +69,8 @@ Les contrastes sont dans le tableau de la rubrique Accessibilité.
 ## Comportement
 
 Aucun : l'Étiquette ne prend pas le focus et ne réagit ni au pointeur ni au toucher. Elle ne s'anime pas. Un libellé trop long passe à la ligne entier plutôt que d'être tronqué ; une suite d'Étiquettes passe à la ligne entre deux Étiquettes, jamais au milieu de l'une d'elles.
+
+<!-- exemple etiquette:suite -->
 
 ## Rédaction
 
@@ -136,7 +143,13 @@ Le fond n'a pas de seuil contre ce qui le porte : le libellé porte seul le sens
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
 | Flutter | `WSTag`, avec `label` et `tint` | un `Container` décoré et un `Text` ; ni `Chip` ni `Badge` de Material, qui appellent le clic ou que le garde-fou `deprecated-element` refuse | le code partagé des Applications (`webisport/lib`) ; `webisport_design` ne livre aucun widget (ADR 0011) |
-| PHP (tableau de bord) | `.ws-tag`, modificateurs `--blue`, `--indigo`, `--teal`, `--sand` | un `<span>` ; une méthode de rendu commune remplace la part neutre de `render_badge`, `renderScopeBadge` et `getTypeBadgeClass` | le plugin |
+| PHP (tableau de bord) | `.ws-tag`, modificateurs `--blue`, `--indigo`, `--teal`, `--sand` | un `<span>`, par une méthode de rendu commune | le plugin |
 | React (Webigestion) | `<Tag>Joueur</Tag>`, `<Tag tint="blue">U13</Tag>` | un `<span>` natif ; aucune primitive de Base UI (ADR 0013) | Webigestion ; le paquet ne livre aucun Composant React (ADR 0011) |
 
 Le typage de chaque plateforme n'offre que ces quatre teintes et le neutre : ni couleur libre, ni ton de Statut, ni icône.
+
+## Migration
+
+L'Étiquette remplace `PartnerSectorBadge`, `WikiCategoryBadge`, `WikiInternalBadge` et les puces de rôle de l'app ; `renderScopeBadge`, `getTypeBadgeClass` et la part neutre de `render_badge` du tableau de bord (inventaire, rang 2). Dans le plugin, une méthode de rendu commune remplace la part neutre de `render_badge`, `renderScopeBadge` et `getTypeBadgeClass`.
+
+Elle reprend les anciens tons `primary` (couleur du Club) et `info` du tableau de bord quand ils classent : « Saison 2025-2026 », « Personnalisé », « Gratuit », « Interne », une catégorie de membre. La correspondance complète est dans la rubrique « Migration » du [Statut](statut.md#migration).

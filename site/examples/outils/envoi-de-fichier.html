@@ -1,0 +1,277 @@
+<!-- exemple document [hauteur 440] : Des documents, chacun avec son état -->
+<div class="ws-file-upload">
+  <p class="ws-field__label" id="documents-libelle">Documents d’inscription</p>
+  <div class="ws-file-upload__zone">
+    <span class="ws-icon ws-icon--upload_file ws-file-upload__drop" aria-hidden="true"></span>
+    <span class="ws-file-upload__drop">Déposez des PDF ou des images ici</span>
+    <button type="button" class="ws-button ws-button--secondary" id="documents-choisir" aria-labelledby="documents-choisir documents-libelle" aria-describedby="documents-aide">
+      <span class="ws-button__label">Choisir des fichiers</span>
+    </button>
+  </div>
+  <input type="file" accept="application/pdf,image/*" multiple hidden />
+  <p class="ws-field__help" id="documents-aide">PDF ou images, 20&nbsp;Mo au plus par fichier.</p>
+  <ul class="ws-file-upload__files" aria-label="Fichiers choisis">
+    <li class="ws-file-upload__file">
+      <span class="ws-icon ws-icon--description" aria-hidden="true"></span>
+      <div>
+        <p class="ws-file-upload__name">reglement-interieur.pdf</p>
+        <p class="ws-file-upload__detail">
+          <span>1,2&nbsp;Mo</span>
+          <span class="ws-file-upload__sent"><span class="ws-icon ws-icon--check_circle" aria-hidden="true"></span>Envoyé</span>
+        </p>
+      </div>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer reglement-interieur.pdf" data-remove>
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </li>
+    <li class="ws-file-upload__file">
+      <span class="ws-icon ws-icon--description" aria-hidden="true"></span>
+      <div>
+        <p class="ws-file-upload__name">autorisation-parentale.pdf</p>
+        <p class="ws-file-upload__detail">
+          <span>3,4&nbsp;Mo</span>
+        </p>
+      </div>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer autorisation-parentale.pdf" data-remove>
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+      <div class="ws-progress" style="--progress: 40">
+        <div class="ws-progress__head">
+          <span class="ws-progress__label" id="envoi-autorisation">Envoi</span>
+          <span class="ws-progress__value" aria-hidden="true">40&nbsp;%</span>
+        </div>
+        <progress class="ws-visually-hidden" value="40" max="100" aria-labelledby="envoi-autorisation" aria-valuetext="40&nbsp;%"></progress>
+        <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+      </div>
+    </li>
+    <li class="ws-file-upload__file">
+      <img class="ws-file-upload__thumbnail" src="images/portrait.svg" alt="" />
+      <div>
+        <p class="ws-file-upload__name">justificatif.jpg</p>
+        <p class="ws-file-upload__detail">
+          <span>840&nbsp;ko</span>
+          <span class="ws-file-upload__sent"><span class="ws-icon ws-icon--check_circle" aria-hidden="true"></span>Envoyé</span>
+        </p>
+      </div>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer justificatif.jpg" data-remove>
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </li>
+    <li class="ws-file-upload__file ws-file-upload__file--refused">
+      <span class="ws-icon ws-icon--description" aria-hidden="true"></span>
+      <div>
+        <p class="ws-file-upload__name">charte.docx</p>
+        <p class="ws-file-upload__detail">
+          <span>96&nbsp;ko</span>
+        </p>
+      </div>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer charte.docx" data-remove>
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+      <p class="ws-field__error">
+        <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+        charte.docx n’a pas été envoyé&nbsp;: seuls les PDF et les images sont acceptés. Enregistrez-le en PDF.
+      </p>
+    </li>
+  </ul>
+  <span class="ws-visually-hidden" role="status"></span>
+</div>
+<div class="ws-toast-region" role="status"></div>
+
+<!-- exemple zone : La zone, dans chaque état -->
+<!-- Repos -->
+<div class="ws-file-upload">
+  <p class="ws-field__label" id="zone-repos-libelle">Documents d’inscription</p>
+  <div class="ws-file-upload__zone">
+    <span class="ws-icon ws-icon--upload_file ws-file-upload__drop" aria-hidden="true"></span>
+    <span class="ws-file-upload__drop">Déposez des PDF ou des images ici</span>
+    <button type="button" class="ws-button ws-button--secondary" id="zone-repos-choisir" aria-labelledby="zone-repos-choisir zone-repos-libelle" aria-describedby="zone-repos-aide">
+      <span class="ws-button__label">Choisir des fichiers</span>
+    </button>
+  </div>
+  <input type="file" accept="application/pdf,image/*" multiple hidden />
+  <p class="ws-field__help" id="zone-repos-aide">PDF ou images, 20&nbsp;Mo au plus par fichier.</p>
+</div>
+
+<!-- Survol -->
+<div class="ws-file-upload">
+  <p class="ws-field__label" id="zone-survol-libelle">Documents d’inscription</p>
+  <div class="ws-file-upload__zone">
+    <span class="ws-icon ws-icon--upload_file ws-file-upload__drop" aria-hidden="true"></span>
+    <span class="ws-file-upload__drop">Déposez des PDF ou des images ici</span>
+    <button type="button" class="ws-button ws-button--secondary" id="zone-survol-choisir" aria-labelledby="zone-survol-choisir zone-survol-libelle" aria-describedby="zone-survol-aide">
+      <span class="ws-button__label">Choisir des fichiers</span>
+    </button>
+  </div>
+  <input type="file" accept="application/pdf,image/*" multiple hidden />
+  <p class="ws-field__help" id="zone-survol-aide">PDF ou images, 20&nbsp;Mo au plus par fichier.</p>
+</div>
+
+<!-- Glisser au-dessus -->
+<div class="ws-file-upload">
+  <p class="ws-field__label" id="zone-glisser-libelle">Documents d’inscription</p>
+  <div class="ws-file-upload__zone ws-file-upload__zone--over">
+    <span class="ws-icon ws-icon--upload_file ws-file-upload__drop" aria-hidden="true"></span>
+    <span class="ws-file-upload__drop">Déposez pour envoyer</span>
+    <button type="button" class="ws-button ws-button--secondary" id="zone-glisser-choisir" aria-labelledby="zone-glisser-choisir zone-glisser-libelle" aria-describedby="zone-glisser-aide">
+      <span class="ws-button__label">Choisir des fichiers</span>
+    </button>
+  </div>
+  <input type="file" accept="application/pdf,image/*" multiple hidden />
+  <p class="ws-field__help" id="zone-glisser-aide">PDF ou images, 20&nbsp;Mo au plus par fichier.</p>
+</div>
+
+<!-- Focus -->
+<div class="ws-file-upload">
+  <p class="ws-field__label" id="zone-focus-libelle">Documents d’inscription</p>
+  <div class="ws-file-upload__zone">
+    <span class="ws-icon ws-icon--upload_file ws-file-upload__drop" aria-hidden="true"></span>
+    <span class="ws-file-upload__drop">Déposez des PDF ou des images ici</span>
+    <button type="button" class="ws-button ws-button--secondary" id="zone-focus-choisir" aria-labelledby="zone-focus-choisir zone-focus-libelle" aria-describedby="zone-focus-aide">
+      <span class="ws-button__label">Choisir des fichiers</span>
+    </button>
+  </div>
+  <input type="file" accept="application/pdf,image/*" multiple hidden />
+  <p class="ws-field__help" id="zone-focus-aide">PDF ou images, 20&nbsp;Mo au plus par fichier.</p>
+</div>
+
+<!-- Désactivé -->
+<div class="ws-file-upload">
+  <p class="ws-field__label" id="zone-desactive-libelle">Documents d’inscription</p>
+  <div class="ws-file-upload__zone ws-file-upload__zone--disabled">
+    <span class="ws-icon ws-icon--upload_file ws-file-upload__drop" aria-hidden="true"></span>
+    <span class="ws-file-upload__drop">Déposez des PDF ou des images ici</span>
+    <button type="button" class="ws-button ws-button--secondary" id="zone-desactive-choisir" aria-labelledby="zone-desactive-choisir zone-desactive-libelle" aria-describedby="zone-desactive-aide" disabled>
+      <span class="ws-button__label">Choisir des fichiers</span>
+    </button>
+  </div>
+  <input type="file" accept="application/pdf,image/*" multiple hidden />
+  <p class="ws-field__help" id="zone-desactive-aide">Les inscriptions sont closes depuis le 30&nbsp;septembre.</p>
+</div>
+
+<!-- exemple a-essayer [hauteur 420] : À essayer : choisissez ou déposez vos fichiers, rien ne quitte cette page -->
+<div class="ws-file-upload" data-max-bytes="20000000">
+  <p class="ws-field__label" id="essai-libelle">Documents d’inscription</p>
+  <div class="ws-file-upload__zone">
+    <span class="ws-icon ws-icon--upload_file ws-file-upload__drop" aria-hidden="true"></span>
+    <span class="ws-file-upload__drop">Déposez des PDF ou des images ici</span>
+    <button type="button" class="ws-button ws-button--secondary" id="essai-choisir" aria-labelledby="essai-choisir essai-libelle" aria-describedby="essai-aide">
+      <span class="ws-button__label">Choisir des fichiers</span>
+    </button>
+  </div>
+  <input type="file" accept="application/pdf,image/*" multiple hidden />
+  <p class="ws-field__help" id="essai-aide">PDF ou images, 20&nbsp;Mo au plus par fichier.</p>
+  <ul class="ws-file-upload__files" aria-label="Fichiers choisis" hidden>
+  </ul>
+  <span class="ws-visually-hidden" role="status"></span>
+</div>
+<div class="ws-toast-region" role="status"></div>
+
+<!-- exemple image : Une image : l’aperçu prend la place de la zone -->
+<!-- Avant le choix -->
+<div class="ws-file-upload" data-image>
+  <p class="ws-field__label" id="photo-vide-libelle">Photo du membre</p>
+  <div class="ws-file-upload__zone">
+    <span class="ws-icon ws-icon--add_photo_alternate ws-file-upload__drop" aria-hidden="true"></span>
+    <span class="ws-file-upload__drop">Déposez une image ici</span>
+    <button type="button" class="ws-button ws-button--secondary" id="photo-vide-choisir" aria-labelledby="photo-vide-choisir photo-vide-libelle" aria-describedby="photo-vide-aide">
+      <span class="ws-button__label">Choisir une image</span>
+    </button>
+  </div>
+  <div class="ws-file-upload__preview" hidden>
+    <img class="ws-file-upload__image" src="images/portrait.svg" alt="Photo du membre" />
+    <div class="ws-file-upload__actions">
+      <button type="button" class="ws-button ws-button--secondary" data-replace>
+        <span class="ws-button__label">Remplacer l’image</span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet" data-remove-image>
+        <span class="ws-button__label">Retirer</span>
+      </button>
+    </div>
+  </div>
+  <input type="file" accept="image/png,image/jpeg" hidden />
+  <p class="ws-field__help" id="photo-vide-aide">JPG ou PNG, 5&nbsp;Mo au plus.</p>
+</div>
+
+<!-- Image choisie -->
+<div class="ws-file-upload" data-image>
+  <p class="ws-field__label" id="photo-libelle">Photo du membre</p>
+  <div class="ws-file-upload__zone" hidden>
+    <span class="ws-icon ws-icon--add_photo_alternate ws-file-upload__drop" aria-hidden="true"></span>
+    <span class="ws-file-upload__drop">Déposez une image ici</span>
+    <button type="button" class="ws-button ws-button--secondary" id="photo-choisir" aria-labelledby="photo-choisir photo-libelle" aria-describedby="photo-aide">
+      <span class="ws-button__label">Choisir une image</span>
+    </button>
+  </div>
+  <div class="ws-file-upload__preview">
+    <img class="ws-file-upload__image ws-file-upload__image--round" src="images/portrait.svg" alt="Photo de Nadia Ferrand" />
+    <div class="ws-file-upload__actions">
+      <button type="button" class="ws-button ws-button--secondary" data-replace>
+        <span class="ws-button__label">Remplacer l’image</span>
+      </button>
+      <button type="button" class="ws-button ws-button--quiet" data-remove-image>
+        <span class="ws-button__label">Retirer</span>
+      </button>
+    </div>
+  </div>
+  <input type="file" accept="image/png,image/jpeg" hidden />
+  <p class="ws-field__help" id="photo-aide">JPG ou PNG, 5&nbsp;Mo au plus.</p>
+</div>
+
+<!-- exemple recadrage [ligne, hauteur 600] : Le recadrage, dans une Fenêtre, au pointeur et au clavier -->
+<button type="button" class="ws-button ws-button--secondary" command="show-modal" commandfor="recadrer">
+  <span class="ws-button__label">Recadrer l’image</span>
+</button>
+<dialog class="ws-dialog" id="recadrer" aria-labelledby="recadrer-titre" open>
+  <div class="ws-dialog__head">
+    <h2 class="ws-dialog__title" id="recadrer-titre">Recadrer la photo</h2>
+    <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="recadrer" aria-label="Fermer la fenêtre">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+  <form class="ws-dialog__form">
+    <div class="ws-dialog__body">
+      <div class="ws-file-upload__crop" role="application" tabindex="0" aria-label="Cadrage de la photo" aria-describedby="recadrer-aide">
+        <img src="images/portrait.svg" alt="" />
+      </div>
+      <p class="ws-field__help" id="recadrer-aide">Faites glisser l’image, ou déplacez-la avec les flèches. Agrandissez-la avec la molette, ou avec +&nbsp;et&nbsp;−.</p>
+    </div>
+    <div class="ws-dialog__foot">
+      <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="recadrer">
+        <span class="ws-button__label">Annuler</span>
+      </button>
+      <button type="button" class="ws-button" command="close" commandfor="recadrer">
+        <span class="ws-button__label">Recadrer l’image</span>
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<!-- exemple app [app, hauteur 330] : Dans l’app, le Bouton seul -->
+<div class="ws-file-upload">
+  <p class="ws-field__label" id="app-libelle">Certificat médical</p>
+  <div class="ws-file-upload__zone">
+        <button type="button" class="ws-button ws-button--secondary" id="app-choisir" aria-labelledby="app-choisir app-libelle" aria-describedby="app-aide">
+      <span class="ws-button__label">Choisir un fichier</span>
+    </button>
+  </div>
+  <input type="file" accept="application/pdf,image/*" hidden />
+  <p class="ws-field__help" id="app-aide">PDF ou images, 20&nbsp;Mo au plus par fichier.</p>
+  <ul class="ws-file-upload__files" aria-label="Fichiers choisis">
+    <li class="ws-file-upload__file">
+      <span class="ws-icon ws-icon--description" aria-hidden="true"></span>
+      <div>
+        <p class="ws-file-upload__name">certificat.pdf</p>
+        <p class="ws-file-upload__detail">
+          <span>620&nbsp;ko</span>
+          <span class="ws-file-upload__sent"><span class="ws-icon ws-icon--check_circle" aria-hidden="true"></span>Envoyé</span>
+        </p>
+      </div>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer certificat.pdf" data-remove>
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </li>
+  </ul>
+  <span class="ws-visually-hidden" role="status"></span>
+</div>
+<div class="ws-toast-region" role="status"></div>

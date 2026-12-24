@@ -1,0 +1,1081 @@
+<!-- exemple mois [fond, largeur 880] : Le mois en grille ; en agenda, par semaine, quand la place manque -->
+<div class="ws-card">
+  <div class="ws-calendar" data-month="2026-12" data-today="2026-12-15">
+    <div class="ws-calendar__head">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon" aria-label="Afficher le mois précédent" data-step="-1">
+        <span class="ws-icon ws-icon--chevron_left" aria-hidden="true"></span>
+      </button>
+      <h2 class="ws-calendar__month" id="decembre">Décembre 2026</h2>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon" aria-label="Afficher le mois suivant" data-step="1">
+        <span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span>
+      </button>
+    </div>
+    <p class="ws-calendar__empty" hidden></p>
+    <div class="ws-calendar__grid" role="grid" aria-labelledby="decembre">
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="lundi">lun.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="mardi">mar.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="mercredi">mer.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="jeudi">jeu.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="vendredi">ven.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="samedi">sam.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="dimanche">dim.</div>
+      </div>
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__cell ws-calendar__cell--outside" role="gridcell" aria-disabled="true">
+          <div class="ws-calendar__day"><span class="ws-calendar__number">30</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-01" aria-label="Mardi 1er décembre 2026"><span class="ws-calendar__number">1</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-02" aria-label="Mercredi 2 décembre 2026, 1 élément"><span class="ws-calendar__number">2</span>
+          <ul class="ws-calendar__items">
+            <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--success" aria-label="Publiée&nbsp;: Résultats"><span class="ws-icon ws-icon--check" aria-hidden="true"></span><span class="ws-calendar__title">Résultats</span></button></li>
+          </ul>
+        </div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-03" aria-label="Jeudi 3 décembre 2026"><span class="ws-calendar__number">3</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-04" aria-label="Vendredi 4 décembre 2026"><span class="ws-calendar__number">4</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-05" aria-label="Samedi 5 décembre 2026, 1 élément"><span class="ws-calendar__number">5</span>
+          <ul class="ws-calendar__items">
+            <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--success" aria-label="Publiée&nbsp;: Collecte"><span class="ws-icon ws-icon--check" aria-hidden="true"></span><span class="ws-calendar__title">Collecte</span></button></li>
+          </ul>
+        </div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-06" aria-label="Dimanche 6 décembre 2026"><span class="ws-calendar__number">6</span></div>
+        </div>
+      </div>
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-07" aria-label="Lundi 7 décembre 2026"><span class="ws-calendar__number">7</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-08" aria-label="Mardi 8 décembre 2026"><span class="ws-calendar__number">8</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-09" aria-label="Mercredi 9 décembre 2026, 1 élément"><span class="ws-calendar__number">9</span>
+          <ul class="ws-calendar__items">
+            <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--error" aria-label="Échouée&nbsp;: Portrait"><span class="ws-icon ws-icon--error" aria-hidden="true"></span><span class="ws-calendar__title">Portrait</span></button></li>
+          </ul>
+        </div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-10" aria-label="Jeudi 10 décembre 2026"><span class="ws-calendar__number">10</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-11" aria-label="Vendredi 11 décembre 2026, 1 élément"><span class="ws-calendar__number">11</span>
+          <ul class="ws-calendar__items">
+            <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--success" aria-label="Publiée&nbsp;: Gala"><span class="ws-icon ws-icon--check" aria-hidden="true"></span><span class="ws-calendar__title">Gala</span></button></li>
+          </ul>
+        </div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-12" aria-label="Samedi 12 décembre 2026"><span class="ws-calendar__number">12</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-13" aria-label="Dimanche 13 décembre 2026"><span class="ws-calendar__number">13</span></div>
+        </div>
+      </div>
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-14" aria-label="Lundi 14 décembre 2026"><span class="ws-calendar__number">14</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-15" aria-label="Mardi 15 décembre 2026, aujourd’hui, 5 éléments"><span class="ws-calendar__number ws-calendar__number--today">15</span>
+          <ul class="ws-calendar__items">
+            <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--success" aria-label="Publiée&nbsp;: Annonce du stage de printemps"><span class="ws-icon ws-icon--check" aria-hidden="true"></span><span class="ws-calendar__title">Annonce du stage de printemps</span></button></li>
+            <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--warning" aria-label="À relire&nbsp;: Photo U13"><span class="ws-icon ws-icon--warning" aria-hidden="true"></span><span class="ws-calendar__title">Photo U13</span></button></li>
+            <li>
+              <button type="button" class="ws-button ws-button--quiet ws-button--compact ws-calendar__more" tabindex="-1">+&nbsp;3 autres</button>
+            </li>
+          </ul>
+        </div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-16" aria-label="Mercredi 16 décembre 2026"><span class="ws-calendar__number">16</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-17" aria-label="Jeudi 17 décembre 2026"><span class="ws-calendar__number">17</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-18" aria-label="Vendredi 18 décembre 2026, 2 éléments"><span class="ws-calendar__number">18</span>
+          <ul class="ws-calendar__items">
+            <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--upcoming" aria-label="À venir&nbsp;: Tournoi"><span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span><span class="ws-calendar__title">Tournoi</span></button></li>
+            <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--warning" aria-label="À relire&nbsp;: Coupe"><span class="ws-icon ws-icon--warning" aria-hidden="true"></span><span class="ws-calendar__title">Coupe</span></button></li>
+          </ul>
+        </div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-19" aria-label="Samedi 19 décembre 2026"><span class="ws-calendar__number">19</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-20" aria-label="Dimanche 20 décembre 2026"><span class="ws-calendar__number">20</span></div>
+        </div>
+      </div>
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-21" aria-label="Lundi 21 décembre 2026"><span class="ws-calendar__number">21</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-22" aria-label="Mardi 22 décembre 2026, 1 élément"><span class="ws-calendar__number">22</span>
+          <ul class="ws-calendar__items">
+            <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--neutral" aria-label="En préparation&nbsp;: Bilan"><span class="ws-icon ws-icon--schedule" aria-hidden="true"></span><span class="ws-calendar__title">Bilan</span></button></li>
+          </ul>
+        </div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-23" aria-label="Mercredi 23 décembre 2026"><span class="ws-calendar__number">23</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-24" aria-label="Jeudi 24 décembre 2026, 1 élément"><span class="ws-calendar__number">24</span>
+          <ul class="ws-calendar__items">
+            <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--draft" aria-label="Idée&nbsp;: Vœux"><span class="ws-icon ws-icon--edit" aria-hidden="true"></span><span class="ws-calendar__title">Vœux</span></button></li>
+          </ul>
+        </div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-25" aria-label="Vendredi 25 décembre 2026"><span class="ws-calendar__number">25</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-26" aria-label="Samedi 26 décembre 2026"><span class="ws-calendar__number">26</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-27" aria-label="Dimanche 27 décembre 2026"><span class="ws-calendar__number">27</span></div>
+        </div>
+      </div>
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-28" aria-label="Lundi 28 décembre 2026"><span class="ws-calendar__number">28</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-29" aria-label="Mardi 29 décembre 2026"><span class="ws-calendar__number">29</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-30" aria-label="Mercredi 30 décembre 2026"><span class="ws-calendar__number">30</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-31" aria-label="Jeudi 31 décembre 2026, 1 élément"><span class="ws-calendar__number">31</span>
+          <ul class="ws-calendar__items">
+            <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--upcoming" aria-label="À venir&nbsp;: Bonne année"><span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span><span class="ws-calendar__title">Bonne année</span></button></li>
+          </ul>
+        </div>
+        </div>
+        <div class="ws-calendar__cell ws-calendar__cell--outside" role="gridcell" aria-disabled="true">
+          <div class="ws-calendar__day"><span class="ws-calendar__number">1</span></div>
+        </div>
+        <div class="ws-calendar__cell ws-calendar__cell--outside" role="gridcell" aria-disabled="true">
+          <div class="ws-calendar__day"><span class="ws-calendar__number">2</span></div>
+        </div>
+        <div class="ws-calendar__cell ws-calendar__cell--outside" role="gridcell" aria-disabled="true">
+          <div class="ws-calendar__day"><span class="ws-calendar__number">3</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ws-calendar__agenda">
+      <section class="ws-calendar__agenda-week" aria-labelledby="decembre-semaine-0">
+        <h3 class="ws-calendar__agenda-title" id="decembre-semaine-0">Du 1er au 6 décembre</h3>
+        <div class="ws-calendar__agenda-day">
+          <p class="ws-calendar__agenda-date">mer.<span class="ws-calendar__number">2</span></p>
+          <ul class="ws-calendar__items" data-date="2026-12-02" aria-label="Mercredi 2 décembre 2026">
+            <li><button type="button" class="ws-calendar__item ws-calendar__item--success" aria-label="Publiée&nbsp;: Résultats"><span class="ws-icon ws-icon--check" aria-hidden="true"></span><span class="ws-calendar__title">Résultats</span></button></li>
+          </ul>
+        </div>
+        <div class="ws-calendar__agenda-day">
+          <p class="ws-calendar__agenda-date">sam.<span class="ws-calendar__number">5</span></p>
+          <ul class="ws-calendar__items" data-date="2026-12-05" aria-label="Samedi 5 décembre 2026">
+            <li><button type="button" class="ws-calendar__item ws-calendar__item--success" aria-label="Publiée&nbsp;: Collecte"><span class="ws-icon ws-icon--check" aria-hidden="true"></span><span class="ws-calendar__title">Collecte</span></button></li>
+          </ul>
+        </div>
+      </section>
+      <section class="ws-calendar__agenda-week" aria-labelledby="decembre-semaine-1">
+        <h3 class="ws-calendar__agenda-title" id="decembre-semaine-1">Du 7 au 13 décembre</h3>
+        <div class="ws-calendar__agenda-day">
+          <p class="ws-calendar__agenda-date">mer.<span class="ws-calendar__number">9</span></p>
+          <ul class="ws-calendar__items" data-date="2026-12-09" aria-label="Mercredi 9 décembre 2026">
+            <li><button type="button" class="ws-calendar__item ws-calendar__item--error" aria-label="Échouée&nbsp;: Portrait"><span class="ws-icon ws-icon--error" aria-hidden="true"></span><span class="ws-calendar__title">Portrait</span></button></li>
+          </ul>
+        </div>
+        <div class="ws-calendar__agenda-day">
+          <p class="ws-calendar__agenda-date">ven.<span class="ws-calendar__number">11</span></p>
+          <ul class="ws-calendar__items" data-date="2026-12-11" aria-label="Vendredi 11 décembre 2026">
+            <li><button type="button" class="ws-calendar__item ws-calendar__item--success" aria-label="Publiée&nbsp;: Gala"><span class="ws-icon ws-icon--check" aria-hidden="true"></span><span class="ws-calendar__title">Gala</span></button></li>
+          </ul>
+        </div>
+      </section>
+      <section class="ws-calendar__agenda-week" aria-labelledby="decembre-semaine-2">
+        <h3 class="ws-calendar__agenda-title" id="decembre-semaine-2">Du 14 au 20 décembre</h3>
+        <div class="ws-calendar__agenda-day">
+          <p class="ws-calendar__agenda-date">mar.<span class="ws-calendar__number ws-calendar__number--today">15</span></p>
+          <ul class="ws-calendar__items" data-date="2026-12-15" aria-label="Mardi 15 décembre 2026">
+            <li><button type="button" class="ws-calendar__item ws-calendar__item--success" aria-label="Publiée&nbsp;: Annonce du stage de printemps"><span class="ws-icon ws-icon--check" aria-hidden="true"></span><span class="ws-calendar__title">Annonce du stage de printemps</span></button></li>
+            <li><button type="button" class="ws-calendar__item ws-calendar__item--warning" aria-label="À relire&nbsp;: Photo U13"><span class="ws-icon ws-icon--warning" aria-hidden="true"></span><span class="ws-calendar__title">Photo U13</span></button></li>
+            <li><button type="button" class="ws-calendar__item ws-calendar__item--neutral" aria-label="En préparation&nbsp;: Maillots"><span class="ws-icon ws-icon--schedule" aria-hidden="true"></span><span class="ws-calendar__title">Maillots</span></button></li>
+            <li><button type="button" class="ws-calendar__item ws-calendar__item--draft" aria-label="Idée&nbsp;: Bénévole"><span class="ws-icon ws-icon--edit" aria-hidden="true"></span><span class="ws-calendar__title">Bénévole</span></button></li>
+            <li><button type="button" class="ws-calendar__item ws-calendar__item--upcoming" aria-label="À venir&nbsp;: Rappel des inscriptions"><span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span><span class="ws-calendar__title">Rappel des inscriptions</span></button></li>
+          </ul>
+        </div>
+        <div class="ws-calendar__agenda-day">
+          <p class="ws-calendar__agenda-date">ven.<span class="ws-calendar__number">18</span></p>
+          <ul class="ws-calendar__items" data-date="2026-12-18" aria-label="Vendredi 18 décembre 2026">
+            <li><button type="button" class="ws-calendar__item ws-calendar__item--upcoming" aria-label="À venir&nbsp;: Tournoi"><span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span><span class="ws-calendar__title">Tournoi</span></button></li>
+            <li><button type="button" class="ws-calendar__item ws-calendar__item--warning" aria-label="À relire&nbsp;: Coupe"><span class="ws-icon ws-icon--warning" aria-hidden="true"></span><span class="ws-calendar__title">Coupe</span></button></li>
+          </ul>
+        </div>
+      </section>
+      <section class="ws-calendar__agenda-week" aria-labelledby="decembre-semaine-3">
+        <h3 class="ws-calendar__agenda-title" id="decembre-semaine-3">Du 21 au 27 décembre</h3>
+        <div class="ws-calendar__agenda-day">
+          <p class="ws-calendar__agenda-date">mar.<span class="ws-calendar__number">22</span></p>
+          <ul class="ws-calendar__items" data-date="2026-12-22" aria-label="Mardi 22 décembre 2026">
+            <li><button type="button" class="ws-calendar__item ws-calendar__item--neutral" aria-label="En préparation&nbsp;: Bilan"><span class="ws-icon ws-icon--schedule" aria-hidden="true"></span><span class="ws-calendar__title">Bilan</span></button></li>
+          </ul>
+        </div>
+        <div class="ws-calendar__agenda-day">
+          <p class="ws-calendar__agenda-date">jeu.<span class="ws-calendar__number">24</span></p>
+          <ul class="ws-calendar__items" data-date="2026-12-24" aria-label="Jeudi 24 décembre 2026">
+            <li><button type="button" class="ws-calendar__item ws-calendar__item--draft" aria-label="Idée&nbsp;: Vœux"><span class="ws-icon ws-icon--edit" aria-hidden="true"></span><span class="ws-calendar__title">Vœux</span></button></li>
+          </ul>
+        </div>
+      </section>
+      <section class="ws-calendar__agenda-week" aria-labelledby="decembre-semaine-4">
+        <h3 class="ws-calendar__agenda-title" id="decembre-semaine-4">Du 28 au 31 décembre</h3>
+        <div class="ws-calendar__agenda-day">
+          <p class="ws-calendar__agenda-date">jeu.<span class="ws-calendar__number">31</span></p>
+          <ul class="ws-calendar__items" data-date="2026-12-31" aria-label="Jeudi 31 décembre 2026">
+            <li><button type="button" class="ws-calendar__item ws-calendar__item--upcoming" aria-label="À venir&nbsp;: Bonne année"><span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span><span class="ws-calendar__title">Bonne année</span></button></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+    <span class="ws-visually-hidden" role="status"></span>
+    <dialog class="ws-dialog" id="decembre-jour" aria-labelledby="decembre-jour-titre">
+      <div class="ws-dialog__head">
+        <h2 class="ws-dialog__title" id="decembre-jour-titre">Journée</h2>
+        <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="decembre-jour" aria-label="Fermer la fenêtre">
+          <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="ws-dialog__body">
+        <ul class="ws-calendar__items" aria-labelledby="decembre-jour-titre"></ul>
+      </div>
+    </dialog>
+  </div>
+</div>
+
+<!-- exemple agenda [grille] : L’agenda, dans un conteneur de moins de 768 px -->
+<div class="ws-calendar" data-month="2026-12" data-today="2026-12-15">
+  <div class="ws-calendar__head">
+    <button type="button" class="ws-button ws-button--quiet ws-button--icon" aria-label="Afficher le mois précédent" data-step="-1">
+      <span class="ws-icon ws-icon--chevron_left" aria-hidden="true"></span>
+    </button>
+    <h2 class="ws-calendar__month" id="agenda">Décembre 2026</h2>
+    <button type="button" class="ws-button ws-button--quiet ws-button--icon" aria-label="Afficher le mois suivant" data-step="1">
+      <span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span>
+    </button>
+  </div>
+  <p class="ws-calendar__empty" hidden></p>
+  <div class="ws-calendar__grid" role="grid" aria-labelledby="agenda">
+    <div class="ws-calendar__week" role="row">
+      <div class="ws-calendar__weekday" role="columnheader" aria-label="lundi">lun.</div>
+      <div class="ws-calendar__weekday" role="columnheader" aria-label="mardi">mar.</div>
+      <div class="ws-calendar__weekday" role="columnheader" aria-label="mercredi">mer.</div>
+      <div class="ws-calendar__weekday" role="columnheader" aria-label="jeudi">jeu.</div>
+      <div class="ws-calendar__weekday" role="columnheader" aria-label="vendredi">ven.</div>
+      <div class="ws-calendar__weekday" role="columnheader" aria-label="samedi">sam.</div>
+      <div class="ws-calendar__weekday" role="columnheader" aria-label="dimanche">dim.</div>
+    </div>
+    <div class="ws-calendar__week" role="row">
+      <div class="ws-calendar__cell ws-calendar__cell--outside" role="gridcell" aria-disabled="true">
+        <div class="ws-calendar__day"><span class="ws-calendar__number">30</span></div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-01" aria-label="Mardi 1er décembre 2026"><span class="ws-calendar__number">1</span></div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-02" aria-label="Mercredi 2 décembre 2026, 1 élément"><span class="ws-calendar__number">2</span>
+        <ul class="ws-calendar__items">
+          <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--success" aria-label="Publiée&nbsp;: Résultats"><span class="ws-icon ws-icon--check" aria-hidden="true"></span><span class="ws-calendar__title">Résultats</span></button></li>
+        </ul>
+      </div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-03" aria-label="Jeudi 3 décembre 2026"><span class="ws-calendar__number">3</span></div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-04" aria-label="Vendredi 4 décembre 2026"><span class="ws-calendar__number">4</span></div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-05" aria-label="Samedi 5 décembre 2026, 1 élément"><span class="ws-calendar__number">5</span>
+        <ul class="ws-calendar__items">
+          <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--success" aria-label="Publiée&nbsp;: Collecte"><span class="ws-icon ws-icon--check" aria-hidden="true"></span><span class="ws-calendar__title">Collecte</span></button></li>
+        </ul>
+      </div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-06" aria-label="Dimanche 6 décembre 2026"><span class="ws-calendar__number">6</span></div>
+      </div>
+    </div>
+    <div class="ws-calendar__week" role="row">
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-07" aria-label="Lundi 7 décembre 2026"><span class="ws-calendar__number">7</span></div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-08" aria-label="Mardi 8 décembre 2026"><span class="ws-calendar__number">8</span></div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-09" aria-label="Mercredi 9 décembre 2026, 1 élément"><span class="ws-calendar__number">9</span>
+        <ul class="ws-calendar__items">
+          <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--error" aria-label="Échouée&nbsp;: Portrait"><span class="ws-icon ws-icon--error" aria-hidden="true"></span><span class="ws-calendar__title">Portrait</span></button></li>
+        </ul>
+      </div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-10" aria-label="Jeudi 10 décembre 2026"><span class="ws-calendar__number">10</span></div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-11" aria-label="Vendredi 11 décembre 2026, 1 élément"><span class="ws-calendar__number">11</span>
+        <ul class="ws-calendar__items">
+          <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--success" aria-label="Publiée&nbsp;: Gala"><span class="ws-icon ws-icon--check" aria-hidden="true"></span><span class="ws-calendar__title">Gala</span></button></li>
+        </ul>
+      </div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-12" aria-label="Samedi 12 décembre 2026"><span class="ws-calendar__number">12</span></div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-13" aria-label="Dimanche 13 décembre 2026"><span class="ws-calendar__number">13</span></div>
+      </div>
+    </div>
+    <div class="ws-calendar__week" role="row">
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-14" aria-label="Lundi 14 décembre 2026"><span class="ws-calendar__number">14</span></div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-15" aria-label="Mardi 15 décembre 2026, aujourd’hui, 5 éléments"><span class="ws-calendar__number ws-calendar__number--today">15</span>
+        <ul class="ws-calendar__items">
+          <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--success" aria-label="Publiée&nbsp;: Annonce du stage de printemps"><span class="ws-icon ws-icon--check" aria-hidden="true"></span><span class="ws-calendar__title">Annonce du stage de printemps</span></button></li>
+          <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--warning" aria-label="À relire&nbsp;: Photo U13"><span class="ws-icon ws-icon--warning" aria-hidden="true"></span><span class="ws-calendar__title">Photo U13</span></button></li>
+          <li>
+            <button type="button" class="ws-button ws-button--quiet ws-button--compact ws-calendar__more" tabindex="-1">+&nbsp;3 autres</button>
+          </li>
+        </ul>
+      </div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-16" aria-label="Mercredi 16 décembre 2026"><span class="ws-calendar__number">16</span></div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-17" aria-label="Jeudi 17 décembre 2026"><span class="ws-calendar__number">17</span></div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-18" aria-label="Vendredi 18 décembre 2026, 2 éléments"><span class="ws-calendar__number">18</span>
+        <ul class="ws-calendar__items">
+          <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--upcoming" aria-label="À venir&nbsp;: Tournoi"><span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span><span class="ws-calendar__title">Tournoi</span></button></li>
+          <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--warning" aria-label="À relire&nbsp;: Coupe"><span class="ws-icon ws-icon--warning" aria-hidden="true"></span><span class="ws-calendar__title">Coupe</span></button></li>
+        </ul>
+      </div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-19" aria-label="Samedi 19 décembre 2026"><span class="ws-calendar__number">19</span></div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-20" aria-label="Dimanche 20 décembre 2026"><span class="ws-calendar__number">20</span></div>
+      </div>
+    </div>
+    <div class="ws-calendar__week" role="row">
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-21" aria-label="Lundi 21 décembre 2026"><span class="ws-calendar__number">21</span></div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-22" aria-label="Mardi 22 décembre 2026, 1 élément"><span class="ws-calendar__number">22</span>
+        <ul class="ws-calendar__items">
+          <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--neutral" aria-label="En préparation&nbsp;: Bilan"><span class="ws-icon ws-icon--schedule" aria-hidden="true"></span><span class="ws-calendar__title">Bilan</span></button></li>
+        </ul>
+      </div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-23" aria-label="Mercredi 23 décembre 2026"><span class="ws-calendar__number">23</span></div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-24" aria-label="Jeudi 24 décembre 2026, 1 élément"><span class="ws-calendar__number">24</span>
+        <ul class="ws-calendar__items">
+          <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--draft" aria-label="Idée&nbsp;: Vœux"><span class="ws-icon ws-icon--edit" aria-hidden="true"></span><span class="ws-calendar__title">Vœux</span></button></li>
+        </ul>
+      </div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-25" aria-label="Vendredi 25 décembre 2026"><span class="ws-calendar__number">25</span></div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-26" aria-label="Samedi 26 décembre 2026"><span class="ws-calendar__number">26</span></div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-27" aria-label="Dimanche 27 décembre 2026"><span class="ws-calendar__number">27</span></div>
+      </div>
+    </div>
+    <div class="ws-calendar__week" role="row">
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-28" aria-label="Lundi 28 décembre 2026"><span class="ws-calendar__number">28</span></div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-29" aria-label="Mardi 29 décembre 2026"><span class="ws-calendar__number">29</span></div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-30" aria-label="Mercredi 30 décembre 2026"><span class="ws-calendar__number">30</span></div>
+      </div>
+      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-31" aria-label="Jeudi 31 décembre 2026, 1 élément"><span class="ws-calendar__number">31</span>
+        <ul class="ws-calendar__items">
+          <li><button tabindex="-1" type="button" class="ws-calendar__item ws-calendar__item--upcoming" aria-label="À venir&nbsp;: Bonne année"><span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span><span class="ws-calendar__title">Bonne année</span></button></li>
+        </ul>
+      </div>
+      </div>
+      <div class="ws-calendar__cell ws-calendar__cell--outside" role="gridcell" aria-disabled="true">
+        <div class="ws-calendar__day"><span class="ws-calendar__number">1</span></div>
+      </div>
+      <div class="ws-calendar__cell ws-calendar__cell--outside" role="gridcell" aria-disabled="true">
+        <div class="ws-calendar__day"><span class="ws-calendar__number">2</span></div>
+      </div>
+      <div class="ws-calendar__cell ws-calendar__cell--outside" role="gridcell" aria-disabled="true">
+        <div class="ws-calendar__day"><span class="ws-calendar__number">3</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="ws-calendar__agenda">
+    <section class="ws-calendar__agenda-week" aria-labelledby="agenda-semaine-0">
+      <h3 class="ws-calendar__agenda-title" id="agenda-semaine-0">Du 1er au 6 décembre</h3>
+      <div class="ws-calendar__agenda-day">
+        <p class="ws-calendar__agenda-date">mer.<span class="ws-calendar__number">2</span></p>
+        <ul class="ws-calendar__items" data-date="2026-12-02" aria-label="Mercredi 2 décembre 2026">
+          <li><button type="button" class="ws-calendar__item ws-calendar__item--success" aria-label="Publiée&nbsp;: Résultats"><span class="ws-icon ws-icon--check" aria-hidden="true"></span><span class="ws-calendar__title">Résultats</span></button></li>
+        </ul>
+      </div>
+      <div class="ws-calendar__agenda-day">
+        <p class="ws-calendar__agenda-date">sam.<span class="ws-calendar__number">5</span></p>
+        <ul class="ws-calendar__items" data-date="2026-12-05" aria-label="Samedi 5 décembre 2026">
+          <li><button type="button" class="ws-calendar__item ws-calendar__item--success" aria-label="Publiée&nbsp;: Collecte"><span class="ws-icon ws-icon--check" aria-hidden="true"></span><span class="ws-calendar__title">Collecte</span></button></li>
+        </ul>
+      </div>
+    </section>
+    <section class="ws-calendar__agenda-week" aria-labelledby="agenda-semaine-1">
+      <h3 class="ws-calendar__agenda-title" id="agenda-semaine-1">Du 7 au 13 décembre</h3>
+      <div class="ws-calendar__agenda-day">
+        <p class="ws-calendar__agenda-date">mer.<span class="ws-calendar__number">9</span></p>
+        <ul class="ws-calendar__items" data-date="2026-12-09" aria-label="Mercredi 9 décembre 2026">
+          <li><button type="button" class="ws-calendar__item ws-calendar__item--error" aria-label="Échouée&nbsp;: Portrait"><span class="ws-icon ws-icon--error" aria-hidden="true"></span><span class="ws-calendar__title">Portrait</span></button></li>
+        </ul>
+      </div>
+      <div class="ws-calendar__agenda-day">
+        <p class="ws-calendar__agenda-date">ven.<span class="ws-calendar__number">11</span></p>
+        <ul class="ws-calendar__items" data-date="2026-12-11" aria-label="Vendredi 11 décembre 2026">
+          <li><button type="button" class="ws-calendar__item ws-calendar__item--success" aria-label="Publiée&nbsp;: Gala"><span class="ws-icon ws-icon--check" aria-hidden="true"></span><span class="ws-calendar__title">Gala</span></button></li>
+        </ul>
+      </div>
+    </section>
+    <section class="ws-calendar__agenda-week" aria-labelledby="agenda-semaine-2">
+      <h3 class="ws-calendar__agenda-title" id="agenda-semaine-2">Du 14 au 20 décembre</h3>
+      <div class="ws-calendar__agenda-day">
+        <p class="ws-calendar__agenda-date">mar.<span class="ws-calendar__number ws-calendar__number--today">15</span></p>
+        <ul class="ws-calendar__items" data-date="2026-12-15" aria-label="Mardi 15 décembre 2026">
+          <li><button type="button" class="ws-calendar__item ws-calendar__item--success" aria-label="Publiée&nbsp;: Annonce du stage de printemps"><span class="ws-icon ws-icon--check" aria-hidden="true"></span><span class="ws-calendar__title">Annonce du stage de printemps</span></button></li>
+          <li><button type="button" class="ws-calendar__item ws-calendar__item--warning" aria-label="À relire&nbsp;: Photo U13"><span class="ws-icon ws-icon--warning" aria-hidden="true"></span><span class="ws-calendar__title">Photo U13</span></button></li>
+          <li><button type="button" class="ws-calendar__item ws-calendar__item--neutral" aria-label="En préparation&nbsp;: Maillots"><span class="ws-icon ws-icon--schedule" aria-hidden="true"></span><span class="ws-calendar__title">Maillots</span></button></li>
+          <li><button type="button" class="ws-calendar__item ws-calendar__item--draft" aria-label="Idée&nbsp;: Bénévole"><span class="ws-icon ws-icon--edit" aria-hidden="true"></span><span class="ws-calendar__title">Bénévole</span></button></li>
+          <li><button type="button" class="ws-calendar__item ws-calendar__item--upcoming" aria-label="À venir&nbsp;: Rappel des inscriptions"><span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span><span class="ws-calendar__title">Rappel des inscriptions</span></button></li>
+        </ul>
+      </div>
+      <div class="ws-calendar__agenda-day">
+        <p class="ws-calendar__agenda-date">ven.<span class="ws-calendar__number">18</span></p>
+        <ul class="ws-calendar__items" data-date="2026-12-18" aria-label="Vendredi 18 décembre 2026">
+          <li><button type="button" class="ws-calendar__item ws-calendar__item--upcoming" aria-label="À venir&nbsp;: Tournoi"><span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span><span class="ws-calendar__title">Tournoi</span></button></li>
+          <li><button type="button" class="ws-calendar__item ws-calendar__item--warning" aria-label="À relire&nbsp;: Coupe"><span class="ws-icon ws-icon--warning" aria-hidden="true"></span><span class="ws-calendar__title">Coupe</span></button></li>
+        </ul>
+      </div>
+    </section>
+    <section class="ws-calendar__agenda-week" aria-labelledby="agenda-semaine-3">
+      <h3 class="ws-calendar__agenda-title" id="agenda-semaine-3">Du 21 au 27 décembre</h3>
+      <div class="ws-calendar__agenda-day">
+        <p class="ws-calendar__agenda-date">mar.<span class="ws-calendar__number">22</span></p>
+        <ul class="ws-calendar__items" data-date="2026-12-22" aria-label="Mardi 22 décembre 2026">
+          <li><button type="button" class="ws-calendar__item ws-calendar__item--neutral" aria-label="En préparation&nbsp;: Bilan"><span class="ws-icon ws-icon--schedule" aria-hidden="true"></span><span class="ws-calendar__title">Bilan</span></button></li>
+        </ul>
+      </div>
+      <div class="ws-calendar__agenda-day">
+        <p class="ws-calendar__agenda-date">jeu.<span class="ws-calendar__number">24</span></p>
+        <ul class="ws-calendar__items" data-date="2026-12-24" aria-label="Jeudi 24 décembre 2026">
+          <li><button type="button" class="ws-calendar__item ws-calendar__item--draft" aria-label="Idée&nbsp;: Vœux"><span class="ws-icon ws-icon--edit" aria-hidden="true"></span><span class="ws-calendar__title">Vœux</span></button></li>
+        </ul>
+      </div>
+    </section>
+    <section class="ws-calendar__agenda-week" aria-labelledby="agenda-semaine-4">
+      <h3 class="ws-calendar__agenda-title" id="agenda-semaine-4">Du 28 au 31 décembre</h3>
+      <div class="ws-calendar__agenda-day">
+        <p class="ws-calendar__agenda-date">jeu.<span class="ws-calendar__number">31</span></p>
+        <ul class="ws-calendar__items" data-date="2026-12-31" aria-label="Jeudi 31 décembre 2026">
+          <li><button type="button" class="ws-calendar__item ws-calendar__item--upcoming" aria-label="À venir&nbsp;: Bonne année"><span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span><span class="ws-calendar__title">Bonne année</span></button></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+  <span class="ws-visually-hidden" role="status"></span>
+  <dialog class="ws-dialog" id="agenda-jour" aria-labelledby="agenda-jour-titre">
+    <div class="ws-dialog__head">
+      <h2 class="ws-dialog__title" id="agenda-jour-titre">Journée</h2>
+      <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="agenda-jour" aria-label="Fermer la fenêtre">
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-dialog__body">
+      <ul class="ws-calendar__items" aria-labelledby="agenda-jour-titre"></ul>
+    </div>
+  </dialog>
+</div>
+
+<!-- exemple elements [grille] : L’état d’un élément, dit par sa couleur, son icône et son nom -->
+<!-- À venir -->
+<button type="button" class="ws-calendar__item ws-calendar__item--upcoming" aria-label="À venir&nbsp;: Annonce du stage"><span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span><span class="ws-calendar__title">Annonce du stage</span></button>
+
+<!-- Fait -->
+<button type="button" class="ws-calendar__item ws-calendar__item--success" aria-label="Publiée&nbsp;: Annonce du stage"><span class="ws-icon ws-icon--check" aria-hidden="true"></span><span class="ws-calendar__title">Annonce du stage</span></button>
+
+<!-- À traiter -->
+<button type="button" class="ws-calendar__item ws-calendar__item--warning" aria-label="À relire&nbsp;: Annonce du stage"><span class="ws-icon ws-icon--warning" aria-hidden="true"></span><span class="ws-calendar__title">Annonce du stage</span></button>
+
+<!-- En retard ou refusé -->
+<button type="button" class="ws-calendar__item ws-calendar__item--error" aria-label="Échouée&nbsp;: Annonce du stage"><span class="ws-icon ws-icon--error" aria-hidden="true"></span><span class="ws-calendar__title">Annonce du stage</span></button>
+
+<!-- En cours -->
+<button type="button" class="ws-calendar__item ws-calendar__item--neutral" aria-label="En préparation&nbsp;: Annonce du stage"><span class="ws-icon ws-icon--schedule" aria-hidden="true"></span><span class="ws-calendar__title">Annonce du stage</span></button>
+
+<!-- Tireté, une intention -->
+<button type="button" class="ws-calendar__item ws-calendar__item--draft" aria-label="Idée&nbsp;: Annonce du stage"><span class="ws-icon ws-icon--edit" aria-hidden="true"></span><span class="ws-calendar__title">Annonce du stage</span></button>
+
+<!-- exemple etats [grille] : Le survol, le focus, et l’élément dont la fiche est ouverte -->
+<!-- Repos -->
+<button type="button" class="ws-calendar__item ws-calendar__item--upcoming" aria-label="À venir&nbsp;: Annonce du stage"><span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span><span class="ws-calendar__title">Annonce du stage</span></button>
+
+<!-- Survol -->
+<button type="button" class="ws-calendar__item ws-calendar__item--upcoming" aria-label="À venir&nbsp;: Annonce du stage"><span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span><span class="ws-calendar__title">Annonce du stage</span></button>
+<button type="button" class="ws-calendar__item ws-calendar__item--neutral" aria-label="En préparation&nbsp;: Annonce du stage"><span class="ws-icon ws-icon--schedule" aria-hidden="true"></span><span class="ws-calendar__title">Annonce du stage</span></button>
+<button type="button" class="ws-calendar__item ws-calendar__item--draft" aria-label="Idée&nbsp;: Annonce du stage"><span class="ws-icon ws-icon--edit" aria-hidden="true"></span><span class="ws-calendar__title">Annonce du stage</span></button>
+
+<!-- Focus -->
+<button type="button" class="ws-calendar__item ws-calendar__item--upcoming" aria-label="À venir&nbsp;: Annonce du stage"><span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span><span class="ws-calendar__title">Annonce du stage</span></button>
+
+<!-- Élément ouvert -->
+<button type="button" class="ws-calendar__item ws-calendar__item--upcoming" aria-label="À venir&nbsp;: Annonce du stage" aria-current="true"><span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span><span class="ws-calendar__title">Annonce du stage</span></button>
+
+<!-- Focus d’un jour -->
+<div class="ws-calendar__cell">
+  <div class="ws-calendar__day" role="group" tabindex="0" aria-label="Mercredi 16&nbsp;décembre 2026"><span class="ws-calendar__number">16</span></div>
+</div>
+
+<!-- exemple vide [fond, largeur 880] : Un mois sans élément : la grille reste, et une ligne le dit -->
+<div class="ws-card">
+  <div class="ws-calendar" data-month="2026-12" data-today="2026-12-15">
+    <div class="ws-calendar__head">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon" aria-label="Afficher le mois précédent" data-step="-1">
+        <span class="ws-icon ws-icon--chevron_left" aria-hidden="true"></span>
+      </button>
+      <h2 class="ws-calendar__month" id="vide">Décembre 2026</h2>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon" aria-label="Afficher le mois suivant" data-step="1">
+        <span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span>
+      </button>
+    </div>
+    <p class="ws-calendar__empty">Rien de prévu en décembre.</p>
+    <div class="ws-calendar__grid" role="grid" aria-labelledby="vide">
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="lundi">lun.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="mardi">mar.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="mercredi">mer.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="jeudi">jeu.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="vendredi">ven.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="samedi">sam.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="dimanche">dim.</div>
+      </div>
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__cell ws-calendar__cell--outside" role="gridcell" aria-disabled="true">
+          <div class="ws-calendar__day"><span class="ws-calendar__number">30</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-01" aria-label="Mardi 1er décembre 2026"><span class="ws-calendar__number">1</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-02" aria-label="Mercredi 2 décembre 2026"><span class="ws-calendar__number">2</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-03" aria-label="Jeudi 3 décembre 2026"><span class="ws-calendar__number">3</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-04" aria-label="Vendredi 4 décembre 2026"><span class="ws-calendar__number">4</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-05" aria-label="Samedi 5 décembre 2026"><span class="ws-calendar__number">5</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-06" aria-label="Dimanche 6 décembre 2026"><span class="ws-calendar__number">6</span></div>
+        </div>
+      </div>
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-07" aria-label="Lundi 7 décembre 2026"><span class="ws-calendar__number">7</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-08" aria-label="Mardi 8 décembre 2026"><span class="ws-calendar__number">8</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-09" aria-label="Mercredi 9 décembre 2026"><span class="ws-calendar__number">9</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-10" aria-label="Jeudi 10 décembre 2026"><span class="ws-calendar__number">10</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-11" aria-label="Vendredi 11 décembre 2026"><span class="ws-calendar__number">11</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-12" aria-label="Samedi 12 décembre 2026"><span class="ws-calendar__number">12</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-13" aria-label="Dimanche 13 décembre 2026"><span class="ws-calendar__number">13</span></div>
+        </div>
+      </div>
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-14" aria-label="Lundi 14 décembre 2026"><span class="ws-calendar__number">14</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-15" aria-label="Mardi 15 décembre 2026, aujourd’hui"><span class="ws-calendar__number ws-calendar__number--today">15</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-16" aria-label="Mercredi 16 décembre 2026"><span class="ws-calendar__number">16</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-17" aria-label="Jeudi 17 décembre 2026"><span class="ws-calendar__number">17</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-18" aria-label="Vendredi 18 décembre 2026"><span class="ws-calendar__number">18</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-19" aria-label="Samedi 19 décembre 2026"><span class="ws-calendar__number">19</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-20" aria-label="Dimanche 20 décembre 2026"><span class="ws-calendar__number">20</span></div>
+        </div>
+      </div>
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-21" aria-label="Lundi 21 décembre 2026"><span class="ws-calendar__number">21</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-22" aria-label="Mardi 22 décembre 2026"><span class="ws-calendar__number">22</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-23" aria-label="Mercredi 23 décembre 2026"><span class="ws-calendar__number">23</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-24" aria-label="Jeudi 24 décembre 2026"><span class="ws-calendar__number">24</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-25" aria-label="Vendredi 25 décembre 2026"><span class="ws-calendar__number">25</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-26" aria-label="Samedi 26 décembre 2026"><span class="ws-calendar__number">26</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-27" aria-label="Dimanche 27 décembre 2026"><span class="ws-calendar__number">27</span></div>
+        </div>
+      </div>
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-28" aria-label="Lundi 28 décembre 2026"><span class="ws-calendar__number">28</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-29" aria-label="Mardi 29 décembre 2026"><span class="ws-calendar__number">29</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-30" aria-label="Mercredi 30 décembre 2026"><span class="ws-calendar__number">30</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-31" aria-label="Jeudi 31 décembre 2026"><span class="ws-calendar__number">31</span></div>
+        </div>
+        <div class="ws-calendar__cell ws-calendar__cell--outside" role="gridcell" aria-disabled="true">
+          <div class="ws-calendar__day"><span class="ws-calendar__number">1</span></div>
+        </div>
+        <div class="ws-calendar__cell ws-calendar__cell--outside" role="gridcell" aria-disabled="true">
+          <div class="ws-calendar__day"><span class="ws-calendar__number">2</span></div>
+        </div>
+        <div class="ws-calendar__cell ws-calendar__cell--outside" role="gridcell" aria-disabled="true">
+          <div class="ws-calendar__day"><span class="ws-calendar__number">3</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ws-calendar__agenda">
+      <section class="ws-calendar__agenda-week" aria-labelledby="vide-semaine-0">
+        <h3 class="ws-calendar__agenda-title" id="vide-semaine-0">Du 1er au 6 décembre</h3>
+        <p class="ws-calendar__nothing">Rien cette semaine.</p>
+      </section>
+      <section class="ws-calendar__agenda-week" aria-labelledby="vide-semaine-1">
+        <h3 class="ws-calendar__agenda-title" id="vide-semaine-1">Du 7 au 13 décembre</h3>
+        <p class="ws-calendar__nothing">Rien cette semaine.</p>
+      </section>
+      <section class="ws-calendar__agenda-week" aria-labelledby="vide-semaine-2">
+        <h3 class="ws-calendar__agenda-title" id="vide-semaine-2">Du 14 au 20 décembre</h3>
+        <p class="ws-calendar__nothing">Rien cette semaine.</p>
+      </section>
+      <section class="ws-calendar__agenda-week" aria-labelledby="vide-semaine-3">
+        <h3 class="ws-calendar__agenda-title" id="vide-semaine-3">Du 21 au 27 décembre</h3>
+        <p class="ws-calendar__nothing">Rien cette semaine.</p>
+      </section>
+      <section class="ws-calendar__agenda-week" aria-labelledby="vide-semaine-4">
+        <h3 class="ws-calendar__agenda-title" id="vide-semaine-4">Du 28 au 31 décembre</h3>
+        <p class="ws-calendar__nothing">Rien cette semaine.</p>
+      </section>
+    </div>
+    <span class="ws-visually-hidden" role="status"></span>
+  </div>
+</div>
+
+<!-- exemple chargement [fond, largeur 880] : Plus de 500 ms : un Squelette d’une ligne par jour -->
+<div class="ws-card">
+  <div class="ws-calendar">
+    <div class="ws-calendar__head">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon" aria-label="Afficher le mois précédent" data-step="-1">
+        <span class="ws-icon ws-icon--chevron_left" aria-hidden="true"></span>
+      </button>
+      <h2 class="ws-calendar__month" id="chargement">Décembre 2026</h2>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon" aria-label="Afficher le mois suivant" data-step="1">
+        <span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-calendar__grid" role="grid" aria-busy="true" aria-labelledby="chargement">
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="lundi">lun.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="mardi">mar.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="mercredi">mer.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="jeudi">jeu.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="vendredi">ven.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="samedi">sam.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="dimanche">dim.</div>
+      </div>
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__cell ws-calendar__cell--outside" role="gridcell" aria-disabled="true">
+          <div class="ws-calendar__day"><span class="ws-calendar__number">30</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-01" aria-label="Mardi 1er décembre 2026"><span class="ws-calendar__number">1</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-02" aria-label="Mercredi 2 décembre 2026"><span class="ws-calendar__number">2</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-03" aria-label="Jeudi 3 décembre 2026"><span class="ws-calendar__number">3</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-04" aria-label="Vendredi 4 décembre 2026"><span class="ws-calendar__number">4</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-05" aria-label="Samedi 5 décembre 2026"><span class="ws-calendar__number">5</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-06" aria-label="Dimanche 6 décembre 2026"><span class="ws-calendar__number">6</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+      </div>
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-07" aria-label="Lundi 7 décembre 2026"><span class="ws-calendar__number">7</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-08" aria-label="Mardi 8 décembre 2026"><span class="ws-calendar__number">8</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-09" aria-label="Mercredi 9 décembre 2026"><span class="ws-calendar__number">9</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-10" aria-label="Jeudi 10 décembre 2026"><span class="ws-calendar__number">10</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-11" aria-label="Vendredi 11 décembre 2026"><span class="ws-calendar__number">11</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-12" aria-label="Samedi 12 décembre 2026"><span class="ws-calendar__number">12</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-13" aria-label="Dimanche 13 décembre 2026"><span class="ws-calendar__number">13</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+      </div>
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-14" aria-label="Lundi 14 décembre 2026"><span class="ws-calendar__number">14</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-15" aria-label="Mardi 15 décembre 2026, aujourd’hui"><span class="ws-calendar__number ws-calendar__number--today">15</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-16" aria-label="Mercredi 16 décembre 2026"><span class="ws-calendar__number">16</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-17" aria-label="Jeudi 17 décembre 2026"><span class="ws-calendar__number">17</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-18" aria-label="Vendredi 18 décembre 2026"><span class="ws-calendar__number">18</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-19" aria-label="Samedi 19 décembre 2026"><span class="ws-calendar__number">19</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-20" aria-label="Dimanche 20 décembre 2026"><span class="ws-calendar__number">20</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+      </div>
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-21" aria-label="Lundi 21 décembre 2026"><span class="ws-calendar__number">21</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-22" aria-label="Mardi 22 décembre 2026"><span class="ws-calendar__number">22</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-23" aria-label="Mercredi 23 décembre 2026"><span class="ws-calendar__number">23</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-24" aria-label="Jeudi 24 décembre 2026"><span class="ws-calendar__number">24</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-25" aria-label="Vendredi 25 décembre 2026"><span class="ws-calendar__number">25</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-26" aria-label="Samedi 26 décembre 2026"><span class="ws-calendar__number">26</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-27" aria-label="Dimanche 27 décembre 2026"><span class="ws-calendar__number">27</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+      </div>
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-28" aria-label="Lundi 28 décembre 2026"><span class="ws-calendar__number">28</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-29" aria-label="Mardi 29 décembre 2026"><span class="ws-calendar__number">29</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-30" aria-label="Mercredi 30 décembre 2026"><span class="ws-calendar__number">30</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-31" aria-label="Jeudi 31 décembre 2026"><span class="ws-calendar__number">31</span><span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span></div>
+        </div>
+        <div class="ws-calendar__cell ws-calendar__cell--outside" role="gridcell" aria-disabled="true">
+          <div class="ws-calendar__day"><span class="ws-calendar__number">1</span></div>
+        </div>
+        <div class="ws-calendar__cell ws-calendar__cell--outside" role="gridcell" aria-disabled="true">
+          <div class="ws-calendar__day"><span class="ws-calendar__number">2</span></div>
+        </div>
+        <div class="ws-calendar__cell ws-calendar__cell--outside" role="gridcell" aria-disabled="true">
+          <div class="ws-calendar__day"><span class="ws-calendar__number">3</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ws-calendar__agenda" aria-busy="true">
+      <section class="ws-calendar__agenda-week" aria-labelledby="chargement-semaine-0">
+        <h3 class="ws-calendar__agenda-title" id="chargement-semaine-0">Du 1er au 6 décembre</h3>
+        <span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span>
+      </section>
+      <section class="ws-calendar__agenda-week" aria-labelledby="chargement-semaine-1">
+        <h3 class="ws-calendar__agenda-title" id="chargement-semaine-1">Du 7 au 13 décembre</h3>
+        <span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span>
+      </section>
+      <section class="ws-calendar__agenda-week" aria-labelledby="chargement-semaine-2">
+        <h3 class="ws-calendar__agenda-title" id="chargement-semaine-2">Du 14 au 20 décembre</h3>
+        <span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span>
+      </section>
+      <section class="ws-calendar__agenda-week" aria-labelledby="chargement-semaine-3">
+        <h3 class="ws-calendar__agenda-title" id="chargement-semaine-3">Du 21 au 27 décembre</h3>
+        <span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span>
+      </section>
+      <section class="ws-calendar__agenda-week" aria-labelledby="chargement-semaine-4">
+        <h3 class="ws-calendar__agenda-title" id="chargement-semaine-4">Du 28 au 31 décembre</h3>
+        <span class="ws-skeleton ws-skeleton--line" aria-hidden="true"></span>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- exemple erreur [fond, largeur 880] : Le chargement a échoué : la grille reste, vide -->
+<div class="ws-card">
+  <div class="ws-calendar">
+    <div class="ws-calendar__head">
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon" aria-label="Afficher le mois précédent" data-step="-1">
+        <span class="ws-icon ws-icon--chevron_left" aria-hidden="true"></span>
+      </button>
+      <h2 class="ws-calendar__month" id="erreur">Décembre 2026</h2>
+      <button type="button" class="ws-button ws-button--quiet ws-button--icon" aria-label="Afficher le mois suivant" data-step="1">
+        <span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="ws-notice ws-notice--error" role="alert">
+      <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+      <div class="ws-notice__body">
+        <p class="ws-notice__title">Les Publications de décembre n’ont pas pu être chargées</p>
+        <p>Vérifiez la connexion, puis réessayez.</p>
+      </div>
+      <div class="ws-notice__action">
+        <button type="button" class="ws-button ws-button--secondary">
+          <span class="ws-button__label">Réessayer</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-calendar__grid" role="grid" aria-labelledby="erreur">
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="lundi">lun.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="mardi">mar.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="mercredi">mer.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="jeudi">jeu.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="vendredi">ven.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="samedi">sam.</div>
+        <div class="ws-calendar__weekday" role="columnheader" aria-label="dimanche">dim.</div>
+      </div>
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__cell ws-calendar__cell--outside" role="gridcell" aria-disabled="true">
+          <div class="ws-calendar__day"><span class="ws-calendar__number">30</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-01" aria-label="Mardi 1er décembre 2026"><span class="ws-calendar__number">1</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-02" aria-label="Mercredi 2 décembre 2026"><span class="ws-calendar__number">2</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-03" aria-label="Jeudi 3 décembre 2026"><span class="ws-calendar__number">3</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-04" aria-label="Vendredi 4 décembre 2026"><span class="ws-calendar__number">4</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-05" aria-label="Samedi 5 décembre 2026"><span class="ws-calendar__number">5</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-06" aria-label="Dimanche 6 décembre 2026"><span class="ws-calendar__number">6</span></div>
+        </div>
+      </div>
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-07" aria-label="Lundi 7 décembre 2026"><span class="ws-calendar__number">7</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-08" aria-label="Mardi 8 décembre 2026"><span class="ws-calendar__number">8</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-09" aria-label="Mercredi 9 décembre 2026"><span class="ws-calendar__number">9</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-10" aria-label="Jeudi 10 décembre 2026"><span class="ws-calendar__number">10</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-11" aria-label="Vendredi 11 décembre 2026"><span class="ws-calendar__number">11</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-12" aria-label="Samedi 12 décembre 2026"><span class="ws-calendar__number">12</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-13" aria-label="Dimanche 13 décembre 2026"><span class="ws-calendar__number">13</span></div>
+        </div>
+      </div>
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-14" aria-label="Lundi 14 décembre 2026"><span class="ws-calendar__number">14</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-15" aria-label="Mardi 15 décembre 2026, aujourd’hui"><span class="ws-calendar__number ws-calendar__number--today">15</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-16" aria-label="Mercredi 16 décembre 2026"><span class="ws-calendar__number">16</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-17" aria-label="Jeudi 17 décembre 2026"><span class="ws-calendar__number">17</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-18" aria-label="Vendredi 18 décembre 2026"><span class="ws-calendar__number">18</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-19" aria-label="Samedi 19 décembre 2026"><span class="ws-calendar__number">19</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-20" aria-label="Dimanche 20 décembre 2026"><span class="ws-calendar__number">20</span></div>
+        </div>
+      </div>
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-21" aria-label="Lundi 21 décembre 2026"><span class="ws-calendar__number">21</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-22" aria-label="Mardi 22 décembre 2026"><span class="ws-calendar__number">22</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-23" aria-label="Mercredi 23 décembre 2026"><span class="ws-calendar__number">23</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-24" aria-label="Jeudi 24 décembre 2026"><span class="ws-calendar__number">24</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-25" aria-label="Vendredi 25 décembre 2026"><span class="ws-calendar__number">25</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-26" aria-label="Samedi 26 décembre 2026"><span class="ws-calendar__number">26</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-27" aria-label="Dimanche 27 décembre 2026"><span class="ws-calendar__number">27</span></div>
+        </div>
+      </div>
+      <div class="ws-calendar__week" role="row">
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-28" aria-label="Lundi 28 décembre 2026"><span class="ws-calendar__number">28</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-29" aria-label="Mardi 29 décembre 2026"><span class="ws-calendar__number">29</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-30" aria-label="Mercredi 30 décembre 2026"><span class="ws-calendar__number">30</span></div>
+        </div>
+        <div class="ws-calendar__cell" role="gridcell">
+          <div class="ws-calendar__day" role="group" tabindex="-1" data-date="2026-12-31" aria-label="Jeudi 31 décembre 2026"><span class="ws-calendar__number">31</span></div>
+        </div>
+        <div class="ws-calendar__cell ws-calendar__cell--outside" role="gridcell" aria-disabled="true">
+          <div class="ws-calendar__day"><span class="ws-calendar__number">1</span></div>
+        </div>
+        <div class="ws-calendar__cell ws-calendar__cell--outside" role="gridcell" aria-disabled="true">
+          <div class="ws-calendar__day"><span class="ws-calendar__number">2</span></div>
+        </div>
+        <div class="ws-calendar__cell ws-calendar__cell--outside" role="gridcell" aria-disabled="true">
+          <div class="ws-calendar__day"><span class="ws-calendar__number">3</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ws-calendar__agenda">
+      <section class="ws-calendar__agenda-week" aria-labelledby="erreur-semaine-0">
+        <h3 class="ws-calendar__agenda-title" id="erreur-semaine-0">Du 1er au 6 décembre</h3>
+        <p class="ws-calendar__nothing">Rien cette semaine.</p>
+      </section>
+      <section class="ws-calendar__agenda-week" aria-labelledby="erreur-semaine-1">
+        <h3 class="ws-calendar__agenda-title" id="erreur-semaine-1">Du 7 au 13 décembre</h3>
+        <p class="ws-calendar__nothing">Rien cette semaine.</p>
+      </section>
+      <section class="ws-calendar__agenda-week" aria-labelledby="erreur-semaine-2">
+        <h3 class="ws-calendar__agenda-title" id="erreur-semaine-2">Du 14 au 20 décembre</h3>
+        <p class="ws-calendar__nothing">Rien cette semaine.</p>
+      </section>
+      <section class="ws-calendar__agenda-week" aria-labelledby="erreur-semaine-3">
+        <h3 class="ws-calendar__agenda-title" id="erreur-semaine-3">Du 21 au 27 décembre</h3>
+        <p class="ws-calendar__nothing">Rien cette semaine.</p>
+      </section>
+      <section class="ws-calendar__agenda-week" aria-labelledby="erreur-semaine-4">
+        <h3 class="ws-calendar__agenda-title" id="erreur-semaine-4">Du 28 au 31 décembre</h3>
+        <p class="ws-calendar__nothing">Rien cette semaine.</p>
+      </section>
+    </div>
+  </div>
+</div>

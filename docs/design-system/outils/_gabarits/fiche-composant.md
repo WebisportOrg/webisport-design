@@ -13,6 +13,8 @@ resume: Une phrase qui dit ce que fait le Composant.
 
 Recopier ce fichier dans `outils/composants/<nom-en-ascii>.md`, au statut **Brouillon**. Le front-matter suit la ligne du Composant dans [l'inventaire](../inventaire.md) : même nom, même identifiant, mêmes plateformes (`flutter`, `php`, `react`), même rôle du Thème. Retirer ces consignes, puis remplir chaque rubrique sans en changer ni le titre ni l'ordre. La Fiche d'un Composant de la Gamme Outils naît au deuxième Support de la Gamme (ADR 0003), ou au premier écran de Webigestion qui en a besoin quand nul autre Support ne l'emploie (amendement de l'ADR 0012).
 
+Une Fiche Spécifiée ou Prête appelle aussi ses exemples, par `<!-- exemple <fiche>:<exemple> -->`, sous le texte qu'ils illustrent ([comment les écrire](https://github.com/WebisportOrg/webisport-design/blob/main/docs/agents/exemples.md)).
+
 #### Statut
 
 - **Brouillon** : la Fiche s'écrit ; une rubrique peut rester vide, une valeur peut rester une proposition « à arbitrer ».
@@ -76,3 +78,7 @@ Un état sans paire (désactivé, exempté par WCAG 1.4.3) se dit dans une phras
 ## Plateformes
 
 <!-- Le nom du Composant sur chaque plateforme, et où vit son code. -->
+
+## Migration
+
+<!-- Facultative, et toujours en dernier : ce que le Composant remplace dans les Supports, et ce qui disparaît à la migration. Le site de documentation la montre repliée. La retirer si elle est vide. -->

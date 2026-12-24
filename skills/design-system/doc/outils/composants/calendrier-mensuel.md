@@ -11,7 +11,7 @@ resume: La grille d'un mois, du lundi au dimanche, dont chaque jour porte des é
 
 ## Usage
 
-Le Calendrier mensuel montre des éléments datés dans le mois qui les contient : les Publications de l'équipe dans le Calendrier éditorial de Webigestion (#33), les entraînements, convocations et événements dans le tableau de bord. Il remplace `Webisport_Calendar_View` et `WSDashboard.Calendar` (`calendar.js`) du tableau de bord, et l'ébauche du Calendrier éditorial du prototype de Webigestion.
+Le Calendrier mensuel montre des éléments datés dans le mois qui les contient : les Publications de l'équipe dans le Calendrier éditorial de Webigestion (#33), les entraînements, convocations et événements dans le tableau de bord.
 
 - Le Calendrier peut être la **seconde lecture** d'une liste de l'écran (la [Table](table.md) des entraînements du tableau de bord), sous la même [Barre de filtres](barre-de-filtres.md) ; il peut aussi être la seule vue, comme le Calendrier éditorial de Webigestion. Il ne crée rien seul ; créer un élément est un [Bouton](bouton.md) de l'[En-tête de page](en-tete-de-page.md), pas un clic sur un jour.
 - **Choisir une date** dans un formulaire est le [Champ](champ.md) de type date, jamais ce Composant.
@@ -31,6 +31,8 @@ Le Calendrier mensuel montre des éléments datés dans le mois qui les contient
 
 Le Calendrier se pose dans une [Carte](carte.md), sur toute sa largeur : relief `shadow-soft`, sans filet de contour. Les filets de la grille, eux, restent : ils séparent les jours.
 
+<!-- exemple calendrier-mensuel:mois -->
+
 ### Agenda par semaine
 
 Sous 768 px de conteneur, le même mois se lit en agenda (arbitrage de l'issue #33, prototype de Webigestion) :
@@ -40,6 +42,8 @@ Sous 768 px de conteneur, le même mois se lit en agenda (arbitrage de l'issue #
 3. **Jour** : seuls les jours qui portent un élément sont listés ; à gauche, une colonne de 48 px avec l'abréviation du jour (« mar. ») en `text-muted`, `font-size-caption`, et son numéro en `font-size-title-3` ; le jour courant y garde son disque en `chrome`. À droite, ses éléments l'un sous l'autre, tous, sans débord.
 4. **Élément** : le même qu'en grille, mais de hauteur `target-touch` (48 px), et son titre court peut tenir deux lignes.
 5. **Semaine vide** : « Rien cette semaine. », en `text-muted`, `font-size-body-dense`, sous son sous-titre.
+
+<!-- exemple calendrier-mensuel:agenda -->
 
 ## Variantes
 
@@ -60,6 +64,8 @@ Seul l'élément tireté a un filet au repos ; le neutre se détache de `surface
 
 Le dessin n'est jamais seul à dire l'état : le nom accessible de l'élément le dit aussi (« Idée : Annonce du stage de Pâques »).
 
+<!-- exemple calendrier-mensuel:elements -->
+
 ## États
 
 | État | Ce qui change |
@@ -73,6 +79,14 @@ Le dessin n'est jamais seul à dire l'état : le nom accessible de l'élément l
 | Chargement d'un mois | la grille du nouveau mois paraît tout de suite, vide ; ses éléments arrivent sans [Squelette](squelette.md) s'ils viennent en moins de 500 ms, avec un Squelette d'une ligne par jour sinon |
 | Erreur de chargement | un [Avis](avis.md) d'erreur au-dessus de la grille, avec « Réessayer » ; la grille reste, vide |
 | Mois sans élément | la grille vide, et une ligne en `text-muted` sous l'en-tête : « Rien de prévu en décembre. » ; jamais d'[État vide](etat-vide.md) qui cache la grille |
+
+<!-- exemple calendrier-mensuel:etats -->
+
+<!-- exemple calendrier-mensuel:chargement -->
+
+<!-- exemple calendrier-mensuel:erreur -->
+
+<!-- exemple calendrier-mensuel:vide -->
 
 ## Comportement
 
@@ -96,7 +110,7 @@ Le dessin n'est jamais seul à dire l'état : le nom accessible de l'élément l
 
 **Critères RGAA** (4.1.2) : 1.2, 3.1, 3.2, 3.3, 5.4, 7.1, 7.3, 7.5, 9.3, 10.7, 10.11, 12.8, 13.9.
 
-- **Nom accessible** : la grille est nommée par le titre du mois (`aria-labelledby`). Chaque jour (`role="gridcell"`) porte la date entière (« Mardi 15 décembre 2026 »), suivie de « aujourd'hui » pour le jour courant et du nombre d'éléments (« 3 éléments »). Chaque élément porte son état, son titre entier et ses icônes en mots (« Publiée : Annonce du stage de Pâques, Instagram ») ; les icônes elles-mêmes sont masquées (`aria-hidden="true"`).
+- **Nom accessible** : la grille est nommée par le titre du mois (`aria-labelledby`). Chaque jour (`role="gridcell"`) porte la date entière (« Mardi 15 décembre 2026 »), suivie de « aujourd'hui » pour le jour courant et du nombre d'éléments (« 3 éléments »). Ce nom est celui d'un `role="group"` qui emplit la cellule et reçoit le focus : la cellule en tire le sien, sans contredire son texte visible (WCAG 2.5.3). Chaque élément porte son état, son titre entier et ses icônes en mots (« Publiée : Annonce du stage de Pâques, Instagram ») ; les icônes elles-mêmes sont masquées (`aria-hidden="true"`).
 - **Structure** : `role="grid"`, une `role="row"` par semaine, l'en-tête des jours en `role="columnheader"` nommé en entier (« lundi ») ; les éléments d'un jour sont une liste (`<ul>`). En agenda, des `<section>` titrées par semaine et des listes, sans rôle de grille.
 - **Élément ouvert** : l'élément dont la fiche est montrée dans un [Panneau](panneau.md) porte `aria-current="true"` ; son soulignement le dit à l'œil sans effacer la couleur de son état.
 - **Annonce** : le changement de mois est annoncé par la région `role="status"` (RGAA 7.5), une seule fois.
@@ -199,5 +213,9 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 
 | Plateforme | Nom | Où vit le code | Élément |
 |---|---|---|---|
-| PHP | `.ws-calendar`, avec `__day`, `__item`, `__item--upcoming`, `__item--success`, `__item--warning`, `__item--error`, `__item--neutral`, `__item--draft`, `__more` | le plugin : le rendu dans `include/dashboard/components/` (remplace `Webisport_Calendar_View`), le comportement dans `assets/dist/js/dashboard/components/calendar.js`, la feuille du tableau de bord pour les styles et la requête de conteneur | `<div role="grid">` écrit à la main, le clavier décrit ci-dessus compris (ADR 0013) ; les éléments en `<button>` ou `<a>` natifs ; la Fenêtre du débord en `<dialog>` |
+| PHP | `.ws-calendar`, avec `__day`, `__item`, `__item--upcoming`, `__item--success`, `__item--warning`, `__item--error`, `__item--neutral`, `__item--draft`, `__more` | le plugin : le rendu dans `include/dashboard/components/`, le comportement dans `assets/dist/js/dashboard/components/calendar.js`, la feuille du tableau de bord pour les styles et la requête de conteneur | `<div role="grid">` écrit à la main, le clavier décrit ci-dessus compris (ADR 0013) ; les éléments en `<button>` ou `<a>` natifs ; la Fenêtre du débord en `<dialog>` |
 | React | `<Calendar month="2026-12" items={items} onMonthChange={…} renderItem={…} />` | Webigestion ; le paquet ne livre aucun Composant React (ADR 0011) | `<div role="grid">` écrit dans Webigestion, Base UI n'ayant pas de grille de mois à contenu ; les éléments en `<button>` ou liens du routeur ; la Fenêtre en `<dialog>` natif ; la requête de conteneur en CSS (`container-type: inline-size`) |
+
+## Migration
+
+Le Calendrier mensuel remplace `Webisport_Calendar_View` et `WSDashboard.Calendar` (`calendar.js`) du tableau de bord, et l'ébauche du Calendrier éditorial du prototype de Webigestion.

@@ -11,10 +11,10 @@ resume: Un groupe de boutons bascule qui restreint une liste à une ou plusieurs
 
 ## Usage
 
-Les Puces de filtre restreignent une liste par les valeurs d'un seul filtre, toutes visibles d'un coup : les licences payées ou en cours, les secteurs des partenaires, les statuts des inscriptions. On les bascule souvent, d'un doigt ou d'un clic. Elles remplacent `LeagueFilter`, `MyLicencesFilterChips`, `PurchaseFilterChips`, `InscriptionStatusFiltersRow`, `PartnerSectorChipBar`, `WikiCategoryFilterBar`, `MuseumChoiceChips` dans l'app, et `pr-chip` dans le tableau de bord.
+Les Puces de filtre restreignent une liste par les valeurs d'un seul filtre, toutes visibles d'un coup : les licences payées ou en cours, les secteurs des partenaires, les statuts des inscriptions. On les bascule souvent, d'un doigt ou d'un clic.
 
 - Peu de valeurs, au plus six (arbitrage de Victor, #24 ; six Puces tiennent sur une ligne de téléphone et restent courtes au clavier, où chaque Puce est un arrêt de tabulation) ; au-delà, une [Liste de choix](liste-de-choix.md) pour une valeur, un [Choix multiple](choix-multiple.md) pour plusieurs.
-- Elles filtrent ce qui est affiché. Un choix qui s'enregistre dans un formulaire (une réponse dans la contribution au Musée) est un [Choix unique](choix-unique.md) ou une [Case à cocher](case-a-cocher.md), pas une Puce : `MuseumChoiceChips` y passe à sa migration (arbitrage de Victor, #24 ; il figure dans « Remplace », mais c'est une réponse de formulaire).
+- Elles filtrent ce qui est affiché. Un choix qui s'enregistre dans un formulaire (une réponse dans la contribution au Musée) est un [Choix unique](choix-unique.md) ou une [Case à cocher](case-a-cocher.md), pas une Puce.
 - Dans le web, elles vivent dans la [Barre de filtres](barre-de-filtres.md), un seul groupe par Barre : les autres filtres à plusieurs valeurs y prennent un Choix multiple ; dans l'app, au-dessus de la liste qu'elles filtrent.
 - Une Puce ne dit pas un état (c'est un [Statut](statut.md)) et ne classe pas (c'est une [Étiquette](etiquette.md)) : elle se presse.
 - Les chiffres clés qui filtrent une liste sont une [Bande de chiffres](bande-de-chiffres.md), pas des Puces portant un compte.
@@ -28,13 +28,25 @@ Les Puces de filtre restreignent une liste par les valeurs d'un seul filtre, tou
 5. **Compte** (facultatif) : le nombre de lignes de la valeur, après le libellé, en Fjalla One avec `tnum`, à la taille du libellé (« En cours 3 »).
 6. **Retrait** (variante retirable) : un bouton `close` à droite du libellé.
 
+<!-- exemple puces-de-filtre:choix-unique -->
+
+<!-- exemple puces-de-filtre:icone -->
+
+<!-- exemple puces-de-filtre:compacte -->
+
 ## Variantes
 
-- **Choix unique** : une seule valeur à la fois. La première Puce est « Tous » ou « Toutes », choisie par défaut ; choisir une valeur retire la précédente ; presser la Puce choisie la laisse choisie (c'est le cas des six groupes de l'app aujourd'hui).
+- **Choix unique** : une seule valeur à la fois. La première Puce est « Tous » ou « Toutes », choisie par défaut ; choisir une valeur retire la précédente ; presser la Puce choisie la laisse choisie.
 - **Choix multiple** : plusieurs valeurs à la fois, sans Puce « Tous » : aucune Puce choisie veut dire toutes les valeurs. Presser une Puce choisie la retire.
-- **Retirable** : une valeur déjà choisie ailleurs (les Filtres actifs de la Barre de filtres, choisis dans un Choix multiple) ou saisie (les codes postaux de `pr-chip`), qu'on retire par son bouton `close`. Elle n'est pas un bouton bascule : elle a un fond `surface` et un filet `field-border`, et seul son bouton de retrait est interactif.
+- **Retirable** : une valeur déjà choisie ailleurs (les Filtres actifs de la Barre de filtres, choisis dans un Choix multiple) ou saisie (des codes postaux), qu'on retire par son bouton `close`. Elle n'est pas un bouton bascule : elle a un fond `surface` et un filet `field-border`, et seul son bouton de retrait est interactif.
 
-Dans l'app, un groupe plus large que l'écran défile à l'horizontale sur une ligne, la dernière Puce coupée au bord pour dire qu'il y en a d'autres, comme aujourd'hui. Sur le web, les Puces passent à la ligne.
+<!-- exemple puces-de-filtre:choix-multiple -->
+
+<!-- exemple puces-de-filtre:retirable -->
+
+Dans l'app, un groupe plus large que l'écran défile à l'horizontale sur une ligne, la dernière Puce coupée au bord pour dire qu'il y en a d'autres. Sur le web, les Puces passent à la ligne.
+
+<!-- exemple puces-de-filtre:app -->
 
 ## États
 
@@ -48,7 +60,9 @@ Dans l'app, un groupe plus large que l'écran défile à l'horizontale sur une l
 | Focus | inchangé | inchangé | inchangé | anneau double `focus` et `focus-backing`, instantané |
 | Désactivée | `background` | `text-muted` | 1 px tireté `field-border` | le tireté |
 
-Une valeur sans ligne n'est pas désactivée : elle reste pressable et mène à l'[État vide](etat-vide.md), ou disparaît du groupe si elle n'a jamais de ligne (comme `MyLicencesFilterChips`, qui ne se montre que si l'on a à la fois des licences payées et en cours). Le désactivé suit la Fondation [Couleur](../../socle/fondations/couleur.md) : jamais d'opacité globale.
+<!-- exemple puces-de-filtre:etats -->
+
+Une valeur sans ligne n'est pas désactivée : elle reste pressable et mène à l'[État vide](etat-vide.md), ou disparaît du groupe si elle n'a jamais de ligne (« Payées » et « En cours » ne se montrent que si l'on a des unes et des autres). Le désactivé suit la Fondation [Couleur](../../socle/fondations/couleur.md) : jamais d'opacité globale.
 
 ## Comportement
 
@@ -63,7 +77,7 @@ Une valeur sans ligne n'est pas désactivée : elle reste pressable et mène à 
 
 - **Règle** · Reflex · relecture : le libellé d'une Puce est la valeur filtrée, un ou deux mots (« Payées », « En cours »), sans verbe ni « Filtrer par ».
 - **Règle** · Reflex · relecture : la Puce par défaut d'un choix unique dit « Tous » ou « Toutes », accordée au nom des fiches filtrées.
-- **Règle** · Floor · lint `uppercase-in-source` : le libellé s'écrit en casse normale, et reste en casse normale à l'écran (`PartnerSectorChipBar` passe ses secteurs en capitales par `toUpperCase()`).
+- **Règle** · Floor · lint `uppercase-in-source` : le libellé s'écrit en casse normale, et reste en casse normale à l'écran.
 - **Règle** · Reflex · relecture : le bouton de retrait d'une Puce retirable se nomme par la valeur (« Retirer le filtre Football »).
 - **Règle** · Reflex · lint `context-vocabulary` : une valeur prend le mot de `CONTEXT.md` (« Plateau », pas « site »).
 
@@ -145,4 +159,13 @@ Le texte d'une Puce désactivée est exempt de contraste (WCAG 1.4.3) ; il tient
 |---|---|---|---|
 | Flutter | `WSFilterChips` | le code partagé des Applications (`webisport/lib/core/widgets/`), pas `webisport_design`, qui ne livre aucun widget (ADR 0011) | `FilterChip` de Material, habillé par le `ThemeData` du paquet (`chipTheme`), en `ListView` horizontale |
 | React | `FilterChips` | Webigestion (le paquet ne livre aucun Composant React, ADR 0011) | `<button type="button" aria-pressed>` natifs dans un `role="group"` (ADR 0013) |
-| PHP | `.ws-filter-chips` | le plugin, rendu par la Barre de filtres, à la place de `pr-chip` et des puces de `table-toolbar.js` | le même balisage ; sans script, chaque Puce est un lien qui pose sa valeur dans l'URL ; avec script, un bouton bascule (arbitrage de Victor, #24) |
+| PHP | `.ws-filter-chips` | le plugin, rendu par la Barre de filtres | le même balisage ; sans script, chaque Puce est un lien qui pose sa valeur dans l'URL ; avec script, un bouton bascule (arbitrage de Victor, #24) |
+
+## Migration
+
+Les Puces de filtre remplacent `LeagueFilter`, `MyLicencesFilterChips`, `PurchaseFilterChips`, `InscriptionStatusFiltersRow`, `PartnerSectorChipBar`, `WikiCategoryFilterBar` et `MuseumChoiceChips` dans l'app, `pr-chip` (ses codes postaux deviennent des Puces retirables) et les puces de `table-toolbar.js` dans le tableau de bord.
+
+- `MuseumChoiceChips` passe à un [Choix unique](choix-unique.md) ou à une [Case à cocher](case-a-cocher.md) à sa migration : il figure dans cette liste, mais c'est une réponse de formulaire.
+- Les six groupes de l'app sont aujourd'hui à choix unique, et défilent déjà à l'horizontale.
+- `MyLicencesFilterChips` ne se montre que si l'on a à la fois des licences payées et en cours : c'est gardé.
+- `PartnerSectorChipBar` passe ses secteurs en capitales par `toUpperCase()` : cela disparaît, le libellé reste en casse normale.

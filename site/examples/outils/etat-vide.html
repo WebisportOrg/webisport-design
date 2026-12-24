@@ -1,0 +1,75 @@
+<!-- exemple cas : Les trois cas : premier usage, aucun résultat, chargement échoué -->
+<!-- Premier usage -->
+<div class="ws-empty-state">
+  <span class="ws-empty-state__disc" aria-hidden="true"><span class="ws-icon ws-icon--groups"></span></span>
+  <h3 class="ws-empty-state__title">Aucun Club pour l’instant</h3>
+  <p class="ws-empty-state__text">Les Clubs que vous ajoutez se rangent ici, le plus récent en tête.</p>
+  <div class="ws-empty-state__action">
+    <button type="button" class="ws-button ws-button--secondary">
+      <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+      <span class="ws-button__label">Ajouter un Club</span>
+    </button>
+  </div>
+</div>
+
+<!-- Aucun résultat -->
+<div class="ws-empty-state">
+  <span class="ws-empty-state__disc" aria-hidden="true"><span class="ws-icon ws-icon--search_off"></span></span>
+  <h3 class="ws-empty-state__title">Aucun Club ne correspond à ces filtres</h3>
+  <p class="ws-empty-state__text">Retirez un filtre, ou cherchez un autre nom.</p>
+  <div class="ws-empty-state__action">
+    <button type="button" class="ws-button ws-button--secondary">
+      <span class="ws-button__label">Effacer les filtres</span>
+    </button>
+  </div>
+</div>
+
+<!-- Chargement échoué -->
+<div class="ws-empty-state ws-empty-state--failed">
+  <span class="ws-empty-state__disc" aria-hidden="true"><span class="ws-icon ws-icon--cloud_off"></span></span>
+  <h3 class="ws-empty-state__title">La liste des Clubs n’a pas pu se charger</h3>
+  <p class="ws-empty-state__text">Vérifiez la connexion, puis rechargez-la.</p>
+  <div class="ws-empty-state__action">
+    <button type="button" class="ws-button ws-button--secondary">
+      <span class="ws-button__label">Recharger la liste</span>
+    </button>
+  </div>
+</div>
+
+<!-- exemple ecran [fond] : À la place de tout un écran, avec l’action principale de la vue -->
+<div class="ws-empty-state ws-empty-state--screen">
+  <span class="ws-empty-state__disc" aria-hidden="true"><span class="ws-icon ws-icon--assignment"></span></span>
+  <h2 class="ws-empty-state__title">Aucune convocation pour l’instant</h2>
+  <p class="ws-empty-state__text">Choisissez un match et ses joueurs&nbsp;: chacun reçoit sa convocation.</p>
+  <div class="ws-empty-state__action">
+    <button type="button" class="ws-button">
+      <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+      <span class="ws-button__label">Créer une convocation</span>
+    </button>
+  </div>
+</div>
+
+<!-- exemple sans-action : Sans action, quand la personne ne peut pas le remplir -->
+<div class="ws-empty-state">
+  <span class="ws-empty-state__disc" aria-hidden="true"><span class="ws-icon ws-icon--assignment"></span></span>
+  <h3 class="ws-empty-state__title">Aucune convocation pour l’instant</h3>
+  <p class="ws-empty-state__text">Le FC Exemple vous convoquera ici.</p>
+</div>
+
+<!-- exemple app [app, fond] : Dans l’app, avec les bandes si l’en-tête n’en porte pas -->
+<div class="ws-empty-state ws-empty-state--screen">
+  <svg class="ws-empty-state__bands" viewBox="0 0 120 56" aria-hidden="true">
+    <path d="M4.8 6.7 69.6 26.2" /><circle cx="81.6" cy="29.8" r="4.4" />
+    <g class="ws-empty-state__mark"><path d="M16.8 27.4 84 47.6" /><circle cx="96" cy="51.2" r="4.4" /></g>
+    <path d="M4.8 48.2 76.8 69.8" /><circle cx="88.8" cy="73.4" r="4.4" />
+  </svg>
+  <span class="ws-empty-state__disc" aria-hidden="true"><span class="ws-icon ws-icon--groups"></span></span>
+  <h2 class="ws-empty-state__title">Aucun groupe pour l’instant</h2>
+  <p class="ws-empty-state__text">Un groupe rassemble les joueurs d’une équipe.</p>
+  <div class="ws-empty-state__action">
+    <button type="button" class="ws-button ws-button--secondary">
+      <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+      <span class="ws-button__label">Ajouter un groupe</span>
+    </button>
+  </div>
+</div>

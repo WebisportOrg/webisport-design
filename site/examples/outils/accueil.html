@@ -1,0 +1,1108 @@
+<!-- exemple tableau-de-bord [large, bord, fond] : L’Accueil d’un tableau de bord : ce qui presse, les chiffres clés, puis des Cartes de vraies informations -->
+<div class="ws-shell">
+  <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
+  <header class="ws-sidebar">
+    <div class="ws-sidebar__panel">
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <nav class="ws-sidebar__nav" aria-label="Navigation principale">
+        <ul class="ws-sidebar__entries">
+          <li>
+            <a class="ws-sidebar__entry" href="/accueil" aria-current="page">
+              <span class="ws-icon ws-icon--home-plein" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Accueil</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/inscriptions">
+              <span class="ws-icon ws-icon--groups" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Inscriptions</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/evenements">
+              <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Événements</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/paiements">
+              <span class="ws-icon ws-icon--payments" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Paiements</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <button type="button" class="ws-button ws-button--on-chrome ws-sidebar__assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+        <span class="ws-button__label">Ouvrir l’Assistant</span>
+      </button>
+      <div class="ws-sidebar__foot">
+        <p class="ws-sidebar__demo">Données fictives</p>
+        <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
+          <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+          <span class="ws-sidebar__label">Nadia Ferrand</span>
+        </button>
+        <div class="ws-menu" id="personne-menu" popover role="menu" aria-labelledby="personne">
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+            <span class="ws-icon ws-icon--logout" aria-hidden="true"></span>
+            Se déconnecter
+          </button>
+        </div>
+        <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__fold" aria-expanded="true">
+          <span class="ws-icon ws-icon--left_panel_close" aria-hidden="true"></span>
+          <span class="ws-button__label">Replier la navigation</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-sidebar__bar">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir la navigation" aria-haspopup="dialog" data-open>
+        <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+      </button>
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir l’Assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog class="ws-sidebar__drawer" aria-label="Navigation principale">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Fermer la navigation" data-close>
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </dialog>
+  </header>
+  <main class="ws-shell__main" id="contenu" tabindex="-1">
+    <header class="ws-page-header">
+      <div class="ws-page-header__main">
+        <h1 class="ws-page-header__title">Tableau de bord</h1>
+        <p class="ws-page-header__line">Inscriptions et cotisations, saison 2026-2027</p>
+      </div>
+      <div class="ws-page-header__actions">
+        <button type="button" class="ws-button">
+          <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+          <span class="ws-button__label">Ajouter un licencié</span>
+        </button>
+        <button type="button" class="ws-button ws-button--secondary">
+          <span class="ws-button__label">Importer Footclub</span>
+        </button>
+      </div>
+    </header>
+    <div class="ws-notice ws-notice--warning">
+      <span class="ws-icon ws-icon--warning ws-notice__icon" aria-hidden="true"></span>
+      <div class="ws-notice__body">
+        <p class="ws-notice__title">4 matchs à venir n’ont pas d’équipe</p>
+        <p>Les éducateurs ne peuvent pas convoquer tant que leur Épreuve n’est pas rattachée.</p>
+      </div>
+      <div class="ws-notice__action">
+        <button type="button" class="ws-button ws-button--secondary">
+          <span class="ws-button__label">Rattacher les équipes</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-number-band">
+      <ul class="ws-number-band__cards ws-number-band__cards--6" aria-label="Chiffres de la saison">
+        <li>
+          <a class="ws-number-card" href="/licencies">
+            <span class="ws-visually-hidden">70 Licenciés, saison 2026-2027, Voir</span>
+            <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--groups"></span></span>
+            <span class="ws-number-card__value" aria-hidden="true">70</span>
+            <span class="ws-number-card__label" aria-hidden="true">Licenciés</span>
+            <span class="ws-number-card__detail" aria-hidden="true">saison 2026-2027</span>
+            <span class="ws-number-card__cue" aria-hidden="true"><span class="ws-icon ws-icon--arrow_forward"></span><span class="ws-number-card__cue-text">Voir</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="ws-number-card ws-number-card--online" href="/comptes">
+            <span class="ws-visually-hidden">70 Comptes app, tous les licenciés, Voir</span>
+            <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--smartphone"></span></span>
+            <span class="ws-number-card__value" aria-hidden="true">70</span>
+            <span class="ws-number-card__label" aria-hidden="true">Comptes app</span>
+            <span class="ws-number-card__detail" aria-hidden="true">tous les licenciés</span>
+            <span class="ws-number-card__cue" aria-hidden="true"><span class="ws-icon ws-icon--arrow_forward"></span><span class="ws-number-card__cue-text">Voir</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="ws-number-card ws-number-card--error" href="/dossiers">
+            <span class="ws-visually-hidden">1 Dossier refusé, à reprendre, Voir</span>
+            <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--error"></span></span>
+            <span class="ws-number-card__value" aria-hidden="true">1</span>
+            <span class="ws-number-card__label" aria-hidden="true">Dossier refusé</span>
+            <span class="ws-number-card__detail" aria-hidden="true">à reprendre</span>
+            <span class="ws-number-card__cue" aria-hidden="true"><span class="ws-icon ws-icon--arrow_forward"></span><span class="ws-number-card__cue-text">Voir</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="ws-number-card ws-number-card--success" href="/paiements">
+            <span class="ws-visually-hidden">10&nbsp;400&nbsp;€ Encaissé, 54 licenciés, Voir</span>
+            <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--euro"></span></span>
+            <span class="ws-number-card__value" aria-hidden="true">10&nbsp;400&nbsp;€</span>
+            <span class="ws-number-card__label" aria-hidden="true">Encaissé</span>
+            <span class="ws-number-card__detail" aria-hidden="true">54 licenciés</span>
+            <span class="ws-number-card__cue" aria-hidden="true"><span class="ws-icon ws-icon--arrow_forward"></span><span class="ws-number-card__cue-text">Voir</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="ws-number-card ws-number-card--upcoming" href="/echeances">
+            <span class="ws-visually-hidden">100&nbsp;€ Programmé, 1 échéance, Voir</span>
+            <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--event"></span></span>
+            <span class="ws-number-card__value" aria-hidden="true">100&nbsp;€</span>
+            <span class="ws-number-card__label" aria-hidden="true">Programmé</span>
+            <span class="ws-number-card__detail" aria-hidden="true">1 échéance</span>
+            <span class="ws-number-card__cue" aria-hidden="true"><span class="ws-icon ws-icon--arrow_forward"></span><span class="ws-number-card__cue-text">Voir</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="ws-number-card ws-number-card--warning" href="/reste">
+            <span class="ws-visually-hidden">3&nbsp;240&nbsp;€ Reste à encaisser, 16 licenciés, Voir</span>
+            <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--hourglass_empty"></span></span>
+            <span class="ws-number-card__value" aria-hidden="true">3&nbsp;240&nbsp;€</span>
+            <span class="ws-number-card__label" aria-hidden="true">Reste à encaisser</span>
+            <span class="ws-number-card__detail" aria-hidden="true">16 licenciés</span>
+            <span class="ws-number-card__cue" aria-hidden="true"><span class="ws-icon ws-icon--arrow_forward"></span><span class="ws-number-card__cue-text">Voir</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="ws-home__row ws-home__row--2">
+      <section class="ws-card" aria-labelledby="recouvrement">
+        <div class="ws-section-title ws-section-title--card">
+          <h2 class="ws-section-title__text" id="recouvrement">Recouvrement des cotisations</h2>
+        </div>
+        <div class="ws-card__body">
+          <div class="ws-progress ws-progress--success" style="--progress: 76">
+            <div class="ws-progress__head">
+              <span class="ws-progress__label" id="encaisse">Cotisations encaissées</span>
+              <span class="ws-progress__value" aria-hidden="true">76&nbsp;% de 13&nbsp;740&nbsp;€ attendus</span>
+            </div>
+            <progress class="ws-visually-hidden" value="76" max="100" aria-labelledby="encaisse" aria-valuetext="76&nbsp;% de 13&nbsp;740&nbsp;€ attendus"></progress>
+            <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+          </div>
+          <div class="ws-definition-list">
+            <dl class="ws-definition-list__pairs">
+              <div class="ws-definition-list__pair">
+                <dt class="ws-definition-list__term">Attendu</dt>
+                <dd class="ws-definition-list__value">13&nbsp;740&nbsp;€</dd>
+              </div>
+              <div class="ws-definition-list__pair">
+                <dt class="ws-definition-list__term">Encaissé</dt>
+                <dd class="ws-definition-list__value">10&nbsp;400&nbsp;€</dd>
+              </div>
+              <div class="ws-definition-list__pair">
+                <dt class="ws-definition-list__term">Programmé</dt>
+                <dd class="ws-definition-list__value">100&nbsp;€</dd>
+              </div>
+              <div class="ws-definition-list__pair">
+                <dt class="ws-definition-list__term">Reste à encaisser</dt>
+                <dd class="ws-definition-list__value">3&nbsp;240&nbsp;€</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+      <section class="ws-card" aria-labelledby="parcours">
+        <div class="ws-section-title ws-section-title--card">
+          <h2 class="ws-section-title__text" id="parcours">Parcours d’inscription</h2>
+        </div>
+        <div class="ws-card__body">
+          <div class="ws-progress" style="--progress: 100.0">
+            <div class="ws-progress__head">
+              <span class="ws-progress__label" id="parcours-1">Comptes créés</span>
+              <span class="ws-progress__value" aria-hidden="true">70 sur 70</span>
+            </div>
+            <progress class="ws-visually-hidden" value="70" max="70" aria-labelledby="parcours-1" aria-valuetext="70 sur 70"></progress>
+            <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+          </div>
+          <div class="ws-progress" style="--progress: 97.1">
+            <div class="ws-progress__head">
+              <span class="ws-progress__label" id="parcours-2">Dossiers commencés</span>
+              <span class="ws-progress__value" aria-hidden="true">68 sur 70</span>
+            </div>
+            <progress class="ws-visually-hidden" value="68" max="70" aria-labelledby="parcours-2" aria-valuetext="68 sur 70"></progress>
+            <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+          </div>
+          <div class="ws-progress" style="--progress: 87.1">
+            <div class="ws-progress__head">
+              <span class="ws-progress__label" id="parcours-3">Documents envoyés</span>
+              <span class="ws-progress__value" aria-hidden="true">61 sur 70</span>
+            </div>
+            <progress class="ws-visually-hidden" value="61" max="70" aria-labelledby="parcours-3" aria-valuetext="61 sur 70"></progress>
+            <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+          </div>
+          <div class="ws-progress" style="--progress: 82.9">
+            <div class="ws-progress__head">
+              <span class="ws-progress__label" id="parcours-4">Dossiers validés</span>
+              <span class="ws-progress__value" aria-hidden="true">58 sur 70</span>
+            </div>
+            <progress class="ws-visually-hidden" value="58" max="70" aria-labelledby="parcours-4" aria-valuetext="58 sur 70"></progress>
+            <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+          </div>
+          <div class="ws-progress" style="--progress: 77.1">
+            <div class="ws-progress__head">
+              <span class="ws-progress__label" id="parcours-5">Cotisations payées</span>
+              <span class="ws-progress__value" aria-hidden="true">54 sur 70</span>
+            </div>
+            <progress class="ws-visually-hidden" value="54" max="70" aria-labelledby="parcours-5" aria-valuetext="54 sur 70"></progress>
+            <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="ws-home__row ws-home__row--3">
+      <section class="ws-card" aria-labelledby="cheques">
+        <div class="ws-section-title ws-section-title--card">
+          <h2 class="ws-section-title__text" id="cheques">Chèques à remettre</h2>
+        </div>
+        <ul class="ws-home__lines" aria-labelledby="cheques">
+          <li class="ws-home__line">
+            <div>
+              <p>Remise du 4&nbsp;décembre</p>
+              <p class="ws-home__detail">3 chèques, 360&nbsp;€</p>
+            </div>
+            <span class="ws-status ws-status--error">
+              <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+              En retard
+            </span>
+          </li>
+          <li class="ws-home__line">
+            <div>
+              <p>Remise du 5&nbsp;janvier</p>
+              <p class="ws-home__detail">1 chèque, 100&nbsp;€</p>
+            </div>
+            <span class="ws-status ws-status--upcoming">
+              <span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span>
+              Programmée
+            </span>
+          </li>
+        </ul>
+      </section>
+      <section class="ws-card" aria-labelledby="modes">
+        <div class="ws-section-title ws-section-title--card">
+          <h2 class="ws-section-title__text" id="modes">Modes de paiement</h2>
+        </div>
+        <div class="ws-card__body">
+          <p class="ws-card__secondary">Part des 10&nbsp;400&nbsp;€ encaissés</p>
+          <div class="ws-progress ws-progress--ring ws-progress--online" style="--progress: 91">
+            <div class="ws-progress__ring" aria-hidden="true">
+              <svg class="ws-progress__drawing" viewBox="0 0 56 56">
+                <circle cx="28" cy="28" r="25" />
+                <circle class="ws-progress__part" cx="28" cy="28" r="25" pathLength="100" />
+              </svg>
+              <span class="ws-progress__value" aria-hidden="true">91&nbsp;%</span>
+            </div>
+            <div>
+              <p class="ws-progress__label" id="mode-app">L’app</p>
+              <p class="ws-progress__detail">9&nbsp;464&nbsp;€</p>
+            </div>
+            <progress class="ws-visually-hidden" value="91" max="100" aria-labelledby="mode-app" aria-valuetext="91&nbsp;%"></progress>
+          </div>
+          <div class="ws-progress ws-progress--ring" style="--progress: 6">
+            <div class="ws-progress__ring" aria-hidden="true">
+              <svg class="ws-progress__drawing" viewBox="0 0 56 56">
+                <circle cx="28" cy="28" r="25" />
+                <circle class="ws-progress__part" cx="28" cy="28" r="25" pathLength="100" />
+              </svg>
+              <span class="ws-progress__value" aria-hidden="true">6&nbsp;%</span>
+            </div>
+            <div>
+              <p class="ws-progress__label" id="mode-cheque">Chèque</p>
+              <p class="ws-progress__detail">624&nbsp;€</p>
+            </div>
+            <progress class="ws-visually-hidden" value="6" max="100" aria-labelledby="mode-cheque" aria-valuetext="6&nbsp;%"></progress>
+          </div>
+          <div class="ws-progress ws-progress--ring" style="--progress: 3">
+            <div class="ws-progress__ring" aria-hidden="true">
+              <svg class="ws-progress__drawing" viewBox="0 0 56 56">
+                <circle cx="28" cy="28" r="25" />
+                <circle class="ws-progress__part" cx="28" cy="28" r="25" pathLength="100" />
+              </svg>
+              <span class="ws-progress__value" aria-hidden="true">3&nbsp;%</span>
+            </div>
+            <div>
+              <p class="ws-progress__label" id="mode-autres">Autres modes</p>
+              <p class="ws-progress__detail">312&nbsp;€</p>
+            </div>
+            <progress class="ws-visually-hidden" value="3" max="100" aria-labelledby="mode-autres" aria-valuetext="3&nbsp;%"></progress>
+          </div>
+        </div>
+      </section>
+      <section class="ws-card" aria-labelledby="restent">
+        <div class="ws-section-title ws-section-title--card">
+          <h2 class="ws-section-title__text" id="restent">Restent à payer</h2>
+        </div>
+        <ul class="ws-home__lines" aria-labelledby="restent">
+          <li class="ws-home__line">
+            <span class="ws-avatar ws-avatar--32" aria-hidden="true">LC</span>
+            <div>
+              <p>Lina Castel</p>
+              <p class="ws-home__detail">U13</p>
+            </div>
+            <span class="ws-home__amount">160&nbsp;€</span>
+          </li>
+          <li class="ws-home__line">
+            <span class="ws-avatar ws-avatar--32" aria-hidden="true">GA</span>
+            <div>
+              <p>Gilles Aubry</p>
+              <p class="ws-home__detail">U15</p>
+            </div>
+            <span class="ws-home__amount">120&nbsp;€</span>
+          </li>
+          <li class="ws-home__line">
+            <span class="ws-avatar ws-avatar--32" aria-hidden="true">MF</span>
+            <div>
+              <p>Maya Fontaine</p>
+              <p class="ws-home__detail">U13 F</p>
+            </div>
+            <span class="ws-home__amount">80&nbsp;€</span>
+          </li>
+          <li class="ws-home__line">
+            <span class="ws-avatar ws-avatar--32" aria-hidden="true">SK</span>
+            <div>
+              <p>Sonia de Keller</p>
+              <p class="ws-home__detail">Seniors</p>
+            </div>
+            <span class="ws-home__amount">60&nbsp;€</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+    <section class="ws-card ws-card--table" aria-labelledby="derniers">
+      <div class="ws-section-title ws-section-title--card">
+        <h2 class="ws-section-title__text" id="derniers">Derniers paiements</h2>
+        <div class="ws-section-title__action">
+          <a class="ws-link ws-link--standalone" href="/paiements">Tout voir<span class="ws-visually-hidden">&nbsp;: Derniers paiements</span></a>
+        </div>
+      </div>
+      <div class="ws-table">
+        <table class="ws-table__table" role="table">
+          <caption><span class="ws-visually-hidden">Derniers paiements</span></caption>
+          <thead class="ws-table__head" role="rowgroup">
+            <tr class="ws-table__row" role="row">
+              <th class="ws-table__header" scope="col" role="columnheader">Licencié</th>
+              <th class="ws-table__header" scope="col" role="columnheader">Date</th>
+              <th class="ws-table__header" scope="col" role="columnheader">Mode</th>
+              <th class="ws-table__header ws-table__header--numeric" scope="col" role="columnheader">Montant</th>
+              <th class="ws-table__header" scope="col" role="columnheader">État</th>
+            </tr>
+          </thead>
+          <tbody class="ws-table__body" role="rowgroup">
+            <tr class="ws-table__row" role="row">
+              <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+                <div class="ws-table__identity">
+                  <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+                  <div>
+                    <a class="ws-link ws-link--standalone" href="/paiements/nadia-ferrand">Nadia Ferrand</a>
+                  </div>
+                </div>
+              </th>
+              <td class="ws-table__cell" role="cell"><time datetime="2026-12-14">14&nbsp;décembre</time></td>
+              <td class="ws-table__cell" role="cell">App</td>
+              <td class="ws-table__cell ws-table__cell--numeric" role="cell">180&nbsp;€</td>
+              <td class="ws-table__cell" role="cell">
+                <span class="ws-status ws-status--success">
+                  <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+                  Encaissé
+                </span>
+              </td>
+            </tr>
+            <tr class="ws-table__row" role="row">
+              <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+                <div class="ws-table__identity">
+                  <span class="ws-avatar ws-avatar--32" aria-hidden="true">MF</span>
+                  <div>
+                    <a class="ws-link ws-link--standalone" href="/paiements/maya-fontaine">Maya Fontaine</a>
+                  </div>
+                </div>
+              </th>
+              <td class="ws-table__cell" role="cell"><time datetime="2026-12-12">12&nbsp;décembre</time></td>
+              <td class="ws-table__cell" role="cell">App</td>
+              <td class="ws-table__cell ws-table__cell--numeric" role="cell">80&nbsp;€</td>
+              <td class="ws-table__cell" role="cell">
+                <span class="ws-status ws-status--success">
+                  <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+                  Encaissé
+                </span>
+              </td>
+            </tr>
+            <tr class="ws-table__row" role="row">
+              <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+                <div class="ws-table__identity">
+                  <span class="ws-avatar ws-avatar--32" aria-hidden="true">GA</span>
+                  <div>
+                    <a class="ws-link ws-link--standalone" href="/paiements/gilles-aubry">Gilles Aubry</a>
+                  </div>
+                </div>
+              </th>
+              <td class="ws-table__cell" role="cell"><time datetime="2026-12-11">11&nbsp;décembre</time></td>
+              <td class="ws-table__cell" role="cell">Chèque</td>
+              <td class="ws-table__cell ws-table__cell--numeric" role="cell">100&nbsp;€</td>
+              <td class="ws-table__cell" role="cell">
+                <span class="ws-status ws-status--upcoming">
+                  <span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span>
+                  Programmé
+                </span>
+              </td>
+            </tr>
+            <tr class="ws-table__row" role="row">
+              <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+                <div class="ws-table__identity">
+                  <span class="ws-avatar ws-avatar--32" aria-hidden="true">LC</span>
+                  <div>
+                    <a class="ws-link ws-link--standalone" href="/paiements/lina-castel">Lina Castel</a>
+                  </div>
+                </div>
+              </th>
+              <td class="ws-table__cell" role="cell"><time datetime="2026-12-09">9&nbsp;décembre</time></td>
+              <td class="ws-table__cell" role="cell">App</td>
+              <td class="ws-table__cell ws-table__cell--numeric" role="cell">40&nbsp;€</td>
+              <td class="ws-table__cell" role="cell">
+                <span class="ws-status ws-status--success">
+                  <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+                  Encaissé
+                </span>
+              </td>
+            </tr>
+            <tr class="ws-table__row" role="row">
+              <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+                <div class="ws-table__identity">
+                  <span class="ws-avatar ws-avatar--32" aria-hidden="true">SK</span>
+                  <div>
+                    <a class="ws-link ws-link--standalone" href="/paiements/sonia-de-keller">Sonia de Keller</a>
+                  </div>
+                </div>
+              </th>
+              <td class="ws-table__cell" role="cell"><time datetime="2026-12-08">8&nbsp;décembre</time></td>
+              <td class="ws-table__cell" role="cell">Espèces</td>
+              <td class="ws-table__cell ws-table__cell--numeric" role="cell">60&nbsp;€</td>
+              <td class="ws-table__cell" role="cell">
+                <span class="ws-status ws-status--success">
+                  <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+                  Encaissé
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div class="ws-toast-region" role="status"></div>
+</div>
+
+<!-- exemple telephone [telephone, bord, fond] : Au téléphone : une seule colonne, l’alerte et les chiffres clés d’abord -->
+<div class="ws-shell">
+  <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
+  <header class="ws-sidebar">
+    <div class="ws-sidebar__panel">
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <nav class="ws-sidebar__nav" aria-label="Navigation principale">
+        <ul class="ws-sidebar__entries">
+          <li>
+            <a class="ws-sidebar__entry" href="/accueil" aria-current="page">
+              <span class="ws-icon ws-icon--home-plein" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Accueil</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/inscriptions">
+              <span class="ws-icon ws-icon--groups" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Inscriptions</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/evenements">
+              <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Événements</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/paiements">
+              <span class="ws-icon ws-icon--payments" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Paiements</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <button type="button" class="ws-button ws-button--on-chrome ws-sidebar__assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+        <span class="ws-button__label">Ouvrir l’Assistant</span>
+      </button>
+      <div class="ws-sidebar__foot">
+        <p class="ws-sidebar__demo">Données fictives</p>
+        <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
+          <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+          <span class="ws-sidebar__label">Nadia Ferrand</span>
+        </button>
+        <div class="ws-menu" id="personne-menu" popover role="menu" aria-labelledby="personne">
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+            <span class="ws-icon ws-icon--logout" aria-hidden="true"></span>
+            Se déconnecter
+          </button>
+        </div>
+        <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__fold" aria-expanded="true">
+          <span class="ws-icon ws-icon--left_panel_close" aria-hidden="true"></span>
+          <span class="ws-button__label">Replier la navigation</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-sidebar__bar">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir la navigation" aria-haspopup="dialog" data-open>
+        <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+      </button>
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir l’Assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog class="ws-sidebar__drawer" aria-label="Navigation principale">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Fermer la navigation" data-close>
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </dialog>
+  </header>
+  <main class="ws-shell__main" id="contenu" tabindex="-1">
+    <header class="ws-page-header">
+      <div class="ws-page-header__main">
+        <h1 class="ws-page-header__title">Tableau de bord</h1>
+        <p class="ws-page-header__line">Inscriptions et cotisations, saison 2026-2027</p>
+      </div>
+      <div class="ws-page-header__actions">
+        <button type="button" class="ws-button">
+          <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+          <span class="ws-button__label">Ajouter un licencié</span>
+        </button>
+        <button type="button" class="ws-button ws-button--secondary">
+          <span class="ws-button__label">Importer Footclub</span>
+        </button>
+      </div>
+    </header>
+    <div class="ws-notice ws-notice--warning">
+      <span class="ws-icon ws-icon--warning ws-notice__icon" aria-hidden="true"></span>
+      <div class="ws-notice__body">
+        <p class="ws-notice__title">4 matchs à venir n’ont pas d’équipe</p>
+        <p>Les éducateurs ne peuvent pas convoquer tant que leur Épreuve n’est pas rattachée.</p>
+      </div>
+      <div class="ws-notice__action">
+        <button type="button" class="ws-button ws-button--secondary">
+          <span class="ws-button__label">Rattacher les équipes</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-number-band">
+      <ul class="ws-number-band__cards ws-number-band__cards--4" aria-label="Chiffres de la saison">
+        <li>
+          <a class="ws-number-card ws-number-card--success" href="/paiements">
+            <span class="ws-visually-hidden">10&nbsp;400&nbsp;€ Encaissé, 54 licenciés, Voir</span>
+            <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--euro"></span></span>
+            <span class="ws-number-card__value" aria-hidden="true">10&nbsp;400&nbsp;€</span>
+            <span class="ws-number-card__label" aria-hidden="true">Encaissé</span>
+            <span class="ws-number-card__detail" aria-hidden="true">54 licenciés</span>
+            <span class="ws-number-card__cue" aria-hidden="true"><span class="ws-icon ws-icon--arrow_forward"></span><span class="ws-number-card__cue-text">Voir</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="ws-number-card ws-number-card--upcoming" href="/echeances">
+            <span class="ws-visually-hidden">100&nbsp;€ Programmé, 1 échéance, Voir</span>
+            <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--event"></span></span>
+            <span class="ws-number-card__value" aria-hidden="true">100&nbsp;€</span>
+            <span class="ws-number-card__label" aria-hidden="true">Programmé</span>
+            <span class="ws-number-card__detail" aria-hidden="true">1 échéance</span>
+            <span class="ws-number-card__cue" aria-hidden="true"><span class="ws-icon ws-icon--arrow_forward"></span><span class="ws-number-card__cue-text">Voir</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="ws-number-card ws-number-card--warning" href="/reste">
+            <span class="ws-visually-hidden">3&nbsp;240&nbsp;€ Reste à encaisser, 16 licenciés, Voir</span>
+            <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--hourglass_empty"></span></span>
+            <span class="ws-number-card__value" aria-hidden="true">3&nbsp;240&nbsp;€</span>
+            <span class="ws-number-card__label" aria-hidden="true">Reste à encaisser</span>
+            <span class="ws-number-card__detail" aria-hidden="true">16 licenciés</span>
+            <span class="ws-number-card__cue" aria-hidden="true"><span class="ws-icon ws-icon--arrow_forward"></span><span class="ws-number-card__cue-text">Voir</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="ws-number-card" href="/licencies">
+            <span class="ws-visually-hidden">70 Licenciés, saison 2026-2027, Voir</span>
+            <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--groups"></span></span>
+            <span class="ws-number-card__value" aria-hidden="true">70</span>
+            <span class="ws-number-card__label" aria-hidden="true">Licenciés</span>
+            <span class="ws-number-card__detail" aria-hidden="true">saison 2026-2027</span>
+            <span class="ws-number-card__cue" aria-hidden="true"><span class="ws-icon ws-icon--arrow_forward"></span><span class="ws-number-card__cue-text">Voir</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <section class="ws-card" aria-labelledby="recouvrement">
+      <div class="ws-section-title ws-section-title--card">
+        <h2 class="ws-section-title__text" id="recouvrement">Recouvrement des cotisations</h2>
+      </div>
+      <div class="ws-card__body">
+        <div class="ws-progress ws-progress--success" style="--progress: 76">
+          <div class="ws-progress__head">
+            <span class="ws-progress__label" id="encaisse">Cotisations encaissées</span>
+            <span class="ws-progress__value" aria-hidden="true">76&nbsp;% de 13&nbsp;740&nbsp;€ attendus</span>
+          </div>
+          <progress class="ws-visually-hidden" value="76" max="100" aria-labelledby="encaisse" aria-valuetext="76&nbsp;% de 13&nbsp;740&nbsp;€ attendus"></progress>
+          <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+        </div>
+        <div class="ws-definition-list">
+          <dl class="ws-definition-list__pairs">
+            <div class="ws-definition-list__pair">
+              <dt class="ws-definition-list__term">Attendu</dt>
+              <dd class="ws-definition-list__value">13&nbsp;740&nbsp;€</dd>
+            </div>
+            <div class="ws-definition-list__pair">
+              <dt class="ws-definition-list__term">Encaissé</dt>
+              <dd class="ws-definition-list__value">10&nbsp;400&nbsp;€</dd>
+            </div>
+            <div class="ws-definition-list__pair">
+              <dt class="ws-definition-list__term">Programmé</dt>
+              <dd class="ws-definition-list__value">100&nbsp;€</dd>
+            </div>
+            <div class="ws-definition-list__pair">
+              <dt class="ws-definition-list__term">Reste à encaisser</dt>
+              <dd class="ws-definition-list__value">3&nbsp;240&nbsp;€</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section class="ws-card" aria-labelledby="restent">
+      <div class="ws-section-title ws-section-title--card">
+        <h2 class="ws-section-title__text" id="restent">Restent à payer</h2>
+      </div>
+      <ul class="ws-home__lines" aria-labelledby="restent">
+        <li class="ws-home__line">
+          <span class="ws-avatar ws-avatar--32" aria-hidden="true">LC</span>
+          <div>
+            <p>Lina Castel</p>
+            <p class="ws-home__detail">U13</p>
+          </div>
+          <span class="ws-home__amount">160&nbsp;€</span>
+        </li>
+        <li class="ws-home__line">
+          <span class="ws-avatar ws-avatar--32" aria-hidden="true">GA</span>
+          <div>
+            <p>Gilles Aubry</p>
+            <p class="ws-home__detail">U15</p>
+          </div>
+          <span class="ws-home__amount">120&nbsp;€</span>
+        </li>
+        <li class="ws-home__line">
+          <span class="ws-avatar ws-avatar--32" aria-hidden="true">MF</span>
+          <div>
+            <p>Maya Fontaine</p>
+            <p class="ws-home__detail">U13 F</p>
+          </div>
+          <span class="ws-home__amount">80&nbsp;€</span>
+        </li>
+        <li class="ws-home__line">
+          <span class="ws-avatar ws-avatar--32" aria-hidden="true">SK</span>
+          <div>
+            <p>Sonia de Keller</p>
+            <p class="ws-home__detail">Seniors</p>
+          </div>
+          <span class="ws-home__amount">60&nbsp;€</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <div class="ws-toast-region" role="status"></div>
+</div>
+
+<!-- exemple app [app, bord, fond, hauteur 760] : Dans l’app : le titre est dans le chrome, et des lignes remplacent la Table -->
+<div class="ws-app">
+  <header class="ws-app__chrome">
+    <div class="ws-app__tools">
+      <div class="ws-app__actions">
+        <button type="button" class="ws-button ws-button--on-chrome ws-button--icon" aria-label="Ouvrir les notifications">
+          <span class="ws-icon ws-icon--notifications" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <h1 class="ws-app__title">Accueil</h1>
+    <svg class="ws-page-header__bands" viewBox="0 0 96 70" aria-hidden="true">
+      <g class="ws-page-header__accent"><path d="M3.8 8.4 55.7 24" /><path d="M67.7 27.6h.01" /></g>
+      <path d="M13.4 34.3 67.2 50.4" /><path d="M79.2 54h.01" />
+      <path d="M3.8 60.2 61.4 77.5" /><path d="M73.4 81.1h.01" />
+    </svg>
+  </header>
+  <main class="ws-app__main">
+    <span class="ws-crest ws-crest--straddling ws-app__crest"><img src="{{identite.image}}" alt="{{identite.alt}}" /></span>
+    <div class="ws-notice ws-notice--warning">
+      <span class="ws-icon ws-icon--warning ws-notice__icon" aria-hidden="true"></span>
+      <div class="ws-notice__body">
+        <p class="ws-notice__title">Une convocation attend votre réponse</p>
+        <p>Samedi, U13 contre l’U.S. de Valbourg.</p>
+      </div>
+      <div class="ws-notice__action">
+        <button type="button" class="ws-button ws-button--secondary">
+          <span class="ws-button__label">Répondre à la convocation</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-number-band">
+      <ul class="ws-number-band__cards ws-number-band__cards--2" aria-label="Chiffres de la saison">
+        <li>
+          <a class="ws-number-card" href="/matchs">
+            <span class="ws-visually-hidden">12 Matchs joués, saison 2026-2027, Voir</span>
+            <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--terrain"></span></span>
+            <span class="ws-number-card__value" aria-hidden="true">12</span>
+            <span class="ws-number-card__label" aria-hidden="true">Matchs joués</span>
+            <span class="ws-number-card__detail" aria-hidden="true">saison 2026-2027</span>
+            <span class="ws-number-card__cue" aria-hidden="true"><span class="ws-icon ws-icon--arrow_forward"></span><span class="ws-number-card__cue-text">Voir</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="ws-number-card ws-number-card--success" href="/cotisation">
+            <span class="ws-visually-hidden">80&nbsp;€ Payé, sur 240&nbsp;€, Voir</span>
+            <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--euro"></span></span>
+            <span class="ws-number-card__value" aria-hidden="true">80&nbsp;€</span>
+            <span class="ws-number-card__label" aria-hidden="true">Payé</span>
+            <span class="ws-number-card__detail" aria-hidden="true">sur 240&nbsp;€</span>
+            <span class="ws-number-card__cue" aria-hidden="true"><span class="ws-icon ws-icon--arrow_forward"></span><span class="ws-number-card__cue-text">Voir</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <section class="ws-card" aria-labelledby="rdv">
+      <div class="ws-section-title ws-section-title--card">
+        <h2 class="ws-section-title__text" id="rdv">Prochains rendez-vous</h2>
+      </div>
+      <ul class="ws-home__lines" aria-labelledby="rdv">
+        <li class="ws-home__line">
+          <div>
+            <p>Entraînement U13</p>
+            <p class="ws-home__detail">Stade municipal, 17&nbsp;h&nbsp;30</p>
+          </div>
+          <span class="ws-home__amount">mercredi</span>
+        </li>
+        <li class="ws-home__line">
+          <div>
+            <p>U.S. de Valbourg</p>
+            <p class="ws-home__detail">Stade municipal, 14&nbsp;h</p>
+          </div>
+          <span class="ws-home__amount">samedi</span>
+        </li>
+      </ul>
+    </section>
+    <section class="ws-card" aria-labelledby="cotisation">
+      <div class="ws-section-title ws-section-title--card">
+        <h2 class="ws-section-title__text" id="cotisation">Cotisation</h2>
+      </div>
+      <div class="ws-card__body">
+        <div class="ws-progress ws-progress--success" style="--progress: 33.3">
+          <div class="ws-progress__head">
+            <span class="ws-progress__label" id="cotisation-payee">Payé</span>
+            <span class="ws-progress__value" aria-hidden="true">80&nbsp;€ sur 240&nbsp;€</span>
+          </div>
+          <progress class="ws-visually-hidden" value="80" max="240" aria-labelledby="cotisation-payee" aria-valuetext="80&nbsp;€ sur 240&nbsp;€"></progress>
+          <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <nav class="ws-app__nav" aria-label="Navigation principale">
+    <ul class="ws-app__destinations">
+      <li>
+        <a class="ws-app__destination" href="/accueil" aria-current="page">
+          <span class="ws-icon ws-icon--home-plein" aria-hidden="true"></span>
+          <span>Accueil</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/matchs">
+          <span class="ws-icon ws-icon--terrain" aria-hidden="true"></span>
+          <span>Matchs</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/convocations">
+          <span class="ws-icon ws-icon--convocation" aria-hidden="true"></span>
+          <span>Convocations</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/messages">
+          <span class="ws-icon ws-icon--chat" aria-hidden="true"></span>
+          <span class="ws-visually-hidden">Messages, 2 non lus</span>
+          <span aria-hidden="true">Messages</span>
+          <span class="ws-counter ws-counter--on-chrome" aria-hidden="true">2</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+<!-- exemple club-qui-commence [large, bord, fond, hauteur 560] : Un Club qui commence : un seul État vide, avec la première action -->
+<div class="ws-shell">
+  <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
+  <header class="ws-sidebar">
+    <div class="ws-sidebar__panel">
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <nav class="ws-sidebar__nav" aria-label="Navigation principale">
+        <ul class="ws-sidebar__entries">
+          <li>
+            <a class="ws-sidebar__entry" href="/accueil" aria-current="page">
+              <span class="ws-icon ws-icon--home-plein" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Accueil</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/inscriptions">
+              <span class="ws-icon ws-icon--groups" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Inscriptions</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/evenements">
+              <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Événements</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/paiements">
+              <span class="ws-icon ws-icon--payments" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Paiements</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <button type="button" class="ws-button ws-button--on-chrome ws-sidebar__assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+        <span class="ws-button__label">Ouvrir l’Assistant</span>
+      </button>
+      <div class="ws-sidebar__foot">
+        <p class="ws-sidebar__demo">Données fictives</p>
+        <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
+          <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+          <span class="ws-sidebar__label">Nadia Ferrand</span>
+        </button>
+        <div class="ws-menu" id="personne-menu" popover role="menu" aria-labelledby="personne">
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+            <span class="ws-icon ws-icon--logout" aria-hidden="true"></span>
+            Se déconnecter
+          </button>
+        </div>
+        <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__fold" aria-expanded="true">
+          <span class="ws-icon ws-icon--left_panel_close" aria-hidden="true"></span>
+          <span class="ws-button__label">Replier la navigation</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-sidebar__bar">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir la navigation" aria-haspopup="dialog" data-open>
+        <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+      </button>
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir l’Assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog class="ws-sidebar__drawer" aria-label="Navigation principale">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Fermer la navigation" data-close>
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </dialog>
+  </header>
+  <main class="ws-shell__main" id="contenu" tabindex="-1">
+    <header class="ws-page-header">
+      <div class="ws-page-header__main">
+        <h1 class="ws-page-header__title">Tableau de bord</h1>
+        <p class="ws-page-header__line">Inscriptions et cotisations, saison 2026-2027</p>
+      </div>
+    </header>
+    <div class="ws-card">
+      <div class="ws-empty-state ws-empty-state--screen">
+        <span class="ws-empty-state__disc" aria-hidden="true"><span class="ws-icon ws-icon--groups"></span></span>
+        <h2 class="ws-empty-state__title">Aucun licencié pour cette saison</h2>
+        <p class="ws-empty-state__text">Ajoutez le premier licencié&nbsp;: ses paiements et son parcours paraîtront ici.</p>
+        <div class="ws-empty-state__action">
+          <button type="button" class="ws-button">
+            <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+            <span class="ws-button__label">Ajouter un licencié</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div class="ws-toast-region" role="status"></div>
+</div>
+
+<!-- exemple chargement [large, bord, fond, hauteur 560] : Pendant le chargement, des Squelettes ; une Carte qui échoue le dit chez elle -->
+<div class="ws-shell">
+  <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
+  <header class="ws-sidebar">
+    <div class="ws-sidebar__panel">
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <nav class="ws-sidebar__nav" aria-label="Navigation principale">
+        <ul class="ws-sidebar__entries">
+          <li>
+            <a class="ws-sidebar__entry" href="/accueil" aria-current="page">
+              <span class="ws-icon ws-icon--home-plein" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Accueil</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/inscriptions">
+              <span class="ws-icon ws-icon--groups" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Inscriptions</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/evenements">
+              <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Événements</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/paiements">
+              <span class="ws-icon ws-icon--payments" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Paiements</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <button type="button" class="ws-button ws-button--on-chrome ws-sidebar__assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+        <span class="ws-button__label">Ouvrir l’Assistant</span>
+      </button>
+      <div class="ws-sidebar__foot">
+        <p class="ws-sidebar__demo">Données fictives</p>
+        <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
+          <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+          <span class="ws-sidebar__label">Nadia Ferrand</span>
+        </button>
+        <div class="ws-menu" id="personne-menu" popover role="menu" aria-labelledby="personne">
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+            <span class="ws-icon ws-icon--logout" aria-hidden="true"></span>
+            Se déconnecter
+          </button>
+        </div>
+        <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__fold" aria-expanded="true">
+          <span class="ws-icon ws-icon--left_panel_close" aria-hidden="true"></span>
+          <span class="ws-button__label">Replier la navigation</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-sidebar__bar">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir la navigation" aria-haspopup="dialog" data-open>
+        <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+      </button>
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir l’Assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog class="ws-sidebar__drawer" aria-label="Navigation principale">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Fermer la navigation" data-close>
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </dialog>
+  </header>
+  <main class="ws-shell__main" id="contenu" tabindex="-1">
+    <header class="ws-page-header">
+      <div class="ws-page-header__main">
+        <h1 class="ws-page-header__title">Tableau de bord</h1>
+        <p class="ws-page-header__line">Inscriptions et cotisations, saison 2026-2027</p>
+      </div>
+      <div class="ws-page-header__actions">
+        <button type="button" class="ws-button">
+          <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+          <span class="ws-button__label">Ajouter un licencié</span>
+        </button>
+        <button type="button" class="ws-button ws-button--secondary">
+          <span class="ws-button__label">Importer Footclub</span>
+        </button>
+      </div>
+    </header>
+    <div class="ws-number-band" aria-busy="true">
+      <ul class="ws-number-band__cards ws-number-band__cards--4" aria-label="Chiffres de la saison, en chargement">
+        <li>
+          <div class="ws-number-card" aria-hidden="true">
+            <span class="ws-skeleton ws-skeleton--round" style="width: 44px; height: 44px"></span>
+            <span class="ws-number-card__value"><span class="ws-skeleton ws-skeleton--line" style="width: 48px"></span></span>
+            <span class="ws-number-card__label"><span class="ws-skeleton ws-skeleton--line" style="width: 96px"></span></span>
+          </div>
+        </li>
+        <li>
+          <div class="ws-number-card" aria-hidden="true">
+            <span class="ws-skeleton ws-skeleton--round" style="width: 44px; height: 44px"></span>
+            <span class="ws-number-card__value"><span class="ws-skeleton ws-skeleton--line" style="width: 48px"></span></span>
+            <span class="ws-number-card__label"><span class="ws-skeleton ws-skeleton--line" style="width: 96px"></span></span>
+          </div>
+        </li>
+        <li>
+          <div class="ws-number-card" aria-hidden="true">
+            <span class="ws-skeleton ws-skeleton--round" style="width: 44px; height: 44px"></span>
+            <span class="ws-number-card__value"><span class="ws-skeleton ws-skeleton--line" style="width: 48px"></span></span>
+            <span class="ws-number-card__label"><span class="ws-skeleton ws-skeleton--line" style="width: 96px"></span></span>
+          </div>
+        </li>
+        <li>
+          <div class="ws-number-card" aria-hidden="true">
+            <span class="ws-skeleton ws-skeleton--round" style="width: 44px; height: 44px"></span>
+            <span class="ws-number-card__value"><span class="ws-skeleton ws-skeleton--line" style="width: 48px"></span></span>
+            <span class="ws-number-card__label"><span class="ws-skeleton ws-skeleton--line" style="width: 96px"></span></span>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="ws-home__row ws-home__row--2">
+      <section class="ws-card" aria-labelledby="charge" aria-busy="true">
+        <div class="ws-section-title ws-section-title--card">
+          <h2 class="ws-section-title__text" id="charge">Restent à payer</h2>
+        </div>
+        <div aria-hidden="true">
+          <div class="ws-skeleton-row">
+            <span class="ws-skeleton ws-skeleton--round" style="width: 32px; height: 32px"></span>
+            <div><span class="ws-skeleton ws-skeleton--line" style="width: 160px"></span></div>
+          </div>
+          <div class="ws-skeleton-row">
+            <span class="ws-skeleton ws-skeleton--round" style="width: 32px; height: 32px"></span>
+            <div><span class="ws-skeleton ws-skeleton--line" style="width: 120px"></span></div>
+          </div>
+          <div class="ws-skeleton-row">
+            <span class="ws-skeleton ws-skeleton--round" style="width: 32px; height: 32px"></span>
+            <div><span class="ws-skeleton ws-skeleton--line" style="width: 144px"></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="ws-card" aria-labelledby="echec">
+        <div class="ws-section-title ws-section-title--card">
+          <h2 class="ws-section-title__text" id="echec">Modes de paiement</h2>
+        </div>
+        <div class="ws-card__body">
+          <p>Les modes de paiement ne se sont pas chargés&nbsp;: la connexion a échoué.</p>
+        </div>
+        <div class="ws-card__footer">
+          <button type="button" class="ws-button ws-button--secondary">
+            <span class="ws-button__label">Réessayer</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div class="ws-toast-region" role="status"></div>
+</div>

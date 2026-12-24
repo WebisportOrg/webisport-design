@@ -11,7 +11,7 @@ resume: Un titre et un résumé d'une ligne qui se déplient sur un contenu seco
 
 ## Usage
 
-La Section repliable cache un contenu secondaire derrière un titre et un résumé d'une ligne, qu'on déplie quand on en a besoin : une fiche de préparation dans le fil d'un Club (capture A2), les versions d'une œuvre et le détail technique du Musée, les réglages avancés d'un formulaire, une question d'aide. Elle remplace les `<details>` bruts et `museum-disclosure` du tableau de bord, et les `ExpansionTile` bruts de l'app.
+La Section repliable cache un contenu secondaire derrière un titre et un résumé d'une ligne, qu'on déplie quand on en a besoin : une fiche de préparation dans le fil d'un Club (capture A2), les versions d'une œuvre et le détail technique du Musée, les réglages avancés d'un formulaire, une question d'aide.
 
 - Ce qu'il faut lire pour agir reste déplié, hors d'une Section repliable : une erreur, une Prochaine action, un champ obligatoire.
 - Des contenus de même rang entre lesquels on passe sont des [Onglets](onglets.md).
@@ -21,10 +21,12 @@ La Section repliable cache un contenu secondaire derrière un titre et un résum
 ## Anatomie
 
 1. **En-tête** (`<summary>`) : toute la rangée est la cible, de la hauteur d'un contrôle au moins (même hauteur que le [Bouton](bouton.md) : `control-height`, 40 px, sur le web ; `target-touch`, 48 px, dans l'app), retrait `space-12` à gauche et à droite, `space-8` en haut et en bas.
-2. **Chevron** : en tête de l'en-tête, Material Symbols Rounded `chevron_right`, 20 px, `text-muted` ; il tourne d'un quart de tour vers le bas quand la Section est dépliée. En tête, comme le marqueur natif de `<details>` et la capture A2, plutôt qu'en fin de rangée comme l'`ExpansionTile` de Material.
+2. **Chevron** : en tête de l'en-tête, Material Symbols Rounded `chevron_right`, 20 px, `text-muted` ; il tourne d'un quart de tour vers le bas quand la Section est dépliée. En tête, comme le marqueur natif de `<details>`<!-- provenance:debut --> et la capture A2<!-- provenance:fin -->, plutôt qu'en fin de rangée comme l'`ExpansionTile` de Material.
 3. **Titre** : DM Sans `font-size-body-dense` (14 px) sur le web, `font-size-body` (16 px) dans l'app, `font-weight-semibold`, `text`, sur une ou deux lignes.
 4. **Résumé** : une ligne sous le titre, `font-weight-regular`, `text-muted`, même taille que le titre, tronquée par des points de suspension au-delà d'une ligne ; il dit ce qu'il y a dedans ou d'où cela vient (« Agent de Farid, 14 déc., interne »). Facultatif.
 5. **Contenu** : sous l'en-tête, aligné sur le titre (décalé de la largeur du chevron et de son écart `space-8`), retrait `space-12` en bas.
+
+<!-- exemple section-repliable:encadree -->
 
 ## Variantes
 
@@ -34,6 +36,8 @@ La Section repliable cache un contenu secondaire derrière un titre et un résum
 Le **résumé** reste affiché quand la Section est dépliée (arbitrage de Victor, #24 ; il porte souvent l'auteur et la date, qui servent encore une fois le contenu ouvert).
 
 Pas d'accordéon exclusif en v1 : ouvrir une Section ne ferme pas sa voisine, et l'attribut `name` de `<details>` ne s'emploie pas (arbitrage de Victor, #24 ; fermer une Section que la personne n'a pas touchée déplace le contenu sous ses yeux ; un accordéon exclusif reste possible si un écran le demande).
+
+<!-- exemple section-repliable:simple -->
 
 ## États
 
@@ -47,6 +51,10 @@ Pas d'accordéon exclusif en v1 : ouvrir une Section ne ferme pas sa voisine, et
 | Désactivée | aucune : une Section dont le contenu est vide ne s'affiche pas |
 
 Le contenu déplié n'a pas d'état propre : ses Composants ont les leurs.
+
+<!-- exemple section-repliable:etats -->
+
+<!-- exemple section-repliable:app -->
 
 ## Comportement
 
@@ -138,7 +146,11 @@ Le relief du cadre est décoratif : la cible est l'en-tête, nommée et annoncé
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
 | Flutter | `WSDisclosure` | l'`ExpansionTile` de Material habillé : `controlAffinity: ListTileControlAffinity.leading`, `shape` et `collapsedShape` au rayon `radius-card` et sans filet, dans un `DecoratedBox` qui porte `WsTokens.shadowSoft` (variante encadrée), `subtitle` pour le résumé, `minTileHeight` à `target-touch`, `expansionAnimationStyle: AnimationStyle.noAnimation` | code partagé des Applications, `webisport/lib/core/widgets/` (`webisport_design` ne livre aucun widget, ADR 0011) |
-| PHP | `.ws-disclosure` | `<details>` et `<summary>` natifs ; elle remplace `museum-disclosure` et les `<details>` bruts | le plugin, tableau de bord |
+| PHP | `.ws-disclosure` | `<details>` et `<summary>` natifs | le plugin, tableau de bord |
 | React | `Disclosure` | `<details>` et `<summary>` natifs, aucune primitive de Base UI (ADR 0013, qui cite la Section repliable parmi ce que le natif tient déjà) | Webigestion (le paquet ne livre aucun Composant React) |
 
 Les conventions communes (rayons, focus, typographie, espacements) sont celles de la Fiche [Bouton](bouton.md).
+
+## Migration
+
+La Section repliable remplace les `<details>` bruts et `museum-disclosure` du tableau de bord, et les `ExpansionTile` bruts de l'app.

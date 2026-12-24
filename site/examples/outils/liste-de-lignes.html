@@ -1,0 +1,332 @@
+<!-- exemple saisie [fond, hauteur 460] : Ajoutez une ligne, retirez-la, annulez -->
+<section class="ws-card" aria-labelledby="questions">
+  <div class="ws-section-title ws-section-title--card">
+    <h2 class="ws-section-title__text" id="questions">Pas encore précisé</h2>
+  </div>
+  <div class="ws-line-list">
+    <ul class="ws-line-list__lines" aria-labelledby="questions">
+      <li class="ws-line-list__line">
+        <p class="ws-line-list__text" id="questions-1">Faut-il sponsoriser certaines Publications&nbsp;?</p>
+        <div class="ws-line-list__actions">
+          <button type="button" class="ws-button ws-button--quiet ws-button--compact" id="questions-1-add_task" aria-labelledby="questions-1-add_task questions-1" data-removed="Tâche créée">
+            <span class="ws-icon ws-icon--add_task ws-button__icon" aria-hidden="true"></span>
+            <span class="ws-button__label">En faire une Tâche</span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--compact" id="questions-1-close" aria-labelledby="questions-1-close questions-1" data-removed="Ligne retirée">
+            <span class="ws-icon ws-icon--close ws-button__icon" aria-hidden="true"></span>
+            <span class="ws-button__label">Retirer</span>
+          </button>
+        </div>
+      </li>
+      <li class="ws-line-list__line">
+        <p class="ws-line-list__text" id="questions-2">Qui relit les messages pendant les vacances&nbsp;?</p>
+        <div class="ws-line-list__actions">
+          <button type="button" class="ws-button ws-button--quiet ws-button--compact" id="questions-2-add_task" aria-labelledby="questions-2-add_task questions-2" data-removed="Tâche créée">
+            <span class="ws-icon ws-icon--add_task ws-button__icon" aria-hidden="true"></span>
+            <span class="ws-button__label">En faire une Tâche</span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--compact" id="questions-2-close" aria-labelledby="questions-2-close questions-2" data-removed="Ligne retirée">
+            <span class="ws-icon ws-icon--close ws-button__icon" aria-hidden="true"></span>
+            <span class="ws-button__label">Retirer</span>
+          </button>
+        </div>
+      </li>
+      <li class="ws-line-list__line">
+        <p class="ws-line-list__text" id="questions-3">Le stage de printemps a-t-il son propre visuel&nbsp;?</p>
+        <div class="ws-line-list__actions">
+          <button type="button" class="ws-button ws-button--quiet ws-button--compact" id="questions-3-add_task" aria-labelledby="questions-3-add_task questions-3" data-removed="Tâche créée">
+            <span class="ws-icon ws-icon--add_task ws-button__icon" aria-hidden="true"></span>
+            <span class="ws-button__label">En faire une Tâche</span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--compact" id="questions-3-close" aria-labelledby="questions-3-close questions-3" data-removed="Ligne retirée">
+            <span class="ws-icon ws-icon--close ws-button__icon" aria-hidden="true"></span>
+            <span class="ws-button__label">Retirer</span>
+          </button>
+        </div>
+      </li>
+    </ul>
+    <p class="ws-line-list__empty" hidden>Rien à préciser pour l’instant.</p>
+    <form class="ws-line-list__add" novalidate>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="questions-ajout">Ajouter une question</label>
+        <input class="ws-text-field__input" id="questions-ajout" type="text" maxlength="200" aria-describedby="questions-erreur" />
+        <p class="ws-field__error" id="questions-erreur" hidden>
+          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+          La ligne est vide&nbsp;: écrivez-la avant de l’ajouter.
+        </p>
+      </div>
+      <button type="submit" class="ws-button ws-button--secondary">
+        <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+        <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+        <span class="ws-button__label">Ajouter</span>
+      </button>
+    </form>
+    <span class="ws-visually-hidden" role="status"></span>
+  </div>
+</section>
+<div class="ws-toast-region" role="status"></div>
+
+<!-- exemple lecture [fond] : En lecture : le texte et sa mention, sans geste -->
+<section class="ws-card" aria-labelledby="hors">
+  <div class="ws-section-title ws-section-title--card">
+    <h2 class="ws-section-title__text" id="hors">Hors du Chantier</h2>
+  </div>
+  <div class="ws-line-list">
+    <ul class="ws-line-list__lines" aria-labelledby="hors">
+      <li class="ws-line-list__line">
+        <p class="ws-line-list__text" id="hors-1">Les Publications de l’été sont préparées dans un autre Chantier.</p>
+      </li>
+      <li class="ws-line-list__line">
+        <p class="ws-line-list__text" id="hors-2">Le calendrier reste dans Webigestion. <span class="ws-line-list__origin">(Tâche Écartée «&nbsp;Choisir un outil de programmation&nbsp;»)</span></p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- exemple etroite [grille, fond] : En colonne étroite, les gestes passent sous le texte -->
+<section class="ws-card" aria-labelledby="etroite">
+  <div class="ws-section-title ws-section-title--card">
+    <h2 class="ws-section-title__text" id="etroite">Pas encore précisé</h2>
+  </div>
+  <div class="ws-line-list">
+    <ul class="ws-line-list__lines" aria-labelledby="etroite">
+      <li class="ws-line-list__line">
+        <p class="ws-line-list__text" id="etroite-1">Faut-il sponsoriser certaines Publications&nbsp;?</p>
+        <div class="ws-line-list__actions">
+          <button type="button" class="ws-button ws-button--quiet ws-button--compact" id="etroite-1-add_task" aria-labelledby="etroite-1-add_task etroite-1" data-removed="Tâche créée">
+            <span class="ws-icon ws-icon--add_task ws-button__icon" aria-hidden="true"></span>
+            <span class="ws-button__label">En faire une Tâche</span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--compact" id="etroite-1-close" aria-labelledby="etroite-1-close etroite-1" data-removed="Ligne retirée">
+            <span class="ws-icon ws-icon--close ws-button__icon" aria-hidden="true"></span>
+            <span class="ws-button__label">Retirer</span>
+          </button>
+        </div>
+      </li>
+      <li class="ws-line-list__line">
+        <p class="ws-line-list__text" id="etroite-2">Qui relit les messages pendant les vacances&nbsp;?</p>
+        <div class="ws-line-list__actions">
+          <button type="button" class="ws-button ws-button--quiet ws-button--compact" id="etroite-2-add_task" aria-labelledby="etroite-2-add_task etroite-2" data-removed="Tâche créée">
+            <span class="ws-icon ws-icon--add_task ws-button__icon" aria-hidden="true"></span>
+            <span class="ws-button__label">En faire une Tâche</span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--compact" id="etroite-2-close" aria-labelledby="etroite-2-close etroite-2" data-removed="Ligne retirée">
+            <span class="ws-icon ws-icon--close ws-button__icon" aria-hidden="true"></span>
+            <span class="ws-button__label">Retirer</span>
+          </button>
+        </div>
+      </li>
+    </ul>
+    <p class="ws-line-list__empty" hidden>Rien à préciser pour l’instant.</p>
+    <form class="ws-line-list__add" novalidate>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="etroite-ajout">Ajouter une question</label>
+        <input class="ws-text-field__input" id="etroite-ajout" type="text" maxlength="200" aria-describedby="etroite-erreur" />
+        <p class="ws-field__error" id="etroite-erreur" hidden>
+          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+          La ligne est vide&nbsp;: écrivez-la avant de l’ajouter.
+        </p>
+      </div>
+      <button type="submit" class="ws-button ws-button--secondary">
+        <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+        <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+        <span class="ws-button__label">Ajouter</span>
+      </button>
+    </form>
+    <span class="ws-visually-hidden" role="status"></span>
+  </div>
+</section>
+
+<!-- exemple etats [fond] : Vide, un ajout refusé, un ajout en cours, un retrait échoué -->
+<!-- Vide -->
+<section class="ws-card" aria-labelledby="vide">
+  <div class="ws-section-title ws-section-title--card">
+    <h2 class="ws-section-title__text" id="vide">Hors du Chantier</h2>
+  </div>
+  <div class="ws-line-list">
+    <ul class="ws-line-list__lines" aria-labelledby="vide" hidden>
+    </ul>
+    <p class="ws-line-list__empty">Rien d’écarté pour l’instant.</p>
+    <form class="ws-line-list__add" novalidate>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="vide-ajout">Ajouter ce qui est hors du Chantier</label>
+        <input class="ws-text-field__input" id="vide-ajout" type="text" maxlength="200" aria-describedby="vide-erreur" />
+        <p class="ws-field__error" id="vide-erreur" hidden>
+          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+          La ligne est vide&nbsp;: écrivez-la avant de l’ajouter.
+        </p>
+      </div>
+      <button type="submit" class="ws-button ws-button--secondary">
+        <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+        <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+        <span class="ws-button__label">Ajouter</span>
+      </button>
+    </form>
+    <span class="ws-visually-hidden" role="status"></span>
+  </div>
+</section>
+
+<!-- Ajout refusé -->
+<section class="ws-card" aria-labelledby="refus">
+  <div class="ws-section-title ws-section-title--card">
+    <h2 class="ws-section-title__text" id="refus">Pas encore précisé</h2>
+  </div>
+  <div class="ws-line-list">
+    <ul class="ws-line-list__lines" aria-labelledby="refus">
+      <li class="ws-line-list__line">
+        <p class="ws-line-list__text" id="refus-1">Faut-il sponsoriser certaines Publications&nbsp;?</p>
+        <div class="ws-line-list__actions">
+          <button type="button" class="ws-button ws-button--quiet ws-button--compact" id="refus-1-close" aria-labelledby="refus-1-close refus-1" data-removed="Ligne retirée">
+            <span class="ws-icon ws-icon--close ws-button__icon" aria-hidden="true"></span>
+            <span class="ws-button__label">Retirer</span>
+          </button>
+        </div>
+      </li>
+    </ul>
+    <p class="ws-line-list__empty" hidden>Rien à préciser pour l’instant.</p>
+    <form class="ws-line-list__add" novalidate>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="refus-ajout">Ajouter une question</label>
+        <input class="ws-text-field__input" id="refus-ajout" type="text" maxlength="200" aria-describedby="refus-erreur" aria-invalid="true" />
+        <p class="ws-field__error" id="refus-erreur">
+          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+          La ligne est vide&nbsp;: écrivez-la avant de l’ajouter.
+        </p>
+      </div>
+      <button type="submit" class="ws-button ws-button--secondary">
+        <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+        <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+        <span class="ws-button__label">Ajouter</span>
+      </button>
+    </form>
+    <span class="ws-visually-hidden" role="status"></span>
+  </div>
+</section>
+
+<!-- Ajout en cours -->
+<section class="ws-card" aria-labelledby="cours">
+  <div class="ws-section-title ws-section-title--card">
+    <h2 class="ws-section-title__text" id="cours">Questions ouvertes</h2>
+  </div>
+  <div class="ws-line-list">
+    <ul class="ws-line-list__lines" aria-labelledby="cours">
+      <li class="ws-line-list__line">
+        <p class="ws-line-list__text" id="cours-1">Faut-il sponsoriser certaines Publications&nbsp;?</p>
+        <div class="ws-line-list__actions">
+          <button type="button" class="ws-button ws-button--quiet ws-button--compact" id="cours-1-close" aria-labelledby="cours-1-close cours-1" data-removed="Ligne retirée">
+            <span class="ws-icon ws-icon--close ws-button__icon" aria-hidden="true"></span>
+            <span class="ws-button__label">Retirer</span>
+          </button>
+        </div>
+      </li>
+    </ul>
+    <p class="ws-line-list__empty" hidden>Rien à préciser pour l’instant.</p>
+    <form class="ws-line-list__add" novalidate>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="cours-ajout">Ajouter une question</label>
+        <input class="ws-text-field__input" id="cours-ajout" type="text" maxlength="200" value="Qui relit les messages pendant les vacances&nbsp;?" aria-describedby="cours-erreur" />
+        <p class="ws-field__error" id="cours-erreur" hidden>
+          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+          La ligne est vide&nbsp;: écrivez-la avant de l’ajouter.
+        </p>
+      </div>
+      <button type="submit" class="ws-button ws-button--secondary" aria-busy="true" aria-disabled="true">
+        <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+        <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+        <span class="ws-button__label">Ajouter</span>
+      </button>
+    </form>
+    <span class="ws-visually-hidden" role="status">Ajout de la ligne</span>
+  </div>
+</section>
+
+<!-- Retrait échoué : la ligne reste, une Annonce le dit -->
+<section class="ws-card" aria-labelledby="retrait">
+  <div class="ws-section-title ws-section-title--card">
+    <h2 class="ws-section-title__text" id="retrait">Questions à trancher</h2>
+  </div>
+  <div class="ws-line-list">
+    <ul class="ws-line-list__lines" aria-labelledby="retrait">
+      <li class="ws-line-list__line">
+        <p class="ws-line-list__text" id="retrait-1">Faut-il sponsoriser certaines Publications&nbsp;?</p>
+        <div class="ws-line-list__actions">
+          <button type="button" class="ws-button ws-button--quiet ws-button--compact" id="retrait-1-close" aria-labelledby="retrait-1-close retrait-1" data-removed="Ligne retirée">
+            <span class="ws-icon ws-icon--close ws-button__icon" aria-hidden="true"></span>
+            <span class="ws-button__label">Retirer</span>
+          </button>
+        </div>
+      </li>
+    </ul>
+    <p class="ws-line-list__empty" hidden>Rien à préciser pour l’instant.</p>
+    <form class="ws-line-list__add" novalidate>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="retrait-ajout">Ajouter une question</label>
+        <input class="ws-text-field__input" id="retrait-ajout" type="text" maxlength="200" aria-describedby="retrait-erreur" />
+        <p class="ws-field__error" id="retrait-erreur" hidden>
+          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+          La ligne est vide&nbsp;: écrivez-la avant de l’ajouter.
+        </p>
+      </div>
+      <button type="submit" class="ws-button ws-button--secondary">
+        <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+        <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+        <span class="ws-button__label">Ajouter</span>
+      </button>
+    </form>
+    <span class="ws-visually-hidden" role="status"></span>
+  </div>
+</section>
+<div class="ws-toast">
+  <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+  <p class="ws-toast__text">La ligne n’a pas été retirée&nbsp;: vérifiez la connexion, puis réessayez.</p>
+  <button type="button" class="ws-toast__close" aria-label="Fermer l’annonce">
+    <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+  </button>
+</div>
+
+<!-- exemple refus [fond, hauteur 400] : À essayer : le serveur refuse un premier ajout et un premier retrait, puis accepte -->
+<section class="ws-card" aria-labelledby="essai">
+  <div class="ws-section-title ws-section-title--card">
+    <h2 class="ws-section-title__text" id="essai">Pas encore précisé</h2>
+  </div>
+  <div class="ws-line-list">
+    <ul class="ws-line-list__lines" aria-labelledby="essai">
+      <li class="ws-line-list__line">
+        <p class="ws-line-list__text" id="essai-1">Faut-il sponsoriser certaines Publications&nbsp;?</p>
+        <div class="ws-line-list__actions">
+          <button type="button" class="ws-button ws-button--quiet ws-button--compact" id="essai-1-close" aria-labelledby="essai-1-close essai-1" data-removed="Ligne retirée" data-failed="La ligne n’a pas été retirée&nbsp;: vérifiez la connexion, puis réessayez.">
+            <span class="ws-icon ws-icon--close ws-button__icon" aria-hidden="true"></span>
+            <span class="ws-button__label">Retirer</span>
+          </button>
+        </div>
+      </li>
+      <li class="ws-line-list__line">
+        <p class="ws-line-list__text" id="essai-2">Qui relit les messages pendant les vacances&nbsp;?</p>
+        <div class="ws-line-list__actions">
+          <button type="button" class="ws-button ws-button--quiet ws-button--compact" id="essai-2-close" aria-labelledby="essai-2-close essai-2" data-removed="Ligne retirée" data-failed="La ligne n’a pas été retirée&nbsp;: vérifiez la connexion, puis réessayez.">
+            <span class="ws-icon ws-icon--close ws-button__icon" aria-hidden="true"></span>
+            <span class="ws-button__label">Retirer</span>
+          </button>
+        </div>
+      </li>
+    </ul>
+    <p class="ws-line-list__empty" hidden>Rien à préciser pour l’instant.</p>
+    <form class="ws-line-list__add" data-failed="La ligne n’a pas été ajoutée&nbsp;: vérifiez la connexion, puis réessayez." novalidate>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="essai-ajout">Ajouter une question</label>
+        <input class="ws-text-field__input" id="essai-ajout" type="text" maxlength="200" aria-describedby="essai-erreur" />
+        <p class="ws-field__error" id="essai-erreur" hidden>
+          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+          La ligne est vide&nbsp;: écrivez-la avant de l’ajouter.
+        </p>
+      </div>
+      <button type="submit" class="ws-button ws-button--secondary">
+        <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+        <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+        <span class="ws-button__label">Ajouter</span>
+      </button>
+    </form>
+    <span class="ws-visually-hidden" role="status"></span>
+  </div>
+</section>
+<div class="ws-toast-region" role="status"></div>

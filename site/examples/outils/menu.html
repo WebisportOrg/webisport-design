@@ -1,0 +1,161 @@
+<!-- exemple ouvert [hauteur 320] : Un Menu ouvert sous son déclencheur : le détail, le séparateur et l’action qui efface -->
+<div>
+  <button type="button" class="ws-button ws-button--secondary" id="demo" popovertarget="demo-menu" aria-haspopup="menu" aria-expanded="true" aria-controls="demo-menu">
+    <span class="ws-button__label">Gérer la Demo</span>
+    <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+  </button>
+  <div class="ws-menu" id="demo-menu" popover role="menu" aria-labelledby="demo">
+    <a class="ws-menu__item" role="menuitem" tabindex="-1" href="/demo">
+      <span class="ws-icon ws-icon--visibility" aria-hidden="true"></span>
+      Ouvrir la Demo
+    </a>
+    <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+      <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+      <span>
+        Prolonger de 30&nbsp;jours
+        <span class="ws-menu__detail">Jusqu’au 10&nbsp;févr. 2027</span>
+      </span>
+    </button>
+    <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1" aria-disabled="true">
+      <span class="ws-icon ws-icon--sync" aria-hidden="true"></span>
+      <span>
+        Convertir en Application
+        <span class="ws-menu__detail">Disponible après la signature</span>
+      </span>
+    </button>
+    <div class="ws-menu__separator" role="separator"></div>
+    <button type="button" class="ws-menu__item ws-menu__item--danger" role="menuitem" tabindex="-1">
+      <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+      Effacer la Demo
+    </button>
+  </div>
+</div>
+
+<!-- exemple declencheurs [ligne, hauteur 260] : Les trois déclencheurs, à ouvrir -->
+<!-- Secondaire -->
+<button type="button" class="ws-button ws-button--secondary" id="agent" popovertarget="agent-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="agent-menu">
+  <span class="ws-button__label">Lancer un Agent</span>
+  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+</button>
+<div class="ws-menu" id="agent-menu" popover role="menu" aria-labelledby="agent">
+  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Rédiger un Brouillon</button>
+  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Préparer une Demo</button>
+</div>
+
+<!-- Dans une ligne de Table, puis discret à côté du geste attendu -->
+<button type="button" class="ws-button ws-button--secondary ws-button--compact" id="exemple" popovertarget="exemple-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="exemple-menu" aria-label="Actions pour FC Exemple">
+  <span class="ws-button__label">Actions</span>
+  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+</button>
+<div class="ws-menu" id="exemple-menu" popover role="menu" aria-labelledby="exemple">
+  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Noter un Échange</button>
+  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver le Club</button>
+</div>
+<button type="button" class="ws-button ws-button--quiet ws-button--compact" id="valbourg" popovertarget="valbourg-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="valbourg-menu" aria-label="Actions pour U.S. de Valbourg">
+  <span class="ws-button__label">Actions</span>
+  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+</button>
+<div class="ws-menu ws-menu--end" id="valbourg-menu" popover role="menu" aria-labelledby="valbourg">
+  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Noter un Échange</button>
+  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver le Club</button>
+</div>
+
+<!-- exemple choix [hauteur 280] : À choix unique, appliqué tout de suite, sous un titre de groupe -->
+<div>
+  <button type="button" class="ws-button ws-button--secondary" id="etape" popovertarget="etape-menu" aria-haspopup="menu" aria-expanded="true" aria-controls="etape-menu">
+    <span class="ws-button__label">Changer l’Étape</span>
+    <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+  </button>
+  <div class="ws-menu" id="etape-menu" popover role="menu" aria-labelledby="etape">
+    <div role="group" aria-labelledby="etape-titre">
+      <span class="ws-menu__title" id="etape-titre">Étape</span>
+      <button type="button" class="ws-menu__item" role="menuitemradio" tabindex="-1" aria-checked="false">
+        <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+        À contacter
+      </button>
+      <button type="button" class="ws-menu__item" role="menuitemradio" tabindex="-1" aria-checked="true">
+        <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+        Rendez-vous
+      </button>
+      <button type="button" class="ws-menu__item" role="menuitemradio" tabindex="-1" aria-checked="false">
+        <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+        Signé
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- exemple a-cocher [hauteur 280] : À cocher : le Menu reste ouvert -->
+<div>
+  <button type="button" class="ws-button ws-button--secondary" id="affichage" popovertarget="affichage-menu" aria-haspopup="menu" aria-expanded="true" aria-controls="affichage-menu">
+    <span class="ws-button__label">Régler l’affichage</span>
+    <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+  </button>
+  <div class="ws-menu" id="affichage-menu" popover role="menu" aria-labelledby="affichage">
+    <button type="button" class="ws-menu__item" role="menuitemcheckbox" tabindex="-1" aria-checked="true">
+      <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+      Montrer les archivés
+    </button>
+    <button type="button" class="ws-menu__item" role="menuitemcheckbox" tabindex="-1" aria-checked="false">
+      <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+      Montrer les Clubs sans Référent
+    </button>
+    <div class="ws-menu__separator" role="separator"></div>
+    <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+      <span class="ws-menu__blank"></span>
+      Rétablir l’affichage par défaut
+    </button>
+  </div>
+</div>
+
+<!-- exemple etats [grille] : Chaque état d’une ligne, dans un Menu posé à plat -->
+<!-- Repos -->
+<div class="ws-menu" role="menu" aria-label="Demo, au repos">
+  <button type="button" class="ws-menu__item" role="menuitem">
+    <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+    Prolonger la Demo
+  </button>
+  <button type="button" class="ws-menu__item ws-menu__item--danger" role="menuitem">
+    <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+    Effacer la Demo
+  </button>
+</div>
+
+<!-- En surbrillance, au survol -->
+<div class="ws-menu" role="menu" aria-label="Demo, au survol">
+  <button type="button" class="ws-menu__item" role="menuitem">
+    <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+    Prolonger la Demo
+  </button>
+  <button type="button" class="ws-menu__item ws-menu__item--danger" role="menuitem">
+    <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+    Effacer la Demo
+  </button>
+</div>
+
+<!-- Focus -->
+<div class="ws-menu" role="menu" aria-label="Demo, au clavier">
+  <button type="button" class="ws-menu__item" role="menuitem">
+    <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+    Prolonger la Demo
+  </button>
+</div>
+
+<!-- Choisie ou cochée -->
+<div class="ws-menu" role="menu" aria-label="Affichage, coché">
+  <button type="button" class="ws-menu__item" role="menuitemcheckbox" aria-checked="true">
+    <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+    Montrer les archivés
+  </button>
+</div>
+
+<!-- Désactivée -->
+<div class="ws-menu" role="menu" aria-label="Demo, avant la signature">
+  <button type="button" class="ws-menu__item" role="menuitem" aria-disabled="true">
+    <span class="ws-icon ws-icon--sync" aria-hidden="true"></span>
+    <span>
+      Convertir en Application
+      <span class="ws-menu__detail">Disponible après la signature</span>
+    </span>
+  </button>
+</div>

@@ -1,0 +1,203 @@
+<!-- exemple vue [fond] : Des vues d’une même fiche : les flèches passent d’un onglet à l’autre -->
+<div>
+  <div class="ws-tabs">
+    <div class="ws-tabs__list" role="tablist" aria-label="Fiche du Club">
+      <button type="button" class="ws-tabs__tab" role="tab" id="echanges" aria-selected="true" aria-controls="echanges-panneau">
+        Échanges
+      </button>
+      <button type="button" class="ws-tabs__tab" role="tab" id="brouillons" aria-selected="false" aria-controls="brouillons-panneau" tabindex="-1">
+        <span class="ws-visually-hidden">Brouillons, 3 à relire</span>
+        <span aria-hidden="true">Brouillons</span>
+        <span class="ws-counter" aria-hidden="true">3</span>
+      </button>
+      <button type="button" class="ws-tabs__tab" role="tab" id="jalons" aria-selected="false" aria-controls="jalons-panneau" tabindex="-1">
+        Jalons
+      </button>
+      <button type="button" class="ws-tabs__tab" role="tab" id="journal" aria-selected="false" aria-controls="journal-panneau" tabindex="-1">
+        Journal
+      </button>
+    </div>
+  </div>
+  <div class="ws-tabs__panel" role="tabpanel" id="echanges-panneau" aria-labelledby="echanges" tabindex="0">
+    <p>Un appel hier, un e-mail ce matin.</p>
+  </div>
+  <div class="ws-tabs__panel" role="tabpanel" id="brouillons-panneau" aria-labelledby="brouillons" tabindex="0">
+    <p>Trois Brouillons attendent une relecture.</p>
+  </div>
+  <div class="ws-tabs__panel" role="tabpanel" id="jalons-panneau" aria-labelledby="jalons" tabindex="0">
+    <p>La présentation est passée, la signature reste à venir.</p>
+  </div>
+  <div class="ws-tabs__panel" role="tabpanel" id="journal-panneau" aria-labelledby="journal" tabindex="0">
+    <p>La fiche a changé d’Étape vendredi.</p>
+  </div>
+</div>
+
+<!-- exemple icones [fond] : Avec une icône, pleine sur l’onglet choisi -->
+<div>
+  <div class="ws-tabs">
+    <div class="ws-tabs__list" role="tablist" aria-label="Fil social">
+      <button type="button" class="ws-tabs__tab" role="tab" id="i-actus" aria-selected="true" aria-controls="i-actus-panneau">
+        <span class="ws-icon ws-icon--newspaper ws-tabs__icon" aria-hidden="true"></span>
+        <span class="ws-icon ws-icon--newspaper-plein ws-tabs__icon ws-tabs__icon--active" aria-hidden="true"></span>
+        Actus
+      </button>
+      <button type="button" class="ws-tabs__tab" role="tab" id="i-groupes" aria-selected="false" aria-controls="i-groupes-panneau" tabindex="-1">
+        <span class="ws-icon ws-icon--groups ws-tabs__icon" aria-hidden="true"></span>
+        <span class="ws-icon ws-icon--groups-plein ws-tabs__icon ws-tabs__icon--active" aria-hidden="true"></span>
+        Groupes
+      </button>
+      <button type="button" class="ws-tabs__tab" role="tab" id="i-annuaire" aria-selected="false" aria-controls="i-annuaire-panneau" tabindex="-1">
+        <span class="ws-icon ws-icon--contacts ws-tabs__icon" aria-hidden="true"></span>
+        <span class="ws-icon ws-icon--contacts-plein ws-tabs__icon ws-tabs__icon--active" aria-hidden="true"></span>
+        Annuaire
+      </button>
+    </div>
+  </div>
+  <div class="ws-tabs__panel" role="tabpanel" id="i-actus-panneau" aria-labelledby="i-actus" tabindex="0">
+    <p>La reprise des entraînements est fixée à mardi.</p>
+  </div>
+  <div class="ws-tabs__panel" role="tabpanel" id="i-groupes-panneau" aria-labelledby="i-groupes" tabindex="0">
+    <p>U11, U13 et Seniors.</p>
+  </div>
+  <div class="ws-tabs__panel" role="tabpanel" id="i-annuaire-panneau" aria-labelledby="i-annuaire" tabindex="0">
+    <p>70&nbsp;licenciés cette saison.</p>
+  </div>
+</div>
+
+<!-- exemple navigation [fond] : En navigation : chaque onglet est une page à son adresse -->
+<nav class="ws-tabs" aria-label="Réglages">
+  <ul class="ws-tabs__list">
+    <li>
+      <a class="ws-tabs__tab" href="/reglages/club" aria-current="page">Club</a>
+    </li>
+    <li>
+      <a class="ws-tabs__tab" href="/reglages/saison">Saison</a>
+    </li>
+    <li>
+      <a class="ws-tabs__tab" href="/reglages/paiements">Paiements</a>
+    </li>
+  </ul>
+</nav>
+
+<!-- exemple etats [fond, grille] : Chaque état, sur l’onglet choisi et sur son voisin -->
+<!-- Repos -->
+<div class="ws-tabs">
+  <div class="ws-tabs__list" role="tablist" aria-label="Fil social, repos">
+    <button type="button" class="ws-tabs__tab" role="tab" id="repos-a" aria-selected="true">
+      <span class="ws-icon ws-icon--groups ws-tabs__icon" aria-hidden="true"></span>
+      <span class="ws-icon ws-icon--groups-plein ws-tabs__icon ws-tabs__icon--active" aria-hidden="true"></span>
+      Groupes
+    </button>
+    <button type="button" class="ws-tabs__tab" role="tab" id="repos-b" aria-selected="false">
+      <span class="ws-icon ws-icon--contacts ws-tabs__icon" aria-hidden="true"></span>
+      <span class="ws-icon ws-icon--contacts-plein ws-tabs__icon ws-tabs__icon--active" aria-hidden="true"></span>
+      Annuaire
+    </button>
+  </div>
+</div>
+
+<!-- Survol -->
+<div class="ws-tabs">
+  <div class="ws-tabs__list" role="tablist" aria-label="Fil social, survol">
+    <button type="button" class="ws-tabs__tab" role="tab" id="survol-a" aria-selected="true">
+      <span class="ws-icon ws-icon--groups ws-tabs__icon" aria-hidden="true"></span>
+      <span class="ws-icon ws-icon--groups-plein ws-tabs__icon ws-tabs__icon--active" aria-hidden="true"></span>
+      Groupes
+    </button>
+    <button type="button" class="ws-tabs__tab" role="tab" id="survol-b" aria-selected="false">
+      <span class="ws-icon ws-icon--contacts ws-tabs__icon" aria-hidden="true"></span>
+      <span class="ws-icon ws-icon--contacts-plein ws-tabs__icon ws-tabs__icon--active" aria-hidden="true"></span>
+      Annuaire
+    </button>
+  </div>
+</div>
+
+<!-- Focus -->
+<div class="ws-tabs">
+  <div class="ws-tabs__list" role="tablist" aria-label="Fil social, focus">
+    <button type="button" class="ws-tabs__tab" role="tab" id="focus-b" aria-selected="false">
+      <span class="ws-icon ws-icon--contacts ws-tabs__icon" aria-hidden="true"></span>
+      <span class="ws-icon ws-icon--contacts-plein ws-tabs__icon ws-tabs__icon--active" aria-hidden="true"></span>
+      Annuaire
+    </button>
+  </div>
+</div>
+
+<!-- Focus, choisi -->
+<div class="ws-tabs">
+  <div class="ws-tabs__list" role="tablist" aria-label="Fil social, focus, choisi">
+    <button type="button" class="ws-tabs__tab" role="tab" id="focus-choisi-a" aria-selected="true">
+      <span class="ws-icon ws-icon--groups ws-tabs__icon" aria-hidden="true"></span>
+      <span class="ws-icon ws-icon--groups-plein ws-tabs__icon ws-tabs__icon--active" aria-hidden="true"></span>
+      Groupes
+    </button>
+  </div>
+</div>
+
+<!-- exemple defilement [fond] : En colonne étroite, la rangée défile, et l’onglet choisi reste en vue -->
+<div style="max-width: 280px">
+  <div>
+    <div class="ws-tabs">
+      <div class="ws-tabs__list" role="tablist" aria-label="Fiche du Club, étroite">
+        <button type="button" class="ws-tabs__tab" role="tab" id="e-echanges" aria-selected="true" aria-controls="e-echanges-panneau">
+          Échanges
+        </button>
+        <button type="button" class="ws-tabs__tab" role="tab" id="e-brouillons" aria-selected="false" aria-controls="e-brouillons-panneau" tabindex="-1">
+          <span class="ws-visually-hidden">Brouillons, 3 à relire</span>
+          <span aria-hidden="true">Brouillons</span>
+          <span class="ws-counter" aria-hidden="true">3</span>
+        </button>
+        <button type="button" class="ws-tabs__tab" role="tab" id="e-jalons" aria-selected="false" aria-controls="e-jalons-panneau" tabindex="-1">
+          Jalons
+        </button>
+        <button type="button" class="ws-tabs__tab" role="tab" id="e-journal" aria-selected="false" aria-controls="e-journal-panneau" tabindex="-1">
+          Journal
+        </button>
+      </div>
+    </div>
+    <div class="ws-tabs__panel" role="tabpanel" id="e-echanges-panneau" aria-labelledby="e-echanges" tabindex="0">
+      <p>Un appel hier, un e-mail ce matin.</p>
+    </div>
+    <div class="ws-tabs__panel" role="tabpanel" id="e-brouillons-panneau" aria-labelledby="e-brouillons" tabindex="0">
+      <p>Trois Brouillons attendent une relecture.</p>
+    </div>
+    <div class="ws-tabs__panel" role="tabpanel" id="e-jalons-panneau" aria-labelledby="e-jalons" tabindex="0">
+      <p>La présentation est passée, la signature reste à venir.</p>
+    </div>
+    <div class="ws-tabs__panel" role="tabpanel" id="e-journal-panneau" aria-labelledby="e-journal" tabindex="0">
+      <p>La fiche a changé d’Étape vendredi.</p>
+    </div>
+  </div>
+</div>
+
+<!-- exemple app [app, fond] : Dans l’app, 48 px de haut -->
+<div>
+  <div class="ws-tabs">
+    <div class="ws-tabs__list" role="tablist" aria-label="Fil social">
+      <button type="button" class="ws-tabs__tab" role="tab" id="actus" aria-selected="true" aria-controls="actus-panneau">
+        <span class="ws-icon ws-icon--newspaper ws-tabs__icon" aria-hidden="true"></span>
+        <span class="ws-icon ws-icon--newspaper-plein ws-tabs__icon ws-tabs__icon--active" aria-hidden="true"></span>
+        Actus
+      </button>
+      <button type="button" class="ws-tabs__tab" role="tab" id="groupes" aria-selected="false" aria-controls="groupes-panneau" tabindex="-1">
+        <span class="ws-icon ws-icon--groups ws-tabs__icon" aria-hidden="true"></span>
+        <span class="ws-icon ws-icon--groups-plein ws-tabs__icon ws-tabs__icon--active" aria-hidden="true"></span>
+        Groupes
+      </button>
+      <button type="button" class="ws-tabs__tab" role="tab" id="annuaire" aria-selected="false" aria-controls="annuaire-panneau" tabindex="-1">
+        <span class="ws-icon ws-icon--contacts ws-tabs__icon" aria-hidden="true"></span>
+        <span class="ws-icon ws-icon--contacts-plein ws-tabs__icon ws-tabs__icon--active" aria-hidden="true"></span>
+        Annuaire
+      </button>
+    </div>
+  </div>
+  <div class="ws-tabs__panel" role="tabpanel" id="actus-panneau" aria-labelledby="actus" tabindex="0">
+    <p>La reprise des entraînements est fixée à mardi.</p>
+  </div>
+  <div class="ws-tabs__panel" role="tabpanel" id="groupes-panneau" aria-labelledby="groupes" tabindex="0">
+    <p>U11, U13 et Seniors.</p>
+  </div>
+  <div class="ws-tabs__panel" role="tabpanel" id="annuaire-panneau" aria-labelledby="annuaire" tabindex="0">
+    <p>70&nbsp;licenciés cette saison.</p>
+  </div>
+</div>

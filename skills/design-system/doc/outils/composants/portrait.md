@@ -11,12 +11,12 @@ resume: La photo d'une personne dans un rond, ou à défaut ses deux initiales s
 
 ## Usage
 
-Le Portrait montre une personne : un membre, un Parent, un Dirigeant, un interlocuteur d'un Club, l'équipier qui suit une fiche dans Webigestion. Il remplace `AvatarImage` et les `CircleAvatar` bruts de l'app, les `*-avatar-placeholder` et `renderAvatar` du tableau de bord (inventaire, rang 3).
+Le Portrait montre une personne : un membre, un Parent, un Dirigeant, un interlocuteur d'un Club, l'équipier qui suit une fiche dans Webigestion.
 
 - Il montre **une personne**, jamais un Club : un Club prend son Écusson, ou ses initiales sur un carré au chrome de son Thème résolu (Fondation [Écusson](../../socle/fondations/ecusson.md)). Le Portrait est rond, les initiales d'un Club sont carrées : les deux ne se confondent pas.
 - Un Agent de Webigestion n'est pas une personne : il n'a pas de Portrait, mais une icône.
 - Le Portrait **n'est jamais le seul moyen d'identifier une personne** : son nom est écrit à côté, ou, quand la place manque, il est le nom accessible du Portrait.
-- Il ne se clique pas lui-même. Ouvrir la fiche d'une personne passe par un Lien ou un Bouton qui le contient ; changer sa photo passe par l'[Envoi de fichier](envoi-de-fichier.md), variante image, qui reprend la part envoi d'`AvatarImage`.
+- Il ne se clique pas lui-même. Ouvrir la fiche d'une personne passe par un Lien ou un Bouton qui le contient ; changer sa photo passe par l'[Envoi de fichier](envoi-de-fichier.md), variante image.
 
 ## Anatomie
 
@@ -25,6 +25,8 @@ Le Portrait montre une personne : un membre, un Parent, un Dirigeant, un interlo
    - **la photo** de la personne, recadrée au centre pour remplir le rond (`object-fit: cover`), jamais déformée ;
    - **ses initiales**, deux lettres en `colored-text` sur la Teinte du Thème, `theme-tint`, centrées ;
    - **l'icône `person`** de Material Symbols Rounded, au contour, en `colored-text` sur `theme-tint`, quand le nom ne donne aucune lettre.
+
+<!-- exemple portrait:contenu -->
 
 Les conventions communes aux Composants des Outils (rayons, hauteurs, focus) sont dans la Fiche du [Bouton](bouton.md).
 
@@ -41,6 +43,8 @@ Les conventions communes aux Composants des Outils (rayons, hauteurs, focus) son
 | un nom composé | l'initiale de sa première partie | « Nadia Ferrand-Aubry » → « NF » |
 | rien, ou aucune lettre | l'icône `person` | — |
 
+<!-- exemple portrait:initiales -->
+
 Les lettres gardent leurs accents (« Élodie » → « Él »). La première lettre est une capitale, la seconde une capitale si elle est l'initiale du nom, une minuscule sinon : la casse vient de la règle, jamais du style ni de la saisie (« nadia ferrand » → « NF »). Un accent saisi en deux signes, comme le font macOS et iOS, compte comme sa lettre accentuée. Le Portrait ne prend donc pas de `text-transform`, qui ferait « NA » d'un prénom seul.
 
 La règle des deux lettres vit une seule fois dans les paquets, comme la règle de dérivation du Thème (arbitrage de Victor, #24 ; #31) : `personInitials` de `@webisport/design/initials` et de `webisport_design`, avec `clubInitials` pour les initiales d'un Club. Un Support ne la recode pas, sauf le plugin : il calcule les initiales côté serveur, où il ne peut pas appeler le module JavaScript. Son portage PHP est une des deux exceptions nommées de `uppercase-in-source` : il met la première lettre en capitale (`mb_strtoupper`) dans la fonction ou la méthode qui la porte, nommée `initial`, `initials`, `…_initials` ou `…Initials`, et se vérifie sur `initiales/vecteurs.json`, que `webisport-design sync` copie dans le plugin (#54). Ses cas sont dans ce fichier du paquet npm, sur lequel le TypeScript et le Dart se vérifient aussi ; chaque exemple de ce tableau y figure (test de la doc).
@@ -49,6 +53,8 @@ La règle des deux lettres vit une seule fois dans les paquets, comme la règle 
 
 Une seule variante, la taille. La couleur ne varie pas d'une personne à l'autre : la même Teinte du Thème pour toutes, sur `surface`, sur `background` comme sur le chrome.
 
+<!-- exemple portrait:fonds -->
+
 | Taille (`size`) | Pour | Initiales |
 |---|---|---|
 | 24 px (`target-pointer`) | le fil daté, la prochaine action, une ligne dense | `font-size-label` |
@@ -56,7 +62,14 @@ Une seule variante, la taille. La couleur ne varie pas d'une personne à l'autre
 | 48 px (`target-touch`) | une fiche en Panneau, une liste de l'app | `font-size-title-3` |
 | 64 px | le profil d'une personne dans l'app ; la Carte d'identité d'une fiche en page | `font-size-title-2` |
 
-Les quatre tailles sont relevées dans le prototype de Webigestion (24 px) et dans `AvatarImage` (64 px) (arbitrage de Victor, #24). 64 px n'est pas un cran de l'échelle : cette taille demande un jeton, à ajouter à la source au code du Pilote des apps.
+<!-- exemple portrait:tailles -->
+
+<!-- exemple portrait:app -->
+
+<!-- provenance:debut -->
+Les quatre tailles sont relevées dans le prototype de Webigestion (24 px) et dans `AvatarImage` (64 px) (arbitrage de Victor, #24).
+<!-- provenance:fin -->
+64 px n'est pas un cran de l'échelle : cette taille demande un jeton, à ajouter à la source au code du Pilote des apps.
 
 Les initiales sont en Fjalla One (`font-display`), à interlettrage nul, à la taille du rôle donné par le tableau ; les initiales d'un Club prennent le même rôle à côté égal (Fondation [Écusson](../../socle/fondations/ecusson.md)).
 
@@ -68,6 +81,10 @@ Le Portrait n'a pas d'état interactif : ni survol, ni focus, ni appui, ni désa
 - **Photo absente ou en échec** : les initiales, sans message d'erreur ; une photo manquante n'est pas une faute.
 - **Personne inconnue** (compte supprimé, nom vide) : l'icône `person`.
 - **Personne inactive** (ancien membre) : le Portrait ne change pas ; l'état se dit par un Statut à côté du nom.
+
+<!-- exemple portrait:etats -->
+
+<!-- exemple portrait:dans-un-lien -->
 
 Les contrastes sont dans le tableau de la rubrique Accessibilité.
 
@@ -88,6 +105,8 @@ Aucun : le Portrait ne prend pas le focus et ne réagit ni au pointeur ni au tou
 - **À côté du nom** (le cas courant) : le Portrait est décoratif. La photo a `alt=""` ; les initiales et l'icône sont masquées (`aria-hidden="true"`) ; dans Flutter, `ExcludeSemantics`.
 - **Seul** (une liste de Portraits sans noms, faute de place) : il porte le nom de la personne. La photo a `alt="Nadia Ferrand"` ; les initiales sont une image nommée (`role="img"` et `aria-label="Nadia Ferrand"`) ; dans Flutter, `Semantics(label: 'Nadia Ferrand', image: true)`. Le nom reste aussi visible au survol ou à l'appui, par une Infobulle quand elle existera (P2).
 - **Clavier** : aucune touche ; le Portrait n'est pas interactif.
+
+<!-- exemple portrait:seul -->
 
 Contrastes par état. Le Portrait n'a que l'état de repos ; une photo n'a pas de seuil.
 
@@ -134,5 +153,9 @@ Contrastes par état. Le Portrait n'a que l'état de repos ; une photo n'a pas d
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
 | Flutter | `WSAvatar`, avec `name`, `imageUrl` et `size` | `CircleAvatar` habillé : `foregroundImage` pour la photo, `onForegroundImageError` pour retomber sur les initiales | le code partagé des Applications (`webisport/lib`) ; `webisport_design` ne livre aucun widget (ADR 0011) |
-| PHP (tableau de bord) | `.ws-avatar`, modificateurs de taille `.ws-avatar--24`, `--32`, `--48`, `--64` | un `<img>`, ou un `<span>` d'initiales rendu côté serveur ; une méthode de rendu commune remplace `renderAvatar` et les `*-avatar-placeholder` | le plugin |
+| PHP (tableau de bord) | `.ws-avatar`, modificateurs de taille `.ws-avatar--24`, `--32`, `--48`, `--64` | un `<img>`, ou un `<span>` d'initiales rendu côté serveur par une méthode de rendu commune | le plugin |
 | React (Webigestion) | `<Avatar name="Nadia Ferrand" src={url} size={24} />` | un `<img>` natif, et les initiales en repli sur son `onError` ; pas la primitive `Avatar` de Base UI, dont le natif fait déjà le travail (ADR 0013) | Webigestion ; le paquet ne livre aucun Composant React (ADR 0011) |
+
+## Migration
+
+Le Portrait remplace `AvatarImage` et les `CircleAvatar` bruts de l'app, les `*-avatar-placeholder` et `renderAvatar` du tableau de bord (inventaire, rang 3), par une méthode de rendu commune. L'[Envoi de fichier](envoi-de-fichier.md), variante image, reprend la part envoi d'`AvatarImage`.

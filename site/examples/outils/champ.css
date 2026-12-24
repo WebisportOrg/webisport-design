@@ -1,0 +1,186 @@
+@import "./champ-textes.css";
+@import "./bouton.css";
+@import "./liste-de-choix.css";
+
+.ws-text-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ws-space-4);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ws-text-field__control {
+  --icon: 20px;
+  position: relative;
+  display: flex;
+  gap: var(--ws-space-8);
+}
+
+.ws-text-field__input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ws-control-height);
+  margin: 0;
+  padding: 0 var(--ws-space-12);
+  border: 1px solid var(--ws-field-border);
+  border-radius: var(--ws-radius-control);
+  background: var(--ws-surface);
+  color: var(--ws-text);
+  font-family: var(--ws-font-text);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+/* La largeur dit la longueur attendue : un code postal n'occupe pas la ligne. */
+.ws-text-field__input[size],
+.ws-text-field__input[type="date"] {
+  align-self: flex-start;
+  width: auto;
+  max-width: 100%;
+}
+
+.ws-text-field__input:hover {
+  border-color: var(--ws-text);
+}
+
+.ws-text-field__input::placeholder {
+  color: var(--ws-text-muted);
+  opacity: 1;
+}
+
+.ws-text-field__input[aria-invalid="true"] {
+  border-color: var(--ws-error);
+}
+
+.ws-text-field:has(:disabled) .ws-field__label {
+  color: var(--ws-text-muted);
+}
+
+.ws-text-field__input:disabled {
+  border: 1px dashed var(--ws-field-border);
+  background: var(--ws-background);
+  color: var(--ws-text-muted);
+}
+
+/* L'icône de tête et le Bouton d'icône de queue sont dans le champ. */
+.ws-text-field__icon {
+  position: absolute;
+  inset-block: 0;
+  left: var(--ws-space-8);
+  margin-block: auto;
+  color: var(--ws-text-muted);
+  pointer-events: none;
+}
+
+.ws-text-field__icon + .ws-text-field__input {
+  padding-left: calc(var(--icon) + 2 * var(--ws-space-8));
+}
+
+.ws-text-field__control:has(.ws-text-field__action) .ws-text-field__input {
+  padding-right: calc(var(--ws-control-height-compact) + var(--ws-space-8));
+}
+
+.ws-button.ws-text-field__action {
+  position: absolute;
+  inset-block: 0;
+  right: var(--ws-space-4);
+  margin-block: auto;
+  color: var(--ws-text-muted);
+}
+
+/* Échap et le Bouton du Champ vident la recherche : la croix du navigateur est de trop. */
+.ws-text-field__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.ws-text-field--compact .ws-text-field__input {
+  min-height: var(--ws-control-height-compact);
+}
+
+.ws-button.ws-text-field__action:is(.ws-text-field--compact *) {
+  width: var(--ws-target-pointer);
+  min-height: var(--ws-target-pointer);
+}
+
+/* Le texte long suit son contenu, de trois à dix lignes, puis défile. */
+.ws-text-field--multiline .ws-text-field__input {
+  min-height: calc(3lh + 2 * var(--ws-space-8) + 2px);
+  max-height: calc(10lh + 2 * var(--ws-space-8) + 2px);
+  padding: var(--ws-space-8) var(--ws-space-12);
+  overflow: auto;
+  field-sizing: content;
+  resize: none;
+}
+
+/* Les raccourcis d'une date, et les deux Champs d'une plage. */
+.ws-text-field__shortcuts,
+.ws-text-field__range {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ws-space-8);
+}
+
+.ws-text-field--month .ws-text-field__control > * {
+  flex: 1;
+}
+
+.ws-text-field--month > .ws-field__label {
+  margin-bottom: var(--ws-space-4);
+}
+
+/* La pastille montre une donnée, jamais un rôle : son filet garde un blanc visible. */
+.ws-text-field__swatch {
+  flex: none;
+  width: var(--ws-control-height);
+  height: var(--ws-control-height);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ws-field-border);
+  border-radius: var(--ws-radius-control);
+  background: var(--ws-surface);
+  cursor: pointer;
+}
+
+.ws-text-field__swatch:hover {
+  border-color: var(--ws-text);
+}
+
+.ws-text-field__swatch::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+/* Deux règles : un navigateur écarte toute une liste dont il ne connaît pas un pseudo-élément. */
+.ws-text-field__swatch::-webkit-color-swatch {
+  border: 0;
+  border-radius: 0;
+}
+
+.ws-text-field__swatch::-moz-color-swatch {
+  border: 0;
+  border-radius: 0;
+}
+
+/* Sur téléphone, la saisie fait 16 px : Safari agrandit la page au focus d'un champ plus petit. */
+@media (max-width: 639px) {
+  .ws-text-field__input {
+    font-size: var(--ws-font-size-body);
+    line-height: var(--ws-line-height-body);
+  }
+}
+
+/* Dans l'app, la hauteur et la cible sont celles du toucher. */
+[data-platform="app"] .ws-text-field__input {
+  min-height: var(--ws-target-touch);
+}
+
+[data-platform="app"] .ws-button.ws-text-field__action {
+  right: 0;
+}
+
+[data-platform="app"] .ws-text-field__control:has(.ws-text-field__action) .ws-text-field__input {
+  padding-right: var(--ws-target-touch);
+}

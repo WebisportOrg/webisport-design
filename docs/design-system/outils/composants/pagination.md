@@ -11,7 +11,7 @@ resume: La navigation entre les pages d'une Table, avec l'étendue affichée, la
 
 ## Usage
 
-La Pagination fait passer d'une page de lignes à l'autre, sous une [Table](table.md). Elle remplace `render_pagination`, `WSDashboard.renderPagination` et ses cinq copies locales, qui ne proposent que « Précédent » et « Suivant » après « Page 3 sur 12 (146 total) ».
+La Pagination fait passer d'une page de lignes à l'autre, sous une [Table](table.md).
 
 - Elle se pose sous la Table, séparée d'elle par `space-12`, dans le Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md).
 - Une seule page : elle ne se rend pas, sauf l'étendue (« 146 Clubs »), qui reste.
@@ -22,7 +22,7 @@ La Pagination fait passer d'une page de lignes à l'autre, sous une [Table](tabl
 
 1. **Navigation** : un `<nav>` nommé « Pagination », sur toute la largeur de la Table.
 2. **Étendue** : à gauche, ce que montre la page et le total (« 26 à 50 sur 146 Clubs »), en DM Sans, `font-size-body-dense`, `text-muted`.
-3. **Nombre de lignes par page** (facultatif) : une [Liste de choix](liste-de-choix.md) compacte, « Lignes par page », entre l'étendue et les pages (arbitrage de Victor, #24 ; comme `renderPagination` aujourd'hui, la Pagination le garde parce qu'il change ce qu'elle compte).
+3. **Nombre de lignes par page** (facultatif) : une [Liste de choix](liste-de-choix.md) compacte, « Lignes par page », entre l'étendue et les pages (arbitrage de Victor, #24 ; la Pagination le garde parce qu'il change ce qu'elle compte).
 4. **Précédente**, **Suivante** : aux deux bouts de la liste des pages, une icône (`chevron_left`, `chevron_right`) et leur libellé visible, en DM Sans (`font-text`), `font-weight-semibold`, `font-size-body-dense` et `line-height-body-dense`, en casse normale (le libellé d'un contrôle, arbitrage de Victor, #24) ; le libellé se masque en variante étroite, et reste lu.
 5. **Pages** : la première, la dernière, la courante et ses deux voisines, en Fjalla One (`font-display`) avec `tnum`, `font-size-label` et `line-height-label` (le rôle reste aux numéros, arbitrage de Victor, #24), dans des cases carrées de la hauteur compacte du Bouton, `control-height-compact` (32 px, voir [Bouton](bouton.md)), à rayon `radius-control`.
 6. **Élision** : « … » à la place des pages omises, en `text-muted`, masquée au lecteur d'écran.
@@ -32,19 +32,29 @@ La Pagination fait passer d'une page de lignes à l'autre, sous une [Table](tabl
 - **Avec pages** : l'étendue, Précédente, les pages et l'élision, Suivante. Le nombre de cases montrées est fixe (sept au plus : la première, une élision, trois pages, une élision, la dernière), pour que la largeur ne saute pas d'une page à l'autre.
 - **Étroite** : quand sa largeur passe sous 480 px, mesurée par une requête de conteneur, le seuil de ce qui seulement s'empile, le même que la Barre de filtres (arbitrage de Victor, #24), elle ne garde que Précédente et Suivante en icônes nommées, et entre elles « Page 3 sur 12 » ; l'étendue passe au-dessus, sur sa propre ligne.
 
+<!-- exemple pagination:avec-pages -->
+
+<!-- exemple pagination:lignes-par-page -->
+
+<!-- exemple pagination:etroite -->
+
+<!-- exemple pagination:une-page -->
+
 ## États
 
 | Élément | État | Rendu |
 |---|---|---|
 | Page | repos | texte `text`, sans fond ni contour |
-| Page | survol | fond `background` |
+| Page | survol | fond `surface`, qui se détache du fond de l'écran |
 | Page courante | — | contour de 1 px `field-border`, fond `surface`, texte `text` ; `aria-current="page"` ; elle n'est pas un lien |
 | Précédente, Suivante | repos | icône et libellé `text`, sans fond |
-| Précédente, Suivante | survol | fond `background` |
+| Précédente, Suivante | survol | fond `surface` |
 | Précédente sur la première page, Suivante sur la dernière | désactivé | texte et icône `text-muted`, fond `background`, contour tireté de 1 px `field-border` (le désactivé du Bouton) |
 | Page, Précédente, Suivante | focus | anneau double `focus` et `focus-backing`, instantané |
 
 La page courante se distingue par son cadre, pas par la couleur (`meaning-by-color-alone`) : la Pagination ne prend aucun rôle du Thème, et aucun aplat de chrome. Fjalla One n'a qu'une graisse : la graisse ne la distingue pas non plus.
+
+<!-- exemple pagination:etats -->
 
 ## Comportement
 
@@ -81,8 +91,7 @@ La page courante se distingue par son cadre, pas par la couleur (`meaning-by-col
 | Jeton | État | Sur | Seuil | Ratio | Tient |
 |---|---|---|---|---|---|
 | `text` | page, Précédente, Suivante, repos | `background` | 4,5:1 | 15,57:1 | oui |
-| `text` | page, survol | `background` | 4,5:1 | 15,57:1 | oui |
-| `text` | page courante | `surface` | 4,5:1 | 17,33:1 | oui |
+| `text` | page courante, survol | `surface` | 4,5:1 | 17,33:1 | oui |
 | `field-border` | page courante, cadre | `surface` | 3:1 | 3,59:1 | oui |
 | `field-border` | page courante, cadre, sur le fond de l'écran | `background` | 3:1 | 3,23:1 | oui |
 | `text-muted` | étendue, élision | `background` | 4,5:1 | 5,56:1 | oui |
@@ -106,8 +115,8 @@ La Pagination se pose sur le `background` du contenu, sous le cadre de la Table.
 <!-- jetons:debut pagination-jetons -->
 | Jeton | Valeur | Emploi |
 |---|---|---|
-| `background` | `#eef1f4` | le fond sous la Pagination, le survol, le désactivé |
-| `surface` | `#fcfdfe` | le fond de la page courante |
+| `background` | `#eef1f4` | le fond sous la Pagination, le désactivé |
+| `surface` | `#fcfdfe` | le fond de la page courante, le survol |
 | `text` | `#15191e` | les numéros, Précédente et Suivante |
 | `text-muted` | `#56616e` | l'étendue, l'élision, le désactivé |
 | `field-border` | `#7a8796` | le cadre de la page courante, le tireté du désactivé |
@@ -135,6 +144,10 @@ La Pagination se pose sur le `background` du contenu, sous le cadre de la Table.
 | Plateforme | Nom | Où vit le code | Sur quoi il repose |
 |---|---|---|---|
 | React | `Pagination` | Webigestion (le paquet ne livre aucun Composant React, ADR 0011) | `<nav>`, `<ul>` et `<a>` natifs, le lien du routeur de Webigestion ; la Liste de choix du nombre de lignes sur `<select>` (ADR 0013) |
-| PHP | `.ws-pagination` | le plugin, à la place de `render_pagination`, de `WSDashboard.renderPagination` et de ses copies locales (`footclub-members.js` et les autres) | le même balisage, des liens `?paged=` ; le script n'ajoute que le chargement sans rechargement de l'écran |
+| PHP | `.ws-pagination` | le plugin | le même balisage, des liens `?paged=` ; le script n'ajoute que le chargement sans rechargement de l'écran |
 
 La Pagination n'existe pas dans Flutter.
+
+## Migration
+
+La Pagination remplace `render_pagination`, `WSDashboard.renderPagination` et ses cinq copies locales (`footclub-members.js` et les autres), qui ne proposent que « Précédent » et « Suivant » après « Page 3 sur 12 (146 total) ». Le nombre de lignes par page vient de `renderPagination`.

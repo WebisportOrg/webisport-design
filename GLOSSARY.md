@@ -126,6 +126,14 @@ _Avoid_: template, gabarit, pattern
 La page de doc d'une Fondation, d'un Composant ou d'un Modèle, au statut Brouillon, Spécifiée, Prête ou Dépréciée.
 _Avoid_: page, spec, documentation du composant
 
+**Site de documentation** :
+Le site qui montre le design system à une personne, Fiche par Fiche, sur `design.webisport.com`. Il est généré depuis la doc du même commit : il ajoute la mise en scène (exemples, visuels, navigation), jamais un second texte. C'est un Support de la Gamme Outils, à l'identité Webisport, qui ne compte pas comme deuxième Support d'un Composant (ADR 0017).
+_Avoid_: portail, storybook, doc en ligne, Site public (celui d'un Club)
+
+**Balise d'exemple** :
+Le commentaire `<!-- exemple <composant>:<exemple> -->` qu'une Fiche pose dans la rubrique qu'il illustre : le Site de documentation y monte l'exemple, avec son code. Ni GitHub ni l'agent n'en voient d'effet. La première de la Fiche donne l'aperçu en tête de sa page.
+_Avoid_: shortcode, story, démo
+
 **Hiérarchie** :
 La Fondation du Socle qui ordonne un écran : une seule Information principale, marquée, là où l'on traite une chose ; des Blocs titrés, dans l'ordre agir, contexte, relations, historique ; le contenu rare replié. Elle donne le critère, et chaque Support choisit ce qui est principal sur ses écrans (ADR 0014).
 _Avoid_: mise en page, layout

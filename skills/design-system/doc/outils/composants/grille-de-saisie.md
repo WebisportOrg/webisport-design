@@ -29,9 +29,13 @@ La Grille de saisie fait saisir plusieurs éléments de même forme d'un coup, u
 
 La grille se pose dans une [Carte](carte.md), ou dans une section d'un Formulaire en sections, sur toute sa largeur.
 
+<!-- exemple grille-de-saisie:grille -->
+
 ## Variantes
 
 Une seule variante. Ce qui change d'une grille à l'autre est la liste des colonnes, que fixe le Support : le type de chaque cellule (texte, nombre, date, choix), sa largeur relative et son caractère obligatoire. Une grille peut fixer un nombre de lignes au moins (une ligne vide au départ, jamais zéro) et au plus ; arrivée au plus, « Ajouter une ligne » est désactivé, et l'aide dit pourquoi (« 12 catégories au plus »).
+
+<!-- exemple grille-de-saisie:maximum -->
 
 ## États
 
@@ -45,6 +49,10 @@ Une seule variante. Ce qui change d'une grille à l'autre est la liste des colon
 | Dernière ligne | le Bouton de retrait reste actif ; retirer la seule ligne la vide au lieu de l'ôter |
 | Désactivé (formulaire envoyé, en lecture) | la grille se lit comme une [Table](table.md) : les valeurs en texte, sans Champs, sans Boutons |
 
+<!-- exemple grille-de-saisie:erreur -->
+
+<!-- exemple grille-de-saisie:lecture -->
+
 ## Comportement
 
 - **Saisie** : chaque cellule se saisit comme son Champ ; la grille n'ajoute aucune navigation au clavier propre (pas de grille ARIA aux flèches) : Tab passe d'une cellule à la suivante, ligne après ligne, comme dans un formulaire. Les flèches restent aux Champs (curseur, Liste de choix).
@@ -54,6 +62,8 @@ Une seule variante. Ce qui change d'une grille à l'autre est la liste des colon
 - **Validation** : celle du Champ : à l'envoi, ou à la sortie d'une cellule déjà remplie, jamais pendant la première frappe. Une ligne entièrement vide n'est pas une erreur : elle est ignorée à l'envoi.
 - **Largeur étroite** : quand le conteneur passe sous 640 px (requête de conteneur, comme la [Table](table.md)), chaque ligne devient un bloc empilé : ses Champs l'un sous l'autre, chacun avec son libellé visible (celui de sa colonne), le Bouton de retrait en tête du bloc, à droite de la valeur de la première cellule ; les blocs se séparent d'un filet `line` et d'un écart de `space-16`. Jamais de défilement horizontal, à 390 px comme à 200 % du texte.
 - **Mouvement** : une ligne ajoutée ou retirée paraît ou disparaît sans animation (`fade-in-on-entry`).
+
+<!-- exemple grille-de-saisie:etroite -->
 
 ## Rédaction
 
@@ -129,5 +139,5 @@ Les contrastes des Champs, des Listes de choix et des Boutons sont dans leurs Fi
 
 | Plateforme | Nom | Où vit le code | Élément |
 |---|---|---|---|
-| PHP | `.ws-editable-grid` | le plugin : le rendu dans `include/dashboard/components/`, la feuille du tableau de bord pour les styles et la requête de conteneur | `<table>` natif et ses Champs (`.ws-input`, `.ws-select`) |
+| PHP | `.ws-editable-grid` | le plugin : le rendu dans `include/dashboard/components/`, la feuille du tableau de bord pour les styles et la requête de conteneur | `<table>` natif et ses Champs (`.ws-text-field`, `.ws-select`) |
 | React | `<EditableGrid caption="Grille des cotisations" columns={columns} rows={rows} onRowsChange={…} />` | Webigestion ; le paquet ne livre aucun Composant React (ADR 0011) | `<table>` natif et les Champs de Webigestion, la requête de conteneur en CSS (`container-type: inline-size`) ; aucune primitive de Base UI (ADR 0013) |

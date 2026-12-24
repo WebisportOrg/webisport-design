@@ -48,3 +48,7 @@ export function contrastOf(foreground: string | string[], backdrop: string | str
   const front = composite(opaqueBackground, stack(foreground))
   return contrastRatio(relativeLuminance(front), relativeLuminance(opaqueBackground))
 }
+
+/** Un ratio de contraste comme l'écrit la doc : tronqué au centième, jamais arrondi vers le haut. */
+export const writtenRatio = (ratio: number) =>
+  `${(Math.floor(ratio * 100) / 100).toFixed(2).replace('.', ',')}:1`

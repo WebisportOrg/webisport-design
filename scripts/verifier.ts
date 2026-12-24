@@ -3,89 +3,104 @@
 // chacune garde sa sortie, montrée d'un bloc à sa fin, puis un bilan donne la durée de chacune. Le
 // code de sortie est 1 dès qu'une étape échoue. Repris de Katalyx (`scripts/verifier.ts`).
 //
-// Ajouter une étape : une ligne dans ÉTAPES, qui lance un script du package.json. La CI
+// `pnpm verifier:rapide` (`--rapide`) s'en tient à ce qui répond en quelques secondes : biome, le
+// typage, Vitest et le `design:check` du site. Il sert pendant un ticket, et ne remplace pas la
+// commande entière, que la CI joue toujours.
+//
+// Ajouter une étape : une ligne dans STEPS, qui lance un script du package.json. La CI
 // (`.github/workflows/verifier.yml`) ne lance que `pnpm verifier` : rien d'autre à toucher, sauf un
-// outil système à installer dans le workflow (Flutter, gitleaks).
+// outil système à installer dans le workflow (Flutter, gitleaks, le navigateur de Playwright).
 import { spawn } from 'node:child_process'
 
-interface Etape {
-  nom: string
-  commande: string[]
+interface Step {
+  name: string
+  command: string[]
   /** Au-delà, l'étape est arrêtée et comptée en échec. */
-  delaiMs?: number
+  timeoutMs?: number
+  /** `both` : dans les deux commandes. `quick only` : une étape de la complète, écourtée. */
+  runs?: 'both' | 'quick only'
 }
 
-const ETAPES: Etape[] = [
+const STEPS: Step[] = [
   // Biome : format et organisation des imports.
-  { nom: 'biome', commande: ['pnpm', 'lint'] },
-  { nom: 'typecheck', commande: ['pnpm', 'typecheck'] },
+  { name: 'biome', command: ['pnpm', 'lint'], runs: 'both' },
+  { name: 'typecheck', command: ['pnpm', 'typecheck'], runs: 'both' },
   // Vitest : la chaîne des jetons, le test de dérive, la règle de dérivation et `deriver`, les
-  // formats de nombre, la release et les tests de la doc.
-  { nom: 'vitest', commande: ['pnpm', 'test'], delaiMs: 10 * 60_000 },
+  // formats de nombre, la release, les tests de la doc et la lecture d'une Fiche par le site.
+  { name: 'vitest', command: ['pnpm', 'test'], timeoutMs: 10 * 60_000, runs: 'both' },
   // Le paquet Dart : les constantes générées s'analysent, les formats de nombre passent leurs tests.
-  { nom: 'dart', commande: ['pnpm', 'dart'], delaiMs: 10 * 60_000 },
+  { name: 'dart', command: ['pnpm', 'dart'], timeoutMs: 10 * 60_000 },
+  // Le site de documentation : `design:check`, la construction, les liens, puis Playwright et axe.
+  { name: 'site', command: ['pnpm', 'site:verifier'], timeoutMs: 10 * 60_000 },
+  {
+    name: 'design:check du site',
+    command: ['pnpm', '--filter', 'webisport-design-site', 'design:check'],
+    runs: 'quick only',
+  },
   // Aucun secret dans l'historique (gitleaks, récit 3).
-  { nom: 'gitleaks', commande: ['pnpm', 'secrets'] },
+  { name: 'gitleaks', command: ['pnpm', 'secrets'] },
 ]
 
-interface Bilan {
-  nom: string
+interface Outcome {
+  name: string
   ok: boolean
-  dureeMs: number
+  durationMs: number
   note?: string
 }
 
-const secondes = (ms: number) => `${(ms / 1000).toFixed(1).replace('.', ',')} s`
+const seconds = (ms: number) => `${(ms / 1000).toFixed(1).replace('.', ',')} s`
 
-function lancer(etape: Etape): Promise<Bilan> {
-  const debut = performance.now()
-  const [bin, ...args] = etape.commande as [string, ...string[]]
-  const enfant = spawn(bin, args, {
+function run(step: Step): Promise<Outcome> {
+  const start = performance.now()
+  const [bin, ...args] = step.command as [string, ...string[]]
+  const child = spawn(bin, args, {
     detached: true,
     stdio: ['ignore', 'pipe', 'pipe'],
     env: { ...process.env, FORCE_COLOR: process.env.FORCE_COLOR ?? '1' },
   })
-  const sortie: Buffer[] = []
-  enfant.stdout.on('data', (b: Buffer) => sortie.push(b))
-  enfant.stderr.on('data', (b: Buffer) => sortie.push(b))
-  let horsDelai = false
-  const minuteur =
-    etape.delaiMs === undefined
+  const output: Buffer[] = []
+  child.stdout.on('data', (b: Buffer) => output.push(b))
+  child.stderr.on('data', (b: Buffer) => output.push(b))
+  let timedOut = false
+  const timer =
+    step.timeoutMs === undefined
       ? undefined
       : setTimeout(() => {
-          horsDelai = true
-          if (enfant.pid !== undefined) process.kill(-enfant.pid, 'SIGKILL')
-        }, etape.delaiMs)
+          timedOut = true
+          if (child.pid !== undefined) process.kill(-child.pid, 'SIGKILL')
+        }, step.timeoutMs)
   return new Promise((resolve) => {
-    const fin = (ok: boolean, note?: string) => {
-      clearTimeout(minuteur)
-      const bilan = { nom: etape.nom, ok, dureeMs: performance.now() - debut, note }
+    const finish = (ok: boolean, note?: string) => {
+      clearTimeout(timer)
+      const outcome = { name: step.name, ok, durationMs: performance.now() - start, note }
       process.stdout.write(
-        `\n━━━ ${etape.nom} : ${ok ? 'ok' : `ÉCHEC${note ? `, ${note}` : ''}`}, ${secondes(bilan.dureeMs)} ━━━\n${Buffer.concat(sortie).toString()}`,
+        `\n━━━ ${step.name} : ${ok ? 'ok' : `ÉCHEC${note ? `, ${note}` : ''}`}, ${seconds(outcome.durationMs)} ━━━\n${Buffer.concat(output).toString()}`,
       )
-      resolve(bilan)
+      resolve(outcome)
     }
-    enfant.on('error', (e) => fin(false, e.message))
-    enfant.on('close', (code) => {
-      if (horsDelai) fin(false, `délai de ${secondes(etape.delaiMs ?? 0)} dépassé`)
-      else fin(code === 0, code === 0 ? undefined : `code ${code}`)
+    child.on('error', (e) => finish(false, e.message))
+    child.on('close', (code) => {
+      if (timedOut) finish(false, `délai de ${seconds(step.timeoutMs ?? 0)} dépassé`)
+      else finish(code === 0, code === 0 ? undefined : `code ${code}`)
     })
   })
 }
 
-const debut = performance.now()
-process.stdout.write(`verifier : ${ETAPES.map((e) => e.nom).join(', ')} lancés ensemble…\n`)
-const bilans = await Promise.all(ETAPES.map(lancer))
-const largeur = Math.max(5, ...bilans.map((b) => b.nom.length))
+const isQuick = process.argv.includes('--rapide')
+const steps = STEPS.filter((e) => (isQuick ? e.runs !== undefined : e.runs !== 'quick only'))
+const start = performance.now()
+process.stdout.write(`verifier : ${steps.map((e) => e.name).join(', ')} lancés ensemble…\n`)
+const outcomes = await Promise.all(steps.map(run))
+const width = Math.max(5, ...outcomes.map((b) => b.name.length))
 process.stdout.write(
   `${[
     '',
     '━━━ bilan de verifier ━━━',
-    ...bilans.map(
+    ...outcomes.map(
       (b) =>
-        `${b.ok ? '✓' : '✗'} ${b.nom.padEnd(largeur)}  ${secondes(b.dureeMs).padStart(8)}${b.note ? `  (${b.note})` : ''}`,
+        `${b.ok ? '✓' : '✗'} ${b.name.padEnd(width)}  ${seconds(b.durationMs).padStart(8)}${b.note ? `  (${b.note})` : ''}`,
     ),
-    `  ${'total'.padEnd(largeur)}  ${secondes(performance.now() - debut).padStart(8)}`,
+    `  ${'total'.padEnd(width)}  ${seconds(performance.now() - start).padStart(8)}`,
   ].join('\n')}\n`,
 )
-process.exit(bilans.every((b) => b.ok) ? 0 : 1)
+process.exit(outcomes.every((b) => b.ok) ? 0 : 1)

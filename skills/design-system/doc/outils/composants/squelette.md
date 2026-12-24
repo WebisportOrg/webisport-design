@@ -11,7 +11,7 @@ resume: La place immobile d'un contenu qui charge, à sa forme, masquée au lect
 
 ## Usage
 
-Le Squelette tient la place d'un contenu qui charge, à sa forme et à sa taille, pour que l'écran ne saute pas à son arrivée. Il remplace les shimmers du code partagé et de la boutique (`LineShimmer`, `SquareShimmer`, `RoundShimmer`, `GridShimmer`, `ConversationShimmer`), `loadingHtml` et `.webisport-loading-placeholder` du tableau de bord.
+Le Squelette tient la place d'un contenu qui charge, à sa forme et à sa taille, pour que l'écran ne saute pas à son arrivée.
 
 - Il se pose à la place des lignes d'une Table, des éléments d'une liste, d'une Liste de définitions, d'une Carte ou d'une Boîte de chiffres, d'un Portrait.
 - Un chargement court n'en a pas besoin : rien ne s'affiche pendant les 500 premières millisecondes (500 ms, comme la référence Katalyx : un Squelette qui clignote le temps d'une réponse rapide gêne plus qu'il n'aide).
@@ -30,19 +30,25 @@ Un bloc plein, sans texte ni icône, de la forme de ce qu'il remplace :
 
 Le bloc prend la couleur `line`, sur `surface` comme sur `background` (arbitrage de Victor, #24 ; `line`, le filet décoratif, est assez visible sans être lu comme un contrôle, et aucun rôle de la Gamme n'est fait pour un remplissage).
 
+<!-- exemple squelette:formes -->
+
 ## Variantes
 
 Aucune variante de style : la forme vient de ce que le Squelette remplace. L'appelant compose les formes d'une rangée (un rond, deux lignes) et répète la rangée autant de fois que la place attendue le demande (une page de Table), pas davantage.
 
+<!-- exemple squelette:rangees -->
+
 ## États
 
-Un seul : **immobile**. Ni scintillement, ni pulsation, ni balayage : un mouvement en boucle qui dure tant que le chargement dure est interdit par `auto-moving-content`, et le shimmer de l'app disparaît avec sa dépendance `shimmer`. Immobile, le Squelette respecte le mouvement réduit sans réglage.
+Un seul : **immobile**. Ni scintillement, ni pulsation, ni balayage : un mouvement en boucle qui dure tant que le chargement dure est interdit par `auto-moving-content`. Immobile, le Squelette respecte le mouvement réduit sans réglage.
 
 ## Comportement
 
 - L'appelant rend les Squelettes après le délai, puis le contenu à leur place, d'un coup, sans fondu (`fade-in-on-entry`).
 - La zone qui charge porte `aria-busy="true"` jusqu'à l'arrivée du contenu, puis le retire.
 - Le focus ne va jamais dans un Squelette ; s'il était dans la zone avant un rechargement (un filtre changé), il reste sur le contrôle qui a déclenché le chargement.
+
+<!-- exemple squelette:a-essayer -->
 
 ## Rédaction
 
@@ -95,6 +101,10 @@ Ces deux paires ne tiennent pas 3:1, et n'ont pas à le faire : le Squelette est
 
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
-| Flutter | `WSSkeleton` | un `Container` habillé dans `ExcludeSemantics`, sans la dépendance `shimmer` | le code partagé des Applications (`webisport/lib/core/`), à la place de `core/widgets/shimmers/` et des shimmers de la boutique ; le paquet ne livre aucun widget (ADR 0011) |
-| PHP | `.ws-skeleton` | une `span` vide, `aria-hidden="true"`, dans une zone à `aria-busy` | le plugin, à la place de `loadingHtml`, `setWrapperLoading` et `.webisport-loading-placeholder` |
+| Flutter | `WSSkeleton` | un `Container` habillé dans `ExcludeSemantics`, sans la dépendance `shimmer` | le code partagé des Applications (`webisport/lib/core/`) ; le paquet ne livre aucun widget (ADR 0011) |
+| PHP | `.ws-skeleton` | une `span` vide, `aria-hidden="true"`, dans une zone à `aria-busy` | le plugin |
 | React | `Skeleton` | une `span` native vide, `aria-hidden="true"` ; aucune primitive de Base UI (ADR 0013) | Webigestion ; le paquet ne livre aucun Composant React |
+
+## Migration
+
+Le Squelette remplace les shimmers du code partagé (`core/widgets/shimmers/`) et de la boutique (`LineShimmer`, `SquareShimmer`, `RoundShimmer`, `GridShimmer`, `ConversationShimmer`), `loadingHtml`, `setWrapperLoading` et `.webisport-loading-placeholder` du tableau de bord. Le shimmer de l'app disparaît avec sa dépendance `shimmer`.

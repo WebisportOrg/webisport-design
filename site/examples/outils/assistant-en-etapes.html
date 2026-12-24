@@ -1,0 +1,1799 @@
+<!-- exemple etapes [large, bord, fond, hauteur 640] : Créer un loto, à essayer : « Suivant » vérifie l’étape, une étape faite se rouvre, et la Confirmation récapitule tout -->
+<div class="ws-shell">
+  <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
+  <header class="ws-sidebar">
+    <div class="ws-sidebar__panel">
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <nav class="ws-sidebar__nav" aria-label="Navigation principale">
+        <ul class="ws-sidebar__entries">
+          <li>
+            <a class="ws-sidebar__entry" href="/accueil">
+              <span class="ws-icon ws-icon--home" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Accueil</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/inscriptions">
+              <span class="ws-icon ws-icon--groups" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Inscriptions</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/evenements" aria-current="true">
+              <span class="ws-icon ws-icon--event-plein" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Événements</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/paiements">
+              <span class="ws-icon ws-icon--payments" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Paiements</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <button type="button" class="ws-button ws-button--on-chrome ws-sidebar__assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+        <span class="ws-button__label">Ouvrir l’Assistant</span>
+      </button>
+      <div class="ws-sidebar__foot">
+        <p class="ws-sidebar__demo">Données fictives</p>
+        <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
+          <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+          <span class="ws-sidebar__label">Nadia Ferrand</span>
+        </button>
+        <div class="ws-menu" id="personne-menu" popover role="menu" aria-labelledby="personne">
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+            <span class="ws-icon ws-icon--logout" aria-hidden="true"></span>
+            Se déconnecter
+          </button>
+        </div>
+        <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__fold" aria-expanded="true">
+          <span class="ws-icon ws-icon--left_panel_close" aria-hidden="true"></span>
+          <span class="ws-button__label">Replier la navigation</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-sidebar__bar">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir la navigation" aria-haspopup="dialog" data-open>
+        <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+      </button>
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir l’Assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog class="ws-sidebar__drawer" aria-label="Navigation principale">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Fermer la navigation" data-close>
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </dialog>
+  </header>
+  <main class="ws-shell__main" id="contenu" tabindex="-1">
+    <header class="ws-page-header">
+      <div class="ws-page-header__main">
+        <a class="ws-link ws-link--standalone ws-page-header__back" href="/evenements">
+          <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+          Revenir aux événements
+        </a>
+        <h1 class="ws-page-header__title">Créer un loto</h1>
+        <div class="ws-page-header__line">
+          <span class="ws-status">
+            <span class="ws-icon ws-icon--edit" aria-hidden="true"></span>
+            Brouillon
+          </span>
+          <span data-rank>Étape 5 sur 8</span>
+        </div>
+      </div>
+      <div class="ws-page-header__actions">
+        <button type="button" class="ws-button ws-button--danger" command="show-modal" commandfor="supprimer">
+          <span class="ws-icon ws-icon--delete ws-button__icon" aria-hidden="true"></span>
+          <span class="ws-button__label">Supprimer le brouillon</span>
+        </button>
+      </div>
+    </header>
+    <div class="ws-form" data-wizard data-done="Loto créé">
+      <nav class="ws-card ws-stepper ws-stepper--ordered" aria-label="Étapes">
+        <ol class="ws-stepper__steps">
+          <li>
+            <a class="ws-stepper__step ws-stepper__step--done" href="#etape-1">
+              <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Type</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Type, faite</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-stepper__step ws-stepper__step--done" href="#etape-2">
+              <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Informations</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Informations, faite</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-stepper__step ws-stepper__step--done" href="#etape-3">
+              <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Date et heure</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Date et heure, faite</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-stepper__step ws-stepper__step--done" href="#etape-4">
+              <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Visibilité</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Visibilité, faite</span>
+            </a>
+          </li>
+          <li>
+            <span class="ws-stepper__step ws-stepper__step--upcoming" aria-current="step">
+              <span class="ws-stepper__mark" aria-hidden="true">5</span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Tarification</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Tarification, étape courante</span>
+            </span>
+          </li>
+          <li>
+            <span class="ws-stepper__step ws-stepper__step--upcoming">
+              <span class="ws-stepper__mark" aria-hidden="true">6</span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Galerie</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Galerie, à venir</span>
+            </span>
+          </li>
+          <li>
+            <span class="ws-stepper__step ws-stepper__step--upcoming">
+              <span class="ws-stepper__mark" aria-hidden="true">7</span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Contact</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Contact, à venir</span>
+            </span>
+          </li>
+          <li>
+            <span class="ws-stepper__step ws-stepper__step--upcoming">
+              <span class="ws-stepper__mark" aria-hidden="true">8</span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Confirmation</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Confirmation, à venir</span>
+            </span>
+          </li>
+        </ol>
+      </nav>
+      <nav class="ws-stepper ws-stepper--folded" aria-label="Étapes">
+        <details class="ws-disclosure">
+          <summary class="ws-disclosure__summary">
+            <span class="ws-icon ws-icon--chevron_right ws-disclosure__chevron" aria-hidden="true"></span>
+            <span class="ws-disclosure__text"><span class="ws-disclosure__title">Étape 5 sur 8&nbsp;: Tarification</span></span>
+          </summary>
+          <div class="ws-disclosure__content">
+            <ol class="ws-stepper__steps">
+              <li>
+                <a class="ws-stepper__step ws-stepper__step--done" href="#etape-1">
+                  <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Type</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Type, faite</span>
+                </a>
+              </li>
+              <li>
+                <a class="ws-stepper__step ws-stepper__step--done" href="#etape-2">
+                  <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Informations</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Informations, faite</span>
+                </a>
+              </li>
+              <li>
+                <a class="ws-stepper__step ws-stepper__step--done" href="#etape-3">
+                  <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Date et heure</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Date et heure, faite</span>
+                </a>
+              </li>
+              <li>
+                <a class="ws-stepper__step ws-stepper__step--done" href="#etape-4">
+                  <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Visibilité</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Visibilité, faite</span>
+                </a>
+              </li>
+              <li>
+                <span class="ws-stepper__step ws-stepper__step--upcoming" aria-current="step">
+                  <span class="ws-stepper__mark" aria-hidden="true">5</span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Tarification</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Tarification, étape courante</span>
+                </span>
+              </li>
+              <li>
+                <span class="ws-stepper__step ws-stepper__step--upcoming">
+                  <span class="ws-stepper__mark" aria-hidden="true">6</span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Galerie</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Galerie, à venir</span>
+                </span>
+              </li>
+              <li>
+                <span class="ws-stepper__step ws-stepper__step--upcoming">
+                  <span class="ws-stepper__mark" aria-hidden="true">7</span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Contact</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Contact, à venir</span>
+                </span>
+              </li>
+              <li>
+                <span class="ws-stepper__step ws-stepper__step--upcoming">
+                  <span class="ws-stepper__mark" aria-hidden="true">8</span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Confirmation</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Confirmation, à venir</span>
+                </span>
+              </li>
+            </ol>
+          </div>
+        </details>
+      </nav>
+      <div class="ws-form__column">
+        <form class="ws-wizard__step" id="etape-1" aria-labelledby="etape-1-titre" novalidate>
+          <section class="ws-card" aria-labelledby="etape-1-titre">
+            <div class="ws-section-title ws-section-title--card">
+              <h2 class="ws-section-title__text" id="etape-1-titre" tabindex="-1">Type</h2>
+            </div>
+            <div class="ws-card__body">
+              <div class="ws-notice ws-notice--error" tabindex="-1" data-summary hidden>
+                <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+                <div class="ws-notice__body">
+                  <p class="ws-notice__title">1 erreur à corriger</p>
+                  <ul class="ws-form__errors">
+                  </ul>
+                </div>
+              </div>
+              <div class="ws-form__fields">
+                <fieldset class="ws-radio-group ws-radio-group--inline">
+                  <legend class="ws-field__label">Type d’événement</legend>
+                  <div class="ws-radio-group__options">
+                    <label class="ws-radio">
+                      <input class="ws-radio__input" type="radio" name="type" value="loto" checked required />
+                      Loto
+                    </label>
+                    <label class="ws-radio">
+                      <input class="ws-radio__input" type="radio" name="type" value="tournoi" required />
+                      Tournoi
+                    </label>
+                    <label class="ws-radio">
+                      <input class="ws-radio__input" type="radio" name="type" value="repas" required />
+                      Repas
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+          </section>
+          <div class="ws-form__foot">
+            <div class="ws-form__buttons">
+              <div class="ws-form__state" data-autosave data-saved="Brouillon enregistré à {heure}" data-scope=".ws-wizard__step">
+                <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                <span data-saving hidden>Enregistrement…</span>
+                <span role="status">Brouillon enregistré à 14&nbsp;h&nbsp;32</span>
+                <button type="button" class="ws-button ws-button--quiet ws-button--compact">
+                  <span class="ws-button__label">Réessayer</span>
+                </button>
+              </div>
+              <button type="submit" class="ws-button">
+                <span class="ws-button__label">Suivant&nbsp;: Informations</span>
+                <span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </form>
+        <form class="ws-wizard__step" id="etape-2" aria-labelledby="etape-2-titre" novalidate>
+          <section class="ws-card" aria-labelledby="etape-2-titre">
+            <div class="ws-section-title ws-section-title--card">
+              <h2 class="ws-section-title__text" id="etape-2-titre" tabindex="-1">Informations</h2>
+            </div>
+            <div class="ws-card__body">
+              <div class="ws-notice ws-notice--error" tabindex="-1" data-summary hidden>
+                <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+                <div class="ws-notice__body">
+                  <p class="ws-notice__title">1 erreur à corriger</p>
+                  <ul class="ws-form__errors">
+                  </ul>
+                </div>
+              </div>
+              <div class="ws-form__fields">
+                <div class="ws-text-field">
+                  <label class="ws-field__label" for="info-nom">Nom</label>
+                  <input class="ws-text-field__input" id="info-nom" type="text" value="Loto de printemps" name="nom" required aria-describedby="info-nom-erreur" />
+                  <p class="ws-field__error" id="info-nom-erreur" hidden>
+                    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                    Le nom manque&nbsp;: écrivez-le.
+                  </p>
+                </div>
+                <div class="ws-text-field ws-text-field--multiline">
+                  <label class="ws-field__label" for="info-description">Description (facultatif)</label>
+                  <textarea class="ws-text-field__input" id="info-description" rows="3" name="description">Le loto du Club, au profit de l’école de football.</textarea>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="ws-form__foot">
+            <div class="ws-form__buttons">
+              <button type="button" class="ws-button ws-button--secondary ws-wizard__previous" data-previous>
+                <span class="ws-icon ws-icon--chevron_left ws-button__icon" aria-hidden="true"></span>
+                <span class="ws-button__label">Précédent</span>
+              </button>
+              <div class="ws-form__state" data-autosave data-saved="Brouillon enregistré à {heure}" data-scope=".ws-wizard__step">
+                <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                <span data-saving hidden>Enregistrement…</span>
+                <span role="status">Brouillon enregistré à 14&nbsp;h&nbsp;32</span>
+                <button type="button" class="ws-button ws-button--quiet ws-button--compact">
+                  <span class="ws-button__label">Réessayer</span>
+                </button>
+              </div>
+              <button type="submit" class="ws-button">
+                <span class="ws-button__label">Suivant&nbsp;: Date et heure</span>
+                <span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </form>
+        <form class="ws-wizard__step" id="etape-3" aria-labelledby="etape-3-titre" novalidate>
+          <section class="ws-card" aria-labelledby="etape-3-titre">
+            <div class="ws-section-title ws-section-title--card">
+              <h2 class="ws-section-title__text" id="etape-3-titre" tabindex="-1">Date et heure</h2>
+            </div>
+            <div class="ws-card__body">
+              <div class="ws-notice ws-notice--error" tabindex="-1" data-summary hidden>
+                <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+                <div class="ws-notice__body">
+                  <p class="ws-notice__title">1 erreur à corriger</p>
+                  <ul class="ws-form__errors">
+                  </ul>
+                </div>
+              </div>
+              <div class="ws-form__fields">
+                <fieldset class="ws-form__line ws-form__line--2">
+                  <legend class="ws-visually-hidden">Date et heure du loto</legend>
+                  <div class="ws-text-field">
+                    <label class="ws-field__label" for="date-jour">Jour</label>
+                    <input class="ws-text-field__input" id="date-jour" type="date" value="2027-03-20" name="jour" required aria-describedby="date-jour-erreur" />
+                    <p class="ws-field__error" id="date-jour-erreur" hidden>
+                      <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                      Le jour manque&nbsp;: choisissez-le.
+                    </p>
+                  </div>
+                  <div class="ws-text-field">
+                    <label class="ws-field__label" for="date-heure">Heure</label>
+                    <input class="ws-text-field__input" id="date-heure" type="time" value="20:00" name="heure" required aria-describedby="date-heure-erreur" />
+                    <p class="ws-field__error" id="date-heure-erreur" hidden>
+                      <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                      L’heure manque&nbsp;: écrivez-la.
+                    </p>
+                  </div>
+                </fieldset>
+                <div class="ws-text-field">
+                  <label class="ws-field__label" for="date-lieu">Lieu</label>
+                  <input class="ws-text-field__input" id="date-lieu" type="text" value="Salle des fêtes de Valbourg" name="lieu" required aria-describedby="date-lieu-erreur" />
+                  <p class="ws-field__error" id="date-lieu-erreur" hidden>
+                    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                    Le lieu manque&nbsp;: écrivez-le.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="ws-form__foot">
+            <div class="ws-form__buttons">
+              <button type="button" class="ws-button ws-button--secondary ws-wizard__previous" data-previous>
+                <span class="ws-icon ws-icon--chevron_left ws-button__icon" aria-hidden="true"></span>
+                <span class="ws-button__label">Précédent</span>
+              </button>
+              <div class="ws-form__state" data-autosave data-saved="Brouillon enregistré à {heure}" data-scope=".ws-wizard__step">
+                <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                <span data-saving hidden>Enregistrement…</span>
+                <span role="status">Brouillon enregistré à 14&nbsp;h&nbsp;32</span>
+                <button type="button" class="ws-button ws-button--quiet ws-button--compact">
+                  <span class="ws-button__label">Réessayer</span>
+                </button>
+              </div>
+              <button type="submit" class="ws-button">
+                <span class="ws-button__label">Suivant&nbsp;: Visibilité</span>
+                <span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </form>
+        <form class="ws-wizard__step" id="etape-4" aria-labelledby="etape-4-titre" novalidate>
+          <section class="ws-card" aria-labelledby="etape-4-titre">
+            <div class="ws-section-title ws-section-title--card">
+              <h2 class="ws-section-title__text" id="etape-4-titre" tabindex="-1">Visibilité</h2>
+            </div>
+            <div class="ws-card__body">
+              <div class="ws-notice ws-notice--error" tabindex="-1" data-summary hidden>
+                <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+                <div class="ws-notice__body">
+                  <p class="ws-notice__title">1 erreur à corriger</p>
+                  <ul class="ws-form__errors">
+                  </ul>
+                </div>
+              </div>
+              <div class="ws-form__fields">
+                <fieldset class="ws-radio-group ws-radio-group--inline">
+                  <legend class="ws-field__label">Qui voit le loto</legend>
+                  <div class="ws-radio-group__options">
+                    <label class="ws-radio">
+                      <input class="ws-radio__input" type="radio" name="visibilite" value="tout-le-monde" checked required />
+                      Tout le monde
+                    </label>
+                    <label class="ws-radio">
+                      <input class="ws-radio__input" type="radio" name="visibilite" value="les-membres" required />
+                      Les Membres
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+          </section>
+          <div class="ws-form__foot">
+            <div class="ws-form__buttons">
+              <button type="button" class="ws-button ws-button--secondary ws-wizard__previous" data-previous>
+                <span class="ws-icon ws-icon--chevron_left ws-button__icon" aria-hidden="true"></span>
+                <span class="ws-button__label">Précédent</span>
+              </button>
+              <div class="ws-form__state" data-autosave data-saved="Brouillon enregistré à {heure}" data-scope=".ws-wizard__step">
+                <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                <span data-saving hidden>Enregistrement…</span>
+                <span role="status">Brouillon enregistré à 14&nbsp;h&nbsp;32</span>
+                <button type="button" class="ws-button ws-button--quiet ws-button--compact">
+                  <span class="ws-button__label">Réessayer</span>
+                </button>
+              </div>
+              <button type="submit" class="ws-button">
+                <span class="ws-button__label">Suivant&nbsp;: Tarification</span>
+                <span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </form>
+        <form class="ws-wizard__step" id="etape-5" aria-labelledby="etape-5-titre" novalidate>
+          <section class="ws-card" aria-labelledby="etape-5-titre">
+            <div class="ws-section-title ws-section-title--card">
+              <h2 class="ws-section-title__text" id="etape-5-titre" tabindex="-1">Tarification</h2>
+            </div>
+            <div class="ws-card__body">
+              <div class="ws-notice ws-notice--error" tabindex="-1" data-summary hidden>
+                <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+                <div class="ws-notice__body">
+                  <p class="ws-notice__title">1 erreur à corriger</p>
+                  <ul class="ws-form__errors">
+                  </ul>
+                </div>
+              </div>
+              <div class="ws-editable-grid">
+                <table class="ws-editable-grid__table" role="table">
+                  <caption class="ws-editable-grid__caption">Tarifs du loto</caption>
+                  <thead class="ws-editable-grid__head" role="rowgroup">
+                    <tr role="row">
+                      <th class="ws-editable-grid__header" scope="col" role="columnheader" id="tarif-nom">Tarif</th>
+                      <th class="ws-editable-grid__header" scope="col" role="columnheader" id="tarif-cartons">Cartons</th>
+                      <th class="ws-editable-grid__header" scope="col" role="columnheader" id="tarif-prix">Prix (€)</th>
+                      <td class="ws-editable-grid__header" role="cell"></td>
+                    </tr>
+                  </thead>
+                  <tbody role="rowgroup">
+                    <tr class="ws-editable-grid__row" role="row">
+                      <td class="ws-editable-grid__cell" role="cell">
+                        <div class="ws-text-field ws-text-field--compact">
+                          <label class="ws-field__label" for="tarif-nom-1" aria-hidden="true">Tarif</label>
+                          <input class="ws-text-field__input" id="tarif-nom-1" type="text" value="Carton simple" aria-labelledby="tarif-nom tarif-ligne-1" />
+                        </div>
+                      </td>
+                      <td class="ws-editable-grid__cell" role="cell">
+                        <div class="ws-text-field ws-text-field--compact">
+                          <label class="ws-field__label" for="tarif-cartons-1" aria-hidden="true">Cartons</label>
+                          <input class="ws-text-field__input" id="tarif-cartons-1" type="text" inputmode="numeric" value="1" aria-labelledby="tarif-cartons tarif-ligne-1" />
+                        </div>
+                      </td>
+                      <td class="ws-editable-grid__cell" role="cell">
+                        <div class="ws-text-field ws-text-field--compact">
+                          <label class="ws-field__label" for="tarif-prix-1" aria-hidden="true">Prix (€)</label>
+                          <input class="ws-text-field__input" id="tarif-prix-1" type="text" inputmode="numeric" value="3" required data-error="Il manque 1 prix" aria-labelledby="tarif-prix tarif-ligne-1" aria-describedby="tarif-prix-1-erreur" />
+                          <p class="ws-field__error" id="tarif-prix-1-erreur" hidden>
+                            <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                            Le prix manque&nbsp;: écrivez-le en euros.
+                          </p>
+                        </div>
+                      </td>
+                      <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
+                        <span id="tarif-ligne-1" hidden>Carton simple</span>
+                        <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne Carton simple" data-remove>
+                          <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr class="ws-editable-grid__row" role="row">
+                      <td class="ws-editable-grid__cell" role="cell">
+                        <div class="ws-text-field ws-text-field--compact">
+                          <label class="ws-field__label" for="tarif-nom-2" aria-hidden="true">Tarif</label>
+                          <input class="ws-text-field__input" id="tarif-nom-2" type="text" value="Plaque de 6" aria-labelledby="tarif-nom tarif-ligne-2" />
+                        </div>
+                      </td>
+                      <td class="ws-editable-grid__cell" role="cell">
+                        <div class="ws-text-field ws-text-field--compact">
+                          <label class="ws-field__label" for="tarif-cartons-2" aria-hidden="true">Cartons</label>
+                          <input class="ws-text-field__input" id="tarif-cartons-2" type="text" inputmode="numeric" value="6" aria-labelledby="tarif-cartons tarif-ligne-2" />
+                        </div>
+                      </td>
+                      <td class="ws-editable-grid__cell" role="cell">
+                        <div class="ws-text-field ws-text-field--compact">
+                          <label class="ws-field__label" for="tarif-prix-2" aria-hidden="true">Prix (€)</label>
+                          <input class="ws-text-field__input" id="tarif-prix-2" type="text" inputmode="numeric" required data-error="Il manque 1 prix" aria-labelledby="tarif-prix tarif-ligne-2" aria-describedby="tarif-prix-2-erreur" />
+                          <p class="ws-field__error" id="tarif-prix-2-erreur" hidden>
+                            <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                            Le prix manque&nbsp;: écrivez-le en euros.
+                          </p>
+                        </div>
+                      </td>
+                      <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
+                        <span id="tarif-ligne-2" hidden>Plaque de 6</span>
+                        <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne Plaque de 6" data-remove>
+                          <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="ws-editable-grid__foot">
+                  <button type="button" class="ws-button ws-button--secondary" data-add>
+                    <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+                    <span class="ws-button__label">Ajouter un tarif</span>
+                  </button>
+                </div>
+                <span class="ws-visually-hidden" role="status"></span>
+              </div>
+            </div>
+          </section>
+          <div class="ws-form__foot">
+            <div class="ws-form__buttons">
+              <button type="button" class="ws-button ws-button--secondary ws-wizard__previous" data-previous>
+                <span class="ws-icon ws-icon--chevron_left ws-button__icon" aria-hidden="true"></span>
+                <span class="ws-button__label">Précédent</span>
+              </button>
+              <div class="ws-form__state" data-autosave data-saved="Brouillon enregistré à {heure}" data-scope=".ws-wizard__step">
+                <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                <span data-saving hidden>Enregistrement…</span>
+                <span role="status">Brouillon enregistré à 14&nbsp;h&nbsp;32</span>
+                <button type="button" class="ws-button ws-button--quiet ws-button--compact">
+                  <span class="ws-button__label">Réessayer</span>
+                </button>
+              </div>
+              <button type="submit" class="ws-button">
+                <span class="ws-button__label">Suivant&nbsp;: Galerie</span>
+                <span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </form>
+        <form class="ws-wizard__step" id="etape-6" aria-labelledby="etape-6-titre" novalidate>
+          <section class="ws-card" aria-labelledby="etape-6-titre">
+            <div class="ws-section-title ws-section-title--card">
+              <h2 class="ws-section-title__text" id="etape-6-titre" tabindex="-1">Galerie</h2>
+            </div>
+            <div class="ws-card__body">
+              <div class="ws-notice ws-notice--error" tabindex="-1" data-summary hidden>
+                <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+                <div class="ws-notice__body">
+                  <p class="ws-notice__title">1 erreur à corriger</p>
+                  <ul class="ws-form__errors">
+                  </ul>
+                </div>
+              </div>
+              <div class="ws-file-upload">
+                <p class="ws-field__label" id="affiche-libelle">Affiche du loto (facultatif)</p>
+                <div class="ws-file-upload__zone">
+                  <span class="ws-icon ws-icon--upload_file ws-file-upload__drop" aria-hidden="true"></span>
+                  <span class="ws-file-upload__drop">Déposez une image ici</span>
+                  <button type="button" class="ws-button ws-button--secondary" id="affiche-choisir" aria-labelledby="affiche-choisir affiche-libelle" aria-describedby="affiche-aide">
+                    <span class="ws-button__label">Choisir une image</span>
+                  </button>
+                </div>
+                <input type="file" accept="image/*" hidden />
+                <p class="ws-field__help" id="affiche-aide">Une image, 20&nbsp;Mo au plus.</p>
+              </div>
+            </div>
+          </section>
+          <div class="ws-form__foot">
+            <div class="ws-form__buttons">
+              <button type="button" class="ws-button ws-button--secondary ws-wizard__previous" data-previous>
+                <span class="ws-icon ws-icon--chevron_left ws-button__icon" aria-hidden="true"></span>
+                <span class="ws-button__label">Précédent</span>
+              </button>
+              <div class="ws-form__state" data-autosave data-saved="Brouillon enregistré à {heure}" data-scope=".ws-wizard__step">
+                <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                <span data-saving hidden>Enregistrement…</span>
+                <span role="status">Brouillon enregistré à 14&nbsp;h&nbsp;32</span>
+                <button type="button" class="ws-button ws-button--quiet ws-button--compact">
+                  <span class="ws-button__label">Réessayer</span>
+                </button>
+              </div>
+              <button type="submit" class="ws-button">
+                <span class="ws-button__label">Suivant&nbsp;: Contact</span>
+                <span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </form>
+        <form class="ws-wizard__step" id="etape-7" aria-labelledby="etape-7-titre" novalidate>
+          <section class="ws-card" aria-labelledby="etape-7-titre">
+            <div class="ws-section-title ws-section-title--card">
+              <h2 class="ws-section-title__text" id="etape-7-titre" tabindex="-1">Contact</h2>
+            </div>
+            <div class="ws-card__body">
+              <div class="ws-notice ws-notice--error" tabindex="-1" data-summary hidden>
+                <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+                <div class="ws-notice__body">
+                  <p class="ws-notice__title">1 erreur à corriger</p>
+                  <ul class="ws-form__errors">
+                  </ul>
+                </div>
+              </div>
+              <div class="ws-form__fields">
+                <div class="ws-form__line ws-form__line--2">
+                  <div class="ws-text-field">
+                    <label class="ws-field__label" for="contact-nom">Personne à joindre</label>
+                    <input class="ws-text-field__input" id="contact-nom" type="text" value="Nadia Ferrand" name="personne" required aria-describedby="contact-nom-erreur" />
+                    <p class="ws-field__error" id="contact-nom-erreur" hidden>
+                      <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                      Le nom manque&nbsp;: écrivez-le.
+                    </p>
+                  </div>
+                  <div class="ws-text-field">
+                    <label class="ws-field__label" for="contact-tel">Téléphone</label>
+                    <input class="ws-text-field__input" id="contact-tel" type="tel" value="06&nbsp;00&nbsp;00&nbsp;00&nbsp;12" name="telephone" required aria-describedby="contact-tel-erreur" />
+                    <p class="ws-field__error" id="contact-tel-erreur" hidden>
+                      <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                      Le téléphone manque&nbsp;: écrivez-le.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="ws-form__foot">
+            <div class="ws-form__buttons">
+              <button type="button" class="ws-button ws-button--secondary ws-wizard__previous" data-previous>
+                <span class="ws-icon ws-icon--chevron_left ws-button__icon" aria-hidden="true"></span>
+                <span class="ws-button__label">Précédent</span>
+              </button>
+              <div class="ws-form__state" data-autosave data-saved="Brouillon enregistré à {heure}" data-scope=".ws-wizard__step">
+                <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                <span data-saving hidden>Enregistrement…</span>
+                <span role="status">Brouillon enregistré à 14&nbsp;h&nbsp;32</span>
+                <button type="button" class="ws-button ws-button--quiet ws-button--compact">
+                  <span class="ws-button__label">Réessayer</span>
+                </button>
+              </div>
+              <button type="submit" class="ws-button">
+                <span class="ws-button__label">Suivant&nbsp;: Confirmation</span>
+                <span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </form>
+        <form class="ws-wizard__step" id="etape-8" aria-labelledby="etape-8-titre" novalidate>
+          <section class="ws-card" aria-labelledby="etape-8-titre">
+            <div class="ws-section-title ws-section-title--card">
+              <h2 class="ws-section-title__text" id="etape-8-titre" tabindex="-1">Confirmation</h2>
+            </div>
+            <div class="ws-card__body">
+              <div class="ws-notice ws-notice--error" tabindex="-1" data-summary hidden>
+                <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+                <div class="ws-notice__body">
+                  <p class="ws-notice__title">1 erreur à corriger</p>
+                  <ul class="ws-form__errors">
+                  </ul>
+                </div>
+              </div>
+              <div class="ws-wizard__recap">
+                <section aria-labelledby="recap-1">
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-1">Type</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-1">Modifier&nbsp;: Type</a>
+                    </div>
+                  </div>
+                  <div class="ws-definition-list">
+                    <dl class="ws-definition-list__pairs">
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Type d’événement</dt>
+                        <dd class="ws-definition-list__value" data-from="etape-1 type">Loto</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </section>
+                <section aria-labelledby="recap-2">
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-2">Informations</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-2">Modifier&nbsp;: Informations</a>
+                    </div>
+                  </div>
+                  <div class="ws-definition-list">
+                    <dl class="ws-definition-list__pairs">
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Nom</dt>
+                        <dd class="ws-definition-list__value" data-from="etape-2 nom">Loto de printemps</dd>
+                      </div>
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Description</dt>
+                        <dd class="ws-definition-list__value" data-from="etape-2 description">Le loto du Club, au profit de l’école de football.</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </section>
+                <section aria-labelledby="recap-3">
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-3">Date et heure</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-3">Modifier&nbsp;: Date et heure</a>
+                    </div>
+                  </div>
+                  <div class="ws-definition-list">
+                    <dl class="ws-definition-list__pairs">
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Jour</dt>
+                        <dd class="ws-definition-list__value" data-from="etape-3 jour">20&nbsp;mars 2027</dd>
+                      </div>
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Heure</dt>
+                        <dd class="ws-definition-list__value" data-from="etape-3 heure">20&nbsp;h</dd>
+                      </div>
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Lieu</dt>
+                        <dd class="ws-definition-list__value" data-from="etape-3 lieu">Salle des fêtes de Valbourg</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </section>
+                <section aria-labelledby="recap-4">
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-4">Visibilité</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-4">Modifier&nbsp;: Visibilité</a>
+                    </div>
+                  </div>
+                  <div class="ws-definition-list">
+                    <dl class="ws-definition-list__pairs">
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Qui voit le loto</dt>
+                        <dd class="ws-definition-list__value" data-from="etape-4 visibilite">Tout le monde</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </section>
+                <section aria-labelledby="recap-5">
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-5">Tarification</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-5">Modifier&nbsp;: Tarification</a>
+                    </div>
+                  </div>
+                  <div class="ws-definition-list">
+                    <dl class="ws-definition-list__pairs">
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Carton simple</dt>
+                        <dd class="ws-definition-list__value"><span data-from="etape-5 tarif-prix-1">3</span>&nbsp;€</dd>
+                      </div>
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Plaque de 6</dt>
+                        <dd class="ws-definition-list__value"><span data-from="etape-5 tarif-prix-2">15</span>&nbsp;€</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </section>
+                <section aria-labelledby="recap-6">
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-6">Galerie</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-6">Modifier&nbsp;: Galerie</a>
+                    </div>
+                  </div>
+                  <div class="ws-definition-list">
+                    <dl class="ws-definition-list__pairs">
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Affiche</dt>
+                        <dd class="ws-definition-list__value">Aucune</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </section>
+                <section aria-labelledby="recap-7">
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-7">Contact</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-7">Modifier&nbsp;: Contact</a>
+                    </div>
+                  </div>
+                  <div class="ws-definition-list">
+                    <dl class="ws-definition-list__pairs">
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Personne à joindre</dt>
+                        <dd class="ws-definition-list__value" data-from="etape-7 personne">Nadia Ferrand</dd>
+                      </div>
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Téléphone</dt>
+                        <dd class="ws-definition-list__value" data-from="etape-7 telephone">06&nbsp;00&nbsp;00&nbsp;00&nbsp;12</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+          <div class="ws-form__foot">
+            <div class="ws-form__buttons">
+              <button type="button" class="ws-button ws-button--secondary ws-wizard__previous" data-previous>
+                <span class="ws-icon ws-icon--chevron_left ws-button__icon" aria-hidden="true"></span>
+                <span class="ws-button__label">Précédent</span>
+              </button>
+              <div class="ws-form__state" data-autosave data-saved="Brouillon enregistré à {heure}" data-scope=".ws-wizard__step">
+                <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                <span data-saving hidden>Enregistrement…</span>
+                <span role="status">Brouillon enregistré à 14&nbsp;h&nbsp;32</span>
+                <button type="button" class="ws-button ws-button--quiet ws-button--compact">
+                  <span class="ws-button__label">Réessayer</span>
+                </button>
+              </div>
+              <button type="submit" class="ws-button">
+                <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+                <span class="ws-button__label">Créer le loto</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <dialog class="ws-dialog ws-confirm-dialog" id="supprimer" role="alertdialog" aria-labelledby="supprimer-question" aria-describedby="supprimer-consequence">
+      <h2 class="ws-confirm-dialog__question" id="supprimer-question">Supprimer ce brouillon&nbsp;?</h2>
+      <p class="ws-confirm-dialog__consequence" id="supprimer-consequence">Les étapes déjà remplies seront perdues. C’est irréversible.</p>
+      <div class="ws-confirm-dialog__actions">
+        <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="supprimer">
+          <span class="ws-button__label">Annuler</span>
+        </button>
+        <button type="button" class="ws-button ws-button--danger">
+          <span class="ws-icon ws-icon--delete ws-button__icon" aria-hidden="true"></span>
+          <span class="ws-button__label">Supprimer le brouillon</span>
+        </button>
+      </div>
+    </dialog>
+  </main>
+  <div class="ws-toast-region" role="status"></div>
+</div>
+
+<!-- exemple telephone [telephone, bord, fond] : Au téléphone : les étapes repliées, le résumé des erreurs en tête de la Carte, et les Boutons en largeur pleine -->
+<div class="ws-shell">
+  <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
+  <header class="ws-sidebar">
+    <div class="ws-sidebar__panel">
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <nav class="ws-sidebar__nav" aria-label="Navigation principale">
+        <ul class="ws-sidebar__entries">
+          <li>
+            <a class="ws-sidebar__entry" href="/accueil">
+              <span class="ws-icon ws-icon--home" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Accueil</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/inscriptions">
+              <span class="ws-icon ws-icon--groups" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Inscriptions</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/evenements" aria-current="true">
+              <span class="ws-icon ws-icon--event-plein" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Événements</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/paiements">
+              <span class="ws-icon ws-icon--payments" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Paiements</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <button type="button" class="ws-button ws-button--on-chrome ws-sidebar__assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+        <span class="ws-button__label">Ouvrir l’Assistant</span>
+      </button>
+      <div class="ws-sidebar__foot">
+        <p class="ws-sidebar__demo">Données fictives</p>
+        <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
+          <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+          <span class="ws-sidebar__label">Nadia Ferrand</span>
+        </button>
+        <div class="ws-menu" id="personne-menu" popover role="menu" aria-labelledby="personne">
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+            <span class="ws-icon ws-icon--logout" aria-hidden="true"></span>
+            Se déconnecter
+          </button>
+        </div>
+        <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__fold" aria-expanded="true">
+          <span class="ws-icon ws-icon--left_panel_close" aria-hidden="true"></span>
+          <span class="ws-button__label">Replier la navigation</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-sidebar__bar">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir la navigation" aria-haspopup="dialog" data-open>
+        <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+      </button>
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir l’Assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog class="ws-sidebar__drawer" aria-label="Navigation principale">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Fermer la navigation" data-close>
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </dialog>
+  </header>
+  <main class="ws-shell__main" id="contenu" tabindex="-1">
+    <header class="ws-page-header">
+      <div class="ws-page-header__main">
+        <a class="ws-link ws-link--standalone ws-page-header__back" href="/evenements">
+          <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+          Revenir aux événements
+        </a>
+        <h1 class="ws-page-header__title">Créer un loto</h1>
+        <div class="ws-page-header__line">
+          <span class="ws-status">
+            <span class="ws-icon ws-icon--edit" aria-hidden="true"></span>
+            Brouillon
+          </span>
+          <span data-rank>Étape 5 sur 8</span>
+        </div>
+      </div>
+      <div class="ws-page-header__actions">
+        <button type="button" class="ws-button ws-button--danger" command="show-modal" commandfor="supprimer">
+          <span class="ws-icon ws-icon--delete ws-button__icon" aria-hidden="true"></span>
+          <span class="ws-button__label">Supprimer le brouillon</span>
+        </button>
+      </div>
+    </header>
+    <div class="ws-form" data-wizard data-done="Loto créé">
+      <nav class="ws-card ws-stepper ws-stepper--ordered" aria-label="Étapes">
+        <ol class="ws-stepper__steps">
+          <li>
+            <a class="ws-stepper__step ws-stepper__step--done" href="#etape-1">
+              <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Type</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Type, faite</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-stepper__step ws-stepper__step--done" href="#etape-2">
+              <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Informations</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Informations, faite</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-stepper__step ws-stepper__step--done" href="#etape-3">
+              <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Date et heure</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Date et heure, faite</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-stepper__step ws-stepper__step--done" href="#etape-4">
+              <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Visibilité</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Visibilité, faite</span>
+            </a>
+          </li>
+          <li>
+            <span class="ws-stepper__step ws-stepper__step--upcoming" aria-current="step">
+              <span class="ws-stepper__mark" aria-hidden="true">5</span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Tarification</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Tarification, étape courante</span>
+            </span>
+          </li>
+          <li>
+            <span class="ws-stepper__step ws-stepper__step--upcoming">
+              <span class="ws-stepper__mark" aria-hidden="true">6</span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Galerie</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Galerie, à venir</span>
+            </span>
+          </li>
+          <li>
+            <span class="ws-stepper__step ws-stepper__step--upcoming">
+              <span class="ws-stepper__mark" aria-hidden="true">7</span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Contact</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Contact, à venir</span>
+            </span>
+          </li>
+          <li>
+            <span class="ws-stepper__step ws-stepper__step--upcoming">
+              <span class="ws-stepper__mark" aria-hidden="true">8</span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Confirmation</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Confirmation, à venir</span>
+            </span>
+          </li>
+        </ol>
+      </nav>
+      <nav class="ws-stepper ws-stepper--folded" aria-label="Étapes">
+        <details class="ws-disclosure">
+          <summary class="ws-disclosure__summary">
+            <span class="ws-icon ws-icon--chevron_right ws-disclosure__chevron" aria-hidden="true"></span>
+            <span class="ws-disclosure__text"><span class="ws-disclosure__title">Étape 5 sur 8&nbsp;: Tarification</span></span>
+          </summary>
+          <div class="ws-disclosure__content">
+            <ol class="ws-stepper__steps">
+              <li>
+                <a class="ws-stepper__step ws-stepper__step--done" href="#etape-1">
+                  <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Type</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Type, faite</span>
+                </a>
+              </li>
+              <li>
+                <a class="ws-stepper__step ws-stepper__step--done" href="#etape-2">
+                  <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Informations</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Informations, faite</span>
+                </a>
+              </li>
+              <li>
+                <a class="ws-stepper__step ws-stepper__step--done" href="#etape-3">
+                  <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Date et heure</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Date et heure, faite</span>
+                </a>
+              </li>
+              <li>
+                <a class="ws-stepper__step ws-stepper__step--done" href="#etape-4">
+                  <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Visibilité</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Visibilité, faite</span>
+                </a>
+              </li>
+              <li>
+                <span class="ws-stepper__step ws-stepper__step--upcoming" aria-current="step">
+                  <span class="ws-stepper__mark" aria-hidden="true">5</span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Tarification</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Tarification, étape courante</span>
+                </span>
+              </li>
+              <li>
+                <span class="ws-stepper__step ws-stepper__step--upcoming">
+                  <span class="ws-stepper__mark" aria-hidden="true">6</span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Galerie</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Galerie, à venir</span>
+                </span>
+              </li>
+              <li>
+                <span class="ws-stepper__step ws-stepper__step--upcoming">
+                  <span class="ws-stepper__mark" aria-hidden="true">7</span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Contact</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Contact, à venir</span>
+                </span>
+              </li>
+              <li>
+                <span class="ws-stepper__step ws-stepper__step--upcoming">
+                  <span class="ws-stepper__mark" aria-hidden="true">8</span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Confirmation</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Confirmation, à venir</span>
+                </span>
+              </li>
+            </ol>
+          </div>
+        </details>
+      </nav>
+      <div class="ws-form__column">
+        <form class="ws-wizard__step" id="etape-5" aria-labelledby="etape-5-titre" novalidate>
+          <section class="ws-card" aria-labelledby="etape-5-titre">
+            <div class="ws-section-title ws-section-title--card">
+              <h2 class="ws-section-title__text" id="etape-5-titre" tabindex="-1">Tarification</h2>
+            </div>
+            <div class="ws-card__body">
+              <div class="ws-notice ws-notice--error" tabindex="-1" data-summary>
+                <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+                <div class="ws-notice__body">
+                  <p class="ws-notice__title">1 erreur à corriger</p>
+                  <ul class="ws-form__errors">
+                    <li><a class="ws-link" href="#tarif-prix-2">Il manque 1 prix&nbsp;: Plaque de 6.</a></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="ws-editable-grid">
+                <table class="ws-editable-grid__table" role="table">
+                  <caption class="ws-editable-grid__caption">Tarifs du loto</caption>
+                  <thead class="ws-editable-grid__head" role="rowgroup">
+                    <tr role="row">
+                      <th class="ws-editable-grid__header" scope="col" role="columnheader" id="tarif-nom">Tarif</th>
+                      <th class="ws-editable-grid__header" scope="col" role="columnheader" id="tarif-cartons">Cartons</th>
+                      <th class="ws-editable-grid__header" scope="col" role="columnheader" id="tarif-prix">Prix (€)</th>
+                      <td class="ws-editable-grid__header" role="cell"></td>
+                    </tr>
+                  </thead>
+                  <tbody role="rowgroup">
+                    <tr class="ws-editable-grid__row" role="row">
+                      <td class="ws-editable-grid__cell" role="cell">
+                        <div class="ws-text-field ws-text-field--compact">
+                          <label class="ws-field__label" for="tarif-nom-1" aria-hidden="true">Tarif</label>
+                          <input class="ws-text-field__input" id="tarif-nom-1" type="text" value="Carton simple" aria-labelledby="tarif-nom tarif-ligne-1" />
+                        </div>
+                      </td>
+                      <td class="ws-editable-grid__cell" role="cell">
+                        <div class="ws-text-field ws-text-field--compact">
+                          <label class="ws-field__label" for="tarif-cartons-1" aria-hidden="true">Cartons</label>
+                          <input class="ws-text-field__input" id="tarif-cartons-1" type="text" inputmode="numeric" value="1" aria-labelledby="tarif-cartons tarif-ligne-1" />
+                        </div>
+                      </td>
+                      <td class="ws-editable-grid__cell" role="cell">
+                        <div class="ws-text-field ws-text-field--compact">
+                          <label class="ws-field__label" for="tarif-prix-1" aria-hidden="true">Prix (€)</label>
+                          <input class="ws-text-field__input" id="tarif-prix-1" type="text" inputmode="numeric" value="3" required data-error="Il manque 1 prix" aria-labelledby="tarif-prix tarif-ligne-1" aria-describedby="tarif-prix-1-erreur" />
+                          <p class="ws-field__error" id="tarif-prix-1-erreur" hidden>
+                            <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                            Le prix manque&nbsp;: écrivez-le en euros.
+                          </p>
+                        </div>
+                      </td>
+                      <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
+                        <span id="tarif-ligne-1" hidden>Carton simple</span>
+                        <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne Carton simple" data-remove>
+                          <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr class="ws-editable-grid__row" role="row">
+                      <td class="ws-editable-grid__cell" role="cell">
+                        <div class="ws-text-field ws-text-field--compact">
+                          <label class="ws-field__label" for="tarif-nom-2" aria-hidden="true">Tarif</label>
+                          <input class="ws-text-field__input" id="tarif-nom-2" type="text" value="Plaque de 6" aria-labelledby="tarif-nom tarif-ligne-2" />
+                        </div>
+                      </td>
+                      <td class="ws-editable-grid__cell" role="cell">
+                        <div class="ws-text-field ws-text-field--compact">
+                          <label class="ws-field__label" for="tarif-cartons-2" aria-hidden="true">Cartons</label>
+                          <input class="ws-text-field__input" id="tarif-cartons-2" type="text" inputmode="numeric" value="6" aria-labelledby="tarif-cartons tarif-ligne-2" />
+                        </div>
+                      </td>
+                      <td class="ws-editable-grid__cell" role="cell">
+                        <div class="ws-text-field ws-text-field--compact">
+                          <label class="ws-field__label" for="tarif-prix-2" aria-hidden="true">Prix (€)</label>
+                          <input class="ws-text-field__input" id="tarif-prix-2" type="text" inputmode="numeric" required data-error="Il manque 1 prix" aria-invalid="true" aria-labelledby="tarif-prix tarif-ligne-2" aria-describedby="tarif-prix-2-erreur" />
+                          <p class="ws-field__error" id="tarif-prix-2-erreur">
+                            <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                            Le prix manque&nbsp;: écrivez-le en euros.
+                          </p>
+                        </div>
+                      </td>
+                      <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
+                        <span id="tarif-ligne-2" hidden>Plaque de 6</span>
+                        <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne Plaque de 6" data-remove>
+                          <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="ws-editable-grid__foot">
+                  <button type="button" class="ws-button ws-button--secondary" data-add>
+                    <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+                    <span class="ws-button__label">Ajouter un tarif</span>
+                  </button>
+                </div>
+                <span class="ws-visually-hidden" role="status"></span>
+              </div>
+            </div>
+          </section>
+          <div class="ws-form__foot">
+            <div class="ws-form__buttons">
+              <button type="button" class="ws-button ws-button--secondary ws-wizard__previous" data-previous>
+                <span class="ws-icon ws-icon--chevron_left ws-button__icon" aria-hidden="true"></span>
+                <span class="ws-button__label">Précédent</span>
+              </button>
+              <div class="ws-form__state" data-autosave data-saved="Brouillon enregistré à {heure}" data-scope=".ws-wizard__step">
+                <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                <span data-saving hidden>Enregistrement…</span>
+                <span role="status">Brouillon enregistré à 14&nbsp;h&nbsp;32</span>
+                <button type="button" class="ws-button ws-button--quiet ws-button--compact">
+                  <span class="ws-button__label">Réessayer</span>
+                </button>
+              </div>
+              <button type="submit" class="ws-button">
+                <span class="ws-button__label">Suivant&nbsp;: Galerie</span>
+                <span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <dialog class="ws-dialog ws-confirm-dialog" id="supprimer" role="alertdialog" aria-labelledby="supprimer-question" aria-describedby="supprimer-consequence">
+      <h2 class="ws-confirm-dialog__question" id="supprimer-question">Supprimer ce brouillon&nbsp;?</h2>
+      <p class="ws-confirm-dialog__consequence" id="supprimer-consequence">Les étapes déjà remplies seront perdues. C’est irréversible.</p>
+      <div class="ws-confirm-dialog__actions">
+        <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="supprimer">
+          <span class="ws-button__label">Annuler</span>
+        </button>
+        <button type="button" class="ws-button ws-button--danger">
+          <span class="ws-icon ws-icon--delete ws-button__icon" aria-hidden="true"></span>
+          <span class="ws-button__label">Supprimer le brouillon</span>
+        </button>
+      </div>
+    </dialog>
+  </main>
+  <div class="ws-toast-region" role="status"></div>
+</div>
+
+<!-- exemple confirmation [large, bord, fond] : La Confirmation d’un brouillon repris : ce qui reste à corriger, puis chaque étape et son Lien « Modifier » -->
+<div class="ws-shell">
+  <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
+  <header class="ws-sidebar">
+    <div class="ws-sidebar__panel">
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <nav class="ws-sidebar__nav" aria-label="Navigation principale">
+        <ul class="ws-sidebar__entries">
+          <li>
+            <a class="ws-sidebar__entry" href="/accueil">
+              <span class="ws-icon ws-icon--home" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Accueil</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/inscriptions">
+              <span class="ws-icon ws-icon--groups" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Inscriptions</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/evenements" aria-current="true">
+              <span class="ws-icon ws-icon--event-plein" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Événements</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/paiements">
+              <span class="ws-icon ws-icon--payments" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Paiements</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <button type="button" class="ws-button ws-button--on-chrome ws-sidebar__assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+        <span class="ws-button__label">Ouvrir l’Assistant</span>
+      </button>
+      <div class="ws-sidebar__foot">
+        <p class="ws-sidebar__demo">Données fictives</p>
+        <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
+          <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+          <span class="ws-sidebar__label">Nadia Ferrand</span>
+        </button>
+        <div class="ws-menu" id="personne-menu" popover role="menu" aria-labelledby="personne">
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+            <span class="ws-icon ws-icon--logout" aria-hidden="true"></span>
+            Se déconnecter
+          </button>
+        </div>
+        <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__fold" aria-expanded="true">
+          <span class="ws-icon ws-icon--left_panel_close" aria-hidden="true"></span>
+          <span class="ws-button__label">Replier la navigation</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-sidebar__bar">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir la navigation" aria-haspopup="dialog" data-open>
+        <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+      </button>
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir l’Assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog class="ws-sidebar__drawer" aria-label="Navigation principale">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Fermer la navigation" data-close>
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </dialog>
+  </header>
+  <main class="ws-shell__main" id="contenu" tabindex="-1">
+    <header class="ws-page-header">
+      <div class="ws-page-header__main">
+        <a class="ws-link ws-link--standalone ws-page-header__back" href="/evenements">
+          <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+          Revenir aux événements
+        </a>
+        <h1 class="ws-page-header__title">Créer un loto</h1>
+        <div class="ws-page-header__line">
+          <span class="ws-status">
+            <span class="ws-icon ws-icon--edit" aria-hidden="true"></span>
+            Brouillon
+          </span>
+          <span data-rank>Étape 8 sur 8</span>
+        </div>
+      </div>
+      <div class="ws-page-header__actions">
+        <button type="button" class="ws-button ws-button--danger" command="show-modal" commandfor="supprimer">
+          <span class="ws-icon ws-icon--delete ws-button__icon" aria-hidden="true"></span>
+          <span class="ws-button__label">Supprimer le brouillon</span>
+        </button>
+      </div>
+    </header>
+    <div class="ws-form" data-wizard data-done="Loto créé">
+      <nav class="ws-card ws-stepper ws-stepper--ordered" aria-label="Étapes">
+        <ol class="ws-stepper__steps">
+          <li>
+            <a class="ws-stepper__step ws-stepper__step--done" href="#etape-1">
+              <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Type</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Type, faite</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-stepper__step ws-stepper__step--done" href="#etape-2">
+              <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Informations</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Informations, faite</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-stepper__step ws-stepper__step--invalid" href="#etape-3">
+              <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--error"></span></span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Date et heure</span>
+                <span class="ws-stepper__note">à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Date et heure, à corriger</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-stepper__step ws-stepper__step--done" href="#etape-4">
+              <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Visibilité</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Visibilité, faite</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-stepper__step ws-stepper__step--done" href="#etape-5">
+              <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Tarification</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Tarification, faite</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-stepper__step ws-stepper__step--done" href="#etape-6">
+              <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Galerie</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Galerie, faite</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-stepper__step ws-stepper__step--done" href="#etape-7">
+              <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Contact</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Contact, faite</span>
+            </a>
+          </li>
+          <li>
+            <span class="ws-stepper__step ws-stepper__step--upcoming" aria-current="step">
+              <span class="ws-stepper__mark" aria-hidden="true">8</span>
+              <span class="ws-stepper__text" aria-hidden="true">
+                <span class="ws-stepper__name">Confirmation</span>
+                <span class="ws-stepper__note" hidden>à corriger</span>
+              </span>
+              <span class="ws-visually-hidden">Confirmation, étape courante</span>
+            </span>
+          </li>
+        </ol>
+      </nav>
+      <nav class="ws-stepper ws-stepper--folded" aria-label="Étapes">
+        <details class="ws-disclosure">
+          <summary class="ws-disclosure__summary">
+            <span class="ws-icon ws-icon--chevron_right ws-disclosure__chevron" aria-hidden="true"></span>
+            <span class="ws-disclosure__text"><span class="ws-disclosure__title">Étape 8 sur 8&nbsp;: Confirmation</span></span>
+          </summary>
+          <div class="ws-disclosure__content">
+            <ol class="ws-stepper__steps">
+              <li>
+                <a class="ws-stepper__step ws-stepper__step--done" href="#etape-1">
+                  <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Type</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Type, faite</span>
+                </a>
+              </li>
+              <li>
+                <a class="ws-stepper__step ws-stepper__step--done" href="#etape-2">
+                  <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Informations</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Informations, faite</span>
+                </a>
+              </li>
+              <li>
+                <a class="ws-stepper__step ws-stepper__step--invalid" href="#etape-3">
+                  <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--error"></span></span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Date et heure</span>
+                    <span class="ws-stepper__note">à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Date et heure, à corriger</span>
+                </a>
+              </li>
+              <li>
+                <a class="ws-stepper__step ws-stepper__step--done" href="#etape-4">
+                  <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Visibilité</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Visibilité, faite</span>
+                </a>
+              </li>
+              <li>
+                <a class="ws-stepper__step ws-stepper__step--done" href="#etape-5">
+                  <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Tarification</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Tarification, faite</span>
+                </a>
+              </li>
+              <li>
+                <a class="ws-stepper__step ws-stepper__step--done" href="#etape-6">
+                  <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Galerie</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Galerie, faite</span>
+                </a>
+              </li>
+              <li>
+                <a class="ws-stepper__step ws-stepper__step--done" href="#etape-7">
+                  <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Contact</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Contact, faite</span>
+                </a>
+              </li>
+              <li>
+                <span class="ws-stepper__step ws-stepper__step--upcoming" aria-current="step">
+                  <span class="ws-stepper__mark" aria-hidden="true">8</span>
+                  <span class="ws-stepper__text" aria-hidden="true">
+                    <span class="ws-stepper__name">Confirmation</span>
+                    <span class="ws-stepper__note" hidden>à corriger</span>
+                  </span>
+                  <span class="ws-visually-hidden">Confirmation, étape courante</span>
+                </span>
+              </li>
+            </ol>
+          </div>
+        </details>
+      </nav>
+      <div class="ws-form__column">
+        <form class="ws-wizard__step" id="etape-8" aria-labelledby="etape-8-titre" novalidate>
+          <section class="ws-card" aria-labelledby="etape-8-titre">
+            <div class="ws-section-title ws-section-title--card">
+              <h2 class="ws-section-title__text" id="etape-8-titre" tabindex="-1">Confirmation</h2>
+            </div>
+            <div class="ws-card__body">
+              <div class="ws-notice ws-notice--error" tabindex="-1" data-summary>
+                <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+                <div class="ws-notice__body">
+                  <p class="ws-notice__title">1 erreur à corriger avant de créer le loto</p>
+                  <ul class="ws-form__errors">
+                    <li><a class="ws-link" href="#etape-3">Date et heure&nbsp;: la date du tirage est passée.</a></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="ws-wizard__recap">
+                <section aria-labelledby="recap-1">
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-1">Type</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-1">Modifier&nbsp;: Type</a>
+                    </div>
+                  </div>
+                  <div class="ws-definition-list">
+                    <dl class="ws-definition-list__pairs">
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Type d’événement</dt>
+                        <dd class="ws-definition-list__value">Loto</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </section>
+                <section aria-labelledby="recap-2">
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-2">Informations</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-2">Modifier&nbsp;: Informations</a>
+                    </div>
+                  </div>
+                  <div class="ws-definition-list">
+                    <dl class="ws-definition-list__pairs">
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Nom</dt>
+                        <dd class="ws-definition-list__value">Loto de printemps</dd>
+                      </div>
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Description</dt>
+                        <dd class="ws-definition-list__value">Le loto du Club, au profit de l’école de football.</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </section>
+                <section aria-labelledby="recap-3">
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-3">Date et heure</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-3">Modifier&nbsp;: Date et heure</a>
+                    </div>
+                  </div>
+                  <div class="ws-definition-list">
+                    <dl class="ws-definition-list__pairs">
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Jour</dt>
+                        <dd class="ws-definition-list__value">20&nbsp;novembre 2026</dd>
+                      </div>
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Heure</dt>
+                        <dd class="ws-definition-list__value">20&nbsp;h</dd>
+                      </div>
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Lieu</dt>
+                        <dd class="ws-definition-list__value">Salle des fêtes de Valbourg</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </section>
+                <section aria-labelledby="recap-4">
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-4">Visibilité</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-4">Modifier&nbsp;: Visibilité</a>
+                    </div>
+                  </div>
+                  <div class="ws-definition-list">
+                    <dl class="ws-definition-list__pairs">
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Qui voit le loto</dt>
+                        <dd class="ws-definition-list__value">Tout le monde</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </section>
+                <section aria-labelledby="recap-5">
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-5">Tarification</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-5">Modifier&nbsp;: Tarification</a>
+                    </div>
+                  </div>
+                  <div class="ws-definition-list">
+                    <dl class="ws-definition-list__pairs">
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Carton simple</dt>
+                        <dd class="ws-definition-list__value">3&nbsp;€</dd>
+                      </div>
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Plaque de 6</dt>
+                        <dd class="ws-definition-list__value">15&nbsp;€</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </section>
+                <section aria-labelledby="recap-6">
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-6">Galerie</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-6">Modifier&nbsp;: Galerie</a>
+                    </div>
+                  </div>
+                  <div class="ws-definition-list">
+                    <dl class="ws-definition-list__pairs">
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Affiche</dt>
+                        <dd class="ws-definition-list__value">Aucune</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </section>
+                <section aria-labelledby="recap-7">
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-7">Contact</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-7">Modifier&nbsp;: Contact</a>
+                    </div>
+                  </div>
+                  <div class="ws-definition-list">
+                    <dl class="ws-definition-list__pairs">
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Personne à joindre</dt>
+                        <dd class="ws-definition-list__value">Nadia Ferrand</dd>
+                      </div>
+                      <div class="ws-definition-list__pair">
+                        <dt class="ws-definition-list__term">Téléphone</dt>
+                        <dd class="ws-definition-list__value">06&nbsp;00&nbsp;00&nbsp;00&nbsp;12</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+          <div class="ws-form__foot">
+            <div class="ws-form__buttons">
+              <button type="button" class="ws-button ws-button--secondary ws-wizard__previous" data-previous>
+                <span class="ws-icon ws-icon--chevron_left ws-button__icon" aria-hidden="true"></span>
+                <span class="ws-button__label">Précédent</span>
+              </button>
+              <div class="ws-form__state" data-autosave data-saved="Brouillon enregistré à {heure}" data-scope=".ws-wizard__step">
+                <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                <span data-saving hidden>Enregistrement…</span>
+                <span role="status">Brouillon enregistré à 14&nbsp;h&nbsp;32</span>
+                <button type="button" class="ws-button ws-button--quiet ws-button--compact">
+                  <span class="ws-button__label">Réessayer</span>
+                </button>
+              </div>
+              <button type="submit" class="ws-button">
+                <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+                <span class="ws-button__label">Créer le loto</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <dialog class="ws-dialog ws-confirm-dialog" id="supprimer" role="alertdialog" aria-labelledby="supprimer-question" aria-describedby="supprimer-consequence">
+      <h2 class="ws-confirm-dialog__question" id="supprimer-question">Supprimer ce brouillon&nbsp;?</h2>
+      <p class="ws-confirm-dialog__consequence" id="supprimer-consequence">Les étapes déjà remplies seront perdues. C’est irréversible.</p>
+      <div class="ws-confirm-dialog__actions">
+        <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="supprimer">
+          <span class="ws-button__label">Annuler</span>
+        </button>
+        <button type="button" class="ws-button ws-button--danger">
+          <span class="ws-icon ws-icon--delete ws-button__icon" aria-hidden="true"></span>
+          <span class="ws-button__label">Supprimer le brouillon</span>
+        </button>
+      </div>
+    </dialog>
+  </main>
+  <div class="ws-toast-region" role="status"></div>
+</div>

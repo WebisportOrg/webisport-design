@@ -1,0 +1,263 @@
+<!-- exemple defaut [ligne, hauteur 480] : Ouverte, à sa largeur par défaut -->
+<button type="button" class="ws-button" command="show-modal" commandfor="ajouter-club">
+  <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+  <span class="ws-button__label">Ajouter un Club</span>
+</button>
+<dialog class="ws-dialog" id="ajouter-club" aria-labelledby="ajouter-club-titre" open>
+  <div class="ws-dialog__head">
+    <h2 class="ws-dialog__title" id="ajouter-club-titre">Ajouter un Club</h2>
+    <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="ajouter-club" aria-label="Fermer la fenêtre">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+  <form class="ws-dialog__form">
+    <div class="ws-dialog__body">
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="club-nom">Nom officiel</label>
+        <input class="ws-text-field__input" id="club-nom" type="text" required placeholder="U.S. de Valbourg" aria-describedby="club-nom-aide" />
+        <p class="ws-field__help" id="club-nom-aide">Comme l’écrit la fédération.</p>
+      </div>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="club-email">Adresse e-mail du Dirigeant</label>
+        <input class="ws-text-field__input" id="club-email" type="email" />
+      </div>
+    </div>
+    <div class="ws-dialog__foot">
+      <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="ajouter-club">
+        <span class="ws-button__label">Annuler</span>
+      </button>
+      <button type="submit" class="ws-button">
+        <span class="ws-button__label">Ajouter le Club</span>
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<!-- exemple large [ligne, hauteur 520] : Large, pour deux colonnes ou un aperçu -->
+<button type="button" class="ws-button" command="show-modal" commandfor="relire-message">
+  <span class="ws-button__label">Relire le brouillon</span>
+</button>
+<dialog class="ws-dialog ws-dialog--large" id="relire-message" aria-labelledby="relire-message-titre" open>
+  <div class="ws-dialog__head">
+    <h2 class="ws-dialog__title" id="relire-message-titre">Relire le message</h2>
+    <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="relire-message" aria-label="Fermer la fenêtre">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+  <form class="ws-dialog__form">
+    <div class="ws-dialog__body">
+      <div class="ws-dialog__columns">
+        <div class="ws-text-field ws-text-field--multiline">
+          <label class="ws-field__label" for="message">Message au Dirigeant</label>
+          <textarea class="ws-text-field__input" id="message" rows="3">Bonjour Nadia,
+Le stage de printemps commence lundi. Les groupes sont prêts.</textarea>
+        </div>
+        <div class="ws-text-field">
+          <p class="ws-field__label">Ce que Nadia reçoit</p>
+          <p>Bonjour Nadia,</p>
+          <p>Le stage de printemps commence lundi. Les groupes sont prêts.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ws-dialog__foot">
+      <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="relire-message">
+        <span class="ws-button__label">Annuler</span>
+      </button>
+      <button type="submit" class="ws-button">
+        <span class="ws-button__label">Envoyer le message</span>
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<!-- exemple action-secondaire [ligne, hauteur 440] : Une action secondaire de la tâche, seule à gauche du pied -->
+<button type="button" class="ws-button ws-button--secondary" command="show-modal" commandfor="modifier-action">
+  <span class="ws-button__label">Modifier l’action</span>
+</button>
+<dialog class="ws-dialog" id="modifier-action" aria-labelledby="modifier-action-titre" open>
+  <div class="ws-dialog__head">
+    <h2 class="ws-dialog__title" id="modifier-action-titre">Modifier l’action</h2>
+    <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="modifier-action" aria-label="Fermer la fenêtre">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+  <form class="ws-dialog__form">
+    <div class="ws-dialog__body">
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="action-quoi">Prochaine action</label>
+        <input class="ws-text-field__input" id="action-quoi" type="text" required value="Appeler le Dirigeant" />
+      </div>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="action-date">Échéance</label>
+        <input class="ws-text-field__input" id="action-date" type="date" value="2026-03-14" />
+      </div>
+    </div>
+    <div class="ws-dialog__foot">
+      <div class="ws-dialog__aside">
+        <button type="button" class="ws-button ws-button--danger">
+          <span class="ws-icon ws-icon--delete ws-button__icon" aria-hidden="true"></span>
+          <span class="ws-button__label">Supprimer l’action</span>
+        </button>
+      </div>
+      <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="modifier-action">
+        <span class="ws-button__label">Annuler</span>
+      </button>
+      <button type="submit" class="ws-button">
+        <span class="ws-button__label">Enregistrer l’action</span>
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<!-- exemple envoi-en-cours [ligne, hauteur 480] : Pendant l’envoi, la saisie reste lisible et Annuler ferme -->
+<button type="button" class="ws-button" command="show-modal" commandfor="envoi-club">
+  <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+  <span class="ws-button__label">Ajouter un Club</span>
+</button>
+<dialog class="ws-dialog" id="envoi-club" aria-labelledby="envoi-club-titre" open>
+  <div class="ws-dialog__head">
+    <h2 class="ws-dialog__title" id="envoi-club-titre">Ajouter un Club</h2>
+    <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="envoi-club" aria-label="Fermer la fenêtre">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+  <form class="ws-dialog__form">
+    <div class="ws-dialog__body">
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="club-nom">Nom officiel</label>
+        <input class="ws-text-field__input" id="club-nom" type="text" required value="U.S. de Valbourg" aria-describedby="club-nom-aide" />
+        <p class="ws-field__help" id="club-nom-aide">Comme l’écrit la fédération.</p>
+      </div>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="club-email">Adresse e-mail du Dirigeant</label>
+        <input class="ws-text-field__input" id="club-email" type="email" value="nadia.ferrand@example.com" />
+      </div>
+    </div>
+    <div class="ws-dialog__foot">
+      <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="envoi-club">
+        <span class="ws-button__label">Annuler</span>
+      </button>
+      <button type="submit" class="ws-button" aria-busy="true" aria-disabled="true">
+        <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+        <span class="ws-button__label">Ajouter le Club</span>
+      </button>
+      <span class="ws-visually-hidden" role="status">Ajout du Club</span>
+    </div>
+  </form>
+</dialog>
+
+<!-- exemple erreur [ligne, hauteur 600] : L’envoi a échoué : un Avis en tête du corps -->
+<button type="button" class="ws-button" command="show-modal" commandfor="erreur-club">
+  <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+  <span class="ws-button__label">Ajouter un Club</span>
+</button>
+<dialog class="ws-dialog" id="erreur-club" aria-labelledby="erreur-club-titre" open>
+  <div class="ws-dialog__head">
+    <h2 class="ws-dialog__title" id="erreur-club-titre">Ajouter un Club</h2>
+    <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="erreur-club" aria-label="Fermer la fenêtre">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+  <form class="ws-dialog__form">
+    <div class="ws-dialog__body">
+      <div class="ws-notice ws-notice--error" role="alert" tabindex="-1">
+        <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+        <div class="ws-notice__body">
+          <p class="ws-notice__title">Le Club n’est pas ajouté</p>
+          <p>Le serveur ne répond pas&nbsp;: votre saisie est gardée, réessayez dans une minute.</p>
+        </div>
+      </div>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="club-nom">Nom officiel</label>
+        <input class="ws-text-field__input" id="club-nom" type="text" required value="U.S. de Valbourg" aria-describedby="club-nom-aide" />
+        <p class="ws-field__help" id="club-nom-aide">Comme l’écrit la fédération.</p>
+      </div>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="club-email">Adresse e-mail du Dirigeant</label>
+        <input class="ws-text-field__input" id="club-email" type="email" value="nadia.ferrand@example.com" />
+      </div>
+    </div>
+    <div class="ws-dialog__foot">
+      <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="erreur-club">
+        <span class="ws-button__label">Annuler</span>
+      </button>
+      <button type="submit" class="ws-button">
+        <span class="ws-button__label">Ajouter le Club</span>
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<!-- exemple a-essayer [ligne, hauteur 600] : À essayer : l’envoi échoue une fois, puis réussit -->
+<button type="button" class="ws-button" command="show-modal" commandfor="essai-club">
+  <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+  <span class="ws-button__label">Ajouter un Club</span>
+</button>
+<dialog class="ws-dialog" id="essai-club" aria-labelledby="essai-club-titre">
+  <div class="ws-dialog__head">
+    <h2 class="ws-dialog__title" id="essai-club-titre">Ajouter un Club</h2>
+    <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="essai-club" aria-label="Fermer la fenêtre">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+  <form class="ws-dialog__form" data-sending="Ajout du Club">
+    <div class="ws-dialog__body">
+      <div class="ws-notice ws-notice--error" role="alert" tabindex="-1" hidden>
+        <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+        <div class="ws-notice__body">
+          <p class="ws-notice__title">Le Club n’est pas ajouté</p>
+          <p>Le serveur ne répond pas&nbsp;: votre saisie est gardée, réessayez dans une minute.</p>
+        </div>
+      </div>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="club-nom">Nom officiel</label>
+        <input class="ws-text-field__input" id="club-nom" type="text" autofocus required value="U.S. de Valbourg" aria-describedby="club-nom-aide" />
+        <p class="ws-field__help" id="club-nom-aide">Comme l’écrit la fédération.</p>
+      </div>
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="club-email">Adresse e-mail du Dirigeant</label>
+        <input class="ws-text-field__input" id="club-email" type="email" value="nadia.ferrand@example.com" />
+      </div>
+    </div>
+    <div class="ws-dialog__foot">
+      <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="essai-club">
+        <span class="ws-button__label">Annuler</span>
+      </button>
+      <button type="submit" class="ws-button">
+        <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+        <span class="ws-button__label">Ajouter le Club</span>
+      </button>
+      <span class="ws-visually-hidden" role="status"></span>
+    </div>
+  </form>
+</dialog>
+
+<!-- exemple app [app, hauteur 480] : Dans l’app, avec des cibles de 48 px -->
+<button type="button" class="ws-button" command="show-modal" commandfor="app-groupe">
+  <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+  <span class="ws-button__label">Ajouter un groupe</span>
+</button>
+<dialog class="ws-dialog" id="app-groupe" aria-labelledby="app-groupe-titre" open>
+  <div class="ws-dialog__head">
+    <h2 class="ws-dialog__title" id="app-groupe-titre">Ajouter un groupe</h2>
+    <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" command="close" commandfor="app-groupe" aria-label="Fermer la fenêtre">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+  <form class="ws-dialog__form">
+    <div class="ws-dialog__body">
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="groupe-nom">Nom du groupe</label>
+        <input class="ws-text-field__input" id="groupe-nom" type="text" required placeholder="U13" />
+      </div>
+    </div>
+    <div class="ws-dialog__foot">
+      <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="app-groupe">
+        <span class="ws-button__label">Annuler</span>
+      </button>
+      <button type="submit" class="ws-button">
+        <span class="ws-button__label">Ajouter le groupe</span>
+      </button>
+    </div>
+  </form>
+</dialog>

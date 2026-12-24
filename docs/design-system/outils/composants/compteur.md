@@ -11,7 +11,7 @@ resume: Le nombre de choses à traiter, posé sur une icône ou à côté d'une 
 
 ## Usage
 
-Le Compteur dit combien de choses attendent derrière une entrée : les articles du panier, les Brouillons à relire, les signalements à traiter. Il remplace `CartBadge` et le badge d'`AppBarAction` de l'app, `nav_badge` (et sa classe `.webisport-nav-badge`) et le « Count Badge » du tableau de bord (inventaire, rang 2).
+Le Compteur dit combien de choses attendent derrière une entrée : les articles du panier, les Brouillons à relire, les signalements à traiter.
 
 - Il dit un **nombre**, rattaché à une entrée qu'on ouvre : une entrée de la Barre latérale, un Onglet, un bouton d'icône. Un **état** prend le [Statut](statut.md) ; un **classement** prend l'[Étiquette](etiquette.md).
 - Un chiffre clé d'un écran (« 6 à contacter ») n'est pas un Compteur : il se lit dans la Bande de chiffres (`key-figures-band`).
@@ -35,6 +35,10 @@ Les couleurs de la pilule et du nombre dépendent du fond qui porte le Compteur 
 | clair (`surface`, `background`) | `text` | `surface` | un Onglet, une entrée active de la Barre latérale, un bouton d'icône sur le contenu |
 | le chrome | `surface` | `text` | une entrée au repos de la Barre latérale, un bouton d'icône dans le chrome de l'app |
 
+<!-- exemple compteur:fond-clair -->
+
+<!-- exemple compteur:sur-le-chrome -->
+
 La pilule est neutre, à l'encre `text` sur fond clair et inversée en `surface` sur le chrome (arbitrage de Victor, #24) : l'inventaire ne donne au Compteur aucun rôle du Thème, l'accent d'un Club peut être n'importe quelle couleur, et l'`error` ferait d'un nombre de Brouillons une erreur. Le chrome tient toujours le blanc à 4,5:1 (ADR 0004), donc la pilule `surface` s'y détache sous tout Thème.
 
 ### Selon la place
@@ -44,9 +48,15 @@ La pilule est neutre, à l'encre `text` sur fond clair et inversée en `surface`
 | `inline` | après le libellé d'une entrée de navigation ou d'un Onglet | dans le flux, à `space-8` du libellé ; dans la Barre latérale, poussé au bout de l'entrée |
 | `overlay` | sur un bouton d'icône (panier de l'app) | sur le coin haut droit de l'icône, qu'il ne couvre pas plus qu'au quart ; il reste dans la zone de toucher du bouton |
 
+<!-- exemple compteur:places -->
+
+<!-- exemple compteur:app -->
+
 ### Plafond
 
 Au-delà de 99, le Compteur affiche « 99+ » : une pilule plus large déséquilibrerait l'entrée, et le nombre exact se lit sur l'écran qu'elle ouvre.
+
+<!-- exemple compteur:plafond -->
 
 ## États
 
@@ -124,7 +134,11 @@ La pilule `surface` sur le chrome est mesurée ici sur le Thème de Webisport ; 
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
 | Flutter | `WSCounter`, avec `count`, `onChrome` et `placement` | un `Container` décoré et un `Text` ; pas le `Badge` de Material, que le garde-fou `deprecated-element` refuse ; `AppBarAction` le pose en `overlay` | le code partagé des Applications (`webisport/lib`) ; `webisport_design` ne livre aucun widget (ADR 0011) |
-| PHP (tableau de bord) | `.ws-counter`, modificateur `.ws-counter--on-chrome` | un `<span>` dans le lien de navigation ; le rendu de la Barre latérale remplace `nav_badge` | le plugin |
+| PHP (tableau de bord) | `.ws-counter`, modificateur `.ws-counter--on-chrome` | un `<span>` dans le lien de navigation | le plugin |
 | React (Webigestion) | `<Counter count={4} label="à relire" />`, avec `onChrome` dans la Barre latérale et `placement` | un `<span>` natif masqué aux technologies d'assistance ; l'entrée qui le porte lit son `label` pour composer son nom en un seul texte masqué visuellement (`composed-accessible-name`) ; aucune primitive de Base UI (ADR 0013) | Webigestion ; le paquet ne livre aucun Composant React (ADR 0011) |
 
 Le Compteur ne s'affiche pas quand `count` vaut zéro : c'est le Composant qui le décide, pas l'appelant.
+
+## Migration
+
+Le Compteur remplace `CartBadge` et le badge d'`AppBarAction` de l'app, `nav_badge` (et sa classe `.webisport-nav-badge`) et le « Count Badge » du tableau de bord (inventaire, rang 2). Dans le plugin, le rendu de la Barre latérale remplace `nav_badge`.

@@ -1,0 +1,363 @@
+@import "./bouton.css";
+@import "./compteur-dessin.css";
+@import "./ecusson.css";
+@import "./menu.css";
+@import "./portrait.css";
+
+.ws-sidebar {
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
+}
+
+.ws-sidebar__panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* L'identité du Support, en lien vers son accueil. */
+.ws-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-12);
+  margin: var(--ws-space-16);
+  border-radius: var(--ws-radius-control);
+  color: inherit;
+  text-decoration: none;
+}
+
+.ws-sidebar__name {
+  min-width: 0;
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-3);
+  line-height: var(--ws-line-height-title-3);
+  text-transform: uppercase;
+}
+
+/* La navigation défile seule ; l'en-tête et le pied restent. */
+.ws-sidebar__nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ws-space-24);
+  min-height: 0;
+  padding: var(--ws-space-4) var(--ws-space-16) var(--ws-space-16);
+  overflow-y: auto;
+  scrollbar-color: var(--ws-on-chrome) transparent;
+  scrollbar-width: thin;
+}
+
+.ws-sidebar__group-title {
+  padding: 0 var(--ws-space-12) var(--ws-space-8);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-label);
+  line-height: var(--ws-line-height-label);
+  text-transform: uppercase;
+}
+
+.ws-sidebar__entries {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ws-sidebar__entry {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-12);
+  min-height: var(--ws-control-height);
+  padding: var(--ws-space-8) var(--ws-space-12);
+  border-radius: var(--ws-radius-control);
+  color: var(--ws-on-chrome);
+  font-weight: var(--ws-font-weight-semibold);
+  text-decoration: none;
+  transition: background-color var(--ws-duration-fast);
+}
+
+.ws-sidebar__entry:hover {
+  background: var(--ws-chrome-veil);
+}
+
+.ws-sidebar__entry .ws-sidebar__label {
+  flex: 1;
+}
+
+/* La page courante : une forme blanche, et le filet d'accent collé au bord de la Barre. */
+.ws-sidebar__entry[aria-current] {
+  background: var(--ws-surface);
+  color: var(--ws-colored-text);
+}
+
+.ws-sidebar__entry[aria-current]::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--ws-space-16));
+  width: var(--ws-space-4);
+  height: 28px;
+  border-radius: 0 var(--ws-radius-control) var(--ws-radius-control) 0;
+  background: var(--ws-accent);
+}
+
+/* Sur l'entrée courante, blanche, le Compteur reprend son dessin de fond clair. */
+.ws-sidebar__entry[aria-current] .ws-counter--on-chrome {
+  background: var(--ws-text);
+  color: var(--ws-surface);
+}
+
+.ws-sidebar__assistant {
+  margin: var(--ws-space-16);
+}
+
+.ws-button--on-chrome.ws-sidebar__tool {
+  border-color: transparent;
+}
+
+.ws-sidebar__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ws-space-4);
+  padding: var(--ws-space-12) var(--ws-space-16);
+  border-top: 1px solid var(--ws-chrome-veil);
+}
+
+.ws-sidebar__demo {
+  flex-basis: 100%;
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+}
+
+.ws-sidebar__person {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-8);
+  min-width: 0;
+  min-height: var(--ws-control-height);
+  margin: 0;
+  padding: var(--ws-space-4);
+  border: 0;
+  border-radius: var(--ws-radius-control);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--ws-font-weight-semibold);
+  text-align: start;
+  transition: background-color var(--ws-duration-fast);
+  cursor: pointer;
+}
+
+.ws-sidebar__person:hover {
+  background: var(--ws-chrome-veil);
+}
+
+/* La barre haute du téléphone, et le tiroir qu'elle ouvre. */
+.ws-sidebar__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-8);
+  padding: var(--ws-space-4) var(--ws-space-8);
+}
+
+.ws-sidebar__bar .ws-sidebar__brand {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.ws-sidebar__bar .ws-crest {
+  --crest-size: 24px;
+}
+
+.ws-sidebar__touch.ws-button {
+  width: var(--ws-target-touch);
+  min-height: var(--ws-target-touch);
+}
+
+.ws-sidebar__drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  flex-direction: column;
+  width: min(240px, 100vw - var(--ws-space-48));
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
+  transform: translateX(-100%);
+  transition:
+    transform var(--ws-duration-slow) var(--ws-easing-exit),
+    display var(--ws-duration-slow) allow-discrete,
+    overlay var(--ws-duration-slow) allow-discrete;
+}
+
+.ws-sidebar__drawer[open] {
+  display: flex;
+  transform: none;
+  transition-timing-function: var(--ws-easing-enter);
+}
+
+@starting-style {
+  .ws-sidebar__drawer[open] {
+    transform: translateX(-100%);
+  }
+}
+
+.ws-sidebar__drawer::backdrop {
+  background: var(--ws-scrim);
+}
+
+.ws-sidebar__drawer .ws-sidebar__touch {
+  align-self: flex-end;
+  margin: var(--ws-space-4) var(--ws-space-4) 0 0;
+}
+
+/* Dans le tiroir, ni l'Assistant, qui est dans la barre haute, ni « Replier la navigation ». */
+.ws-sidebar__drawer :is(.ws-sidebar__assistant, .ws-sidebar__fold) {
+  display: none;
+}
+
+/* Un libellé masqué à l'œil reste le nom de son bouton ou de son entrée. */
+.ws-sidebar__fold .ws-button__label {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+  .ws-sidebar > .ws-sidebar__panel {
+    display: none;
+  }
+}
+
+/* Sans JavaScript, rien n'ouvre le tiroir : la navigation se lit sous la barre haute. */
+@media (max-width: 1023px) and (scripting: none) {
+  .ws-sidebar {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .ws-sidebar > .ws-sidebar__panel {
+    display: flex;
+  }
+
+  .ws-sidebar__panel :is(.ws-sidebar__brand, .ws-sidebar__assistant, .ws-sidebar__fold),
+  .ws-sidebar__bar [data-open] {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ws-sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    width: 240px;
+    height: 100dvh;
+  }
+
+  .ws-sidebar__bar {
+    display: none;
+  }
+
+  /* Repliée : 64 px, une icône par entrée. */
+  .ws-sidebar--folded {
+    width: 64px;
+  }
+
+  .ws-sidebar--folded .ws-crest {
+    --crest-size: 24px;
+  }
+
+  .ws-sidebar--folded .ws-sidebar__brand {
+    justify-content: center;
+    margin-inline: var(--ws-space-12);
+  }
+
+  .ws-sidebar--folded :is(.ws-sidebar__name, .ws-sidebar__group-title, .ws-sidebar__demo) {
+    display: none;
+  }
+
+  .ws-sidebar--folded .ws-sidebar__nav {
+    padding-inline: var(--ws-space-12);
+  }
+
+  .ws-sidebar--folded .ws-sidebar__entry {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .ws-sidebar--folded .ws-sidebar__entry[aria-current]::before {
+    left: calc(-1 * var(--ws-space-12));
+  }
+
+  .ws-sidebar--folded .ws-sidebar__assistant {
+    margin-inline: var(--ws-space-12);
+    padding: 0;
+  }
+
+  .ws-sidebar--folded .ws-sidebar__foot {
+    flex-direction: column;
+    padding-inline: var(--ws-space-12);
+  }
+
+  .ws-sidebar--folded .ws-sidebar__person {
+    flex: none;
+  }
+
+  /* Le Compteur se pose sur l'icône. */
+  .ws-sidebar--folded .ws-sidebar__entry .ws-counter {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+  }
+
+  /* Le libellé reste le nom de l'entrée ; il paraît en Infobulle, à droite, au survol et au focus. */
+  .ws-sidebar--folded :is(.ws-sidebar__label, .ws-button__label) {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ws-sidebar--folded :is(a, button):is(:hover, :focus-visible) {
+    anchor-name: --sidebar-tip;
+  }
+
+  .ws-sidebar--folded
+    :is(a, button):is(:hover, :focus-visible)
+    > :is(.ws-sidebar__label, .ws-button__label) {
+    position-anchor: --sidebar-tip;
+    position-area: right center;
+    z-index: 1;
+    width: max-content;
+    height: auto;
+    margin-left: var(--ws-space-8);
+    padding: var(--ws-space-4) var(--ws-space-8);
+    overflow: visible;
+    border-radius: var(--ws-radius-control);
+    background: var(--ws-text);
+    color: var(--ws-surface);
+    clip-path: none;
+    text-decoration: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-sidebar__drawer {
+    transition: none;
+  }
+}

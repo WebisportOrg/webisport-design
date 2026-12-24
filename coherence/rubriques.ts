@@ -1,10 +1,11 @@
 // Les Fiches et leurs gabarits (récit 29) : chaque Fiche, et chaque gabarit, a les rubriques de sa
 // sorte et de sa partie, dans l’ordre, et un statut valide. Une Fiche Spécifiée ou Prête les a
-// toutes remplies (définition du fini). Copié de Katalyx (`coherence/rubriques.ts`, v0.2.1).
+// toutes remplies (définition du fini). « Migration », facultative, vient après elles. Copié de Katalyx (`coherence/rubriques.ts`, v0.2.1).
 import {
   type Doc,
   FINISHED_STATUSES,
   frontMatter,
+  MIGRATION,
   type Part,
   SECTIONS,
   type SheetType,
@@ -48,9 +49,11 @@ function checkSheet({
     return [`${path} : statut « ${status} » inconnu (Brouillon, Spécifiée, Prête ou Dépréciée)`]
 
   // Une sorte de Fiche absente de sa partie (un Composant du Socle) relève de la frontière.
-  const expectedValues = SECTIONS[part][type]
-  if (!expectedValues) return []
+  const fixedOnes = SECTIONS[part][type]
+  if (!fixedOnes) return []
   const foundOnes = sheetSections(header.corps)
+  const hasMigration = foundOnes[fixedOnes.length]?.titre === MIGRATION
+  const expectedValues = hasMigration ? [...fixedOnes, MIGRATION] : fixedOnes
   for (const [i, expectedValue] of expectedValues.entries()) {
     const foundOne = foundOnes[i]
     if (foundOne === undefined) return [`${path} : rubrique « ${expectedValue} » absente`]

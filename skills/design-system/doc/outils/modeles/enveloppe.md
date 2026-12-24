@@ -9,7 +9,7 @@ resume: La coquille d'un Outil, chrome foncé et contenu clair posé dessus, qui
 
 ## Problème et usage
 
-Chaque Outil recode sa coquille. L'app a `WSScaffold`, une barre basse configurable (`ConfigurableMainPage`, `ConfigurableBottomBar`) et encore l'ancienne navigation `features/navigation/main_page` ; le tableau de bord a sa coquille Vuexy (`render_navigation`, une barre latérale repliable qui passe en tiroir sous 768 px) ; Webigestion n'a encore aucun code. L'Enveloppe fixe la coquille commune de la Gamme Outils, d'après la direction « Club-house » (ADR 0016) et la Signature 3 (le chrome foncé et le contenu clair posé dessus, voir [Signatures](../../socle/fondations/signatures.md)) : une personne qui passe de l'app de son Club au tableau de bord retrouve le même chrome, le même Écusson et sa navigation au même endroit.
+L'Enveloppe fixe la coquille commune de la Gamme Outils, d'après la direction « Club-house » (ADR 0016) et la Signature 3 (le chrome foncé et le contenu clair posé dessus, voir [Signatures](../../socle/fondations/signatures.md)) : une personne qui passe de l'app de son Club au tableau de bord retrouve le même chrome, le même Écusson et sa navigation au même endroit.
 
 Elle enveloppe tous les écrans d'un Outil une fois la personne connectée. L'[Écran d'accès](ecran-d-acces.md) reste hors de l'Enveloppe : la navigation n'a pas de sens avant la connexion.
 
@@ -22,7 +22,7 @@ La forme web a une variante, **page seule**, pour un Outil qui n'a qu'une page e
 
 Le chrome est l'aplat du rôle `chrome` du Thème résolu : celui du Club dans l'app d'un Club et dans le tableau de bord, celui de l'identité Webisport (le bleu) dans Webigestion et les apps sportives. L'Enveloppe ne change rien d'autre selon l'identité : un Support d'un Club porte son Écusson, un Support Webisport l'Emblème.
 
-Un Modèle n'a jamais de code dans un paquet (ADR 0012) : l'Enveloppe s'assemble dans le code partagé des Applications (`webisport/lib`) pour Flutter, dans le plugin pour le tableau de bord, et dans le layout de Webigestion pour React, avec les Composants que chaque Support écrit d'après leurs Fiches. Elle remplace `WSScaffold`, les deux navigations de l'app et la coquille du tableau de bord ; l'ancienne navigation `features/navigation/main_page` est retirée (section « Retirés » de l'[inventaire](../inventaire.md)).
+Un Modèle n'a jamais de code dans un paquet (ADR 0012) : l'Enveloppe s'assemble dans le code partagé des Applications (`webisport/lib`) pour Flutter, dans le plugin pour le tableau de bord, et dans le layout de Webigestion pour React, avec les Composants que chaque Support écrit d'après leurs Fiches.
 
 ## Composition
 
@@ -49,6 +49,8 @@ Un Modèle n'a jamais de code dans un paquet (ADR 0012) : l'Enveloppe s'assemble
 - **Page seule** : la barre haute au chrome, à toutes les largeurs : l'Emblème sur sa pastille blanche et le nom de l'identité (« Webisport ») à gauche, la personne connectée à droite (son nom, qui ouvre un [Menu](../composants/menu.md) avec « Se déconnecter »). Sur un Support Webisport qui montre un Club, comme le Portail Club, la barre reste à l'identité Webisport, jamais au Thème du Club : le Club se montre dans le contenu, par son Écusson ou ses initiales dans la Carte qui porte son identité (Fondation [Écusson](../../socle/fondations/ecusson.md)). Ni Barre latérale, ni bouton menu, ni bandes. Le lien d'évitement reste.
 - **Sur téléphone** : la barre haute au chrome, qui porte le bouton menu (un Bouton d'icône seule `menu`, nommé « Ouvrir la navigation »), l'Écusson ou l'Emblème et le nom du Support, et à droite l'Assistant en Bouton d'icône seule (« Ouvrir l'Assistant ») ; la Barre latérale s'ouvre en tiroir par ce bouton. Il n'y a pas de barre d'onglets en bas sur le web.
 
+<!-- exemple enveloppe:web -->
+
 ## Disposition
 
 ### App
@@ -61,6 +63,8 @@ Le grand chrome, l'Écusson à cheval, le coin, les bandes et la navigation bass
 - Le petit groupe de bandes du chrome : trois bandes d'épaisseur 8, dans un cadre de 96 × 70 (Signatures), à droite du chrome, jamais sous l'Écusson ni sous le titre.
 - Chaque destination de la navigation basse tient au moins `target-touch` (48 dp) dans les deux sens ; la barre respecte la zone sûre du bas de l'écran.
 
+<!-- exemple enveloppe:app -->
+
 ### Web, grand écran
 
 - Une grille de deux colonnes sur toute la hauteur de la fenêtre : la Barre latérale à gauche, à sa largeur (voir sa Fiche), fixe au défilement ; le contenu à droite, qui seul défile.
@@ -69,10 +73,12 @@ Le grand chrome, l'Écusson à cheval, le coin, les bandes et la navigation bass
 
 ### Web, téléphone
 
-- Sous le point de rupture large, **1024 px** de fenêtre (arbitrage de Victor, #24 ; le tableau de bord passe aujourd'hui en tiroir sous 768 px, mais entre 768 et 1024 px une Barre latérale ouverte laisse moins de 800 px à une Table dense), la Barre latérale quitte la grille et passe en tiroir.
+- Sous le point de rupture large, **1024 px** de fenêtre (arbitrage de Victor, #24 ; entre 768 et 1024 px une Barre latérale ouverte laisse moins de 800 px à une Table dense), la Barre latérale quitte la grille et passe en tiroir.
 - La barre haute au chrome prend toute la largeur : le bouton menu à gauche, l'Écusson ou l'Emblème à sa taille de liste (24 px au moins, Fondation Écusson) puis le nom du Support, et l'Assistant à droite. Elle ne porte pas de bandes. Elle défile avec la page (arbitrage de Victor, #24 ; une barre collée en haut prend une part de l'écran que l'agrandissement du texte à 200 % rend trop grande).
 - Le contenu clair se pose sous la barre haute, à coins droits, avec un retrait de `space-16`. Un formulaire long prolonge la barre haute par son en-tête au chrome, et le contenu y retrouve son coin haut droit.
 - Le tiroir : la Barre latérale entière, à sa largeur, collée au bord gauche, sur toute la hauteur, par-dessus le contenu et sur le voile de la [Fenêtre](../composants/fenetre.md).
+
+<!-- exemple enveloppe:telephone -->
 
 ### Web, page seule
 
@@ -81,14 +87,16 @@ Le grand chrome, l'Écusson à cheval, le coin, les bandes et la navigation bass
 - Le contenu a des coins droits, comme toute page ordinaire ; un formulaire de plusieurs sections y prend l'en-tête au chrome, avec son coin et ses bandes.
 - Sur téléphone, le contenu prend toute la largeur sous la barre, comme dans la forme web.
 
+<!-- exemple enveloppe:page-seule -->
+
 ## Comportement
 
 - **Destination courante** : la route désigne l'entrée courante de la navigation (Barre latérale ou navigation basse) et le titre de l'écran. Une page de détail garde active l'entrée de sa liste (la fiche d'un Club garde « Clubs » actif).
 - **Chargement** : la coquille ne charge pas. Seul le contenu passe par des [Squelettes](../composants/squelette.md) à la place de ses blocs ; une erreur de chargement est un [État vide](../composants/etat-vide.md) d'erreur dans le contenu, la navigation restant utilisable.
 - **Tiroir (web, téléphone)** : le bouton menu ouvre la Barre latérale en tiroir modal. Le tiroir glisse depuis la gauche (`translate`, `duration-slow`, 280 ms, `easing-enter` ; à la fermeture `easing-exit`) ; sous `prefers-reduced-motion`, il apparaît sans mouvement (`reduced-motion-ignored`). Il se ferme par Échap, par son bouton « Fermer la navigation », par un clic sur le voile, et dès qu'on choisit une entrée. Il garde le focus tant qu'il est ouvert et le rend au bouton menu à sa fermeture (`modal-focus`). Au passage au-dessus du point de rupture, un tiroir ouvert se ferme et la Barre latérale reprend sa place.
-- **Navigation basse (app)** : toucher la destination courante ramène à sa racine, comme le fait l'app aujourd'hui (`goBranch` avec `initialLocation`). La navigation basse reste visible sur les écrans de ses destinations.
+- **Navigation basse (app)** : toucher la destination courante ramène à sa racine. La navigation basse reste visible sur les écrans de ses destinations.
 - **Retour (app)** : le bouton de retour du chrome remonte d'un écran ; le geste et le bouton retour du système font de même.
-- **Défilement** : dans l'app, le chrome reste en haut et le contenu clair défile dessous ; l'Écusson à cheval appartient au haut du contenu et part avec lui (arbitrage de Victor, #24 ; `WSScaffold` garde aujourd'hui sa barre fixe, mais un Écusson fixe resterait posé sur les lignes du contenu). Rien n'apparaît en fondu à l'entrée d'un écran (`fade-in-on-entry`).
+- **Défilement** : dans l'app, le chrome reste en haut et le contenu clair défile dessous ; l'Écusson à cheval appartient au haut du contenu et part avec lui (arbitrage de Victor, #24 ; un Écusson fixe resterait posé sur les lignes du contenu). Rien n'apparaît en fondu à l'entrée d'un écran (`fade-in-on-entry`).
 - **Page seule** : l'Emblème mène à l'accueil de l'Outil (la page de suivi du Portail Club) ; les écrans de détail y reviennent par le lien de retour de leur [En-tête de page](../composants/en-tete-de-page.md).
 - **Annonce** : l'Annonce de l'Enveloppe porte les messages de tous les écrans ; un écran n'en pose pas une seconde.
 
@@ -145,3 +153,13 @@ L'exemple est décrit ici, sous l'identité Webisport et sous le Thème de réf�
 - **À éviter** · Reflex · relecture : une barre d'onglets en bas d'un Outil web sur téléphone.
 - **À faire** · Reflex · relecture : la variante page seule pour un Outil sans navigation ; la forme web entière dès qu'il a deux destinations.
 - **À éviter** · Reflex · relecture : la barre haute de la page seule au Thème du Club que montre le Portail ; elle reste à l'identité Webisport.
+
+## Migration
+
+Chaque Outil recode sa coquille. L'Enveloppe remplace `WSScaffold`, les deux navigations de l'app et la coquille du tableau de bord.
+
+- **L'app** a `WSScaffold`, une barre basse configurable (`ConfigurableMainPage`, `ConfigurableBottomBar`) et encore l'ancienne navigation `features/navigation/main_page`, qui est retirée (section « Retirés » de l'[inventaire](../inventaire.md)).
+- `WSScaffold` garde aujourd'hui sa barre fixe : l'Écusson à cheval, lui, part avec le contenu.
+- Toucher la destination courante ramène déjà à sa racine dans l'app (`goBranch` avec `initialLocation`) : c'est gardé.
+- **Le tableau de bord** a sa coquille Vuexy (`render_navigation`, une barre latérale repliable). Elle passe aujourd'hui en tiroir sous 768 px ; ce sera sous 1024 px.
+- **Webigestion** n'a encore aucun code.

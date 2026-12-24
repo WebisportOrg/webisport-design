@@ -11,7 +11,7 @@ resume: Une question avant une action qu'on ne défait pas, avec Annuler et un b
 
 ## Usage
 
-La Confirmation demande un accord avant une action qu'on ne défait pas : supprimer un match, retirer un Membre d'un groupe, envoyer les convocations à tout l'effectif. Elle remplace `DeleteConfirmationDialog` et `deleteConfirmation`, et les `confirm()` natifs, retirés (`deprecated-element`).
+La Confirmation demande un accord avant une action qu'on ne défait pas : supprimer un match, retirer un Membre d'un groupe, envoyer les convocations à tout l'effectif.
 
 - Une action qu'on peut défaire (archiver, marquer comme faite) n'a pas besoin de Confirmation : elle agit tout de suite, et une [Annonce](annonce.md) propose de l'annuler.
 - Une décision qui demande une saisie (un motif, une date) prend la [Fenêtre](fenetre.md).
@@ -21,10 +21,12 @@ La Confirmation demande un accord avant une action qu'on ne défait pas : suppri
 
 La Confirmation est une [Fenêtre](fenetre.md) réduite : même voile, même conteneur, même anneau de focus.
 
-1. **Voile** et **conteneur** : ceux de la Fenêtre, sans bouton Fermer ni filet de pied ; largeur maximale 400 px, comme la référence Katalyx.
+1. **Voile** et **conteneur** : ceux de la Fenêtre, sans bouton Fermer ni filet de pied ; largeur maximale 400 px<!-- provenance:debut -->, comme la référence Katalyx<!-- provenance:fin -->.
 2. **Question** : le titre (`h2`), en Fjalla One `font-size-title-3`, en capitales par le style, qui porte le verbe et son objet (« Supprimer ce match ? ») (arbitrage de Victor, #24 ; Titre 3 plutôt que le Titre 2 de la Fenêtre, parce qu'une question est plus longue qu'un nom de tâche et doit tenir sur deux lignes à 400 px).
 3. **Conséquence** : une ou deux phrases en DM Sans `font-size-body` (`font-size-body-dense` dans le tableau de bord), à l'encre `text`, qui disent ce qui sera perdu.
 4. **Actions** : Annuler (Bouton secondaire), puis le verbe de la question et son objet : Bouton danger pour une action destructrice, Bouton principal pour une action importante qui ne détruit rien. La Confirmation reprend ces variantes du [Bouton](bouton.md) telles quelles, sans les redéfinir : le danger y reste en `error` sur `surface`, jamais en aplat. Écart `space-8`, alignées à droite ; quand elles ne tiennent pas côte à côte, elles passent l'une sous l'autre, en pleine largeur, dans le même ordre.
+
+<!-- exemple confirmation:app -->
 
 Retraits `space-24` autour, écart `space-12` entre la question et la conséquence, `space-24` avant les actions.
 
@@ -34,6 +36,10 @@ Retraits `space-24` autour, écart `space-12` entre la question et la conséquen
 |---|---|---|
 | destructrice | Bouton danger, aux couleurs d'état | supprimer, retirer, vider : ce qui fait perdre des données |
 | importante | Bouton principal, en aplat de chrome | envoyer à beaucoup de monde, publier : ce qui ne se rattrape pas sans rien détruire |
+
+<!-- exemple confirmation:destructrice -->
+
+<!-- exemple confirmation:importante -->
 
 Aucune action n'est à l'accent (`accent-as-error`, et aucun bouton à l'accent dans les Outils).
 
@@ -48,6 +54,10 @@ Aucune action n'est à l'accent (`accent-as-error`, et aucun bouton à l'accent 
 
 Pendant une action en cours, Échap et Annuler ferment la Confirmation sans arrêter l'action, dont le résultat arrive alors par une Annonce, et l'appelant désactive le déclencheur jusqu'à la réponse (la règle Floor `modal-focus` veut qu'une modale se ferme toujours avec Échap).
 
+<!-- exemple confirmation:en-cours -->
+
+<!-- exemple confirmation:echec -->
+
 ## Comportement
 
 - **Ouverture** : celle de la Fenêtre ; le focus va à **Annuler**, le choix sans perte, pour qu'une Entrée par mégarde ne détruise rien.
@@ -55,6 +65,10 @@ Pendant une action en cours, Échap et Annuler ferment la Confirmation sans arr�
 - **Action** : l'appelant lance l'action au clic ; la Confirmation attend la réponse du serveur avant de se fermer (`fake-success`).
 - **Sur une Fenêtre** : une Confirmation peut se poser sur une Fenêtre ouverte (supprimer depuis la Fenêtre de modification) ; en se fermant, elle rend le focus à la Fenêtre.
 - Dans l'app, `showDialog` avec `barrierDismissible: false` ; le retour arrière d'Android vaut Annuler.
+
+<!-- exemple confirmation:a-essayer -->
+
+<!-- exemple confirmation:sur-une-fenetre -->
 
 ## Rédaction
 
@@ -135,6 +149,10 @@ Les paires des Boutons sont celles de leur Fiche [Bouton](bouton.md), que la Con
 
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
-| Flutter | `WSConfirmDialog` | `WSDialog` (`showDialog`), qui rend la réponse par `Navigator.pop` | le code partagé des Applications (`webisport/lib/core/`), à la place de `DeleteConfirmationDialog` ; le paquet ne livre aucun widget (ADR 0011) |
-| PHP | `.ws-confirm-dialog` | `<dialog>` natif en `role="alertdialog"`, ouvert par le JS du tableau de bord, qui rend une promesse | le plugin, à la place de `deleteConfirmation` et des `confirm()` |
+| Flutter | `WSConfirmDialog` | `WSDialog` (`showDialog`), qui rend la réponse par `Navigator.pop` | le code partagé des Applications (`webisport/lib/core/`) ; le paquet ne livre aucun widget (ADR 0011) |
+| PHP | `.ws-confirm-dialog` | `<dialog>` natif en `role="alertdialog"`, ouvert par le JS du tableau de bord, qui rend une promesse | le plugin |
 | React | `ConfirmDialog` | `<dialog>` natif (ADR 0013), bâti sur `Dialog` | Webigestion ; le paquet ne livre aucun Composant React |
+
+## Migration
+
+La Confirmation remplace `DeleteConfirmationDialog` de l'app, `deleteConfirmation` du tableau de bord, et les `confirm()` natifs, retirés (`deprecated-element`).

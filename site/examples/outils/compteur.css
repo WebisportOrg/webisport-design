@@ -1,0 +1,21 @@
+@import "./barre-laterale.css";
+@import "./bouton.css";
+@import "./compteur-dessin.css";
+@import "./ecusson.css";
+@import "./onglets.css";
+
+/* La barre haute de l'app, réduite à l'identité et au panier. */
+.ws-counter-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-12);
+}
+
+.ws-counter-bar p {
+  flex: 1;
+  margin: 0;
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-3);
+  line-height: var(--ws-line-height-title-3);
+  text-transform: uppercase;
+}

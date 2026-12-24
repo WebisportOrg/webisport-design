@@ -1,0 +1,29 @@
+@import "./enveloppe.css";
+@import "./formulaire-en-etapes.css";
+@import "./choix-unique.css";
+@import "./confirmation.css";
+@import "./envoi-de-fichier.css";
+@import "./grille-de-saisie.css";
+@import "./liste-de-definitions.css";
+@import "./statut.css";
+
+/* L'étape ouverte : sa Carte, puis son pied. */
+.ws-wizard__step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-24);
+}
+
+/* « Précédent » à gauche, l'état du brouillon puis le Bouton principal à droite. */
+@container (min-width: 640px) {
+  .ws-wizard__previous {
+    margin-right: auto;
+  }
+}
+
+/* La Confirmation : un récapitulatif par étape. */
+.ws-wizard__recap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-24);
+}

@@ -16,7 +16,7 @@ L'Écusson est le logotype d'un Club, sa propriété : le design system dit seul
 - Sur un Support d'un Club, ni l'Emblème ni Néo ne l'accompagnent, et « Propulsé par Webisport » ne se pose jamais à côté de lui.
 - Sur un **écran à l'identité Webisport** qui montre des Clubs (la liste des Clubs de Webigestion, le choix d'un adversaire), l'Écusson s'affiche tel quel, comme une image, et l'écran ne prend jamais le Thème du Club. À défaut d'Écusson, ses **initiales** se posent sur le chrome du Thème résolu du Club : avec l'aperçu du Champ couleur qui les saisit, c'est la seule place où les couleurs d'un Club entrent dans un écran Webisport (#26).
 
-Elle ne fixe pas : le dessin de l'Écusson, ni les gabarits de l'icône d'app, de l'écran de démarrage et des fiches des stores (récit 48, ticket des tracés). Ses valeurs n'ont pas de jeton ; le conseil d'agents du ticket #18 a tranché la taille minimale et la zone de protection, et Victor la pastille, où le conseil s'est divisé (#21).
+Elle ne fixe pas : le dessin de l'Écusson, ni les gabarits de l'icône d'app, de l'écran de démarrage et des fiches des stores (récit 48, ticket des tracés). Ses valeurs n'ont pas de jeton<!-- provenance:debut --> ; le conseil d'agents du ticket #18 a tranché la taille minimale et la zone de protection, et Victor la pastille, où le conseil s'est divisé (#21)<!-- provenance:fin -->.
 
 ## Règles
 
@@ -42,7 +42,7 @@ L'Écusson fictif des Planches (un bouclier de rapport 1,15) sert à les juger.
 | Écusson ou initiales de la Carte d'identité d'une fiche en page | 64 px, comme le Portrait | #73 |
 | Écusson de l'en-tête des E-mails | 50 px | P:l.428 |
 
-**La pastille claire.** Un rayon plein et un anneau de 1 px en `color.neutral.200`, sur lesquels le conseil s'accordait ; le fond et la marge, où il s'est divisé, ont été tranchés par Victor (#21) :
+**La pastille claire.** Un rayon plein et un anneau de 1 px en `color.neutral.200`<!-- provenance:debut -->, sur lesquels le conseil s'accordait ; le fond et la marge, où il s'est divisé, ont été tranchés par Victor (#21)<!-- provenance:fin --> :
 
 | Fond | Marge | Forme |
 |---|---|---|
@@ -79,4 +79,4 @@ Un Club sans Thème résolu (fiche en cours de création) prend le chrome de rep
 
 ## Jetons
 
-Aucun jeton propre en v1 : l'Écusson est une image du Club, et ses tailles sont données par chaque Composant (Enveloppe, Barre latérale, en-tête des E-mails). La pastille claire emploie `color.neutral.0`, `dimension.radius-full` et `color.neutral.200` (rôles `surface`, `radius-full` et `line` des Gammes). Si le conseil fixe la taille minimale et la zone, elles entreront dans la source comme `dimension.crest-min` et un ratio de zone.
+Aucun jeton propre en v1 : l'Écusson est une image du Club, et ses tailles sont données par chaque Composant (Enveloppe, Barre latérale, en-tête des E-mails). La pastille claire emploie `color.neutral.0`, `dimension.radius-full` et `color.neutral.200` (rôles `surface`, `radius-full` et `line` des Gammes).<!-- provenance:debut --> Si le conseil fixe la taille minimale et la zone, elles entreront dans la source comme `dimension.crest-min` et un ratio de zone.<!-- provenance:fin -->

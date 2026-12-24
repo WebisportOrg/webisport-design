@@ -11,7 +11,7 @@ resume: Le titre d'une section d'un écran ou d'une Carte, en capitales Fjalla O
 
 ## Usage
 
-Le Titre de section nomme une partie d'un écran (« En retard », « Cette semaine ») ou d'une [Carte](carte.md) (« Interlocuteurs », « Prochaine action »). Il porte le **trait oblique** de la Signature 4, qui remplace le filet vertical devant un titre (ADR 0005). Il remplace `ChapterWidget` et son filet de 7 px, `MuseumHeading` hors de la visite spatiale, et les filets verticaux du tableau de bord.
+Le Titre de section nomme une partie d'un écran (« En retard », « Cette semaine ») ou d'une [Carte](carte.md) (« Interlocuteurs », « Prochaine action »). Il porte le **trait oblique** de la Signature 4 (ADR 0005).
 
 - Le titre de la page est l'[En-tête de page](en-tete-de-page.md) sur le web, le chrome de l'Enveloppe dans l'app : le Titre de section vient dessous.
 - Le titre d'un groupe de la [Barre latérale](barre-laterale.md) ou d'un groupe de [Menu](menu.md) n'en est pas un : ni trait, ni niveau de titre.
@@ -26,12 +26,20 @@ Le Titre de section nomme une partie d'un écran (« En retard », « Cette sema
 4. **Action** (facultative) : à droite, à la place du compte ou après lui. C'est un petit [Bouton](bouton.md) secondaire, compact sur le web (« Modifier »), un [Lien](lien.md) si elle mène ailleurs (« Voir tous les paiements »), ou le déclencheur d'un [Menu](menu.md) (« Gérer la Demo »). Jamais un Bouton principal.
 5. **Numéro** (facultatif) : devant le trait, à `space-8`, le repère de l'étape, un disque de 28 px à `theme-tint` avec le numéro en `colored-text`, Fjalla One `font-size-label`. Seulement devant les sections d'un [Formulaire en sections](../modeles/formulaire-en-sections.md), où il répond à la liste des [Étapes](etapes.md).
 
+<!-- exemple titre-de-section:ecran -->
+
+<!-- exemple titre-de-section:actions -->
+
+<!-- exemple titre-de-section:numero -->
+
 ## Variantes
 
 | Variante | Où | Taille | Marges |
 |---|---|---|---|
 | D'écran (défaut) | dans le contenu d'un écran, entre des Cartes ou des listes | `font-size-title-2`, `line-height-title-2` | `space-32` au-dessus, `space-12` dessous ; aucune marge au-dessus en tête du contenu |
 | De Carte | en tête d'une Carte | `font-size-title-3`, `line-height-title-3` | `space-12` dessous |
+
+<!-- exemple titre-de-section:carte -->
 
 Le titre fait 22 px dans un écran et 19 px dans une Carte, les Titres 2 et 3 de la Fondation Typographie : assez grand pour qu'on repère le bon bloc d'un coup d'œil.
 
@@ -47,10 +55,12 @@ Le Titre de section n'est pas interactif : il n'a qu'un état, le repos, mesuré
 - Le titre passe à la ligne autant qu'il le faut, à toute taille de texte ; le compte et l'action restent alignés sur sa première ligne.
 - En colonne étroite, l'action passe sous le titre, par la requête de conteneur de la Carte ou de la section.
 
+<!-- exemple titre-de-section:app -->
+
 ## Rédaction
 
 - **Règle** · Reflex · relecture : un titre de section nomme ce que la section contient, en un à trois mots, sans verbe (« Interlocuteurs », « Prochaine action »).
-- **Règle** · Floor · lint `uppercase-in-source` : le titre s'écrit en casse normale dans la source ; le `toUpperCase()` de `ChapterWidget` disparaît au profit du style.
+- **Règle** · Floor · lint `uppercase-in-source` : le titre s'écrit en casse normale dans la source ; les capitales viennent du style.
 - **Règle** · Reflex · relecture `colored-title-word` : aucun mot du titre mis en valeur par la couleur, la graisse ou un surlignage.
 - **Règle** · Floor · relecture `spaced-capitals` : les capitales du titre gardent un interlettrage nul.
 - **Règle** · Reflex · relecture : le compte se lit avec ce qu'il compte (« 5 actions ») par un texte masqué, sans l'écrire à l'écran.
@@ -114,11 +124,17 @@ Le Titre de section n'est pas interactif : il n'a qu'un état, le repos, mesuré
 
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
-| Flutter | `WSSectionTitle` | un `Text` dans le style de titre du `TextTheme`, `Semantics(header: true)`, et le trait peint d'après les constantes de `webisport_design`, en `themeMark`, sous `ExcludeSemantics` | le code partagé des apps (`webisport/lib`), à la place de `core/widgets/chapter_widget.dart` et de `MuseumHeading` hors de la visite |
+| Flutter | `WSSectionTitle` | un `Text` dans le style de titre du `TextTheme`, `Semantics(header: true)`, et le trait peint d'après les constantes de `webisport_design`, en `themeMark`, sous `ExcludeSemantics` | le code partagé des apps (`webisport/lib`) |
 | React | `SectionTitle` | un `<h2>` ou `<h3>` (prop de niveau) et le trait en `<span aria-hidden="true">` ; aucune primitive de Base UI (ADR 0013) | Webigestion |
-| PHP | `.ws-section-title` | le même HTML, le trait en pseudo-élément, à la place des filets verticaux du tableau de bord | `plugin-webisport` |
+| PHP | `.ws-section-title` | le même HTML, le trait en pseudo-élément | `plugin-webisport` |
 
 La géométrie du trait sort en trois rôles des Outils (arbitrage de Victor, #24 ; livrés avec #73) :
 
 - **web** : `--ws-band-marker-width`, `--ws-band-marker-height` et `--ws-band-marker-skew` dans `outils.css`. L'inclinaison porte son unité (`-18deg`) et se pose telle quelle : `transform: skewX(var(--ws-band-marker-skew))`. Le pont Tailwind n'a pas de classe à leur nom : on les lit entre parenthèses (`w-(--ws-band-marker-width)`, `h-(--ws-band-marker-height)`, `skew-x-(--ws-band-marker-skew)`) ;
 - **Flutter** : `WsTokens.bandMarkerWidth`, `WsTokens.bandMarkerHeight` et `WsTokens.bandMarkerSkew`, un nombre de degrés à convertir en radians.
+
+## Migration
+
+Le Titre de section remplace `ChapterWidget` (`core/widgets/chapter_widget.dart`) et son filet de 7 px, `MuseumHeading` hors de la visite spatiale, et les filets verticaux du tableau de bord : le trait oblique remplace le filet vertical devant un titre.
+
+Disparaît à la migration : le `toUpperCase()` de `ChapterWidget`, au profit du style.

@@ -30,6 +30,8 @@ Dans l'[Enveloppe](enveloppe.md), de haut en bas :
 3. **Les chiffres clés** : une [Bande de chiffres](../composants/bande-de-chiffres.md) d'accès, de quatre à six [Cartes de chiffres](../composants/carte-de-chiffres.md), chacune à la couleur de son sujet, qui ouvre la page de ce qu'elle compte.
 4. **Les Blocs** : des [Cartes](../composants/carte.md), chacune ouverte par un [Titre de section](../composants/titre-de-section.md), avec au besoin un [Lien](../composants/lien.md) vers la page entière (« Voir les paiements »).
 
+<!-- exemple accueil:tableau-de-bord -->
+
 Une Carte répond à une question et prend la forme qui y répond :
 
 | Question | Contenu de la Carte |
@@ -43,6 +45,8 @@ Une Carte répond à une question et prend la forme qui y répond :
 
 **Un Club qui commence** n'a encore ni licencié ni paiement : la Bande et les Cartes laissent la place à un seul [État vide](../composants/etat-vide.md), avec la première action (« Ajouter un licencié »).
 
+<!-- exemple accueil:club-qui-commence -->
+
 ## Disposition
 
 - **Ordre des Blocs** : ce qui se traite d'abord, puis où l'on en est, puis ce qui s'est passé. Il est le même à toutes les largeurs.
@@ -51,6 +55,10 @@ Une Carte répond à une question et prend la forme qui y répond :
 - **Téléphone** : une seule colonne de Cartes, la Bande selon la même règle, les actions de l'en-tête sous le titre. L'alerte et les chiffres clés tiennent dans le premier écran autant que possible.
 - **App** : la même composition sous le grand chrome de l'Enveloppe, qui porte le titre ; pas d'En-tête de page ni de Table, que remplacent des lignes.
 
+<!-- exemple accueil:telephone -->
+
+<!-- exemple accueil:app -->
+
 ## Comportement
 
 - **Rien ne se met en scène** : ni Cartes en cascade, ni chiffres qui défilent, ni barres ou anneaux qui se remplissent (`fade-in-on-entry`). L'effet plaît une fois, et l'Accueil s'ouvre plusieurs fois par jour.
@@ -58,6 +66,8 @@ Une Carte répond à une question et prend la forme qui y répond :
 - **Erreur** : une Carte qui ne se charge pas le dit chez elle, avec « Réessayer » ; les autres restent. Si les chiffres clés échouent, un Avis d'erreur prend la place de la Bande. Jamais un « 0 » à la place d'un chiffre inconnu.
 - **Droits** : une personne ne voit que les chiffres et les Cartes de ce qu'elle a le droit d'ouvrir ; un éducateur ne voit pas l'argent.
 - **Saison** : tous les chiffres portent sur la même saison, dite dans l'en-tête ; une exception s'écrit dans son détail.
+
+<!-- exemple accueil:chargement -->
 
 ## Accessibilité
 
@@ -74,7 +84,7 @@ Une Carte répond à une question et prend la forme qui y répond :
 **Le tableau de bord du FC Exemple, sous « Jaune et bleu nuit »** (Club, personnes et montants fictifs) :
 
 - **L'en-tête** : « Tableau de bord », « Inscriptions et cotisations, saison 2026-2027 » ; « Importer Footclub » en Bouton secondaire, « Ajouter un licencié » en Bouton principal.
-- **L'alerte**, à l'orange : « 4 matchs à venir n'ont pas d'équipe. Les éducateurs ne peuvent pas convoquer tant que leur compétition n'est pas rattachée. », et le Bouton « Rattacher les équipes ».
+- **L'alerte**, à l'orange : « 4 matchs à venir n'ont pas d'équipe. Les éducateurs ne peuvent pas convoquer tant que leur Épreuve n'est pas rattachée. », et le Bouton « Rattacher les équipes ».
 - **Les chiffres clés**, chacun avec « Voir » : « 70 Licenciés » à la couleur du Club, « 70 Comptes app » en violet, « 1 Dossier refusé » en rose, « 10 400 € Encaissé » en vert, « 100 € Programmé » en cyan, « 3 240 € Reste à encaisser » en orange.
 - **Première rangée**, deux Cartes : « Recouvrement des cotisations », une Barre de progression verte à 76 % et sa Liste de définitions ; « Parcours d'inscription », cinq Barres à la couleur du Club, de « Comptes créés » à « Cotisations payées ».
 - **Deuxième rangée**, trois Cartes : « Chèques à remettre », deux lignes et leurs Statuts « En retard » et « Programmée » ; « Modes de paiement », l'anneau « 91 % » de l'app en violet et ceux du chèque et des autres modes à la couleur du Club ; « Restent à payer », quatre personnes et leur montant.

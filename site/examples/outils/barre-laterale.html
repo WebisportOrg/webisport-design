@@ -1,0 +1,362 @@
+<!-- exemple depliee [large, bord, fond, hauteur 680] : Dépliée, sur un grand écran, à l’identité du Support : « Replier la navigation » est au pied -->
+<header class="ws-sidebar">
+  <div class="ws-sidebar__panel">
+    <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+      <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+      <span class="ws-sidebar__name">{{identite.support}}</span>
+    </a>
+    <nav class="ws-sidebar__nav" aria-label="Navigation principale">
+      <div>
+        <ul class="ws-sidebar__entries">
+          <li>
+            <a class="ws-sidebar__entry" href="/home" aria-current="page">
+              <span class="ws-icon ws-icon--home-plein" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Accueil</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <p class="ws-sidebar__group-title" id="depliee-1">Gérer</p>
+        <ul class="ws-sidebar__entries" aria-labelledby="depliee-1">
+          <li>
+            <a class="ws-sidebar__entry" href="/groups">
+              <span class="ws-icon ws-icon--groups" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Licenciés</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/event">
+              <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Événements</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/payments">
+              <span class="ws-icon ws-icon--payments" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Paiements</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/handshake">
+              <span class="ws-icon ws-icon--handshake" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Club des partenaires</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <p class="ws-sidebar__group-title" id="depliee-2">Communiquer</p>
+        <ul class="ws-sidebar__entries" aria-labelledby="depliee-2">
+          <li>
+            <a class="ws-sidebar__entry" href="/draft">
+              <span class="ws-icon ws-icon--draft" aria-hidden="true"></span>
+              <span class="ws-visually-hidden">Brouillons, 4 à relire</span>
+              <span class="ws-sidebar__label" aria-hidden="true">Brouillons</span>
+              <span class="ws-counter ws-counter--on-chrome" aria-hidden="true">4</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/mail">
+              <span class="ws-icon ws-icon--mail" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">E-mails</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <button type="button" class="ws-button ws-button--on-chrome ws-sidebar__assistant">
+      <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+      <span class="ws-button__label">Ouvrir l’Assistant</span>
+    </button>
+    <div class="ws-sidebar__foot">
+      <p class="ws-sidebar__demo">Données fictives</p>
+      <button type="button" class="ws-sidebar__person" id="depliee-personne" popovertarget="depliee-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="depliee-menu">
+        <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+        <span class="ws-sidebar__label">Nadia Ferrand</span>
+      </button>
+      <div class="ws-menu" id="depliee-menu" popover role="menu" aria-labelledby="depliee-personne">
+        <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+          <span class="ws-icon ws-icon--logout" aria-hidden="true"></span>
+          Se déconnecter
+        </button>
+      </div>
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__fold" aria-expanded="true">
+        <span class="ws-icon ws-icon--left_panel_close" aria-hidden="true"></span>
+        <span class="ws-button__label">Replier la navigation</span>
+      </button>
+    </div>
+  </div>
+  <div class="ws-sidebar__bar">
+    <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir la navigation" aria-haspopup="dialog" data-open>
+      <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+    </button>
+    <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+      <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+      <span class="ws-sidebar__name">{{identite.support}}</span>
+    </a>
+    <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir l’Assistant">
+      <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+    </button>
+  </div>
+  <dialog class="ws-sidebar__drawer" aria-label="Navigation principale">
+    <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Fermer la navigation" data-close>
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </dialog>
+</header>
+
+<!-- exemple repliee [large, bord, fond, hauteur 680] : Repliée : le libellé d’une entrée paraît au survol et au focus -->
+<header class="ws-sidebar ws-sidebar--folded">
+  <div class="ws-sidebar__panel">
+    <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+      <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+      <span class="ws-sidebar__name">{{identite.support}}</span>
+    </a>
+    <nav class="ws-sidebar__nav" aria-label="Navigation principale">
+      <div>
+        <ul class="ws-sidebar__entries">
+          <li>
+            <a class="ws-sidebar__entry" href="/home" aria-current="page">
+              <span class="ws-icon ws-icon--home-plein" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Accueil</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <p class="ws-sidebar__group-title" id="repliee-1">Gérer</p>
+        <ul class="ws-sidebar__entries" aria-labelledby="repliee-1">
+          <li>
+            <a class="ws-sidebar__entry" href="/groups">
+              <span class="ws-icon ws-icon--groups" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Licenciés</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/event">
+              <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Événements</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/payments">
+              <span class="ws-icon ws-icon--payments" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Paiements</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/handshake">
+              <span class="ws-icon ws-icon--handshake" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Club des partenaires</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <p class="ws-sidebar__group-title" id="repliee-2">Communiquer</p>
+        <ul class="ws-sidebar__entries" aria-labelledby="repliee-2">
+          <li>
+            <a class="ws-sidebar__entry" href="/draft">
+              <span class="ws-icon ws-icon--draft" aria-hidden="true"></span>
+              <span class="ws-visually-hidden">Brouillons, 4 à relire</span>
+              <span class="ws-sidebar__label" aria-hidden="true">Brouillons</span>
+              <span class="ws-counter ws-counter--on-chrome" aria-hidden="true">4</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/mail">
+              <span class="ws-icon ws-icon--mail" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">E-mails</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <button type="button" class="ws-button ws-button--on-chrome ws-sidebar__assistant">
+      <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+      <span class="ws-button__label">Ouvrir l’Assistant</span>
+    </button>
+    <div class="ws-sidebar__foot">
+      <p class="ws-sidebar__demo">Données fictives</p>
+      <button type="button" class="ws-sidebar__person" id="repliee-personne" popovertarget="repliee-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="repliee-menu">
+        <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+        <span class="ws-sidebar__label">Nadia Ferrand</span>
+      </button>
+      <div class="ws-menu" id="repliee-menu" popover role="menu" aria-labelledby="repliee-personne">
+        <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+          <span class="ws-icon ws-icon--logout" aria-hidden="true"></span>
+          Se déconnecter
+        </button>
+      </div>
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__fold" aria-expanded="false">
+        <span class="ws-icon ws-icon--left_panel_open" aria-hidden="true"></span>
+        <span class="ws-button__label">Déplier la navigation</span>
+      </button>
+    </div>
+  </div>
+  <div class="ws-sidebar__bar">
+    <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir la navigation" aria-haspopup="dialog" data-open>
+      <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+    </button>
+    <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+      <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+      <span class="ws-sidebar__name">{{identite.support}}</span>
+    </a>
+    <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir l’Assistant">
+      <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+    </button>
+  </div>
+  <dialog class="ws-sidebar__drawer" aria-label="Navigation principale">
+    <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Fermer la navigation" data-close>
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </dialog>
+</header>
+
+<!-- exemple telephone [bord, fond, hauteur 640] : Sous 1024 px, une barre haute, et la même navigation dans un tiroir : à ouvrir -->
+<header class="ws-sidebar">
+  <div class="ws-sidebar__panel">
+    <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+      <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+      <span class="ws-sidebar__name">{{identite.support}}</span>
+    </a>
+    <nav class="ws-sidebar__nav" aria-label="Navigation principale">
+      <div>
+        <ul class="ws-sidebar__entries">
+          <li>
+            <a class="ws-sidebar__entry" href="/home" aria-current="page">
+              <span class="ws-icon ws-icon--home-plein" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Accueil</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <p class="ws-sidebar__group-title" id="telephone-1">Gérer</p>
+        <ul class="ws-sidebar__entries" aria-labelledby="telephone-1">
+          <li>
+            <a class="ws-sidebar__entry" href="/groups">
+              <span class="ws-icon ws-icon--groups" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Licenciés</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/event">
+              <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Événements</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/payments">
+              <span class="ws-icon ws-icon--payments" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Paiements</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/handshake">
+              <span class="ws-icon ws-icon--handshake" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Club des partenaires</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <p class="ws-sidebar__group-title" id="telephone-2">Communiquer</p>
+        <ul class="ws-sidebar__entries" aria-labelledby="telephone-2">
+          <li>
+            <a class="ws-sidebar__entry" href="/draft">
+              <span class="ws-icon ws-icon--draft" aria-hidden="true"></span>
+              <span class="ws-visually-hidden">Brouillons, 4 à relire</span>
+              <span class="ws-sidebar__label" aria-hidden="true">Brouillons</span>
+              <span class="ws-counter ws-counter--on-chrome" aria-hidden="true">4</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/mail">
+              <span class="ws-icon ws-icon--mail" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">E-mails</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <button type="button" class="ws-button ws-button--on-chrome ws-sidebar__assistant">
+      <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+      <span class="ws-button__label">Ouvrir l’Assistant</span>
+    </button>
+    <div class="ws-sidebar__foot">
+      <p class="ws-sidebar__demo">Données fictives</p>
+      <button type="button" class="ws-sidebar__person" id="telephone-personne" popovertarget="telephone-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="telephone-menu">
+        <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+        <span class="ws-sidebar__label">Nadia Ferrand</span>
+      </button>
+      <div class="ws-menu" id="telephone-menu" popover role="menu" aria-labelledby="telephone-personne">
+        <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+          <span class="ws-icon ws-icon--logout" aria-hidden="true"></span>
+          Se déconnecter
+        </button>
+      </div>
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__fold" aria-expanded="true">
+        <span class="ws-icon ws-icon--left_panel_close" aria-hidden="true"></span>
+        <span class="ws-button__label">Replier la navigation</span>
+      </button>
+    </div>
+  </div>
+  <div class="ws-sidebar__bar">
+    <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir la navigation" aria-haspopup="dialog" data-open>
+      <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+    </button>
+    <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+      <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+      <span class="ws-sidebar__name">{{identite.support}}</span>
+    </a>
+    <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir l’Assistant">
+      <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+    </button>
+  </div>
+  <dialog class="ws-sidebar__drawer" aria-label="Navigation principale">
+    <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Fermer la navigation" data-close>
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </dialog>
+</header>
+
+<!-- exemple etats [chrome, grille] : Chaque état d’une entrée -->
+<!-- Repos -->
+<a class="ws-sidebar__entry" href="/groups">
+  <span class="ws-icon ws-icon--groups" aria-hidden="true"></span>
+  <span class="ws-sidebar__label">Licenciés</span>
+</a>
+
+<!-- Survol -->
+<a class="ws-sidebar__entry" href="/groups">
+  <span class="ws-icon ws-icon--groups" aria-hidden="true"></span>
+  <span class="ws-sidebar__label">Licenciés</span>
+</a>
+
+<!-- Focus -->
+<a class="ws-sidebar__entry" href="/groups">
+  <span class="ws-icon ws-icon--groups" aria-hidden="true"></span>
+  <span class="ws-sidebar__label">Licenciés</span>
+</a>
+
+<!-- Avec un Compteur -->
+<a class="ws-sidebar__entry" href="/draft">
+  <span class="ws-icon ws-icon--draft" aria-hidden="true"></span>
+  <span class="ws-visually-hidden">Brouillons, 4 à relire</span>
+  <span class="ws-sidebar__label" aria-hidden="true">Brouillons</span>
+  <span class="ws-counter ws-counter--on-chrome" aria-hidden="true">4</span>
+</a>
+
+<!-- Page courante -->
+<a class="ws-sidebar__entry" href="/groups" aria-current="page">
+  <span class="ws-icon ws-icon--groups-plein" aria-hidden="true"></span>
+  <span class="ws-sidebar__label">Licenciés</span>
+</a>
+
+<!-- Page courante, focus -->
+<a class="ws-sidebar__entry" href="/groups" aria-current="page">
+  <span class="ws-icon ws-icon--groups-plein" aria-hidden="true"></span>
+  <span class="ws-sidebar__label">Licenciés</span>
+</a>

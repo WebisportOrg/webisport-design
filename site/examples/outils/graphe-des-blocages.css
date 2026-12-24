@@ -1,0 +1,109 @@
+@import "./titre-de-section.css";
+@import "./etiquette.css";
+@import "./statut.css";
+@import "./lien.css";
+@import "./etat-vide.css";
+@import "./panneau.css";
+@import "./squelette.css";
+
+.ws-blocking-graph {
+  min-width: 0;
+}
+
+.ws-blocking-graph__help {
+  margin-bottom: var(--ws-space-16);
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-caption);
+  line-height: var(--ws-line-height-caption);
+}
+
+/* Elle défile à l'horizontale quand les vagues dépassent ; ses retraits laissent la place du relief et
+   de l'anneau de focus, que le défilement couperait. */
+.ws-blocking-graph__area {
+  overflow-x: auto;
+  margin: calc(-1 * var(--ws-space-8));
+  padding: var(--ws-space-8);
+}
+
+.ws-blocking-graph__waves {
+  position: relative;
+  display: flex;
+  gap: var(--ws-space-48);
+  width: max-content;
+}
+
+.ws-blocking-graph__wave {
+  flex: none;
+  width: 240px;
+}
+
+.ws-blocking-graph__tasks {
+  display: grid;
+  align-content: start;
+  gap: var(--ws-space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ws-blocking-graph__task {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: var(--ws-space-8);
+  padding: var(--ws-space-12);
+  /* Transparent, il se voit en contraste forcé, où le relief disparaît. */
+  border: 1px solid transparent;
+  border-radius: var(--ws-radius-card);
+  background: var(--ws-surface);
+  box-shadow: var(--ws-shadow-soft);
+}
+
+.ws-blocking-graph__task--ready {
+  /* Deux filets d'1 px l'un contre l'autre : 2 px, sans décaler le contenu. */
+  border-color: var(--ws-colored-text);
+  outline: 1px solid var(--ws-colored-text);
+}
+
+/* Faite ou Écartée : jamais une opacité, qui ferait passer son texte sous le contraste. */
+.ws-blocking-graph__task--closed {
+  border-color: var(--ws-line);
+  background: var(--ws-background);
+  box-shadow: none;
+}
+
+.ws-blocking-graph__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ws-space-4);
+}
+
+.ws-blocking-graph__link {
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+}
+
+/* Les flèches, sous les Tâches : décoratives, chaque Tâche les dit en texte. */
+.ws-blocking-graph__arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ws-blocking-graph__arrow {
+  fill: none;
+  stroke: var(--ws-line-strong);
+  stroke-width: 1.5px;
+}
+
+.ws-blocking-graph__arrow--closed {
+  stroke-dasharray: 5 4;
+}
+
+.ws-blocking-graph__arrow--lit {
+  stroke: var(--ws-colored-text);
+  stroke-width: 2px;
+}

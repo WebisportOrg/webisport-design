@@ -1,0 +1,269 @@
+<!-- exemple simple [grille] : Simple, à une valeur, avec une invite, et rangée en groupes -->
+<div class="ws-select">
+  <label class="ws-field__label" for="sport">Sport</label>
+  <div class="ws-select__control">
+    <select class="ws-select__input" id="sport">
+      <option>Athlétisme</option>
+      <option>Basket-ball</option>
+      <option selected>Football</option>
+      <option>Handball</option>
+      <option>Judo</option>
+      <option>Rugby</option>
+      <option>Tennis</option>
+      <option>Volley-ball</option>
+    </select>
+    <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+  </div>
+</div>
+<div class="ws-select">
+  <label class="ws-field__label" for="origine">Origine du contact</label>
+  <div class="ws-select__control">
+    <select class="ws-select__input" id="origine" required aria-describedby="origine-aide">
+      <option value="" disabled selected>Choisir une origine</option>
+      <option>Bouche-à-oreille</option>
+      <option>Salon</option>
+      <option>Site web</option>
+    </select>
+    <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+  </div>
+  <p class="ws-field__help" id="origine-aide">Où le Club nous a connus.</p>
+</div>
+<div class="ws-select">
+  <label class="ws-field__label" for="groupe">Groupe</label>
+  <div class="ws-select__control">
+    <select class="ws-select__input" id="groupe" required>
+      <option value="" disabled selected>Choisir un groupe</option>
+      <optgroup label="École de football">
+        <option>U9</option>
+        <option>U11</option>
+        <option disabled>U13 (complet)</option>
+      </optgroup>
+      <optgroup label="Compétition">
+        <option>U15</option>
+        <option>Seniors</option>
+      </optgroup>
+    </select>
+    <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+  </div>
+</div>
+
+<!-- exemple recherche : À recherche, pour plus de 15 options : essayez « zelande » -->
+<div class="ws-select ws-select--searchable">
+  <label class="ws-field__label" for="pays">Pays</label>
+  <div class="ws-select__control">
+    <input class="ws-select__input" id="pays" type="text" role="combobox" value="France" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="pays-liste" />
+    <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+    <div class="ws-select__popup" hidden>
+      <ul class="ws-select__options" id="pays-liste" role="listbox" aria-label="Pays">
+        <li class="ws-select__option" id="pays-1" role="option" aria-selected="false">Allemagne</li>
+        <li class="ws-select__option" id="pays-2" role="option" aria-selected="false">Australie</li>
+        <li class="ws-select__option" id="pays-3" role="option" aria-selected="false">Belgique</li>
+        <li class="ws-select__option" id="pays-4" role="option" aria-selected="false">Brésil</li>
+        <li class="ws-select__option" id="pays-5" role="option" aria-selected="false">Canada</li>
+        <li class="ws-select__option" id="pays-6" role="option" aria-selected="false">Côte d’Ivoire</li>
+        <li class="ws-select__option" id="pays-7" role="option" aria-selected="false">Espagne</li>
+        <li class="ws-select__option" id="pays-8" role="option" aria-selected="true">France</li>
+        <li class="ws-select__option" id="pays-9" role="option" aria-selected="false">Grèce</li>
+        <li class="ws-select__option" id="pays-10" role="option" aria-selected="false">Italie</li>
+        <li class="ws-select__option" id="pays-11" role="option" aria-selected="false">Japon</li>
+        <li class="ws-select__option" id="pays-12" role="option" aria-selected="false">Maroc</li>
+        <li class="ws-select__option" id="pays-13" role="option" aria-selected="false">Nouvelle-Zélande</li>
+        <li class="ws-select__option" id="pays-14" role="option" aria-selected="false">Norvège</li>
+        <li class="ws-select__option" id="pays-15" role="option" aria-selected="false">Pologne</li>
+        <li class="ws-select__option" id="pays-16" role="option" aria-selected="false">Portugal</li>
+        <li class="ws-select__option" id="pays-17" role="option" aria-selected="false">Sénégal</li>
+        <li class="ws-select__option" id="pays-18" role="option" aria-selected="false">Suède</li>
+        <li class="ws-select__option" id="pays-19" role="option" aria-selected="false">Suisse</li>
+        <li class="ws-select__option" id="pays-20" role="option" aria-selected="false">Tunisie</li>
+      </ul>
+      <p class="ws-select__empty" data-none="Aucun pays" hidden></p>
+    </div>
+  </div>
+  <p class="ws-visually-hidden" role="status"></p>
+</div>
+
+<!-- exemple compacte [ligne] : Compacte, dans une Barre de filtres -->
+<div class="ws-select ws-select--compact">
+  <label class="ws-field__label" for="filtre-sport">Sport</label>
+  <div class="ws-select__control">
+    <select class="ws-select__input" id="filtre-sport">
+      <option>Tous les sports</option>
+      <option>Athlétisme</option>
+      <option>Basket-ball</option>
+      <option>Football</option>
+      <option>Handball</option>
+      <option>Judo</option>
+      <option>Rugby</option>
+      <option>Tennis</option>
+      <option>Volley-ball</option>
+    </select>
+    <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+  </div>
+</div>
+<div class="ws-select ws-select--compact">
+  <label class="ws-field__label" for="filtre-etape">Étape</label>
+  <div class="ws-select__control">
+    <select class="ws-select__input" id="filtre-etape">
+      <option>Toutes les Étapes</option>
+      <option>À contacter</option>
+      <option>Demo</option>
+      <option>Signé</option>
+    </select>
+    <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+  </div>
+</div>
+
+<!-- exemple etats [grille] : Chaque état du contrôle -->
+<!-- Repos -->
+<div class="ws-select">
+  <label class="ws-field__label" for="etat-repos">Sport</label>
+  <div class="ws-select__control">
+    <select class="ws-select__input" id="etat-repos">
+      <option>Athlétisme</option>
+      <option>Basket-ball</option>
+      <option selected>Football</option>
+      <option>Handball</option>
+      <option>Judo</option>
+      <option>Rugby</option>
+      <option>Tennis</option>
+      <option>Volley-ball</option>
+    </select>
+    <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+  </div>
+</div>
+
+<!-- Invite affichée -->
+<div class="ws-select">
+  <label class="ws-field__label" for="etat-invite">Sport</label>
+  <div class="ws-select__control">
+    <select class="ws-select__input" id="etat-invite" required>
+      <option value="" disabled selected>Choisir un sport</option>
+      <option>Athlétisme</option>
+      <option>Basket-ball</option>
+      <option>Football</option>
+      <option>Handball</option>
+      <option>Judo</option>
+      <option>Rugby</option>
+      <option>Tennis</option>
+      <option>Volley-ball</option>
+    </select>
+    <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+  </div>
+</div>
+
+<!-- Survol -->
+<div class="ws-select">
+  <label class="ws-field__label" for="etat-survol">Sport</label>
+  <div class="ws-select__control">
+    <select class="ws-select__input" id="etat-survol">
+      <option>Athlétisme</option>
+      <option>Basket-ball</option>
+      <option selected>Football</option>
+      <option>Handball</option>
+      <option>Judo</option>
+      <option>Rugby</option>
+      <option>Tennis</option>
+      <option>Volley-ball</option>
+    </select>
+    <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+  </div>
+</div>
+
+<!-- Focus -->
+<div class="ws-select">
+  <label class="ws-field__label" for="etat-focus">Sport</label>
+  <div class="ws-select__control">
+    <select class="ws-select__input" id="etat-focus">
+      <option>Athlétisme</option>
+      <option>Basket-ball</option>
+      <option selected>Football</option>
+      <option>Handball</option>
+      <option>Judo</option>
+      <option>Rugby</option>
+      <option>Tennis</option>
+      <option>Volley-ball</option>
+    </select>
+    <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+  </div>
+</div>
+
+<!-- Erreur -->
+<div class="ws-select">
+  <label class="ws-field__label" for="etat-erreur">Sport</label>
+  <div class="ws-select__control">
+    <select class="ws-select__input" id="etat-erreur" required aria-invalid="true" aria-describedby="etat-erreur-message">
+      <option value="" disabled selected>Choisir un sport</option>
+      <option>Athlétisme</option>
+      <option>Basket-ball</option>
+      <option>Football</option>
+      <option>Handball</option>
+      <option>Judo</option>
+      <option>Rugby</option>
+      <option>Tennis</option>
+      <option>Volley-ball</option>
+    </select>
+    <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+  </div>
+  <p class="ws-field__error" id="etat-erreur-message">
+    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+    Aucun sport choisi&nbsp;: choisissez-en un.
+  </p>
+</div>
+
+<!-- Désactivée -->
+<div class="ws-select">
+  <label class="ws-field__label" for="etat-desactivee">Sport</label>
+  <div class="ws-select__control">
+    <select class="ws-select__input" id="etat-desactivee" disabled>
+      <option>Athlétisme</option>
+      <option>Basket-ball</option>
+      <option selected>Football</option>
+      <option>Handball</option>
+      <option>Judo</option>
+      <option>Rugby</option>
+      <option>Tennis</option>
+      <option>Volley-ball</option>
+    </select>
+    <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+  </div>
+</div>
+
+<!-- exemple ouverte : La liste ouverte à recherche : l’option choisie, et celle que le clavier atteint -->
+<div class="ws-select ws-select--searchable">
+  <label class="ws-field__label" for="etat-ouverte">Pays</label>
+  <div class="ws-select__control">
+    <input class="ws-select__input" id="etat-ouverte" type="text" role="combobox" value="Belgique" autocomplete="off" aria-autocomplete="list" aria-expanded="true" aria-controls="etat-ouverte-liste" aria-activedescendant="etat-ouverte-3" />
+    <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+    <div class="ws-select__popup">
+      <ul class="ws-select__options" id="etat-ouverte-liste" role="listbox" aria-label="Pays">
+        <li class="ws-select__option" id="etat-ouverte-1" role="option" aria-selected="false">Allemagne</li>
+        <li class="ws-select__option" id="etat-ouverte-2" role="option" aria-selected="true">Belgique</li>
+        <li class="ws-select__option" id="etat-ouverte-3" role="option" aria-selected="false" data-active>Brésil</li>
+        <li class="ws-select__option" id="etat-ouverte-4" role="option" aria-selected="false">Canada</li>
+        <li class="ws-select__option" id="etat-ouverte-5" role="option" aria-selected="false">Espagne</li>
+      </ul>
+      <p class="ws-select__empty" data-none="Aucun pays" hidden></p>
+    </div>
+  </div>
+  <p class="ws-visually-hidden" role="status"></p>
+</div>
+
+<!-- exemple app [app] : Dans l’app, la liste s’ouvre en menu sous le contrôle -->
+<div class="ws-select ws-select--searchable">
+  <label class="ws-field__label" for="app-categorie">Catégorie</label>
+  <div class="ws-select__control">
+    <input class="ws-select__input" id="app-categorie" type="text" role="combobox" value="U13" autocomplete="off" aria-autocomplete="list" aria-expanded="true" aria-controls="app-categorie-liste" />
+    <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+    <div class="ws-select__popup">
+      <ul class="ws-select__options" id="app-categorie-liste" role="listbox" aria-label="Catégorie">
+        <li class="ws-select__option" id="app-categorie-1" role="option" aria-selected="false">U9</li>
+        <li class="ws-select__option" id="app-categorie-2" role="option" aria-selected="false">U11</li>
+        <li class="ws-select__option" id="app-categorie-3" role="option" aria-selected="true">U13</li>
+        <li class="ws-select__option" id="app-categorie-4" role="option" aria-selected="false">U15</li>
+        <li class="ws-select__option" id="app-categorie-5" role="option" aria-selected="false">Seniors</li>
+      </ul>
+      <p class="ws-select__empty" data-none="Aucune catégorie" hidden></p>
+    </div>
+  </div>
+  <p class="ws-visually-hidden" role="status"></p>
+</div>

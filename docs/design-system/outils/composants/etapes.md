@@ -11,7 +11,7 @@ resume: La liste numérotée des sections d'un formulaire long ou des étapes d'
 
 ## Usage
 
-Les Étapes montrent le plan d'une saisie longue et la place où l'on est. Elles se posent à gauche du [Formulaire en sections](../modeles/formulaire-en-sections.md) et de l'[Assistant en étapes](../modeles/assistant-en-etapes.md), et remplacent `WizardProgressHeader` de l'app et l'en-tête de `form-wizard.js` du tableau de bord.
+Les Étapes montrent le plan d'une saisie longue et la place où l'on est. Elles se posent à gauche du [Formulaire en sections](../modeles/formulaire-en-sections.md) et de l'[Assistant en étapes](../modeles/assistant-en-etapes.md).
 
 - **Dans un formulaire en sections**, toutes les étapes se cliquent : les sections sont toutes sur la page, dans l'ordre qu'on veut. Une secrétaire au téléphone avec un Parent passe de l'une à l'autre selon ce qu'il lui dit.
 - **Dans un assistant**, on avance dans l'ordre : une étape faite se rejoint d'un clic, une étape à venir ne se rejoint que par « Suivant ».
@@ -23,11 +23,13 @@ Les Étapes montrent le plan d'une saisie longue et la place où l'on est. Elles
 
 1. **Cadre** : une [Carte](carte.md) (`surface`, relief `shadow-soft`, rayon `radius-card`), au retrait serré de `space-12`, sans titre visible : le nom du groupe est lu par le lecteur d'écran.
 2. **Étape** : une ligne de la hauteur du [Bouton](bouton.md), `control-height` (40 px) sur le web et `target-touch` (48 px) dans l'app, au rayon `radius-control`, retrait de `space-8` de chaque côté. Écart de `space-4` entre deux étapes. Un nom long passe à la ligne et la ligne grandit.
-3. **Repère** : un disque de 28 px (celui du prototype retenu ; pas de jeton) au rayon `radius-full`, qui porte le numéro de l'étape en Fjalla One (`font-display`, `font-size-label`, `tnum`), ou une icône Material Symbols Rounded de 18 px. Le même disque, à `theme-tint` avec son numéro en `colored-text`, précède le [Titre de section](titre-de-section.md) de l'étape : le numéro relie la liste à la section.
+3. **Repère** : un disque de 28 px (<!-- provenance:debut -->celui du prototype retenu ; <!-- provenance:fin -->pas de jeton) au rayon `radius-full`, qui porte le numéro de l'étape en Fjalla One (`font-display`, `font-size-label`, `tnum`), ou une icône Material Symbols Rounded de 18 px. Le même disque, à `theme-tint` avec son numéro en `colored-text`, précède le [Titre de section](titre-de-section.md) de l'étape : le numéro relie la liste à la section.
 4. **Nom** : à `space-12` du repère, le titre exact de la section ou de l'étape, en DM Sans `font-size-body-dense` et `line-height-body-dense`, `font-weight-semibold`, en casse normale.
 5. **Mention** (facultative) : « à corriger » sous le nom, en `error`, `font-size-detail` et `line-height-detail`.
 
 Les Étapes font 240 px de large à côté du formulaire : de quoi tenir « Date et heure » sur une ligne.
+
+<!-- exemple etapes:libre -->
 
 ## Variantes
 
@@ -36,10 +38,16 @@ Les Étapes font 240 px de large à côté du formulaire : de quoi tenir « Date
 | **libre** (défaut) | un Formulaire en sections | toutes les étapes | mène à la section, sur la même page |
 | **dans l'ordre** | un Assistant en étapes | les étapes faites ou à corriger | ouvre l'étape, à son adresse |
 
+<!-- exemple etapes:dans-l-ordre -->
+
 | Forme | Où | Rendu |
 |---|---|---|
 | **en colonne** (défaut) | au-dessus du point de rupture large de l'[Enveloppe](../modeles/enveloppe.md) (1024 px) | la liste dans sa Carte, à gauche du formulaire |
 | **repliée** | en dessous, et dans l'app | une [Section repliable](section-repliable.md) fermée, au-dessus du formulaire, dont le résumé dit où l'on est (« Étape 3 sur 8 : Date et heure ») ; dépliée, la même liste |
+
+<!-- exemple etapes:repliee -->
+
+<!-- exemple etapes:app -->
 
 ## États
 
@@ -56,6 +64,8 @@ Les Étapes font 240 px de large à côté du formulaire : de quoi tenir « Date
 - **Une étape à la fois courante et à corriger** garde le fond de la courante et le repère d'erreur.
 - L'état ne repose jamais sur la seule couleur : le repère change de forme (coche, numéro sur un disque plein, numéro dans un filet, icône d'erreur), et la mention est écrite (`meaning-by-color-alone`).
 - Les disques des étapes sont l'une des trois places d'une pastille (`icon-on-tinted-disc`) : à la Teinte du Thème, ou au Lavis de l'erreur, jamais en aplat de chrome. La teinte appuyée distingue la courante d'une étape faite.
+
+<!-- exemple etapes:etats -->
 
 ## Comportement
 
@@ -158,6 +168,10 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
-| Flutter | `WSStepper` | une Section repliable et ses lignes ; jamais le `Stepper` de Material, dont le dessin et les Boutons ne suivent pas cette Fiche | le code partagé des Applications (`webisport/lib/core/widgets/`), à la place de `WizardProgressHeader` ; `webisport_design` ne livre aucun widget (ADR 0011) |
-| PHP | `.ws-stepper`, avec `--ordered` | `<nav>`, `<ol>` et des liens natifs | le plugin, à la place de l'en-tête de `form-wizard.js` |
+| Flutter | `WSStepper` | une Section repliable et ses lignes ; jamais le `Stepper` de Material, dont le dessin et les Boutons ne suivent pas cette Fiche | le code partagé des Applications (`webisport/lib/core/widgets/`) ; `webisport_design` ne livre aucun widget (ADR 0011) |
+| PHP | `.ws-stepper`, avec `--ordered` | `<nav>`, `<ol>` et des liens natifs | le plugin |
 | React | `Stepper` | `<nav>`, `<ol>` et des liens (le lien du routeur dans l'ordre) ; aucune primitive de Base UI (ADR 0013) | Webigestion ; le paquet ne livre aucun Composant React |
+
+## Migration
+
+Les Étapes remplacent `WizardProgressHeader` de l'app et l'en-tête de `form-wizard.js` du tableau de bord.

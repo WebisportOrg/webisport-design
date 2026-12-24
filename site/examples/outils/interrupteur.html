@@ -1,0 +1,134 @@
+<!-- exemple reglages : En liste de réglages -->
+<div class="ws-switch-list">
+  <div class="ws-switch">
+    <label class="ws-switch__line">
+      Envoyer les rappels de convocation
+      <input class="ws-switch__rail" type="checkbox" role="switch" checked aria-describedby="rappels-aide" />
+    </label>
+    <p class="ws-field__help" id="rappels-aide">Les Parents reçoivent un rappel la veille de l’entraînement.</p>
+  </div>
+  <div class="ws-switch">
+    <label class="ws-switch__line">
+      Ouvrir les inscriptions
+      <input class="ws-switch__rail" type="checkbox" role="switch" aria-describedby="inscriptions-aide" />
+    </label>
+    <p class="ws-field__help" id="inscriptions-aide">Le formulaire paraît sur le Site public du club.</p>
+  </div>
+  <div class="ws-switch">
+    <label class="ws-switch__line">
+      Publier la page du stage
+      <input class="ws-switch__rail" type="checkbox" role="switch" checked />
+    </label>
+  </div>
+</div>
+
+<!-- exemple seul : Seul, en tête de page -->
+<div class="ws-switch">
+  <label class="ws-switch__line">
+    Ouvrir les inscriptions
+    <input class="ws-switch__rail" type="checkbox" role="switch" checked />
+  </label>
+</div>
+
+<!-- exemple etats [grille] : Chaque état -->
+<!-- Inactif -->
+<div class="ws-switch">
+  <label class="ws-switch__line">
+    Envoyer les rappels
+    <input class="ws-switch__rail" type="checkbox" role="switch" />
+  </label>
+</div>
+
+<!-- Actif -->
+<div class="ws-switch">
+  <label class="ws-switch__line">
+    Envoyer les rappels
+    <input class="ws-switch__rail" type="checkbox" role="switch" checked />
+  </label>
+</div>
+
+<!-- Inactif, au survol -->
+<div class="ws-switch">
+  <label class="ws-switch__line">
+    Envoyer les rappels
+    <input class="ws-switch__rail" type="checkbox" role="switch" />
+  </label>
+</div>
+
+<!-- Focus -->
+<div class="ws-switch">
+  <label class="ws-switch__line">
+    Envoyer les rappels
+    <input class="ws-switch__rail" type="checkbox" role="switch" checked />
+  </label>
+</div>
+
+<!-- Enregistrement -->
+<div class="ws-switch">
+  <label class="ws-switch__line">
+    Envoyer les rappels
+    <input class="ws-switch__rail" type="checkbox" role="switch" checked aria-busy="true" />
+  </label>
+</div>
+
+<!-- Erreur -->
+<div class="ws-switch">
+  <label class="ws-switch__line">
+    Envoyer les rappels
+    <input class="ws-switch__rail" type="checkbox" role="switch" aria-describedby="refus-etat" />
+  </label>
+  <div role="status">
+    <p class="ws-field__error" id="refus-etat">
+      <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+      Le rappel n’a pas été activé&nbsp;: la connexion a échoué. Réessayez.
+    </p>
+  </div>
+</div>
+
+<!-- Désactivé, inactif -->
+<div class="ws-switch">
+  <label class="ws-switch__line">
+    Envoyer les rappels
+    <input class="ws-switch__rail" type="checkbox" role="switch" disabled />
+  </label>
+</div>
+
+<!-- Désactivé, actif -->
+<div class="ws-switch">
+  <label class="ws-switch__line">
+    Envoyer les rappels
+    <input class="ws-switch__rail" type="checkbox" role="switch" checked disabled />
+  </label>
+</div>
+
+<!-- exemple refus : Le serveur refuse : l’Interrupteur revient, et l’erreur dit pourquoi, à essayer -->
+<div class="ws-switch">
+  <label class="ws-switch__line">
+    Envoyer les rappels de convocation
+    <input class="ws-switch__rail" type="checkbox" role="switch" aria-describedby="refus" data-refused />
+  </label>
+  <div id="refus" role="status">
+    <template>
+      <p class="ws-field__error">
+        <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+        Le rappel n’a pas été activé&nbsp;: la connexion a échoué. Réessayez.
+      </p>
+    </template>
+  </div>
+</div>
+
+<!-- exemple app [app] : Dans l’app : un rail de 52 × 32, et sa coche -->
+<div class="ws-switch-list">
+  <div class="ws-switch">
+    <label class="ws-switch__line">
+      Recevoir les convocations
+      <input class="ws-switch__rail" type="checkbox" role="switch" checked />
+    </label>
+  </div>
+  <div class="ws-switch">
+    <label class="ws-switch__line">
+      Recevoir les actualités du club
+      <input class="ws-switch__rail" type="checkbox" role="switch" />
+    </label>
+  </div>
+</div>

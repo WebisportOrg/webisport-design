@@ -1,0 +1,42 @@
+@import "./fenetre.css";
+@import "./annonce.css";
+
+/* Une Fenêtre réduite : ni bouton Fermer, ni filet de pied. */
+.ws-confirm-dialog {
+  width: min(400px, calc(100vw - 2 * var(--ws-space-16)));
+}
+
+.ws-confirm-dialog[open] {
+  gap: var(--ws-space-12);
+  padding: var(--ws-space-24);
+  overflow-y: auto;
+}
+
+.ws-confirm-dialog__question {
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-3);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: var(--ws-line-height-title-3);
+  text-transform: uppercase;
+}
+
+.ws-confirm-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--ws-space-8);
+  margin-top: var(--ws-space-12);
+}
+
+/* Trop étroite pour deux Boutons côte à côte : l'un sous l'autre, en pleine largeur. */
+@media (max-width: 399px) {
+  .ws-confirm-dialog__actions .ws-button {
+    flex-basis: 100%;
+  }
+}
+
+/* Dans l'app, la conséquence fait 16 px. */
+[data-platform="app"] .ws-confirm-dialog__consequence {
+  font-size: var(--ws-font-size-body);
+  line-height: var(--ws-line-height-body);
+}

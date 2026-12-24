@@ -11,7 +11,7 @@ resume: Une fiche ou une tâche longue le long du bord droit : non modal, à cô
 
 ## Usage
 
-Le Panneau montre une fiche le long du bord droit de l'écran, sans quitter la liste d'où on l'a ouverte. Il remplace la Fenêtre large qui sert aujourd'hui de fiche dans Webigestion (la Tâche, `fenetres/TaskDialogs.tsx`, et la Publication, `fenetres/PublicationDialog.tsx`) et les panneaux latéraux faits main du tableau de bord. Il passe de P2 à P1 avec l'ADR 0014. Il a deux variantes :
+Le Panneau montre une fiche le long du bord droit de l'écran, sans quitter la liste d'où on l'a ouverte.<!-- provenance:debut --> Il passe de P2 à P1 avec l'ADR 0014.<!-- provenance:fin --> Il a deux variantes :
 
 - **Non modal** (défaut) : on **lit et on traite une fiche** à côté d'une liste ou d'un kanban, et on passe d'une fiche à l'autre sans fermer le Panneau. C'est la variante « fiche en Panneau » du Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md) : une Tâche, une Publication.
 - **Modal** : une **tâche qui interrompt la liste et qui est trop longue pour une Fenêtre** (une seule section, mais un texte long à saisir), qu'on veut faire sans quitter l'écran, comme « Nouvelle Tâche » ou « Ajouter un compte rendu ». Ce n'est jamais une fiche qu'on lit.
@@ -34,6 +34,8 @@ Pour choisir :
 4. **Corps** : il défile seul. **Non modal, il est sur `background`**, et ses Blocs sont des [Cartes](carte.md) sur `surface`, chacune ouverte par un [Titre de section](titre-de-section.md), empilées à l'écart `space-16`, retraits `space-16` en haut et en bas et `space-24` sur les côtés. Le relief naît du contraste des deux plans, et ce n'est jamais une carte dans une carte (`card-kit`). L'ordre des Blocs suit la Fondation [Hiérarchie](../../socle/fondations/hierarchie.md) : l'information principale en tête, dans la Carte Mise en avant, l'historique en dernier. **Modal, il est sur `surface`**, uniforme et sans Cartes, comme le corps d'une Fenêtre ; il porte une seule section, sans cadre.
 5. **Pied** (modal seulement) : un filet `line` en haut, retraits `space-12` et `space-24`, les actions alignées à droite, écart `space-8` : Annuler (Bouton secondaire), puis l'action de la tâche (Bouton principal). Le Panneau non modal n'a pas de pied : ses actions sont dans l'en-tête.
 
+<!-- exemple panneau:non-modal -->
+
 ## Variantes
 
 | Variante | Élément | Place | Adresse | Sous 1280 px de fenêtre |
@@ -41,11 +43,15 @@ Pour choisir :
 | non modal (défaut) | `<aside>` nommé | dans la grille de l'écran : il **pousse** la liste, qui reste visible et utilisable à sa gauche | la sienne, dans l'URL de la liste (`?tache=<id>`) | une **page plein écran**, à la même adresse |
 | modal | `<dialog>` ouvert par `showModal()` | par-dessus l'écran, sur le voile ; la liste est inerte | aucune, comme une Fenêtre | il reste modal, sur toute la largeur de l'écran |
 
+<!-- exemple panneau:modal -->
+
 **Le point de rupture du Panneau est 1280 px de fenêtre.** Au-dessus, une Barre latérale de 240 px, l'écart `space-24` et le Panneau de 560 px laissent encore 400 px environ à la liste. En dessous, la liste n'aurait plus la place d'être lue à côté de la fiche. Ce point est au-dessus du point de rupture large de l'[Enveloppe](../modeles/enveloppe.md) (1024 px), qui règle la Barre latérale.
 
 - **Non modal, la liste se resserre** : la Table passe en liste par sa requête de conteneur (voir sa Fiche), et un kanban défile en largeur. Le Panneau ne recouvre jamais la liste.
 - **Non modal, sous 1280 px**, le Panneau prend toute la zone de contenu de l'Enveloppe, et la liste n'est plus rendue. Son titre devient le `h1` de la page, et ses Titres de section deviennent des `h2`. Le bouton Fermer devient un [Lien](lien.md) « Revenir à la liste des Tâches », en tête, comme sur une fiche en page. L'ordre des Blocs ne change pas, et ce n'est jamais une feuille du bas.
 - **Dans l'app**, toujours sous le point de rupture, le Panneau non modal est un écran poussé, avec le retour dans le chrome de l'Enveloppe, et le Panneau modal un écran plein en modale (`fullscreenDialog`).
+
+<!-- exemple panneau:app -->
 
 ## États
 
@@ -59,6 +65,12 @@ Pour choisir :
 | Erreur de chargement | un [Avis](avis.md) d'erreur en tête du corps dit ce qui s'est passé, puis quoi faire (`error-message`) |
 | Envoi en cours (modal) | l'action du pied passe à l'état chargement du Bouton ; Annuler et Échap ferment toujours |
 | Erreur d'envoi (modal) | un Avis d'erreur en tête du corps, le focus y va ; la saisie est gardée |
+
+<!-- exemple panneau:etats -->
+
+<!-- exemple panneau:modal-en-cours -->
+
+<!-- exemple panneau:modal-erreur -->
 
 Le Panneau modal glisse depuis la droite à l'ouverture (`translate`, `duration-medium`, `easing-enter` ; à la fermeture `easing-exit`), comme le tiroir de l'Enveloppe. Sous `prefers-reduced-motion`, il apparaît sans mouvement (`reduced-motion-ignored`). Le Panneau non modal apparaît sans animation : la liste qui se resserre ne s'anime pas (`transition-properties`).
 
@@ -81,6 +93,8 @@ Le Panneau modal glisse depuis la droite à l'ouverture (`translate`, `duration-
 - **Le voile ne ferme pas le Panneau modal**, comme pour la Fenêtre (`closedby="closerequest"`, `barrierDismissible: false` dans l'app) : un clic de travers ne perd pas une saisie.
 - **Tab** reste dans le Panneau. Seule une Confirmation peut se poser dessus. On n'ouvre ni Fenêtre ni autre Panneau par-dessus.
 - **Entrée** dans un Champ de texte court envoie le formulaire, dont l'action du pied est le bouton d'envoi. Dans un Champ de texte long, Entrée va à la ligne (voir la Fiche du [Champ](champ.md)).
+
+<!-- exemple panneau:modal-a-essayer -->
 
 **Pas de Panneau dans un Panneau**, et un seul Panneau non modal par écran.
 
@@ -170,3 +184,7 @@ Le filet `line` du bord et de l'en-tête est décoratif. Le voile est décoratif
 | React | `Sheet` | non modal, un `<aside>` posé dans la grille de l'appelant, l'état tenu par l'URL ; modal, `<dialog>` natif (ADR 0013), l'état tenu par l'appelant (`open`, `onOpenChange`) | Webigestion ; le paquet ne livre aucun Composant React |
 
 Les conventions communes (rayons, focus, typographie, espacements) sont celles de la Fiche [Bouton](bouton.md).
+
+## Migration
+
+Le Panneau remplace la Fenêtre large qui sert aujourd'hui de fiche dans Webigestion (la Tâche, `fenetres/TaskDialogs.tsx`, et la Publication, `fenetres/PublicationDialog.tsx`) et les panneaux latéraux faits main du tableau de bord.

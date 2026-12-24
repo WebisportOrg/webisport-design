@@ -1,0 +1,130 @@
+@import "./enveloppe.css";
+@import "./avis.css";
+@import "./champ.css";
+
+/* Le chrome remplit l'écran, et le contenu clair se pose dessus. */
+.ws-access {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
+}
+
+/* Le retour à gauche, le nom du Support, et les bandes à droite, à l'écart de l'Écusson. */
+.ws-access__chrome {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--ws-space-16);
+  padding: var(--ws-space-16) var(--ws-space-16) var(--ws-space-48);
+}
+
+.ws-access__back {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin: calc(-1 * var(--ws-space-8)) calc(-1 * var(--ws-space-12));
+}
+
+.ws-access__back.ws-button--on-chrome {
+  border-color: transparent;
+}
+
+.ws-access__support {
+  align-self: start;
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-1);
+  line-height: var(--ws-line-height-title-1);
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+/* Au téléphone, il monte du bas sur toute la largeur, avec son seul coin haut droit. */
+.ws-access__content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ws-space-16);
+  padding: var(--ws-space-16);
+  border-radius: 0 var(--ws-radius-corner) 0 0;
+  background: var(--ws-surface);
+  color: var(--ws-text);
+}
+
+/* L'Écusson ou l'Emblème, à cheval sur le bord du contenu, à gauche. */
+.ws-access__crest {
+  margin-top: calc(-1 * var(--ws-space-16));
+}
+
+.ws-access__title {
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-1);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: var(--ws-line-height-title-1);
+  text-transform: uppercase;
+}
+
+.ws-access__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-16);
+}
+
+.ws-access__form .ws-text-field__input {
+  width: 100%;
+}
+
+.ws-access__others {
+  display: grid;
+  justify-items: center;
+  gap: var(--ws-space-8);
+  margin-top: var(--ws-space-8);
+}
+
+/* La seule exception au Bouton secondaire teinté : les règles de marque de Google. */
+.ws-access__google.ws-button {
+  border-color: var(--ws-field-border);
+  background: var(--ws-surface);
+  color: var(--ws-text);
+}
+
+/* Grand écran : centré, 400 px au plus, son coin haut droit et trois coins de Carte. */
+@media (min-width: 640px) {
+  .ws-access {
+    justify-content: center;
+    align-items: center;
+    padding: var(--ws-space-48) var(--ws-space-24);
+  }
+
+  .ws-access__chrome,
+  .ws-access__content {
+    flex: none;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .ws-access__chrome {
+    padding-inline: 0;
+  }
+
+  .ws-access__content {
+    padding: var(--ws-space-24);
+    border-radius: var(--ws-radius-card) var(--ws-radius-corner) var(--ws-radius-card)
+      var(--ws-radius-card);
+  }
+
+  .ws-access__crest {
+    margin-top: calc(-1 * var(--ws-space-24));
+  }
+}
+
+[data-platform="app"] .ws-access {
+  font-size: var(--ws-font-size-body);
+  line-height: var(--ws-line-height-body);
+}
+
+/* Le contenu est déjà une surface : un Avis y perd son relief, comme dans une Carte. */
+.ws-access__content .ws-notice:not(:focus-visible) {
+  box-shadow: none;
+}

@@ -1,0 +1,176 @@
+@import "./champ-textes.css";
+@import "./bouton.css";
+@import "./barre-de-progression.css";
+@import "./fenetre.css";
+@import "./annonce.css";
+
+.ws-file-upload {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ws-space-8);
+  min-width: 0;
+}
+
+.ws-file-upload__zone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ws-space-12);
+  padding: var(--ws-space-16);
+  border: 1px dashed var(--ws-field-border);
+  border-radius: var(--ws-radius-card);
+  background: var(--ws-surface);
+}
+
+.ws-file-upload__zone:hover {
+  border-color: var(--ws-text);
+}
+
+/* Le filet plein de 2 px se dessine par-dessus celui d'1 px : la zone ne bouge pas. */
+.ws-file-upload__zone--over.ws-file-upload__zone {
+  border: 1px solid var(--ws-colored-text);
+  outline: 1px solid var(--ws-colored-text);
+  background: var(--ws-background);
+}
+
+.ws-file-upload__zone--disabled.ws-file-upload__zone {
+  border-color: var(--ws-field-border);
+  background: var(--ws-background);
+  color: var(--ws-text-muted);
+}
+
+/* L'image choisie prend la place de la zone. */
+.ws-file-upload__preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ws-space-16);
+}
+
+.ws-file-upload__image {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--ws-radius-control);
+  object-fit: contain;
+}
+
+/* Recadrée au rond d'un Portrait. */
+.ws-file-upload__image--round {
+  border-radius: var(--ws-radius-full);
+  object-fit: cover;
+}
+
+.ws-file-upload__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ws-space-8);
+}
+
+.ws-file-upload__files {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ws-file-upload__file {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--ws-space-4) var(--ws-space-12);
+  align-items: center;
+  padding: var(--ws-space-8) 0;
+}
+
+.ws-file-upload__file + .ws-file-upload__file {
+  border-top: 1px solid var(--ws-line);
+}
+
+.ws-file-upload__file--refused {
+  padding-left: var(--ws-space-12);
+  border-left: 2px solid var(--ws-error);
+}
+
+.ws-file-upload__thumbnail {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--ws-radius-control);
+  object-fit: cover;
+}
+
+.ws-file-upload__name {
+  overflow-wrap: anywhere;
+}
+
+.ws-file-upload__detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ws-space-12);
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+}
+
+.ws-file-upload__sent {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ws-space-4);
+}
+
+.ws-file-upload__sent .ws-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--ws-success);
+}
+
+/* La progression et l'erreur, sous le nom du fichier. */
+.ws-file-upload__file > :is(.ws-progress, .ws-field__error) {
+  grid-column: 2 / -1;
+}
+
+/* Le recadrage : l'image se déplace sous un cadre fixe, au rapport voulu. */
+.ws-file-upload__crop {
+  position: relative;
+  width: min(100%, 280px);
+  margin-inline: auto;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--ws-radius-control);
+  background: var(--ws-background);
+  touch-action: none;
+  cursor: grab;
+}
+
+.ws-file-upload__crop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate(calc(var(--x, 0) * 1%), calc(var(--y, 0) * 1%)) scale(var(--zoom, 1));
+  pointer-events: none;
+}
+
+/* Ce qui sera retiré se voile, hors du rond. */
+.ws-file-upload__crop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  outline: 80px solid var(--ws-scrim);
+  border-radius: var(--ws-radius-full);
+  pointer-events: none;
+}
+
+/* Au toucher, rien ne se glisse : le Bouton seul. */
+@media (max-width: 639px), (pointer: coarse) {
+  .ws-file-upload__drop {
+    display: none;
+  }
+
+  .ws-file-upload__zone {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+}
+
+[data-platform="app"] .ws-file-upload {
+  font-size: var(--ws-font-size-body);
+  line-height: var(--ws-line-height-body);
+}

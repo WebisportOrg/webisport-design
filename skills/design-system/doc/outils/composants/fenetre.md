@@ -11,12 +11,12 @@ resume: Une tâche courte posée au-dessus de l'écran, sur un voile, qui garde 
 
 ## Usage
 
-La Fenêtre isole une tâche courte sans quitter l'écran : ajouter un Club, dire ce qui suit une action faite, modifier la prochaine action. Elle remplace `ClosableDialog` et `DialogHeader` de l'app, `Webisport_Modal` et `openModal` du tableau de bord, et les modales faites main.
+La Fenêtre isole une tâche courte sans quitter l'écran : ajouter un Club, dire ce qui suit une action faite, modifier la prochaine action.
 
 - Une question avant une action qu'on ne défait pas prend la [Confirmation](confirmation.md), qui repose sur la Fenêtre.
 - Une fiche qu'on consulte ou traite à côté d'une liste (une Tâche, une Publication) prend le [Panneau](panneau.md) non modal, ou la fiche en page du Modèle « Liste et sa fiche ». Jamais une Fenêtre large : son corps reste uniforme, sans Cartes, et une fiche a besoin de Blocs (ADR 0014).
 - **Un formulaire de plusieurs sections va en page** (`long-form-on-page`), dans le Modèle [Formulaire en sections](../modeles/formulaire-en-sections.md), jamais dans une Fenêtre. Une seule section trop longue pour elle, au-delà de deux hauteurs d'écran, prend le [Panneau](panneau.md) modal quand on veut la remplir sans quitter la liste. Une Fenêtre ne porte jamais d'étapes : une création en plusieurs étapes est l'[Assistant en étapes](../modeles/assistant-en-etapes.md), en page (arbitrage de Victor, #47).
-- Un message qui doit rester lisible est un [Avis](avis.md), dans la page ; jamais une Fenêtre ouverte d'office, comme la modale « Nouvelle version disponible » du tableau de bord.
+- Un message qui doit rester lisible est un [Avis](avis.md), dans la page ; jamais une Fenêtre ouverte d'office.
 
 ## Anatomie
 
@@ -28,6 +28,10 @@ La Fenêtre isole une tâche courte sans quitter l'écran : ajouter un Club, dir
 
 Les hauteurs des Boutons et des Champs sont celles de leur Fiche (voir [Bouton](bouton.md)).
 
+<!-- exemple fenetre:defaut -->
+
+<!-- exemple fenetre:action-secondaire -->
+
 ## Variantes
 
 | Variante | Largeur maximale | Pour |
@@ -35,11 +39,15 @@ Les hauteurs des Boutons et des Champs sont celles de leur Fiche (voir [Bouton](
 | défaut | 560 px | un formulaire court : ajouter un Club, modifier une action |
 | large | 800 px | un contenu à deux colonnes ou un aperçu : relire un brouillon de message |
 
-Les largeurs, 560 et 800 px, sont celles du prototype de Webigestion ; elles n'ont pas de jeton. Sous ces largeurs, la Fenêtre garde `space-16` de chaque côté de l'écran, et sa hauteur maximale laisse `space-24` en haut et en bas. La [Confirmation](confirmation.md) a sa propre largeur.
+Les largeurs, 560 et 800 px,<!-- provenance:debut --> sont celles du prototype de Webigestion ; elles<!-- provenance:fin --> n'ont pas de jeton. Sous ces largeurs, la Fenêtre garde `space-16` de chaque côté de l'écran, et sa hauteur maximale laisse `space-24` en haut et en bas. La [Confirmation](confirmation.md) a sa propre largeur.
 
-Il n'y a **pas de Fenêtre sans échappatoire** : la règle Floor `modal-focus` veut qu'une modale se ferme toujours avec Échap. La modale de mise à jour du tableau de bord, qui ne se fermait pas, devient un Avis en tête de l'écran.
+<!-- exemple fenetre:large -->
+
+Il n'y a **pas de Fenêtre sans échappatoire** : la règle Floor `modal-focus` veut qu'une modale se ferme toujours avec Échap.
 
 Dans l'app, la Fenêtre est la même, avec les retraits de l'app et des Boutons à `target-touch` ; un formulaire qui ne tient pas dans l'écran du téléphone devient une page.
+
+<!-- exemple fenetre:app -->
 
 ## États
 
@@ -50,6 +58,10 @@ Dans l'app, la Fenêtre est la même, avec les retraits de l'app et des Boutons 
 | Envoi en cours | l'action du pied passe à l'état chargement du Bouton ; les Champs restent lisibles, Annuler et Échap ferment toujours |
 | Erreur d'envoi | un Avis d'erreur en tête du corps dit ce qui s'est passé, et le focus y va ; les erreurs de champ restent sous leur Champ |
 
+<!-- exemple fenetre:envoi-en-cours -->
+
+<!-- exemple fenetre:erreur -->
+
 L'ouverture et la fermeture sont un fondu d'opacité de `duration-fast`, sans glissement ni agrandissement (arbitrage de Victor, #24) ; sous le mouvement réduit, elles sont instantanées.
 
 ## Comportement
@@ -58,8 +70,10 @@ L'ouverture et la fermeture sont un fondu d'opacité de `duration-fast`, sans gl
 - **Fermeture** : par Annuler, le bouton Fermer ou Échap (l'événement `cancel` du `<dialog>`, confié à l'appelant qui tient l'état). Le focus revient au déclencheur ; si le déclencheur a disparu (la ligne supprimée), l'appelant le pose sur l'élément qui le suit, ou sur le titre de la zone.
 - **Le voile ne ferme pas la Fenêtre** : c'est le comportement par défaut du `<dialog>` modal (`closedby="closerequest"`), et un clic de travers ne perd pas une saisie. Dans l'app, `barrierDismissible: false`.
 - **Tab** reste dans la Fenêtre : le reste de l'écran est inerte.
-- **Pas de Fenêtre dans une Fenêtre** ; seule une Confirmation peut se poser sur une Fenêtre ouverte, et la referme en rendant le focus à la Fenêtre (arbitrage de Victor, #24 ; l'empilement des modales du tableau de bord, `webisport-modal-stacked`, n'est pas repris).
+- **Pas de Fenêtre dans une Fenêtre** ; seule une Confirmation peut se poser sur une Fenêtre ouverte, et la referme en rendant le focus à la Fenêtre (arbitrage de Victor, #24).
 - **Entrée** dans un Champ envoie le formulaire, dont l'action du pied est le bouton d'envoi (`form` et `type="submit"`).
+
+<!-- exemple fenetre:a-essayer -->
 
 ## Rédaction
 
@@ -139,6 +153,15 @@ Le filet `line` du conteneur et du pied est décoratif : le voile et le changeme
 
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
-| Flutter | `WSDialog` | `showDialog` et `Dialog` de Material, habillés par le `ThemeData` de `webisport_design` | le code partagé des Applications (`webisport/lib/core/`), qui remplace `ClosableDialog` et `DialogHeader` ; le paquet ne livre aucun widget (ADR 0011) |
-| PHP | `.ws-dialog` | `<dialog>` natif, ouvert par `showModal()` depuis le JS du tableau de bord | le plugin, à la place de `Webisport_Modal`, `openModal` et `closeModal` |
+| Flutter | `WSDialog` | `showDialog` et `Dialog` de Material, habillés par le `ThemeData` de `webisport_design` | le code partagé des Applications (`webisport/lib/core/`) ; le paquet ne livre aucun widget (ADR 0011) |
+| PHP | `.ws-dialog` | `<dialog>` natif, ouvert par `showModal()` depuis le JS du tableau de bord | le plugin |
 | React | `Dialog` | `<dialog>` natif (ADR 0013), l'état tenu par l'appelant (`open`, `onOpenChange`) | Webigestion ; le paquet ne livre aucun Composant React |
+
+## Migration
+
+La Fenêtre remplace `ClosableDialog` et `DialogHeader` de l'app, `Webisport_Modal`, `openModal` et `closeModal` du tableau de bord, et les modales faites main.
+
+Deux modales du tableau de bord n'ont pas de Fenêtre pour suite :
+
+- celle de mise à jour (« Nouvelle version disponible »), ouverte d'office et qui ne se fermait pas, devient un Avis en tête de l'écran ;
+- l'empilement des modales (`webisport-modal-stacked`) n'est pas repris.
