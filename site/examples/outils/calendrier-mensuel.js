@@ -34,7 +34,9 @@ export function monthHtml(first, itemsOf, today, id) {
 
   const cell = (day) => {
     if (day.getUTCMonth() !== month)
-      return `      <div class="ws-calendar__day ws-calendar__day--outside" role="gridcell" aria-disabled="true">${number(day)}</div>\n`
+      return `      <div class="ws-calendar__cell ws-calendar__cell--outside" role="gridcell" aria-disabled="true">
+        <div class="ws-calendar__day">${number(day)}</div>
+      </div>\n`
     const items = itemsOf(iso(day))
     const count = items.length === 1 ? '1 élément' : items.length > 1 && `${items.length} éléments`
     const name = [fullDate(day), iso(day) === today && 'aujourd’hui', count].filter(Boolean)
@@ -51,7 +53,10 @@ export function monthHtml(first, itemsOf, today, id) {
 ${shown.map((item) => `          <li>${item.replace('<button ', '<button tabindex="-1" ')}</li>\n`).join('')}${more}        </ul>
       `
       : ''
-    return `      <div class="ws-calendar__day" role="gridcell" tabindex="-1" data-date="${iso(day)}" aria-label="${name.join(', ')}">${number(day)}${list}</div>\n`
+    // Le nom est celui d'un groupe dans la cellule, qui le reprend pour le sien.
+    return `      <div class="ws-calendar__cell" role="gridcell">
+        <div class="ws-calendar__day" role="group" tabindex="-1" data-date="${iso(day)}" aria-label="${name.join(', ')}">${number(day)}${list}</div>
+      </div>\n`
   }
   const grid = `<div class="ws-calendar__grid" role="grid" aria-labelledby="${id}">
     <div class="ws-calendar__week" role="row">

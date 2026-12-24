@@ -241,10 +241,10 @@ Tout suit [la charte du Club](https://example.com/charte).</textarea>
 <!-- exemple etats : Vide, puis en erreur -->
 <!-- Vide -->
 <div class="ws-text-field ws-text-field--multiline ws-rich-text-field">
-  <label class="ws-field__label" for="vide">Ligne éditoriale</label>
+  <label class="ws-field__label" for="vide">Brief</label>
   <div class="ws-rich-text-field__layout">
     <div class="ws-tabs">
-      <div class="ws-tabs__list" role="tablist" aria-label="Ligne éditoriale">
+      <div class="ws-tabs__list" role="tablist" aria-label="Brief">
         <button type="button" class="ws-tabs__tab" role="tab" id="vide-onglet-saisie" aria-selected="true" aria-controls="vide-saisie">Saisie</button>
         <button type="button" class="ws-tabs__tab" role="tab" id="vide-onglet-apercu" aria-selected="false" aria-controls="vide-apercu" tabindex="-1">Aperçu</button>
       </div>
@@ -279,14 +279,14 @@ Tout suit [la charte du Club](https://example.com/charte).</textarea>
       <textarea class="ws-text-field__input" id="vide" rows="8" required aria-describedby="vide-erreur"></textarea>
     </div>
     <div class="ws-rich-text-field__panel" id="vide-apercu" hidden>
-      <div class="ws-rich-text ws-rich-text-field__preview" role="region" aria-label="Aperçu de Ligne éditoriale">
+      <div class="ws-rich-text ws-rich-text-field__preview" role="region" aria-label="Aperçu de Brief">
         <p class="ws-rich-text__empty">Rien à prévisualiser pour l’instant.</p>
       </div>
     </div>
   </div>
   <p class="ws-field__error" id="vide-erreur" hidden>
     <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
-    La ligne éditoriale est vide. Écrivez au moins un paragraphe.
+    Le brief est vide. Écrivez au moins un paragraphe.
   </p>
 </div>
 
