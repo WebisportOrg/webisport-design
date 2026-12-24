@@ -321,6 +321,16 @@ test('le recadrage se règle par des Boutons, sans glisser ni pincer', async ({ 
   await expect(button('Déplacer l’image vers la droite')).toHaveAttribute('aria-disabled', 'true')
 })
 
+test('en agenda, un chargement échoué ne dit pas que les semaines sont vides', async ({ page }) => {
+  test.skip(!covers('calendrier-mensuel'), 'la vérification ne porte pas sur le Calendrier')
+  await page.setViewportSize({ width: 390, height: 800 })
+  await page.goto('/exemples/outils/calendrier-mensuel/erreur/')
+  await expect(page.locator('html')).toHaveAttribute('data-ready', 'true')
+  await expect(page.getByRole('alert')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Afficher le mois suivant' })).toBeVisible()
+  await expect(page.getByText('Rien cette semaine.')).toHaveCount(0)
+})
+
 test.describe('un écran entier dans la page de sa Fiche', () => {
   test.skip(!covers('enveloppe'), 'la vérification ne porte pas sur l’Enveloppe')
 
