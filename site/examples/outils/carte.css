@@ -1,0 +1,64 @@
+@import "./titre-de-section.css";
+@import "./liste-de-definitions.css";
+@import "./statut.css";
+
+.ws-card {
+  container-type: inline-size;
+  margin: 0;
+  padding: var(--ws-space-24);
+  /* Transparent, il se voit en contraste forcé, où le relief disparaît. */
+  border: 1px solid transparent;
+  border-radius: var(--ws-radius-card);
+  background: var(--ws-surface);
+  box-shadow: var(--ws-shadow-soft);
+  color: var(--ws-text);
+}
+
+.ws-card--highlight {
+  border-color: var(--ws-colored-text);
+}
+
+.ws-card__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-12);
+}
+
+.ws-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ws-space-8);
+  margin-top: var(--ws-space-16);
+}
+
+.ws-card__secondary {
+  color: var(--ws-text-muted);
+}
+
+/* Une liste de Cartes : chacune est un `li`, et garde sa hauteur. */
+.ws-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  align-items: start;
+  gap: var(--ws-space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Le téléphone est celui de la fenêtre : une Carte étroite d'un grand écran garde son air. */
+@media (max-width: 639px) {
+  .ws-card {
+    padding: var(--ws-space-16);
+  }
+}
+
+[data-platform="app"] .ws-card {
+  font-size: var(--ws-font-size-body);
+  line-height: var(--ws-line-height-body);
+  padding: var(--ws-space-16);
+}
+
+[data-platform="app"] .ws-card-list {
+  gap: var(--ws-space-16);
+}
