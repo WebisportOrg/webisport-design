@@ -17,7 +17,7 @@ Décidé à la spec [Un site de documentation humain du design system](https://g
 
 - **Gamme Outils, identité Webisport, direction « Club-house »** : on le consulte en travaillant, et seule la Gamme Outils porte aujourd'hui « Club-house ». Il importe le pont Tailwind des Outils et passe `design:check` avec cette Gamme.
 - **Il ne compte pas comme deuxième Support.** Il ne fait entrer aucune entrée d'inventaire en P1, et ne rouvre pas la question d'un paquet React (ADR 0011 et 0013) : il montre les Composants, il n'en est pas un consommateur.
-- **Néo n'y apparaîtra qu'à un endroit**, dans « Bien démarrer », jamais en tête de page (`neo-placement`). L'Emblème est dans la barre de tête, le logo complet dans le pied de page.
+- **Néo n'y guide qu'à un endroit**, dans « Bien démarrer », jamais en tête de page (`neo-placement`). Les Principes le montrent aussi en modèle, à côté du logo et de l'Emblème, pour dire ses tailles et ses fonds. L'Emblème est dans la barre de tête, le logo complet dans le pied de page.
 
 ## Ce que le site montre d'une Fiche
 
@@ -49,7 +49,21 @@ Les règles entières de chaque partie ont leur page, `/<partie>/toutes-les-regl
 
 ## L'habillage
 
-**À consigner** : le choix de Victor entre deux variantes jetables ([#80](https://github.com/WebisportOrg/webisport-design/issues/80)). « Tableau de bord » met la couleur dans la navigation, et chaque rubrique dans une Carte ; « Grand chrome » met la couleur dans le titre, et tout le contenu sur une seule feuille. La structure des pages est la même. D'ici là, le site a un habillage neutre.
+**« Tableau de bord », choisi par Victor entre deux variantes jetables** ([#80](https://github.com/WebisportOrg/webisport-design/issues/80)), sans rien reprendre de l'autre. La couleur est dans la navigation : la barre de tête et l'arbre forment un seul chrome, comme la Barre latérale de Webigestion, avec l'entrée courante en blanc au filet d'accent. Le contenu est clair : une Carte par rubrique, au relief doux, et « Ce qui ne se négocie pas » en Carte Mise en avant. Le site a ainsi l'allure des Outils qu'il décrit.
+
+Écartée : **« Grand chrome »**, qui mettait la couleur dans le titre et tout le contenu sur une seule feuille. La structure des pages était la même ; les deux variantes et leur bascule sont retirées.
+
+## Les Fondations et les Thèmes de Club
+
+- **Le visuel d'une Fondation se choisit par la famille de son tableau de jetons** (`site/components/foundations/`). Il prend ses valeurs au tableau, que la chaîne écrit, ou à la source des jetons, jamais à une copie. Un visuel qui perd sa place dans la Fiche fait échouer la construction.
+- **Les Planches restent**, pour la validation de Victor. Un rendu qui sert aux deux n'est écrit qu'une fois, dans `planches/rendus.ts`.
+- **Le mouvement ne se joue qu'à la demande**, et devient instantané sous le mouvement réduit.
+- **L'outil à deux couleurs appelle `deriveTheme`, la fonction publique du paquet, dans le navigateur.** Le site construit la compare à ses vecteurs.
+- **Les couleurs saisies ne sortent pas de la page** : aucun formulaire, aucune adresse, aucun stockage, aucune requête. Un cadre d'exemple reçoit ce Thème par message ; il pose lui-même l'Écusson fictif aux deux couleurs, dans une image faite sur place.
+
+## Les pages écrites à la main
+
+L'Accueil, les Principes, les Thèmes de Club, « Bien démarrer » et Contribuer donnent le récit. Ce sont les seules pages dont le texte n'est pas une Fiche : elles y mènent, et n'écrivent ni règle ni valeur de plus. Les tâches de « Bien démarrer » sont des fichiers Markdown (`site/content/bien-demarrer/`), lus comme une Fiche, leurs commandes à la version du site.
 
 ## Pistes écartées
 
