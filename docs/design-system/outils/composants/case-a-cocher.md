@@ -21,7 +21,7 @@ La Case à cocher dit oui ou non à une option qui prendra effet à l'envoi d'un
 ## Anatomie
 
 1. **Cible** : un `<input type="checkbox">` natif, sans apparence du système (`appearance: none`), dessiné par le Support ; avec son libellé, il couvre au moins `target-pointer` (24 px) sur le web et `target-touch` (48 dp) dans l'app.
-2. **Case** : un carré de 18 px (celui du prototype de Webigestion et de Material, lisible à côté d'un libellé de 14 à 16 px), au rayon `radius-control`, sur `surface`, au filet de 1 px `field-border`.
+2. **Case** : un carré de 18 px (celui<!-- provenance:debut --> du prototype de Webigestion et<!-- provenance:fin --> de Material, lisible à côté d'un libellé de 14 à 16 px), au rayon `radius-control`, sur `surface`, au filet de 1 px `field-border`.
 3. **Coche** ou **trait** : l'icône `check` (cochée) ou `remove` (indéterminée) de Material Symbols Rounded, en `surface`, sur la case pleine de `colored-text`. La teinte seule serait trop pâle pour porter l'état : c'est la case pleine qui le dit.
 4. **Libellé** : un `<label>` à droite, à `space-8` de la case, en `text`, à la taille du corps de l'écran (`font-size-body-dense` sur le web, `font-size-body` dans l'app) ; tout le libellé est cliquable.
 5. **Ligne** : la case et son libellé, sur une même ligne au rayon `radius-control`, retrait de `space-8` de chaque côté. Cochée, la ligne prend la Teinte du Thème, `theme-tint`, et son libellé `colored-text`. **Encadrée**, elle porte en plus un filet de 1 px `field-border`, qui passe à `colored-text` quand elle est cochée, un retrait de `space-12` et la hauteur du [Bouton](bouton.md).

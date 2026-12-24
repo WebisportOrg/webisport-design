@@ -852,6 +852,13 @@ html:has(.site-theme) {
   container: site-example / inline-size;
 }
 
+.site-frame__whole {
+  padding-top: var(--ws-space-8);
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+}
+
 .site-wide-note {
   display: none;
   padding-top: var(--ws-space-8);

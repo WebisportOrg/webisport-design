@@ -5,6 +5,8 @@ export function showCurrent(scroller: Element | null) {
   const entry = scroller?.querySelector('.site-tree [aria-current="page"]')
   if (!scroller || !entry) return
   const [frame, place] = [scroller.getBoundingClientRect(), entry.getBoundingClientRect()]
-  if (place.top >= frame.top && place.bottom <= frame.bottom) return
-  scroller.scrollTop += place.top - frame.top - (frame.height - place.height) / 2
+  // Sous la barre de tête, l'arbre descend plus bas que la fenêtre : seul compte ce qui s'en voit.
+  const height = Math.min(frame.bottom, window.innerHeight) - frame.top
+  if (place.top >= frame.top && place.bottom <= frame.top + height) return
+  scroller.scrollTop += place.top - frame.top - (height - place.height) / 2
 }

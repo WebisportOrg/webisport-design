@@ -35,7 +35,7 @@ Il n'y a pas de ton d'information : la Fondation Couleur n'a pas de couleur d'in
 
 ## Anatomie
 
-1. **Conteneur** : le Lavis du ton, rayon `radius-control`, sans bordure. Marges `space-2` en haut et en bas, `space-8` à gauche et à droite (relevées dans le prototype de Webigestion, qui donnent un Statut de 24 px de haut avec un libellé de 14 px, à la hauteur d'une Étiquette).
+1. **Conteneur** : le Lavis du ton, rayon `radius-control`, sans bordure. Marges `space-2` en haut et en bas, `space-8` à gauche et à droite (<!-- provenance:debut -->relevées dans le prototype de Webigestion, qui donnent <!-- provenance:fin -->un Statut de 24 px de haut avec un libellé de 14 px, à la hauteur d'une Étiquette).
 2. **Icône** : Material Symbols Rounded, au contour, de 16 px, centrée sur la ligne du libellé, à gauche de lui, à `space-4` de lui, à l'encre du ton. Toujours présente.
 3. **Libellé** : DM Sans (`font-text`), `font-size-body-dense`, `font-weight-semibold`, `line-height-body-dense`, à l'encre du ton, sur une seule ligne, en casse normale (le libellé court d'un contrôle, arbitrage de Victor, #24).
 

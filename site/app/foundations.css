@@ -671,10 +671,13 @@
   gap: var(--ws-space-12);
 }
 
+/* La moitié sur le chrome. */
 .fd-crest {
+  display: flex;
+  align-items: flex-end;
   height: 56px;
-  margin-bottom: var(--ws-space-32);
-  padding: var(--ws-space-16);
+  margin-bottom: var(--ws-space-48);
+  padding-inline: var(--ws-space-16);
   background: var(--ws-chrome);
   border-radius: var(--ws-radius-control);
 }
@@ -682,16 +685,19 @@
 .fd-crest__disc {
   display: grid;
   place-items: center;
-  width: calc(var(--crest) + 2 * var(--ws-space-8));
-  height: calc(var(--crest) + 2 * var(--ws-space-8));
+  /* La pastille des exemples (`ecusson.css`) : un rond, à 8 px d'une image haute de 1,15 fois sa largeur. */
+  box-sizing: content-box;
+  width: calc(var(--crest) * 1.15 + 2 * var(--ws-space-8));
+  aspect-ratio: 1;
+  translate: 0 50%;
   background: var(--ws-surface);
   border: 1px solid var(--ws-line);
   border-radius: var(--ws-radius-full);
 }
 
 .fd-crest__disc img {
-  width: auto;
-  height: var(--crest);
+  width: var(--crest);
+  height: auto;
 }
 
 .fd-initials {

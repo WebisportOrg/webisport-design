@@ -23,7 +23,7 @@ Les Étapes montrent le plan d'une saisie longue et la place où l'on est. Elles
 
 1. **Cadre** : une [Carte](carte.md) (`surface`, relief `shadow-soft`, rayon `radius-card`), au retrait serré de `space-12`, sans titre visible : le nom du groupe est lu par le lecteur d'écran.
 2. **Étape** : une ligne de la hauteur du [Bouton](bouton.md), `control-height` (40 px) sur le web et `target-touch` (48 px) dans l'app, au rayon `radius-control`, retrait de `space-8` de chaque côté. Écart de `space-4` entre deux étapes. Un nom long passe à la ligne et la ligne grandit.
-3. **Repère** : un disque de 28 px (celui du prototype retenu ; pas de jeton) au rayon `radius-full`, qui porte le numéro de l'étape en Fjalla One (`font-display`, `font-size-label`, `tnum`), ou une icône Material Symbols Rounded de 18 px. Le même disque, à `theme-tint` avec son numéro en `colored-text`, précède le [Titre de section](titre-de-section.md) de l'étape : le numéro relie la liste à la section.
+3. **Repère** : un disque de 28 px (<!-- provenance:debut -->celui du prototype retenu ; <!-- provenance:fin -->pas de jeton) au rayon `radius-full`, qui porte le numéro de l'étape en Fjalla One (`font-display`, `font-size-label`, `tnum`), ou une icône Material Symbols Rounded de 18 px. Le même disque, à `theme-tint` avec son numéro en `colored-text`, précède le [Titre de section](titre-de-section.md) de l'étape : le numéro relie la liste à la section.
 4. **Nom** : à `space-12` du repère, le titre exact de la section ou de l'étape, en DM Sans `font-size-body-dense` et `line-height-body-dense`, `font-weight-semibold`, en casse normale.
 5. **Mention** (facultative) : « à corriger » sous le nom, en `error`, `font-size-detail` et `line-height-detail`.
 

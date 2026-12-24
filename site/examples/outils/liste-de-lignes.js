@@ -37,10 +37,11 @@ export default function (root) {
       input.ariaInvalid = 'true'
       input.focus()
     }
-    input.addEventListener('input', () => {
+    const clear = () => {
       error.hidden = true
       input.ariaInvalid = null
-    })
+    }
+    input.addEventListener('input', clear)
     form.addEventListener('submit', (e) => {
       e.preventDefault()
       const text = input.value.trim()
@@ -67,6 +68,7 @@ export default function (root) {
         lines.append(line)
         refresh()
         input.value = ''
+        clear()
         input.focus()
         status.textContent = 'Ligne ajoutée'
       }, ANSWER)

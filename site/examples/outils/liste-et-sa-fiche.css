@@ -130,7 +130,8 @@
   gap: var(--ws-space-16) var(--ws-space-24);
 }
 
-.ws-record__relations h4 {
+/* Par sa classe : en page, sous 1280 px, ce titre monte d'un niveau. */
+.ws-record__relation {
   margin-bottom: var(--ws-space-8);
   font-size: inherit;
   font-weight: var(--ws-font-weight-semibold);

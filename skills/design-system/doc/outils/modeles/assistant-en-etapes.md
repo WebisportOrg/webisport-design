@@ -112,7 +112,7 @@ Une étape est **faite** dès que « Suivant » l'a passée sans erreur. Elle pa
 
 ## Exemple
 
-L'exemple est décrit ici ; la Fiche passera Prête avec sa Planche, sous un Thème de référence et sur téléphone.
+L'exemple est décrit ici<!-- provenance:debut --> ; la Fiche passera Prête avec sa Planche, sous un Thème de référence et sur téléphone<!-- provenance:fin -->.
 
 **Créer un loto, dans le tableau de bord du FC Exemple** (Thème de référence fictif, données fictives) :
 

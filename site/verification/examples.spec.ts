@@ -263,8 +263,35 @@ test.describe('les exemples dans la page d’une Fiche', () => {
       'background-color',
       'rgb(0, 74, 173)',
     )
+    // Le cadre peut couper un exemple plus haut que lui : un lien l'ouvre en entier.
+    const examples = await page.locator('[data-example]').count()
+    const whole = page.getByRole('link', { name: 'Ouvrir l’exemple entier' })
+    await expect(whole).toHaveCount(examples + 1)
+    await expect(variants(page).locator(whole)).toHaveAttribute(
+      'href',
+      '/exemples/outils/bouton/variantes/',
+    )
     await context.close()
   })
+})
+
+test('l’Assistant ouvre l’étape que son en-tête et sa liste annoncent', async ({ page }) => {
+  test.skip(!covers('assistant-en-etapes'), 'la vérification ne porte pas sur l’Assistant')
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/exemples/outils/assistant-en-etapes/etapes/')
+  await expect(page.locator('html')).toHaveAttribute('data-ready', 'true')
+  const shown = page.locator('form.ws-wizard__step:visible')
+  const current = page.locator('.ws-stepper__steps:visible [aria-current]')
+  for (const [rank, name] of [
+    [5, 'Tarification'],
+    [4, 'Visibilité'],
+  ] as const) {
+    await expect(shown).toHaveCount(1)
+    await expect(shown.getByRole('heading', { level: 2 })).toHaveText(name)
+    await expect(current).toContainText(name)
+    await expect(page.locator('[data-rank]')).toHaveText(`Étape ${rank} sur 8`)
+    await shown.getByRole('button', { name: 'Précédent' }).click()
+  }
 })
 
 test.describe('un écran entier dans la page de sa Fiche', () => {
