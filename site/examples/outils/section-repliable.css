@@ -1,0 +1,100 @@
+@import "./lien.css";
+
+.ws-disclosure {
+  --chevron: 20px;
+  border: 1px solid transparent;
+  border-radius: var(--ws-radius-card);
+  background: var(--ws-surface);
+  box-shadow: var(--ws-shadow-soft);
+}
+
+.ws-disclosure__summary {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ws-space-8);
+  min-height: var(--ws-control-height);
+  padding: var(--ws-space-8) var(--ws-space-12);
+  border-radius: var(--ws-radius-card);
+  list-style: none;
+  cursor: pointer;
+}
+
+.ws-disclosure__summary::-webkit-details-marker {
+  display: none;
+}
+
+.ws-disclosure__summary:is(:hover, :active) {
+  background: var(--ws-background);
+}
+
+/* Centré sur la première ligne du titre. */
+.ws-disclosure__chevron {
+  width: var(--chevron);
+  height: var(--chevron);
+  margin-top: calc((1lh - var(--chevron)) / 2);
+  color: var(--ws-text-muted);
+  transition: transform var(--ws-duration-fast) var(--ws-easing-exit);
+}
+
+.ws-disclosure[open] > .ws-disclosure__summary .ws-disclosure__chevron {
+  transform: rotate(90deg);
+  transition-timing-function: var(--ws-easing-enter);
+}
+
+.ws-disclosure__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ws-disclosure__title {
+  display: block;
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.ws-disclosure__detail {
+  display: block;
+  overflow: hidden;
+  color: var(--ws-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Aligné sur le titre. */
+.ws-disclosure__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-12);
+  padding: 0 var(--ws-space-12) var(--ws-space-12)
+    calc(var(--ws-space-12) + var(--chevron) + var(--ws-space-8));
+}
+
+/* Simple : dans une Carte ou un formulaire, pour ne pas faire une carte dans une carte. */
+.ws-disclosure--simple {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ws-disclosure--simple > .ws-disclosure__summary {
+  border-radius: var(--ws-radius-control);
+}
+
+.ws-disclosure--simple + .ws-disclosure--simple {
+  border-top: 1px solid var(--ws-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-disclosure__chevron {
+    transition: none;
+  }
+}
+
+[data-platform="app"] .ws-disclosure {
+  font-size: var(--ws-font-size-body);
+  line-height: var(--ws-line-height-body);
+}
+
+[data-platform="app"] .ws-disclosure__summary {
+  min-height: var(--ws-target-touch);
+}

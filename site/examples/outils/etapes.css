@@ -1,0 +1,147 @@
+@import "./carte.css";
+@import "./section-repliable.css";
+@import "./champ.css";
+@import "./bouton.css";
+
+/* En colonne : une Carte au retrait serré, à gauche du formulaire. */
+.ws-stepper.ws-card {
+  width: 240px;
+  max-width: 100%;
+  padding: var(--ws-space-12);
+}
+
+.ws-stepper__steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ws-stepper__step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-12);
+  min-height: var(--ws-control-height);
+  padding: var(--ws-space-4) var(--ws-space-8);
+  border-radius: var(--ws-radius-control);
+  color: var(--ws-text);
+  text-decoration: none;
+  transition: background-color var(--ws-duration-fast);
+}
+
+/* Le repère : son numéro, ou l'icône de son état. */
+.ws-stepper__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid transparent;
+  border-radius: var(--ws-radius-full);
+  background: var(--ws-theme-tint);
+  color: var(--ws-colored-text);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-label);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.ws-stepper__mark .ws-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.ws-stepper__text {
+  min-width: 0;
+}
+
+.ws-stepper__name {
+  display: block;
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+a.ws-stepper__step .ws-stepper__name {
+  text-decoration: underline;
+}
+
+.ws-stepper__note {
+  display: block;
+  color: var(--ws-error);
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+}
+
+a.ws-stepper__step:hover {
+  background: var(--ws-background);
+}
+
+/* À venir : le numéro dans un filet ; un texte seul tant que l'étape ne se clique pas. */
+.ws-stepper__step--upcoming .ws-stepper__mark {
+  border-color: var(--ws-field-border);
+  background: transparent;
+  color: var(--ws-text-muted);
+}
+
+span.ws-stepper__step--upcoming {
+  color: var(--ws-text-muted);
+}
+
+/* Courante : elle garde son fond au survol. */
+.ws-stepper__step.ws-stepper__step[aria-current] {
+  background: var(--ws-theme-tint);
+}
+
+.ws-stepper__step[aria-current] .ws-stepper__name {
+  color: var(--ws-colored-text);
+}
+
+.ws-stepper__step[aria-current] .ws-stepper__mark {
+  border-color: transparent;
+  background: var(--ws-theme-tint-strong);
+  color: var(--ws-colored-text);
+}
+
+/* À corriger, courante ou non. */
+.ws-stepper__step--invalid.ws-stepper__step .ws-stepper__mark {
+  background: var(--ws-error-tint);
+  color: var(--ws-error);
+}
+
+/* Repliée, la liste prend la largeur de la Section repliable. */
+.ws-stepper--folded .ws-disclosure__content {
+  padding: 0 var(--ws-space-12) var(--ws-space-12);
+}
+
+/* Les Étapes à côté des sections du formulaire. */
+.ws-stepper-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--ws-space-24);
+}
+
+.ws-stepper-form__sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-24);
+}
+
+@media (min-width: 640px) {
+  .ws-stepper-form {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}
+
+/* En contraste forcé, les fonds disparaissent : la courante garde un filet. */
+@media (forced-colors: active) {
+  .ws-stepper__step[aria-current] {
+    border: 1px solid Highlight;
+  }
+}
+
+[data-platform="app"] .ws-stepper__step {
+  min-height: var(--ws-target-touch);
+}

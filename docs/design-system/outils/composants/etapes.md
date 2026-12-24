@@ -11,7 +11,7 @@ resume: La liste numérotée des sections d'un formulaire long ou des étapes d'
 
 ## Usage
 
-Les Étapes montrent le plan d'une saisie longue et la place où l'on est. Elles se posent à gauche du [Formulaire en sections](../modeles/formulaire-en-sections.md) et de l'[Assistant en étapes](../modeles/assistant-en-etapes.md), et remplacent `WizardProgressHeader` de l'app et l'en-tête de `form-wizard.js` du tableau de bord.
+Les Étapes montrent le plan d'une saisie longue et la place où l'on est. Elles se posent à gauche du [Formulaire en sections](../modeles/formulaire-en-sections.md) et de l'[Assistant en étapes](../modeles/assistant-en-etapes.md).
 
 - **Dans un formulaire en sections**, toutes les étapes se cliquent : les sections sont toutes sur la page, dans l'ordre qu'on veut. Une secrétaire au téléphone avec un Parent passe de l'une à l'autre selon ce qu'il lui dit.
 - **Dans un assistant**, on avance dans l'ordre : une étape faite se rejoint d'un clic, une étape à venir ne se rejoint que par « Suivant ».
@@ -29,6 +29,8 @@ Les Étapes montrent le plan d'une saisie longue et la place où l'on est. Elles
 
 Les Étapes font 240 px de large à côté du formulaire : de quoi tenir « Date et heure » sur une ligne.
 
+<!-- exemple etapes:libre -->
+
 ## Variantes
 
 | Variante | Où | Ce qui se clique | Ce que fait le clic |
@@ -36,10 +38,16 @@ Les Étapes font 240 px de large à côté du formulaire : de quoi tenir « Date
 | **libre** (défaut) | un Formulaire en sections | toutes les étapes | mène à la section, sur la même page |
 | **dans l'ordre** | un Assistant en étapes | les étapes faites ou à corriger | ouvre l'étape, à son adresse |
 
+<!-- exemple etapes:dans-l-ordre -->
+
 | Forme | Où | Rendu |
 |---|---|---|
 | **en colonne** (défaut) | au-dessus du point de rupture large de l'[Enveloppe](../modeles/enveloppe.md) (1024 px) | la liste dans sa Carte, à gauche du formulaire |
 | **repliée** | en dessous, et dans l'app | une [Section repliable](section-repliable.md) fermée, au-dessus du formulaire, dont le résumé dit où l'on est (« Étape 3 sur 8 : Date et heure ») ; dépliée, la même liste |
+
+<!-- exemple etapes:repliee -->
+
+<!-- exemple etapes:app -->
 
 ## États
 
@@ -56,6 +64,8 @@ Les Étapes font 240 px de large à côté du formulaire : de quoi tenir « Date
 - **Une étape à la fois courante et à corriger** garde le fond de la courante et le repère d'erreur.
 - L'état ne repose jamais sur la seule couleur : le repère change de forme (coche, numéro sur un disque plein, numéro dans un filet, icône d'erreur), et la mention est écrite (`meaning-by-color-alone`).
 - Les disques des étapes sont l'une des trois places d'une pastille (`icon-on-tinted-disc`) : à la Teinte du Thème, ou au Lavis de l'erreur, jamais en aplat de chrome. La teinte appuyée distingue la courante d'une étape faite.
+
+<!-- exemple etapes:etats -->
 
 ## Comportement
 
@@ -158,6 +168,10 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
-| Flutter | `WSStepper` | une Section repliable et ses lignes ; jamais le `Stepper` de Material, dont le dessin et les Boutons ne suivent pas cette Fiche | le code partagé des Applications (`webisport/lib/core/widgets/`), à la place de `WizardProgressHeader` ; `webisport_design` ne livre aucun widget (ADR 0011) |
-| PHP | `.ws-stepper`, avec `--ordered` | `<nav>`, `<ol>` et des liens natifs | le plugin, à la place de l'en-tête de `form-wizard.js` |
+| Flutter | `WSStepper` | une Section repliable et ses lignes ; jamais le `Stepper` de Material, dont le dessin et les Boutons ne suivent pas cette Fiche | le code partagé des Applications (`webisport/lib/core/widgets/`) ; `webisport_design` ne livre aucun widget (ADR 0011) |
+| PHP | `.ws-stepper`, avec `--ordered` | `<nav>`, `<ol>` et des liens natifs | le plugin |
 | React | `Stepper` | `<nav>`, `<ol>` et des liens (le lien du routeur dans l'ordre) ; aucune primitive de Base UI (ADR 0013) | Webigestion ; le paquet ne livre aucun Composant React |
+
+## Migration
+
+Les Étapes remplacent `WizardProgressHeader` de l'app et l'en-tête de `form-wizard.js` du tableau de bord.
