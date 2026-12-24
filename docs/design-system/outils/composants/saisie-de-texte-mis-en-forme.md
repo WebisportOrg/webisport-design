@@ -165,7 +165,7 @@ Ceux que la Visuelle ajoute, ou change :
 | Vide | une zone vide, sans texte indicatif |
 | Lecture seule | la variante Lecture, sans barre ni cadre |
 | Chargement du moteur | le texte se lit déjà dans la zone, sans pouvoir s'écrire ; les commandes sont désactivées |
-| Moteur absent | la variante Lecture, sous un [Avis](avis.md) d'erreur (« L'éditeur ne s'est pas chargé. Rechargez la page pour modifier ce texte. ») ; jamais le HTML brut, et rien ne s'enregistre |
+| Moteur absent | la variante Lecture, sous un [Avis](avis.md) d'erreur (« La mise en forme ne s'est pas chargée. Rechargez la page pour modifier ce texte. ») ; jamais le HTML brut, et rien ne s'enregistre |
 
 <!-- exemple saisie-de-texte-mis-en-forme:visuelle-etats -->
 

@@ -3,13 +3,13 @@
 import { commandOf, installToolbar } from './barre-de-commandes.js'
 
 const SHORTCUTS = {
-  KeyB: 'bold',
-  KeyI: 'italic',
-  KeyU: 'underline',
-  KeyK: 'link',
-  KeyZ: 'undo',
-  'Shift+KeyZ': 'redo',
-  KeyY: 'redo',
+  b: 'bold',
+  i: 'italic',
+  u: 'underline',
+  k: 'link',
+  z: 'undo',
+  'Shift+z': 'redo',
+  y: 'redo',
   'Alt+Digit2': 'title',
   'Alt+Digit3': 'subtitle',
   'Shift+Digit7': 'numbers',

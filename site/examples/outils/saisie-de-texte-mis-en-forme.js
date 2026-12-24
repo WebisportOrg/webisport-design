@@ -72,8 +72,8 @@ const PREFIXES = {
 }
 const SAME = { title: /^## +/, subtitle: /^### +/, bullets: /^- +/, numbers: /^\d+\. +/ }
 const SHORTCUTS = {
-  KeyB: 'bold',
-  KeyK: 'link',
+  b: 'bold',
+  k: 'link',
   'Alt+Digit2': 'title',
   'Alt+Digit3': 'subtitle',
   'Shift+Digit8': 'bullets',

@@ -37,6 +37,6 @@ export function installToolbar(toolbar, { run, leave }) {
 /** La commande d'un raccourci : une lettre se lit sur la touche, un chiffre à sa place. AltGr n'en est jamais un : il écrit `#` et `~` sur un clavier français. */
 export function commandOf(e, shortcuts) {
   if (!(e.ctrlKey || e.metaKey) || e.getModifierState('AltGraph')) return undefined
-  const key = /^[a-z]$/i.test(e.key) ? `Key${e.key.toUpperCase()}` : e.code
+  const key = /^[a-z]$/i.test(e.key) ? e.key.toLowerCase() : e.code
   return shortcuts[(e.altKey ? 'Alt+' : '') + (e.shiftKey ? 'Shift+' : '') + key]
 }
