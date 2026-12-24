@@ -1,0 +1,315 @@
+<!-- exemple complete [fond] : Complète, à essayer : la recherche, une Liste de choix, un Choix multiple, des Puces, et les Filtres actifs -->
+<search class="ws-filter-bar">
+  <form class="ws-filter-bar__form" aria-label="Filtrer les inscriptions">
+    <div class="ws-filter-bar__controls">
+      <div class="ws-text-field ws-text-field--search ws-text-field--compact">
+        <label class="ws-field__label" for="c-q">Rechercher un licencié</label>
+        <div class="ws-text-field__control">
+          <span class="ws-icon ws-icon--search ws-text-field__icon" aria-hidden="true"></span>
+          <input class="ws-text-field__input" id="c-q" type="search" placeholder="Nom ou numéro" />
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact ws-text-field__action" aria-label="Effacer la recherche" hidden>
+            <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="ws-select ws-select--compact">
+        <label class="ws-field__label" for="c-saison">Saison</label>
+        <div class="ws-select__control">
+          <select class="ws-select__input" id="c-saison">
+            <option>Toutes</option>
+            <option selected>2026-2027</option>
+            <option>2025-2026</option>
+          </select>
+          <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="ws-choice-picker ws-choice-picker--compact">
+        <span class="ws-field__label" id="c-categorie">Catégorie</span>
+        <details class="ws-choice-picker__details">
+          <summary class="ws-choice-picker__summary" aria-labelledby="c-categorie c-categorie-valeur">
+            <span class="ws-choice-picker__value" id="c-categorie-valeur" data-none="Toutes">U11, U13</span>
+            <span class="ws-icon ws-icon--keyboard_arrow_down ws-choice-picker__chevron" aria-hidden="true"></span>
+          </summary>
+          <fieldset class="ws-choice-picker__panel">
+            <legend class="ws-visually-hidden">Catégorie</legend>
+            <div class="ws-choice-picker__options">
+              <label class="ws-checkbox">
+                <input class="ws-checkbox__input" type="checkbox" name="c-categorie[]" value="u7" />
+                U7
+              </label>
+              <label class="ws-checkbox">
+                <input class="ws-checkbox__input" type="checkbox" name="c-categorie[]" value="u9" />
+                U9
+              </label>
+              <label class="ws-checkbox">
+                <input class="ws-checkbox__input" type="checkbox" name="c-categorie[]" value="u11" checked />
+                U11
+              </label>
+              <label class="ws-checkbox">
+                <input class="ws-checkbox__input" type="checkbox" name="c-categorie[]" value="u13" checked />
+                U13
+              </label>
+              <label class="ws-checkbox">
+                <input class="ws-checkbox__input" type="checkbox" name="c-categorie[]" value="u15" />
+                U15
+              </label>
+              <label class="ws-checkbox">
+                <input class="ws-checkbox__input" type="checkbox" name="c-categorie[]" value="u18" />
+                U18
+              </label>
+              <label class="ws-checkbox">
+                <input class="ws-checkbox__input" type="checkbox" name="c-categorie[]" value="seniors" />
+                Seniors
+              </label>
+            </div>
+          </fieldset>
+        </details>
+      </div>
+      <div class="ws-filter-chips ws-filter-chips--single ws-filter-chips--compact" role="group" aria-labelledby="c-paiement">
+        <span class="ws-field__label" id="c-paiement">Paiement</span>
+        <div class="ws-filter-chips__list">
+          <button type="button" class="ws-filter-chip" aria-pressed="true">
+            <span class="ws-icon ws-icon--check ws-filter-chip__check" aria-hidden="true"></span>
+            <span class="ws-filter-chip__label">Tous</span>
+          </button>
+          <button type="button" class="ws-filter-chip" aria-pressed="false">
+            <span class="ws-icon ws-icon--check ws-filter-chip__check" aria-hidden="true"></span>
+            <span class="ws-filter-chip__label">Payé</span>
+          </button>
+          <button type="button" class="ws-filter-chip" aria-pressed="false">
+            <span class="ws-icon ws-icon--check ws-filter-chip__check" aria-hidden="true"></span>
+            <span class="ws-filter-chip__label">En retard</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="ws-filter-bar__active ws-filter-chips--compact" role="group" aria-labelledby="c-actifs">
+      <span class="ws-filter-bar__active-label" id="c-actifs">Filtres actifs</span>
+      <div class="ws-filter-chips__list">
+        <span class="ws-filter-chip ws-filter-chip--removable">U11
+          <button type="button" class="ws-filter-chip__remove" aria-label="Retirer le filtre U11">
+            <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+          </button>
+        </span>
+        <span class="ws-filter-chip ws-filter-chip--removable">U13
+          <button type="button" class="ws-filter-chip__remove" aria-label="Retirer le filtre U13">
+            <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+          </button>
+        </span>
+      </div>
+    </div>
+    <button type="button" class="ws-button ws-button--quiet ws-button--compact" data-reset>
+      <span class="ws-button__label">Effacer les filtres</span>
+    </button>
+  </form>
+</search>
+
+<!-- exemple recherche-et-liste [fond] : Une recherche et une liste, sans filtre actif : pas de « Effacer les filtres » -->
+<search class="ws-filter-bar">
+  <form class="ws-filter-bar__form" aria-label="Filtrer les Clubs">
+    <div class="ws-filter-bar__controls">
+      <div class="ws-text-field ws-text-field--search ws-text-field--compact">
+        <label class="ws-field__label" for="r-q">Rechercher un Club</label>
+        <div class="ws-text-field__control">
+          <span class="ws-icon ws-icon--search ws-text-field__icon" aria-hidden="true"></span>
+          <input class="ws-text-field__input" id="r-q" type="search" placeholder="Nom ou ville" />
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact ws-text-field__action" aria-label="Effacer la recherche" hidden>
+            <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="ws-select ws-select--compact">
+        <label class="ws-field__label" for="r-referent">Référent</label>
+        <div class="ws-select__control">
+          <select class="ws-select__input" id="r-referent">
+            <option>Tous</option>
+            <option>Farid</option>
+            <option>Nadia Ferrand</option>
+          </select>
+          <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="ws-button ws-button--quiet ws-button--compact" data-reset hidden>
+      <span class="ws-button__label">Effacer les filtres</span>
+    </button>
+  </form>
+</search>
+
+<!-- exemple etroite [fond] : Étroite : chaque contrôle prend toute la largeur, la recherche en tête -->
+<div style="max-width: 400px">
+  <search class="ws-filter-bar">
+    <form class="ws-filter-bar__form" aria-label="Filtrer les Clubs">
+      <div class="ws-filter-bar__controls">
+        <div class="ws-text-field ws-text-field--search ws-text-field--compact">
+          <label class="ws-field__label" for="e-q">Rechercher un Club</label>
+          <div class="ws-text-field__control">
+            <span class="ws-icon ws-icon--search ws-text-field__icon" aria-hidden="true"></span>
+            <input class="ws-text-field__input" id="e-q" type="search" placeholder="Nom ou ville" />
+            <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact ws-text-field__action" aria-label="Effacer la recherche" hidden>
+              <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <div class="ws-select ws-select--compact">
+          <label class="ws-field__label" for="e-referent">Référent</label>
+          <div class="ws-select__control">
+            <select class="ws-select__input" id="e-referent">
+              <option>Tous</option>
+              <option>Farid</option>
+              <option selected>Nadia Ferrand</option>
+            </select>
+            <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="ws-filter-chips ws-filter-chips--single ws-filter-chips--compact" role="group" aria-labelledby="e-sport">
+          <span class="ws-field__label" id="e-sport">Sport</span>
+          <div class="ws-filter-chips__list">
+            <button type="button" class="ws-filter-chip" aria-pressed="true">
+              <span class="ws-icon ws-icon--check ws-filter-chip__check" aria-hidden="true"></span>
+              <span class="ws-filter-chip__label">Tous</span>
+            </button>
+            <button type="button" class="ws-filter-chip" aria-pressed="false">
+              <span class="ws-icon ws-icon--check ws-filter-chip__check" aria-hidden="true"></span>
+              <span class="ws-filter-chip__label">Football</span>
+            </button>
+            <button type="button" class="ws-filter-chip" aria-pressed="false">
+              <span class="ws-icon ws-icon--check ws-filter-chip__check" aria-hidden="true"></span>
+              <span class="ws-filter-chip__label">Volley-ball</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="ws-button ws-button--quiet ws-button--compact" data-reset>
+        <span class="ws-button__label">Effacer les filtres</span>
+      </button>
+    </form>
+  </search>
+</div>
+
+<!-- exemple repliee [fond] : Étroite et repliée, au-delà de trois filtres : la recherche, les Filtres actifs et « Effacer les filtres » restent visibles -->
+<div style="max-width: 400px">
+  <search class="ws-filter-bar">
+    <form class="ws-filter-bar__form" aria-label="Filtrer les inscriptions">
+      <div class="ws-filter-bar__controls">
+        <div class="ws-text-field ws-text-field--search ws-text-field--compact">
+          <label class="ws-field__label" for="p-q">Rechercher un licencié</label>
+          <div class="ws-text-field__control">
+            <span class="ws-icon ws-icon--search ws-text-field__icon" aria-hidden="true"></span>
+            <input class="ws-text-field__input" id="p-q" type="search" placeholder="Nom ou numéro" />
+            <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact ws-text-field__action" aria-label="Effacer la recherche" hidden>
+              <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <details class="ws-disclosure ws-disclosure--simple">
+        <summary class="ws-disclosure__summary">
+          <span class="ws-icon ws-icon--chevron_right ws-disclosure__chevron" aria-hidden="true"></span>
+          <span class="ws-disclosure__text">
+            <span class="ws-disclosure__title">Filtres</span>
+            <span class="ws-disclosure__detail">2 filtres actifs</span>
+          </span>
+        </summary>
+        <div class="ws-disclosure__content">
+          <div class="ws-filter-bar__controls">
+            <div class="ws-select ws-select--compact">
+              <label class="ws-field__label" for="p-saison">Saison</label>
+              <div class="ws-select__control">
+                <select class="ws-select__input" id="p-saison">
+                  <option>Toutes</option>
+                  <option selected>2026-2027</option>
+                  <option>2025-2026</option>
+                </select>
+                <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="ws-choice-picker ws-choice-picker--compact">
+              <span class="ws-field__label" id="p-categorie">Catégorie</span>
+              <details class="ws-choice-picker__details">
+                <summary class="ws-choice-picker__summary" aria-labelledby="p-categorie p-categorie-valeur">
+                  <span class="ws-choice-picker__value" id="p-categorie-valeur" data-none="Toutes">U13</span>
+                  <span class="ws-icon ws-icon--keyboard_arrow_down ws-choice-picker__chevron" aria-hidden="true"></span>
+                </summary>
+                <fieldset class="ws-choice-picker__panel">
+                  <legend class="ws-visually-hidden">Catégorie</legend>
+                  <div class="ws-choice-picker__options">
+                    <label class="ws-checkbox">
+                      <input class="ws-checkbox__input" type="checkbox" name="p-categorie[]" value="u7" />
+                      U7
+                    </label>
+                    <label class="ws-checkbox">
+                      <input class="ws-checkbox__input" type="checkbox" name="p-categorie[]" value="u9" />
+                      U9
+                    </label>
+                    <label class="ws-checkbox">
+                      <input class="ws-checkbox__input" type="checkbox" name="p-categorie[]" value="u11" />
+                      U11
+                    </label>
+                    <label class="ws-checkbox">
+                      <input class="ws-checkbox__input" type="checkbox" name="p-categorie[]" value="u13" checked />
+                      U13
+                    </label>
+                    <label class="ws-checkbox">
+                      <input class="ws-checkbox__input" type="checkbox" name="p-categorie[]" value="u15" />
+                      U15
+                    </label>
+                    <label class="ws-checkbox">
+                      <input class="ws-checkbox__input" type="checkbox" name="p-categorie[]" value="u18" />
+                      U18
+                    </label>
+                    <label class="ws-checkbox">
+                      <input class="ws-checkbox__input" type="checkbox" name="p-categorie[]" value="seniors" />
+                      Seniors
+                    </label>
+                  </div>
+                </fieldset>
+              </details>
+            </div>
+            <div class="ws-select ws-select--compact">
+              <label class="ws-field__label" for="p-licence">Licence</label>
+              <div class="ws-select__control">
+                <select class="ws-select__input" id="p-licence">
+                  <option>Toutes</option>
+                  <option>Compétition</option>
+                  <option>Loisir</option>
+                </select>
+                <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="ws-filter-chips ws-filter-chips--single ws-filter-chips--compact" role="group" aria-labelledby="p-paiement">
+              <span class="ws-field__label" id="p-paiement">Paiement</span>
+              <div class="ws-filter-chips__list">
+                <button type="button" class="ws-filter-chip" aria-pressed="true">
+                  <span class="ws-icon ws-icon--check ws-filter-chip__check" aria-hidden="true"></span>
+                  <span class="ws-filter-chip__label">Tous</span>
+                </button>
+                <button type="button" class="ws-filter-chip" aria-pressed="false">
+                  <span class="ws-icon ws-icon--check ws-filter-chip__check" aria-hidden="true"></span>
+                  <span class="ws-filter-chip__label">Payé</span>
+                </button>
+                <button type="button" class="ws-filter-chip" aria-pressed="false">
+                  <span class="ws-icon ws-icon--check ws-filter-chip__check" aria-hidden="true"></span>
+                  <span class="ws-filter-chip__label">En retard</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+      <div class="ws-filter-bar__active ws-filter-chips--compact" role="group" aria-labelledby="p-actifs">
+        <span class="ws-filter-bar__active-label" id="p-actifs">Filtres actifs</span>
+        <div class="ws-filter-chips__list">
+          <span class="ws-filter-chip ws-filter-chip--removable">U13
+            <button type="button" class="ws-filter-chip__remove" aria-label="Retirer le filtre U13">
+              <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+            </button>
+          </span>
+        </div>
+      </div>
+      <button type="button" class="ws-button ws-button--quiet ws-button--compact" data-reset>
+        <span class="ws-button__label">Effacer les filtres</span>
+      </button>
+    </form>
+  </search>
+</div>
