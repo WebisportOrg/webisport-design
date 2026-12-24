@@ -157,6 +157,18 @@
   pointer-events: none;
 }
 
+.ws-file-upload__crop-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ws-space-8) var(--ws-space-24);
+}
+
+.ws-file-upload__crop-group {
+  display: flex;
+  gap: var(--ws-space-8);
+}
+
 /* Au toucher, rien ne se glisse : le Bouton seul. */
 @media (max-width: 639px), (pointer: coarse) {
   .ws-file-upload__drop {

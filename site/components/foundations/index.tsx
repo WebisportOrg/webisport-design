@@ -36,6 +36,7 @@ const FAMILIES: Record<string, Visual> = {
   'typographie-interlignes': { Visual: LineHeights, replaces: true },
   'typographie-publication': { Visual: PublicationSizes, replaces: true },
   espacement: { Visual: Spaces, replaces: true },
+  arrondis: { Visual: Radii },
   mouvement: { Visual: Motion, replaces: true },
   'elevation-plans': { Visual: Planes },
   'elevation-roles': { Visual: Planes },
@@ -72,7 +73,6 @@ type TableVisual = ComponentType<{ table: Table }>
 const AFTER_HEADING: Record<string, TableVisual> = {
   '/socle/couleur/#le-thème-de-club': Roles,
   '/socle/ecusson/#échelle-ou-valeurs': Crests,
-  '/outils/bouton/#conventions-communes-des-contrôles': Radii,
 }
 
 /** Les visuels sans jeton d'une Fiche, par le bloc qu'ils suivent. */

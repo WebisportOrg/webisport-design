@@ -114,8 +114,6 @@ const isThemeRole = (name: string) => THEME_ROLES.some((r) => r.role === name)
 
 /** Les rôles du Thème résolu n'ont pas de primitive : la Fiche Couleur les explique. */
 const THEME_ADDRESS = '/socle/couleur/#le-thème-de-club'
-/** Trois arrondis n'ont pas encore de Fondation (#86) : la Fiche Bouton en dit l'emploi pour tous. */
-const RADIUS_ADDRESS = '/outils/bouton/#conventions-communes-des-contrôles'
 
 /** L'endroit où une Fondation du Socle donne chaque primitive : sa page et son sous-titre. */
 const PRIMITIVE_ADDRESSES = new Map(
@@ -139,11 +137,7 @@ const PRIMITIVE_ADDRESSES = new Map(
 export function foundationOf(part: Part, name: string): string | undefined {
   if (part === 'socle') return undefined
   if (isThemeRole(name)) return THEME_ADDRESS
-  const primitive = tokensOf(part).get(name)?.alias ?? ''
-  return (
-    PRIMITIVE_ADDRESSES.get(primitive) ??
-    (primitive.startsWith('dimension.radius-') ? RADIUS_ADDRESS : undefined)
-  )
+  return PRIMITIVE_ADDRESSES.get(tokensOf(part).get(name)?.alias ?? '')
 }
 
 // --- Les exemples (récits 27 à 40) ----------------------------------------------------------------

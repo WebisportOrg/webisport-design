@@ -52,7 +52,7 @@ Charger seulement ce que la tâche demande. Les chemins partent du dossier de ce
 | Focus, clavier, lecteur d'écran, cible, mouvement | [Accessibilité](doc/socle/fondations/accessibilite.md) |
 | Ordre d'un écran ou d'une fiche, information principale, Blocs titrés | [Hiérarchie](doc/socle/fondations/hierarchie.md) |
 | Relief doux, plans, filet, point focal, voile | [Élévation](doc/socle/fondations/elevation.md), puis celle de la Gamme ([Outils](doc/outils/fondations/elevation.md)) |
-| Air d'une Carte, d'une ligne, d'une Table, écarts entre les blocs | [Espacement](doc/socle/fondations/espacement.md) |
+| Air d'une Carte, d'une ligne, d'une Table, écarts entre les blocs, arrondis | [Espacement](doc/socle/fondations/espacement.md) |
 | Survol, ouverture, glissement, animation | [Mouvement](doc/socle/fondations/mouvement.md) |
 | Courbe, barres, anneau de répartition, séries (Outils) | [Graphiques](doc/outils/fondations/graphiques.md) |
 | Un garde-fou qui échoue, une Levée, le Cliquet | [Règles](doc/socle/fondations/regles.md) |

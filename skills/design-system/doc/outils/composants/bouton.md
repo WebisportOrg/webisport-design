@@ -38,7 +38,7 @@ Les Fiches de la Gamme Outils s'y réfèrent sans les répéter.<!-- provenance:
 |---|---|---|
 | hauteur d'un contrôle (Bouton, Champ, Liste de choix, Puce de filtre, Pagination, Menu) | `control-height` (40 px) sur le web ; `control-height-compact` (32 px) en compact (Barre de filtres, ligne de Table) ; `target-touch` (48 px) dans l'app ; la cible pointeur minimale reste `target-pointer` (24 px) | arbitrage de Victor (#24) ; Accessibilité ; ADR 0009 |
 | libellé d'un contrôle ou d'un libellé court (Bouton, libellé d'un Champ, Puce de filtre, Statut, Étiquette, Barre latérale, Onglets, Menu, Précédente et Suivante de la Pagination) | DM Sans (`font-text`), `font-weight-semibold`, `font-size-body-dense` (14 px) et `line-height-body-dense`, en casse normale ; `font-size-label` (Fjalla One 13 px en capitales) reste aux en-têtes de Table, aux titres de groupe, au Compteur, aux numéros de Pagination, au titre du jour du Fil daté et aux initiales du Portrait | arbitrage de Victor (#24) ; Signature 1 |
-| rayons | `radius-control` (4 px) pour un contrôle, un Statut, une Étiquette ; `radius-card` (8 px) pour une Carte, une Fenêtre, un Avis, un Menu, une liste ouverte ; `radius-full` pour un Portrait, une pastille, un Compteur, un Interrupteur ; `radius-corner` (24 px) seulement pour le coin du contenu sur le chrome | ADR 0005 ; Signatures |
+| rayons | `radius-control`, `radius-card` ou `radius-full`, selon ce qu'on arrondit : le tableau [Les arrondis](../../socle/fondations/espacement.md#les-arrondis) donne l'emploi de chacun ; `radius-corner` seulement pour le coin du contenu sur le chrome | ADR 0005 ; Espacement ; Signatures |
 | espacements | seulement `space-2` à `space-48` (2, 4, 8, 12, 16, 24, 32, 48) | ADR 0005 |
 | typographie | les rôles `font-size-*` et `line-height-*` ; Fjalla One (`font-display`) en capitales par le style pour les titres, les noms et les chiffres | Typographie ; Signature 1 |
 | focus | l'anneau double `focus` et `focus-backing`, de `focus-width`, décalé de `focus-offset`, instantané, sur tout élément interactif | ADR 0009 ; Accessibilité |
@@ -128,7 +128,7 @@ Le principal reste lisible sous tout Thème : `on-chrome` est l'encre que la rè
 - **Rôle et nom** : `button` natif (ou `link` sur un `<a href>`), nommé par son libellé ; un Bouton d'icône par `aria-label` (web), `tooltip` ou `Semantics(label:)` (Flutter). L'icône est `aria-hidden="true"` (`ExcludeSemantics` dans Flutter) : le nom vient du Bouton, jamais de l'icône.
 - **Bascule** : un Bouton qui reste enfoncé (un filtre) porte `aria-pressed` et garde le même libellé dans les deux états.
 - **Chargement** : la zone `role="status"` existe dès le premier rendu, pour que le lecteur d'écran la suive (WCAG 4.1.3) ; `aria-disabled` plutôt que `disabled`, pour que le focus ne se perde pas pendant l'envoi.
-- **Désactivé** : `disabled` natif (hors de l'ordre de tabulation) ; la raison se lit à côté, jamais dans une infobulle seule.
+- **Désactivé** : `disabled` natif (hors de l'ordre de tabulation) ; la raison se lit à côté, jamais dans une infobulle seule. Un Bouton pressé en série, qui arrive en butée sous le doigt (le recadrage d'un [Envoi de fichier](envoi-de-fichier.md)), porte `aria-disabled` à la place, avec le même aspect, pour garder le focus.
 
 | Touche | Effet |
 |---|---|

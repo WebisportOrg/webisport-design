@@ -41,9 +41,9 @@ Une seule. Les Tâches portent trois marquages, que le Support donne :
 |---|---|
 | À faire ou En cours (défaut) | fond `surface`, relief `shadow-soft`, sans filet |
 | Faisable | le même, avec un filet de 2 px `colored-text`, et son Statut « Faisable » |
-| Faite ou Écartée | fond `background`, filet de 1 px `line`, sans relief, et son Statut « Faite » ou « Écartée » ; le texte garde ses couleurs et son contraste |
+| Faite ou Écartée | fond `surface`, filet de 1 px `line`, sans relief, et son Statut « Faite » ou « Écartée » ; le texte garde ses couleurs et son contraste |
 
-Une Tâche Faite ou Écartée (terminée) n'est jamais atténuée par l'opacité, qui ferait passer son texte sous le contraste exigé : le fond `background`, l'absence de relief et son Statut la disent. Le Statut porte toujours son icône. Faisable ne se dit jamais par la seule couleur : le filet double et le Statut la disent ensemble.
+Une Tâche Faite ou Écartée (terminée) n'est jamais atténuée par l'opacité, qui ferait passer son texte sous le contraste exigé : son filet, l'absence de relief et son Statut la disent. Elle garde le fond `surface` : sur `background`, son Étiquette et son Statut neutres, qui ont ce même fond, perdraient leur cadre<!-- provenance:debut --> (arbitrage de Victor, #89)<!-- provenance:fin -->. Le Statut porte toujours son icône. Faisable ne se dit jamais par la seule couleur : le filet double et le Statut la disent ensemble.
 
 <!-- exemple graphe-des-blocages:marquages -->
 
@@ -99,9 +99,7 @@ Une Tâche Faite ou Écartée (terminée) n'est jamais atténuée par l'opacité
 | Jeton | État | Sur | Seuil | Ratio | Tient |
 |---|---|---|---|---|---|
 | `colored-text` | libellé d'une Tâche | `surface` | 4,5:1 | 7,98:1 | oui |
-| `colored-text` | libellé d'une Tâche Faite ou Écartée | `background` | 4,5:1 | 7,17:1 | oui |
 | `text` | lignes de blocage | `surface` | 4,5:1 | 17,33:1 | oui |
-| `text` | lignes de blocage, Tâche Faite ou Écartée | `background` | 4,5:1 | 15,57:1 | oui |
 | `text-muted` | consigne | `background` | 4,5:1 | 5,56:1 | oui |
 | `colored-text` | filet d'une Tâche Faisable | `background` | 3:1 | 7,17:1 | oui |
 | `colored-text` | flèche mise en avant | `background` | 3:1 | 7,17:1 | oui |
@@ -116,7 +114,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 - **À éviter** · Floor · relecture `meaning-by-color-alone` : une Tâche Faisable dite par la seule couleur de son filet, sans son Statut.
 - **À éviter** · Floor · relecture `decorative-not-hidden` : des flèches lues par le lecteur d'écran.
 - **À faire** · Reflex · relecture : dire en texte, dans chaque Tâche, ce qu'elle attend et ce qu'elle débloque.
-- **À éviter** · Reflex · relecture : atténuer une Tâche Faite ou Écartée par l'opacité.
+- **À éviter** · Reflex · relecture : atténuer une Tâche Faite ou Écartée par l'opacité, ou la poser sur `background`.
 - **À éviter** · Reflex · relecture `soft-relief-misused` : un relief plus fort sous une Tâche Faisable ou survolée.
 - **À éviter** · Reflex · relecture `transition-properties` : animer l'épaisseur des flèches mises en avant.
 - **À éviter** · Reflex · relecture : proposer le Graphe sous 768 px de large.
@@ -127,7 +125,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | Jeton | Valeur | Emploi |
 |---|---|---|
 | `surface` | `#fcfdfe` | le fond d'une Tâche |
-| `background` | `#eef1f4` | le fond de l'écran ; le fond d'une Tâche Faite ou Écartée |
+| `background` | `#eef1f4` | le fond de l'écran |
 | `shadow-soft` | `0 1px 2px 0 rgba(21, 25, 30, 0.05), 0 3px 10px 0 rgba(21, 25, 30, 0.07)` | le relief d'une Tâche |
 | `line` | `#dde2e7` | le filet d'une Tâche Faite ou Écartée |
 | `line-strong` | `#b9c2cc` | les flèches au repos |

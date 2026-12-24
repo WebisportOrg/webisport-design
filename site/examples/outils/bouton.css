@@ -86,7 +86,8 @@
   color: var(--ws-text);
 }
 
-.ws-button:disabled {
+/* `aria-disabled` sans chargement : un Bouton en butée, qui garde le focus. */
+.ws-button:is(:disabled, [aria-disabled="true"]:not([aria-busy="true"])) {
   border: 1px dashed var(--ws-field-border);
   background: var(--ws-background);
   color: var(--ws-text-muted);

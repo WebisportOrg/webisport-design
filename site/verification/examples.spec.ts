@@ -294,6 +294,113 @@ test('l’Assistant ouvre l’étape que son en-tête et sa liste annoncent', as
   }
 })
 
+test.describe('le recadrage d’un Envoi de fichier', () => {
+  test.skip(!covers('envoi-de-fichier'), 'la vérification ne porte pas sur l’Envoi de fichier')
+  const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
+  const picture = async (page: Page) => {
+    const box = await page.locator('.ws-file-upload__crop img').boundingBox()
+    if (!box) throw new Error('l’image à recadrer ne se voit pas')
+    return box
+  }
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/exemples/outils/envoi-de-fichier/recadrage/')
+    await expect(page.locator('html')).toHaveAttribute('data-ready', 'true')
+  })
+
+  for (const { name, key, back, side, sign } of [
+    { name: 'Agrandir l’image', key: '+', back: '-', side: 'width', sign: 1 },
+    { name: 'Réduire l’image', key: '-', back: '+', side: 'width', sign: -1 },
+    {
+      name: 'Déplacer l’image vers la gauche',
+      key: 'ArrowLeft',
+      back: 'ArrowRight',
+      side: 'x',
+      sign: -1,
+    },
+    {
+      name: 'Déplacer l’image vers la droite',
+      key: 'ArrowRight',
+      back: 'ArrowLeft',
+      side: 'x',
+      sign: 1,
+    },
+    {
+      name: 'Déplacer l’image vers le haut',
+      key: 'ArrowUp',
+      back: 'ArrowDown',
+      side: 'y',
+      sign: -1,
+    },
+    {
+      name: 'Déplacer l’image vers le bas',
+      key: 'ArrowDown',
+      back: 'ArrowUp',
+      side: 'y',
+      sign: 1,
+    },
+  ] as const)
+    test(`« ${name} » fait le même pas que sa touche`, async ({ page }) => {
+      const start = await picture(page)
+      await button(page, name).click()
+      const pressed = await picture(page)
+      expect(Math.sign(pressed[side] - start[side])).toBe(sign)
+      await page.getByRole('application').focus()
+      await page.keyboard.press(back)
+      expect((await picture(page))[side]).toBeCloseTo(start[side], 2)
+      await page.keyboard.press(key)
+      expect((await picture(page))[side]).toBeCloseTo(pressed[side], 2)
+    })
+
+  test('en butée, un Bouton le dit, garde le focus, et se rouvre', async ({ page }) => {
+    const reduce = button(page, 'Réduire l’image')
+    const right = button(page, 'Déplacer l’image vers la droite')
+    await expect(reduce).toHaveAttribute('aria-disabled', 'false')
+    await reduce.focus()
+    for (let i = 0; i < 6; i++) await page.keyboard.press('Enter')
+    await expect(reduce).toHaveAttribute('aria-disabled', 'true')
+    await expect(reduce).toBeFocused()
+    await expect(right).toHaveAttribute('aria-disabled', 'true')
+    await button(page, 'Agrandir l’image').click()
+    await expect(reduce).toHaveAttribute('aria-disabled', 'false')
+    await expect(right).toHaveAttribute('aria-disabled', 'false')
+  })
+
+  test('deux doigts qui s’écartent agrandissent l’image', async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, hasTouch: true })
+    const page = await context.newPage()
+    await page.goto('/exemples/outils/envoi-de-fichier/recadrage/')
+    await expect(page.locator('html')).toHaveAttribute('data-ready', 'true')
+    const start = await picture(page)
+    const frame = await page.getByRole('application').boundingBox()
+    if (!frame) throw new Error('le cadre ne se voit pas')
+    const [cx, y] = [frame.x + frame.width / 2, frame.y + frame.height / 2]
+    const fingers = (apart: number) => [
+      { x: cx - apart, y, id: 0 },
+      { x: cx + apart, y, id: 1 },
+    ]
+    const cdp = await context.newCDPSession(page)
+    const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', apart?: number) =>
+      cdp.send('Input.dispatchTouchEvent', { type, touchPoints: apart ? fingers(apart) : [] })
+    await touch('touchStart', 40)
+    await touch('touchMove', 60)
+    await touch('touchEnd')
+    expect((await picture(page)).width).toBeGreaterThan(start.width * 1.3)
+    await context.close()
+  })
+})
+
+test('en agenda, un chargement échoué ne montre que le mois et l’Avis', async ({ page }) => {
+  test.skip(!covers('calendrier-mensuel'), 'la vérification ne porte pas sur le Calendrier')
+  await page.setViewportSize({ width: 390, height: 800 })
+  await page.goto('/exemples/outils/calendrier-mensuel/erreur/')
+  await expect(page.locator('html')).toHaveAttribute('data-ready', 'true')
+  await expect(page.getByRole('alert')).toBeVisible()
+  // Ni semaine ni « Rien cette semaine. » : le seul titre est celui du mois.
+  await expect(page.getByRole('heading')).toHaveText(['Décembre 2026'])
+  await expect(page.getByText('Rien cette semaine.')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Afficher le mois suivant' })).toBeVisible()
+})
+
 test.describe('un écran entier dans la page de sa Fiche', () => {
   test.skip(!covers('enveloppe'), 'la vérification ne porte pas sur l’Enveloppe')
 

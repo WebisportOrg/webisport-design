@@ -130,35 +130,83 @@ function image(upload) {
   }
 }
 
+/** Un pas du recadrage : vers la droite, vers le bas, et d'agrandissement. */
+const STEPS = {
+  ArrowLeft: [-2, 0, 0],
+  ArrowRight: [2, 0, 0],
+  ArrowUp: [0, -2, 0],
+  ArrowDown: [0, 2, 0],
+  '+': [0, 0, 0.1],
+  '=': [0, 0, 0.1],
+  '-': [0, 0, -0.1],
+  '−': [0, 0, -0.1],
+}
+
 /** Le cadre du recadrage : l'image glisse sous lui, sans jamais découvrir son bord. */
 function crop(frame) {
   const picture = frame.querySelector('img')
+  const buttons = frame.parentElement.querySelectorAll('[data-crop]')
   let x = 0
   let y = 0
   let zoom = 1
+  /** Où mène un pas, d'une touche ou du Bouton qui fait comme elle. */
+  const stepOf = (key) => {
+    const [toX, toY, toZoom] = STEPS[key]
+    return [x + toX, y + toY, zoom + toZoom]
+  }
+  /** La position demandée, ramenée à ce que le cadre permet. */
+  const within = (nextX, nextY, nextZoom) => {
+    // Au centième : des pas de 0,1 ramènent exactement à 1, et un pincement reste fluide.
+    const toZoom = Math.min(3, Math.max(1, Math.round(nextZoom * 100) / 100))
+    const limit = (toZoom - 1) * 50
+    const clamp = (value) => Math.min(limit, Math.max(-limit, value))
+    return [clamp(nextX), clamp(nextY), toZoom]
+  }
   const place = (nextX, nextY, nextZoom = zoom) => {
-    zoom = Math.min(3, Math.max(1, nextZoom))
-    const limit = (zoom - 1) * 50
-    x = Math.min(limit, Math.max(-limit, nextX))
-    y = Math.min(limit, Math.max(-limit, nextY))
+    ;[x, y, zoom] = within(nextX, nextY, nextZoom)
     for (const [name, value] of Object.entries({ x, y, zoom }))
       picture.style.setProperty(`--${name}`, value)
+    // Un Bouton en butée le dit, sans `disabled`, qui lui ferait perdre le focus.
+    for (const button of buttons) {
+      const [toX, toY, toZoom] = within(...stepOf(button.dataset.crop))
+      button.ariaDisabled = String(toX === x && toY === y && toZoom === zoom)
+    }
   }
   // Un peu agrandie au départ, pour qu'elle se déplace dans les deux sens.
   place(0, 0, 1.4)
-  const MOVES = { ArrowLeft: [-2, 0], ArrowRight: [2, 0], ArrowUp: [0, -2], ArrowDown: [0, 2] }
-  const ZOOMS = { '+': 0.1, '=': 0.1, '-': -0.1, '−': -0.1 }
+  for (const button of buttons)
+    button.addEventListener('click', () => place(...stepOf(button.dataset.crop)))
   frame.addEventListener('keydown', (e) => {
-    const move = MOVES[e.key]
-    if (move) place(x + move[0], y + move[1])
-    else if (ZOOMS[e.key]) place(x, y, zoom + ZOOMS[e.key])
-    else return
+    if (!(e.key in STEPS)) return
+    place(...stepOf(e.key))
     e.preventDefault()
   })
-  frame.addEventListener('pointerdown', (e) => frame.setPointerCapture(e.pointerId))
+  // Un pointeur glisse l'image ; deux doigts l'agrandissent, selon leur écart.
+  const pointers = new Map()
+  let pinch
+  const gap = () => {
+    const [a, b] = [...pointers.values()]
+    return Math.hypot(a.x - b.x, a.y - b.y)
+  }
+  frame.addEventListener('pointerdown', (e) => {
+    frame.setPointerCapture(e.pointerId)
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    pinch = pointers.size === 2 ? { gap: gap(), zoom } : undefined
+  })
   frame.addEventListener('pointermove', (e) => {
-    if (!frame.hasPointerCapture(e.pointerId)) return
-    place(x + (e.movementX / frame.clientWidth) * 100, y + (e.movementY / frame.clientHeight) * 100)
+    const last = pointers.get(e.pointerId)
+    if (!last) return
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (pinch) place(x, y, (pinch.zoom * gap()) / pinch.gap)
+    else if (pointers.size === 1)
+      place(
+        x + ((e.clientX - last.x) / frame.clientWidth) * 100,
+        y + ((e.clientY - last.y) / frame.clientHeight) * 100,
+      )
+  })
+  frame.addEventListener('lostpointercapture', (e) => {
+    pointers.delete(e.pointerId)
+    pinch = undefined
   })
   frame.addEventListener(
     'wheel',

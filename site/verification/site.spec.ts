@@ -159,8 +159,8 @@ test.describe('les visuels des Fondations', () => {
   })
 
   test('les quatre arrondis se voient là où leur emploi est écrit', async ({ page }) => {
-    on('/outils/bouton/')
-    await page.goto('/outils/bouton/')
+    on('/socle/espacement/')
+    await page.goto('/socle/espacement/')
     const radii = page.getByRole('list', { name: 'Les arrondis' }).getByRole('listitem')
     await expect(radii).toHaveCount(4)
     await expect(
@@ -292,6 +292,10 @@ test.describe('le site entier', () => {
     )
     await expect(row('chrome').getByRole('link')).toHaveAttribute('href', /^\/socle\/couleur\/#/)
     await expect(row('space-8').getByRole('link')).toHaveAttribute('href', /^\/socle\/espacement\//)
+    await expect(row('radius-control').getByRole('link')).toHaveAttribute(
+      'href',
+      '/socle/espacement/#les-arrondis',
+    )
     const sample = row('chrome').locator('[data-kind="color"]')
     // La couleur peinte est celle qui est écrite à côté.
     await expect(row('chrome')).toContainText('#004aad')
