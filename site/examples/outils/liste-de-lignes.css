@@ -1,0 +1,108 @@
+@import "./carte.css";
+@import "./champ.css";
+@import "./bouton.css";
+@import "./annonce.css";
+
+.ws-line-list {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-16);
+  position: relative;
+}
+
+.ws-line-list__lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ws-line-list__line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ws-space-16);
+  padding: var(--ws-space-16) 0;
+}
+
+.ws-line-list__line:first-child {
+  padding-top: 0;
+}
+
+.ws-line-list__line:last-child {
+  padding-bottom: 0;
+}
+
+.ws-line-list__line + .ws-line-list__line {
+  border-top: 1px solid var(--ws-line);
+}
+
+.ws-line-list__text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ws-line-list__origin,
+.ws-line-list__empty {
+  color: var(--ws-text-muted);
+}
+
+/* La première ligne du texte se centre sur les gestes. */
+.ws-line-list__line:has(.ws-line-list__actions) .ws-line-list__text {
+  padding-block: calc((var(--ws-control-height-compact) - var(--ws-line-height-body-dense)) / 2);
+}
+
+.ws-line-list__actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--ws-space-8);
+}
+
+/* L'Ajout : son Bouton à côté du Champ, à la hauteur de la saisie. */
+.ws-line-list__add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--ws-space-4) var(--ws-space-8);
+}
+
+.ws-line-list__add .ws-text-field {
+  display: contents;
+}
+
+.ws-line-list__add :is(.ws-field__label, .ws-field__error) {
+  grid-column: 1 / -1;
+}
+
+.ws-line-list__add .ws-text-field__input {
+  grid-row: 2;
+  grid-column: 1;
+}
+
+.ws-line-list__add .ws-button {
+  grid-row: 2;
+  grid-column: 2;
+}
+
+/* En colonne étroite, les gestes passent sous le texte, et « Ajouter » sous le Champ. */
+@container (width < 480px) {
+  .ws-line-list__line {
+    flex-direction: column;
+    gap: var(--ws-space-8);
+  }
+
+  .ws-line-list__line:has(.ws-line-list__actions) .ws-line-list__text {
+    padding-block: 0;
+  }
+
+  .ws-line-list__add {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ws-line-list__add .ws-button {
+    grid-row: 4;
+    grid-column: 1;
+    justify-self: start;
+    margin-top: var(--ws-space-4);
+  }
+}

@@ -1,0 +1,81 @@
+@import "./bouton.css";
+@import "./table.css";
+@import "./graphe-des-blocages.css";
+
+.ws-view-switch {
+  --segment-height: var(--ws-control-height);
+  display: inline-flex;
+  width: fit-content;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ws-field-border);
+  border-radius: var(--ws-radius-control);
+  background: var(--ws-surface);
+}
+
+.ws-view-switch:hover:has(.ws-view-switch__segment:hover > :not(:checked)) {
+  border-color: var(--ws-text);
+}
+
+.ws-view-switch--compact {
+  --segment-height: var(--ws-control-height-compact);
+}
+
+/* Le libellé couvre tout le segment, et son radio natif reste dessous, masqué à l'œil. */
+.ws-view-switch__segment {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-8);
+  min-width: var(--ws-target-pointer);
+  /* Le filet du cadre compte dans la hauteur. */
+  min-height: calc(var(--segment-height) - 2px);
+  padding: 0 var(--ws-space-12);
+  color: var(--ws-text);
+  font-size: var(--ws-font-size-body-dense);
+  font-weight: var(--ws-font-weight-semibold);
+  line-height: var(--ws-line-height-body-dense);
+  transition: background-color var(--ws-duration-fast);
+  cursor: pointer;
+}
+
+.ws-view-switch__segment + .ws-view-switch__segment {
+  border-left: 1px solid var(--ws-field-border);
+}
+
+.ws-view-switch__segment:has(:checked) {
+  background: var(--ws-theme-tint);
+  color: var(--ws-colored-text);
+}
+
+.ws-view-switch__segment:has(:checked:focus-visible) {
+  z-index: 1;
+  outline: var(--ws-focus-width) solid var(--ws-focus);
+  outline-offset: var(--ws-focus-offset);
+  border-radius: var(--ws-radius-control);
+  box-shadow: 0 0 0 var(--ws-focus-offset) var(--ws-focus-backing);
+}
+
+/* L'icône est au contour, pleine sur le segment choisi. */
+.ws-view-switch__segment:has(:checked) .ws-view-switch__icon,
+.ws-view-switch__segment:not(:has(:checked)) .ws-view-switch__icon--chosen {
+  display: none;
+}
+
+/* La ligne des actions de la vue, au-dessus d'elle, à droite. */
+.ws-view-switch-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ws-space-8);
+}
+
+/* En contraste forcé, la Teinte du Thème disparaît : le segment choisi garde un filet. */
+@media (forced-colors: active) {
+  .ws-view-switch__segment:has(:checked) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

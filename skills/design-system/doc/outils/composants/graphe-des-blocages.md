@@ -31,6 +31,8 @@ Le Graphe des blocages montre les Tâches d'un Chantier de Webigestion par vague
 4. **Flèches** : une par blocage, du bord droit de la Tâche qui bloque au bord gauche de la Tâche bloquée, avec sa pointe ; trait de 1,5 px en `line-strong`, plein si la Tâche qui bloque est À faire ou En cours, tireté si elle est terminée. Elles n'ont aucun relief. Dessinées dans un SVG posé sous les Tâches, décoratif.
 5. **Zone** : les colonnes et les flèches, dans une zone qui défile à l'horizontale quand les colonnes dépassent la largeur.
 
+<!-- exemple graphe-des-blocages:vagues -->
+
 ## Variantes
 
 Une seule. Les Tâches portent trois marquages, que le Support donne :
@@ -43,6 +45,8 @@ Une seule. Les Tâches portent trois marquages, que le Support donne :
 
 Une Tâche Faite ou Écartée (terminée) n'est jamais atténuée par l'opacité, qui ferait passer son texte sous le contraste exigé : le fond `background`, l'absence de relief et son Statut la disent. Le Statut porte toujours son icône. Faisable ne se dit jamais par la seule couleur : le filet double et le Statut la disent ensemble.
 
+<!-- exemple graphe-des-blocages:marquages -->
+
 ## États
 
 | État | Rendu |
@@ -53,6 +57,8 @@ Une Tâche Faite ou Écartée (terminée) n'est jamais atténuée par l'opacité
 | Chargement | un [Squelette](squelette.md) de trois colonnes de blocs |
 | Aucune Tâche | l'[État vide](etat-vide.md) de l'onglet, quelle que soit la vue choisie |
 | Tâche ouverte dans le Panneau | le Graphe se resserre à côté du Panneau et défile en largeur ; le libellé de la Tâche montrée porte `aria-current="true"` ; sous 1280 px de fenêtre, la fiche prend la page et le Graphe n'est plus rendu (Fiche [Panneau](panneau.md)) |
+
+<!-- exemple graphe-des-blocages:chargement -->
 
 ## Comportement
 

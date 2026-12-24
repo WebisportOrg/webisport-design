@@ -11,7 +11,7 @@ resume: Un texte en lecture seule, montré en entier et sélectionnable, à coll
 
 ## Usage
 
-Le Texte à copier montre un texte préparé pour être collé ailleurs : l'invite à coller dans T3 Code, Claude Code ou Codex, dans la Fenêtre des points d'entrée d'un Chantier de Webigestion (« Ouvrir avec un Agent », « Faire avancer par un Agent », « Confier à un Agent », #36) ; le message préparé par l'assistant du tableau de bord. Il remplace « Copier le message » d'`assistant.js` et sa copie écrite à la main.
+Le Texte à copier montre un texte préparé pour être collé ailleurs : l'invite à coller dans T3 Code, Claude Code ou Codex, dans la Fenêtre des points d'entrée d'un Chantier de Webigestion (« Ouvrir avec un Agent », « Faire avancer par un Agent », « Confier à un Agent », #36) ; le message préparé par l'assistant du tableau de bord.
 
 - **Une valeur qu'on modifie** est un [Champ](champ.md). Le Texte à copier n'est jamais un Champ désactivé ou en lecture seule : sa Fiche l'interdit, et un champ grisé se lit comme indisponible.
 - **Une valeur qu'on lit sans la copier** s'écrit en texte, dans une [Liste de définitions](liste-de-definitions.md).
@@ -30,6 +30,8 @@ Dans une [Fenêtre](fenetre.md), le Texte à copier est dans le corps, avec son 
 
 En colonne étroite, l'aide passe au-dessus du Bouton, qui reste aligné à droite.
 
+<!-- exemple texte-a-copier:invite -->
+
 ## Variantes
 
 Une seule. L'appelant fixe le libellé, l'aide, le libellé du Bouton et le texte de l'Annonce de succès.
@@ -46,6 +48,10 @@ Une seule. L'appelant fixe le libellé, l'aide, le libellé du Bouton et le text
 | Focus | l'anneau `focus` du Bouton, ou du bloc quand il défile |
 | Chargement | un [Squelette](squelette.md) de la hauteur de trois lignes à la place du bloc ; le Bouton paraît avec le texte |
 
+<!-- exemple texte-a-copier:long -->
+
+<!-- exemple texte-a-copier:chargement -->
+
 ## Comportement
 
 - **Copier** : le Bouton écrit dans le presse-papiers le texte exact du bloc, tel qu'il est enregistré, sans les replis de l'affichage ni saut de ligne ajouté (API Presse-papiers du navigateur). Le focus reste sur le Bouton.
@@ -54,6 +60,8 @@ Une seule. L'appelant fixe le libellé, l'aide, le libellé du Bouton et le text
 - **Sélection** : le texte se sélectionne comme un texte de la page, en partie ou en entier ; un double clic sélectionne un mot, un triple clic un paragraphe.
 - **Défilement** : au-delà de 12 lignes, la molette, le doigt ou les flèches du clavier (le bloc ayant le focus) font défiler le bloc.
 - **Mouvement** : aucun ; le Bouton ne se transforme pas en coche.
+
+<!-- exemple texte-a-copier:echec -->
 
 ## Rédaction
 
@@ -122,5 +130,9 @@ Les contrastes du Bouton et de l'Annonce sont dans leurs Fiches. Le passage au l
 
 | Plateforme | Nom | Où vit le code | Élément |
 |---|---|---|---|
-| PHP | `.ws-copyable-text` | le plugin : le rendu dans `include/dashboard/components/`, la copie dans `assets/dist/js/dashboard/components/`, à la place de celle d'`assistant.js` ; la feuille du tableau de bord pour les styles | un `<div>` de texte, un `<button>` natif ; `navigator.clipboard.writeText` |
+| PHP | `.ws-copyable-text` | le plugin : le rendu dans `include/dashboard/components/`, la copie dans `assets/dist/js/dashboard/components/` ; la feuille du tableau de bord pour les styles | un `<div>` de texte, un `<button>` natif ; `navigator.clipboard.writeText` |
 | React | `<CopyableText label="Invite" text={invite} copyLabel="Copier l'invite" copiedMessage="Invite copiée" help="…" />` | Webigestion ; le paquet ne livre aucun Composant React (ADR 0011) | un `<div>` de texte, un `<button>` natif (ADR 0013) ; aucune primitive de Base UI ; l'Annonce de Webigestion |
+
+## Migration
+
+Le Texte à copier remplace « Copier le message » d'`assistant.js`, dans le tableau de bord, et sa copie écrite à la main.

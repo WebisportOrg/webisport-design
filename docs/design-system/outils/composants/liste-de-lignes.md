@@ -30,6 +30,8 @@ La Liste de lignes se pose dans une [Carte](carte.md), sous un [Titre de section
 5. **Ajout** : au pied de la liste, à `space-16` sous la dernière ligne, un [Champ](champ.md) de texte court, à libellé visible (« Ajouter une question »), et à sa droite un Bouton secondaire « Ajouter », à la Teinte du Thème, précédé de l'icône `add`. Pas de Fenêtre.
 6. **Vide** : une phrase en `text-muted` à la place de la liste, donnée par l'appelant (« Rien d'écarté pour l'instant. »), au-dessus de l'Ajout.
 
+<!-- exemple liste-de-lignes:saisie -->
+
 ## Variantes
 
 | Variante | Pour | Ce qui change |
@@ -39,7 +41,11 @@ La Liste de lignes se pose dans une [Carte](carte.md), sous un [Titre de section
 
 Le Support fixe les gestes d'une liste : « Retirer » seul, ou « Retirer » et un geste métier (« En faire une Tâche »). Il n'y en a jamais plus de deux.
 
+<!-- exemple liste-de-lignes:lecture -->
+
 **Colonne étroite** : quand le conteneur passe sous 480 px (requête de conteneur), les gestes passent sous le texte, alignés à gauche, à `space-8` de lui ; le texte prend toute la largeur. Le texte n'est jamais écrasé par les gestes. Le Bouton « Ajouter » passe de même sous le Champ.
+
+<!-- exemple liste-de-lignes:etroite -->
 
 ## États
 
@@ -54,6 +60,8 @@ Le Support fixe les gestes d'une liste : « Retirer » seul, ou « Retirer » et
 | Retrait échoué | la ligne reste, et une Annonce au ton erreur dit quoi faire |
 | Vide | la phrase de l'appelant, et l'Ajout |
 | Lecture | le texte et les mentions, sans gestes |
+
+<!-- exemple liste-de-lignes:etats -->
 
 ## Comportement
 
