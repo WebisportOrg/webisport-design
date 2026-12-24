@@ -7,7 +7,7 @@
 // le seuil). La Gamme se lit dans le chemin de la Fiche : `outils/`, `publication/`, sinon le
 // Socle, qui ne nomme que des primitifs. Copié de Katalyx (`chaine/fondations.ts`, v0.2.1) puis
 // adapté : pas de colonnes Clair et Sombre.
-import { contrastOf } from './contrast.ts'
+import { contrastOf, writtenRatio } from './contrast.ts'
 import { isPrimitive, type Range, type Source, type Token } from './lire.ts'
 import { cssValue } from './sorties.ts'
 
@@ -43,9 +43,6 @@ const lineOf = (c: string[]) => `|${c.map((x) => (x ? ` ${x} ` : ' ')).join('|')
 /** La Gamme d'une Fiche, lue dans son chemin relatif à `docs/design-system/`. */
 export const rangeOf = (path: string): Range | undefined =>
   /^(outils|publication)\//.exec(path)?.[1] as Range | undefined
-
-/** Un ratio de contraste comme l'écrit la doc : tronqué au centième, jamais arrondi vers le haut. */
-const writtenRatio = (r: number) => `${(Math.floor(r * 100) / 100).toFixed(2).replace('.', ',')}:1`
 
 /** Un seuil rédigé (`4,5:1`, `3:1`), ou `undefined` s'il est illisible. */
 function readThreshold(cell: string): number | undefined {

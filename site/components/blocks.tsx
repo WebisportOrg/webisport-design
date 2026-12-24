@@ -1,12 +1,13 @@
 // Le rendu des blocs d'une Fiche, tels que le module de lecture les donne. Le HTML vient du texte des
 // Fiches, converti au build : le site n'en écrit pas d'autre.
 //
-// Ajouter une sorte de bloc : un `case` de plus dans `RenderBlock`. Un visuel de Fondation (#85)
-// prendra la place d'un bloc `tokens`, choisi par sa famille.
+// Ajouter une sorte de bloc : un `case` de plus dans `RenderBlock`. Le visuel d'une Fondation se choisit
+// par la famille de son tableau de jetons (`foundations/index.tsx`).
 import type { CSSProperties } from 'react'
 import { foundationOf, ruleAddress, term } from '../lib/data.ts'
 import type { Block, Level, Part, Rule, Table } from '../lib/sheet.ts'
 import { ExampleFigure } from './example.tsx'
+import { visualOf } from './foundations/index.tsx'
 
 /** Où la doc explique les trois niveaux. */
 export const LEVELS_ADDRESS = '/socle/regles/#les-niveaux'
@@ -202,8 +203,16 @@ export function RenderBlock({
       )
     case 'rules':
       return <Rules rules={block.rules} anchored={anchored} />
-    case 'tokens':
-      return <TableOf table={block.table} label={title} tokensOf={part} />
+    case 'tokens': {
+      const { Visual, replaces } = visualOf(block) ?? {}
+      const props = { table: block.table, part, label: title }
+      return (
+        <>
+          {Visual && <Visual {...props} />}
+          {!replaces && <TableOf table={block.table} label={title} tokensOf={part} />}
+        </>
+      )
+    }
     case 'table':
       return <TableOf table={block.table} label={title} />
     case 'code':

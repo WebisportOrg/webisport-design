@@ -1,11 +1,13 @@
-// L'Accueil, provisoire jusqu'à l'habillage retenu (#85) : ce qu'est le design system, ses chiffres
-// clés, par où commencer, l'index complet des trois parties et la dernière version.
+// L'Accueil (récit 51) : ce qu'est le design system, ses chiffres clés, par où commencer selon ce qu'on
+// vient faire, un même écran sous chaque Club, l'index complet des trois parties et la dernière version.
 
+import { frameOf, PageThemePicker } from '../components/example.tsx'
+import { Frame } from '../components/example-frame.tsx'
 import { Icon, type IconName } from '../components/icon.tsx'
 import { KIND_NAMES, PART_NAMES } from '../components/labels.ts'
 import { dateOf, ReleasesFallback } from '../components/releases.tsx'
 import { Shell } from '../components/shell.tsx'
-import { ENTRIES, RELEASES, term } from '../lib/data.ts'
+import { ENTRIES, RELEASES, TASKS, term } from '../lib/data.ts'
 import { KINDS, type Kind, PARTS, type Part, VERSION } from '../lib/sheet.ts'
 
 const ICONS: Record<Kind, IconName> = {
@@ -14,28 +16,28 @@ const ICONS: Record<Kind, IconName> = {
   modele: 'view_quilt',
 }
 
-const STARTS: [string, string, string][] = [
+const UNDERSTAND: [string, string, string][] = [
+  ['Les Principes', '/principes/', 'Lisible, fiable, fier : l’intention, avant les règles.'],
   [
-    'Voir ce qui bloque',
+    'Les Thèmes de Club',
+    '/themes-de-club/',
+    'Deux couleurs entrent, un Thème lisible sort. Essayez les vôtres.',
+  ],
+  [
+    'Ce qui bloque',
     '/socle/toutes-les-regles/#floor',
-    'Les règles Floor valent pour tout Support. Quand l’une échoue, le travail s’arrête.',
+    'Les règles Floor valent pour tout Support, sans exception.',
   ],
   [
-    'Choisir un Composant',
-    '/outils/#composant',
-    'Chaque Fiche dit quand l’employer, ses variantes, ses états, et son nom en Flutter, PHP et React.',
-  ],
-  [
-    'Comprendre le Thème d’un Club',
-    '/socle/couleur/#le-thème-de-club',
-    'Un Club choisit deux couleurs ; le design system en calcule le reste.',
-  ],
-  [
-    'Retrouver le sens d’un mot',
+    'Le Glossaire',
     '/glossaire/',
     'Gamme, Lavis, Thème résolu : chaque mot a une seule définition.',
   ],
+  ['Contribuer', '/contribuer/', 'Quand un besoin devient un Composant, et comment le proposer.'],
 ]
+
+/** L'écran que l'Accueil montre sous chaque Club. */
+const SCREEN = { component: 'accueil', example: 'tableau-de-bord' }
 
 const written = (part: Part | undefined, kind: Kind) =>
   ENTRIES.filter((e) => e.address && e.kind === kind && (!part || e.part === part))
@@ -89,11 +91,11 @@ export default function Home() {
             Publication, qu’on lit.
           </p>
           <p className="home-actions">
-            <a className="site-button" data-variant="primary" href="#bien-demarrer">
+            <a className="site-button" data-variant="primary" href="/bien-demarrer/">
               Bien démarrer
             </a>
-            <a className="site-button" href="#toutes-les-fiches">
-              Voir toutes les Fiches
+            <a className="site-button" href="/principes/">
+              Lire les Principes
             </a>
           </p>
         </div>
@@ -110,18 +112,48 @@ export default function Home() {
           ))}
         </ul>
 
-        <section className="home-section" aria-labelledby="bien-demarrer">
-          <h2 id="bien-demarrer" className="site-section__title">
-            <span className="site-section__name">Bien démarrer</span>
+        <div className="home-ways">
+          <section className="site-card" aria-labelledby="bien-demarrer">
+            <h2 id="bien-demarrer" className="site-section__title">
+              <span className="site-section__name">Ce que vous venez faire</span>
+            </h2>
+            <ul className="site-links">
+              {TASKS.map(({ slug, address, name, when }) => (
+                <li key={slug}>
+                  <a href={address}>{name}</a>
+                  <p>{when}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className="site-card" aria-labelledby="comprendre">
+            <h2 id="comprendre" className="site-section__title">
+              <span className="site-section__name">Comprendre</span>
+            </h2>
+            <ul className="site-links">
+              {UNDERSTAND.map(([title, address, text]) => (
+                <li key={address}>
+                  <a href={address}>{title}</a>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <section className="home-section" aria-labelledby="un-meme-ecran">
+          <h2 id="un-meme-ecran" className="site-section__title">
+            <span className="site-section__name">Un même écran, sous chaque Club</span>
           </h2>
-          <ul className="home-starts">
-            {STARTS.map(([title, address, text]) => (
-              <li key={address}>
-                <a href={address}>{title}</a>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ul>
+          <p className="site-text">
+            Un Club donne deux couleurs et son Écusson. La structure, les polices et la lisibilité
+            ne changent pas : choisissez un Thème, et regardez l’Accueil d’un tableau de bord le
+            prendre.
+          </p>
+          <PageThemePicker />
+          <div className="site-preview home-screen">
+            <Frame {...frameOf('outils', SCREEN)} />
+          </div>
         </section>
 
         <section className="home-section" aria-labelledby="toutes-les-fiches">

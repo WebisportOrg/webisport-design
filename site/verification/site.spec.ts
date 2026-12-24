@@ -1,10 +1,17 @@
 // Le site construit (couture de test n° 3 de la spec #78) : ce qu'une personne trouve en l'ouvrant.
-// Les liens sont jugés à part (`links.ts`). Limitée à des Fiches, la vérification n'ouvre que leurs
-// pages ; les exemples (#81) auront leur propre fichier, `examples.spec.ts`.
+// Les liens sont jugés à part (`links.ts`), les exemples dans `examples.spec.ts`, l'outil à deux couleurs
+// dans `themes.spec.ts`. Limitée à des pages, la vérification n'ouvre qu'elles.
 import { expect, type Page, test } from '@playwright/test'
 import designPackage from '../../packages/design/package.json' with { type: 'json' }
 import { axeViolations } from './axe.ts'
-import { ALL_ENTRIES, IS_FULL, SHEETS } from './scope.ts'
+import {
+  ALL_ENTRIES,
+  asksPage,
+  HANDWRITTEN,
+  type HandwrittenPage,
+  IS_FULL,
+  SHEETS,
+} from './scope.ts'
 
 const { version } = designPackage
 
@@ -36,6 +43,168 @@ test.describe('chaque Fiche a sa page', () => {
       await expect(toc.getByRole('listitem')).toHaveCount(sections)
       expect(await axeViolations(page)).toEqual([])
     })
+})
+
+test.describe('les pages écrites à la main', () => {
+  for (const [name, addresses] of Object.entries(HANDWRITTEN) as [HandwrittenPage, string[]][])
+    for (const address of addresses)
+      test(`${address} : ses rubriques, sa place dans la navigation, et rien pour axe`, async ({
+        page,
+      }) => {
+        test.skip(!asksPage(name), 'la vérification ne porte pas sur cette page')
+        await page.goto(address)
+        await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
+        const toc = page.getByRole('navigation', { name: 'Sur cette page' })
+        const sections = page.getByRole('main').getByRole('heading', { level: 2 })
+        await expect(toc.getByRole('listitem')).toHaveCount(await sections.count())
+        expect(await axeViolations(page)).toEqual([])
+        await page.setViewportSize({ width: 390, height: 844 })
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+          'la page défile de côté',
+        ).toBeLessThanOrEqual(390)
+      })
+
+  test('« Bien démarrer » mène à chaque tâche, dont la commande se copie à la version du site', async ({
+    page,
+    context,
+  }) => {
+    test.skip(!asksPage('bien-demarrer'), 'la vérification ne porte pas sur cette page')
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await page.goto('/')
+    await page.getByRole('banner').getByRole('link', { name: 'Bien démarrer' }).click()
+    const tasks = page.getByRole('region', { name: /^Quelle est votre tâche/ })
+    await expect(tasks.getByRole('link')).toHaveCount(5)
+    await tasks.getByRole('link', { name: 'Un écran du tableau de bord' }).click()
+    // Le Bouton n'agit qu'une fois la page chargée : un clic sur un lien ne l'attend pas.
+    await page.waitForURL('**/tableau-de-bord/')
+    const pin = page.getByRole('region', { name: 'Épingler le paquet' })
+    await pin.getByRole('button', { name: /^Copier/ }).click()
+    await expect(pin.getByRole('status')).toHaveText('Code copié')
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      `npm install --save-dev --save-exact @webisport/design@${version}`,
+    )
+  })
+
+  test('Néo ne guide que dans « Bien démarrer », et jamais en tête', async ({ page }) => {
+    test.skip(!asksPage('bien-demarrer'), 'la vérification ne porte pas sur cette page')
+    const guide = page.getByRole('img', { name: 'Néo, le guide de Webisport' })
+    await page.goto('/bien-demarrer/')
+    await expect(guide).toBeVisible()
+    expect((await guide.boundingBox())?.width).toBeGreaterThanOrEqual(96)
+    const [title, first] = await Promise.all([
+      page.getByRole('heading', { level: 1 }).boundingBox(),
+      page.getByRole('heading', { level: 2 }).first().boundingBox(),
+    ])
+    expect((await guide.boundingBox())?.y).toBeGreaterThan((title?.y ?? 0) + (first?.y ?? 0))
+    for (const address of [
+      '/',
+      '/themes-de-club/',
+      '/contribuer/',
+      '/bien-demarrer/webigestion/',
+    ]) {
+      await page.goto(address)
+      await expect(page.locator('img[src*="neo"]'), address).toHaveCount(0)
+    }
+  })
+})
+
+test.describe('les visuels des Fondations', () => {
+  const on = (address: string) =>
+    test.skip(
+      !SHEETS.some((e) => e.address === address),
+      'la vérification ne porte pas sur cette Fiche',
+    )
+
+  test('une couleur se peint à la valeur écrite, et chaque paire se rend avec son verdict', async ({
+    page,
+  }) => {
+    on('/socle/couleur/')
+    await page.goto('/socle/couleur/')
+    const main = page.getByRole('main')
+    const swatch = main
+      .getByRole('listitem')
+      .filter({ has: page.getByText('color.webisport.night') })
+    await expect(swatch).toContainText('#0a286e')
+    await expect(swatch.locator('[aria-hidden]').first()).toHaveCSS(
+      'background-color',
+      'rgb(10, 40, 110)',
+    )
+    const pairs = main.getByRole('group', { name: 'Tableau, Accessibilité' })
+    const row = pairs.getByRole('row').filter({ hasText: 'color.neutral.300' })
+    await expect(row).toContainText('1,76:1')
+    await expect(row.getByText('Non', { exact: true })).toBeVisible()
+  })
+
+  test('une taille de texte et un écart se montrent à leur mesure', async ({ page }) => {
+    on('/socle/typographie/')
+    await page.goto('/socle/typographie/')
+    const size = page.getByRole('listitem').filter({ hasText: 'dimension.font-size-display-30' })
+    await expect(size.getByText('A.S. Port-Lavande reçoit')).toHaveCSS('font-size', '30px')
+    await page.goto('/socle/espacement/')
+    const space = page.getByRole('listitem').filter({ hasText: 'dimension.space-24' })
+    const gap = space.locator('[aria-hidden] > span').nth(1)
+    expect((await gap.boundingBox())?.width).toBe(24)
+  })
+
+  test('les quatre arrondis se voient là où leur emploi est écrit', async ({ page }) => {
+    on('/outils/bouton/')
+    await page.goto('/outils/bouton/')
+    const radii = page.getByRole('list', { name: 'Les arrondis' }).getByRole('listitem')
+    await expect(radii).toHaveCount(4)
+    await expect(
+      radii.filter({ hasText: 'radius-card' }).locator('[aria-hidden] > span'),
+    ).toHaveCSS('border-top-left-radius', '8px')
+  })
+
+  test('les Signatures suivent le Thème choisi', async ({ page }) => {
+    on('/socle/signatures/')
+    await page.goto('/socle/signatures/')
+    const winner = page.getByText('3', { exact: true })
+    await expect(winner).toHaveCSS('background-color', 'rgb(0, 74, 173)')
+    await page.getByRole('combobox', { name: 'Thème des exemples' }).selectOption('Vert et blanc')
+    await expect(winner).toHaveCSS('background-color', 'rgb(14, 124, 58)')
+  })
+
+  test.describe('le mouvement', () => {
+    const player = (page: Page) => page.getByRole('listitem').filter({ hasText: 'duration.slow' })
+    const x = async (page: Page) =>
+      (await player(page).locator('[data-there]').boundingBox())?.x ?? 0
+
+    test('ne se joue qu’à la demande, au clavier aussi', async ({ browser, baseURL }) => {
+      on('/socle/mouvement/')
+      const context = await browser.newContext({ reducedMotion: 'no-preference', baseURL })
+      const page = await context.newPage()
+      await page.goto('/socle/mouvement/')
+      await expect(page.getByRole('status').filter({ hasText: 'Rien ne bouge' })).toBeVisible()
+      expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
+      const before = await x(page)
+      const button = player(page).getByRole('button', { name: /^Jouer/ })
+      await button.focus()
+      await page.keyboard.press('Enter')
+      const durations = await page.evaluate(() =>
+        document
+          .getAnimations()
+          .filter((a) => a instanceof CSSTransition && a.transitionProperty === 'translate')
+          .map((a) => a.effect?.getTiming().duration),
+      )
+      expect(durations).toEqual([280])
+      await expect.poll(() => x(page)).toBeGreaterThan(before + 100)
+      await context.close()
+    })
+
+    test('est instantané sous le mouvement réduit, et la page le dit', async ({ page }) => {
+      on('/socle/mouvement/')
+      await page.goto('/socle/mouvement/')
+      await expect(page.getByText('Votre système demande moins de mouvement')).toBeVisible()
+      const before = await x(page)
+      await player(page)
+        .getByRole('button', { name: /^Jouer/ })
+        .click()
+      expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
+      expect(await x(page)).toBeGreaterThan(before + 100)
+    })
+  })
 })
 
 test.describe('le site entier', () => {

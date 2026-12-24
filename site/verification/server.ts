@@ -1,6 +1,6 @@
 // Le serveur du site construit : les fichiers de `site/out/`, comme GitHub Pages les sert
 // (`/socle/couleur/` donne `socle/couleur/index.html`, une adresse inconnue la 404). Il sert à la
-// vérification du site et à la comparaison des habillages.
+// vérification du site et aux planches d'exemples.
 import { createReadStream, existsSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'

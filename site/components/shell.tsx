@@ -10,19 +10,17 @@ import { Icon } from './icon.tsx'
 import { Search } from './search.tsx'
 import { Tree } from './tree.tsx'
 
-/**
- * « Thèmes de Club » et « Bien démarrer » mènent, en attendant leurs pages (#85), à ce que la doc en
- * dit déjà.
- */
 const NAVIGATION: [string, string][] = [
   ['Socle', '/socle/'],
   ['Outils', '/outils/'],
   ['Publication', '/publication/'],
-  ['Thèmes de Club', '/socle/couleur/#le-thème-de-club'],
-  ['Bien démarrer', '/#bien-demarrer'],
+  ['Thèmes de Club', '/themes-de-club/'],
+  ['Bien démarrer', '/bien-demarrer/'],
 ]
 
 const FOOTER: [string, string][] = [
+  ['Principes', '/principes/'],
+  ['Contribuer', '/contribuer/'],
   ['Nouveautés', '/nouveautes/'],
   ['Glossaire', '/glossaire/'],
 ]
@@ -33,7 +31,7 @@ function Navigation({ current, label }: { current: string | undefined; label: st
       <ul>
         {NAVIGATION.map(([name, address]) => {
           const isPage = current === address
-          const isPart = /^\/\w+\/$/.test(address) && current?.startsWith(address)
+          const isPart = current?.startsWith(address)
           return (
             <li key={address}>
               <a href={address} aria-current={isPage ? 'page' : isPart ? 'true' : undefined}>

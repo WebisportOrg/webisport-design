@@ -185,6 +185,33 @@ test.describe('un écran entier dans la page de sa Fiche', () => {
     await expect(phone).not.toContainText('Flutter')
   })
 
+  test('s’arrête à la fin de son contenu, même ouvert avant que la page ne soit active', async ({
+    page,
+  }) => {
+    test.skip(!covers('accueil'), 'la vérification ne porte pas sur l’Accueil')
+    // Le cadre charge d'abord à la largeur de la colonne, où l'écran est bien plus haut.
+    await page.route('**/_next/static/chunks/*.js', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 400))
+      await route.continue()
+    })
+    await page.goto('/outils/accueil/')
+    const main = page
+      .locator('[data-example]')
+      .first()
+      .locator('iframe')
+      .contentFrame()
+      .locator('main')
+    await page.locator('[data-example]').first().scrollIntoViewIfNeeded()
+    await expect
+      .poll(() =>
+        main.evaluate((el) => {
+          const end = el.lastElementChild?.getBoundingClientRect().bottom ?? 0
+          return Math.round(document.documentElement.scrollHeight - end)
+        }),
+      )
+      .toBeLessThan(100)
+  })
+
   test('nomme le Support dans son chrome : Webigestion, ou le Club', async ({ page }) => {
     await page.goto('/outils/enveloppe/')
     const frame = await frameOf(page.locator('[data-example="enveloppe:web"]'))

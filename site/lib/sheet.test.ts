@@ -107,6 +107,14 @@ describe('les rubriques', () => {
   })
 })
 
+describe('le texte', () => {
+  it('montre un mot entre chevrons, que le HTML prendrait pour une balise', () => {
+    expect(html('Il se dit « Écusson du <Club> », à côté de son nom.')).toBe(
+      '<p>Il se dit «\u00a0Écusson du &lt;Club&gt;\u00a0», à côté de son nom.</p>',
+    )
+  })
+})
+
 describe('les exemples', () => {
   it('une balise devient un bloc, à sa place dans la rubrique qu’elle illustre', () => {
     const page = button(

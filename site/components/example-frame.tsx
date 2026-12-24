@@ -1,8 +1,8 @@
 'use client'
 // Ce qui bouge dans un exemple : le Thème choisi pour la page, l'iframe qui prend la hauteur de son
-// contenu, et la copie du code. Sans JavaScript, chaque cadre montre l'identité Webisport.
+// contenu, et la copie du code. Sans JavaScript, tout montre l'identité Webisport.
 import { type ReactNode, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
-import { THEME_KEY, WEBISPORT } from '../lib/theme.ts'
+import { type FrameTheme, THEME_KEY, WEBISPORT } from '../lib/theme.ts'
 
 // --- Le Thème de la page --------------------------------------------------------------------------
 
@@ -90,29 +90,43 @@ export function ByIdentity({ webisport, club }: { webisport: ReactNode; club: Re
   return useTheme() === WEBISPORT ? webisport : club
 }
 
+/** Un visuel de la page sous le Thème choisi : les rôles viennent de `ThemeStyles` (`example.tsx`). */
+export const Themed = ({ children }: { children: ReactNode }) => (
+  <div className="site-themed" data-theme={useTheme()} data-pagefind-ignore>
+    {children}
+  </div>
+)
+
 // --- Le cadre -------------------------------------------------------------------------------------
 
 /** La largeur d'un écran de bureau, à laquelle un exemple `large` se montre, réduit à la colonne. */
 const DESKTOP = 1280
 /** Sous cette largeur, un exemple `large` ne se réduit plus : il prend celle du téléphone. */
 const NARROW = 640
+/** La hauteur d'un cadre tant que son exemple n'a pas annoncé la sienne. */
+const START = 160
 
 export function Frame({
   address,
   title,
   size,
   height: minimum,
+  theme: given,
 }: {
   address: string
   title: string
   size: 'column' | 'phone' | 'large'
   height?: number | undefined
+  /** Un Thème calculé dans la page, à la place de celui du sélecteur. */
+  theme?: FrameTheme
 }) {
   const frame = useRef<HTMLIFrameElement>(null)
   const box = useRef<HTMLDivElement>(null)
-  const theme = useTheme()
-  const [height, setHeight] = useState(minimum ?? 160)
+  const chosenTheme = useTheme()
+  const theme = given ?? chosenTheme
+  const [height, setHeight] = useState(minimum ?? START)
   const [scale, setScale] = useState(1)
+  const reduced = useRef(false)
 
   const send = () => frame.current?.contentWindow?.postMessage({ theme }, location.origin)
   useEffect(send, [theme])
@@ -128,11 +142,16 @@ export function Frame({
     if (size !== 'large' || !box.current) return
     const observer = new ResizeObserver(([entry]) => {
       const width = entry?.contentRect.width ?? DESKTOP
-      setScale(width < NARROW ? 1 : Math.min(1, width / DESKTOP))
+      const next = width < NARROW ? 1 : Math.min(1, width / DESKTOP)
+      setScale(next)
+      // Une fois à sa vraie largeur, l'écran se mesure de nouveau, depuis sa hauteur de départ : celle
+      // qu'il prenait à l'étroit, avant que la page ne soit active, le garderait trop haut.
+      if (next < 1 !== reduced.current) setHeight(minimum ?? START)
+      reduced.current = next < 1
     })
     observer.observe(box.current)
     return () => observer.disconnect()
-  }, [size])
+  }, [size, minimum])
 
   return (
     <div
@@ -142,6 +161,8 @@ export function Frame({
       style={scale < 1 ? { height: height * scale } : undefined}
     >
       <iframe
+        // À une autre largeur, un cadre neuf : le précédent mesurait la sienne.
+        key={scale < 1 ? 'reduced' : 'full'}
         ref={frame}
         src={address}
         title={title}
@@ -155,8 +176,8 @@ export function Frame({
 
 // --- La copie -------------------------------------------------------------------------------------
 
-/** Copie le code montré à côté de lui. « Copié » attend la réponse du navigateur (`fake-success`). */
-export function Copy({ label }: { label: string }) {
+/** Copie le code du bloc qui le porte (`data-copy`). « Copié » attend le navigateur (`fake-success`). */
+export function Copy({ label, what }: { label: string; what: 'HTML' | 'Code' | 'Thème' }) {
   const [state, setState] = useState<'ready' | 'copied' | 'refused'>('ready')
   useEffect(() => {
     if (state === 'ready') return
@@ -168,9 +189,9 @@ export function Copy({ label }: { label: string }) {
       <button
         type="button"
         className="site-button"
-        aria-label={`Copier le HTML : ${label}`}
+        aria-label={`Copier ${what} : ${label}`}
         onClick={async (e) => {
-          const code = e.currentTarget.closest('.site-example__code')?.querySelector('pre')
+          const code = e.currentTarget.closest('[data-copy]')?.querySelector('pre')
           try {
             await navigator.clipboard.writeText(code?.textContent ?? '')
             setState('copied')
@@ -182,7 +203,7 @@ export function Copy({ label }: { label: string }) {
         Copier
       </button>
       <span role="status">
-        {state === 'copied' && 'HTML copié'}
+        {state === 'copied' && `${what} copié`}
         {state === 'refused' && 'La copie a échoué : sélectionnez le code.'}
       </span>
     </>
