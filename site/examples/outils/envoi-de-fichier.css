@@ -157,6 +157,26 @@
   pointer-events: none;
 }
 
+.ws-file-upload__crop-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ws-space-8) var(--ws-space-24);
+}
+
+.ws-file-upload__crop-group {
+  display: flex;
+  gap: var(--ws-space-8);
+}
+
+/* En butée : l'aspect du désactivé, sans perdre le focus. */
+.ws-file-upload__crop-group .ws-button[aria-disabled="true"] {
+  border: 1px dashed var(--ws-field-border);
+  background: var(--ws-background);
+  color: var(--ws-text-muted);
+  cursor: not-allowed;
+}
+
 /* Au toucher, rien ne se glisse : le Bouton seul. */
 @media (max-width: 639px), (pointer: coarse) {
   .ws-file-upload__drop {

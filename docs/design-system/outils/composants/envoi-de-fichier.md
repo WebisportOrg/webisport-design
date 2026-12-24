@@ -64,7 +64,11 @@ Un refus se dit par l'icône, la phrase et le filet, jamais par la couleur seule
 - **Vérifier avant d'envoyer** : un fichier d'un type refusé ou trop lourd est refusé tout de suite, sans être envoyé ; les autres partent. Le serveur vérifie de nouveau, et son refus prend la même forme.
 - **Envoyer** : chaque fichier part dès qu'il est choisi, et sa ligne montre sa progression ; « Envoyé » ne paraît qu'après la réponse du serveur (`fake-success`). Dans un [Formulaire en sections](../modeles/formulaire-en-sections.md), un fichier envoyé compte comme enregistré.
 - **Retirer** : le Bouton de retrait enlève le fichier de la liste ; un fichier déjà envoyé est retiré du serveur aussi, sans Confirmation : une [Annonce](annonce.md) propose « Annuler » pendant sa durée, comme le retrait d'une ligne d'une [Grille de saisie](grille-de-saisie.md). Le focus passe à la ligne suivante, ou au Bouton « Choisir des fichiers » s'il n'en reste pas.
-- **Recadrer** (variante image) : le recadrage s'ouvre dans une [Fenêtre](fenetre.md), au rapport fixé, avec « Recadrer l'image » et « Annuler » ; il se règle au pointeur, au toucher, et au clavier par les flèches (déplacer) et + et − (agrandir).
+- **Recadrer** (variante image) : le recadrage s'ouvre dans une [Fenêtre](fenetre.md), au rapport fixé, avec « Recadrer l'image » et « Annuler » ; il se règle de trois façons, qui font la même chose :
+  - **par des Boutons**, toujours visibles sous l'image : « Réduire l'image » (`remove`) et « Agrandir l'image » (`add`), puis « Déplacer l'image vers la gauche » (`arrow_back`), « vers le haut » (`arrow_upward`), « vers le bas » (`arrow_downward`) et « vers la droite » (`arrow_forward`). Ce sont des [Boutons](bouton.md) secondaires d'icône seule, en deux groupes qui passent à la ligne quand la largeur manque ; chaque appui fait un pas, le même que la touche du clavier ;
+  - **en glissant l'image**, au pointeur ou au toucher, et en l'agrandissant à la molette ou au pincement : un raccourci, jamais le seul moyen (WCAG 2.5.1 et 2.5.7, #88) ;
+  - **au clavier**, sur l'image, par les flèches (déplacer) et + et − (agrandir).
+- **Butée du recadrage** : l'image ne découvre jamais le bord du cadre. Un Bouton qui ne peut plus rien faire porte `aria-disabled="true"` et prend l'aspect du désactivé, sans `disabled` : il garde le focus, que la personne perdrait en pleine série d'appuis.
 - **Mouvement** : la Barre de progression d'une ligne suit sa propre Fiche ; rien n'apparaît en fondu (`fade-in-on-entry`).
 
 <!-- exemple envoi-de-fichier:a-essayer -->
@@ -80,19 +84,21 @@ Un refus se dit par l'icône, la phrase et le filet, jamais par la couleur seule
 
 ## Accessibilité
 
-**Critères RGAA** (4.1.2) : 1.2, 3.2, 3.3, 7.1, 7.3, 7.5, 10.7, 11.1, 11.2, 11.10, 13.8.
+**Critères RGAA** (4.1.2) : 1.2, 3.2, 3.3, 7.1, 7.3, 7.5, 10.7, 11.1, 11.2, 11.10, 13.8, 13.10 ; pour le glisser, le critère 2.5.7 de WCAG 2.2.
 
 - **Nom et description** : le Bouton est un `<label>` stylé en Bouton sur un `<input type="file">` visuellement masqué, ou un `<button>` qui l'ouvre ; son nom reprend le libellé (« Choisir des fichiers, Documents d'inscription ») ; l'aide lui est reliée par `aria-describedby`. Dans Flutter, un Bouton nommé de même.
 - **Zone de dépôt** : décorative pour les technologies d'assistance ; elle n'est pas focalisable, seul le Bouton l'est.
 - **Liste** : une liste (`<ul>`) nommée « Fichiers choisis » ; chaque ligne lit son nom, sa taille et son état.
 - **Résultat** : l'envoi, son succès et son refus s'annoncent dans une région `role="status"` du Composant (« reglement-interieur.pdf envoyé », « charte.docx refusé : … »), sans déplacer le focus (WCAG 4.1.3).
+- **Boutons du recadrage** : deux groupes (`role="group"`) nommés « Taille de l'image » et « Position de l'image » ; chaque Bouton dit son action et sa direction.
 - **Image** : l'aperçu a pour alternative la description de ce qu'il montre (« Photo de Nadia Ferrand ») ; une vignette dans une ligne qui porte déjà le nom du fichier est décorative (`alt=""`).
 
 | Touche | Effet |
 |---|---|
 | Tab, Maj + Tab | passe par le Bouton, puis par le Bouton de retrait de chaque ligne |
 | Entrée, Espace | ouvre le sélecteur de fichiers, ou retire le fichier |
-| Flèches, + et − | dans le recadrage, déplacent et agrandissent l'image |
+| Flèches, + et − | dans le recadrage, sur l'image, la déplacent, l'agrandissent et la réduisent |
+| Entrée, Espace | sur un Bouton du recadrage, font un pas |
 
 <!-- jetons:debut envoi-de-fichier-contrastes -->
 | Jeton | État | Sur | Seuil | Ratio | Tient |
@@ -115,6 +121,7 @@ Les contrastes du Bouton et de la Barre de progression sont dans leurs Fiches. L
 - **À éviter** · Floor · relecture `fake-success` : « Envoyé » avant la réponse du serveur.
 - **À faire** · Floor · lint `icon-button-without-name` : nommer chaque Bouton de retrait par le fichier qu'il retire.
 - **À éviter** · Reflex · relecture : un envoi qui ne se fait que par glisser-déposer, sans Bouton.
+- **À éviter** · Reflex · relecture : un recadrage qui ne se règle que par glisser ou pincer, sans Boutons.
 - **À éviter** · Floor · relecture `crest-misplaced` : recadrer l'Écusson d'un Club à l'envoi.
 - **À éviter** · Floor · relecture `meaning-by-color-alone` : un fichier refusé dit par la seule couleur de sa ligne.
 
@@ -138,9 +145,9 @@ Les contrastes du Bouton et de la Barre de progression sont dans leurs Fiches. L
 | `font-size-caption` | 12 px | l'aide |
 | `font-size-table` | 14 px | la taille et le message d'erreur |
 | `radius-card` | 8 px | le cadre de la zone |
-| `space-8` | 8 px | l'écart entre l'icône, la phrase et le Bouton ; le retrait vertical d'une ligne |
+| `space-8` | 8 px | l'écart entre l'icône, la phrase et le Bouton ; le retrait vertical d'une ligne ; l'écart entre deux Boutons du recadrage |
 | `space-12` | 12 px | le retrait horizontal d'une ligne |
-| `space-24` | 24 px | le retrait de la zone |
+| `space-24` | 24 px | le retrait de la zone ; l'écart entre les deux groupes de Boutons du recadrage |
 | `target-pointer` | 24 px | la cible du Bouton de retrait sur le web |
 | `target-touch` | 48 px | la cible du Bouton de retrait dans l'app |
 | `focus` | `#15191e` | l'anneau de focus |

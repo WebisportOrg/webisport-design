@@ -218,7 +218,7 @@
   <p class="ws-field__help" id="photo-aide">JPG ou PNG, 5&nbsp;Mo au plus.</p>
 </div>
 
-<!-- exemple recadrage [ligne, hauteur 600] : Le recadrage, dans une Fenêtre, au pointeur et au clavier -->
+<!-- exemple recadrage [ligne, hauteur 660] : Le recadrage, dans une Fenêtre : par ses Boutons, en glissant l’image ou au clavier -->
 <button type="button" class="ws-button ws-button--secondary" command="show-modal" commandfor="recadrer">
   <span class="ws-button__label">Recadrer l’image</span>
 </button>
@@ -234,7 +234,31 @@
       <div class="ws-file-upload__crop" role="application" tabindex="0" aria-label="Cadrage de la photo" aria-describedby="recadrer-aide">
         <img src="images/portrait.svg" alt="" />
       </div>
-      <p class="ws-field__help" id="recadrer-aide">Faites glisser l’image, ou déplacez-la avec les flèches. Agrandissez-la avec la molette, ou avec +&nbsp;et&nbsp;−.</p>
+      <div class="ws-file-upload__crop-tools">
+        <div class="ws-file-upload__crop-group" role="group" aria-label="Taille de l’image">
+          <button type="button" class="ws-button ws-button--secondary ws-button--icon" aria-label="Réduire l’image" data-crop="-">
+            <span class="ws-icon ws-icon--remove" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--secondary ws-button--icon" aria-label="Agrandir l’image" data-crop="+">
+            <span class="ws-icon ws-icon--add" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="ws-file-upload__crop-group" role="group" aria-label="Position de l’image">
+          <button type="button" class="ws-button ws-button--secondary ws-button--icon" aria-label="Déplacer l’image vers la gauche" data-crop="ArrowLeft">
+            <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--secondary ws-button--icon" aria-label="Déplacer l’image vers le haut" data-crop="ArrowUp">
+            <span class="ws-icon ws-icon--arrow_upward" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--secondary ws-button--icon" aria-label="Déplacer l’image vers le bas" data-crop="ArrowDown">
+            <span class="ws-icon ws-icon--arrow_downward" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--secondary ws-button--icon" aria-label="Déplacer l’image vers la droite" data-crop="ArrowRight">
+            <span class="ws-icon ws-icon--arrow_forward" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <p class="ws-field__help" id="recadrer-aide">Vous pouvez aussi faire glisser l’image et l’agrandir avec la molette, ou employer les flèches, +&nbsp;et&nbsp;− au clavier.</p>
     </div>
     <div class="ws-dialog__foot">
       <button type="button" class="ws-button ws-button--secondary" command="close" commandfor="recadrer">

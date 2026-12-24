@@ -294,6 +294,33 @@ test('l’Assistant ouvre l’étape que son en-tête et sa liste annoncent', as
   }
 })
 
+test('le recadrage se règle par des Boutons, sans glisser ni pincer', async ({ page }) => {
+  test.skip(!covers('envoi-de-fichier'), 'la vérification ne porte pas sur l’Envoi de fichier')
+  await page.goto('/exemples/outils/envoi-de-fichier/recadrage/')
+  await expect(page.locator('html')).toHaveAttribute('data-ready', 'true')
+  const picture = page.locator('.ws-file-upload__crop img')
+  const box = async () => (await picture.boundingBox()) ?? { x: 0, y: 0, width: 0 }
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+
+  const start = await box()
+  await button('Agrandir l’image').click()
+  const larger = await box()
+  expect(larger.width).toBeGreaterThan(start.width)
+  await button('Déplacer l’image vers la droite').click()
+  expect((await box()).x).toBeGreaterThan(larger.x)
+  await button('Déplacer l’image vers le bas').click()
+  expect((await box()).y).toBeGreaterThan(larger.y)
+
+  // En butée, un Bouton le dit et garde le focus : il reste atteignable au clavier.
+  const reduce = button('Réduire l’image')
+  await expect(reduce).not.toHaveAttribute('aria-disabled', 'true')
+  await reduce.focus()
+  for (let i = 0; i < 10; i++) await page.keyboard.press('Enter')
+  await expect(reduce).toHaveAttribute('aria-disabled', 'true')
+  await expect(reduce).toBeFocused()
+  await expect(button('Déplacer l’image vers la droite')).toHaveAttribute('aria-disabled', 'true')
+})
+
 test.describe('un écran entier dans la page de sa Fiche', () => {
   test.skip(!covers('enveloppe'), 'la vérification ne porte pas sur l’Enveloppe')
 
