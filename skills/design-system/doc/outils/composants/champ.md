@@ -20,7 +20,7 @@ Le Champ recueille une saisie : un nom, un numéro, une adresse e-mail, un messa
 
 ## Anatomie
 
-1. **Libellé** : un `<label>` relié au champ, au-dessus, en DM Sans `font-weight-semibold`, `font-size-body-dense` et `line-height-body-dense`, en casse normale (le libellé d'un contrôle, arbitrage de Victor, #24 ; voir les conventions du [Bouton](bouton.md)), `text`. Toujours visible.
+1. **Libellé** : un `<label>` relié au champ, au-dessus, en DM Sans `font-weight-semibold`, `font-size-body-dense` et `line-height-body-dense`, en casse normale (le libellé d'un contrôle, arbitrage de Victor, #24 ; voir les conventions du [Bouton](bouton.md)), `text`. Toujours visible, sauf la recherche dans le panneau d'un [Choix multiple](choix-multiple.md), seule exception.
 2. **Champ** : un `<input>` natif de son type (ou un `<textarea>` pour le texte long), sur `surface`, au filet de 1 px `field-border`, au rayon `radius-control`, de la même hauteur que le Bouton (`control-height`, 40 px, sur le web ; `control-height-compact`, 32 px, en compact ; `target-touch`, 48 px, dans l'app), avec une marge intérieure horizontale de `space-12`. La saisie est en `text`, à `font-size-body-dense` sur le web, `font-size-body` dans l'app et sur téléphone (Safari sur iOS agrandit la page au focus de tout champ de moins de 16 px).
 3. **Icône de tête** (recherche, date) : une icône Material Symbols Rounded de 20 px, `text-muted`, décorative.
 4. **Bouton d'icône de queue** (facultatif) : « Effacer la recherche », « Afficher le mot de passe », « Choisir la date au calendrier » (app), un Bouton d'icône compact, nommé, en `text-muted` comme l'icône de tête : le Champ ne porte aucun rôle du Thème.
