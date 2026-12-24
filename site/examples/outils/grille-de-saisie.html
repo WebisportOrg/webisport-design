@@ -285,119 +285,123 @@
   <span class="ws-visually-hidden" role="status"></span>
 </div>
 
-<!-- exemple erreur : Une cellule en erreur, et l’Avis qui la résume -->
-<div class="ws-notice ws-notice--error" role="alert" tabindex="-1">
-  <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
-  <div class="ws-notice__body">
-    <p class="ws-notice__title">La grille n’est pas enregistrée</p>
-    <p><a class="ws-link" href="#erreur-tarif-2">U11 – U13&nbsp;: le tarif manque.</a></p>
+<!-- exemple erreur [fond] : Une cellule en erreur, et l’Avis qui la résume -->
+<div class="ws-card">
+  <div class="ws-card__body">
+    <div class="ws-notice ws-notice--error" role="alert" tabindex="-1">
+      <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+      <div class="ws-notice__body">
+        <p class="ws-notice__title">La grille n’est pas enregistrée</p>
+        <p><a class="ws-link" href="#erreur-tarif-2">U11 – U13&nbsp;: le tarif manque.</a></p>
+      </div>
+    </div>
+    <div class="ws-editable-grid">
+      <table class="ws-editable-grid__table" role="table">
+        <caption class="ws-editable-grid__caption">Grille des cotisations, saison 2026-2027</caption>
+        <thead class="ws-editable-grid__head" role="rowgroup">
+          <tr role="row">
+            <th class="ws-editable-grid__header" scope="col" role="columnheader" id="erreur-categorie">Catégorie</th>
+            <th class="ws-editable-grid__header" scope="col" role="columnheader" id="erreur-annees">Années de naissance</th>
+            <th class="ws-editable-grid__header" scope="col" role="columnheader" id="erreur-tarif">Tarif (€)</th>
+            <th class="ws-editable-grid__header" scope="col" role="columnheader" id="erreur-paiement">Paiement en</th>
+            <td class="ws-editable-grid__header" role="cell"></td>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr class="ws-editable-grid__row" role="row">
+            <td class="ws-editable-grid__cell" role="cell">
+              <div class="ws-text-field ws-text-field--compact">
+                <label class="ws-field__label" for="erreur-categorie-1" aria-hidden="true">Catégorie</label>
+                <input class="ws-text-field__input" id="erreur-categorie-1" type="text" value="U6 – U9" aria-labelledby="erreur-categorie erreur-ligne-1" />
+              </div>
+            </td>
+            <td class="ws-editable-grid__cell" role="cell">
+              <div class="ws-text-field ws-text-field--compact">
+                <label class="ws-field__label" for="erreur-annees-1" aria-hidden="true">Années de naissance</label>
+                <input class="ws-text-field__input" id="erreur-annees-1" type="text" value="2018 à 2021" aria-labelledby="erreur-annees erreur-ligne-1" />
+              </div>
+            </td>
+            <td class="ws-editable-grid__cell" role="cell">
+              <div class="ws-text-field ws-text-field--compact">
+                <label class="ws-field__label" for="erreur-tarif-1" aria-hidden="true">Tarif (€)</label>
+                <input class="ws-text-field__input" id="erreur-tarif-1" type="text" inputmode="numeric" value="110" aria-labelledby="erreur-tarif erreur-ligne-1" />
+              </div>
+            </td>
+            <td class="ws-editable-grid__cell" role="cell">
+              <div class="ws-select ws-select--compact">
+                <label class="ws-field__label" for="erreur-paiement-1" aria-hidden="true">Paiement en</label>
+                <div class="ws-select__control">
+                  <select class="ws-select__input" id="erreur-paiement-1" aria-labelledby="erreur-paiement erreur-ligne-1">
+                    <option value="1" selected>1 fois</option>
+                    <option value="3">3 fois</option>
+                    <option value="4">4 fois</option>
+                  </select>
+                  <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+                </div>
+              </div>
+            </td>
+            <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
+              <span id="erreur-ligne-1" hidden>U6 – U9</span>
+              <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne U6 – U9" data-remove>
+                <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+              </button>
+            </td>
+          </tr>
+          <tr class="ws-editable-grid__row" role="row">
+            <td class="ws-editable-grid__cell" role="cell">
+              <div class="ws-text-field ws-text-field--compact">
+                <label class="ws-field__label" for="erreur-categorie-2" aria-hidden="true">Catégorie</label>
+                <input class="ws-text-field__input" id="erreur-categorie-2" type="text" value="U11 – U13" aria-labelledby="erreur-categorie erreur-ligne-2" />
+              </div>
+            </td>
+            <td class="ws-editable-grid__cell" role="cell">
+              <div class="ws-text-field ws-text-field--compact">
+                <label class="ws-field__label" for="erreur-annees-2" aria-hidden="true">Années de naissance</label>
+                <input class="ws-text-field__input" id="erreur-annees-2" type="text" value="2014 à 2017" aria-labelledby="erreur-annees erreur-ligne-2" />
+              </div>
+            </td>
+            <td class="ws-editable-grid__cell" role="cell">
+              <div class="ws-text-field ws-text-field--compact">
+                <label class="ws-field__label" for="erreur-tarif-2" aria-hidden="true">Tarif (€)</label>
+                <input class="ws-text-field__input" id="erreur-tarif-2" type="text" inputmode="numeric" aria-labelledby="erreur-tarif erreur-ligne-2" aria-invalid="true" aria-describedby="erreur-tarif-2-erreur" />
+                <p class="ws-field__error" id="erreur-tarif-2-erreur">
+                  <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                  Le tarif manque&nbsp;: écrivez-le en euros.
+                </p>
+              </div>
+            </td>
+            <td class="ws-editable-grid__cell" role="cell">
+              <div class="ws-select ws-select--compact">
+                <label class="ws-field__label" for="erreur-paiement-2" aria-hidden="true">Paiement en</label>
+                <div class="ws-select__control">
+                  <select class="ws-select__input" id="erreur-paiement-2" aria-labelledby="erreur-paiement erreur-ligne-2">
+                    <option value="1">1 fois</option>
+                    <option value="3" selected>3 fois</option>
+                    <option value="4">4 fois</option>
+                  </select>
+                  <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+                </div>
+              </div>
+            </td>
+            <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
+              <span id="erreur-ligne-2" hidden>U11 – U13</span>
+              <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne U11 – U13" data-remove>
+                <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="ws-editable-grid__foot">
+        <button type="button" class="ws-button ws-button--secondary" aria-describedby="erreur-aide" data-add>
+          <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+          <span class="ws-button__label">Ajouter une ligne</span>
+        </button>
+        <p class="ws-field__help" id="erreur-aide">Toutes les colonnes sont obligatoires.</p>
+      </div>
+      <span class="ws-visually-hidden" role="status"></span>
+    </div>
   </div>
-</div>
-<div class="ws-editable-grid">
-  <table class="ws-editable-grid__table" role="table">
-    <caption class="ws-editable-grid__caption">Grille des cotisations, saison 2026-2027</caption>
-    <thead class="ws-editable-grid__head" role="rowgroup">
-      <tr role="row">
-        <th class="ws-editable-grid__header" scope="col" role="columnheader" id="erreur-categorie">Catégorie</th>
-        <th class="ws-editable-grid__header" scope="col" role="columnheader" id="erreur-annees">Années de naissance</th>
-        <th class="ws-editable-grid__header" scope="col" role="columnheader" id="erreur-tarif">Tarif (€)</th>
-        <th class="ws-editable-grid__header" scope="col" role="columnheader" id="erreur-paiement">Paiement en</th>
-        <td class="ws-editable-grid__header" role="cell"></td>
-      </tr>
-    </thead>
-    <tbody role="rowgroup">
-      <tr class="ws-editable-grid__row" role="row">
-        <td class="ws-editable-grid__cell" role="cell">
-          <div class="ws-text-field ws-text-field--compact">
-            <label class="ws-field__label" for="erreur-categorie-1" aria-hidden="true">Catégorie</label>
-            <input class="ws-text-field__input" id="erreur-categorie-1" type="text" value="U6 – U9" aria-labelledby="erreur-categorie erreur-ligne-1" />
-          </div>
-        </td>
-        <td class="ws-editable-grid__cell" role="cell">
-          <div class="ws-text-field ws-text-field--compact">
-            <label class="ws-field__label" for="erreur-annees-1" aria-hidden="true">Années de naissance</label>
-            <input class="ws-text-field__input" id="erreur-annees-1" type="text" value="2018 à 2021" aria-labelledby="erreur-annees erreur-ligne-1" />
-          </div>
-        </td>
-        <td class="ws-editable-grid__cell" role="cell">
-          <div class="ws-text-field ws-text-field--compact">
-            <label class="ws-field__label" for="erreur-tarif-1" aria-hidden="true">Tarif (€)</label>
-            <input class="ws-text-field__input" id="erreur-tarif-1" type="text" inputmode="numeric" value="110" aria-labelledby="erreur-tarif erreur-ligne-1" />
-          </div>
-        </td>
-        <td class="ws-editable-grid__cell" role="cell">
-          <div class="ws-select ws-select--compact">
-            <label class="ws-field__label" for="erreur-paiement-1" aria-hidden="true">Paiement en</label>
-            <div class="ws-select__control">
-              <select class="ws-select__input" id="erreur-paiement-1" aria-labelledby="erreur-paiement erreur-ligne-1">
-                <option value="1" selected>1 fois</option>
-                <option value="3">3 fois</option>
-                <option value="4">4 fois</option>
-              </select>
-              <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
-            </div>
-          </div>
-        </td>
-        <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
-          <span id="erreur-ligne-1" hidden>U6 – U9</span>
-          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne U6 – U9" data-remove>
-            <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
-          </button>
-        </td>
-      </tr>
-      <tr class="ws-editable-grid__row" role="row">
-        <td class="ws-editable-grid__cell" role="cell">
-          <div class="ws-text-field ws-text-field--compact">
-            <label class="ws-field__label" for="erreur-categorie-2" aria-hidden="true">Catégorie</label>
-            <input class="ws-text-field__input" id="erreur-categorie-2" type="text" value="U11 – U13" aria-labelledby="erreur-categorie erreur-ligne-2" />
-          </div>
-        </td>
-        <td class="ws-editable-grid__cell" role="cell">
-          <div class="ws-text-field ws-text-field--compact">
-            <label class="ws-field__label" for="erreur-annees-2" aria-hidden="true">Années de naissance</label>
-            <input class="ws-text-field__input" id="erreur-annees-2" type="text" value="2014 à 2017" aria-labelledby="erreur-annees erreur-ligne-2" />
-          </div>
-        </td>
-        <td class="ws-editable-grid__cell" role="cell">
-          <div class="ws-text-field ws-text-field--compact">
-            <label class="ws-field__label" for="erreur-tarif-2" aria-hidden="true">Tarif (€)</label>
-            <input class="ws-text-field__input" id="erreur-tarif-2" type="text" inputmode="numeric" aria-labelledby="erreur-tarif erreur-ligne-2" aria-invalid="true" aria-describedby="erreur-tarif-2-erreur" />
-            <p class="ws-field__error" id="erreur-tarif-2-erreur">
-              <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
-              Le tarif manque&nbsp;: écrivez-le en euros.
-            </p>
-          </div>
-        </td>
-        <td class="ws-editable-grid__cell" role="cell">
-          <div class="ws-select ws-select--compact">
-            <label class="ws-field__label" for="erreur-paiement-2" aria-hidden="true">Paiement en</label>
-            <div class="ws-select__control">
-              <select class="ws-select__input" id="erreur-paiement-2" aria-labelledby="erreur-paiement erreur-ligne-2">
-                <option value="1">1 fois</option>
-                <option value="3" selected>3 fois</option>
-                <option value="4">4 fois</option>
-              </select>
-              <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
-            </div>
-          </div>
-        </td>
-        <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
-          <span id="erreur-ligne-2" hidden>U11 – U13</span>
-          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne U11 – U13" data-remove>
-            <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
-          </button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-  <div class="ws-editable-grid__foot">
-    <button type="button" class="ws-button ws-button--secondary" aria-describedby="erreur-aide" data-add>
-      <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
-      <span class="ws-button__label">Ajouter une ligne</span>
-    </button>
-    <p class="ws-field__help" id="erreur-aide">Toutes les colonnes sont obligatoires.</p>
-  </div>
-  <span class="ws-visually-hidden" role="status"></span>
 </div>
 
 <!-- exemple maximum : Au plus, l’ajout est désactivé et l’aide dit pourquoi -->

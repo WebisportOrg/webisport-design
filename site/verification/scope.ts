@@ -6,10 +6,10 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { readDoc } from '../../coherence/doc.ts'
-import { exampleFile, type Option, readFragments, readTags } from '../../coherence/exemples.ts'
+import { exampleFile, type Fragment, readFragments, readTags } from '../../coherence/exemples.ts'
 import type { ResolvedTheme } from '../../packages/design/src/theme/index.ts'
 import { frameAddress } from '../lib/examples.ts'
-import { type Entry, inventory } from '../lib/sheet.ts'
+import { type Entry, inventory, type Part } from '../lib/sheet.ts'
 import { readTasks } from '../lib/tasks.ts'
 
 const REPO = join(import.meta.dirname, '../..')
@@ -67,8 +67,8 @@ export const SHEETS =
 export const THEMES =
   askedThemes.length === 0 ? ALL_THEMES : ALL_THEMES.filter((t) => askedThemes.includes(t.id))
 
-/** Les exemples des Fiches du périmètre, chacun une fois, avec les options de son ouverture. */
-export const EXAMPLES: { address: string; options: Option[] }[] = [
+/** Les exemples des Fiches du périmètre, chacun une fois, avec son ouverture et son fichier. */
+export const EXAMPLES: (Fragment & { address: string; part: Part; component: string })[] = [
   ...new Map(
     SHEETS.flatMap(({ part, slug }) => {
       const file = [...doc.fichiers.keys()].find(
@@ -77,9 +77,14 @@ export const EXAMPLES: { address: string; options: Option[] }[] = [
       return readTags(doc.fichiers.get(file ?? '') ?? '').map(({ component, example }) => {
         const address = frameAddress(part, component, example)
         const { fragments } = readFragments(doc.lire(exampleFile(part, component, 'html')) ?? '')
-        const options = fragments.find((f) => f.name === example)?.options ?? []
-        return [address, { address, options }] as const
+        const fragment = fragments.find((f) => f.name === example)
+        if (!fragment) throw new Error(`${address} : cet exemple n’existe pas`)
+        return [address, { ...fragment, address, part, component }] as const
       })
     }),
   ).values(),
 ]
+
+/** La feuille propre d'une Fiche, sans celles qu'elle réemploie. */
+export const sheetOf = (part: Part, component: string) =>
+  doc.lire(exampleFile(part, component, 'css')) ?? ''

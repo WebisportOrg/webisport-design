@@ -21,7 +21,7 @@ La Confirmation demande un accord avant une action qu'on ne défait pas : suppri
 
 La Confirmation est une [Fenêtre](fenetre.md) réduite : même voile, même conteneur, même anneau de focus.
 
-1. **Voile** et **conteneur** : ceux de la Fenêtre, sans bouton Fermer ni filet de pied ; largeur maximale 400 px, comme la référence Katalyx.
+1. **Voile** et **conteneur** : ceux de la Fenêtre, sans bouton Fermer ni filet de pied ; largeur maximale 400 px<!-- provenance:debut -->, comme la référence Katalyx<!-- provenance:fin -->.
 2. **Question** : le titre (`h2`), en Fjalla One `font-size-title-3`, en capitales par le style, qui porte le verbe et son objet (« Supprimer ce match ? ») (arbitrage de Victor, #24 ; Titre 3 plutôt que le Titre 2 de la Fenêtre, parce qu'une question est plus longue qu'un nom de tâche et doit tenir sur deux lignes à 400 px).
 3. **Conséquence** : une ou deux phrases en DM Sans `font-size-body` (`font-size-body-dense` dans le tableau de bord), à l'encre `text`, qui disent ce qui sera perdu.
 4. **Actions** : Annuler (Bouton secondaire), puis le verbe de la question et son objet : Bouton danger pour une action destructrice, Bouton principal pour une action importante qui ne détruit rien. La Confirmation reprend ces variantes du [Bouton](bouton.md) telles quelles, sans les redéfinir : le danger y reste en `error` sur `surface`, jamais en aplat. Écart `space-8`, alignées à droite ; quand elles ne tiennent pas côte à côte, elles passent l'une sous l'autre, en pleine largeur, dans le même ordre.

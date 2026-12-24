@@ -27,20 +27,3 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ws-space-24);
 }
-
-.ws-wizard__recap-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ws-space-4) var(--ws-space-16);
-  margin-bottom: var(--ws-space-8);
-}
-
-.ws-wizard__recap-title {
-  font-family: var(--ws-font-display);
-  font-size: var(--ws-font-size-title-3);
-  font-weight: var(--ws-font-weight-regular);
-  line-height: var(--ws-line-height-title-3);
-  text-transform: uppercase;
-}

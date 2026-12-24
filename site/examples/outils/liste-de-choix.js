@@ -1,7 +1,7 @@
 // La Liste de choix à recherche, selon le motif `combobox` de l'APG : la saisie filtre les options
 // sans tenir compte des accents ni de la casse, les flèches parcourent, Entrée choisit, Échap referme.
 // La saisie n'est jamais une valeur : quitter le champ sans choisir rend celle d'avant.
-const plain = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+import { plain } from './texte.js'
 
 export default function (root) {
   for (const select of root.querySelectorAll('.ws-select--searchable')) {

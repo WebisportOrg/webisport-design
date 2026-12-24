@@ -378,7 +378,11 @@ function split(body: string, from: string, github: string): Document {
   return result
 }
 
-/** Les noms du tableau « Plateformes » : le premier mot en code de chaque cellule « Nom ». */
+/**
+ * Les noms du tableau « Plateformes » : le premier code de chaque cellule « Nom ». Un code React écrit avec
+ * ses props ne garde que son nom (`<Tag>`), et une plateforme perd son Support (« PHP (tableau de bord) ») :
+ * la rubrique les donne en entier.
+ */
 function readPlatformNames(sections: Section[]): SheetPage['platformNames'] {
   return sections
     .flatMap((s) => s.blocks)
@@ -388,8 +392,9 @@ function readPlatformNames(sections: Section[]): SheetPage['platformNames'] {
       if (platform === undefined || name === undefined || platform < 0 || name < 0) return []
       return b.table.rows.flatMap((row, i) => {
         const first = /<code>([^<]+)<\/code>/.exec(row[name] ?? '')?.[1]
-        const decoded = first?.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
-        return decoded ? [{ platform: b.table.raw[i]?.[platform] ?? '', name: decoded }] : []
+        const component = /^&lt;([\w.]+)/.exec(first ?? '')?.[1]
+        const written = (b.table.raw[i]?.[platform] ?? '').replace(/\s*\(.*\)$/, '')
+        return first ? [{ platform: written, name: component ? `<${component}>` : first }] : []
       })
     })
 }

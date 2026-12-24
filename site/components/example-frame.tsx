@@ -3,6 +3,7 @@
 // contenu, et la copie du code. Sans JavaScript, tout montre l'identité Webisport.
 import { type ReactNode, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import { type FrameTheme, THEME_KEY, WEBISPORT } from '../lib/theme.ts'
+import { NARROW } from '../lib/widths.ts'
 
 // --- Le Thème de la page --------------------------------------------------------------------------
 
@@ -99,23 +100,23 @@ export const Themed = ({ children }: { children: ReactNode }) => (
 
 // --- Le cadre -------------------------------------------------------------------------------------
 
-/** La largeur d'un écran de bureau, à laquelle un exemple `large` se montre, réduit à la colonne. */
-const DESKTOP = 1280
-/** Sous cette largeur, un exemple `large` ne se réduit plus : il prend celle du téléphone. */
-const NARROW = 640
 /** La hauteur d'un cadre tant que son exemple n'a pas annoncé la sienne. */
 const START = 160
 
 export function Frame({
   address,
   title,
-  size,
+  phone = false,
+  width: full,
   height: minimum,
   theme: given,
 }: {
   address: string
   title: string
-  size: 'column' | 'phone' | 'large'
+  /** À la largeur d'un téléphone. */
+  phone?: boolean
+  /** Sa vraie largeur, s'il se montre réduit à la colonne : un écran de bureau, une forme large. */
+  width?: number | undefined
   height?: number | undefined
   /** Un Thème calculé dans la page, à la place de celui du sélecteur. */
   theme?: FrameTheme
@@ -139,10 +140,10 @@ export function Frame({
     return () => window.removeEventListener('message', listen)
   }, [address])
   useEffect(() => {
-    if (size !== 'large' || !box.current) return
+    if (!full || !box.current) return
     const observer = new ResizeObserver(([entry]) => {
-      const width = entry?.contentRect.width ?? DESKTOP
-      const next = width < NARROW ? 1 : Math.min(1, width / DESKTOP)
+      const width = entry?.contentRect.width ?? full
+      const next = width < NARROW ? 1 : Math.min(1, width / full)
       setScale(next)
       // Une fois à sa vraie largeur, l'écran se mesure de nouveau, depuis sa hauteur de départ : celle
       // qu'il prenait à l'étroit, avant que la page ne soit active, le garderait trop haut.
@@ -151,13 +152,13 @@ export function Frame({
     })
     observer.observe(box.current)
     return () => observer.disconnect()
-  }, [size, minimum])
+  }, [full, minimum])
 
   return (
     <div
       ref={box}
       className="site-frame"
-      data-size={size}
+      data-size={phone ? 'phone' : full ? 'wide' : undefined}
       style={scale < 1 ? { height: height * scale } : undefined}
     >
       <iframe
@@ -168,7 +169,7 @@ export function Frame({
         title={title}
         loading="lazy"
         onLoad={send}
-        style={scale < 1 ? { height, width: DESKTOP, transform: `scale(${scale})` } : { height }}
+        style={scale < 1 ? { height, width: full, transform: `scale(${scale})` } : { height }}
       />
     </div>
   )

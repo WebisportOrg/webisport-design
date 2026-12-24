@@ -1,8 +1,9 @@
 @import "./compteur-dessin.css";
 
-/* La rangée, sur son filet. */
+/* La rangée, sur son filet : le retrait de sa liste reste dedans, et la marque touche le filet. */
 .ws-tabs {
   position: relative;
+  display: flow-root;
 }
 
 .ws-tabs::before {

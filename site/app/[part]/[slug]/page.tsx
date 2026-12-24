@@ -70,7 +70,7 @@ export default async function SheetRoute({ params }: Props) {
             return (
               <Fragment key={i}>
                 <RenderBlock block={b} part={page.part} title={s.title} />
-                {Visual && <Visual />}
+                {Visual && b.type === 'table' && <Visual table={b.table} />}
               </Fragment>
             )
           })}

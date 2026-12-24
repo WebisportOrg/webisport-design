@@ -20,7 +20,7 @@ concurrency:
 jobs:
   verifier:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       # Tout l'historique : gitleaks le parcourt.
       - uses: actions/checkout@v5
@@ -44,9 +44,36 @@ jobs:
         run: |
           curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
             | tar -xz -C /usr/local/bin gitleaks
-      # Le navigateur de la vérification du site (étape `site`), à la version de Playwright épinglée.
+      # Le navigateur de la vérification du site (étape `site`), à la version de Playwright épinglée, gardé
+      # en cache sous cette version.
+      - name: Lire la version de Playwright
+        id: playwright
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}
       - name: Installer Chromium pour Playwright
-        run: pnpm exec playwright install --with-deps --only-shell chromium
+        timeout-minutes: 5
+        run: |
+          for attempt in 1 2 3; do
+            timeout 90 pnpm exec playwright install --only-shell chromium && exit 0
+            echo "Téléchargement de Chromium, essai ${attempt} échoué." >&2
+          done
+          exit 1
+      # L’image `ubuntu-24.04` porte déjà Chrome, donc ses bibliothèques système. apt, dont le miroir a pris 17 minutes
+      # une fois, ne sert que si le navigateur ne démarre pas, avec un délai par requête et des reprises.
+      - name: Vérifier que Chromium démarre
+        timeout-minutes: 8
+        run: |
+          starts() {
+            node --input-type=module -e "import { chromium } from '@playwright/test'; await (await chromium.launch()).close()"
+          }
+          starts && exit 0
+          printf 'Acquire::Retries "3";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' \
+            | sudo tee /etc/apt/apt.conf.d/80-reprises > /dev/null
+          pnpm exec playwright install-deps chromium
+          starts
       # Le jeton lit les Releases, dont le site tire ses Nouveautés, sans la limite des anonymes.
       - run: pnpm verifier
         env:

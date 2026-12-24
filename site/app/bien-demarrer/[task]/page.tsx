@@ -3,7 +3,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { RenderBlock } from '../../../components/blocks.tsx'
-import { PageSection, PageTitle, ReadingPage } from '../../../components/reading-page.tsx'
+import { BackLink, PageSection, PageTitle, ReadingPage } from '../../../components/reading-page.tsx'
 import { Command } from '../../../components/writing.tsx'
 import { TASKS } from '../../../lib/data.ts'
 
@@ -34,11 +34,8 @@ export default async function TaskRoute({ params }: Props) {
       toc={task.sections.map((s) => [s.anchor, s.title])}
       head={
         <>
-          <PageTitle
-            kicker={<a href="/bien-demarrer/">Bien démarrer</a>}
-            title={task.name}
-            summary={task.summary}
-          />
+          <BackLink href="/bien-demarrer/">Bien démarrer</BackLink>
+          <PageTitle title={task.name} summary={task.summary} />
           {task.facts.length > 0 && (
             <dl className="site-identity">
               {task.facts.map(([name, value]) => (

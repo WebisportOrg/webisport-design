@@ -25,7 +25,7 @@ export function summarize(form) {
   summary.querySelector('.ws-form__errors').replaceChildren(
     ...wrong.map((field) => {
       field.ariaInvalid = 'true'
-      const error = document.getElementById(field.getAttribute('aria-describedby'))
+      const error = form.querySelector(`#${field.getAttribute('aria-describedby')}`)
       if (error?.matches('.ws-field__error')) error.hidden = false
       const link = document.createElement('a')
       link.className = 'ws-link'

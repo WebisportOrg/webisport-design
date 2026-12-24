@@ -5,8 +5,9 @@
 // Un exemple est un test, qui charge son cadre une fois et y change de Thème comme la page le fait :
 // une cinquantaine de Fiches et tous les Thèmes tiennent ainsi dans quelques minutes de CI.
 import { expect, type Locator, type Page, test } from '@playwright/test'
+import { COLUMN, PHONE_COLUMN, widthOf } from '../lib/widths.ts'
 import { axeViolations } from './axe.ts'
-import { EXAMPLES, SHEETS, THEMES } from './scope.ts'
+import { EXAMPLES, SHEETS, sheetOf, THEMES } from './scope.ts'
 
 const covers = (slug: string) => SHEETS.some((e) => e.slug === slug)
 
@@ -24,7 +25,8 @@ function errorsOf(page: Page): string[] {
 }
 
 test.describe('chaque exemple se charge, tient dans son cadre et passe axe sous chaque Thème', () => {
-  for (const { address, options } of EXAMPLES)
+  for (const example of EXAMPLES) {
+    const { address } = example
     test(address, async ({ page }) => {
       const errors = errorsOf(page)
       await page.goto(address)
@@ -32,9 +34,8 @@ test.describe('chaque exemple se charge, tient dans son cadre et passe axe sous 
       await expect(root).toHaveAttribute('data-ready', 'true')
 
       // La largeur où la page le montre au bureau, puis celle d'un petit téléphone.
-      const isPhone = options.includes('app') || options.includes('telephone')
-      const shown = isPhone ? 390 : options.includes('large') ? 1280 : 860
-      for (const width of [shown, 340]) {
+      const shown = widthOf(example)
+      for (const width of [shown, PHONE_COLUMN]) {
         await page.setViewportSize({ width, height: 600 })
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -67,6 +68,98 @@ test.describe('chaque exemple se charge, tient dans son cadre et passe axe sous 
       }
       expect(errors).toEqual([])
     })
+  }
+})
+
+test.describe('chaque forme d’une feuille se voit', () => {
+  // Une feuille change de forme avec sa largeur. Un titre qui promet une forme que la colonne n'atteint
+  // jamais ne se voit pas à l'œil : chaque seuil est donc franchi, et n'est pas franchi, au moins une fois
+  // dans les exemples de sa Fiche, aux largeurs de la page au bureau et au téléphone.
+  for (const { part, slug } of SHEETS) {
+    const own = EXAMPLES.filter((e) => e.part === part && e.component === slug)
+    const css = sheetOf(part, slug)
+    if (own.length === 0 || !/@(container|media)[^{]*width/.test(css)) continue
+    test(`${part}/${slug}`, async ({ page }) => {
+      const seen = new Map<string, Set<boolean>>()
+      for (const example of own)
+        for (const width of [widthOf(example), PHONE_COLUMN]) {
+          await page.setViewportSize({ width, height: 800 })
+          await page.goto(example.address)
+          await expect(page.locator('html')).toHaveAttribute('data-ready', 'true')
+          for (const [query, matches] of await page.evaluate(formsOf, css)) {
+            const sides = seen.get(query) ?? new Set()
+            seen.set(query, sides.add(matches))
+          }
+        }
+      const missing = [...seen].flatMap(([query, sides]) =>
+        sides.size === 2 ? [] : [`${query} : toujours ${sides.has(true) ? 'vrai' : 'faux'}`],
+      )
+      expect(missing, 'une forme n’est montrée par aucun exemple').toEqual([])
+    })
+  }
+})
+
+/** Chaque seuil de largeur d'une feuille, et s'il est franchi là où l'exemple emploie ce qu'il règle. */
+function formsOf(css: string): [string, boolean][] {
+  const own = new CSSStyleSheet()
+  own.replaceSync(css.replace(/^@import.*$/gm, ''))
+  const probe = new CSSStyleSheet()
+  document.adoptedStyleSheets = [probe]
+  const found: [string, boolean][] = []
+  const rules = [...own.cssRules].filter(
+    (rule) => rule instanceof CSSContainerRule || rule instanceof CSSMediaRule,
+  )
+  for (const [i, rule] of rules.entries()) {
+    // Une largeur en `rem` ou `em` vaut pour un texte agrandi : elle ne se franchit pas ici.
+    if (!/width[^)]*\dpx/.test(rule.conditionText) || /scripting/.test(rule.conditionText)) continue
+    const selectors = [...rule.cssRules]
+      .flatMap((r) => (r instanceof CSSStyleRule ? [r.selectorText] : []))
+      .join(', ')
+      .replace(/::[\w-]+/g, '')
+    const kind = rule instanceof CSSMediaRule ? 'media' : 'container'
+    const name = `--form-${i}`
+    try {
+      CSS.registerProperty({ name, syntax: '*', inherits: false })
+    } catch {
+      // Déjà déclarée : la page n'a pas changé.
+    }
+    probe.insertRule(`@${kind} ${rule.conditionText} { :is(${selectors}) { ${name}: on } }`)
+    for (const el of document.querySelectorAll(`.example :is(${selectors})`))
+      found.push([
+        `@${kind} ${rule.conditionText}`,
+        getComputedStyle(el).getPropertyValue(name) === 'on',
+      ])
+  }
+  return found
+}
+
+test.describe('sans JavaScript, un exemple ne cache rien que seul son script montrerait', () => {
+  // Une seconde fiche ou une autre page de la liste est un autre écran, à son adresse : elle peut attendre.
+  const views =
+    '[role="tabpanel"], [data-view], form, .ws-sidebar__panel, .ws-rich-text-field__panel'
+  for (const { part, slug } of SHEETS) {
+    const own = EXAMPLES.filter((e) => e.part === part && e.component === slug)
+    if (own.length === 0) continue
+    test(`${part}/${slug}`, async ({ browser, baseURL }) => {
+      const context = await browser.newContext({ javaScriptEnabled: false, baseURL })
+      const page = await context.newPage()
+      const hidden: string[] = []
+      for (const example of own) {
+        await page.setViewportSize({ width: widthOf(example), height: 600 })
+        await page.goto(example.address)
+        const names = await page.locator(`.example :is(${views})`).evaluateAll((elements) =>
+          elements
+            // Un élément sans boîte (`display: contents`) se juge à ce qu'il contient.
+            .filter((el) => ![el, ...el.querySelectorAll('*')].some((e) => e.checkVisibility()))
+            .filter((el) => !el.closest('dialog, [popover], aside'))
+            .map((el) => el.id || el.className),
+        )
+        hidden.push(...names.map((name) => `${example.address} : ${name}`))
+      }
+      expect(hidden).toEqual([])
+      await context.close()
+    })
+  }
 })
 
 /** Le cadre d'un exemple, dans la page de sa Fiche, une fois chargé. */
@@ -149,6 +242,16 @@ test.describe('les exemples dans la page d’une Fiche', () => {
     const app = page.locator('[data-example="bouton:app"]')
     await expect(app).toContainText('pas le widget Flutter')
     expect((await app.locator('iframe').boundingBox())?.width).toBe(390)
+  })
+
+  test('la colonne a la largeur que lui donnent les planches et la vérification', async ({
+    page,
+  }) => {
+    await page.goto('/outils/bouton/')
+    const width = async () => (await variants(page).locator('iframe').boundingBox())?.width
+    expect(await width()).toBe(COLUMN)
+    await page.setViewportSize({ width: 390, height: 844 })
+    expect(await width()).toBe(PHONE_COLUMN)
   })
 
   test('sans JavaScript, chaque exemple se voit, à l’identité Webisport', async ({ browser }) => {

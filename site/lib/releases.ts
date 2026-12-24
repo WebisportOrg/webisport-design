@@ -53,6 +53,8 @@ const compare = (a: Numbers, b: Numbers) => a[0] - b[0] || a[1] - b[1] || a[2] -
 const GENERATED = /^\*\s+(.+?)\s+by\s+@\S+\s+in\s+(https:\/\/\S+)\s*$/
 /** Un émoji en tête de titre (le gitmoji du commit) : aucun émoji dans un texte (`emoji-in-text`). */
 const EMOJI = /^[\p{Extended_Pictographic}\u{FE0F}\u{200D}\s]+/u
+/** La liste des nouveaux contributeurs, que GitHub ajoute en anglais : elle ne dit rien de la version. */
+const NEW_CONTRIBUTORS = /^## New Contributors\s*\n(?:\s*\n|\*.*(?:\n|$))*/m
 const COMPARISON = /^\*\*Full Changelog\*\*:\s*(https:\/\/\S+)\s*$/
 
 const escapeHtml = (s: string) =>
@@ -72,13 +74,16 @@ const md = new Marked({
 
 function readNotes(body: string): Pick<Release, 'html' | 'comparison'> {
   let comparison: string | undefined
-  const kept = body.split(/\r?\n/).flatMap((line) => {
-    const full = COMPARISON.exec(line.trim())
-    if (full) comparison = full[1]
-    if (full || /^## What's Changed\s*$/.test(line)) return []
-    const change = GENERATED.exec(line.trim())
-    return [change ? `* [${(change[1] ?? '').replace(EMOJI, '')}](${change[2]})` : line]
-  })
+  const kept = body
+    .replace(NEW_CONTRIBUTORS, '')
+    .split(/\r?\n/)
+    .flatMap((line) => {
+      const full = COMPARISON.exec(line.trim())
+      if (full) comparison = full[1]
+      if (full || /^## What's Changed\s*$/.test(line)) return []
+      const change = GENERATED.exec(line.trim())
+      return [change ? `* [${(change[1] ?? '').replace(EMOJI, '')}](${change[2]})` : line]
+    })
   const html = typeset(md.parse(kept.join('\n')) as string).trim()
   return comparison ? { html, comparison } : { html }
 }

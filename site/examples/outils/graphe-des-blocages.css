@@ -2,6 +2,8 @@
 @import "./etiquette.css";
 @import "./statut.css";
 @import "./lien.css";
+@import "./etat-vide.css";
+@import "./panneau.css";
 @import "./squelette.css";
 
 .ws-blocking-graph {

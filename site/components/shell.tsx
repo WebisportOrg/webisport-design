@@ -7,6 +7,7 @@ import logo from '@webisport/design/identite/logo.svg'
 import type { ReactNode } from 'react'
 import { IS_PREVIEW, REPOSITORY, VERSION } from '../lib/sheet.ts'
 import { Icon } from './icon.tsx'
+import { Menu } from './menu.tsx'
 import { Search } from './search.tsx'
 import { Tree } from './tree.tsx'
 
@@ -79,16 +80,10 @@ export function Shell({
         <Navigation current={current} label="Parties du design system" />
         <Search icon={<Icon name="search" />} />
         <Version />
-        <details className="site-menu">
-          <summary>
-            <Icon name="menu" size={24} />
-            <span>Menu</span>
-          </summary>
-          <div className="site-menu__panel">
-            <Navigation current={current} label="Parties du design system, menu" />
-            <Tree current={current} />
-          </div>
-        </details>
+        <Menu icon={<Icon name="menu" size={24} />}>
+          <Navigation current={current} label="Parties du design system, menu" />
+          <Tree current={current} />
+        </Menu>
       </header>
       {children}
       <footer className="site-footer">

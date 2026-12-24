@@ -86,6 +86,8 @@ Le dessin n'est jamais seul à dire l'état : le nom accessible de l'élément l
 
 <!-- exemple calendrier-mensuel:erreur -->
 
+<!-- exemple calendrier-mensuel:vide -->
+
 ## Comportement
 
 - **Changer de mois** : les flèches passent au mois précédent ou suivant ; le titre change, la région `status` annonce « Janvier 2027 », et le focus reste sur la flèche employée. Le mois affiché se lit dans l'adresse de la page (`?mois=2027-01`), pour qu'un retour arrière ou un lien partagé rouvre le même mois.

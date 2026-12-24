@@ -676,12 +676,12 @@
 </div>
 
 <!-- exemple une-section [large, bord, fond] : Une seule section, enregistrée au fil de la saisie : ni numéro ni Étapes ; envoyez-la sans le tarif des Seniors -->
-<div class="ws-shell ws-shell--single">
+<div class="ws-shell ws-shell--single" data-theme="webisport">
   <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
   <header class="ws-shell__bar">
-    <a class="ws-sidebar__brand" href="/" aria-label="{{identite.nom}}, accueil">
-      <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
-      <span class="ws-sidebar__name">{{identite.nom}}</span>
+    <a class="ws-sidebar__brand" href="/" aria-label="Webisport, accueil">
+      <span class="ws-crest"><img src="images/embleme.svg" alt="" /></span>
+      <span class="ws-sidebar__name">Webisport</span>
     </a>
     <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
       Nadia Ferrand
@@ -781,7 +781,11 @@
                     <td class="ws-editable-grid__cell" role="cell">
                       <div class="ws-text-field ws-text-field--compact">
                         <label class="ws-field__label" for="cot-tarif-1" aria-hidden="true">Tarif (€)</label>
-                        <input class="ws-text-field__input" id="cot-tarif-1" type="text" inputmode="numeric" value="150" required data-error="Il manque 1 tarif" aria-labelledby="cot-tarif cot-ligne-1" />
+                        <input class="ws-text-field__input" id="cot-tarif-1" type="text" inputmode="numeric" value="150" required data-error="Il manque 1 tarif" aria-labelledby="cot-tarif cot-ligne-1" aria-describedby="cot-tarif-1-erreur" />
+                        <p class="ws-field__error" id="cot-tarif-1-erreur" hidden>
+                          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                          Le tarif manque&nbsp;: écrivez-le en euros.
+                        </p>
                       </div>
                     </td>
                     <td class="ws-editable-grid__cell" role="cell">
@@ -820,7 +824,11 @@
                     <td class="ws-editable-grid__cell" role="cell">
                       <div class="ws-text-field ws-text-field--compact">
                         <label class="ws-field__label" for="cot-tarif-2" aria-hidden="true">Tarif (€)</label>
-                        <input class="ws-text-field__input" id="cot-tarif-2" type="text" inputmode="numeric" value="170" required data-error="Il manque 1 tarif" aria-labelledby="cot-tarif cot-ligne-2" />
+                        <input class="ws-text-field__input" id="cot-tarif-2" type="text" inputmode="numeric" value="170" required data-error="Il manque 1 tarif" aria-labelledby="cot-tarif cot-ligne-2" aria-describedby="cot-tarif-2-erreur" />
+                        <p class="ws-field__error" id="cot-tarif-2-erreur" hidden>
+                          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                          Le tarif manque&nbsp;: écrivez-le en euros.
+                        </p>
                       </div>
                     </td>
                     <td class="ws-editable-grid__cell" role="cell">
@@ -859,7 +867,11 @@
                     <td class="ws-editable-grid__cell" role="cell">
                       <div class="ws-text-field ws-text-field--compact">
                         <label class="ws-field__label" for="cot-tarif-3" aria-hidden="true">Tarif (€)</label>
-                        <input class="ws-text-field__input" id="cot-tarif-3" type="text" inputmode="numeric" required data-error="Il manque 1 tarif" aria-labelledby="cot-tarif cot-ligne-3" />
+                        <input class="ws-text-field__input" id="cot-tarif-3" type="text" inputmode="numeric" required data-error="Il manque 1 tarif" aria-labelledby="cot-tarif cot-ligne-3" aria-describedby="cot-tarif-3-erreur" />
+                        <p class="ws-field__error" id="cot-tarif-3-erreur" hidden>
+                          <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                          Le tarif manque&nbsp;: écrivez-le en euros.
+                        </p>
                       </div>
                     </td>
                     <td class="ws-editable-grid__cell" role="cell">
@@ -922,12 +934,12 @@
 </div>
 
 <!-- exemple a-corriger [large, bord, fond] : Renvoyé par l’équipe : sa remarque en tête, et le Champ qu’elle vise en erreur -->
-<div class="ws-shell ws-shell--single">
+<div class="ws-shell ws-shell--single" data-theme="webisport">
   <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
   <header class="ws-shell__bar">
-    <a class="ws-sidebar__brand" href="/" aria-label="{{identite.nom}}, accueil">
-      <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
-      <span class="ws-sidebar__name">{{identite.nom}}</span>
+    <a class="ws-sidebar__brand" href="/" aria-label="Webisport, accueil">
+      <span class="ws-crest"><img src="images/embleme.svg" alt="" /></span>
+      <span class="ws-sidebar__name">Webisport</span>
     </a>
     <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
       Nadia Ferrand
@@ -1118,12 +1130,12 @@
 </div>
 
 <!-- exemple lecture [large, bord, fond] : Envoyé, il se lit seulement, jusqu’au retour de l’équipe -->
-<div class="ws-shell ws-shell--single">
+<div class="ws-shell ws-shell--single" data-theme="webisport">
   <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
   <header class="ws-shell__bar">
-    <a class="ws-sidebar__brand" href="/" aria-label="{{identite.nom}}, accueil">
-      <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
-      <span class="ws-sidebar__name">{{identite.nom}}</span>
+    <a class="ws-sidebar__brand" href="/" aria-label="Webisport, accueil">
+      <span class="ws-crest"><img src="images/embleme.svg" alt="" /></span>
+      <span class="ws-sidebar__name">Webisport</span>
     </a>
     <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
       Nadia Ferrand

@@ -11,6 +11,19 @@ export interface Swatch {
   ink?: string
 }
 
+/** Le nuancier des rôles d'un Thème, avec ce que la source en dit. */
+export function roleSwatches(
+  roles: { role: string; description: string }[],
+  values: [string, string][],
+): Swatch[] {
+  const byRole = new Map(values)
+  return roles.map(({ role, description }) => {
+    // L'encre d'un aplat est le rôle `on-…` du même nom.
+    const ink = byRole.get(`on-${role}`)
+    return { token: role, value: byRole.get(role) ?? '', use: description, ...(ink ? { ink } : {}) }
+  })
+}
+
 /** Un calque translucide se juge sur ce qu'il couvre : le chrome, puis la surface, sans lui et avec. */
 const Layer = ({ value }: { value: string }) => (
   <span className="fd-swatch__layer">

@@ -72,7 +72,10 @@ Deux paramètres : le ton, et l'icône, que le ton donne par défaut.
 
 <!-- exemple statut:icones-du-neutre -->
 
-`circle`, `play_arrow`, `lock` et `help` sont entrées avec le premier Support qui en avait l'usage, Webigestion (arbitrage de Victor, #73). « Bloquée » ne prend pas `block`, un sens interdit qui se lit « refusé ».
+<!-- provenance:debut -->
+`circle`, `play_arrow`, `lock` et `help` sont entrées avec le premier Support qui en avait l'usage, Webigestion (arbitrage de Victor, #73).
+<!-- provenance:fin -->
+« Bloquée » ne prend pas `block`, un sens interdit qui se lit « refusé ».
 
 La liste est courte et fermée, pour qu'une icône garde son sens d'un écran à l'autre. Un même état garde son icône partout. `schedule` ne tourne pas : le dessin de `progress_activity` appelle une rotation que le Statut n'a pas (arbitrage de Victor, #24).
 

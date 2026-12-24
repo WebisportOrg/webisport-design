@@ -682,8 +682,8 @@
 .fd-crest__disc {
   display: grid;
   place-items: center;
-  width: 72px;
-  height: 72px;
+  width: calc(var(--crest) + 2 * var(--ws-space-8));
+  height: calc(var(--crest) + 2 * var(--ws-space-8));
   background: var(--ws-surface);
   border: 1px solid var(--ws-line);
   border-radius: var(--ws-radius-full);
@@ -691,7 +691,7 @@
 
 .fd-crest__disc img {
   width: auto;
-  height: 56px;
+  height: var(--crest);
 }
 
 .fd-initials {

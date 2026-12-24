@@ -85,7 +85,7 @@
         <h1 class="ws-page-header__title">Créer un loto</h1>
         <div class="ws-page-header__line">
           <span class="ws-status">
-            <span class="ws-icon ws-icon--draft" aria-hidden="true"></span>
+            <span class="ws-icon ws-icon--edit" aria-hidden="true"></span>
             Brouillon
           </span>
           <span data-rank>Étape 5 sur 8</span>
@@ -276,7 +276,7 @@
         </details>
       </nav>
       <div class="ws-form__column">
-        <form class="ws-wizard__step" id="etape-1" aria-labelledby="etape-1-titre" novalidate hidden>
+        <form class="ws-wizard__step" id="etape-1" aria-labelledby="etape-1-titre" novalidate>
           <section class="ws-card" aria-labelledby="etape-1-titre">
             <div class="ws-section-title ws-section-title--card">
               <h2 class="ws-section-title__text" id="etape-1-titre" tabindex="-1">Type</h2>
@@ -328,7 +328,7 @@
             </div>
           </div>
         </form>
-        <form class="ws-wizard__step" id="etape-2" aria-labelledby="etape-2-titre" novalidate hidden>
+        <form class="ws-wizard__step" id="etape-2" aria-labelledby="etape-2-titre" novalidate>
           <section class="ws-card" aria-labelledby="etape-2-titre">
             <div class="ws-section-title ws-section-title--card">
               <h2 class="ws-section-title__text" id="etape-2-titre" tabindex="-1">Informations</h2>
@@ -379,7 +379,7 @@
             </div>
           </div>
         </form>
-        <form class="ws-wizard__step" id="etape-3" aria-labelledby="etape-3-titre" novalidate hidden>
+        <form class="ws-wizard__step" id="etape-3" aria-labelledby="etape-3-titre" novalidate>
           <section class="ws-card" aria-labelledby="etape-3-titre">
             <div class="ws-section-title ws-section-title--card">
               <h2 class="ws-section-title__text" id="etape-3-titre" tabindex="-1">Date et heure</h2>
@@ -445,7 +445,7 @@
             </div>
           </div>
         </form>
-        <form class="ws-wizard__step" id="etape-4" aria-labelledby="etape-4-titre" novalidate hidden>
+        <form class="ws-wizard__step" id="etape-4" aria-labelledby="etape-4-titre" novalidate>
           <section class="ws-card" aria-labelledby="etape-4-titre">
             <div class="ws-section-title ws-section-title--card">
               <h2 class="ws-section-title__text" id="etape-4-titre" tabindex="-1">Visibilité</h2>
@@ -539,7 +539,11 @@
                       <td class="ws-editable-grid__cell" role="cell">
                         <div class="ws-text-field ws-text-field--compact">
                           <label class="ws-field__label" for="tarif-prix-1" aria-hidden="true">Prix (€)</label>
-                          <input class="ws-text-field__input" id="tarif-prix-1" type="text" inputmode="numeric" value="3" required data-error="Il manque 1 prix" aria-labelledby="tarif-prix tarif-ligne-1" />
+                          <input class="ws-text-field__input" id="tarif-prix-1" type="text" inputmode="numeric" value="3" required data-error="Il manque 1 prix" aria-labelledby="tarif-prix tarif-ligne-1" aria-describedby="tarif-prix-1-erreur" />
+                          <p class="ws-field__error" id="tarif-prix-1-erreur" hidden>
+                            <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                            Le prix manque&nbsp;: écrivez-le en euros.
+                          </p>
                         </div>
                       </td>
                       <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
@@ -565,7 +569,11 @@
                       <td class="ws-editable-grid__cell" role="cell">
                         <div class="ws-text-field ws-text-field--compact">
                           <label class="ws-field__label" for="tarif-prix-2" aria-hidden="true">Prix (€)</label>
-                          <input class="ws-text-field__input" id="tarif-prix-2" type="text" inputmode="numeric" required data-error="Il manque 1 prix" aria-labelledby="tarif-prix tarif-ligne-2" />
+                          <input class="ws-text-field__input" id="tarif-prix-2" type="text" inputmode="numeric" required data-error="Il manque 1 prix" aria-labelledby="tarif-prix tarif-ligne-2" aria-describedby="tarif-prix-2-erreur" />
+                          <p class="ws-field__error" id="tarif-prix-2-erreur" hidden>
+                            <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                            Le prix manque&nbsp;: écrivez-le en euros.
+                          </p>
                         </div>
                       </td>
                       <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
@@ -608,7 +616,7 @@
             </div>
           </div>
         </form>
-        <form class="ws-wizard__step" id="etape-6" aria-labelledby="etape-6-titre" novalidate hidden>
+        <form class="ws-wizard__step" id="etape-6" aria-labelledby="etape-6-titre" novalidate>
           <section class="ws-card" aria-labelledby="etape-6-titre">
             <div class="ws-section-title ws-section-title--card">
               <h2 class="ws-section-title__text" id="etape-6-titre" tabindex="-1">Galerie</h2>
@@ -657,7 +665,7 @@
             </div>
           </div>
         </form>
-        <form class="ws-wizard__step" id="etape-7" aria-labelledby="etape-7-titre" novalidate hidden>
+        <form class="ws-wizard__step" id="etape-7" aria-labelledby="etape-7-titre" novalidate>
           <section class="ws-card" aria-labelledby="etape-7-titre">
             <div class="ws-section-title ws-section-title--card">
               <h2 class="ws-section-title__text" id="etape-7-titre" tabindex="-1">Contact</h2>
@@ -714,7 +722,7 @@
             </div>
           </div>
         </form>
-        <form class="ws-wizard__step" id="etape-8" aria-labelledby="etape-8-titre" novalidate hidden>
+        <form class="ws-wizard__step" id="etape-8" aria-labelledby="etape-8-titre" novalidate>
           <section class="ws-card" aria-labelledby="etape-8-titre">
             <div class="ws-section-title ws-section-title--card">
               <h2 class="ws-section-title__text" id="etape-8-titre" tabindex="-1">Confirmation</h2>
@@ -730,9 +738,11 @@
               </div>
               <div class="ws-wizard__recap">
                 <section aria-labelledby="recap-1">
-                  <div class="ws-wizard__recap-head">
-                    <h3 class="ws-wizard__recap-title" id="recap-1">Type</h3>
-                    <a class="ws-link ws-link--standalone" href="#etape-1">Modifier&nbsp;: Type</a>
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-1">Type</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-1">Modifier&nbsp;: Type</a>
+                    </div>
                   </div>
                   <div class="ws-definition-list">
                     <dl class="ws-definition-list__pairs">
@@ -744,9 +754,11 @@
                   </div>
                 </section>
                 <section aria-labelledby="recap-2">
-                  <div class="ws-wizard__recap-head">
-                    <h3 class="ws-wizard__recap-title" id="recap-2">Informations</h3>
-                    <a class="ws-link ws-link--standalone" href="#etape-2">Modifier&nbsp;: Informations</a>
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-2">Informations</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-2">Modifier&nbsp;: Informations</a>
+                    </div>
                   </div>
                   <div class="ws-definition-list">
                     <dl class="ws-definition-list__pairs">
@@ -762,9 +774,11 @@
                   </div>
                 </section>
                 <section aria-labelledby="recap-3">
-                  <div class="ws-wizard__recap-head">
-                    <h3 class="ws-wizard__recap-title" id="recap-3">Date et heure</h3>
-                    <a class="ws-link ws-link--standalone" href="#etape-3">Modifier&nbsp;: Date et heure</a>
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-3">Date et heure</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-3">Modifier&nbsp;: Date et heure</a>
+                    </div>
                   </div>
                   <div class="ws-definition-list">
                     <dl class="ws-definition-list__pairs">
@@ -784,9 +798,11 @@
                   </div>
                 </section>
                 <section aria-labelledby="recap-4">
-                  <div class="ws-wizard__recap-head">
-                    <h3 class="ws-wizard__recap-title" id="recap-4">Visibilité</h3>
-                    <a class="ws-link ws-link--standalone" href="#etape-4">Modifier&nbsp;: Visibilité</a>
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-4">Visibilité</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-4">Modifier&nbsp;: Visibilité</a>
+                    </div>
                   </div>
                   <div class="ws-definition-list">
                     <dl class="ws-definition-list__pairs">
@@ -798,9 +814,11 @@
                   </div>
                 </section>
                 <section aria-labelledby="recap-5">
-                  <div class="ws-wizard__recap-head">
-                    <h3 class="ws-wizard__recap-title" id="recap-5">Tarification</h3>
-                    <a class="ws-link ws-link--standalone" href="#etape-5">Modifier&nbsp;: Tarification</a>
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-5">Tarification</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-5">Modifier&nbsp;: Tarification</a>
+                    </div>
                   </div>
                   <div class="ws-definition-list">
                     <dl class="ws-definition-list__pairs">
@@ -816,9 +834,11 @@
                   </div>
                 </section>
                 <section aria-labelledby="recap-6">
-                  <div class="ws-wizard__recap-head">
-                    <h3 class="ws-wizard__recap-title" id="recap-6">Galerie</h3>
-                    <a class="ws-link ws-link--standalone" href="#etape-6">Modifier&nbsp;: Galerie</a>
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-6">Galerie</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-6">Modifier&nbsp;: Galerie</a>
+                    </div>
                   </div>
                   <div class="ws-definition-list">
                     <dl class="ws-definition-list__pairs">
@@ -830,9 +850,11 @@
                   </div>
                 </section>
                 <section aria-labelledby="recap-7">
-                  <div class="ws-wizard__recap-head">
-                    <h3 class="ws-wizard__recap-title" id="recap-7">Contact</h3>
-                    <a class="ws-link ws-link--standalone" href="#etape-7">Modifier&nbsp;: Contact</a>
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-7">Contact</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-7">Modifier&nbsp;: Contact</a>
+                    </div>
                   </div>
                   <div class="ws-definition-list">
                     <dl class="ws-definition-list__pairs">
@@ -977,7 +999,7 @@
         <h1 class="ws-page-header__title">Créer un loto</h1>
         <div class="ws-page-header__line">
           <span class="ws-status">
-            <span class="ws-icon ws-icon--draft" aria-hidden="true"></span>
+            <span class="ws-icon ws-icon--edit" aria-hidden="true"></span>
             Brouillon
           </span>
           <span data-rank>Étape 5 sur 8</span>
@@ -1211,7 +1233,11 @@
                       <td class="ws-editable-grid__cell" role="cell">
                         <div class="ws-text-field ws-text-field--compact">
                           <label class="ws-field__label" for="tarif-prix-1" aria-hidden="true">Prix (€)</label>
-                          <input class="ws-text-field__input" id="tarif-prix-1" type="text" inputmode="numeric" value="3" required data-error="Il manque 1 prix" aria-labelledby="tarif-prix tarif-ligne-1" />
+                          <input class="ws-text-field__input" id="tarif-prix-1" type="text" inputmode="numeric" value="3" required data-error="Il manque 1 prix" aria-labelledby="tarif-prix tarif-ligne-1" aria-describedby="tarif-prix-1-erreur" />
+                          <p class="ws-field__error" id="tarif-prix-1-erreur" hidden>
+                            <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                            Le prix manque&nbsp;: écrivez-le en euros.
+                          </p>
                         </div>
                       </td>
                       <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
@@ -1237,7 +1263,11 @@
                       <td class="ws-editable-grid__cell" role="cell">
                         <div class="ws-text-field ws-text-field--compact">
                           <label class="ws-field__label" for="tarif-prix-2" aria-hidden="true">Prix (€)</label>
-                          <input class="ws-text-field__input" id="tarif-prix-2" type="text" inputmode="numeric" required data-error="Il manque 1 prix" aria-invalid="true" aria-labelledby="tarif-prix tarif-ligne-2" />
+                          <input class="ws-text-field__input" id="tarif-prix-2" type="text" inputmode="numeric" required data-error="Il manque 1 prix" aria-invalid="true" aria-labelledby="tarif-prix tarif-ligne-2" aria-describedby="tarif-prix-2-erreur" />
+                          <p class="ws-field__error" id="tarif-prix-2-erreur">
+                            <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                            Le prix manque&nbsp;: écrivez-le en euros.
+                          </p>
                         </div>
                       </td>
                       <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
@@ -1386,7 +1416,7 @@
         <h1 class="ws-page-header__title">Créer un loto</h1>
         <div class="ws-page-header__line">
           <span class="ws-status">
-            <span class="ws-icon ws-icon--draft" aria-hidden="true"></span>
+            <span class="ws-icon ws-icon--edit" aria-hidden="true"></span>
             Brouillon
           </span>
           <span data-rank>Étape 8 sur 8</span>
@@ -1594,9 +1624,11 @@
               </div>
               <div class="ws-wizard__recap">
                 <section aria-labelledby="recap-1">
-                  <div class="ws-wizard__recap-head">
-                    <h3 class="ws-wizard__recap-title" id="recap-1">Type</h3>
-                    <a class="ws-link ws-link--standalone" href="#etape-1">Modifier&nbsp;: Type</a>
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-1">Type</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-1">Modifier&nbsp;: Type</a>
+                    </div>
                   </div>
                   <div class="ws-definition-list">
                     <dl class="ws-definition-list__pairs">
@@ -1608,9 +1640,11 @@
                   </div>
                 </section>
                 <section aria-labelledby="recap-2">
-                  <div class="ws-wizard__recap-head">
-                    <h3 class="ws-wizard__recap-title" id="recap-2">Informations</h3>
-                    <a class="ws-link ws-link--standalone" href="#etape-2">Modifier&nbsp;: Informations</a>
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-2">Informations</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-2">Modifier&nbsp;: Informations</a>
+                    </div>
                   </div>
                   <div class="ws-definition-list">
                     <dl class="ws-definition-list__pairs">
@@ -1626,9 +1660,11 @@
                   </div>
                 </section>
                 <section aria-labelledby="recap-3">
-                  <div class="ws-wizard__recap-head">
-                    <h3 class="ws-wizard__recap-title" id="recap-3">Date et heure</h3>
-                    <a class="ws-link ws-link--standalone" href="#etape-3">Modifier&nbsp;: Date et heure</a>
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-3">Date et heure</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-3">Modifier&nbsp;: Date et heure</a>
+                    </div>
                   </div>
                   <div class="ws-definition-list">
                     <dl class="ws-definition-list__pairs">
@@ -1648,9 +1684,11 @@
                   </div>
                 </section>
                 <section aria-labelledby="recap-4">
-                  <div class="ws-wizard__recap-head">
-                    <h3 class="ws-wizard__recap-title" id="recap-4">Visibilité</h3>
-                    <a class="ws-link ws-link--standalone" href="#etape-4">Modifier&nbsp;: Visibilité</a>
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-4">Visibilité</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-4">Modifier&nbsp;: Visibilité</a>
+                    </div>
                   </div>
                   <div class="ws-definition-list">
                     <dl class="ws-definition-list__pairs">
@@ -1662,9 +1700,11 @@
                   </div>
                 </section>
                 <section aria-labelledby="recap-5">
-                  <div class="ws-wizard__recap-head">
-                    <h3 class="ws-wizard__recap-title" id="recap-5">Tarification</h3>
-                    <a class="ws-link ws-link--standalone" href="#etape-5">Modifier&nbsp;: Tarification</a>
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-5">Tarification</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-5">Modifier&nbsp;: Tarification</a>
+                    </div>
                   </div>
                   <div class="ws-definition-list">
                     <dl class="ws-definition-list__pairs">
@@ -1680,9 +1720,11 @@
                   </div>
                 </section>
                 <section aria-labelledby="recap-6">
-                  <div class="ws-wizard__recap-head">
-                    <h3 class="ws-wizard__recap-title" id="recap-6">Galerie</h3>
-                    <a class="ws-link ws-link--standalone" href="#etape-6">Modifier&nbsp;: Galerie</a>
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-6">Galerie</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-6">Modifier&nbsp;: Galerie</a>
+                    </div>
                   </div>
                   <div class="ws-definition-list">
                     <dl class="ws-definition-list__pairs">
@@ -1694,9 +1736,11 @@
                   </div>
                 </section>
                 <section aria-labelledby="recap-7">
-                  <div class="ws-wizard__recap-head">
-                    <h3 class="ws-wizard__recap-title" id="recap-7">Contact</h3>
-                    <a class="ws-link ws-link--standalone" href="#etape-7">Modifier&nbsp;: Contact</a>
+                  <div class="ws-section-title ws-section-title--card">
+                    <h3 class="ws-section-title__text" id="recap-7">Contact</h3>
+                    <div class="ws-section-title__action">
+                      <a class="ws-link ws-link--standalone" href="#etape-7">Modifier&nbsp;: Contact</a>
+                    </div>
                   </div>
                   <div class="ws-definition-list">
                     <dl class="ws-definition-list__pairs">

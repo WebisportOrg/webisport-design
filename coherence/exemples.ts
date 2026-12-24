@@ -41,7 +41,8 @@ const withoutCode = (md: string) => md.replace(FENCED_CODE, (b) => b.replace(/[^
 /**
  * Ce que l'ouverture d'un exemple règle : sa mise en page (`ligne`, `grille`), son fond (`chrome`,
  * `fond`), l'absence de marge (`bord`), sa largeur (`app`, un téléphone ; `telephone`, la forme web
- * d'un téléphone ; `large`, un écran de bureau), et sa hauteur minimale (`hauteur <px>`).
+ * d'un téléphone ; `large`, un écran de bureau ; `largeur <px>`, une largeur précise, comme la forme large d'un Composant), et sa
+ * hauteur minimale (`hauteur <px>`).
  */
 export const OPTIONS = [
   'ligne',
@@ -61,6 +62,8 @@ export interface Fragment {
   options: Option[]
   /** La hauteur minimale de son cadre, en pixels : la place d'une Fenêtre ou d'un Menu ouvert. */
   height?: number
+  /** La largeur où il se met en page, en pixels, quand sa forme large ne tient pas dans la colonne. */
+  width?: number
   /** Le HTML, tel qu'écrit dans le fichier. */
   code: string
 }
@@ -101,11 +104,13 @@ export function readFragments(source: string): {
         .replace(/^\s*\n|\s+$/g, ''),
     }
     for (const option of written.split(',').map((o) => o.trim())) {
-      const height = /^hauteur (\d+)$/.exec(option)?.[1]
-      if (height) fragment.height = Number(height)
+      const [, measure, pixels] = /^(hauteur|largeur) (\d+)$/.exec(option) ?? []
+      if (measure === 'hauteur') fragment.height = Number(pixels)
+      else if (measure === 'largeur') fragment.width = Number(pixels)
       else if ((OPTIONS as readonly string[]).includes(option))
         fragment.options.push(option as Option)
-      else if (option) fault(`option « ${option} » inconnue (${OPTIONS.join(', ')}, hauteur <px>)`)
+      else if (option)
+        fault(`option « ${option} » inconnue (${OPTIONS.join(', ')}, largeur <px>, hauteur <px>)`)
     }
     fragments.push(fragment)
   }

@@ -5,7 +5,6 @@
   --subject: var(--ws-chrome);
   --subject-tint: var(--ws-theme-tint);
   --subject-ink: var(--ws-colored-text);
-  --edge: 1px;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -15,7 +14,7 @@
   margin: 0;
   padding: var(--ws-space-16);
   overflow: clip;
-  border: var(--edge) solid transparent;
+  border: 0;
   border-radius: var(--ws-radius-card);
   background: var(--ws-surface);
   box-shadow: var(--ws-shadow-soft);
@@ -30,8 +29,7 @@
 .ws-number-card::after {
   content: "";
   position: absolute;
-  /* Il couvre le bord transparent. */
-  inset: auto calc(-1 * var(--edge)) calc(-1 * var(--edge));
+  inset: auto 0 0;
   height: 4px;
   background: var(--subject);
 }
@@ -154,6 +152,13 @@
 
 .ws-number-card.ws-number-card--compact[aria-pressed="true"]:is(:hover, :active) {
   background: var(--ws-theme-tint-strong);
+}
+
+/* En contraste forcé, les fonds disparaissent : le cadre devient un filet. */
+@media (forced-colors: active) {
+  .ws-number-card {
+    border: 1px solid CanvasText;
+  }
 }
 
 /* L'indication suit le choix. */

@@ -77,7 +77,7 @@ Le bleu fait le chrome, le rouge un accent rare. Le bleu nuit est la variante fo
 
 ### Les encres
 
-La règle de dérivation pose sur chaque aplat celle des deux encres qui contraste le plus. L'encre claire est le blanc pur de l'ADR 0002 (« le blanc y tient 8,1:1 et 5,2:1 ») : le `#fcfdfe` des prototypes perdait 0,15 de ratio sur chaque aplat. Le contrôle « ni noir ni blanc purs » de Katalyx n'est pas repris, et le noir pur reste l'encre de repli d'un aplat que ni l'une ni l'autre ne tient (règle de dérivation).
+La règle de dérivation pose sur chaque aplat celle des deux encres qui contraste le plus. L'encre claire est le blanc pur de l'ADR 0002 (« le blanc y tient 8,1:1 et 5,2:1 »)<!-- provenance:debut --> : le `#fcfdfe` des prototypes perdait 0,15 de ratio sur chaque aplat<!-- provenance:fin -->. Le contrôle « ni noir ni blanc purs » de Katalyx n'est pas repris, et le noir pur reste l'encre de repli d'un aplat que ni l'une ni l'autre ne tient (règle de dérivation).
 
 <!-- jetons:debut couleur-encres -->
 | Jeton | Valeur | Emploi | Provenance |

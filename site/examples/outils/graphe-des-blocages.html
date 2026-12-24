@@ -205,3 +205,252 @@
     </div>
   </div>
 </div>
+
+<!-- exemple vide [fond] : Aucune Tâche : l’État vide de l’onglet, quelle que soit la vue choisie -->
+<div class="ws-empty-state ws-empty-state--screen">
+  <span class="ws-empty-state__disc" aria-hidden="true"><span class="ws-icon ws-icon--account_tree"></span></span>
+  <h2 class="ws-empty-state__title">Aucune Tâche pour l’instant</h2>
+  <p class="ws-empty-state__text">Ajoutez la première Tâche du Chantier&nbsp;: les suivantes diront ce qu’elles attendent.</p>
+  <div class="ws-empty-state__action">
+    <button type="button" class="ws-button">
+      <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+      <span class="ws-button__label">Ajouter une Tâche</span>
+    </button>
+  </div>
+</div>
+
+<!-- exemple tache-ouverte [large, bord, fond, hauteur 640] : Une Tâche ouverte dans le Panneau : le Graphe se resserre et défile ; ouvrez une autre Tâche, fermez, rouvrez -->
+<div class="ws-sheet-screen">
+  <div class="ws-sheet-screen__list">
+    <h1 class="ws-sheet-screen__title">Les Publications de février</h1>
+    <div class="ws-blocking-graph">
+      <p class="ws-blocking-graph__help">Chaque colonne attend la précédente. Survolez une Tâche, ou atteignez-la au clavier, pour voir ce qu’elle attend et ce qu’elle débloque.</p>
+      <div class="ws-blocking-graph__area" role="region" aria-label="Graphe des blocages">
+        <div class="ws-blocking-graph__waves">
+          <svg class="ws-blocking-graph__arrows" aria-hidden="true"></svg>
+          <section class="ws-blocking-graph__wave" aria-labelledby="fevrier-vague-1">
+            <div class="ws-section-title">
+              <h2 class="ws-section-title__text" id="fevrier-vague-1">Sans blocage</h2>
+            </div>
+            <ul class="ws-blocking-graph__tasks">
+              <li class="ws-blocking-graph__task ws-blocking-graph__task--closed" id="fevrier-plan">
+                <a class="ws-link ws-link--standalone" href="/chantiers/fevrier?tache=plan" data-sheet="fiche-plan" aria-describedby="fevrier-plan-blocages">Le plan du mois</a>
+                <div class="ws-blocking-graph__tags">
+                  <span class="ws-tag">Décision</span>
+                </div>
+                <span class="ws-status ws-status--success">
+                  <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+                  Faite
+                </span>
+                <p class="ws-blocking-graph__link">Débloque «&nbsp;Produire les visuels&nbsp;»</p>
+                <span id="fevrier-plan-blocages" hidden>Débloque&nbsp;: Produire les visuels.</span>
+              </li>
+              <li class="ws-blocking-graph__task ws-blocking-graph__task--ready" id="fevrier-photos">
+                <a class="ws-link ws-link--standalone" href="/chantiers/fevrier?tache=photos" data-sheet="fiche-photos" aria-describedby="fevrier-photos-blocages" aria-current="true">Choisir les photos</a>
+                <div class="ws-blocking-graph__tags">
+                  <span class="ws-tag">Décision</span>
+                </div>
+                <span class="ws-status">
+                  <span class="ws-icon ws-icon--play_arrow" aria-hidden="true"></span>
+                  Faisable
+                </span>
+                <p class="ws-blocking-graph__link">Débloque «&nbsp;Produire les visuels&nbsp;»</p>
+                <span id="fevrier-photos-blocages" hidden>Débloque&nbsp;: Produire les visuels.</span>
+              </li>
+            </ul>
+          </section>
+          <section class="ws-blocking-graph__wave" aria-labelledby="fevrier-vague-2">
+            <div class="ws-section-title">
+              <h2 class="ws-section-title__text" id="fevrier-vague-2">Vague 2</h2>
+            </div>
+            <ul class="ws-blocking-graph__tasks">
+              <li class="ws-blocking-graph__task" id="fevrier-visuels" data-blocked-by="fevrier-plan fevrier-photos">
+                <a class="ws-link ws-link--standalone" href="/chantiers/fevrier?tache=visuels" data-sheet="fiche-visuels" aria-describedby="fevrier-visuels-blocages">Produire les visuels</a>
+                <div class="ws-blocking-graph__tags">
+                  <span class="ws-tag">Production</span>
+                  <span class="ws-tag">Par un Agent</span>
+                </div>
+                <span class="ws-status">
+                  <span class="ws-icon ws-icon--lock" aria-hidden="true"></span>
+                  Bloquée
+                </span>
+                <p class="ws-blocking-graph__link">Bloquée par «&nbsp;Choisir les photos&nbsp;»</p>
+                <p class="ws-blocking-graph__link">Débloque «&nbsp;Relire les Publications&nbsp;»</p>
+                <span id="fevrier-visuels-blocages" hidden>Bloquée par&nbsp;: Choisir les photos&nbsp;; Le plan du mois (Faite). Débloque&nbsp;: Relire les Publications.</span>
+              </li>
+            </ul>
+          </section>
+          <section class="ws-blocking-graph__wave" aria-labelledby="fevrier-vague-3">
+            <div class="ws-section-title">
+              <h2 class="ws-section-title__text" id="fevrier-vague-3">Vague 3</h2>
+            </div>
+            <ul class="ws-blocking-graph__tasks">
+              <li class="ws-blocking-graph__task" id="fevrier-relire" data-blocked-by="fevrier-visuels">
+                <a class="ws-link ws-link--standalone" href="/chantiers/fevrier?tache=relire" data-sheet="fiche-relire" aria-describedby="fevrier-relire-blocages">Relire les Publications</a>
+                <div class="ws-blocking-graph__tags">
+                  <span class="ws-tag">Décision</span>
+                </div>
+                <span class="ws-status">
+                  <span class="ws-icon ws-icon--lock" aria-hidden="true"></span>
+                  Bloquée
+                </span>
+                <p class="ws-blocking-graph__link">Bloquée par «&nbsp;Produire les visuels&nbsp;»</p>
+                <span id="fevrier-relire-blocages" hidden>Bloquée par&nbsp;: Produire les visuels.</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="ws-sheet" id="fiche-plan" aria-labelledby="fiche-plan-titre" hidden>
+    <header class="ws-sheet__head">
+      <a class="ws-link ws-link--standalone ws-sheet__back" href="/chantiers/fevrier">Revenir aux Tâches du Chantier</a>
+      <div class="ws-sheet__heading">
+        <h2 class="ws-sheet__title" id="fiche-plan-titre" tabindex="-1">Le plan du mois</h2>
+        <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon ws-sheet__close" aria-label="Fermer le panneau">
+          <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="ws-sheet__tags">
+        <span class="ws-status ws-status--success">
+          <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+          Faite
+        </span>
+        <span class="ws-tag">Décision</span>
+      </div>
+      <div class="ws-sheet__meta">
+        <span class="ws-person"><span class="ws-avatar" aria-hidden="true">NF</span>Nadia Ferrand</span>
+        <span>Échéance&nbsp;: 2&nbsp;janvier</span>
+      </div>
+    </header>
+    <div class="ws-sheet__body">
+      <section class="ws-card ws-card--highlight" aria-labelledby="fiche-plan-faire">
+        <div class="ws-section-title ws-section-title--card">
+          <h3 class="ws-section-title__text" id="fiche-plan-faire">À faire</h3>
+        </div>
+        <p>Choisir ce qu’on raconte en février, et à quel rythme.</p>
+      </section>
+      <section class="ws-card" aria-labelledby="fiche-plan-relations">
+        <div class="ws-section-title ws-section-title--card">
+          <h3 class="ws-section-title__text" id="fiche-plan-relations">Blocages</h3>
+        </div>
+        <p>Débloque «&nbsp;Produire les visuels&nbsp;».</p>
+      </section>
+    </div>
+  </aside>
+  <aside class="ws-sheet" id="fiche-photos" aria-labelledby="fiche-photos-titre">
+    <header class="ws-sheet__head">
+      <a class="ws-link ws-link--standalone ws-sheet__back" href="/chantiers/fevrier">Revenir aux Tâches du Chantier</a>
+      <div class="ws-sheet__heading">
+        <h2 class="ws-sheet__title" id="fiche-photos-titre" tabindex="-1">Choisir les photos</h2>
+        <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon ws-sheet__close" aria-label="Fermer le panneau">
+          <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="ws-sheet__tags">
+        <span class="ws-status">
+          <span class="ws-icon ws-icon--play_arrow" aria-hidden="true"></span>
+          Faisable
+        </span>
+        <span class="ws-tag">Décision</span>
+      </div>
+      <div class="ws-sheet__meta">
+        <span class="ws-person"><span class="ws-avatar" aria-hidden="true">SR</span>Sami Roux</span>
+        <span>Échéance&nbsp;: 8&nbsp;janvier</span>
+      </div>
+      <div class="ws-sheet__actions">
+        <button type="button" class="ws-button">
+          <span class="ws-button__label">Prendre la Tâche</span>
+        </button>
+      </div>
+    </header>
+    <div class="ws-sheet__body">
+      <section class="ws-card ws-card--highlight" aria-labelledby="fiche-photos-faire">
+        <div class="ws-section-title ws-section-title--card">
+          <h3 class="ws-section-title__text" id="fiche-photos-faire">À faire</h3>
+        </div>
+        <p>Six photos des équipes, prises cette saison, avec l’accord des Parents.</p>
+      </section>
+      <section class="ws-card" aria-labelledby="fiche-photos-relations">
+        <div class="ws-section-title ws-section-title--card">
+          <h3 class="ws-section-title__text" id="fiche-photos-relations">Blocages</h3>
+        </div>
+        <p>Débloque «&nbsp;Produire les visuels&nbsp;».</p>
+      </section>
+    </div>
+  </aside>
+  <aside class="ws-sheet" id="fiche-visuels" aria-labelledby="fiche-visuels-titre" hidden>
+    <header class="ws-sheet__head">
+      <a class="ws-link ws-link--standalone ws-sheet__back" href="/chantiers/fevrier">Revenir aux Tâches du Chantier</a>
+      <div class="ws-sheet__heading">
+        <h2 class="ws-sheet__title" id="fiche-visuels-titre" tabindex="-1">Produire les visuels</h2>
+        <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon ws-sheet__close" aria-label="Fermer le panneau">
+          <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="ws-sheet__tags">
+        <span class="ws-status">
+          <span class="ws-icon ws-icon--lock" aria-hidden="true"></span>
+          Bloquée
+        </span>
+        <span class="ws-tag">Production</span>
+        <span class="ws-tag">Par un Agent</span>
+      </div>
+      <div class="ws-sheet__meta">
+        <span class="ws-person"><span class="ws-avatar" aria-hidden="true">SR</span>Sami Roux</span>
+        <span>Échéance&nbsp;: 15&nbsp;janvier</span>
+      </div>
+    </header>
+    <div class="ws-sheet__body">
+      <section class="ws-card ws-card--highlight" aria-labelledby="fiche-visuels-faire">
+        <div class="ws-section-title ws-section-title--card">
+          <h3 class="ws-section-title__text" id="fiche-visuels-faire">À faire</h3>
+        </div>
+        <p>Un visuel par Publication, d’après la ligne éditoriale.</p>
+      </section>
+      <section class="ws-card" aria-labelledby="fiche-visuels-relations">
+        <div class="ws-section-title ws-section-title--card">
+          <h3 class="ws-section-title__text" id="fiche-visuels-relations">Blocages</h3>
+        </div>
+        <p>Bloquée par «&nbsp;Choisir les photos&nbsp;». Débloque «&nbsp;Relire les Publications&nbsp;».</p>
+      </section>
+    </div>
+  </aside>
+  <aside class="ws-sheet" id="fiche-relire" aria-labelledby="fiche-relire-titre" hidden>
+    <header class="ws-sheet__head">
+      <a class="ws-link ws-link--standalone ws-sheet__back" href="/chantiers/fevrier">Revenir aux Tâches du Chantier</a>
+      <div class="ws-sheet__heading">
+        <h2 class="ws-sheet__title" id="fiche-relire-titre" tabindex="-1">Relire les Publications</h2>
+        <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon ws-sheet__close" aria-label="Fermer le panneau">
+          <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="ws-sheet__tags">
+        <span class="ws-status">
+          <span class="ws-icon ws-icon--lock" aria-hidden="true"></span>
+          Bloquée
+        </span>
+        <span class="ws-tag">Décision</span>
+      </div>
+      <div class="ws-sheet__meta">
+        <span class="ws-person"><span class="ws-avatar" aria-hidden="true">NF</span>Nadia Ferrand</span>
+        <span>Échéance&nbsp;: 18&nbsp;janvier</span>
+      </div>
+    </header>
+    <div class="ws-sheet__body">
+      <section class="ws-card ws-card--highlight" aria-labelledby="fiche-relire-faire">
+        <div class="ws-section-title ws-section-title--card">
+          <h3 class="ws-section-title__text" id="fiche-relire-faire">À faire</h3>
+        </div>
+        <p>Relire les huit Publications de février, puis dire lesquelles partent.</p>
+      </section>
+      <section class="ws-card" aria-labelledby="fiche-relire-relations">
+        <div class="ws-section-title ws-section-title--card">
+          <h3 class="ws-section-title__text" id="fiche-relire-relations">Blocages</h3>
+        </div>
+        <p>Bloquée par «&nbsp;Produire les visuels&nbsp;».</p>
+      </section>
+    </div>
+  </aside>
+</div>

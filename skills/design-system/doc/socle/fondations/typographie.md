@@ -80,7 +80,7 @@ Qui prend quoi, dans les Outils :
 | Titre d'écran ; chiffre clé | Titre 1, 30/36 px |
 | Titre de l'en-tête d'un formulaire long | Affiche, 44/48 px |
 | Titre de section | Titre 2, 22/28 px |
-| Titre de Carte, nom d'équipe, question d'une Confirmation, titre d'un État vide | Titre 3, 19/24 px, partout : le 17 px n'existe plus |
+| Titre de Carte, nom d'équipe, question d'une Confirmation, titre d'un État vide | Titre 3, 19/24 px, partout<!-- provenance:debut --> : le 17 px n'existe plus<!-- provenance:fin --> |
 | En-tête de Table, titre de groupe, Compteur | petites capitales, Fjalla One 13/16 px |
 | Libellé d'un contrôle, d'un Statut ou d'une Étiquette | DM Sans 14/20 px, en casse normale |
 | Texte d'une Table | DM Sans 14/20 px |

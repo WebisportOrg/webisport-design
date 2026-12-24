@@ -90,7 +90,7 @@ La languette de journée, propre aux écrans de match de l'app et à la Publicat
 
 ### 4. Trait oblique, une Signature constante ; bandes, de lieu
 
-**Le trait oblique** est un petit trait debout devant un titre de section ou de Carte : 5 × 16 px, incliné de 18°, dans les deux Gammes ; 6 × 20 px devant un titre de section du Site public, plus grand. Il prend le rôle `theme-mark` sur fond clair, qui passe au chrome quand l'accent du Club est quasi blanc, et l'accent sur le chrome. Il remplace le trait couché de 16 × 6 px, cisaillé de 24° (amendement de l'ADR 0016, #63).
+**Le trait oblique** est un petit trait debout devant un titre de section ou de Carte : 5 × 16 px, incliné de 18°, dans les deux Gammes ; 6 × 20 px devant un titre de section du Site public, plus grand. Il prend le rôle `theme-mark` sur fond clair, qui passe au chrome quand l'accent du Club est quasi blanc, et l'accent sur le chrome.<!-- provenance:debut --> Il remplace le trait couché de 16 × 6 px, cisaillé de 24° (amendement de l'ADR 0016, #63).<!-- provenance:fin -->
 
 Dans les visuels des stores (gabarits de l'Écusson du paquet), il garde ces proportions, à l'échelle du texte : à l'accent, devant le nom du Club ou devant la première ligne de la légende, jamais dessous.
 
@@ -104,7 +104,7 @@ Dans les visuels des stores (gabarits de l'Écusson du paquet), il garde ces pro
 | `number.band-marker-skew` | -18 | inclinaison du trait oblique, en degrés | ADR 0016, amendement (#63) |
 <!-- jetons:fin -->
 
-**Les bandes** sont des traits obliques à bouts ronds, chacun suivi d'un point, aux couleurs du Thème : l'accent, et une teinte de l'encre mêlée au chrome dans le chrome ; l'accent et `on-chrome` dans le bloc en Affiche. Le prototype trace le groupe ainsi (O:l.226-235, identique en P) : pour la bande `i` de `n`, `y = h × (0,12 + 0,74 × i / (n − 1))`, `x1 = w × (0,04 + 0,10 × (i mod 2))`, `x2 = w × (0,58 + 0,06 × (2i mod 3))`, le trait va de `(x1, y)` à `(x2, y + (x2 − x1) × pente)`, et un point de rayon 0,55 fois l'épaisseur le suit.
+**Les bandes** sont des traits obliques à bouts ronds, chacun suivi d'un point, aux couleurs du Thème : l'accent, et une teinte de l'encre mêlée au chrome dans le chrome ; l'accent et `on-chrome` dans le bloc en Affiche. Le groupe se trace ainsi<!-- provenance:debut -->, comme dans le prototype<!-- provenance:fin --> (O:l.226-235, identique en P) : pour la bande `i` de `n`, `y = h × (0,12 + 0,74 × i / (n − 1))`, `x1 = w × (0,04 + 0,10 × (i mod 2))`, `x2 = w × (0,58 + 0,06 × (2i mod 3))`, le trait va de `(x1, y)` à `(x2, y + (x2 − x1) × pente)`, et un point de rayon 0,55 fois l'épaisseur le suit.
 
 <!-- jetons:debut signatures-bandes -->
 | Jeton | Valeur | Emploi | Provenance |

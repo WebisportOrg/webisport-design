@@ -52,7 +52,7 @@ Elle ne fixe pas : les rôles de chaque Gamme, qui déclinent ces primitifs (la 
 | `color.ink.scrim` | `rgba(21, 25, 30, 0.55)` | le voile sous un plan modal : l'encre foncée à 55 % d'opacité | prototype de Webigestion, Fiche Fenêtre ; arbitré par Victor, #39 |
 <!-- jetons:fin -->
 
-- **Le relief doux** a deux couches : l'une, courte, dessine le bord ; l'autre, plus large, pose la Carte. Il est neutre sous tout Thème, donc jamais coloré par le chrome d'un Club. Écartés sur planche : le filet seul, le relief et le filet sous toutes les Cartes, un relief plus appuyé (#63).
+- **Le relief doux** a deux couches : l'une, courte, dessine le bord ; l'autre, plus large, pose la Carte. Il est neutre sous tout Thème, donc jamais coloré par le chrome d'un Club.<!-- provenance:debut --> Écartés sur planche : le filet seul, le relief et le filet sous toutes les Cartes, un relief plus appuyé (#63).<!-- provenance:fin -->
 - **Le voile** est l'encre foncée `color.ink.dark` à 55 % d'opacité.<!-- provenance:debut --> C'était le voile provisoire de la Fiche Fenêtre, repris du prototype de Webigestion. Il devient un jeton tranché, et la Fenêtre n'a plus de valeur provisoire.<!-- provenance:fin -->
 - **Le point focal** n'a pas de primitif propre : chaque Gamme le marque avec un de ses rôles de texte coloré, nommé dans sa Fiche Élévation.
 

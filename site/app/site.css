@@ -32,9 +32,11 @@ a {
   text-underline-offset: 0.2em;
 }
 
-/* Le Socle n'a pas de police à chasse fixe : un code reste en DM Sans, sur un fond (Texte à copier). */
+/* Le Socle n'a pas de police à chasse fixe : un code reste en DM Sans, sur un fond (Texte à copier). Ses
+   ligatures feraient une flèche d'un nom comme `arrow_upward`, qu'on ne pourrait plus recopier. */
 :is(code, pre) {
   font-family: var(--ws-font-text);
+  font-variant-ligatures: none;
 }
 
 code {
@@ -347,6 +349,25 @@ details[open] > summary > .site-icon {
   line-height: var(--ws-line-height-body-dense);
 }
 
+/* Le Lien de retour, sa flèche à la taille de son texte (En-tête de page). */
+.site-back {
+  padding-bottom: var(--ws-space-12);
+  font-size: var(--ws-font-size-body-dense);
+  font-weight: var(--ws-font-weight-semibold);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+.site-back a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ws-space-4);
+}
+
+.site-back .site-icon {
+  width: 1em;
+  height: 1em;
+}
+
 .site-title {
   font-family: var(--ws-font-display);
   font-size: var(--ws-font-size-display);
@@ -554,6 +575,11 @@ details[open] > summary > .site-icon {
 
 .site-prose li::marker {
   color: var(--ws-colored-text);
+}
+
+/* Une adresse longue passe à la ligne. */
+.site-prose a {
+  overflow-wrap: anywhere;
 }
 
 .site-prose strong {
@@ -817,6 +843,31 @@ html:has(.site-theme) {
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ws-space-8);
   padding-top: var(--ws-space-8);
+}
+
+/* Une forme large se réduit à la colonne tant qu'elle y reste lisible (`NARROW`) ; dessous, la note dit
+   où la voir. */
+.site-preview,
+.site-example {
+  container: site-example / inline-size;
+}
+
+.site-wide-note {
+  display: none;
+  padding-top: var(--ws-space-8);
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+}
+
+.site-example > .site-wide-note {
+  padding-top: 0;
+}
+
+@container site-example (width < 642px) {
+  .site-wide-note {
+    display: block;
+  }
 }
 
 /* --- Les règles --------------------------------------------------------------------------------- */

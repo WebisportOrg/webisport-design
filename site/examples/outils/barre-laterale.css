@@ -241,6 +241,23 @@
   }
 }
 
+/* Sans JavaScript, rien n'ouvre le tiroir : la navigation se lit sous la barre haute. */
+@media (max-width: 1023px) and (scripting: none) {
+  .ws-sidebar {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .ws-sidebar > .ws-sidebar__panel {
+    display: flex;
+  }
+
+  .ws-sidebar__panel :is(.ws-sidebar__brand, .ws-sidebar__assistant, .ws-sidebar__fold),
+  .ws-sidebar__bar [data-open] {
+    display: none;
+  }
+}
+
 @media (min-width: 1024px) {
   .ws-sidebar {
     position: sticky;
@@ -274,6 +291,11 @@
 
   .ws-sidebar--folded .ws-sidebar__nav {
     padding-inline: var(--ws-space-12);
+  }
+
+  .ws-sidebar--folded .ws-sidebar__entry {
+    justify-content: center;
+    padding-inline: 0;
   }
 
   .ws-sidebar--folded .ws-sidebar__entry[aria-current]::before {

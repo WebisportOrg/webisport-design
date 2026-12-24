@@ -10,6 +10,8 @@ const webisport = example.innerHTML
 const minimum = Number(example.dataset.height ?? 0)
 
 let behaviours = []
+/** Ce qu'un comportement écoute hors de l'exemple s'arrête quand il se remonte. */
+let mounted
 let identity = 'webisport'
 let announced = 0
 
@@ -79,7 +81,9 @@ async function applyTheme(theme) {
 }
 
 const mount = () => {
-  for (const behaviour of behaviours) behaviour(example)
+  mounted?.abort()
+  mounted = new AbortController()
+  for (const behaviour of behaviours) behaviour(example, mounted.signal)
 }
 
 /** Lance le cadre, avec le comportement de chaque Composant de l'exemple. */

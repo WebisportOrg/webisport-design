@@ -41,7 +41,7 @@ Entre deux Cartes, l'écart est de `space-24` dans le tableau de bord et Webiges
 
 <!-- exemple carte:liste -->
 
-Pas de Carte tiretée : le filet tireté est le motif du désactivé (Fondation Couleur). Un Brouillon à relire, que le prototype entoure de tirets (capture R3), se dit par son [Statut](statut.md) « À relire ».
+Pas de Carte tiretée : le filet tireté est le motif du désactivé (Fondation Couleur). Un Brouillon à relire<!-- provenance:debut -->, que le prototype entoure de tirets (capture R3),<!-- provenance:fin --> se dit par son [Statut](statut.md) « À relire ».
 
 ## États
 

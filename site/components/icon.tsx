@@ -6,6 +6,7 @@ import { join } from 'node:path'
 
 export type IconName =
   | 'add'
+  | 'arrow_back'
   | 'arrow_forward'
   | 'check'
   | 'check_circle'

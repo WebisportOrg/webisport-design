@@ -2,7 +2,7 @@
 // et rend le focus au déclencheur (`popovertarget`, `popover`) ; ici, les flèches, la recherche par
 // lettre et les lignes à choix. Un Menu dont le déclencheur est déclaré ouvert (`aria-expanded`) s'ouvre
 // au montage, sans prendre le focus.
-const plain = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+import { plain } from './texte.js'
 
 export default function (root) {
   for (const trigger of root.querySelectorAll('[aria-haspopup="menu"][popovertarget]')) {

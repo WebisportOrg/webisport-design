@@ -9,10 +9,15 @@
   background: var(--ws-line);
 }
 
-/* Haute de la police de son rôle, dans l'interligne de ce rôle. */
+/* Haute de la police de son rôle, dans l'interligne de ce rôle : des bords transparents, que rien ne
+   fusionne comme le seraient deux marges. L'arrondi se compte depuis eux. */
 .ws-skeleton--line {
+  --leading: calc((1lh - 1em) / 2);
+  box-sizing: content-box;
   height: 1em;
-  margin-block: calc((1lh - 1em) / 2);
+  border-block: var(--leading) solid transparent;
+  border-radius: var(--ws-radius-control) / calc(var(--ws-radius-control) + var(--leading));
+  background-clip: padding-box;
 }
 
 .ws-skeleton--block {

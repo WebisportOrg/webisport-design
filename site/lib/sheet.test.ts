@@ -251,6 +251,17 @@ describe('les jetons', () => {
       { platform: 'PHP', name: '.ws-button' },
     ])
   })
+
+  it('un nom React perd ses props et ses caractères échappés, une plateforme son Support', () => {
+    const page = button(
+      'Plateformes',
+      `| Plateforme | Nom |\n|---|---|\n| PHP (tableau de bord) | \`.ws-tag\` |\n| React (Webigestion) | \`<Tag tint="blue" note={l'U13}>U13</Tag>\`, avec \`tint\` |`,
+    )
+    expect(page.platformNames).toEqual([
+      { platform: 'PHP', name: '.ws-tag' },
+      { platform: 'React', name: '<Tag>' },
+    ])
+  })
 })
 
 describe('ce qui est masqué au lecteur', () => {

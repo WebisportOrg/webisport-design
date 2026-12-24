@@ -2,27 +2,23 @@
 // repliée. Le code montré est celui de `site/examples/`, que le cadre rend.
 import type { ReactNode } from 'react'
 import type { Tag } from '../../coherence/exemples.ts'
-import { type Example, exampleOf, THEME_CHOICES, THEMES } from '../lib/data.ts'
+import { exampleOf, THEME_CHOICES, THEMES } from '../lib/data.ts'
 import { codeFor, frameAddress, showsIdentity } from '../lib/examples.ts'
 import { GITHUB, type Part } from '../lib/sheet.ts'
 import { themeCss } from '../lib/theme.ts'
+import { DESKTOP, isPhone, reducedFrom } from '../lib/widths.ts'
 import { ByIdentity, Copy, Frame, ThemePicker } from './example-frame.tsx'
 import { Icon } from './icon.tsx'
-
-const sizeOf = ({ options }: Example) =>
-  options.includes('app') || options.includes('telephone')
-    ? 'phone'
-    : options.includes('large')
-      ? 'large'
-      : 'column'
 
 /** Ce que demande le cadre d'un exemple, d'où qu'on le monte. */
 export const frameOf = (part: Part, tag: Tag) => {
   const example = exampleOf(part, tag)
+  const width = reducedFrom(example)
   return {
     address: frameAddress(part, tag.component, tag.example),
     title: `Exemple\u00a0: ${example.title}`,
-    size: sizeOf(example),
+    phone: isPhone(example),
+    ...(width ? { width } : {}),
     ...(example.height ? { height: example.height } : {}),
   } as const
 }
@@ -36,6 +32,15 @@ export const ThemeStyles = () => (
   />
 )
 
+/** Sur un téléphone, un exemple d'écran large prend la forme étroite : la page dit où voir l'autre. */
+const WideNote = ({ width }: { width: number | undefined }) =>
+  width && (
+    <p className="site-wide-note">
+      {width >= DESKTOP ? 'Cet écran de bureau' : 'Cette forme large'} prend ici la largeur de votre
+      écran : ouvrez cette page sur un ordinateur pour tout voir.
+    </p>
+  )
+
 /** Le sélecteur de Thème, qui vaut pour tous les exemples et tous les visuels de la page. */
 export const PageThemePicker = () => (
   <ThemePicker themes={THEME_CHOICES} chevron={<Icon name="expand_more" />} />
@@ -43,11 +48,13 @@ export const PageThemePicker = () => (
 
 /** L'aperçu en tête de la page, et le sélecteur de Thème, qui vaut pour tous ses exemples. */
 export function Preview({ part, tag }: { part: Part; tag: Tag }) {
+  const frame = frameOf(part, tag)
   return (
     <>
       <PageThemePicker />
       <section className="site-preview" aria-label="Aperçu" data-pagefind-ignore>
-        <Frame {...frameOf(part, tag)} />
+        <Frame {...frame} />
+        <WideNote width={frame.width} />
       </section>
     </>
   )
@@ -75,6 +82,7 @@ export function Folded({ title, children }: { title: string; children: ReactNode
 export function ExampleFigure({ part, tag }: { part: Part; tag: Tag }) {
   const example = exampleOf(part, tag)
   const { title, code, css, js, reused, options } = example
+  const frame = frameOf(part, tag)
   return (
     <figure
       className="site-example"
@@ -90,16 +98,14 @@ export function ExampleFigure({ part, tag }: { part: Part; tag: Tag }) {
           </span>
         )}
       </figcaption>
-      <Frame {...frameOf(part, tag)} />
+      <Frame {...frame} />
+      <WideNote width={frame.width} />
       <div className="site-example__code" data-copy>
         <div className="site-example__bar">
           <p>HTML</p>
           <Copy what="HTML" label={title} />
-          {options.includes('large') && (
-            <a
-              href={frameAddress(part, tag.component, tag.example)}
-              aria-label={`Ouvrir à sa taille\u00a0: ${title}`}
-            >
+          {frame.width && (
+            <a href={frame.address} aria-label={`Ouvrir à sa taille\u00a0: ${title}`}>
               Ouvrir à sa taille
             </a>
           )}

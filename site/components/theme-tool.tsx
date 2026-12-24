@@ -11,7 +11,7 @@ import { deriveTheme, type ResolvedTheme } from '../../packages/design/src/theme
 import { type ComputedTheme, themeRoles, themeVariables } from '../lib/theme.ts'
 import { typeset } from '../lib/typeset.ts'
 import { Copy, Frame } from './example-frame.tsx'
-import { PairSample, Swatches } from './foundations/swatches.tsx'
+import { PairSample, roleSwatches, Swatches } from './foundations/swatches.tsx'
 
 /** Une saisie telle que le Champ couleur la lit : sans espace autour, et avec son dièse. */
 const read = (text: string) => {
@@ -240,18 +240,7 @@ function Result({
       </div>
 
       <h3 className="site-subtitle">Les rôles</h3>
-      <Swatches
-        label="Les rôles du Thème résolu"
-        swatches={roles.map(({ role, description }) => {
-          const ink = byRole.get(`on-${role}`)
-          return {
-            token: role,
-            value: byRole.get(role) ?? '',
-            use: description,
-            ...(ink ? { ink } : {}),
-          }
-        })}
-      />
+      <Swatches label="Les rôles du Thème résolu" swatches={roleSwatches(roles, values)} />
 
       <h3 className="site-subtitle">Les contrastes</h3>
       <div className="site-table" role="group" aria-label="Les contrastes" tabIndex={0}>
