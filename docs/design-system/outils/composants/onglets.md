@@ -11,7 +11,7 @@ resume: Plusieurs vues de même niveau d'une fiche ou d'un écran, une à la foi
 
 ## Usage
 
-Les Onglets partagent une fiche ou un écran en vues de même niveau : les Échanges, Brouillons, Jalons et Journal d'un Club dans Webigestion, les volets d'un membre ou d'un événement dans le tableau de bord, les Actus, Groupes et Annuaire du fil social dans l'app. Ils remplacent `SocialTopBar` et `TopBarItem`, `render_tabs`, `Webisport_Dashboard_Tabs`, `.webisport-nav-pills`, `match-kind-tabs` et `pub-type-tabs`.
+Les Onglets partagent une fiche ou un écran en vues de même niveau : les Échanges, Brouillons, Jalons et Journal d'un Club dans Webigestion, les volets d'un membre ou d'un événement dans le tableau de bord, les Actus, Groupes et Annuaire du fil social dans l'app.
 
 - Une vue par onglet ; l'onglet ne change que ce qui est dessous. Le titre de la page et ses actions restent.
 - Pour filtrer une liste, prendre les [Puces de filtre](puces-de-filtre.md) : un onglet n'est pas un filtre.
@@ -29,16 +29,22 @@ Les Onglets partagent une fiche ou un écran en vues de même niveau : les Écha
 5. **Marque de l'onglet choisi** : le fond de l'onglet à la Teinte du Thème, `theme-tint`, et dessous, posé sur le filet, un soulignement de la largeur de l'onglet, 3 px en `colored-text` (2 px se perdent sous un libellé semi-gras). La teinte se voit de loin, le soulignement dit le choix sans elle.
 6. **Panneau** : le contenu de l'onglet choisi, seul rendu ; il est séparé de la liste par l'écart entre deux Cartes : `space-24` sur le web, `space-16` dans l'app.
 
+<!-- exemple onglets:vue -->
+
+<!-- exemple onglets:icones -->
+
 ## Variantes
 
 | Variante | Pour | Ce qui change |
 |---|---|---|
-| Vue (défaut) | des vues d'une même page, sans changer de page (`render_tabs` en mode client, la fiche d'un Club dans Webigestion, le fil social de l'app) | patron ARIA `tablist`, un panneau par onglet |
-| Navigation | des onglets dont chacun est une page à son adresse (`Webisport_Dashboard_Tabs` en mode serveur) | même dessin ; des liens dans un `<nav>`, l'onglet de la page courante porte `aria-current="page"` ; pas de panneau ni de flèches (arbitrage de Victor, #24 ; le tableau de bord recharge la page à chaque onglet) |
-
-La navigation verticale d'une fiche de membre (`Webisport_Dashboard_Tabs::sidebar`) n'est pas reprise : la fiche passe aux Onglets horizontaux du Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md) (arbitrage de Victor, #24).
+| Vue (défaut) | des vues d'une même page, sans changer de page (la fiche d'un Club dans Webigestion, le fil social de l'app) | patron ARIA `tablist`, un panneau par onglet |
+| Navigation | des onglets dont chacun est une page à son adresse | même dessin ; des liens dans un `<nav>`, l'onglet de la page courante porte `aria-current="page"` ; pas de panneau ni de flèches (arbitrage de Victor, #24 ; le tableau de bord recharge la page à chaque onglet) |
 
 Dans l'app, les Onglets ont la hauteur `target-touch` (48 px), comme toute cible.
+
+<!-- exemple onglets:navigation -->
+
+<!-- exemple onglets:app -->
 
 ## États
 
@@ -53,6 +59,8 @@ Dans l'app, les Onglets ont la hauteur `target-touch` (48 px), comme toute cible
 
 Le choix ne repose pas sur la seule couleur : le soulignement et l'icône pleine le doublent (WCAG 1.4.1).
 
+<!-- exemple onglets:etats -->
+
 ## Comportement
 
 - **Clavier** (variante Vue) : un seul onglet est dans l'ordre du Tab, celui qui est choisi. Les flèches gauche et droite passent à l'onglet voisin et le choisissent (activation automatique), en boucle ; Début et Fin vont au premier et au dernier. Tab passe ensuite au panneau.
@@ -61,6 +69,8 @@ Le choix ne repose pas sur la seule couleur : le soulignement et l'icône pleine
 - **Largeur** : en colonne étroite, la liste défile à l'horizontale, sans flèches ni fondu sur les bords ; l'onglet choisi est ramené dans la vue.
 - **Mouvement** : la marque glisse d'un onglet à l'autre par sa position, en `duration-medium` et `easing-enter` ; sous le mouvement réduit, elle change de place sans glisser.
 - **App** : un toucher choisit l'onglet ; le panneau change sans glissement latéral (arbitrage de Victor, #24 ; glisser d'un panneau à l'autre, comme le permet `TabBarView`, entrerait en conflit avec les listes qui défilent à l'horizontale).
+
+<!-- exemple onglets:defilement -->
 
 ## Rédaction
 
@@ -144,6 +154,12 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
-| Flutter | `WSTabs` | `TabBar` et le panneau choisi, habillés par le `TabBarTheme` du `ThemeData` de `webisport_design` (marque à `theme-tint`, soulignement et libellé en `colored-text`, sans éclaboussure) | le code partagé des apps (`webisport/lib`), à la place de `SocialTopBar` et `TopBarItem` |
+| Flutter | `WSTabs` | `TabBar` et le panneau choisi, habillés par le `TabBarTheme` du `ThemeData` de `webisport_design` (marque à `theme-tint`, soulignement et libellé en `colored-text`, sans éclaboussure) | le code partagé des apps (`webisport/lib`) |
 | React | `Tabs` | variante Vue : `Tabs` de Base UI (`Tabs.Root`, `Tabs.List`, `Tabs.Tab`, `Tabs.Indicator`, `Tabs.Panel`), avec l'activation au focus, car le HTML n'a pas d'onglets natifs (ADR 0013 ; cette Fiche fait entrer la primitive) ; variante Navigation : `<nav>` et liens du routeur | Webigestion |
-| PHP | `.ws-tabs` | des `<button role="tab">` et leurs panneaux, et le clavier en JS du tableau de bord, à la place de `render_tabs`, `Webisport_Dashboard_Tabs`, `.webisport-nav-pills`, `match-kind-tabs` et `pub-type-tabs` ; la variante Navigation en liens | `plugin-webisport` |
+| PHP | `.ws-tabs` | des `<button role="tab">` et leurs panneaux, et le clavier en JS du tableau de bord ; la variante Navigation en liens | `plugin-webisport` |
+
+## Migration
+
+Les Onglets remplacent `SocialTopBar` et `TopBarItem` dans l'app, et `render_tabs`, `Webisport_Dashboard_Tabs`, `.webisport-nav-pills`, `match-kind-tabs` et `pub-type-tabs` dans le tableau de bord. `render_tabs` en mode client devient la variante Vue, `Webisport_Dashboard_Tabs` en mode serveur la variante Navigation.
+
+Disparaît à la migration : la navigation verticale d'une fiche de membre (`Webisport_Dashboard_Tabs::sidebar`) ; la fiche passe aux Onglets horizontaux du Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md) (arbitrage de Victor, #24).

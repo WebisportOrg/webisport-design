@@ -1,0 +1,154 @@
+<!-- exemple avec-pages [fond] : L’étendue, puis sept cases au plus : la première, la courante et ses voisines, la dernière -->
+<nav class="ws-pagination" aria-label="Pagination">
+  <p class="ws-pagination__range">126 à 150 sur 1&nbsp;284&nbsp;licenciés</p>
+  <ul class="ws-pagination__pages">
+    <li>
+      <a class="ws-pagination__step" href="?paged=5" aria-label="Page précédente">
+        <span class="ws-icon ws-icon--chevron_left" aria-hidden="true"></span>
+        <span class="ws-pagination__step-label">Précédente</span>
+      </a>
+    </li>
+    <li class="ws-pagination__short">Page 6 sur 52</li>
+    <li class="ws-pagination__number"><a class="ws-pagination__page" href="?paged=1" aria-label="Page 1">1</a></li>
+    <li class="ws-pagination__number ws-pagination__gap" aria-hidden="true">…</li>
+    <li class="ws-pagination__number"><a class="ws-pagination__page" href="?paged=5" aria-label="Page 5">5</a></li>
+    <li class="ws-pagination__number"><span class="ws-pagination__page" aria-current="page"><span class="ws-visually-hidden">Page</span> 6</span></li>
+    <li class="ws-pagination__number"><a class="ws-pagination__page" href="?paged=7" aria-label="Page 7">7</a></li>
+    <li class="ws-pagination__number ws-pagination__gap" aria-hidden="true">…</li>
+    <li class="ws-pagination__number"><a class="ws-pagination__page" href="?paged=52" aria-label="Page 52">52</a></li>
+    <li>
+      <a class="ws-pagination__step" href="?paged=7" aria-label="Page suivante">
+        <span class="ws-pagination__step-label">Suivante</span>
+        <span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<!-- exemple lignes-par-page [fond] : Avec le nombre de lignes par page -->
+<nav class="ws-pagination" aria-label="Pagination des Clubs">
+  <p class="ws-pagination__range">26 à 50 sur 146&nbsp;Clubs</p>
+  <div class="ws-select ws-select--compact">
+    <label class="ws-field__label" for="lignes">Lignes par page</label>
+    <div class="ws-select__control">
+      <select class="ws-select__input" id="lignes">
+        <option>25</option>
+        <option>50</option>
+        <option>100</option>
+      </select>
+      <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+    </div>
+  </div>
+  <ul class="ws-pagination__pages">
+    <li>
+      <a class="ws-pagination__step" href="?paged=1" aria-label="Page précédente">
+        <span class="ws-icon ws-icon--chevron_left" aria-hidden="true"></span>
+        <span class="ws-pagination__step-label">Précédente</span>
+      </a>
+    </li>
+    <li class="ws-pagination__short">Page 2 sur 6</li>
+    <li class="ws-pagination__number"><a class="ws-pagination__page" href="?paged=1" aria-label="Page 1">1</a></li>
+    <li class="ws-pagination__number"><span class="ws-pagination__page" aria-current="page"><span class="ws-visually-hidden">Page</span> 2</span></li>
+    <li class="ws-pagination__number"><a class="ws-pagination__page" href="?paged=3" aria-label="Page 3">3</a></li>
+    <li class="ws-pagination__number ws-pagination__gap" aria-hidden="true">…</li>
+    <li class="ws-pagination__number"><a class="ws-pagination__page" href="?paged=6" aria-label="Page 6">6</a></li>
+    <li>
+      <a class="ws-pagination__step" href="?paged=3" aria-label="Page suivante">
+        <span class="ws-pagination__step-label">Suivante</span>
+        <span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<!-- exemple etroite [fond] : Étroite : Précédente et Suivante en icônes nommées -->
+<div style="max-width: 320px">
+  <nav class="ws-pagination" aria-label="Pagination des inscriptions">
+    <p class="ws-pagination__range">51 à 75 sur 290&nbsp;inscriptions</p>
+    <ul class="ws-pagination__pages">
+      <li>
+        <a class="ws-pagination__step" href="?paged=2" aria-label="Page précédente">
+          <span class="ws-icon ws-icon--chevron_left" aria-hidden="true"></span>
+          <span class="ws-pagination__step-label">Précédente</span>
+        </a>
+      </li>
+      <li class="ws-pagination__short">Page 3 sur 12</li>
+      <li class="ws-pagination__number"><a class="ws-pagination__page" href="?paged=1" aria-label="Page 1">1</a></li>
+      <li class="ws-pagination__number"><a class="ws-pagination__page" href="?paged=2" aria-label="Page 2">2</a></li>
+      <li class="ws-pagination__number"><span class="ws-pagination__page" aria-current="page"><span class="ws-visually-hidden">Page</span> 3</span></li>
+      <li class="ws-pagination__number"><a class="ws-pagination__page" href="?paged=4" aria-label="Page 4">4</a></li>
+      <li class="ws-pagination__number ws-pagination__gap" aria-hidden="true">…</li>
+      <li class="ws-pagination__number"><a class="ws-pagination__page" href="?paged=12" aria-label="Page 12">12</a></li>
+      <li>
+        <a class="ws-pagination__step" href="?paged=4" aria-label="Page suivante">
+          <span class="ws-pagination__step-label">Suivante</span>
+          <span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+<!-- exemple une-page [fond] : Une seule page : seule l’étendue reste -->
+<p class="ws-pagination__range">14&nbsp;Clubs</p>
+
+<!-- exemple etats [fond, ligne] : Chaque état -->
+<!-- Repos -->
+<ul class="ws-pagination__pages">
+  <li>
+    <a class="ws-pagination__step" href="?paged=1" aria-label="Page précédente">
+      <span class="ws-icon ws-icon--chevron_left" aria-hidden="true"></span>
+      <span class="ws-pagination__step-label">Précédente</span>
+    </a>
+  </li>
+  <li class="ws-pagination__number"><a class="ws-pagination__page" href="?paged=1" aria-label="Page 1">1</a></li>
+  <li>
+    <a class="ws-pagination__step" href="?paged=3" aria-label="Page suivante">
+      <span class="ws-pagination__step-label">Suivante</span>
+      <span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span>
+    </a>
+  </li>
+</ul>
+
+<!-- Survol -->
+<ul class="ws-pagination__pages">
+  <li>
+    <a class="ws-pagination__step" href="?paged=1" aria-label="Page précédente">
+      <span class="ws-icon ws-icon--chevron_left" aria-hidden="true"></span>
+      <span class="ws-pagination__step-label">Précédente</span>
+    </a>
+  </li>
+  <li class="ws-pagination__number"><a class="ws-pagination__page" href="?paged=1" aria-label="Page 1">1</a></li>
+  <li>
+    <a class="ws-pagination__step" href="?paged=3" aria-label="Page suivante">
+      <span class="ws-pagination__step-label">Suivante</span>
+      <span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span>
+    </a>
+  </li>
+</ul>
+
+<!-- Focus -->
+<ul class="ws-pagination__pages">
+  <li class="ws-pagination__number"><a class="ws-pagination__page" href="?paged=1" aria-label="Page 1">1</a></li>
+</ul>
+
+<!-- Page courante -->
+<ul class="ws-pagination__pages">
+  <li class="ws-pagination__number"><span class="ws-pagination__page" aria-current="page"><span class="ws-visually-hidden">Page</span> 2</span></li>
+</ul>
+
+<!-- Précédente sur la première page, Suivante sur la dernière -->
+<ul class="ws-pagination__pages">
+  <li>
+    <a class="ws-pagination__step" role="link" aria-disabled="true" aria-label="Page précédente">
+      <span class="ws-icon ws-icon--chevron_left" aria-hidden="true"></span>
+      <span class="ws-pagination__step-label">Précédente</span>
+    </a>
+  </li>
+  <li>
+    <a class="ws-pagination__step" role="link" aria-disabled="true" aria-label="Page suivante">
+      <span class="ws-pagination__step-label">Suivante</span>
+      <span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span>
+    </a>
+  </li>
+</ul>

@@ -11,7 +11,7 @@ resume: Un conteneur seul, sur la surface claire, détaché du fond par le relie
 
 ## Usage
 
-La Carte regroupe un contenu qui va ensemble, à côté d'autres : les Interlocuteurs d'un Club, son identité, la Prochaine action, un réglage. Elle remplace `WSCard`, les `Card` bruts de l'app, `render_card` et `render_card_with_actions`. Ce n'est qu'un conteneur : les cartes métier (Prochaine action, Brouillon à relire, carte d'une Convocation) se bâtissent dessus, avec les Composants qu'elle accueille.
+La Carte regroupe un contenu qui va ensemble, à côté d'autres : les Interlocuteurs d'un Club, son identité, la Prochaine action, un réglage. Ce n'est qu'un conteneur : les cartes métier (Prochaine action, Brouillon à relire, carte d'une Convocation) se bâtissent dessus, avec les Composants qu'elle accueille.
 
 - Le corps d'une fiche est une [Liste de définitions](liste-de-definitions.md), dans une Carte ou à même la page.
 - Des éléments à comparer sont une [Table](table.md) ou une liste à filets. Une rangée de Cartes égales ne porte que des chiffres ou des étapes (`card-kit`).
@@ -25,13 +25,21 @@ La Carte regroupe un contenu qui va ensemble, à côté d'autres : les Interlocu
 3. **Corps** : le contenu, empilé avec un écart `space-12`.
 4. **Pied** (facultatif) : les actions qui portent sur tout le contenu de la Carte (« Marquer comme faite », « Modifier l'action »), alignées à gauche, séparées de `space-8`, après un écart `space-16`. Pas de filet au-dessus.
 
+<!-- exemple carte:simple -->
+
 Entre deux Cartes, l'écart est de `space-24` dans le tableau de bord et Webigestion, téléphone compris, et de `space-16` dans l'app (Fondation [Espacement](../../socle/fondations/espacement.md)).
+
+<!-- exemple carte:app -->
 
 ## Variantes
 
 - **Simple** (défaut) : le cadre ci-dessus.
 - **Mise en avant** : la Carte prend un filet de 1 px `colored-text`, en plus de son relief, pour la seule Carte qui porte l'information principale de l'écran (Fondation [Hiérarchie](../../socle/fondations/hierarchie.md), ADR 0014) : la Prochaine action d'un Club (capture A2), la description d'une Tâche dans son Panneau. C'est le point focal de l'écran (Fondation [Élévation](../fondations/elevation.md)) ; une par écran au plus, Panneau compris, et seulement sur un écran où l'on traite une chose : un accueil, une liste ou une fiche à Onglets n'en a pas besoin (`one-main-information` ; arbitrage de Victor, #24 ; le filet est un des emplois de `colored-text` que nomme `colored-text-role`, et il ne prend pas l'accent, rare).
 - **Élément rendu** : `div` (défaut), `section` (avec un titre, nommée par lui), `article` (un contenu qui se lit seul, un Brouillon), `li` (dans une liste de Cartes). Le dessin ne change pas.
+
+<!-- exemple carte:mise-en-avant -->
+
+<!-- exemple carte:liste -->
 
 Pas de Carte tiretée : le filet tireté est le motif du désactivé (Fondation Couleur). Un Brouillon à relire, que le prototype entoure de tirets (capture R3), se dit par son [Statut](statut.md) « À relire ».
 
@@ -101,8 +109,12 @@ Le relief de la Carte est décoratif : la Carte n'est pas un composant d'interfa
 
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
-| Flutter | `WSCard` | le `Card` de Material, `elevation: 0`, forme `RoundedRectangleBorder` au rayon `radius-card` et sans filet, couleur `surface`, dans un `DecoratedBox` qui porte `WsTokens.shadowSoft` ; il remplace l'actuel `WSCard` à ombre floue | code partagé des Applications, `webisport/lib/core/widgets/` (`webisport_design` ne livre aucun widget, ADR 0011) |
-| PHP | `.ws-card` | `<div>`, `<section>`, `<article>` ou `<li>` natifs ; une méthode de rendu remplace `render_card` et `render_card_with_actions` | le plugin, tableau de bord |
+| Flutter | `WSCard` | le `Card` de Material, `elevation: 0`, forme `RoundedRectangleBorder` au rayon `radius-card` et sans filet, couleur `surface`, dans un `DecoratedBox` qui porte `WsTokens.shadowSoft` | code partagé des Applications, `webisport/lib/core/widgets/` (`webisport_design` ne livre aucun widget, ADR 0011) |
+| PHP | `.ws-card` | `<div>`, `<section>`, `<article>` ou `<li>` natifs, par une méthode de rendu | le plugin, tableau de bord |
 | React | `Card` | l'élément natif choisi (`as`), aucune primitive de Base UI (ADR 0013) | Webigestion (le paquet ne livre aucun Composant React) |
 
 Les conventions communes (rayons, focus, typographie, espacements) sont celles de la Fiche [Bouton](bouton.md).
+
+## Migration
+
+La Carte remplace l'actuel `WSCard` à ombre floue, les `Card` bruts de l'app, `render_card` et `render_card_with_actions` (par une méthode de rendu).

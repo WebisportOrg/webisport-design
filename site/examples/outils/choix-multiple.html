@@ -1,0 +1,629 @@
+<!-- exemple filtre [grille] : Dans une Barre de filtres, compact : le résumé nomme deux valeurs, puis compte le reste -->
+<div class="ws-choice-picker ws-choice-picker--compact">
+  <span class="ws-field__label" id="filtre-categorie">Catégorie</span>
+  <details class="ws-choice-picker__details" open>
+    <summary class="ws-choice-picker__summary" aria-labelledby="filtre-categorie filtre-categorie-valeur">
+      <span class="ws-choice-picker__value" id="filtre-categorie-valeur" data-none="Toutes">U11, U13 et 1 autre</span>
+      <span class="ws-icon ws-icon--keyboard_arrow_down ws-choice-picker__chevron" aria-hidden="true"></span>
+    </summary>
+    <fieldset class="ws-choice-picker__panel">
+      <legend class="ws-visually-hidden">Catégorie</legend>
+      <div class="ws-choice-picker__options">
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="categories[]" value="u7" />
+          U7
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="categories[]" value="u9" />
+          U9
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="categories[]" value="u11" checked />
+          U11
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="categories[]" value="u13" checked />
+          U13
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="categories[]" value="u15" />
+          U15
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="categories[]" value="u18" />
+          U18
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="categories[]" value="seniors" checked />
+          Seniors
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="categories[]" value="vétérans" />
+          Vétérans
+        </label>
+      </div>
+    </fieldset>
+  </details>
+</div>
+<div class="ws-choice-picker ws-choice-picker--compact">
+  <span class="ws-field__label" id="filtre-statut">Statut</span>
+  <details class="ws-choice-picker__details">
+    <summary class="ws-choice-picker__summary" aria-labelledby="filtre-statut filtre-statut-valeur">
+      <span class="ws-choice-picker__value ws-choice-picker__value--none" id="filtre-statut-valeur" data-none="Tous">Tous</span>
+      <span class="ws-icon ws-icon--keyboard_arrow_down ws-choice-picker__chevron" aria-hidden="true"></span>
+    </summary>
+    <fieldset class="ws-choice-picker__panel">
+      <legend class="ws-visually-hidden">Statut</legend>
+      <div class="ws-choice-picker__options">
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="statuts[]" value="à" />
+          À vérifier
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="statuts[]" value="acceptée" />
+          Acceptée
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="statuts[]" value="refusée" />
+          Refusée
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="statuts[]" value="en" />
+          En attente
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="statuts[]" value="annulée" />
+          Annulée
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="statuts[]" value="expirée" />
+          Expirée
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="statuts[]" value="archivée" />
+          Archivée
+        </label>
+      </div>
+    </fieldset>
+  </details>
+</div>
+
+<!-- exemple formulaire [grille] : Dans un formulaire, avec sa recherche au-delà de 15 options, ses familles et « Toutes les catégories » -->
+<div class="ws-choice-picker">
+  <span class="ws-field__label" id="stage">Catégorie</span>
+  <details class="ws-choice-picker__details" open>
+    <summary class="ws-choice-picker__summary" aria-labelledby="stage stage-valeur" aria-describedby="stage-aide">
+      <span class="ws-choice-picker__value ws-choice-picker__value--none" id="stage-valeur" data-none="Choisir des catégories">Choisir des catégories</span>
+      <span class="ws-icon ws-icon--keyboard_arrow_down ws-choice-picker__chevron" aria-hidden="true"></span>
+    </summary>
+    <fieldset class="ws-choice-picker__panel">
+      <legend class="ws-visually-hidden">Catégorie</legend>
+      <div class="ws-text-field ws-text-field--search ws-text-field--compact">
+        <label class="ws-visually-hidden" for="stage-recherche">Rechercher une catégorie</label>
+        <div class="ws-text-field__control">
+          <span class="ws-icon ws-icon--search ws-text-field__icon" aria-hidden="true"></span>
+          <input class="ws-text-field__input" id="stage-recherche" type="search" />
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact ws-text-field__action" aria-label="Effacer la recherche" hidden>
+            <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="ws-choice-picker__options">
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" data-selects="stage[]" />
+          Toutes les catégories
+        </label>
+        <p class="ws-choice-picker__family">Football</p>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="stage[]" value="u7" />
+          U7
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="stage[]" value="u9" />
+          U9
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="stage[]" value="u11" />
+          U11
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="stage[]" value="u13" disabled />
+          U13 (complet)
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="stage[]" value="u15" />
+          U15
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="stage[]" value="u18" />
+          U18
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="stage[]" value="seniors" />
+          Seniors football
+        </label>
+        <p class="ws-choice-picker__family">Volley-ball</p>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="stage[]" value="m11" />
+          M11
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="stage[]" value="m13" />
+          M13
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="stage[]" value="m15" />
+          M15
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="stage[]" value="m18" />
+          M18
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="stage[]" value="m21" />
+          M21
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="stage[]" value="seniors" />
+          Seniors volley-ball
+        </label>
+        <p class="ws-choice-picker__family">Judo</p>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="stage[]" value="mini-poussins" />
+          Mini-poussins
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="stage[]" value="poussins" />
+          Poussins
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="stage[]" value="benjamins" />
+          Benjamins
+        </label>
+      </div>
+      <p class="ws-choice-picker__empty" data-none="Aucune catégorie" hidden></p>
+      <span class="ws-visually-hidden" role="status"></span>
+    </fieldset>
+  </details>
+  <p class="ws-field__help" id="stage-aide">Celles que le stage accueille.</p>
+</div>
+
+<!-- exemple etats [grille] : Chaque état du résumé, et une recherche sans résultat -->
+<!-- Repos, avec une valeur -->
+<div class="ws-choice-picker">
+  <span class="ws-field__label" id="repos">Catégorie</span>
+  <details class="ws-choice-picker__details">
+    <summary class="ws-choice-picker__summary" aria-labelledby="repos repos-valeur">
+      <span class="ws-choice-picker__value" id="repos-valeur" data-none="Toutes">U11, U13</span>
+      <span class="ws-icon ws-icon--keyboard_arrow_down ws-choice-picker__chevron" aria-hidden="true"></span>
+    </summary>
+    <fieldset class="ws-choice-picker__panel">
+      <legend class="ws-visually-hidden">Catégorie</legend>
+      <div class="ws-choice-picker__options">
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="repos[]" value="u7" />
+          U7
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="repos[]" value="u9" />
+          U9
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="repos[]" value="u11" checked />
+          U11
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="repos[]" value="u13" checked />
+          U13
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="repos[]" value="u15" />
+          U15
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="repos[]" value="u18" />
+          U18
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="repos[]" value="seniors" />
+          Seniors
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="repos[]" value="vétérans" />
+          Vétérans
+        </label>
+      </div>
+    </fieldset>
+  </details>
+</div>
+
+<!-- Repos, sans valeur -->
+<div class="ws-choice-picker">
+  <span class="ws-field__label" id="invite">Catégorie</span>
+  <details class="ws-choice-picker__details">
+    <summary class="ws-choice-picker__summary" aria-labelledby="invite invite-valeur">
+      <span class="ws-choice-picker__value ws-choice-picker__value--none" id="invite-valeur" data-none="Choisir des catégories">Choisir des catégories</span>
+      <span class="ws-icon ws-icon--keyboard_arrow_down ws-choice-picker__chevron" aria-hidden="true"></span>
+    </summary>
+    <fieldset class="ws-choice-picker__panel">
+      <legend class="ws-visually-hidden">Catégorie</legend>
+      <div class="ws-choice-picker__options">
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="invite[]" value="u7" />
+          U7
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="invite[]" value="u9" />
+          U9
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="invite[]" value="u11" />
+          U11
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="invite[]" value="u13" />
+          U13
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="invite[]" value="u15" />
+          U15
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="invite[]" value="u18" />
+          U18
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="invite[]" value="seniors" />
+          Seniors
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="invite[]" value="vétérans" />
+          Vétérans
+        </label>
+      </div>
+    </fieldset>
+  </details>
+</div>
+
+<!-- Survol -->
+<div class="ws-choice-picker">
+  <span class="ws-field__label" id="survol">Catégorie</span>
+  <details class="ws-choice-picker__details">
+    <summary class="ws-choice-picker__summary" aria-labelledby="survol survol-valeur">
+      <span class="ws-choice-picker__value" id="survol-valeur" data-none="Toutes">U11, U13</span>
+      <span class="ws-icon ws-icon--keyboard_arrow_down ws-choice-picker__chevron" aria-hidden="true"></span>
+    </summary>
+    <fieldset class="ws-choice-picker__panel">
+      <legend class="ws-visually-hidden">Catégorie</legend>
+      <div class="ws-choice-picker__options">
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="survol[]" value="u7" />
+          U7
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="survol[]" value="u9" />
+          U9
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="survol[]" value="u11" checked />
+          U11
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="survol[]" value="u13" checked />
+          U13
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="survol[]" value="u15" />
+          U15
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="survol[]" value="u18" />
+          U18
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="survol[]" value="seniors" />
+          Seniors
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="survol[]" value="vétérans" />
+          Vétérans
+        </label>
+      </div>
+    </fieldset>
+  </details>
+</div>
+
+<!-- Focus -->
+<div class="ws-choice-picker">
+  <span class="ws-field__label" id="focus">Catégorie</span>
+  <details class="ws-choice-picker__details">
+    <summary class="ws-choice-picker__summary" aria-labelledby="focus focus-valeur">
+      <span class="ws-choice-picker__value" id="focus-valeur" data-none="Toutes">U11, U13</span>
+      <span class="ws-icon ws-icon--keyboard_arrow_down ws-choice-picker__chevron" aria-hidden="true"></span>
+    </summary>
+    <fieldset class="ws-choice-picker__panel">
+      <legend class="ws-visually-hidden">Catégorie</legend>
+      <div class="ws-choice-picker__options">
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="focus[]" value="u7" />
+          U7
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="focus[]" value="u9" />
+          U9
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="focus[]" value="u11" checked />
+          U11
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="focus[]" value="u13" checked />
+          U13
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="focus[]" value="u15" />
+          U15
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="focus[]" value="u18" />
+          U18
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="focus[]" value="seniors" />
+          Seniors
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="focus[]" value="vétérans" />
+          Vétérans
+        </label>
+      </div>
+    </fieldset>
+  </details>
+</div>
+
+<!-- Erreur -->
+<div class="ws-choice-picker">
+  <span class="ws-field__label" id="erreur">Catégorie</span>
+  <details class="ws-choice-picker__details">
+    <summary class="ws-choice-picker__summary" aria-labelledby="erreur erreur-valeur" aria-invalid="true" aria-describedby="erreur-message">
+      <span class="ws-choice-picker__value ws-choice-picker__value--none" id="erreur-valeur" data-none="Choisir des catégories">Choisir des catégories</span>
+      <span class="ws-icon ws-icon--keyboard_arrow_down ws-choice-picker__chevron" aria-hidden="true"></span>
+    </summary>
+    <fieldset class="ws-choice-picker__panel">
+      <legend class="ws-visually-hidden">Catégorie</legend>
+      <div class="ws-choice-picker__options">
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="erreur[]" value="u7" />
+          U7
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="erreur[]" value="u9" />
+          U9
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="erreur[]" value="u11" />
+          U11
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="erreur[]" value="u13" />
+          U13
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="erreur[]" value="u15" />
+          U15
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="erreur[]" value="u18" />
+          U18
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="erreur[]" value="seniors" />
+          Seniors
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="erreur[]" value="vétérans" />
+          Vétérans
+        </label>
+      </div>
+    </fieldset>
+  </details>
+  <p class="ws-field__error" id="erreur-message">
+    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+    Aucune catégorie choisie&nbsp;: choisissez-en au moins une.
+  </p>
+</div>
+
+<!-- Désactivé -->
+<div class="ws-choice-picker">
+  <span class="ws-field__label" id="desactive">Catégorie</span>
+  <details class="ws-choice-picker__details">
+    <summary class="ws-choice-picker__summary" aria-labelledby="desactive desactive-valeur" aria-disabled="true">
+      <span class="ws-choice-picker__value" id="desactive-valeur" data-none="Toutes">U11, U13</span>
+      <span class="ws-icon ws-icon--keyboard_arrow_down ws-choice-picker__chevron" aria-hidden="true"></span>
+    </summary>
+    <fieldset class="ws-choice-picker__panel">
+      <legend class="ws-visually-hidden">Catégorie</legend>
+      <div class="ws-choice-picker__options">
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="desactive[]" value="u7" />
+          U7
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="desactive[]" value="u9" />
+          U9
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="desactive[]" value="u11" checked />
+          U11
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="desactive[]" value="u13" checked />
+          U13
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="desactive[]" value="u15" />
+          U15
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="desactive[]" value="u18" />
+          U18
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="desactive[]" value="seniors" />
+          Seniors
+        </label>
+        <label class="ws-checkbox">
+          <input class="ws-checkbox__input" type="checkbox" name="desactive[]" value="vétérans" />
+          Vétérans
+        </label>
+      </div>
+    </fieldset>
+  </details>
+</div>
+
+<!-- Aucun résultat -->
+<div class="ws-choice-picker">
+  <span class="ws-field__label" id="aucun">Catégorie</span>
+  <details class="ws-choice-picker__details" open>
+    <summary class="ws-choice-picker__summary" aria-labelledby="aucun aucun-valeur">
+      <span class="ws-choice-picker__value ws-choice-picker__value--none" id="aucun-valeur" data-none="Choisir des catégories">Choisir des catégories</span>
+      <span class="ws-icon ws-icon--keyboard_arrow_down ws-choice-picker__chevron" aria-hidden="true"></span>
+    </summary>
+    <fieldset class="ws-choice-picker__panel">
+      <legend class="ws-visually-hidden">Catégorie</legend>
+      <div class="ws-text-field ws-text-field--search ws-text-field--compact">
+        <label class="ws-visually-hidden" for="aucun-recherche">Rechercher une catégorie</label>
+        <div class="ws-text-field__control">
+          <span class="ws-icon ws-icon--search ws-text-field__icon" aria-hidden="true"></span>
+          <input class="ws-text-field__input" id="aucun-recherche" type="search" value="u2" />
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact ws-text-field__action" aria-label="Effacer la recherche">
+            <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="ws-choice-picker__options">
+        <label class="ws-checkbox" hidden>
+          <input class="ws-checkbox__input" type="checkbox" data-selects="aucun[]" />
+          Toutes les catégories
+        </label>
+        <p class="ws-choice-picker__family" hidden>Football</p>
+        <label class="ws-checkbox" hidden>
+          <input class="ws-checkbox__input" type="checkbox" name="aucun[]" value="u7" />
+          U7
+        </label>
+        <label class="ws-checkbox" hidden>
+          <input class="ws-checkbox__input" type="checkbox" name="aucun[]" value="u9" />
+          U9
+        </label>
+        <label class="ws-checkbox" hidden>
+          <input class="ws-checkbox__input" type="checkbox" name="aucun[]" value="u11" />
+          U11
+        </label>
+        <label class="ws-checkbox" hidden>
+          <input class="ws-checkbox__input" type="checkbox" name="aucun[]" value="u13" disabled />
+          U13 (complet)
+        </label>
+        <label class="ws-checkbox" hidden>
+          <input class="ws-checkbox__input" type="checkbox" name="aucun[]" value="u15" />
+          U15
+        </label>
+        <label class="ws-checkbox" hidden>
+          <input class="ws-checkbox__input" type="checkbox" name="aucun[]" value="u18" />
+          U18
+        </label>
+        <label class="ws-checkbox" hidden>
+          <input class="ws-checkbox__input" type="checkbox" name="aucun[]" value="seniors" />
+          Seniors football
+        </label>
+        <p class="ws-choice-picker__family" hidden>Volley-ball</p>
+        <label class="ws-checkbox" hidden>
+          <input class="ws-checkbox__input" type="checkbox" name="aucun[]" value="m11" />
+          M11
+        </label>
+        <label class="ws-checkbox" hidden>
+          <input class="ws-checkbox__input" type="checkbox" name="aucun[]" value="m13" />
+          M13
+        </label>
+        <label class="ws-checkbox" hidden>
+          <input class="ws-checkbox__input" type="checkbox" name="aucun[]" value="m15" />
+          M15
+        </label>
+        <label class="ws-checkbox" hidden>
+          <input class="ws-checkbox__input" type="checkbox" name="aucun[]" value="m18" />
+          M18
+        </label>
+        <label class="ws-checkbox" hidden>
+          <input class="ws-checkbox__input" type="checkbox" name="aucun[]" value="m21" />
+          M21
+        </label>
+        <label class="ws-checkbox" hidden>
+          <input class="ws-checkbox__input" type="checkbox" name="aucun[]" value="seniors" />
+          Seniors volley-ball
+        </label>
+        <p class="ws-choice-picker__family" hidden>Judo</p>
+        <label class="ws-checkbox" hidden>
+          <input class="ws-checkbox__input" type="checkbox" name="aucun[]" value="mini-poussins" />
+          Mini-poussins
+        </label>
+        <label class="ws-checkbox" hidden>
+          <input class="ws-checkbox__input" type="checkbox" name="aucun[]" value="poussins" />
+          Poussins
+        </label>
+        <label class="ws-checkbox" hidden>
+          <input class="ws-checkbox__input" type="checkbox" name="aucun[]" value="benjamins" />
+          Benjamins
+        </label>
+      </div>
+      <p class="ws-choice-picker__empty" data-none="Aucune catégorie">Aucune catégorie ne contient «&nbsp;u2&nbsp;»</p>
+      <span class="ws-visually-hidden" role="status"></span>
+    </fieldset>
+  </details>
+</div>
+
+<!-- exemple app [app] : Dans l’app, le résumé ouvre une page de choix -->
+<div class="ws-choice-picker">
+  <span class="ws-field__label" id="app">Catégorie</span>
+  <button type="button" class="ws-choice-picker__summary" aria-labelledby="app app-valeur">
+    <span class="ws-choice-picker__value" id="app-valeur">U11, U13</span>
+    <span class="ws-icon ws-icon--keyboard_arrow_down ws-choice-picker__chevron" aria-hidden="true"></span>
+  </button>
+</div>
+
+<!-- exemple app-page [app, bord] : La page des choix, dans l’app : « Garder ce choix » la referme, le retour l’abandonne -->
+<div class="ws-choice-page">
+  <div class="ws-choice-page__bar">
+    <button type="button" class="ws-button ws-button--on-chrome ws-button--icon" aria-label="Revenir sans garder ce choix">
+      <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+    </button>
+    <h2 class="ws-choice-page__title" id="page-titre">Catégorie</h2>
+  </div>
+  <fieldset class="ws-choice-page__options" aria-labelledby="page-titre">
+    <label class="ws-checkbox">
+      <input class="ws-checkbox__input" type="checkbox" data-selects="app[]" />
+      Toutes les catégories
+    </label>
+    <label class="ws-checkbox">
+      <input class="ws-checkbox__input" type="checkbox" name="app[]" value="u9" />
+      U9
+    </label>
+    <label class="ws-checkbox">
+      <input class="ws-checkbox__input" type="checkbox" name="app[]" value="u11" checked />
+      U11
+    </label>
+    <label class="ws-checkbox">
+      <input class="ws-checkbox__input" type="checkbox" name="app[]" value="u13" checked />
+      U13
+    </label>
+    <label class="ws-checkbox">
+      <input class="ws-checkbox__input" type="checkbox" name="app[]" value="u15" />
+      U15
+    </label>
+    <label class="ws-checkbox">
+      <input class="ws-checkbox__input" type="checkbox" name="app[]" value="u18" />
+      U18
+    </label>
+  </fieldset>
+  <button type="button" class="ws-button">
+    <span class="ws-button__label">Garder ce choix</span>
+  </button>
+</div>

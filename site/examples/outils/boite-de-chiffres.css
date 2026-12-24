@@ -1,0 +1,89 @@
+@import "./carte.css";
+@import "./squelette.css";
+@import "./statut.css";
+
+/* Ombrée : le score, ou le seul chiffre qu'un écran met en avant. */
+.ws-number-box {
+  display: inline-block;
+  padding: var(--ws-space-8) var(--ws-space-12);
+  border: 1px solid var(--ws-line);
+  border-radius: var(--ws-radius-control);
+  background: var(--ws-surface);
+  box-shadow: var(--ws-shadow-hard);
+  color: var(--ws-text);
+  text-align: center;
+}
+
+.ws-number-box__value {
+  display: block;
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-1);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ws-line-height-title-1);
+  white-space: nowrap;
+}
+
+/* Le numéro du jour, l'heure sous lui, puis le jour de la semaine. */
+.ws-number-box__value--day {
+  font-size: var(--ws-font-size-title-2);
+  line-height: var(--ws-line-height-title-2);
+}
+
+.ws-number-box__value--time {
+  font-size: var(--ws-font-size-title-3);
+  line-height: var(--ws-line-height-title-3);
+}
+
+.ws-number-box__value--weekday {
+  font-size: var(--ws-font-size-label);
+  line-height: var(--ws-line-height-label);
+}
+
+.ws-number-box__label {
+  display: block;
+  color: var(--ws-text-muted);
+}
+
+/* En aplat : la date, l'heure, un jour ; sur le fond de l'écran, ou dans une Carte. */
+.ws-number-box--flat {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.ws-card .ws-number-box--flat {
+  background: var(--ws-background);
+}
+
+/* Au chrome : la Boîte qu'on distingue, avec ou sans l'ombre de ses voisines. */
+.ws-number-box.ws-number-box--chrome {
+  border-color: transparent;
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
+}
+
+/* Un match : les équipes et leur score, puis sa date. */
+.ws-match {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ws-space-12);
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.ws-match > :first-child {
+  text-align: end;
+}
+
+.ws-match--date {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.ws-match--date > :first-child {
+  text-align: center;
+}
+
+.ws-match__detail {
+  display: block;
+  color: var(--ws-text-muted);
+  font-weight: var(--ws-font-weight-regular);
+}

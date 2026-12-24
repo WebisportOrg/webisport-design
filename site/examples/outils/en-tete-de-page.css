@@ -1,0 +1,145 @@
+@import "./bouton.css";
+@import "./carte.css";
+@import "./etiquette.css";
+@import "./lien.css";
+@import "./menu.css";
+@import "./statut.css";
+
+.ws-page-header {
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--ws-space-8) var(--ws-space-16);
+  margin-bottom: var(--ws-space-24);
+}
+
+.ws-page-header__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.ws-page-header__back {
+  gap: var(--ws-space-4);
+  margin-bottom: var(--ws-space-12);
+}
+
+/* L'icône est à la taille du texte du Lien. */
+.ws-page-header__back .ws-icon {
+  width: 1em;
+  height: 1em;
+}
+
+.ws-page-header__title {
+  color: var(--ws-text);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-1);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: var(--ws-line-height-title-1);
+  overflow-wrap: break-word;
+  text-transform: uppercase;
+}
+
+.ws-page-header__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ws-space-8);
+  margin-top: var(--ws-space-4);
+  color: var(--ws-text-muted);
+}
+
+/* Les actions s'alignent sur la première ligne du titre, sous le lien de retour s'il y en a un. */
+.ws-page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ws-space-8);
+  margin-top: calc((var(--ws-line-height-title-1) - var(--ws-control-height)) / 2);
+}
+
+.ws-page-header__main:has(.ws-page-header__back) + .ws-page-header__actions {
+  margin-top: calc(var(--ws-target-pointer) + var(--ws-space-12));
+}
+
+@container (max-width: 639px) {
+  .ws-page-header__main:has(+ .ws-page-header__actions) {
+    flex-basis: 100%;
+  }
+
+  .ws-page-header .ws-page-header__main + .ws-page-header__actions {
+    margin-top: 0;
+  }
+}
+
+/* Au chrome : l'aplat prolonge la Barre latérale, et descend sous la première rangée de Cartes. */
+.ws-page-header--chrome {
+  --overlap: calc(var(--ws-space-48) + var(--ws-radius-corner));
+  position: relative;
+  flex-wrap: nowrap;
+  margin: 0;
+  padding: var(--ws-space-24) var(--ws-space-32) calc(var(--ws-space-24) + var(--overlap));
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
+}
+
+/* Le contenu clair arrondit son seul coin haut droit. */
+.ws-page-header--chrome::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--ws-radius-corner);
+  border-radius: 0 var(--ws-radius-corner) 0 0;
+  background: var(--ws-background);
+}
+
+.ws-page-header--chrome .ws-page-header__title {
+  color: inherit;
+  font-size: var(--ws-font-size-display);
+  line-height: var(--ws-line-height-display);
+}
+
+.ws-page-header--chrome .ws-page-header__line {
+  color: inherit;
+}
+
+.ws-page-header__bands {
+  flex: none;
+  width: 96px;
+  height: 70px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ws-on-chrome);
+  /* L'encre du chrome, mêlée à lui. */
+  stroke-opacity: 0.28;
+  stroke-width: 8px;
+  stroke-linecap: round;
+}
+
+.ws-page-header__bands .ws-page-header__accent {
+  stroke: var(--ws-accent);
+  stroke-opacity: 1;
+}
+
+.ws-page-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--ws-space-24);
+  margin-top: calc(-1 * (var(--ws-space-48) + var(--ws-radius-corner)));
+  padding: 0 var(--ws-space-32) var(--ws-space-24);
+}
+
+@container (max-width: 639px) {
+  .ws-page-header--chrome .ws-page-header__title {
+    font-size: var(--ws-font-size-title-1);
+    line-height: var(--ws-line-height-title-1);
+  }
+}
+
+/* La largeur où le contenu de l'Enveloppe resserre ses retraits. */
+@media (max-width: 1023px) {
+  .ws-page-header--chrome,
+  .ws-page-content {
+    padding-inline: var(--ws-space-16);
+  }
+}

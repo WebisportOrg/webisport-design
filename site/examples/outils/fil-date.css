@@ -1,0 +1,105 @@
+@import "./avis.css";
+@import "./carte.css";
+@import "./etat-vide.css";
+@import "./menu.css";
+@import "./portrait.css";
+@import "./section-repliable.css";
+@import "./squelette.css";
+@import "./statut.css";
+
+.ws-timeline {
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+.ws-timeline__day {
+  margin: var(--ws-space-24) 0 var(--ws-space-8);
+  color: var(--ws-text-muted);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-label);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: var(--ws-line-height-label);
+  text-transform: uppercase;
+}
+
+.ws-timeline__day:first-child,
+.ws-section-title + .ws-timeline__day {
+  margin-top: 0;
+}
+
+.ws-timeline__items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* La gouttière, de 24 px, et le contenu. */
+.ws-timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: var(--ws-space-12);
+}
+
+.ws-timeline__icon {
+  justify-self: center;
+  color: var(--ws-text-muted);
+}
+
+/* Le trait relie une icône à la suivante du même jour, par-dessus l'écart entre deux éléments. */
+.ws-timeline__item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: var(--ws-space-24);
+  bottom: calc(-1 * var(--ws-space-12));
+  left: 11px;
+  width: 2px;
+  background: var(--ws-line);
+}
+
+.ws-timeline__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-4);
+}
+
+.ws-timeline__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ws-space-8);
+}
+
+/* Le Menu se centre sur la première ligne, sans la pousser. */
+.ws-timeline__head > .ws-button {
+  margin-block: calc((1lh - var(--ws-control-height-compact)) / 2);
+}
+
+/* L'en-tête d'un document replié s'aligne sur l'icône de son genre. */
+.ws-timeline__content > .ws-disclosure {
+  margin: calc(-1 * var(--ws-space-8)) 0 0 calc(-1 * var(--ws-space-12));
+}
+
+.ws-timeline__kind {
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.ws-timeline__author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ws-space-4) var(--ws-space-8);
+  color: var(--ws-text-muted);
+}
+
+/* Un événement tient en une ligne, discrète. */
+.ws-timeline__item--event {
+  color: var(--ws-text-muted);
+}
+
+.ws-timeline__more {
+  margin-top: var(--ws-space-16);
+}

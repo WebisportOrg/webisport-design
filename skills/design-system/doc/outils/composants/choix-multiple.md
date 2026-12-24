@@ -11,7 +11,7 @@ resume: Fait choisir plusieurs valeurs parmi beaucoup, repliées dans un résum�
 
 ## Usage
 
-Le Choix multiple fait choisir plusieurs valeurs d'une même liste fermée, trop nombreuses pour être toutes montrées : les catégories d'un stage, les catégories ou les statuts des Inscriptions qu'on filtre. Replié, il tient dans la hauteur d'une [Liste de choix](liste-de-choix.md) et dit ce qui est choisi ; ouvert, il montre un groupe de [Cases à cocher](case-a-cocher.md). Il part de l'implémentation du tableau de bord (plugin-webisport#160), qui l'a créé pour filtrer les Inscriptions, et remplace `choice-picker.js`, `filter-multiselect.js` au-delà de six valeurs et `CategorySelectionPage` de l'app.
+Le Choix multiple fait choisir plusieurs valeurs d'une même liste fermée, trop nombreuses pour être toutes montrées : les catégories d'un stage, les catégories ou les statuts des Inscriptions qu'on filtre. Replié, il tient dans la hauteur d'une [Liste de choix](liste-de-choix.md) et dit ce qui est choisi ; ouvert, il montre un groupe de [Cases à cocher](case-a-cocher.md).
 
 - **Quelques options dans un formulaire**, qu'on gagne à voir toutes, prennent un groupe de [Cases à cocher](case-a-cocher.md) à légende : un Choix multiple les cacherait derrière un clic. Il commence là où le groupe de cases déborde, au-delà de six options, le seuil des Puces de filtre.
 - **Une seule valeur** est une [Liste de choix](liste-de-choix.md), qui n'a jamais de `multiple`.
@@ -31,6 +31,8 @@ Le Choix multiple fait choisir plusieurs valeurs d'une même liste fermée, trop
 8. **Tout choisir** (formulaire seulement) : une première case « Toutes les catégories », indéterminée quand une partie des options l'est. Un filtre n'en a pas : sans valeur, il les prend déjà toutes.
 9. **Aide** et **erreur** (formulaire seulement) : sous le résumé, comme celles du Champ.
 
+<!-- exemple choix-multiple:filtre -->
+
 ## Variantes
 
 | Variante | Sans valeur, le résumé dit | Emploi |
@@ -39,7 +41,13 @@ Le Choix multiple fait choisir plusieurs valeurs d'une même liste fermée, trop
 | **formulaire** | l'invite, en `text-muted` : aucune valeur choisie veut dire aucune | un champ de formulaire (les catégories d'un stage) ; la valeur s'enregistre avec le formulaire |
 | **compacte** | — | l'une ou l'autre, à `control-height-compact` (32 px) : la Barre de filtres, une ligne de Table |
 
-Dans l'app, le résumé ouvre une page plein écran plutôt qu'un panneau : son titre est le libellé, ses cases sont des lignes de `target-touch`, « Tout choisir » en tête, et un Bouton principal « Garder ce choix » la referme en gardant les cases cochées ; le retour la referme sans le garder. C'est la forme de `CategorySelectionPage` aujourd'hui.
+Dans l'app, le résumé ouvre une page plein écran plutôt qu'un panneau : son titre est le libellé, ses cases sont des lignes de `target-touch`, « Tout choisir » en tête, et un Bouton principal « Garder ce choix » la referme en gardant les cases cochées ; le retour la referme sans le garder.
+
+<!-- exemple choix-multiple:formulaire -->
+
+<!-- exemple choix-multiple:app -->
+
+<!-- exemple choix-multiple:app-page -->
 
 ## États
 
@@ -52,6 +60,8 @@ Dans l'app, le résumé ouvre une page plein écran plutôt qu'un panneau : son 
 | Aucun résultat (recherche) | une ligne en `text-muted` à la place des cases (« Aucune catégorie ne contient « u2 » ») |
 | Erreur (formulaire) | filet `error`, message d'erreur dessous avec son icône, `aria-invalid="true"` sur le résumé |
 | Désactivé | fond `background`, filet tireté de 1 px `field-border`, valeur en `text-muted` ; le résumé ne s'ouvre pas |
+
+<!-- exemple choix-multiple:etats -->
 
 Une option qu'on ne peut pas choisir reste visible, désactivée comme la Case à cocher, et dit pourquoi dans son libellé (« U13 (complet) »). Le désactivé suit la Fondation [Couleur](../../socle/fondations/couleur.md) : jamais d'opacité globale.
 
@@ -168,6 +178,12 @@ Les cases consomment les jetons de la [Case à cocher](case-a-cocher.md), la rec
 
 | Plateforme | Nom | Où vit le code | Sur quoi il repose |
 |---|---|---|---|
-| Flutter | `WSChoicePicker` | le code partagé des Applications (`webisport/lib/core/widgets/`) ; `webisport_design` ne livre aucun widget (ADR 0011) | un champ qui ouvre une page de `WSCheckbox` en lignes, avec « Tout choisir » et un Bouton « Garder ce choix », à la place de `CategorySelectionPage` |
-| PHP | `.ws-choice-picker`, avec `--compact` | le plugin (`Webisport_Outils_Choice_Picker` et son rendu JS au même balisage), à la place de `choice-picker.js` et de `filter-multiselect.js` ; la Barre de filtres en tire les Filtres actifs | `<details>` et `<summary>` natifs, un `<fieldset>` de Cases à cocher (`name[]`), un champ caché pour la valeur jointe (ADR 0013). Le rendu de plugin-webisport#160 couvre la variante filtre compacte ; la recherche, les familles, « Tout choisir », l'erreur et les options désactivées y entrent avec le premier écran qui en a besoin |
+| Flutter | `WSChoicePicker` | le code partagé des Applications (`webisport/lib/core/widgets/`) ; `webisport_design` ne livre aucun widget (ADR 0011) | un champ qui ouvre une page de `WSCheckbox` en lignes, avec « Tout choisir » et un Bouton « Garder ce choix » |
+| PHP | `.ws-choice-picker`, avec `--compact` | le plugin (`Webisport_Outils_Choice_Picker` et son rendu JS au même balisage) ; la Barre de filtres en tire les Filtres actifs | `<details>` et `<summary>` natifs, un `<fieldset>` de Cases à cocher (`name[]`), un champ caché pour la valeur jointe (ADR 0013). |
 | React | `ChoicePicker` | Webigestion (le paquet ne livre aucun Composant React, ADR 0011) | le même balisage natif, `<details>` et `<fieldset>` de `<input type="checkbox">` (ADR 0013) |
+
+## Migration
+
+Le Choix multiple part de l'implémentation du tableau de bord (plugin-webisport#160), qui l'a créé pour filtrer les Inscriptions. Il remplace `choice-picker.js`, `filter-multiselect.js` au-delà de six valeurs, et `CategorySelectionPage` de l'app, dont la page des choix garde la forme.
+
+Le rendu de plugin-webisport#160 couvre la variante filtre compacte ; la recherche, les familles, « Tout choisir », l'erreur et les options désactivées y entrent avec le premier écran qui en a besoin.

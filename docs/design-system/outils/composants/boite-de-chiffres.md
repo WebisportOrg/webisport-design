@@ -11,9 +11,9 @@ resume: Le cadre qui porte un chiffre d'un match (score, date, heure) ou le seul
 
 ## Usage
 
-La Boîte de chiffres porte **un chiffre d'un match** (le score, la date, l'heure, le jour) ou **le seul chiffre qu'un écran met en avant** (le total d'une commande, l'heure d'un rendez-vous). C'est la seule surface qui peut porter l'ombre dure (Signature 2, ADR 0016). Elle remplace `NumberSquare` et `LabelSquare` de l'app.
+La Boîte de chiffres porte **un chiffre d'un match** (le score, la date, l'heure, le jour) ou **le seul chiffre qu'un écran met en avant** (le total d'une commande, l'heure d'un rendez-vous). C'est la seule surface qui peut porter l'ombre dure (Signature 2, ADR 0016).
 
-- **Elle ne filtre rien et ne mène nulle part.** Elle a perdu ses variantes Filtre et Lien, passées à la [Carte de chiffres](carte-de-chiffres.md).
+- **Elle ne filtre rien et ne mène nulle part** : c'est le rôle de la [Carte de chiffres](carte-de-chiffres.md).
 - **Les chiffres clés d'un écran d'ensemble**, qui se comptent et se comparent, sont des Cartes de chiffres dans une [Bande de chiffres](bande-de-chiffres.md). Une Boîte n'entre pas dans une Bande.
 - Un nombre dans une ligne de Table reste dans sa cellule, sans Boîte. Un petit nombre à côté d'un libellé de navigation est un [Compteur](compteur.md).
 - Les écrans de match de l'app restent hors inventaire : ils posent des Boîtes selon cette Fiche. Le sélecteur de jours est un contrôle de l'app, qui emploie le dessin de la Boîte ; le clic, la cible et le focus sont les siens.
@@ -35,6 +35,12 @@ Tout est centré dans la Boîte. Elle n'a ni pastille, ni icône, ni filet de co
 
 La date d'un match est une seule Boîte : le numéro, le jour, l'heure, l'un sous l'autre.
 
+<!-- exemple boite-de-chiffres:score -->
+
+<!-- exemple boite-de-chiffres:mis-en-avant -->
+
+<!-- exemple boite-de-chiffres:date -->
+
 ## Variantes
 
 | Variante | Fond | Filet | Ombre dure | Pour |
@@ -50,6 +56,10 @@ La date d'un match est une seule Boîte : le numéro, le jour, l'heure, l'un sou
 
 Pas de ton d'état : le chiffre ne prend aucune Couleur de sujet. L'issue d'un match se dit en mots ou par un [Statut](statut.md) (« Terminé », « Forfait »).
 
+<!-- exemple boite-de-chiffres:jours -->
+
+<!-- exemple boite-de-chiffres:app -->
+
 ## États
 
 La Boîte n'est pas interactive : ni survol, ni focus, ni appui, ni désactivé.
@@ -57,6 +67,8 @@ La Boîte n'est pas interactive : ni survol, ni focus, ni appui, ni désactivé.
 - **Chargement** : un [Squelette](squelette.md) de sa taille.
 - **Score inconnu** : « – » dans la Boîte, lu « Score non renseigné », jamais « 0 ».
 - **Match nul** : aucune Boîte au chrome, puisqu'aucune équipe ne gagne.
+
+<!-- exemple boite-de-chiffres:etats -->
 
 ## Comportement
 
@@ -134,8 +146,12 @@ La géométrie de l'ombre dure n'est pas redéfinie ici : elle est dans la Fonda
 
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
-| Flutter | `WSNumberBox` | un `Container` à `BoxShadow` sans flou (`blurRadius: 0`) ; il remplace `NumberSquare` et `LabelSquare` | code partagé des Applications, `webisport/lib/core/widgets/` (`webisport_design` ne livre aucun widget, ADR 0011) |
-| PHP | `.ws-number-box`, modificateurs `--flat`, `--chrome` | un `<div>` ; les chiffres d'une Convocation (`convocation-detail-stat`) passent à la Bande de chiffres | le plugin, tableau de bord |
+| Flutter | `WSNumberBox` | un `Container` à `BoxShadow` sans flou (`blurRadius: 0`) | code partagé des Applications, `webisport/lib/core/widgets/` (`webisport_design` ne livre aucun widget, ADR 0011) |
+| PHP | `.ws-number-box`, modificateurs `--flat`, `--chrome` | un `<div>` | le plugin, tableau de bord |
 | React | `NumberBox` | un `<div>`, aucune primitive de Base UI (ADR 0013) | Webigestion (le paquet ne livre aucun Composant React) |
 
 Les conventions communes (rayons, typographie, espacements) sont celles de la Fiche [Bouton](bouton.md).
+
+## Migration
+
+La Boîte de chiffres remplace `NumberSquare` et `LabelSquare` de l'app. Elle a perdu ses variantes Filtre et Lien, passées à la [Carte de chiffres](carte-de-chiffres.md). Les chiffres d'une Convocation (`convocation-detail-stat`) passent à la [Bande de chiffres](bande-de-chiffres.md).

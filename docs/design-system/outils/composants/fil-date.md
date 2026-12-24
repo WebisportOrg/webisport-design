@@ -11,7 +11,7 @@ resume: Une suite d'éléments datés de genres différents, du plus récent au 
 
 ## Usage
 
-Le Fil daté raconte ce qui s'est passé autour d'une fiche, du plus récent au plus ancien : les Échanges d'un Club et les changements de sa fiche dans Webigestion (le fil d'une fiche, #26), les décisions du journal du Musée, les notes sur un Membre, l'historique des variantes d'un produit de la boutique. Ses éléments sont de **genres différents** (un Échange, une fiche de préparation, un changement d'Étape, une note), chacun avec son auteur et son heure. Il remplace le journal du Musée (`museum-timeline`), la liste des notes d'un Membre (`member-tab-notes`, `member-notes-list`) et l'historique des variantes de la boutique.
+Le Fil daté raconte ce qui s'est passé autour d'une fiche, du plus récent au plus ancien : les Échanges d'un Club et les changements de sa fiche dans Webigestion (le fil d'une fiche, #26), les décisions du journal du Musée, les notes sur un Membre, l'historique des variantes d'un produit de la boutique. Ses éléments sont de **genres différents** (un Échange, une fiche de préparation, un changement d'Étape, une note), chacun avec son auteur et son heure.
 
 - Une liste d'éléments du même genre à trier, filtrer ou comparer est une [Table](table.md).
 - Le fil social et la messagerie des apps restent hors inventaire : ils ont leur propre forme.
@@ -31,10 +31,12 @@ Le Fil daté raconte ce qui s'est passé autour d'une fiche, du plus récent au 
 4. **En-tête de l'élément** : le genre en `font-weight-semibold` et `text` (« Appel », « E-mail », « Préparation », « Note »), suivi de son objet en `font-weight-regular` (« avec Nadia Ferrand ») ; DM Sans `font-size-body-dense`.
 5. **Auteur et heure** : le [Portrait](portrait.md) de l'auteur en 24 px (la plus petite taille du Portrait, celle de la capture A2), son nom, puis l'heure (« 14 h 30 »), en `text-muted`, `font-size-body-dense`. Un élément produit pour un Équipier par un Agent porte le Portrait de cet Équipier et dit « Agent de Farid ». Un élément sans auteur humain (un changement fait par le système) n'a pas de Portrait : son nom est celui du Support (« Webigestion »).
 6. **Corps** (facultatif) : le résumé de l'élément, DM Sans `font-size-body-dense`, `text`, en entier. Il peut porter un [Statut](statut.md) (« À relire »), une [Étiquette](etiquette.md), un [Lien](lien.md) vers ce que l'élément concerne.
-7. **Actions** (facultatif) : un [Menu](menu.md) d'actions de l'élément (« Modifier la note », « Supprimer la note »), aligné à droite de l'en-tête, comme `member-notes-item-actions`.
+7. **Actions** (facultatif) : un [Menu](menu.md) d'actions de l'élément (« Modifier la note », « Supprimer la note »), aligné à droite de l'en-tête.
 8. **Suite** : en bas du Fil, un [Bouton](bouton.md) discret « Afficher les éléments plus anciens » quand il en reste à charger.
 
 Entre deux éléments d'un même jour, un écart `space-16`, sans filet : le trait de la gouttière les relie.
+
+<!-- exemple fil-date:complet -->
 
 ## Variantes
 
@@ -43,6 +45,8 @@ Entre deux éléments d'un même jour, un écart `space-16`, sans filet : le tra
 - **Document** : un élément dont le corps est long (une fiche de préparation d'un rendez-vous) se pose replié, en [Section repliable](section-repliable.md) : le titre du document, et son résumé d'une ligne (« Agent de Farid, 14 déc., interne »).
 
 Les genres et leurs icônes sont fixés par chaque Support, dans une table de son code, jamais par l'appelant d'un élément : `call` pour un appel, `mail` pour un e-mail, `event` pour un rendez-vous, `chat` pour un message, `description` pour un document, `history` pour un changement de fiche, `edit_note` pour une note. L'icône dit le genre deux fois avec le texte : elle n'est jamais seule.
+
+<!-- exemple fil-date:variantes -->
 
 ## États
 
@@ -54,6 +58,8 @@ Le Fil n'a pas d'état interactif propre ; ses éléments n'en ont que par leurs
 - **Suite en chargement** : le Bouton « Afficher les éléments plus anciens » passe à son état de chargement ; les éléments déjà montrés restent.
 - **Nouvel élément** : l'élément que la personne vient d'ajouter paraît en tête, sans glissement ni fondu (`fade-in-on-entry`).
 
+<!-- exemple fil-date:etats -->
+
 ## Comportement
 
 - **Ordre** : du plus récent au plus ancien, par la date de l'élément (la date d'un Échange, pas celle de sa saisie). Deux éléments du même instant gardent l'ordre de leur saisie.
@@ -61,6 +67,8 @@ Le Fil n'a pas d'état interactif propre ; ses éléments n'en ont que par leurs
 - **Suite** : le Fil charge ses éléments par pages de 30, la taille de page du journal du Musée ; « Afficher les éléments plus anciens » ajoute la page suivante sous la dernière, et porte le focus sur le premier élément ajouté. Pas de défilement infini : la fin du Fil doit rester atteignable, au clavier comme au pied de la page.
 - **Ajout** : l'élément ajouté par la personne paraît en tête de son jour ; une [Annonce](annonce.md) confirme l'enregistrement après la réponse du serveur.
 - **Mouvement** : aucun. Le Fil ne s'anime ni à l'arrivée, ni à l'ajout, ni à la suite.
+
+<!-- exemple fil-date:suite -->
 
 ## Rédaction
 
@@ -137,7 +145,11 @@ Le trait vertical `line` de la gouttière est décoratif et n'est pas tenu à 3:
 
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
-| PHP | `.ws-timeline` | `<section>`, titres, `<ol>`, `<li>` et `<time>` natifs ; il remplace `museum-timeline`, la liste de `member-tab-notes` et l'historique des variantes de la boutique | le plugin, tableau de bord |
+| PHP | `.ws-timeline` | `<section>`, titres, `<ol>`, `<li>` et `<time>` natifs | le plugin, tableau de bord |
 | React | `Timeline` | les mêmes éléments natifs, aucune primitive de Base UI (ADR 0013) ; les Menus de ses éléments sont le `Menu` de Base UI, par la Fiche [Menu](menu.md) | Webigestion (le paquet ne livre aucun Composant React) |
 
 Pas de Flutter : le fil social et la messagerie des apps restent hors inventaire. Les conventions communes (rayons, focus, typographie, espacements) sont celles de la Fiche [Bouton](bouton.md).
+
+## Migration
+
+Le Fil daté remplace le journal du Musée (`museum-timeline`), la liste des notes d'un Membre (`member-tab-notes`, `member-notes-list`, dont `member-notes-item-actions` devient le Menu de l'élément) et l'historique des variantes de la boutique.

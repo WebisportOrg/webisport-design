@@ -21,3 +21,28 @@
   height: 78%;
   object-fit: contain;
 }
+
+/* Un Club parmi d'autres, sur un écran à l'identité Webisport : son Écusson tel quel, à sa taille de
+   liste, ou ses initiales, carrées, sur le chrome de son Thème résolu. */
+.ws-club-crest,
+.ws-club-initials {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.ws-club-crest {
+  object-fit: contain;
+}
+
+.ws-club-initials {
+  display: grid;
+  place-items: center;
+  border-radius: var(--ws-radius-control);
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-label);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: 1;
+}

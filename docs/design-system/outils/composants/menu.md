@@ -11,7 +11,7 @@ resume: Une courte liste d'actions, ou d'un choix, ouverte par un Bouton, parcou
 
 ## Usage
 
-Le Menu range des actions secondaires derrière un déclencheur : les actions d'une ligne de [Table](table.md), celles d'une fiche (« Lancer un Agent », « Gérer la Demo »), ou un choix qui s'applique tout de suite (« Changer l'Étape »). Il remplace `render_table_actions_menu` et `WSDashboard.renderTableActionsMenu`. En React, il repose sur `Menu` de Base UI : le natif ne couvre pas un menu au clavier (ADR 0013).
+Le Menu range des actions secondaires derrière un déclencheur : les actions d'une ligne de [Table](table.md), celles d'une fiche (« Lancer un Agent », « Gérer la Demo »), ou un choix qui s'applique tout de suite (« Changer l'Étape »). En React, il repose sur `Menu` de Base UI : le natif ne couvre pas un menu au clavier (ADR 0013).
 
 - L'action principale d'une vue reste un [Bouton](bouton.md) visible, jamais cachée dans un Menu.
 - Choisir une valeur dans un formulaire, qu'on enregistre ensuite, revient à la [Liste de choix](liste-de-choix.md).
@@ -24,7 +24,7 @@ Le Menu range des actions secondaires derrière un déclencheur : les actions d'
 1. **Déclencheur** : un [Bouton](bouton.md) qui porte `aria-haspopup="menu"` et `aria-expanded` :
    - secondaire, avec son libellé et l'icône `expand_more` après lui (« Gérer la Demo ») ;
    - discret compact, le même « Actions », quand la Table montre à côté le geste attendu d'une ligne (Fiche [Table](table.md), #73) ;
-   - secondaire compact, libellé « Actions » et icône `expand_more`, dans une ligne de [Table](table.md), nommé par son texte puis la ligne (« Actions pour FC Exemple ») ; il remplace le Bouton d'icône seule `more_vert`, qui passait inaperçu (Repères de clic, arbitrage de Victor, [#45](https://github.com/WebisportOrg/webisport-design/issues/45)).
+   - secondaire compact, libellé « Actions » et icône `expand_more`, dans une ligne de [Table](table.md), nommé par son texte puis la ligne (« Actions pour FC Exemple ») (Repères de clic, arbitrage de Victor, [#45](https://github.com/WebisportOrg/webisport-design/issues/45)).
 2. **Conteneur** : flottant à `space-4` sous le déclencheur, en `surface`, relief `shadow-soft` et filet de 1 px en `line`, rayon `radius-card`, marge intérieure `space-4`. Le relief dit qu'il flotte ; le filet le détache d'une Carte blanche, où le relief seul se perdrait (#63). Largeur : au moins celle du déclencheur, au plus 320 px (arbitrage de Victor, #24).
 3. **Ligne d'action** : au moins la hauteur du Bouton, `control-height` (40 px), retrait `space-12`, rayon `radius-control` ; une icône Material Symbols Rounded de 20 px au contour, en `text`, ou sa place gardée vide dans un groupe qui en a ; l'écart `space-12` ; le libellé en DM Sans (`font-text`), `font-weight-semibold`, `font-size-body-dense` et `line-height-body-dense`, en casse normale, `text` (le libellé d'un contrôle, arbitrage de Victor, #24).
 4. **Détail** (facultatif) : sous le libellé, une ligne en `font-size-detail` et `line-height-detail` (13/18 px), `text-muted`, qui dit la conséquence ou la condition (« Jusqu'au 10 févr. 2027 »).
@@ -32,6 +32,8 @@ Le Menu range des actions secondaires derrière un déclencheur : les actions d'
 6. **Titre de groupe** (facultatif) : Fjalla One `font-size-label`, capitales par le style, `text-muted`, retrait `space-12` ; il nomme ce qu'on choisit (« Étape »).
 7. **Ligne à choix** : la ligne choisie d'un groupe à choix unique porte l'icône `check` à la place de son icône ; une ligne à cocher, de même, quand elle est cochée.
 8. **Séparateur** : un filet `line` de 1 px, `space-4` au-dessus et dessous.
+
+<!-- exemple menu:ouvert -->
 
 ## Variantes
 
@@ -43,6 +45,12 @@ Le Menu range des actions secondaires derrière un déclencheur : les actions d'
 | Choix unique | `menuitemradio`, dans un groupe | un choix appliqué tout de suite (« Changer l'Étape ») | ferme le Menu |
 | À cocher | `menuitemcheckbox` | une option qu'on bascule (« Montrer les archivés ») | laisse le Menu ouvert |
 | Séparateur | `separator` | sépare deux groupes | — |
+
+<!-- exemple menu:declencheurs -->
+
+<!-- exemple menu:choix -->
+
+<!-- exemple menu:a-cocher -->
 
 Le Menu s'aligne au bord de début du déclencheur, ou au bord de fin quand le déclencheur est à droite (une ligne de Table, l'En-tête de page). Pas de sous-menu en v1.
 
@@ -58,6 +66,8 @@ Le Menu s'aligne au bord de début du déclencheur, ou au bord de fin quand le d
 | Ligne destructrice | icône et libellé `error`, au repos comme en surbrillance | `error` sur `surface` et `background`, 4,5:1 |
 | Ligne choisie ou cochée | l'icône `check` | celle de la ligne |
 | Ligne désactivée | libellé et icône `text-muted`, sans opacité ; toujours atteinte aux flèches pour être lue ; son détail dit pourquoi (« Disponible après la signature ») | exemptée (WCAG 1.4.3) ; l'état se dit aussi par le détail et `aria-disabled` |
+
+<!-- exemple menu:etats -->
 
 ## Comportement
 
@@ -86,7 +96,6 @@ Le Menu s'aligne au bord de début du déclencheur, ou au bord de fin quand le d
 - Un titre de groupe nomme son groupe (`aria-labelledby`).
 - Les icônes sont décoratives ; une ligne choisie porte `aria-checked`, une ligne désactivée `aria-disabled`.
 - Une ligne destructrice se reconnaît sans la couleur : son verbe (« Effacer ») et son icône.
-- Le déclencheur d'aujourd'hui (`title="Actions"`, icône Tabler `dots-vertical`) n'a pas de nom qui dise l'action : il est remplacé.
 
 | Touche | Effet |
 |---|---|
@@ -166,5 +175,12 @@ Le relief et le filet `line` sont décoratifs : le Menu se lit sans eux, et le c
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
 | React | `Menu` | `Menu` de Base UI (ADR 0013) : `Menu.Root`, `Menu.Trigger` rendu par le Bouton, `Menu.Portal`, `Menu.Positioner`, `Menu.Popup`, `Menu.Item`, `Menu.LinkItem`, `Menu.Group` et `Menu.GroupLabel`, `Menu.RadioGroup` et `Menu.RadioItem`, `Menu.CheckboxItem`, `Menu.Separator` ; le style par les rôles `--ws-*`, jamais celui de la bibliothèque | Webigestion, qui épingle Base UI |
-| PHP | `.ws-menu` | un `<button>` déclencheur et une liste en `popover="auto"` (couche du dessus, fermeture par Échap et par un clic dehors, natives), et le JS du tableau de bord pour les rôles, les flèches et la recherche par lettre, à la place de `render_table_actions_menu` et `WSDashboard.renderTableActionsMenu` | `plugin-webisport` |
+| PHP | `.ws-menu` | un `<button>` déclencheur et une liste en `popover="auto"` (couche du dessus, fermeture par Échap et par un clic dehors, natives), et le JS du tableau de bord pour les rôles, les flèches et la recherche par lettre | `plugin-webisport` |
 | Flutter | — | pas de Menu dans les Outils de l'app : elle garde ses menus et ses feuilles du bas | — |
+
+## Migration
+
+Le Menu remplace `render_table_actions_menu` et `WSDashboard.renderTableActionsMenu` du tableau de bord.
+
+- Le Bouton secondaire compact « Actions » remplace le Bouton d'icône seule `more_vert` d'une ligne de Table, qui passait inaperçu.
+- Le déclencheur d'aujourd'hui (`title="Actions"`, icône Tabler `dots-vertical`) n'a pas de nom qui dise l'action : il est remplacé.

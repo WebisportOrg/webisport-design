@@ -1,0 +1,101 @@
+<!-- exemple page [fond] : La page d’une liste : son titre, une description et ses actions -->
+<header class="ws-page-header">
+  <div class="ws-page-header__main">
+    <h1 class="ws-page-header__title">Clubs</h1>
+    <p class="ws-page-header__line">146&nbsp;Clubs suivis, 4 à relancer cette semaine</p>
+  </div>
+  <div class="ws-page-header__actions">
+    <button type="button" class="ws-button">
+      <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+      <span class="ws-button__label">Ajouter un Club</span>
+    </button>
+    <button type="button" class="ws-button ws-button--secondary" id="clubs-exporter" popovertarget="clubs-exporter-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="clubs-exporter-menu">
+      <span class="ws-button__label">Exporter la liste</span>
+      <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+    </button>
+    <div class="ws-menu ws-menu--end" id="clubs-exporter-menu" popover role="menu" aria-labelledby="clubs-exporter">
+      <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Exporter en CSV</button>
+      <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Exporter en PDF</button>
+    </div>
+  </div>
+</header>
+
+<!-- exemple etat [fond] : La fiche d’un Chantier : un lien de retour, puis son état sous le titre -->
+<header class="ws-page-header">
+  <div class="ws-page-header__main">
+    <a class="ws-link ws-link--standalone ws-page-header__back" href="/chantiers">
+      <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+      Tous les Chantiers
+    </a>
+    <h1 class="ws-page-header__title">Application du FC Exemple</h1>
+    <div class="ws-page-header__line">
+      <span class="ws-status ws-status--warning">
+        <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+        En cours
+      </span>
+      <span class="ws-tag ws-tag--indigo">Application</span>
+      Étape 3 sur 8
+    </div>
+  </div>
+  <div class="ws-page-header__actions">
+    <button type="button" class="ws-button ws-button--secondary">
+      <span class="ws-icon ws-icon--edit ws-button__icon" aria-hidden="true"></span>
+      <span class="ws-button__label">Modifier le Chantier</span>
+    </button>
+  </div>
+</header>
+
+<!-- exemple chrome [fond, bord] : Au chrome, pour un formulaire de plusieurs sections : les bandes, le coin, et les Cartes qui montent sur l’aplat -->
+<header class="ws-page-header ws-page-header--chrome">
+  <div class="ws-page-header__main">
+    <a class="ws-link ws-link--standalone ws-link--on-chrome ws-page-header__back" href="/licencies">
+      <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+      Tous les licenciés
+    </a>
+    <h1 class="ws-page-header__title">Ajouter un licencié</h1>
+    <p class="ws-page-header__line">Trois sections, que vous pouvez enregistrer en brouillon</p>
+  </div>
+  <svg class="ws-page-header__bands" viewBox="0 0 96 70" aria-hidden="true">
+    <g class="ws-page-header__accent"><path d="M3.8 8.4 55.7 24" /><path d="M67.7 27.6h.01" /></g>
+    <path d="M13.4 34.3 67.2 50.4" /><path d="M79.2 54h.01" />
+    <path d="M3.8 60.2 61.4 77.5" /><path d="M73.4 81.1h.01" />
+  </svg>
+</header>
+<div class="ws-page-content">
+  <section class="ws-card" aria-labelledby="identite">
+    <div class="ws-section-title ws-section-title--card">
+      <h2 class="ws-section-title__text" id="identite">Identité</h2>
+    </div>
+    <p>Le nom, la date de naissance et le numéro de licence.</p>
+  </section>
+  <section class="ws-card" aria-labelledby="contact">
+    <div class="ws-section-title ws-section-title--card">
+      <h2 class="ws-section-title__text" id="contact">Contact</h2>
+    </div>
+    <p>L’adresse e-mail et le téléphone d’un Parent, pour un mineur.</p>
+  </section>
+</div>
+
+<!-- exemple etroite [fond] : En colonne étroite, les actions passent sous le titre -->
+<div style="max-width: 400px">
+  <header class="ws-page-header">
+    <div class="ws-page-header__main">
+      <h1 class="ws-page-header__title">Inscriptions de la saison</h1>
+      <p class="ws-page-header__line">3&nbsp;inscriptions à vérifier</p>
+    </div>
+    <div class="ws-page-header__actions">
+      <button type="button" class="ws-button">
+        <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+        <span class="ws-button__label">Ajouter une inscription</span>
+      </button>
+      <button type="button" class="ws-button ws-button--secondary" id="inscriptions-exporter" popovertarget="inscriptions-exporter-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="inscriptions-exporter-menu">
+        <span class="ws-button__label">Exporter la liste</span>
+        <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+      </button>
+      <div class="ws-menu ws-menu--end" id="inscriptions-exporter-menu" popover role="menu" aria-labelledby="inscriptions-exporter">
+        <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Exporter en CSV</button>
+        <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Exporter en PDF</button>
+      </div>
+    </div>
+  </header>
+</div>

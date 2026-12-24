@@ -1,0 +1,127 @@
+<!-- exemple score [fond] : Le score, à l’ombre dure ; le gagnant passe au chrome -->
+<div>
+  <p class="ws-visually-hidden">FC Exemple 4, A.S. Port-Lavande 1</p>
+  <div class="ws-match" aria-hidden="true">
+    <span>FC Exemple</span>
+    <span class="ws-number-box ws-number-box--chrome"><span class="ws-number-box__value">4</span></span>
+    <span class="ws-number-box"><span class="ws-number-box__value">1</span></span>
+    <span>A.S. Port-Lavande</span>
+  </div>
+</div>
+
+<!-- exemple mis-en-avant [ligne, fond] : Le seul chiffre qu’un écran met en avant, avec son libellé -->
+<p class="ws-number-box">
+  <span class="ws-number-box__value">1&nbsp;280&nbsp;€</span>
+  <span class="ws-number-box__label">Total de la commande</span>
+</p>
+
+<!-- exemple date [fond] : En aplat, la date d’un match : sur le fond de l’écran, puis dans une Carte -->
+<div>
+  <p class="ws-visually-hidden">Dimanche 20&nbsp;décembre, 12&nbsp;h&nbsp;30, FC Exemple contre A.S. Port-Lavande</p>
+  <div class="ws-match ws-match--date" aria-hidden="true">
+    <span class="ws-number-box ws-number-box--flat" aria-hidden="true">
+      <span class="ws-number-box__value ws-number-box__value--day">20</span>
+      <span class="ws-number-box__value ws-number-box__value--weekday">dim.</span>
+      <span class="ws-number-box__value ws-number-box__value--time">12&nbsp;h&nbsp;30</span>
+    </span>
+    <span>
+      FC Exemple – A.S. Port-Lavande
+      <span class="ws-match__detail">Stade municipal de Valbourg</span>
+    </span>
+  </div>
+</div>
+<div class="ws-card">
+  <div>
+    <p class="ws-visually-hidden">Dimanche 20&nbsp;décembre, 12&nbsp;h&nbsp;30, FC Exemple contre A.S. Port-Lavande</p>
+    <div class="ws-match ws-match--date" aria-hidden="true">
+      <span class="ws-number-box ws-number-box--flat" aria-hidden="true">
+        <span class="ws-number-box__value ws-number-box__value--day">20</span>
+        <span class="ws-number-box__value ws-number-box__value--weekday">dim.</span>
+        <span class="ws-number-box__value ws-number-box__value--time">12&nbsp;h&nbsp;30</span>
+      </span>
+      <span>
+        FC Exemple – A.S. Port-Lavande
+        <span class="ws-match__detail">Stade municipal de Valbourg</span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- exemple jours [ligne, fond] : En aplat, des jours : le jour choisi passe au chrome, sans ombre -->
+<p class="ws-number-box ws-number-box--flat">
+  <span class="ws-visually-hidden">Samedi 19&nbsp;décembre</span>
+  <span class="ws-number-box__value ws-number-box__value--time" aria-hidden="true">19</span>
+  <span class="ws-number-box__value ws-number-box__value--weekday" aria-hidden="true">sam.</span>
+</p>
+<p class="ws-number-box ws-number-box--flat ws-number-box--chrome">
+  <span class="ws-visually-hidden">Dimanche 20&nbsp;décembre, jour choisi</span>
+  <span class="ws-number-box__value ws-number-box__value--time" aria-hidden="true">20</span>
+  <span class="ws-number-box__value ws-number-box__value--weekday" aria-hidden="true">dim.</span>
+</p>
+<p class="ws-number-box ws-number-box--flat">
+  <span class="ws-visually-hidden">Lundi 21&nbsp;décembre</span>
+  <span class="ws-number-box__value ws-number-box__value--time" aria-hidden="true">21</span>
+  <span class="ws-number-box__value ws-number-box__value--weekday" aria-hidden="true">lun.</span>
+</p>
+
+<!-- exemple etats [fond] : Match nul, score inconnu, chargement -->
+<!-- Match nul : aucune Boîte au chrome -->
+<div>
+  <p class="ws-visually-hidden">FC Exemple 2, U.S. de Valbourg 2</p>
+  <div class="ws-match" aria-hidden="true">
+    <span>FC Exemple</span>
+    <span class="ws-number-box"><span class="ws-number-box__value">2</span></span>
+    <span class="ws-number-box"><span class="ws-number-box__value">2</span></span>
+    <span>U.S. de Valbourg</span>
+  </div>
+</div>
+
+<!-- Score inconnu -->
+<div>
+  <p class="ws-visually-hidden">FC Exemple, U.S. de Valbourg, score non renseigné</p>
+  <div class="ws-match" aria-hidden="true">
+    <span>FC Exemple</span>
+    <span class="ws-number-box"><span class="ws-number-box__value">–</span></span>
+    <span class="ws-number-box"><span class="ws-number-box__value">–</span></span>
+    <span>U.S. de Valbourg</span>
+  </div>
+</div>
+
+<!-- Chargement -->
+<div role="group" aria-label="Score de FC Exemple contre U.S. de Valbourg" aria-busy="true">
+  <div class="ws-match" aria-hidden="true">
+    <span>FC Exemple</span>
+    <span class="ws-skeleton" style="width: 40px; height: 54px"></span>
+    <span class="ws-skeleton" style="width: 40px; height: 54px"></span>
+    <span>U.S. de Valbourg</span>
+  </div>
+</div>
+
+<!-- exemple app [app, fond] : Dans l’app, l’ombre dure va sous le score seulement -->
+<div class="ws-card">
+  <div>
+    <p class="ws-visually-hidden">FC Exemple 4, A.S. Port-Lavande 1</p>
+    <div class="ws-match" aria-hidden="true">
+      <span>FC Exemple</span>
+      <span class="ws-number-box ws-number-box--chrome"><span class="ws-number-box__value">4</span></span>
+      <span class="ws-number-box"><span class="ws-number-box__value">1</span></span>
+      <span>A.S. Port-Lavande</span>
+    </div>
+  </div>
+</div>
+<div class="ws-card">
+  <div>
+    <p class="ws-visually-hidden">Dimanche 20&nbsp;décembre, 12&nbsp;h&nbsp;30, FC Exemple contre A.S. Port-Lavande</p>
+    <div class="ws-match ws-match--date" aria-hidden="true">
+      <span class="ws-number-box ws-number-box--flat" aria-hidden="true">
+        <span class="ws-number-box__value ws-number-box__value--day">20</span>
+        <span class="ws-number-box__value ws-number-box__value--weekday">dim.</span>
+        <span class="ws-number-box__value ws-number-box__value--time">12&nbsp;h&nbsp;30</span>
+      </span>
+      <span>
+        FC Exemple – A.S. Port-Lavande
+        <span class="ws-match__detail">Stade municipal de Valbourg</span>
+      </span>
+    </div>
+  </div>
+</div>

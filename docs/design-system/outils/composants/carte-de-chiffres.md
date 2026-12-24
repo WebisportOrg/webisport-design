@@ -11,7 +11,7 @@ resume: Un des chiffres clés d'un écran d'ensemble, dans une Carte à sa pasti
 
 ## Usage
 
-La Carte de chiffres dit un des chiffres clés d'un écran d'ensemble : les licenciés, l'encaissé, le reste à encaisser à l'[Accueil](../modeles/accueil.md) ; la cotisation et ce qui est payé dans la fiche d'un licencié ; les Clubs d'une Étape au-dessus de leur liste. Sa couleur dit son sujet, la même sur tous les écrans : on juge la situation d'un regard (ADR 0015, 0016). Elle remplace `render_stat_card`, avec la Bande qui la porte.
+La Carte de chiffres dit un des chiffres clés d'un écran d'ensemble : les licenciés, l'encaissé, le reste à encaisser à l'[Accueil](../modeles/accueil.md) ; la cotisation et ce qui est payé dans la fiche d'un licencié ; les Clubs d'une Étape au-dessus de leur liste. Sa couleur dit son sujet, la même sur tous les écrans : on juge la situation d'un regard (ADR 0015, 0016).
 
 - **Elle vit toujours dans une [Bande de chiffres](bande-de-chiffres.md)**, à côté de Cartes égales. Seule, elle n'a pas de rangée où se comparer.
 - **Le chiffre d'un match**, ou le seul chiffre qu'un écran met en avant, est une [Boîte de chiffres](boite-de-chiffres.md). Ce sont deux Composants : seule la Boîte peut porter l'ombre dure, seule la Carte de chiffres a une pastille et un filet de couleur.
@@ -31,6 +31,8 @@ La Carte de chiffres dit un des chiffres clés d'un écran d'ensemble : les lice
 
 Une couleur ne sert jamais à varier la rangée (`one-color-one-subject`) : deux chiffres du même sujet ont la même.
 
+<!-- exemple carte-de-chiffres:sujets -->
+
 ## Anatomie
 
 1. **Cadre** : une [Carte](carte.md), fond `surface`, rayon `radius-card`, relief `shadow-soft`, sans contour. Son retrait est de `space-16` partout, plus serré que celui d'une Carte ordinaire, parce qu'elle est étroite.
@@ -42,6 +44,8 @@ Une couleur ne sert jamais à varier la rangée (`one-color-one-subject`) : deux
 7. **Indication** (Carte pressable seulement) : à `space-4` sous le texte, ce que fait le clic, en `colored-text`, `font-weight-semibold`, `font-size-body-dense`, précédé à `space-4` d'une icône de 16 px : « Voir » (`arrow_forward`), « Filtrer » (`filter_alt`) ou « Filtre actif » (`check`). C'est un des Repères de clic (`click-cue`).
 
 Tout est centré, dans l'app comme sur le web. Le chiffre et le texte ne prennent pas la couleur du sujet : elle est dans la pastille et le filet, et le libellé la dit en mots.
+
+<!-- exemple carte-de-chiffres:lecture -->
 
 ## Variantes
 
@@ -55,6 +59,12 @@ Tout est centré, dans l'app comme sur le web. Le chiffre et le texte ne prennen
 
 Les autres variantes n'ont pas de choix pressé, et aucune Carte n'est plus grande ou plus colorée que ses voisines.
 
+<!-- exemple carte-de-chiffres:acces -->
+
+<!-- exemple carte-de-chiffres:compacte -->
+
+<!-- exemple carte-de-chiffres:app -->
+
 ## États
 
 | État | Lecture | Accès | Compacte |
@@ -67,6 +77,8 @@ Les autres variantes n'ont pas de choix pressé, et aucune Carte n'est plus gran
 | Chargement | un [Squelette](squelette.md) à la place du chiffre, le libellé affiché | idem, le lien inactif | idem, non pressable |
 
 La Carte ne se soulève pas au survol et son relief ne change pas.
+
+<!-- exemple carte-de-chiffres:etats -->
 
 ## Comportement
 
@@ -196,7 +208,11 @@ Les 44 px de la pastille et les 4 px du filet sont propres à ce Composant, sans
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
 | Flutter | `WSNumberCard`, avec `value`, `label`, `detail`, `icon` et `subject` | un `Container` à `WsTokens.shadowSoft` ; un `InkWell` sans ondulation sous `Semantics(link: true)` ou `Semantics(button: true, toggled:)` | code partagé des Applications, `webisport/lib/core/widgets/` (`webisport_design` ne livre aucun widget, ADR 0011) |
-| PHP | `.ws-number-card`, modificateurs `--success`, `--warning`, `--error`, `--upcoming`, `--online`, `--compact` | `<div>`, `<a href>` ou `<button type="button" aria-pressed>` natifs ; elle remplace la part Carte de `render_stat_card` | le plugin, tableau de bord |
+| PHP | `.ws-number-card`, modificateurs `--success`, `--warning`, `--error`, `--upcoming`, `--online`, `--compact` | `<div>`, `<a href>` ou `<button type="button" aria-pressed>` natifs | le plugin, tableau de bord |
 | React | `<NumberCard value="6" label="À contacter" compact pressed={…} />` | `<div>`, le lien du routeur ou `<button aria-pressed>`, aucune primitive de Base UI (ADR 0013) | Webigestion (le paquet ne livre aucun Composant React) |
 
 Les conventions communes (rayons, focus, typographie, espacements) sont celles de la Fiche [Bouton](bouton.md).
+
+## Migration
+
+La Carte de chiffres remplace la part Carte de `render_stat_card` ; la [Bande de chiffres](bande-de-chiffres.md) qui la porte en remplace le reste.

@@ -11,13 +11,13 @@ resume: La navigation principale d'un Support web des Outils, au chrome sur tout
 
 ## Usage
 
-La Barre latérale porte la navigation principale du tableau de bord et de Webigestion : leurs grandes pages, rangées en groupes. Elle fait la colonne de gauche du Modèle [Enveloppe](../modeles/enveloppe.md), qui l'assemble avec le contenu. Elle remplace `render_navigation` et la barre latérale Vuexy du tableau de bord (ADR 0005).
+La Barre latérale porte la navigation principale du tableau de bord et de Webigestion : leurs grandes pages, rangées en groupes. Elle fait la colonne de gauche du Modèle [Enveloppe](../modeles/enveloppe.md), qui l'assemble avec le contenu.
 
 - Une seule par Support, toujours à gauche, au chrome sur toute la hauteur de l'écran : c'est la Signature 3 sur le web. Elle n'a **ni bandes ni coin arrondi** (ADR 0016).
 - Elle mène à des pages. Une vue dans une page passe par les [Onglets](onglets.md) ; une action, par un [Bouton](bouton.md) ou un [Menu](menu.md).
 - Elle porte l'identité du Support, et une seule : l'Écusson du Club dans le tableau de bord d'un Club, l'Emblème et le nom « Webigestion » dans Webigestion (Fondation [Écusson](../../socle/fondations/ecusson.md), règle `emblem-on-club-support`).
 - Ce qui attend la personne se dit par un [Compteur](compteur.md) sur l'entrée (« Brouillons » et ses 4 Brouillons à relire), jamais dans le libellé.
-- Elle donne accès à l'Assistant, quand le Support en a un. Il n'a plus de bouton flottant, qui couvrait l'écran.
+- Elle donne accès à l'Assistant, quand le Support en a un. Il n'a pas de bouton flottant, qui couvrirait l'écran.
 - Elle n'existe que sur le web. L'app garde son grand chrome et sa navigation basse, décrits par l'Enveloppe.
 
 ## Anatomie
@@ -26,7 +26,7 @@ La Barre latérale porte la navigation principale du tableau de bord et de Webig
    - Sur un Support d'un Club : l'Écusson à 38 px (Fondation Écusson), sur sa pastille claire quand son bord se perd sur le chrome, puis le nom court du Club en Fjalla One (`font-display`, `font-size-title-3`, capitales par le style), en `on-chrome`.
    - Sur un Support à l'identité Webisport : l'Emblème (au moins 24 px, avec sa zone d'un quart de sa taille), puis le nom du Support (« Webigestion »), dans le même style.
 2. **Navigation** : un `<nav>` nommé « Navigation principale », fait de groupes ; chaque groupe a un titre facultatif et une liste d'entrées. Écart de `space-24` entre deux groupes.
-3. **Titre de groupe** : Fjalla One en `font-size-label` et `line-height-label`, capitales par le style, en `on-chrome` (écrit « Sur le terrain » dans la source, jamais « SUR LE TERRAIN » comme dans `render_navigation`).
+3. **Titre de groupe** : Fjalla One en `font-size-label` et `line-height-label`, capitales par le style, en `on-chrome` (écrit « Sur le terrain » dans la source, jamais « SUR LE TERRAIN »).
 4. **Entrée** : un lien de la hauteur du [Bouton](bouton.md), `control-height` (40 px), rayon `radius-control`, retrait `space-12` ; une icône Material Symbols Rounded de 20 px au contour, l'écart `space-12`, le libellé en DM Sans (`font-text`), `font-weight-semibold`, `font-size-body-dense` et `line-height-body-dense`, en casse normale, `on-chrome` (le libellé d'un contrôle, arbitrage de Victor, #24). Écart de `space-4` entre deux entrées. L'entrée courante est une forme blanche (`surface`), et porte à sa gauche, collé au bord de la Barre latérale, un **filet d'accent** de 4 px (`space-4`), haut de 28 px, arrondi du côté de l'entrée au rayon `radius-control` : l'aplat exact de la seconde couleur du Club, un des rares emplois de l'accent (`accent-is-rare`).
 5. **Compteur** (facultatif) : au bout de l'entrée, aligné à droite. Son dessin et ses couleurs sont ceux du [Compteur](compteur.md) ; zéro n'affiche rien.
 6. **Assistant** (facultatif) : sous la navigation, au-dessus du pied, un [Bouton](bouton.md) sur le chrome, à filet `on-chrome`, sur toute la largeur moins le retrait, icône `auto_awesome` et libellé « Ouvrir l'Assistant ». C'est une action, pas une page : il n'est pas une entrée de la navigation, et n'est jamais marqué courant.
@@ -35,12 +35,14 @@ La Barre latérale porte la navigation principale du tableau de bord et de Webig
 
 Largeur : 240 px dépliée, de quoi tenir « Club des partenaires » et son Compteur sans couper le libellé (arbitrage de Victor, #24).
 
+<!-- exemple barre-laterale:depliee -->
+
 ## Variantes
 
 | Variante | Où | Ce qui change |
 |---|---|---|
 | Dépliée (défaut) | au-dessus du point de rupture large | 240 px, icône et libellé de chaque entrée |
-| Repliée | au-dessus du point de rupture large, au choix de la personne (le tableau de bord la propose déjà) | 64 px (arbitrage de Victor, #24 ; une icône de 20 px, son retrait et la cible) ; l'Écusson passe à 24 px, sa taille minimale ; le nom du Support et les titres de groupe disparaissent ; « Ouvrir l'Assistant » devient un Bouton d'icône seule ; chaque libellé devient le nom accessible de son entrée et s'affiche en Infobulle au survol et au focus ; le Compteur se pose sur l'icône |
+| Repliée | au-dessus du point de rupture large, au choix de la personne | 64 px (arbitrage de Victor, #24 ; une icône de 20 px, son retrait et la cible) ; l'Écusson passe à 24 px, sa taille minimale ; le nom du Support et les titres de groupe disparaissent ; « Ouvrir l'Assistant » devient un Bouton d'icône seule ; chaque libellé devient le nom accessible de son entrée et s'affiche en Infobulle au survol et au focus ; le Compteur se pose sur l'icône |
 | Tiroir | sous le point de rupture large | le même contenu, sans l'Assistant, dans un tiroir modal ouvert depuis une barre haute au chrome |
 
 **Le point de rupture large** est celui du Modèle Enveloppe : 1024 px de fenêtre, sous lequel 240 px de Barre latérale laisseraient moins de 784 px au contenu d'une fiche à deux colonnes ; en dessous, la Barre latérale passe en tiroir (arbitrage de Victor, #24).
@@ -48,6 +50,10 @@ Largeur : 240 px dépliée, de quoi tenir « Club des partenaires » et son Comp
 **La barre haute du téléphone**, au chrome, sur toute la largeur (son comportement au défilement est celui du Modèle [Enveloppe](../modeles/enveloppe.md)) : le bouton « Ouvrir la navigation » (icône `menu`, cible de 48 × 48 px, `target-touch`), l'Écusson à 24 px ou l'Emblème, le nom du Club ou du Support en Fjalla One `font-size-title-3`, `on-chrome`, et à droite l'Assistant, un Bouton d'icône seule `auto_awesome` de 48 × 48 px, nommé « Ouvrir l'Assistant ». Pas de barre d'onglets en bas sur le web. Le titre de la page reste dans l'[En-tête de page](en-tete-de-page.md).
 
 **Le tiroir** s'ouvre depuis la gauche, sur toute la hauteur, à la largeur de la Barre latérale dépliée (au plus la largeur de l'écran moins 48 px, pour laisser voir la page dessous). Il porte en tête le bouton « Fermer la navigation » (icône `close`), puis l'en-tête, la navigation et le pied. Il se pose sur le voile `scrim` (Fondation [Élévation](../fondations/elevation.md)), comme la [Fenêtre](fenetre.md).
+
+<!-- exemple barre-laterale:repliee -->
+
+<!-- exemple barre-laterale:telephone -->
 
 ## États
 
@@ -57,7 +63,7 @@ Largeur : 240 px dépliée, de quoi tenir « Club des partenaires » et son Comp
 | Survol | un **voile clair** sous l'entrée, au rayon `radius-control` : `chrome-veil`, le blanc à 8 % ; le même sous « Ouvrir l'Assistant » | `on-chrome` sur `chrome` et `chrome-veil`, 4,5:1 |
 | Courante | fond `surface`, filet d'`accent` au bord, libellé `colored-text`, de la même graisse que les autres entrées, icône pleine en `colored-text` ; `aria-current` | `colored-text` sur `surface`, 4,5:1 ; la forme `surface` sur `chrome`, 3:1 |
 | Focus | l'anneau double `focus` et `focus-backing`, instantané ; sur le chrome, c'est le contre-anneau `focus-backing` qui se voit | `focus-backing` sur `chrome`, `focus` sur `surface`, 3:1 |
-| Désactivé | aucun : une entrée que la personne ne peut pas ouvrir n'est pas montrée, comme `render_navigation` le fait déjà selon ses droits | — |
+| Désactivé | aucun : une entrée que la personne ne peut pas ouvrir n'est pas montrée | — |
 
 **Le voile ne s'emploie pas plus fort.** La chaîne contrôle le libellé sur le chrome voilé, sous chaque Thème de référence, et n'écrit rien s'il passe sous 4,5:1 (`contrast-pairs`). Au 12 % du prototype, il tombait à 4,23:1 sous « Vert et blanc » et à 4,43:1 sous « Rouge proche de l'erreur » ; à 8 %, le plus bas est 4,56:1. Un Club hors de ces Thèmes, dont le chrome tient le blanc à 4,5:1 tout juste, passerait un peu dessous le temps du survol.
 
@@ -65,11 +71,13 @@ Le filet d'accent est décoratif : sous « Deux couleurs trop proches », il se 
 
 La page courante ne repose jamais sur la seule couleur : la forme claire et l'icône pleine la doublent (WCAG 1.4.1). Toutes les entrées sont en `font-weight-semibold`, le libellé d'un contrôle (arbitrage de Victor, #24) : la graisse ne distingue plus la courante.
 
+<!-- exemple barre-laterale:etats -->
+
 ## Comportement
 
 - **Page courante** : désignée par l'appelant, d'après la route. L'entrée de la page porte `aria-current="page"` ; sur une fiche (un Club, un membre), l'entrée de sa liste reste courante avec `aria-current="true"`.
 - **Grand écran** : la Barre latérale reste en place quand la page défile ; si sa navigation dépasse la hauteur de l'écran, elle défile seule, l'en-tête et le pied restent.
-- **Repliée** : le bouton « Replier la navigation » (icône `left_panel_close`, `aria-expanded`), au pied, la replie ; « Déplier la navigation » la rouvre. Le choix est gardé par le navigateur, comme aujourd'hui (`webisport-sidebar-collapsed`).
+- **Repliée** : le bouton « Replier la navigation » (icône `left_panel_close`, `aria-expanded`), au pied, la replie ; « Déplier la navigation » la rouvre. Le choix est gardé par le navigateur.
 - **Tiroir** : le bouton « Ouvrir la navigation » ouvre le tiroir en modale ; le focus va au bouton « Fermer la navigation ». Échap, ce bouton, un clic sur le voile ou le choix d'une entrée le ferment ; le focus revient au bouton d'ouverture (`modal-focus`). La page dessous est inerte tant qu'il est ouvert. Si l'écran passe au-dessus du point de rupture, le tiroir se ferme et la Barre latérale reprend sa place.
 - **Assistant** : le Bouton ouvre l'Assistant à la demande ; rien ne flotte sur l'écran avant. À sa fermeture, le focus revient au Bouton. Dans l'Assistant, seule la Rédaction du design system s'applique.
 - **Mouvement** : le tiroir glisse depuis la gauche par sa position seule, en `duration-slow` (280 ms), avec `easing-enter` à l'ouverture et `easing-exit` à la fermeture. Sous le mouvement réduit, il apparaît et disparaît sans glisser. Le voile du survol change en `duration-fast`. Le passage de dépliée à repliée est instantané.
@@ -175,5 +183,14 @@ Les paires du Compteur sont mesurées dans sa Fiche. Le passage au lecteur d'éc
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
 | React | `Sidebar` | `<header>`, `<nav>` et des liens (le lien du routeur) ; le tiroir sur `<dialog>` ouvert par `showModal()`, qui donne l'inertie de la page, Échap et le retour du focus ; aucune primitive de Base UI (ADR 0013) | Webigestion |
-| PHP | `.ws-sidebar` | le même HTML, rendu par le plugin à la place de `render_navigation` ; le tiroir sur `<dialog>` et la variante repliée en JS du tableau de bord (`core.js`) ; l'Assistant quitte sa bulle flottante ; les icônes Tabler passent à Material Symbols Rounded | `plugin-webisport`, `include/dashboard/` |
+| PHP | `.ws-sidebar` | le même HTML, rendu par le plugin ; le tiroir sur `<dialog>` et la variante repliée en JS du tableau de bord (`core.js`) | `plugin-webisport`, `include/dashboard/` |
 | Flutter | — | pas de Barre latérale : l'app garde le grand chrome et la navigation basse de l'Enveloppe | — |
+
+## Migration
+
+La Barre latérale remplace `render_navigation` et la barre latérale Vuexy du tableau de bord (ADR 0005).
+
+- Les titres de groupe que `render_navigation` écrit en capitales (« SUR LE TERRAIN ») passent en casse normale dans la source.
+- `render_navigation` ne montre déjà que les entrées permises à la personne, et le tableau de bord propose déjà la variante repliée, gardée par le navigateur (`webisport-sidebar-collapsed`) : c'est gardé.
+- L'Assistant quitte sa bulle flottante, qui couvrait l'écran.
+- Les icônes Tabler passent à Material Symbols Rounded.

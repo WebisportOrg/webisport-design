@@ -1,0 +1,33 @@
+/* Le Compteur, tel que sa Fiche le décrit : la Barre latérale, les Onglets et le panier de l'app le portent. */
+
+.ws-counter {
+  flex: none;
+  display: inline-block;
+  min-width: calc(var(--ws-line-height-label) + 2 * var(--ws-space-2));
+  padding: var(--ws-space-2) var(--ws-space-4);
+  border-radius: var(--ws-radius-full);
+  background: var(--ws-text);
+  color: var(--ws-surface);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-label);
+  font-weight: var(--ws-font-weight-regular);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ws-line-height-label);
+  text-align: center;
+}
+
+.ws-counter--on-chrome {
+  background: var(--ws-surface);
+  color: var(--ws-text);
+}
+
+/* Sur le coin haut droit de l'icône, qu'il ne couvre pas plus qu'au quart. */
+.ws-button:has(> .ws-counter--overlay) {
+  position: relative;
+}
+
+.ws-counter--overlay {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+}
