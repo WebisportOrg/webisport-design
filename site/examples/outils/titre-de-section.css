@@ -1,0 +1,98 @@
+@import "./bouton.css";
+@import "./lien.css";
+
+/* Un écart au-dessus dans un écran, aucun en tête du contenu ni d'une Carte. */
+.ws-section-title {
+  --section-title-line: var(--ws-line-height-title-2);
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ws-space-8) var(--ws-space-16);
+  margin: var(--ws-space-32) 0 var(--ws-space-12);
+}
+
+.ws-section-title:first-child {
+  margin-top: 0;
+}
+
+.ws-section-title__text {
+  flex: 1;
+  display: flex;
+  gap: var(--ws-space-8);
+  min-width: 0;
+  margin: 0;
+  color: var(--ws-text);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-2);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: var(--section-title-line);
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+/* Le trait oblique, debout, centré sur la première ligne ; la suite du titre ne passe pas dessous. */
+.ws-section-title__text::before {
+  content: "";
+  flex: none;
+  width: var(--ws-band-marker-width);
+  height: var(--ws-band-marker-height);
+  margin-top: calc((var(--section-title-line) - var(--ws-band-marker-height)) / 2);
+  background: var(--ws-theme-mark);
+  transform: skewX(var(--ws-band-marker-skew));
+}
+
+.ws-section-title__count {
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-2);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--section-title-line);
+}
+
+/* L'action se centre sur la première ligne du titre, sans la pousser. */
+.ws-section-title__action {
+  display: flex;
+  align-items: center;
+  min-height: var(--ws-control-height-compact);
+  margin-block: calc((var(--section-title-line) - var(--ws-control-height-compact)) / 2);
+}
+
+.ws-section-title--card {
+  --section-title-line: var(--ws-line-height-title-3);
+  margin-top: 0;
+}
+
+.ws-section-title--card :is(.ws-section-title__text, .ws-section-title__count) {
+  font-size: var(--ws-font-size-title-3);
+}
+
+/* Le repère de l'étape, devant le trait. */
+.ws-section-title--numbered {
+  column-gap: var(--ws-space-8);
+}
+
+.ws-section-title__number {
+  --section-title-mark: 28px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--section-title-mark);
+  height: var(--section-title-mark);
+  margin-block: calc((var(--section-title-line) - var(--section-title-mark)) / 2);
+  border-radius: var(--ws-radius-full);
+  background: var(--ws-theme-tint);
+  color: var(--ws-colored-text);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-label);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ws-line-height-label);
+}
+
+/* En colonne étroite, l'action passe sous le titre. */
+@container (max-width: 479px) {
+  .ws-section-title__action {
+    flex-basis: 100%;
+    margin-block: 0;
+  }
+}

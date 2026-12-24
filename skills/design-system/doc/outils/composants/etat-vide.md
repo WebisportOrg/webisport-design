@@ -11,7 +11,7 @@ resume: À la place d'une liste sans élément ou d'un chargement échoué, une 
 
 ## Usage
 
-L'État vide **remplace** un contenu qui n'a rien à montrer, ou qui n'a pas pu se charger : aucun Club à relancer aujourd'hui, aucun résultat pour ce filtre, aucune convocation pour l'instant, la liste des achats qui n'a pas pu se charger. Il dit ce qui manque, puis l'action qui le remplit. Il remplace les états vides de l'app (`CartEmptyState`, `PurchasesEmptyState`, les `_EmptyState` privés…), ses écrans d'erreur de chargement, la part vide et erreur de `StatusMessage` (retiré), `render_empty_state` et les `*-empty` du tableau de bord.
+L'État vide **remplace** un contenu qui n'a rien à montrer, ou qui n'a pas pu se charger : aucun Club à relancer aujourd'hui, aucun résultat pour ce filtre, aucune convocation pour l'instant, la liste des achats qui n'a pas pu se charger. Il dit ce qui manque, puis l'action qui le remplit.
 
 - Il prend la place de la liste, de la Table ou de la section vide, dans son cadre.
 - Un chargement n'est pas un vide : des [Squelettes](squelette.md) d'abord, puis le contenu ou l'État vide.
@@ -27,6 +27,8 @@ L'État vide **remplace** un contenu qui n'a rien à montrer, ou qui n'a pas pu 
 
 Le tout est centré, écart `space-8` entre les parties (`space-16` avant l'action), retrait `space-24` dans une section, `space-48` quand il remplace tout le contenu d'un écran.
 
+<!-- exemple etat-vide:ecran -->
+
 ## Variantes
 
 Trois cas, qui changent le texte, l'action et la pastille :
@@ -37,9 +39,15 @@ Trois cas, qui changent le texte, l'action et la pastille :
 | aucun résultat | un filtre ou une recherche ne trouve rien (« Aucun Club ne correspond à ces filtres ») | celle qui retire le filtre (« Effacer les filtres ») | `search_off`, à la Teinte du Thème |
 | chargement échoué | ce qui n'a pas pu se charger (« La liste des Clubs n'a pas pu se charger ») | celle qui recharge (« Recharger la liste ») | `cloud_off` en `error`, sur `error-tint` : le rose dit l'échec, et le titre le dit aussi |
 
+<!-- exemple etat-vide:cas -->
+
 **Les bandes, dans l'app seulement.** La pastille est toujours là. Sur un écran dont l'en-tête ne porte pas de bandes, le petit groupe de l'état vide (3 bandes, épaisseur 8, cadre 120 × 56, au `chrome` et à `theme-mark`, Fondation [Signatures](../../socle/fondations/signatures.md)) peut s'y ajouter, à l'écart de la pastille et du titre, jamais dessous. C'est rare : le grand chrome de l'app en a déjà un, et un écran n'en a qu'un groupe (`bands-misused`). Le tableau de bord et Webigestion n'en ont jamais dans un État vide, et un chargement échoué non plus.
 
+<!-- exemple etat-vide:app -->
+
 Quand la personne ne peut rien faire pour remplir le vide (un Parent sans convocation), l'État vide n'a pas d'action, et son texte dit ce qui le remplira (« Le FC Exemple vous convoquera ici. »).
+
+<!-- exemple etat-vide:sans-action -->
 
 ## États
 
@@ -124,6 +132,10 @@ Les disques et les bandes, décoratifs, n'ont pas de seuil (WCAG 1.4.11 ne vise 
 
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
-| Flutter | `WSEmptyState` | un `Column` centré ; les bandes, au besoin, tracées par un `CustomPainter` qui lit la géométrie des constantes de `webisport_design` | le code partagé des Applications (`webisport/lib/core/`), à la place des états vides de chaque fonction ; le paquet ne livre aucun widget (ADR 0011) |
-| PHP | `.ws-empty-state` | une `div`, la pastille en `aria-hidden="true"` | le plugin, à la place de `render_empty_state` et des `*-empty` |
+| Flutter | `WSEmptyState` | un `Column` centré ; les bandes, au besoin, tracées par un `CustomPainter` qui lit la géométrie des constantes de `webisport_design` | le code partagé des Applications (`webisport/lib/core/`) ; le paquet ne livre aucun widget (ADR 0011) |
+| PHP | `.ws-empty-state` | une `div`, la pastille en `aria-hidden="true"` | le plugin |
 | React | `EmptyState` | une `div`, la pastille en `aria-hidden="true"` ; aucune primitive de Base UI (ADR 0013) | Webigestion ; le paquet ne livre aucun Composant React |
+
+## Migration
+
+L'État vide remplace les états vides de l'app, fonction par fonction (`CartEmptyState`, `PurchasesEmptyState`, les `_EmptyState` privés…), ses écrans d'erreur de chargement, la part vide et erreur de `StatusMessage` (retiré), `render_empty_state` et les `*-empty` du tableau de bord.

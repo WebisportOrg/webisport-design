@@ -1,0 +1,130 @@
+@import "./bouton.css";
+
+.ws-menu {
+  max-width: 320px;
+  max-height: calc(100vh - 2 * var(--ws-space-4));
+  margin: 0;
+  padding: var(--ws-space-4);
+  overflow-y: auto;
+  border: 1px solid var(--ws-line);
+  border-radius: var(--ws-radius-card);
+  background: var(--ws-surface);
+  box-shadow: var(--ws-shadow-soft);
+  color: var(--ws-text);
+}
+
+/* Flottant : sous le déclencheur qui l'ouvre, au bord de début ; au-dessus, ou à l'autre bord, quand la
+   place manque. `popover` donne la couche du dessus, Échap et le clic dehors. */
+.ws-menu[popover] {
+  position: fixed;
+  inset: auto;
+  min-width: anchor-size(width);
+  margin-block: var(--ws-space-4);
+  position-area: bottom span-right;
+  position-try-fallbacks:
+    flip-block,
+    flip-inline,
+    flip-block flip-inline;
+  opacity: 0;
+  transition:
+    opacity var(--ws-duration-fast) var(--ws-easing-enter),
+    display var(--ws-duration-fast) allow-discrete,
+    overlay var(--ws-duration-fast) allow-discrete;
+}
+
+.ws-menu--end[popover] {
+  position-area: bottom span-left;
+}
+
+.ws-menu[popover]:popover-open {
+  opacity: 1;
+}
+
+@starting-style {
+  .ws-menu[popover]:popover-open {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-menu[popover] {
+    transition: none;
+  }
+}
+
+.ws-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-12);
+  width: 100%;
+  min-height: var(--ws-control-height);
+  margin: 0;
+  padding: var(--ws-space-8) var(--ws-space-12);
+  border: 0;
+  border-radius: var(--ws-radius-control);
+  background: transparent;
+  color: var(--ws-text);
+  font-family: var(--ws-font-text);
+  font-size: var(--ws-font-size-body-dense);
+  font-weight: var(--ws-font-weight-semibold);
+  line-height: var(--ws-line-height-body-dense);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Les flèches portent le focus : la ligne atteinte est en surbrillance, comme au survol. */
+.ws-menu__item:hover,
+.ws-menu__item:focus,
+.ws-menu__item:focus-visible {
+  background: var(--ws-background);
+}
+
+.ws-menu__item--danger {
+  color: var(--ws-error);
+}
+
+.ws-menu__item[aria-disabled="true"] {
+  color: var(--ws-text-muted);
+  cursor: not-allowed;
+}
+
+/* Un libellé sans icône garde sa place vide, pour s'aligner sur les autres. */
+.ws-menu__blank {
+  flex: none;
+  width: 20px;
+}
+
+.ws-menu__item[aria-checked="false"] .ws-icon {
+  visibility: hidden;
+}
+
+.ws-menu__detail {
+  display: block;
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-detail);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: var(--ws-line-height-detail);
+}
+
+.ws-menu__title {
+  display: block;
+  padding: var(--ws-space-8) var(--ws-space-12) var(--ws-space-4);
+  color: var(--ws-text-muted);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-label);
+  line-height: var(--ws-line-height-label);
+  text-transform: uppercase;
+}
+
+.ws-menu__separator {
+  height: 1px;
+  margin: var(--ws-space-4) 0;
+  background: var(--ws-line);
+}
+
+@media (pointer: coarse) {
+  .ws-menu__item {
+    min-height: var(--ws-target-touch);
+  }
+}

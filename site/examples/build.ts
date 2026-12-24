@@ -134,6 +134,8 @@ function framePage(part: Part, component: string, fragment: Fragment, scripts: s
     'data-layout': pick('ligne', 'grille'),
     'data-ground': pick('chrome', 'fond'),
     'data-height': height,
+    // Son fond couvre toute la place réservée à ce qui s'y ouvre.
+    style: height && `min-height: ${height}px`,
   }
   const club = showsIdentity(code) ? clubCopy(code) : ''
   return `<!doctype html>

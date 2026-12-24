@@ -1,0 +1,71 @@
+<!-- exemple tons [fond] : Les trois tons, dits par l’icône et le texte -->
+<!-- Succès -->
+<div class="ws-toast">
+  <span class="ws-icon ws-icon--check_circle" aria-hidden="true"></span>
+  <p class="ws-toast__text">Action enregistrée</p>
+  <button type="button" class="ws-toast__close" aria-label="Fermer l’annonce">
+    <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+  </button>
+</div>
+
+<!-- Erreur, qui reste jusqu’à ce qu’on la ferme -->
+<div class="ws-toast">
+  <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+  <p class="ws-toast__text">Le message n’est pas parti&nbsp;: vérifiez la connexion, puis renvoyez-le.</p>
+  <button type="button" class="ws-toast__close" aria-label="Fermer l’annonce">
+    <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+  </button>
+</div>
+
+<!-- Neutre -->
+<div class="ws-toast">
+  <p class="ws-toast__text">Lien copié</p>
+  <button type="button" class="ws-toast__close" aria-label="Fermer l’annonce">
+    <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+  </button>
+</div>
+
+<!-- exemple action [fond] : Avec une action, elle reste jusqu’à ce qu’on agisse -->
+<!-- Repos -->
+<div class="ws-toast">
+  <span class="ws-icon ws-icon--check_circle" aria-hidden="true"></span>
+  <p class="ws-toast__text">Club archivé</p>
+  <button type="button" class="ws-toast__action">Annuler</button>
+  <button type="button" class="ws-toast__close" aria-label="Fermer l’annonce">
+    <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+  </button>
+</div>
+
+<!-- Focus sur l’action -->
+<div class="ws-toast">
+  <span class="ws-icon ws-icon--check_circle" aria-hidden="true"></span>
+  <p class="ws-toast__text">Club archivé</p>
+  <button type="button" class="ws-toast__action">Annuler</button>
+</div>
+
+<!-- exemple a-essayer [ligne, fond, hauteur 360] : À essayer : chacune remplace la précédente, sans prendre le focus -->
+<button type="button" class="ws-button" data-tone="success" data-toast="Action enregistrée">
+  <span class="ws-button__label">Enregistrer l’action</span>
+</button>
+<button type="button" class="ws-button ws-button--secondary" data-tone="success" data-toast="Club archivé" data-undone="Club rétabli">
+  <span class="ws-button__label">Archiver le Club</span>
+</button>
+<button type="button" class="ws-button ws-button--secondary" data-tone="error" data-toast="Le message n’est pas parti&nbsp;: vérifiez la connexion, puis renvoyez-le.">
+  <span class="ws-button__label">Renvoyer le message</span>
+</button>
+<button type="button" class="ws-button ws-button--secondary" data-toast="Lien copié">
+  <span class="ws-button__label">Copier le lien</span>
+</button>
+<div class="ws-toast-region" role="status"></div>
+
+<!-- exemple app [app, fond, hauteur 200] : Dans l’app, sur la largeur de l’écran -->
+<div class="ws-toast-region" role="status">
+  <div class="ws-toast">
+    <span class="ws-icon ws-icon--check_circle" aria-hidden="true"></span>
+    <p class="ws-toast__text">Convocation archivée</p>
+    <button type="button" class="ws-toast__action">Annuler</button>
+    <button type="button" class="ws-toast__close" aria-label="Fermer l’annonce">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+</div>

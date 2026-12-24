@@ -11,7 +11,7 @@ resume: Un message bref, en bas de l'écran, qui dit le résultat d'une action p
 
 ## Usage
 
-L'Annonce dit le résultat d'une action quand l'écran ne le montre pas de lui-même, ou le résultat d'une action en arrière-plan : « Action enregistrée », « Message envoyé à Claire Mounier », « Le message n'est pas parti : vérifiez la connexion, puis renvoyez-le. ». Elle remplace `error_snackbar` et `success_snackbar` de l'app, `WSDashboard.showNotification` du tableau de bord, et les `alert()` natifs (`deprecated-element`).
+L'Annonce dit le résultat d'une action quand l'écran ne le montre pas de lui-même, ou le résultat d'une action en arrière-plan : « Action enregistrée », « Message envoyé à Claire Mounier », « Le message n'est pas parti : vérifiez la connexion, puis renvoyez-le. ».
 
 - Un message qui doit rester lisible (une erreur de formulaire, un import refusé, un doublon possible) est un [Avis](avis.md), dans la page.
 - Une action qui demande un accord avant d'agir passe par la [Confirmation](confirmation.md).
@@ -28,6 +28,8 @@ L'Annonce dit le résultat d'une action quand l'écran ne le montre pas de lui-m
 
 Les icônes et les capitales suivent les conventions de [Bouton](bouton.md) ; l'Annonce n'a pas de titre en Fjalla One.
 
+<!-- exemple annonce:app -->
+
 ## Variantes
 
 | Ton | Icône | Pour |
@@ -36,7 +38,9 @@ Les icônes et les capitales suivent les conventions de [Bouton](bouton.md) ; l'
 | erreur | `error` | une action qui a échoué ; le texte dit ce qui s'est passé, puis quoi faire |
 | neutre | aucune | une information de passage (« Lien copié ») |
 
-Les couleurs d'état ne se posent pas sur l'aplat foncé : le ton se dit par l'icône et le texte, jamais par la couleur (`meaning-by-color-alone`). Il n'y a ni ton d'attention ni ton d'information : ce qui demande l'attention reste lisible dans un Avis, et la Fondation Couleur n'a pas de couleur d'information. Les tons `info` et `warning` de `showNotification` vont au neutre, ou à un Avis.
+Les couleurs d'état ne se posent pas sur l'aplat foncé : le ton se dit par l'icône et le texte, jamais par la couleur (`meaning-by-color-alone`). Il n'y a ni ton d'attention ni ton d'information : ce qui demande l'attention reste lisible dans un Avis, et la Fondation Couleur n'a pas de couleur d'information.
+
+<!-- exemple annonce:tons -->
 
 ## États
 
@@ -50,6 +54,8 @@ Les couleurs d'état ne se posent pas sur l'aplat foncé : le ton se dit par l'i
 
 L'apparition et la disparition sont un fondu d'opacité de `duration-fast`, sans glissement (même mouvement que la [Fenêtre](fenetre.md)) ; sous le mouvement réduit, elles sont instantanées.
 
+<!-- exemple annonce:action -->
+
 ## Comportement
 
 - **Le focus ne bouge pas** : l'Annonce est lue par la zone vivante, et l'on continue ce qu'on faisait. Tab l'atteint à sa place dans le document (en fin d'écran).
@@ -57,6 +63,8 @@ L'apparition et la disparition sont un fondu d'opacité de `duration-fast`, sans
 - **Annuler** défait l'action, puis une Annonce neutre le dit (« Action rétablie »).
 - **Toucher** : dans l'app, un balayage vers le bas ou le côté ferme l'Annonce (`SnackBar` de Material). Quand la navigation d'accessibilité est active, une Annonce avec action ne s'efface pas seule.
 - **Rien d'unique** : une Annonce ne porte jamais une information qu'on ne retrouve pas ailleurs, puisqu'elle disparaît.
+
+<!-- exemple annonce:a-essayer -->
 
 ## Rédaction
 
@@ -135,6 +143,12 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
-| Flutter | `WSToast` | `SnackBar` de Material, flottante, montrée par `ScaffoldMessenger`, habillée par le `ThemeData` de `webisport_design` | le code partagé des Applications (`webisport/lib/core/`), à la place de `ErrorSnackbar` et `SuccessSnackbar` ; le paquet ne livre aucun widget (ADR 0011) |
-| PHP | `.ws-toast` | une zone `role="status"` posée une fois dans la coquille du tableau de bord, remplie par le JS | le plugin, à la place de `WSDashboard.showNotification` |
+| Flutter | `WSToast` | `SnackBar` de Material, flottante, montrée par `ScaffoldMessenger`, habillée par le `ThemeData` de `webisport_design` | le code partagé des Applications (`webisport/lib/core/`) ; le paquet ne livre aucun widget (ADR 0011) |
+| PHP | `.ws-toast` | une zone `role="status"` posée une fois dans la coquille du tableau de bord, remplie par le JS | le plugin |
 | React | `Toast` | une zone `role="status"` posée une fois dans l'Enveloppe, et une fonction d'appel ; ni Base UI ni bibliothèque d'annonces tant que le natif suffit (ADR 0013) | Webigestion ; le paquet ne livre aucun Composant React |
+
+## Migration
+
+L'Annonce remplace `error_snackbar` et `success_snackbar` (`ErrorSnackbar`, `SuccessSnackbar`) de l'app, `WSDashboard.showNotification` du tableau de bord, et les `alert()` natifs (`deprecated-element`).
+
+Les tons `info` et `warning` de `showNotification` vont au neutre, ou à un Avis.

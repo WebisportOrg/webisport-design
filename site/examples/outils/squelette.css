@@ -1,0 +1,39 @@
+@import "./bouton.css";
+@import "./portrait.css";
+
+/* Immobile. Sa largeur, ou sa taille, est celle de ce qu'il remplace : l'appelant la donne. */
+.ws-skeleton {
+  display: block;
+  max-width: 100%;
+  border-radius: var(--ws-radius-control);
+  background: var(--ws-line);
+}
+
+/* Haute de la police de son rôle, dans l'interligne de ce rôle. */
+.ws-skeleton--line {
+  height: 1em;
+  margin-block: calc((1lh - 1em) / 2);
+}
+
+.ws-skeleton--block {
+  border-radius: var(--ws-radius-card);
+}
+
+.ws-skeleton--round {
+  border-radius: var(--ws-radius-full);
+}
+
+/* Une rangée qui charge : un rond et ses lignes, à la place d'une personne. */
+.ws-skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-8);
+}
+
+.ws-skeleton-row > :last-child {
+  flex: 1;
+}
+
+.ws-skeleton-row + .ws-skeleton-row {
+  margin-top: var(--ws-space-12);
+}
