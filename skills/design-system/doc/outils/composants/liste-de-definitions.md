@@ -46,6 +46,8 @@ La Liste n'a pas d'état interactif. Ses valeurs gardent le leur : un Lien a son
 - **Valeur absente** : un tiret cadratin « — » en `text-muted`, lu « Non renseigné » par les technologies d'assistance (arbitrage de Victor, #24 ; le tiret garde la colonne lisible d'un coup d'œil ; seul, un lecteur d'écran le lit « tiret » ou le tait). Jamais une case vide, ni « N/A ».
 - **Chargement** : la Liste prend un [Squelette](squelette.md) par valeur, les termes restent affichés.
 
+<!-- exemple liste-de-definitions:chargement -->
+
 ## Comportement
 
 Aucun : l'appelant fournit les paires et les met à jour. L'ordre des paires est celui de l'appelant, du plus utile au moins utile ; il ne change pas d'une fiche à l'autre du même genre.
