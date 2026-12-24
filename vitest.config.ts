@@ -18,6 +18,14 @@ export default defineConfig({
           include: ['packages/design/src/**/*.test.ts'],
         },
       },
+      // La lecture d'une Fiche par le site de documentation (spec #78). Le site construit, lui, se
+      // vérifie par `pnpm site:verifier`.
+      {
+        test: {
+          name: 'site',
+          include: ['site/lib/**/*.test.ts'],
+        },
+      },
     ],
     passWithNoTests: true,
   },

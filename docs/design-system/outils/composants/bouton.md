@@ -32,7 +32,7 @@ Le **Bouton d'icône** n'a que le conteneur, carré, et l'icône, centrée ; son
 
 ### Conventions communes des contrôles
 
-Les Fiches de la Gamme Outils s'y réfèrent sans les répéter. Les hauteurs et le libellé ont été tranchés par Victor (#24) ; ils sont écrits ici, une seule fois.
+Les Fiches de la Gamme Outils s'y réfèrent sans les répéter.<!-- provenance:debut --> Les hauteurs et le libellé ont été tranchés par Victor (#24) ; ils sont écrits ici, une seule fois.<!-- provenance:fin -->
 
 | Convention | Valeur | Source |
 |---|---|---|

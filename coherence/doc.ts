@@ -152,6 +152,12 @@ export const SECTIONS: Record<Part, Partial<Record<SheetType, string[]>>> = {
   },
 }
 
+/**
+ * La rubrique facultative de toute Fiche, toujours en dernier : ce que l'élément remplace et ce qui
+ * disparaît à la migration d'un Support (spec #78, récit 24). Le site la montre repliée.
+ */
+export const MIGRATION = 'Migration'
+
 /** Les gabarits, et la sorte de Fiche dont ils donnent la forme. */
 export const TEMPLATES: Record<string, { partie: Part; type: SheetType }> = {
   'socle/_gabarits/fiche-fondation.md': { partie: 'socle', type: 'fondation' },

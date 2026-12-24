@@ -76,3 +76,7 @@ Un état sans paire (désactivé, exempté par WCAG 1.4.3) se dit dans une phras
 ## Plateformes
 
 <!-- Le nom du Composant sur chaque plateforme, et où vit son code. -->
+
+## Migration
+
+<!-- Facultative, et toujours en dernier : ce que le Composant remplace dans les Supports, et ce qui disparaît à la migration. Le site de documentation la montre repliée. La retirer si elle est vide. -->

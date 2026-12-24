@@ -17,7 +17,9 @@ Deux principes (ADR 0015 et 0016) :
 
 Elle ne fixe pas : l'ombre dure ([Signatures](signatures.md)), le relief doux et le voile des dialogues ([Élévation](elevation.md)), l'emploi des séries dans un graphique (Fondation Graphiques des Outils), ni les rôles de chaque Gamme, qui vivent dans `tokens/outils.tokens.json` et `tokens/publication.tokens.json`. Il n'y a pas de thème sombre en v1 (ADR 0005).
 
+<!-- provenance:debut -->
 Les valeurs de l'identité sont celles de l'ADR 0002, les Couleurs de sujet et les teintes de classement celles de l'ADR 0015. Les autres ont été relevées dans les prototypes (`proto/direction-outils` au commit `2f78a3e`, noté O, et `proto/direction-publication` au commit `eef04fe`, noté P), puis tranchées par le conseil d'agents du ticket #18 (Opus 5.5, GPT 6.1 Sol, Gemini Neon) ; la colonne Provenance donne leur origine. Le désactivé, où le conseil s'est divisé, a été tranché par Victor (#21) : aucune valeur de cette Fiche ne reste « à arbitrer ».
+<!-- provenance:fin -->
 
 ### Le Thème de Club
 
@@ -184,7 +186,7 @@ Quatre teintes fixes, sans signification, pour les Étiquettes des Outils seulem
 
 ### Le désactivé
 
-Pas d'opacité globale, l'aplat retiré, un fond neutre clair et un motif qui distingue l'état sans la couleur (WCAG 1.4.1), même si un composant inactif est exempt de contraste (WCAG 1.4.3). Le conseil s'accordait sur ce principe et s'est divisé sur les valeurs, tranchées par Victor (#21) :
+Pas d'opacité globale, l'aplat retiré, un fond neutre clair et un motif qui distingue l'état sans la couleur (WCAG 1.4.1), même si un composant inactif est exempt de contraste (WCAG 1.4.3).<!-- provenance:debut --> Le conseil s'accordait sur ce principe et s'est divisé sur les valeurs, tranchées par Victor (#21) :<!-- provenance:fin -->
 
 | Texte | Fond | Motif |
 |---|---|---|

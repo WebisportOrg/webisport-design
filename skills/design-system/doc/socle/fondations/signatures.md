@@ -31,7 +31,9 @@ Les Signatures sont des traits de structure, nés des écrans de match, qui font
 
 Les sections de l'échelle gardent les numéros de l'ADR 0001, que d'autres Fiches et la source citent (« Signature 3 » : le chrome et son coin). Les Composants Bandes, Boîte de chiffres et Enveloppe de chaque Gamme se réfèrent à cette Fiche ; ils n'en redéfinissent pas la géométrie. Changer une Signature demande un nouvel ADR, ou un amendement. L'Emblème et Néo ne sont pas des Signatures. Dans les E-mails du club, sans police web, la sobriété du gabarit et la mention de Webisport portent la reconnaissance.
 
+<!-- provenance:debut -->
 Les géométries que les ADR ne chiffrent pas ont été relevées dans les prototypes (O pour `proto/direction-outils` au commit `2f78a3e`, P pour `proto/direction-publication` au commit `eef04fe`), puis tranchées par le conseil d'agents du ticket #18 ; le côté du coin du contenu, où le conseil s'est divisé, a été tranché par Victor (#21).
+<!-- provenance:fin -->
 
 ## Règles
 
