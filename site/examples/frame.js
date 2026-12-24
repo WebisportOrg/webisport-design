@@ -5,7 +5,7 @@
 const root = document.documentElement
 const example = document.querySelector('.example')
 /** Le même exemple à l'identité d'un Club, quand il la montre. */
-const club = document.getElementById('club')
+const club = document.getElementById('example-club')
 const webisport = example.innerHTML
 const minimum = Number(example.dataset.height ?? 0)
 

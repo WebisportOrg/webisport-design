@@ -675,7 +675,7 @@ html:has(.site-theme) {
   border-radius: var(--ws-radius-card);
 }
 
-.site-frame[data-size="app"] {
+.site-frame[data-size="phone"] {
   width: 100%;
   max-width: 392px;
   margin-inline: auto;

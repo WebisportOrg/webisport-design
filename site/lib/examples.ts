@@ -12,26 +12,36 @@ export const frameAddress = (part: Part, component: string, example: string) =>
 
 /**
  * Ce que `{{identite.*}}` vaut dans un exemple : l'Emblème sous l'identité Webisport, un Écusson et un
- * Club fictifs sous un Thème de Club (récit 40).
+ * Club fictifs sous un Thème de Club (récit 40). `support` est le nom que porte le chrome d'un Outil :
+ * celui du Support de Webisport, ou du Club (Fiche Barre latérale).
  */
 const IDENTITIES = {
-  webisport: { image: 'images/embleme.svg', alt: 'Emblème de Webisport', nom: 'Webisport' },
+  webisport: {
+    image: 'images/embleme.svg',
+    alt: 'Emblème de Webisport',
+    nom: 'Webisport',
+    support: 'Webigestion',
+  },
   club: {
     image: 'images/ecusson.svg',
     alt: 'Écusson de l’A.S. Port-Lavande',
     nom: 'A.S. Port-Lavande',
+    support: 'A.S. Port-Lavande',
   },
 }
 export type Identity = keyof typeof IDENTITIES
 
-const IDENTITY = /\{\{identite\.(image|alt|nom)\}\}/g
+const IDENTITY = /\{\{identite\.(image|alt|nom|support)\}\}/g
 
 /** Vrai si l'exemple montre l'identité : son code change alors avec le Thème. */
 export const showsIdentity = (code: string) => code.search(IDENTITY) >= 0
 
 /** Le HTML d'un exemple sous une identité : celui qu'on montre, qu'on copie et qu'on rend. */
 export const codeFor = (code: string, identity: Identity) =>
-  code.replace(IDENTITY, (_, field: 'image' | 'alt' | 'nom') => IDENTITIES[identity][field])
+  code.replace(
+    IDENTITY,
+    (_, field: 'image' | 'alt' | 'nom' | 'support') => IDENTITIES[identity][field],
+  )
 
 // --- Les fichiers ---------------------------------------------------------------------------------
 

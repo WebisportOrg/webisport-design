@@ -9,7 +9,7 @@ resume: Une création longue dont chaque étape dépend des précédentes, mené
 
 ## Problème et usage
 
-Le tableau de bord crée un événement en huit étapes (Type, Informations, Date et heure, Visibilité, Tarification, Galerie, Contact, Confirmation). Lui et ses assistants de licence passent par une Fenêtre multi-étapes (`event-wizard.js`, `form-wizard.js`). Dans une Fenêtre, on ne voit ni où l'on en est ni ce qui reste. Recharger la page perd tout, et la Tarification n'a pas la place d'une [Grille de saisie](../composants/grille-de-saisie.md). Le prototype de la coquille du tableau de bord (plugin-webisport#142) a comparé trois formes : la Fenêtre en étapes, l'Assistant en page et le Formulaire en sections. L'Assistant en page a été retenu (arbitrage de Victor, [#47](https://github.com/WebisportOrg/webisport-design/issues/47)) : il a sa propre adresse et enregistre son brouillon. Ses étapes sont listées à gauche (faites, courante, à venir), et l'on peut revenir sur une étape faite.
+Le tableau de bord crée un événement en huit étapes (Type, Informations, Date et heure, Visibilité, Tarification, Galerie, Contact, Confirmation). Dans une Fenêtre, on ne voit ni où l'on en est ni ce qui reste. Recharger la page perd tout, et la Tarification n'a pas la place d'une [Grille de saisie](../composants/grille-de-saisie.md). Le prototype de la coquille du tableau de bord (plugin-webisport#142) a comparé trois formes : la Fenêtre en étapes, l'Assistant en page et le Formulaire en sections. L'Assistant en page a été retenu (arbitrage de Victor, [#47](https://github.com/WebisportOrg/webisport-design/issues/47)) : il a sa propre adresse et enregistre son brouillon. Ses étapes sont listées à gauche (faites, courante, à venir), et l'on peut revenir sur une étape faite.
 
 Il s'applique à une **création** de trois à huit étapes, quand une étape dépend des précédentes : le Type d'un événement décide des Champs qui suivent, et l'âge d'un licencié décide des pièces à fournir. On la mène une fois, souvent sans connaître la suite.
 
@@ -19,18 +19,20 @@ Il ne s'applique pas :
 - à une tâche courte, de deux à six Champs, qui tient dans une [Fenêtre](../composants/fenetre.md). Une Fenêtre ne porte jamais d'étapes ;
 - à un formulaire dont les parties ne dépendent pas les unes des autres : c'est un Formulaire en sections, même s'il est long.
 
-Le tableau de bord est le premier Support à l'employer. Les assistants de licence de l'app gardent pour l'instant leur forme Flutter, hors de cette Fiche, et Webigestion l'emploiera quand une de ses créations aura des étapes. Un Modèle n'a jamais de code dans un paquet (ADR 0012) : l'assistant, ses données et son enregistrement restent dans chaque Support.
+Le tableau de bord est le premier Support à l'employer. Webigestion l'emploiera quand une de ses créations aura des étapes. Un Modèle n'a jamais de code dans un paquet (ADR 0012) : l'assistant, ses données et son enregistrement restent dans chaque Support.
 
 ## Composition
 
 - Dans l'[Enveloppe](enveloppe.md).
-- **L'[En-tête de page](../composants/en-tete-de-page.md)** : le Lien de retour (« Revenir aux événements »), le nom de la tâche (`h1`, « Créer un loto ») et, dessous, le [Statut](../composants/statut.md) neutre « Brouillon » et « Étape 3 sur 8 » en `text-muted`. À droite, un Bouton discret danger « Supprimer le brouillon », qui ouvre une [Confirmation](../composants/confirmation.md) (« Supprimer ce brouillon ? »). Il n'existe qu'une fois le brouillon enregistré.
+- **L'[En-tête de page](../composants/en-tete-de-page.md)** : le Lien de retour (« Revenir aux événements »), le nom de la tâche (`h1`, « Créer un loto ») et, dessous, le [Statut](../composants/statut.md) neutre « Brouillon » et « Étape 3 sur 8 » en `text-muted`. À droite, un Bouton danger « Supprimer le brouillon », qui ouvre une [Confirmation](../composants/confirmation.md) (« Supprimer ce brouillon ? »). Il n'existe qu'une fois le brouillon enregistré.
 - **Les [Étapes](../composants/etapes.md)**, dans leur variante « dans l'ordre » : leur dessin, leurs repères et leurs états sont dans leur Fiche.
 - **L'étape courante** : une [Carte](../composants/carte.md), au relief doux et au retrait de `space-24`, ouverte par un [Titre de section](../composants/titre-de-section.md) (`h2`) à 19 px, le nom de l'étape (« Date et heure »). Elle porte ses [Champs](../composants/champ.md), [Listes de choix](../composants/liste-de-choix.md), [Choix uniques](../composants/choix-unique.md), [Cases à cocher](../composants/case-a-cocher.md), [Grilles de saisie](../composants/grille-de-saisie.md) (la Tarification) et [Envois de fichier](../composants/envoi-de-fichier.md). Une étape est une seule Carte, jamais une Carte dans une Carte (`card-kit`).
 - **Le résumé des erreurs de l'étape** : un [Avis](../composants/avis.md) d'erreur en tête de la Carte de l'étape, au filet et à l'icône d'erreur, sans relief puisqu'il est dans une Carte. Il paraît quand « Suivant » trouve une erreur, et liste chaque erreur en [Lien](../composants/lien.md) vers son Champ.
 - **Le pied de l'étape**, sous la Carte : à gauche, le [Bouton](../composants/bouton.md) secondaire, à la Teinte du Thème, « Précédent » (icône `chevron_left`), absent à la première étape ; à droite, l'état du brouillon, puis le Bouton principal « Suivant : Date et heure » (icône `chevron_right` après le libellé). À la dernière étape, le Bouton principal dit le verbe de la tâche et son objet (« Créer le loto », `button-label`).
 - **L'état du brouillon** : une ligne courte en `text-muted`, à gauche du Bouton principal (« Brouillon enregistré à 14 h 32 »). Ses états sont ceux du Formulaire en sections.
 - **La Confirmation**, dernière étape : un récapitulatif, une [Liste de définitions](../composants/liste-de-definitions.md) par étape, chacune sous un Titre de section (`h3`) suivi d'un Lien « Modifier : Date et heure » qui ramène à l'étape. En tête de la Confirmation, au besoin, le résumé des erreurs qui restent (voir Comportement).
+
+<!-- exemple assistant-en-etapes:etapes -->
 
 ### Quand une étape change d'état
 
@@ -43,6 +45,8 @@ Une étape est **faite** dès que « Suivant » l'a passée sans erreur. Elle pa
 - **Grand écran** (au-dessus du point de rupture large de l'[Enveloppe](enveloppe.md), 1024 px) : deux colonnes. À gauche, la liste des étapes, sur 240 px, dans leur Carte. À droite, à `space-24`, l'étape courante, sur une colonne de lecture de 720 px au plus, comme le Formulaire en sections. La liste ne colle pas au haut de l'écran et défile avec la page, comme le pied du Formulaire en sections : un élément collé prend une part de l'écran que l'agrandissement du texte rend trop grande.
 - **Le pied** suit la Carte de l'étape, dans le flux de la page : « Précédent » à gauche, l'état du brouillon et le Bouton principal à droite. Au-dessous de 640 px de colonne, l'état du brouillon passe sous les Boutons.
 - **Téléphone** (sous le point de rupture large) : une seule colonne. Les étapes passent au-dessus de l'étape courante, repliées dans une [Section repliable](../composants/section-repliable.md) fermée, dont le résumé dit l'étape courante (« Étape 3 sur 8 : Date et heure »). Dépliée, elle montre la même liste. Les Boutons du pied passent en largeur pleine, empilés dans l'ordre du code, « Précédent » puis le Bouton principal, et l'état du brouillon passe dessous. L'ordre du code ne change pas d'une largeur à l'autre.
+
+<!-- exemple assistant-en-etapes:telephone -->
 
 ## Comportement
 
@@ -73,6 +77,8 @@ Une étape est **faite** dès que « Suivant » l'a passée sans erreur. Elle pa
 - Elle récapitule chaque étape, en lecture, avec son Lien « Modifier ».
 - **Le résumé des erreurs qui restent** : un brouillon repris, une donnée changée entre-temps ou une vérification du serveur peuvent laisser des erreurs dans une étape déjà faite. La Confirmation les liste alors en tête, dans un Avis d'erreur, groupées par étape. Chaque erreur est un Lien qui ouvre son étape et met le focus dans son Champ (« Tarification : il manque 1 tarif : Seniors. »).
 - **Le Bouton principal** (« Créer le loto ») n'est jamais désactivé. Pressé avec des erreurs, il met le focus sur le résumé. Sans erreur, la création part. Après la réponse du serveur, une Annonce la confirme (« Loto créé »), et l'écran ouvre la fiche de ce qui a été créé (Modèle [Liste et sa fiche](liste-et-sa-fiche.md)). Le brouillon disparaît.
+
+<!-- exemple assistant-en-etapes:confirmation -->
 
 ### Le lien avec le Formulaire en sections
 
@@ -130,3 +136,8 @@ L'exemple est décrit ici ; la Fiche passera Prête avec sa Planche, sous un Th�
 - **À éviter** · Floor · relecture `fake-success` : « Brouillon enregistré » avant la réponse du serveur.
 - **À faire** · Floor · relecture `meaning-by-color-alone` : distinguer les états d'une étape par leur repère et leur texte, pas par leur seule couleur.
 - **À éviter** · Reflex · relecture : une modification après coup refaite en assistant ; elle prend le Formulaire en sections, avec les mêmes Champs.
+
+## Migration
+
+- Le tableau de bord et ses assistants de licence passent par une Fenêtre multi-étapes (`event-wizard.js`, `form-wizard.js`), que ce Modèle remplace.
+- Les assistants de licence de l'app gardent pour l'instant leur forme Flutter, hors de cette Fiche.

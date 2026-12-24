@@ -9,7 +9,11 @@ import { ByIdentity, Copy, Frame, ThemePicker } from './example-frame.tsx'
 import { Icon } from './icon.tsx'
 
 const sizeOf = ({ options }: Example) =>
-  options.includes('app') ? 'app' : options.includes('large') ? 'large' : 'column'
+  options.includes('app') || options.includes('telephone')
+    ? 'phone'
+    : options.includes('large')
+      ? 'large'
+      : 'column'
 
 function ExampleFrame({ part, tag, example }: { part: Part; tag: Tag; example: Example }) {
   return (
@@ -76,6 +80,14 @@ export function ExampleFigure({ part, tag }: { part: Part; tag: Tag }) {
         <div className="site-example__bar">
           <p>HTML</p>
           <Copy label={title} />
+          {options.includes('large') && (
+            <a
+              href={frameAddress(part, tag.component, tag.example)}
+              aria-label={`Ouvrir à sa taille\u00a0: ${title}`}
+            >
+              Ouvrir à sa taille
+            </a>
+          )}
         </div>
         {showsIdentity(code) ? (
           <ByIdentity

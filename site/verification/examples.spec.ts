@@ -31,33 +31,36 @@ test.describe('chaque exemple se charge, tient dans son cadre et passe axe sous 
       const root = page.locator('html')
       await expect(root).toHaveAttribute('data-ready', 'true')
 
-      // La colonne de lecture au bureau, puis au téléphone ; un exemple de l'app n'a que la sienne.
-      const widths = options.includes('app') ? [390] : options.includes('large') ? [1280] : [860]
-      for (const width of [...widths, 340]) {
+      // La largeur où la page le montre au bureau, puis celle d'un petit téléphone.
+      const isPhone = options.includes('app') || options.includes('telephone')
+      const shown = isPhone ? 390 : options.includes('large') ? 1280 : 860
+      for (const width of [shown, 340]) {
         await page.setViewportSize({ width, height: 600 })
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
         )
         expect(overflow, `l’exemple déborde à ${width} px`).toBeLessThanOrEqual(0)
       }
-      await page.setViewportSize({ width: widths[0] ?? 860, height: 600 })
+      await page.setViewportSize({ width: shown, height: 600 })
 
       // Le HTML ne change qu'avec l'identité qu'il montre : axe le juge en entier une fois pour chacun,
       // puis, sous les autres Thèmes, par les règles qui lisent une couleur.
       const judged = new Set<string>()
       for (const { id } of THEMES) {
         // Le message que la page envoie, écouté ici après le cadre : il l'a donc déjà appliqué.
-        const { applied, html } = await page.evaluate(async (theme) => {
+        const { applied, blocks, html } = await page.evaluate(async (theme) => {
           const received = new Promise((r) => addEventListener('message', r, { once: true }))
           postMessage({ theme }, location.origin)
           await received
           const example = document.querySelector('.example')
           return {
             applied: document.documentElement.dataset.theme,
+            blocks: example?.childElementCount,
             html: example?.innerHTML.replace(/ecusson-[\w-]+/g, 'ecusson') ?? '',
           }
         }, id)
         expect(applied).toBe(id)
+        expect(blocks, `l’exemple est vide sous « ${id} »`).toBeGreaterThan(0)
         const scope = judged.has(html) ? 'colors' : 'example'
         judged.add(html)
         expect(await axeViolations(page, scope), `axe sous « ${id} »`).toEqual([])
@@ -158,6 +161,39 @@ test.describe('les exemples dans la page d’une Fiche', () => {
       'rgb(0, 74, 173)',
     )
     await context.close()
+  })
+})
+
+test.describe('un écran entier dans la page de sa Fiche', () => {
+  test.skip(!covers('enveloppe'), 'la vérification ne porte pas sur l’Enveloppe')
+
+  test('se réduit à la colonne, s’ouvre à sa taille, et sa forme de téléphone en a la largeur', async ({
+    page,
+  }) => {
+    await page.goto('/outils/enveloppe/')
+    const desktop = page.locator('[data-example="enveloppe:web"]')
+    const frame = await frameOf(desktop)
+    expect(await frame.locator('html').evaluate((el) => el.clientWidth)).toBe(1280)
+    expect((await desktop.locator('iframe').boundingBox())?.width).toBeLessThan(900)
+    await expect(desktop.getByRole('link', { name: /^Ouvrir à sa taille/ })).toHaveAttribute(
+      'href',
+      '/exemples/outils/enveloppe/web/',
+    )
+
+    const phone = page.locator('[data-example="enveloppe:telephone"]')
+    expect((await phone.locator('iframe').boundingBox())?.width).toBe(390)
+    await expect(phone).not.toContainText('Flutter')
+  })
+
+  test('nomme le Support dans son chrome : Webigestion, ou le Club', async ({ page }) => {
+    await page.goto('/outils/enveloppe/')
+    const frame = await frameOf(page.locator('[data-example="enveloppe:web"]'))
+    const brand = frame.getByRole('banner').getByRole('link', { name: /accueil$/ })
+    await expect(brand).toHaveText('Webigestion')
+    await page
+      .getByRole('combobox', { name: 'Thème des exemples' })
+      .selectOption('Jaune et bleu nuit')
+    await expect(brand).toHaveText('A.S. Port-Lavande')
   })
 })
 

@@ -35,33 +35,11 @@ describe('exemples : les balises des Fiches et leurs fragments', () => {
     ])
   })
 
-  it('laisse attendre une Fiche de la liste d’attente, qui ne peut que raccourcir', () => {
-    const waiting = (part: string, slug: string) => ({
-      [`site/examples/waiting/${part}/${slug}`]: '',
-    })
-    const annonce = {
-      'outils/composants/annonce.md': sheetOf('nom: Annonce\nstatut: Spécifiée', COMPONENT),
-    }
-    expect(checkExamples(docOf(annonce, waiting('outils', 'annonce')))).toEqual([])
-    expect(checkExamples(docOf(button('Rien.'), waiting('outils', 'bouton')))).toEqual([
-      'site/examples/waiting/outils/bouton : la liste d’attente ne peut que raccourcir : donner son exemple à la Fiche',
-    ])
-    expect(checkExamples(docOf({}, waiting('outils', 'annonce')))).toEqual([
-      'site/examples/waiting/outils/annonce : aucune Fiche de ce nom, supprimer ce fichier',
-    ])
-    expect(
-      checkExamples(
-        docOf(
-          {
-            'outils/composants/annonce.md': sheetOf('nom: Annonce\nstatut: Spécifiée', COMPONENT, {
-              Variantes: '<!-- exemple bouton:variantes -->',
-            }),
-          },
-          { ...FRAGMENTS, ...waiting('outils', 'annonce') },
-        ),
-      ),
-    ).toEqual([
-      'site/examples/waiting/outils/annonce : la Fiche a son exemple, supprimer ce fichier',
+  it('ne laisse attendre aucune Fiche : un fichier de liste d’attente n’excuse rien', () => {
+    const waiting = { 'site/examples/waiting/outils/accueil': '' }
+    const home = { 'outils/modeles/accueil.md': sheetOf('nom: Accueil\nstatut: Spécifiée', []) }
+    expect(checkExamples(docOf(home, waiting))).toEqual([
+      'outils/modeles/accueil.md : Fiche Spécifiée sans exemple : lui en donner un (docs/agents/exemples.md)',
     ])
   })
 
@@ -104,7 +82,7 @@ describe('exemples : les balises des Fiches et leurs fragments', () => {
         '<p>Deux</p>',
         '<!-- exemple variantes : Encore -->',
         '<p>Trois</p>',
-        '<!-- exemple app [telephone] : Dans l’app -->',
+        '<!-- exemple app [tablette] : Dans l’app -->',
         '<p>Quatre</p>',
         '<!-- exemple sans titre -->',
         '<p>Cinq</p>',
@@ -112,7 +90,7 @@ describe('exemples : les balises des Fiches et leurs fragments', () => {
     })
     expect(checkExamples(doc)).toEqual([
       'site/examples/outils/bouton.html:5 : l’exemple « variantes » est écrit deux fois',
-      'site/examples/outils/bouton.html:7 : option « telephone » inconnue (ligne, grille, chrome, fond, bord, app, large, hauteur <px>)',
+      'site/examples/outils/bouton.html:7 : option « tablette » inconnue (ligne, grille, chrome, fond, bord, app, telephone, large, hauteur <px>)',
       'site/examples/outils/bouton.html:9 : ouverture mal formée, attendu <!-- exemple <nom> [options] : <titre> --> : <!-- exemple sans titre -->',
       'site/examples/outils/bouton.html : aucune Fiche ne cite l’exemple « tailles »',
       'site/examples/outils/bouton.html : aucune Fiche ne cite l’exemple « app »',

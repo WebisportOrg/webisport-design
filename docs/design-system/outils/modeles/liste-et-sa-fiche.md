@@ -9,7 +9,7 @@ resume: Une liste, ses filtres dans leur Carte, et une Bande de chiffres qui peu
 
 ## Problème et usage
 
-Le cœur d'un Outil est une liste de fiches qu'on parcourt, qu'on filtre, puis qu'on ouvre une à une : les Clubs suivis dans Webigestion, les Membres, les inscriptions ou les partenaires d'un Club dans le tableau de bord, les achats ou les licences dans l'app. Chaque Support la recode : la liste filtrée puis le détail de l'app, la liste puis la fiche à identité et onglets du tableau de bord (`render_table`, `render_stat_card`, `render_tabs`, `render_info_grid`), et le suivi des Clubs que Webigestion prépare. Ce Modèle fixe leur forme commune, d'après la direction « Club-house » (ADR 0016) : une liste aérée où le nom ressort, ses filtres au-dessus, et une fiche dont l'identité et les actions restent sous les yeux.
+Le cœur d'un Outil est une liste de fiches qu'on parcourt, qu'on filtre, puis qu'on ouvre une à une : les Clubs suivis dans Webigestion, les Membres, les inscriptions ou les partenaires d'un Club dans le tableau de bord, les achats ou les licences dans l'app. Ce Modèle fixe leur forme commune, d'après la direction « Club-house » (ADR 0016) : une liste aérée où le nom ressort, ses filtres au-dessus, et une fiche dont l'identité et les actions restent sous les yeux.
 
 Il s'applique dès qu'un écran montre plusieurs fiches de même sorte, et qu'on ouvre chacune pour la lire ou la traiter. Il ne s'applique pas :
 
@@ -38,6 +38,10 @@ Un Modèle n'a jamais de code dans un paquet (ADR 0012) : la liste, ses données
 - La [Pagination](../composants/pagination.md) sous la Table, quand la liste dépasse une page.
 - Selon l'état : des [Squelettes](../composants/squelette.md) à la place des lignes, l'[État vide](../composants/etat-vide.md) dans le cadre de la Table, un [Avis](../composants/avis.md) d'erreur au-dessus.
 
+<!-- exemple liste-et-sa-fiche:liste -->
+
+<!-- exemple liste-et-sa-fiche:etats -->
+
 ### La fiche en page
 
 **Avec un Écusson ou un Portrait** (un Club, un licencié, un partenaire) :
@@ -57,10 +61,14 @@ Un Modèle n'a jamais de code dans un paquet (ADR 0012) : la liste, ses données
 - **Une fiche à Onglets n'a pas à marquer d'information principale** (`one-main-information` l'en dispense). Si l'une d'elles presse vraiment (la prochaine action d'un Club), elle ouvre la colonne de travail, dans la Carte Mise en avant.
 - Les messages de la fiche : un [Avis](../composants/avis.md) en tête de la colonne de travail, une [Annonce](../composants/annonce.md) après une action, une [Confirmation](../composants/confirmation.md) avant une action destructrice.
 
+<!-- exemple liste-et-sa-fiche:fiche -->
+
 **Sans Écusson ni Portrait** (un Chantier de Webigestion) (#73) :
 
 - **Pas de Carte d'identité** : sans rien à montrer en tête, elle ne serait qu'un titre dans une colonne. La fiche garde l'[En-tête de page](../composants/en-tete-de-page.md), variante Page : le Lien de retour vers la liste, le nom de la fiche en `h1`, son [Statut](../composants/statut.md) et ses [Étiquettes](../composants/etiquette.md) sur la ligne d'état, ses actions à droite.
 - Dessous, la colonne de travail décrite plus haut, sur toute la largeur : la Bande de lecture si la fiche a des chiffres clés, les Onglets, leurs Cartes. Les données qu'une Carte d'identité aurait portées vont dans une [Liste de définitions](../composants/liste-de-definitions.md), dans une Carte du premier onglet.
+
+<!-- exemple liste-et-sa-fiche:fiche-sans-portrait -->
 
 ### La fiche en Panneau
 
@@ -74,9 +82,15 @@ Un Modèle n'a jamais de code dans un paquet (ADR 0012) : la liste, ses données
 - Des [Sections repliables](../composants/section-repliable.md) pour ce qu'on ouvre rarement, jamais pour l'information principale.
 - Les messages de la fiche : un [Avis](../composants/avis.md) en tête du corps, une [Annonce](../composants/annonce.md) après une action, une [Confirmation](../composants/confirmation.md) avant une action destructrice.
 
+<!-- exemple liste-et-sa-fiche:fiche-en-panneau -->
+
 ### Dans l'app
 
 L'app n'a pas de Table (voir sa Fiche) : la liste est une colonne de lignes, filtrée par la Bande de chiffres ou par des [Puces de filtre](../composants/puces-de-filtre.md) ; la fiche est un écran poussé, son retour dans le chrome de l'Enveloppe, sa Carte d'identité en haut et ses [Onglets](../composants/onglets.md) dessous. Une fiche en Panneau y est aussi un écran poussé, dans le même ordre de Blocs.
+
+<!-- exemple liste-et-sa-fiche:app -->
+
+<!-- exemple liste-et-sa-fiche:app-fiche -->
 
 ## Disposition
 
@@ -86,6 +100,8 @@ L'app n'a pas de Table (voir sa Fiche) : la liste est une colonne de lignes, fil
 - La Table prend toute la largeur du contenu. Quand sa zone devient étroite, elle passe elle-même en liste, par une requête de conteneur (voir la Fiche de la [Table](../composants/table.md)) : chaque ligne devient un élément, la cellule d'identité en titre, et **la colonne d'action passe en tête de chaque élément**, à droite du titre, sur la même ligne, pour rester à portée sans parcourir l'élément ; quand elle porte un Bouton et un Menu, la paire se pose juste sous le titre. Elle ne devient jamais une grille de Cartes (`card-kit`).
 - La Bande de chiffres garde tous ses chiffres visibles en largeur étroite, sur plusieurs rangées (voir sa Fiche) ; la Barre de filtres empile ses contrôles, ou garde sa recherche et replie les autres au-delà de trois (voir sa Fiche).
 
+<!-- exemple liste-et-sa-fiche:liste-telephone -->
+
 ### La fiche en page
 
 Ces colonnes valent pour une fiche à Carte d'identité ; sans elle, la fiche n'a qu'une colonne, sous l'En-tête de page, à toutes les largeurs.
@@ -93,6 +109,8 @@ Ces colonnes valent pour une fiche à Carte d'identité ; sans elle, la fiche n'
 - **Grand écran** : sous le Lien de retour, deux colonnes alignées en haut : la Carte d'identité, 320 px (arbitrage de Victor, #24 ; de quoi tenir une Liste de définitions sans couper ses libellés), et la colonne de travail dans le reste, avec un écart de `space-24`. Dans la colonne de travail, `space-24` entre la Bande, les Onglets et les Cartes ; les Cartes vont par deux quand chacune garde 360 px, l'une sous l'autre sinon.
 - **La Carte d'identité reste sous les yeux** au défilement (`position: sticky`, à `space-24` du haut), seulement si elle tient tout entière dans la hauteur de la fenêtre ; sinon, comme sous un texte agrandi, elle défile avec la page. Elle ne recouvre jamais rien.
 - **Téléphone** (sous le point de rupture large de l'[Enveloppe](enveloppe.md)) : une seule colonne, dans l'ordre du code : le Lien de retour, la Carte d'identité, puis la colonne de travail. La Carte d'identité ne colle pas. Pour garder le travail proche du premier écran, sa Liste de définitions se replie dans une [Section repliable](../composants/section-repliable.md) simple, fermée (« Âge, rôle, groupe ») ; le nom, les états et les actions restent visibles.
+
+<!-- exemple liste-et-sa-fiche:fiche-telephone -->
 
 ### La fiche en Panneau
 
@@ -166,3 +184,7 @@ Sous 1280 px de fenêtre, la même fiche devient une page, le Lien « Revenir à
 - **À éviter** · Finish · relecture `block-order` : les blocages ou le journal avant l'information principale de la fiche.
 - **À éviter** · Reflex · relecture `block-opens-with-heading` : des Blocs de fiche titrés en gras au corps de texte (« Description » en 14 px semi-gras) au lieu d'un Titre de section.
 - **À éviter** · Reflex · relecture : une fiche à identité et à Onglets dans un Panneau ; elle prend sa page.
+
+## Migration
+
+Chaque Support recode aujourd'hui sa liste et sa fiche : la liste filtrée puis le détail de l'app, la liste puis la fiche à identité et onglets du tableau de bord (`render_table`, `render_stat_card`, `render_tabs`, `render_info_grid`), et le suivi des Clubs que Webigestion prépare. Ce Modèle leur donne une seule forme.

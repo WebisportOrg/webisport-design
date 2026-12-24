@@ -41,7 +41,7 @@ Les règles entières de chaque partie ont leur page, `/<partie>/toutes-les-regl
 - **Une seule page vaut pour tous les Thèmes.** Les Thèmes de référence, pris aux vecteurs de dérivation, sont dans la feuille des cadres ; le sélecteur de la page en change sur place, sans recharger. Le choix reste dans le navigateur, d'une page à l'autre.
 - **Une feuille en réemploie une autre par `@import`** : un Composant ne se redessine pas dans un autre, ni dans un Modèle.
 - **Les états se montrent sans pointeur** : la feuille servie applique aussi le survol, l'appui et le focus dans un cas qui les nomme. axe mesure donc leurs contrastes sous chaque Thème. Le CSS montré reste celui qui est écrit.
-- **La liste d'attente est un dossier**, un fichier vide par Fiche, qui ne peut que raccourcir : une Fiche nouvelle naît avec son exemple.
+- **Toute Fiche Spécifiée ou Prête de Composant ou de Modèle a son exemple** : le contrôle de la doc refuse les autres. La liste d'attente du début est vide, et retirée ; une Fiche nouvelle naît avec le sien.
 
 ## Ce qui le tient juste
 

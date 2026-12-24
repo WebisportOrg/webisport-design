@@ -1,0 +1,174 @@
+<!-- exemple connexion [large, bord, hauteur 640] : La connexion : une seule tâche, sur un contenu clair centré dans le chrome -->
+<main class="ws-access">
+  <div class="ws-access__chrome">
+    <p class="ws-access__support">{{identite.support}}</p>
+    <svg class="ws-page-header__bands" viewBox="0 0 96 70" aria-hidden="true">
+      <g class="ws-page-header__accent"><path d="M3.8 8.4 55.7 24" /><path d="M67.7 27.6h.01" /></g>
+      <path d="M13.4 34.3 67.2 50.4" /><path d="M79.2 54h.01" />
+      <path d="M3.8 60.2 61.4 77.5" /><path d="M73.4 81.1h.01" />
+    </svg>
+  </div>
+  <section class="ws-access__content" aria-labelledby="titre">
+    <span class="ws-crest ws-access__crest"><img src="{{identite.image}}" alt="" /></span>
+    <h1 class="ws-access__title" id="titre">Se connecter</h1>
+    <p>Recevez un code par e-mail pour vous connecter.</p>
+    <form class="ws-access__form">
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="adresse">Adresse e-mail</label>
+        <input class="ws-text-field__input" id="adresse" type="email" autocomplete="email" required />
+      </div>
+      <button type="submit" class="ws-button">
+        <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+        <span class="ws-button__label">Recevoir un code</span>
+      </button>
+    </form>
+  </section>
+</main>
+
+<!-- exemple code [large, bord, hauteur 680] : Le code reçu : essayez un code, l’erreur vient après la réponse du serveur -->
+<main class="ws-access">
+  <div class="ws-access__chrome">
+    <p class="ws-access__support">{{identite.support}}</p>
+    <svg class="ws-page-header__bands" viewBox="0 0 96 70" aria-hidden="true">
+      <g class="ws-page-header__accent"><path d="M3.8 8.4 55.7 24" /><path d="M67.7 27.6h.01" /></g>
+      <path d="M13.4 34.3 67.2 50.4" /><path d="M79.2 54h.01" />
+      <path d="M3.8 60.2 61.4 77.5" /><path d="M73.4 81.1h.01" />
+    </svg>
+  </div>
+  <section class="ws-access__content" aria-labelledby="titre">
+    <span class="ws-crest ws-access__crest"><img src="{{identite.image}}" alt="" /></span>
+    <h1 class="ws-access__title" id="titre">Saisir le code</h1>
+    <p>Si cette adresse a été invitée, un code vient de lui être envoyé.</p>
+    <div class="ws-notice ws-notice--error" role="alert" hidden>
+      <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+      <div class="ws-notice__body">
+        <p class="ws-notice__title">Code refusé</p>
+        <p>Ce code ne correspond pas, ou il a expiré. Demandez un nouveau code.</p>
+      </div>
+    </div>
+    <form class="ws-access__form">
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="code">Code reçu par e-mail</label>
+        <input class="ws-text-field__input" id="code" type="text" autocomplete="one-time-code" inputmode="numeric" required />
+      </div>
+      <button type="submit" class="ws-button">
+        <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+        <span class="ws-button__label">Se connecter</span>
+      </button>
+    </form>
+    <div class="ws-access__others">
+      <button type="button" class="ws-button ws-button--quiet" data-again="Si cette adresse a été invitée, un code vient de lui être envoyé.">
+        <span class="ws-button__label">Renvoyer le code</span>
+      </button>
+      <a class="ws-link ws-link--standalone" href="/connexion">Changer d’adresse</a>
+      <span class="ws-visually-hidden" role="status"></span>
+    </div>
+  </section>
+</main>
+
+<!-- exemple google [large, bord, hauteur 520] : La connexion des Équipiers : le seul Bouton neutre, avec le logo officiel de Google -->
+<main class="ws-access">
+  <div class="ws-access__chrome">
+    <p class="ws-access__support">{{identite.support}}</p>
+    <svg class="ws-page-header__bands" viewBox="0 0 96 70" aria-hidden="true">
+      <g class="ws-page-header__accent"><path d="M3.8 8.4 55.7 24" /><path d="M67.7 27.6h.01" /></g>
+      <path d="M13.4 34.3 67.2 50.4" /><path d="M79.2 54h.01" />
+      <path d="M3.8 60.2 61.4 77.5" /><path d="M73.4 81.1h.01" />
+    </svg>
+  </div>
+  <section class="ws-access__content" aria-labelledby="titre">
+    <span class="ws-crest ws-access__crest"><img src="{{identite.image}}" alt="" /></span>
+    <h1 class="ws-access__title" id="titre">Se connecter</h1>
+    <p>Réservé aux Équipiers de Webisport.</p>
+    <button type="button" class="ws-button ws-access__google">
+      <img src="images/google.svg" alt="" width="20" height="20" />
+      <span class="ws-button__label">Se connecter avec Google</span>
+    </button>
+  </section>
+</main>
+
+<!-- exemple acces-refuse [large, bord, hauteur 560] : L’accès refusé : pourquoi, quoi faire, et une seule action -->
+<main class="ws-access">
+  <div class="ws-access__chrome">
+    <p class="ws-access__support">{{identite.support}}</p>
+  </div>
+  <section class="ws-access__content" aria-labelledby="titre">
+    <span class="ws-crest ws-access__crest"><img src="{{identite.image}}" alt="" /></span>
+    <h1 class="ws-access__title" id="titre">Accès refusé</h1>
+    <p>Votre compte n’a pas accès à cet outil. Demandez l’accès à la personne qui le gère.</p>
+    <button type="button" class="ws-button">
+      <span class="ws-button__label">Se déconnecter</span>
+    </button>
+  </section>
+</main>
+
+<!-- exemple telephone [telephone, bord, hauteur 700] : Au téléphone : le contenu monte du bas sur toute la largeur ; ici, après un code refusé -->
+<main class="ws-access">
+  <div class="ws-access__chrome">
+    <p class="ws-access__support">{{identite.support}}</p>
+    <svg class="ws-page-header__bands" viewBox="0 0 96 70" aria-hidden="true">
+      <g class="ws-page-header__accent"><path d="M3.8 8.4 55.7 24" /><path d="M67.7 27.6h.01" /></g>
+      <path d="M13.4 34.3 67.2 50.4" /><path d="M79.2 54h.01" />
+      <path d="M3.8 60.2 61.4 77.5" /><path d="M73.4 81.1h.01" />
+    </svg>
+  </div>
+  <section class="ws-access__content" aria-labelledby="titre">
+    <span class="ws-crest ws-access__crest"><img src="{{identite.image}}" alt="" /></span>
+    <h1 class="ws-access__title" id="titre">Saisir le code</h1>
+    <p>Si cette adresse a été invitée, un code vient de lui être envoyé.</p>
+    <div class="ws-notice ws-notice--error" role="alert">
+      <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+      <div class="ws-notice__body">
+        <p class="ws-notice__title">Code refusé</p>
+        <p>Ce code ne correspond pas, ou il a expiré. Demandez un nouveau code.</p>
+      </div>
+    </div>
+    <form class="ws-access__form">
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="code">Code reçu par e-mail</label>
+        <input class="ws-text-field__input" id="code" type="text" autocomplete="one-time-code" inputmode="numeric" required />
+      </div>
+      <button type="submit" class="ws-button">
+        <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+        <span class="ws-button__label">Se connecter</span>
+      </button>
+    </form>
+    <div class="ws-access__others">
+      <button type="button" class="ws-button ws-button--quiet" data-again="Si cette adresse a été invitée, un code vient de lui être envoyé.">
+        <span class="ws-button__label">Renvoyer le code</span>
+      </button>
+      <a class="ws-link ws-link--standalone" href="/connexion">Changer d’adresse</a>
+      <span class="ws-visually-hidden" role="status"></span>
+    </div>
+  </section>
+</main>
+
+<!-- exemple app [app, bord, hauteur 700] : Dans l’app : le mot de passe oublié, son retour dans le chrome -->
+<main class="ws-access">
+  <div class="ws-access__chrome">
+    <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-access__back" aria-label="Revenir à la connexion">
+      <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+    </button>
+    <p class="ws-access__support">{{identite.nom}}</p>
+    <svg class="ws-page-header__bands" viewBox="0 0 96 70" aria-hidden="true">
+      <g class="ws-page-header__accent"><path d="M3.8 8.4 55.7 24" /><path d="M67.7 27.6h.01" /></g>
+      <path d="M13.4 34.3 67.2 50.4" /><path d="M79.2 54h.01" />
+      <path d="M3.8 60.2 61.4 77.5" /><path d="M73.4 81.1h.01" />
+    </svg>
+  </div>
+  <section class="ws-access__content" aria-labelledby="titre">
+    <span class="ws-crest ws-access__crest"><img src="{{identite.image}}" alt="" /></span>
+    <h1 class="ws-access__title" id="titre">Saisir le code</h1>
+    <p>Si un compte existe à cette adresse, un code vient de lui être envoyé.</p>
+    <form class="ws-access__form">
+      <div class="ws-text-field">
+        <label class="ws-field__label" for="code">Code reçu par e-mail</label>
+        <input class="ws-text-field__input" id="code" type="text" autocomplete="one-time-code" inputmode="numeric" required />
+      </div>
+      <button type="submit" class="ws-button">
+        <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+        <span class="ws-button__label">Changer le mot de passe</span>
+      </button>
+    </form>
+  </section>
+</main>

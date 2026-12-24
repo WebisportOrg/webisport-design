@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { chromium } from '@playwright/test'
-import { exampleFile, readFragments } from '../coherence/exemples.ts'
+import { exampleFile, type Option, readFragments } from '../coherence/exemples.ts'
 import { frameAddress } from '../site/lib/examples.ts'
 import { ALL_SHEETS, ALL_THEMES, isNamed } from '../site/verification/scope.ts'
 import { serve } from '../site/verification/server.ts'
@@ -55,6 +55,10 @@ const folder = values.dossier
   ? resolve(values.dossier)
   : mkdtempSync(join(tmpdir(), 'webisport-exemples-'))
 mkdirSync(folder, { recursive: true })
+const widthOf = (options: Option[]) => {
+  if (options.includes('app') || options.includes('telephone')) return 390
+  return options.includes('large') && !values.telephone ? 1280 : width - 18
+}
 const width = values.telephone ? WIDTHS.phone : WIDTHS.desktop
 const { origin, close } = await serve(0, join(REPO, 'site/public'))
 const browser = await chromium.launch()
@@ -69,7 +73,7 @@ for (const { part, slug, fragments } of sheets)
         .map(
           ({ name, title, options }) =>
             `<p style="font: 12px sans-serif">${name} : ${title}</p>
-             <iframe src="${origin}${frameAddress(part, slug, name)}?theme=${theme}" style="display: block; border: 1px dashed; width: ${options.includes('app') ? 390 : options.includes('large') ? 1280 : width - 18}px"></iframe>`,
+             <iframe src="${origin}${frameAddress(part, slug, name)}?theme=${theme}" style="display: block; border: 1px dashed; width: ${widthOf(options)}px"></iframe>`,
         )
         .join(''),
     )

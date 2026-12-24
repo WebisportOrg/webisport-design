@@ -1,0 +1,2984 @@
+<!-- exemple liste [large, bord, fond, hauteur 760] : La liste : la Bande et la Barre filtrent la Table ; pressez « Contacté », cherchez, triez, changez de page -->
+<div class="ws-shell">
+  <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
+  <header class="ws-sidebar">
+    <div class="ws-sidebar__panel">
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <nav class="ws-sidebar__nav" aria-label="Navigation principale">
+        <ul class="ws-sidebar__entries">
+          <li>
+            <a class="ws-sidebar__entry" href="/ma-journee">
+              <span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Ma journée</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/clubs" aria-current="page">
+              <span class="ws-icon ws-icon--groups-plein" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Clubs</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/chantiers">
+              <span class="ws-icon ws-icon--assignment" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Chantiers</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/brouillons">
+              <span class="ws-icon ws-icon--draft" aria-hidden="true"></span>
+              <span class="ws-visually-hidden">Brouillons, 4 à relire</span>
+              <span class="ws-sidebar__label" aria-hidden="true">Brouillons</span>
+              <span class="ws-counter ws-counter--on-chrome" aria-hidden="true">4</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <button type="button" class="ws-button ws-button--on-chrome ws-sidebar__assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+        <span class="ws-button__label">Ouvrir l’Assistant</span>
+      </button>
+      <div class="ws-sidebar__foot">
+        <p class="ws-sidebar__demo">Données fictives</p>
+        <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
+          <span class="ws-avatar ws-avatar--32" aria-hidden="true">Fa</span>
+          <span class="ws-sidebar__label">Farid</span>
+        </button>
+        <div class="ws-menu" id="personne-menu" popover role="menu" aria-labelledby="personne">
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+            <span class="ws-icon ws-icon--logout" aria-hidden="true"></span>
+            Se déconnecter
+          </button>
+        </div>
+        <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__fold" aria-expanded="true">
+          <span class="ws-icon ws-icon--left_panel_close" aria-hidden="true"></span>
+          <span class="ws-button__label">Replier la navigation</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-sidebar__bar">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir la navigation" aria-haspopup="dialog" data-open>
+        <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+      </button>
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir l’Assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog class="ws-sidebar__drawer" aria-label="Navigation principale">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Fermer la navigation" data-close>
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </dialog>
+  </header>
+  <main class="ws-shell__main" id="contenu" tabindex="-1" data-page-size="6" data-one="Club" data-many="Clubs">
+    <header class="ws-page-header">
+      <div class="ws-page-header__main">
+        <h1 class="ws-page-header__title">Clubs</h1>
+        <p class="ws-page-header__line">16 Clubs suivis</p>
+      </div>
+      <div class="ws-page-header__actions">
+        <button type="button" class="ws-button">
+          <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+          <span class="ws-button__label">Ajouter un Club</span>
+        </button>
+      </div>
+    </header>
+    <div class="ws-number-band ws-number-band--filter" role="group" aria-label="Filtrer par Étape">
+      <div class="ws-number-band__cards ws-number-band__cards--8">
+        <button type="button" class="ws-number-card ws-number-card--compact" aria-pressed="false" data-status="À contacter">
+          <span class="ws-visually-hidden">6 À contacter</span>
+          <span class="ws-number-card__value" aria-hidden="true">6</span>
+          <span class="ws-number-card__label" aria-hidden="true">À contacter</span>
+          <span class="ws-number-card__cue ws-number-card__cue--off" aria-hidden="true"><span class="ws-icon ws-icon--filter_alt"></span><span class="ws-number-card__cue-text">Filtrer</span></span>
+          <span class="ws-number-card__cue ws-number-card__cue--on" aria-hidden="true"><span class="ws-icon ws-icon--check"></span><span class="ws-number-card__cue-text">Filtre actif</span></span>
+        </button>
+        <button type="button" class="ws-number-card ws-number-card--compact" aria-pressed="false" data-status="Contacté">
+          <span class="ws-visually-hidden">3 Contacté</span>
+          <span class="ws-number-card__value" aria-hidden="true">3</span>
+          <span class="ws-number-card__label" aria-hidden="true">Contacté</span>
+          <span class="ws-number-card__cue ws-number-card__cue--off" aria-hidden="true"><span class="ws-icon ws-icon--filter_alt"></span><span class="ws-number-card__cue-text">Filtrer</span></span>
+          <span class="ws-number-card__cue ws-number-card__cue--on" aria-hidden="true"><span class="ws-icon ws-icon--check"></span><span class="ws-number-card__cue-text">Filtre actif</span></span>
+        </button>
+        <button type="button" class="ws-number-card ws-number-card--compact" aria-pressed="false" data-status="Rendez-vous">
+          <span class="ws-visually-hidden">2 Rendez-vous</span>
+          <span class="ws-number-card__value" aria-hidden="true">2</span>
+          <span class="ws-number-card__label" aria-hidden="true">Rendez-vous</span>
+          <span class="ws-number-card__cue ws-number-card__cue--off" aria-hidden="true"><span class="ws-icon ws-icon--filter_alt"></span><span class="ws-number-card__cue-text">Filtrer</span></span>
+          <span class="ws-number-card__cue ws-number-card__cue--on" aria-hidden="true"><span class="ws-icon ws-icon--check"></span><span class="ws-number-card__cue-text">Filtre actif</span></span>
+        </button>
+        <button type="button" class="ws-number-card ws-number-card--compact" aria-pressed="false" data-status="Proposition">
+          <span class="ws-visually-hidden">2 Proposition</span>
+          <span class="ws-number-card__value" aria-hidden="true">2</span>
+          <span class="ws-number-card__label" aria-hidden="true">Proposition</span>
+          <span class="ws-number-card__cue ws-number-card__cue--off" aria-hidden="true"><span class="ws-icon ws-icon--filter_alt"></span><span class="ws-number-card__cue-text">Filtrer</span></span>
+          <span class="ws-number-card__cue ws-number-card__cue--on" aria-hidden="true"><span class="ws-icon ws-icon--check"></span><span class="ws-number-card__cue-text">Filtre actif</span></span>
+        </button>
+        <button type="button" class="ws-number-card ws-number-card--compact" aria-pressed="false" data-status="Signé">
+          <span class="ws-visually-hidden">1 Signé</span>
+          <span class="ws-number-card__value" aria-hidden="true">1</span>
+          <span class="ws-number-card__label" aria-hidden="true">Signé</span>
+          <span class="ws-number-card__cue ws-number-card__cue--off" aria-hidden="true"><span class="ws-icon ws-icon--filter_alt"></span><span class="ws-number-card__cue-text">Filtrer</span></span>
+          <span class="ws-number-card__cue ws-number-card__cue--on" aria-hidden="true"><span class="ws-icon ws-icon--check"></span><span class="ws-number-card__cue-text">Filtre actif</span></span>
+        </button>
+        <button type="button" class="ws-number-card ws-number-card--compact" aria-pressed="false" data-status="Actif">
+          <span class="ws-visually-hidden">1 Actif</span>
+          <span class="ws-number-card__value" aria-hidden="true">1</span>
+          <span class="ws-number-card__label" aria-hidden="true">Actif</span>
+          <span class="ws-number-card__cue ws-number-card__cue--off" aria-hidden="true"><span class="ws-icon ws-icon--filter_alt"></span><span class="ws-number-card__cue-text">Filtrer</span></span>
+          <span class="ws-number-card__cue ws-number-card__cue--on" aria-hidden="true"><span class="ws-icon ws-icon--check"></span><span class="ws-number-card__cue-text">Filtre actif</span></span>
+        </button>
+        <button type="button" class="ws-number-card ws-number-card--compact" aria-pressed="false" data-status="Perdu">
+          <span class="ws-visually-hidden">1 Perdu</span>
+          <span class="ws-number-card__value" aria-hidden="true">1</span>
+          <span class="ws-number-card__label" aria-hidden="true">Perdu</span>
+          <span class="ws-number-card__cue ws-number-card__cue--off" aria-hidden="true"><span class="ws-icon ws-icon--filter_alt"></span><span class="ws-number-card__cue-text">Filtrer</span></span>
+          <span class="ws-number-card__cue ws-number-card__cue--on" aria-hidden="true"><span class="ws-icon ws-icon--check"></span><span class="ws-number-card__cue-text">Filtre actif</span></span>
+        </button>
+        <button type="button" class="ws-number-card ws-number-card--compact" aria-pressed="false" data-status="Parti">
+          <span class="ws-visually-hidden">0 Parti</span>
+          <span class="ws-number-card__value" aria-hidden="true">0</span>
+          <span class="ws-number-card__label" aria-hidden="true">Parti</span>
+          <span class="ws-number-card__cue ws-number-card__cue--off" aria-hidden="true"><span class="ws-icon ws-icon--filter_alt"></span><span class="ws-number-card__cue-text">Filtrer</span></span>
+          <span class="ws-number-card__cue ws-number-card__cue--on" aria-hidden="true"><span class="ws-icon ws-icon--check"></span><span class="ws-number-card__cue-text">Filtre actif</span></span>
+        </button>
+      </div>
+    </div>
+    <search class="ws-filter-bar">
+      <form class="ws-filter-bar__form" aria-label="Filtrer les Clubs">
+        <div class="ws-filter-bar__controls">
+          <div class="ws-text-field ws-text-field--search ws-text-field--compact">
+            <label class="ws-field__label" for="q">Rechercher un Club</label>
+            <div class="ws-text-field__control">
+              <span class="ws-icon ws-icon--search ws-text-field__icon" aria-hidden="true"></span>
+              <input class="ws-text-field__input" id="q" type="search" placeholder="Nom ou commune" />
+              <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact ws-text-field__action" aria-label="Effacer la recherche" hidden>
+                <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+          <div class="ws-select ws-select--compact">
+            <label class="ws-field__label" for="referent">Référent</label>
+            <div class="ws-select__control">
+              <select class="ws-select__input" id="referent" name="referent">
+                <option>Tous</option>
+                <option>Farid</option>
+                <option>Nadia</option>
+              </select>
+              <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="ws-select ws-select--compact">
+            <label class="ws-field__label" for="sport">Sport</label>
+            <div class="ws-select__control">
+              <select class="ws-select__input" id="sport" name="sport">
+                <option>Tous</option>
+                <option>Football</option>
+                <option>Volley-ball</option>
+              </select>
+              <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="ws-button ws-button--quiet ws-button--compact" data-reset hidden>
+          <span class="ws-button__label">Effacer les filtres</span>
+        </button>
+      </form>
+    </search>
+    <div class="ws-table">
+      <table class="ws-table__table" role="table">
+        <caption><span class="ws-visually-hidden">Clubs suivis</span></caption>
+        <thead class="ws-table__head" role="rowgroup">
+          <tr class="ws-table__row" role="row">
+            <th class="ws-table__header" scope="col" role="columnheader">
+              <button type="button" class="ws-table__sort">
+                <span class="ws-table__sort-label">Club</span>
+                <span class="ws-icon ws-icon--unfold_more" aria-hidden="true"></span>
+              </button>
+            </th>
+            <th class="ws-table__header" scope="col" role="columnheader">Étape</th>
+            <th class="ws-table__header" scope="col" role="columnheader" aria-sort="ascending">
+              <button type="button" class="ws-table__sort">
+                <span class="ws-table__sort-label">Échéance</span>
+                <span class="ws-icon ws-icon--arrow_upward" aria-hidden="true"></span>
+              </button>
+            </th>
+            <th class="ws-table__header" scope="col" role="columnheader">Prochaine action</th>
+            <th class="ws-table__header" scope="col" role="columnheader">Référent</th>
+            <th class="ws-table__header ws-table__header--numeric" scope="col" role="columnheader">
+              <button type="button" class="ws-table__sort">
+                <span class="ws-table__sort-label">Licenciés</span>
+                <span class="ws-icon ws-icon--unfold_more" aria-hidden="true"></span>
+              </button>
+            </th>
+            <th class="ws-table__header ws-table__header--numeric" scope="col" role="columnheader">Brouillons</th>
+            <th class="ws-table__header" scope="col" role="columnheader"><span class="ws-visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody class="ws-table__body" role="rowgroup">
+          <tr class="ws-table__row" role="row" data-status="Proposition" data-referent="Farid" data-sport="Football">
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <div class="ws-table__identity">
+                <span class="ws-club-initials" data-theme="jaune-bleu-nuit" aria-hidden="true">AP</span>
+                <div>
+                  <a class="ws-link ws-link--standalone" href="/clubs/a-s-port-lavande">A.S. Port-Lavande</a>
+                  <span class="ws-table__detail">Port-Lavande</span>
+                </div>
+              </div>
+            </th>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag">Proposition</span></td>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status ws-status--error">
+                <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                <time datetime="2026-12-11">En retard de 4 jours</time>
+              </span>
+            </td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Rappeler le Dirigeant</td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Farid</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Licenciés&nbsp;:</span> 412</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Brouillons&nbsp;:</span> 2</td>
+            <td class="ws-table__cell ws-table__cell--actions" role="cell">
+              <div class="ws-table__actions">
+                <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="a-s-port-lavande" popovertarget="a-s-port-lavande-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="a-s-port-lavande-menu" aria-label="Actions pour A.S. Port-Lavande">
+                  <span class="ws-button__label">Actions</span>
+                  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+                </button>
+                <div class="ws-menu ws-menu--end" id="a-s-port-lavande-menu" popover role="menu" aria-labelledby="a-s-port-lavande">
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Changer l’Étape</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver le Club</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="ws-table__row" role="row" data-status="Contacté" data-referent="Nadia" data-sport="Volley-ball">
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <div class="ws-table__identity">
+                <span class="ws-club-initials" data-theme="noir-orange" aria-hidden="true">VB</span>
+                <div>
+                  <a class="ws-link ws-link--standalone" href="/clubs/v-b-c-briancelle">V.B.C. Briancelle</a>
+                  <span class="ws-table__detail">Briancelle</span>
+                </div>
+              </div>
+            </th>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag">Contacté</span></td>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status ws-status--error">
+                <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                <time datetime="2026-12-14">En retard de 1 jour</time>
+              </span>
+            </td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Envoyer la proposition</td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Nadia</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Licenciés&nbsp;:</span> 186</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Brouillons&nbsp;:</span> 0</td>
+            <td class="ws-table__cell ws-table__cell--actions" role="cell">
+              <div class="ws-table__actions">
+                <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="v-b-c-briancelle" popovertarget="v-b-c-briancelle-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="v-b-c-briancelle-menu" aria-label="Actions pour V.B.C. Briancelle">
+                  <span class="ws-button__label">Actions</span>
+                  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+                </button>
+                <div class="ws-menu ws-menu--end" id="v-b-c-briancelle-menu" popover role="menu" aria-labelledby="v-b-c-briancelle">
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Changer l’Étape</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver le Club</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="ws-table__row" role="row" data-status="Rendez-vous" data-referent="Farid" data-sport="Football">
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <div class="ws-table__identity">
+                <span class="ws-club-initials" data-theme="rouge-fonce-blanc" aria-hidden="true">UV</span>
+                <div>
+                  <a class="ws-link ws-link--standalone" href="/clubs/u-s-de-valbourg">U.S. de Valbourg</a>
+                  <span class="ws-table__detail">Valbourg</span>
+                </div>
+              </div>
+            </th>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag">Rendez-vous</span></td>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status ws-status--warning">
+                <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+                <time datetime="2026-12-15">Aujourd’hui</time>
+              </span>
+            </td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Préparer la présentation</td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Farid</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Licenciés&nbsp;:</span> 512</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Brouillons&nbsp;:</span> 1</td>
+            <td class="ws-table__cell ws-table__cell--actions" role="cell">
+              <div class="ws-table__actions">
+                <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="u-s-de-valbourg" popovertarget="u-s-de-valbourg-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="u-s-de-valbourg-menu" aria-label="Actions pour U.S. de Valbourg">
+                  <span class="ws-button__label">Actions</span>
+                  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+                </button>
+                <div class="ws-menu ws-menu--end" id="u-s-de-valbourg-menu" popover role="menu" aria-labelledby="u-s-de-valbourg">
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Changer l’Étape</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver le Club</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="ws-table__row" role="row" data-status="Rendez-vous" data-referent="Farid" data-sport="Football">
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <div class="ws-table__identity">
+                <span class="ws-club-initials" data-theme="vert-blanc" aria-hidden="true">FE</span>
+                <div>
+                  <a class="ws-link ws-link--standalone" href="/clubs/fc-exemple">FC Exemple</a>
+                  <span class="ws-table__detail">Valbourg</span>
+                </div>
+              </div>
+            </th>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag">Rendez-vous</span></td>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status ws-status--warning">
+                <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+                <time datetime="2026-12-16">Demain</time>
+              </span>
+            </td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Fixer la date</td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Farid</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Licenciés&nbsp;:</span> 340</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Brouillons&nbsp;:</span> 3</td>
+            <td class="ws-table__cell ws-table__cell--actions" role="cell">
+              <div class="ws-table__actions">
+                <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="fc-exemple" popovertarget="fc-exemple-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="fc-exemple-menu" aria-label="Actions pour FC Exemple">
+                  <span class="ws-button__label">Actions</span>
+                  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+                </button>
+                <div class="ws-menu ws-menu--end" id="fc-exemple-menu" popover role="menu" aria-labelledby="fc-exemple">
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Changer l’Étape</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver le Club</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="ws-table__row" role="row" data-status="À contacter" data-referent="Nadia" data-sport="Football">
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <div class="ws-table__identity">
+                <span class="ws-club-initials" data-theme="noir-orange" aria-hidden="true">RM</span>
+                <div>
+                  <a class="ws-link ws-link--standalone" href="/clubs/racing-de-morvelle">Racing de Morvelle</a>
+                  <span class="ws-table__detail">Morvelle</span>
+                </div>
+              </div>
+            </th>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag">À contacter</span></td>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status">
+                <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+                <time datetime="2026-12-17">17&nbsp;décembre</time>
+              </span>
+            </td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Appeler le Club</td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Nadia</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Licenciés&nbsp;:</span> 228</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Brouillons&nbsp;:</span> 0</td>
+            <td class="ws-table__cell ws-table__cell--actions" role="cell">
+              <div class="ws-table__actions">
+                <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="racing-de-morvelle" popovertarget="racing-de-morvelle-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="racing-de-morvelle-menu" aria-label="Actions pour Racing de Morvelle">
+                  <span class="ws-button__label">Actions</span>
+                  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+                </button>
+                <div class="ws-menu ws-menu--end" id="racing-de-morvelle-menu" popover role="menu" aria-labelledby="racing-de-morvelle">
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Changer l’Étape</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver le Club</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="ws-table__row" role="row" data-status="Contacté" data-referent="Nadia" data-sport="Volley-ball">
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <div class="ws-table__identity">
+                <span class="ws-club-initials" data-theme="vert-blanc" aria-hidden="true">VA</span>
+                <div>
+                  <a class="ws-link ws-link--standalone" href="/clubs/volley-de-saint-alban">Volley de Saint-Alban</a>
+                  <span class="ws-table__detail">Saint-Alban</span>
+                </div>
+              </div>
+            </th>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag">Contacté</span></td>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status">
+                <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+                <time datetime="2026-12-18">18&nbsp;décembre</time>
+              </span>
+            </td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Relancer par e-mail</td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Nadia</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Licenciés&nbsp;:</span> 94</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Brouillons&nbsp;:</span> 0</td>
+            <td class="ws-table__cell ws-table__cell--actions" role="cell">
+              <div class="ws-table__actions">
+                <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="volley-de-saint-alban" popovertarget="volley-de-saint-alban-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="volley-de-saint-alban-menu" aria-label="Actions pour Volley de Saint-Alban">
+                  <span class="ws-button__label">Actions</span>
+                  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+                </button>
+                <div class="ws-menu ws-menu--end" id="volley-de-saint-alban-menu" popover role="menu" aria-labelledby="volley-de-saint-alban">
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Changer l’Étape</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver le Club</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="ws-table__row" role="row" data-status="À contacter" data-referent="Farid" data-sport="Football" hidden>
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <div class="ws-table__identity">
+                <span class="ws-club-initials" data-theme="rouge-fonce-blanc" aria-hidden="true">EM</span>
+                <div>
+                  <a class="ws-link ws-link--standalone" href="/clubs/etoile-de-montrive">Étoile de Montrive</a>
+                  <span class="ws-table__detail">Montrive</span>
+                </div>
+              </div>
+            </th>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag">À contacter</span></td>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status">
+                <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+                <time datetime="2026-12-19">19&nbsp;décembre</time>
+              </span>
+            </td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Appeler le Club</td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Farid</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Licenciés&nbsp;:</span> 305</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Brouillons&nbsp;:</span> 0</td>
+            <td class="ws-table__cell ws-table__cell--actions" role="cell">
+              <div class="ws-table__actions">
+                <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="etoile-de-montrive" popovertarget="etoile-de-montrive-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="etoile-de-montrive-menu" aria-label="Actions pour Étoile de Montrive">
+                  <span class="ws-button__label">Actions</span>
+                  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+                </button>
+                <div class="ws-menu ws-menu--end" id="etoile-de-montrive-menu" popover role="menu" aria-labelledby="etoile-de-montrive">
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Changer l’Étape</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver le Club</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="ws-table__row" role="row" data-status="Proposition" data-referent="Farid" data-sport="Football" hidden>
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <div class="ws-table__identity">
+                <span class="ws-club-initials" data-theme="vert-blanc" aria-hidden="true">AT</span>
+                <div>
+                  <a class="ws-link ws-link--standalone" href="/clubs/a-s-des-trois-ponts">A.S. des Trois-Ponts</a>
+                  <span class="ws-table__detail">Trois-Ponts</span>
+                </div>
+              </div>
+            </th>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag">Proposition</span></td>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status">
+                <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+                <time datetime="2026-12-21">21&nbsp;décembre</time>
+              </span>
+            </td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Relire la proposition</td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Farid</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Licenciés&nbsp;:</span> 267</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Brouillons&nbsp;:</span> 1</td>
+            <td class="ws-table__cell ws-table__cell--actions" role="cell">
+              <div class="ws-table__actions">
+                <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="a-s-des-trois-ponts" popovertarget="a-s-des-trois-ponts-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="a-s-des-trois-ponts-menu" aria-label="Actions pour A.S. des Trois-Ponts">
+                  <span class="ws-button__label">Actions</span>
+                  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+                </button>
+                <div class="ws-menu ws-menu--end" id="a-s-des-trois-ponts-menu" popover role="menu" aria-labelledby="a-s-des-trois-ponts">
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Changer l’Étape</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver le Club</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="ws-table__row" role="row" data-status="À contacter" data-referent="Nadia" data-sport="Football" hidden>
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <div class="ws-table__identity">
+                <span class="ws-club-initials" data-theme="noir-orange" aria-hidden="true">FH</span>
+                <div>
+                  <a class="ws-link ws-link--standalone" href="/clubs/fc-hautecombe">FC Hautecombe</a>
+                  <span class="ws-table__detail">Hautecombe</span>
+                </div>
+              </div>
+            </th>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag">À contacter</span></td>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status">
+                <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+                <time datetime="2026-12-22">22&nbsp;décembre</time>
+              </span>
+            </td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Trouver un contact</td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Nadia</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Licenciés&nbsp;:</span> 150</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Brouillons&nbsp;:</span> 0</td>
+            <td class="ws-table__cell ws-table__cell--actions" role="cell">
+              <div class="ws-table__actions">
+                <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="fc-hautecombe" popovertarget="fc-hautecombe-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="fc-hautecombe-menu" aria-label="Actions pour FC Hautecombe">
+                  <span class="ws-button__label">Actions</span>
+                  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+                </button>
+                <div class="ws-menu ws-menu--end" id="fc-hautecombe-menu" popover role="menu" aria-labelledby="fc-hautecombe">
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Changer l’Étape</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver le Club</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="ws-table__row" role="row" data-status="Signé" data-referent="Farid" data-sport="Volley-ball" hidden>
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <div class="ws-table__identity">
+                <span class="ws-club-initials" data-theme="jaune-bleu-nuit" aria-hidden="true">VL</span>
+                <div>
+                  <a class="ws-link ws-link--standalone" href="/clubs/volley-du-lac">Volley du Lac</a>
+                  <span class="ws-table__detail">Briancelle</span>
+                </div>
+              </div>
+            </th>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag">Signé</span></td>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status">
+                <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+                <time datetime="2027-01-04">4&nbsp;janvier</time>
+              </span>
+            </td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Lancer l’Intégration</td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Farid</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Licenciés&nbsp;:</span> 121</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Brouillons&nbsp;:</span> 0</td>
+            <td class="ws-table__cell ws-table__cell--actions" role="cell">
+              <div class="ws-table__actions">
+                <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="volley-du-lac" popovertarget="volley-du-lac-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="volley-du-lac-menu" aria-label="Actions pour Volley du Lac">
+                  <span class="ws-button__label">Actions</span>
+                  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+                </button>
+                <div class="ws-menu ws-menu--end" id="volley-du-lac-menu" popover role="menu" aria-labelledby="volley-du-lac">
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Changer l’Étape</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver le Club</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="ws-table__row" role="row" data-status="Contacté" data-referent="Nadia" data-sport="Football" hidden>
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <div class="ws-table__identity">
+                <span class="ws-club-initials" data-theme="rouge-fonce-blanc" aria-hidden="true">UC</span>
+                <div>
+                  <a class="ws-link ws-link--standalone" href="/clubs/u-s-clairmare">U.S. Clairmare</a>
+                  <span class="ws-table__detail">Clairmare</span>
+                </div>
+              </div>
+            </th>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag">Contacté</span></td>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status">
+                <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+                <time datetime="2027-01-05">5&nbsp;janvier</time>
+              </span>
+            </td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Proposer un rendez-vous</td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Nadia</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Licenciés&nbsp;:</span> 198</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Brouillons&nbsp;:</span> 0</td>
+            <td class="ws-table__cell ws-table__cell--actions" role="cell">
+              <div class="ws-table__actions">
+                <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="u-s-clairmare" popovertarget="u-s-clairmare-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="u-s-clairmare-menu" aria-label="Actions pour U.S. Clairmare">
+                  <span class="ws-button__label">Actions</span>
+                  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+                </button>
+                <div class="ws-menu ws-menu--end" id="u-s-clairmare-menu" popover role="menu" aria-labelledby="u-s-clairmare">
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Changer l’Étape</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver le Club</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="ws-table__row" role="row" data-status="À contacter" data-referent="Farid" data-sport="Football" hidden>
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <div class="ws-table__identity">
+                <span class="ws-club-initials" data-theme="vert-blanc" aria-hidden="true">SR</span>
+                <div>
+                  <a class="ws-link ws-link--standalone" href="/clubs/sporting-de-rivaulx">Sporting de Rivaulx</a>
+                  <span class="ws-table__detail">Rivaulx</span>
+                </div>
+              </div>
+            </th>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag">À contacter</span></td>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status">
+                <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+                <time datetime="2027-01-06">6&nbsp;janvier</time>
+              </span>
+            </td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Appeler le Club</td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Farid</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Licenciés&nbsp;:</span> 244</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Brouillons&nbsp;:</span> 0</td>
+            <td class="ws-table__cell ws-table__cell--actions" role="cell">
+              <div class="ws-table__actions">
+                <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="sporting-de-rivaulx" popovertarget="sporting-de-rivaulx-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="sporting-de-rivaulx-menu" aria-label="Actions pour Sporting de Rivaulx">
+                  <span class="ws-button__label">Actions</span>
+                  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+                </button>
+                <div class="ws-menu ws-menu--end" id="sporting-de-rivaulx-menu" popover role="menu" aria-labelledby="sporting-de-rivaulx">
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Changer l’Étape</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver le Club</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="ws-table__row" role="row" data-status="Actif" data-referent="Farid" data-sport="Football" hidden>
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <div class="ws-table__identity">
+                <span class="ws-club-initials" data-theme="jaune-bleu-nuit" aria-hidden="true">OS</span>
+                <div>
+                  <a class="ws-link ws-link--standalone" href="/clubs/olympique-de-sorgue-haute">Olympique de Sorgue-Haute</a>
+                  <span class="ws-table__detail">Sorgue-Haute</span>
+                </div>
+              </div>
+            </th>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag">Actif</span></td>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status">
+                <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+                <time datetime="2027-01-08">8&nbsp;janvier</time>
+              </span>
+            </td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Faire le point</td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Farid</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Licenciés&nbsp;:</span> 431</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Brouillons&nbsp;:</span> 0</td>
+            <td class="ws-table__cell ws-table__cell--actions" role="cell">
+              <div class="ws-table__actions">
+                <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="olympique-de-sorgue-haute" popovertarget="olympique-de-sorgue-haute-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="olympique-de-sorgue-haute-menu" aria-label="Actions pour Olympique de Sorgue-Haute">
+                  <span class="ws-button__label">Actions</span>
+                  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+                </button>
+                <div class="ws-menu ws-menu--end" id="olympique-de-sorgue-haute-menu" popover role="menu" aria-labelledby="olympique-de-sorgue-haute">
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Changer l’Étape</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver le Club</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="ws-table__row" role="row" data-status="À contacter" data-referent="Nadia" data-sport="Volley-ball" hidden>
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <div class="ws-table__identity">
+                <span class="ws-club-initials" data-theme="noir-orange" aria-hidden="true">VP</span>
+                <div>
+                  <a class="ws-link ws-link--standalone" href="/clubs/v-b-pierrelongue">V.B. Pierrelongue</a>
+                  <span class="ws-table__detail">Pierrelongue</span>
+                </div>
+              </div>
+            </th>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag">À contacter</span></td>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status">
+                <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+                <time datetime="2027-01-11">11&nbsp;janvier</time>
+              </span>
+            </td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Trouver un contact</td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Nadia</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Licenciés&nbsp;:</span> 77</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Brouillons&nbsp;:</span> 0</td>
+            <td class="ws-table__cell ws-table__cell--actions" role="cell">
+              <div class="ws-table__actions">
+                <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="v-b-pierrelongue" popovertarget="v-b-pierrelongue-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="v-b-pierrelongue-menu" aria-label="Actions pour V.B. Pierrelongue">
+                  <span class="ws-button__label">Actions</span>
+                  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+                </button>
+                <div class="ws-menu ws-menu--end" id="v-b-pierrelongue-menu" popover role="menu" aria-labelledby="v-b-pierrelongue">
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Changer l’Étape</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver le Club</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="ws-table__row" role="row" data-status="À contacter" data-referent="Nadia" data-sport="Football" hidden>
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <div class="ws-table__identity">
+                <span class="ws-club-initials" data-theme="rouge-fonce-blanc" aria-hidden="true">FM</span>
+                <div>
+                  <a class="ws-link ws-link--standalone" href="/clubs/fc-mirebel">FC Mirebel</a>
+                  <span class="ws-table__detail">Mirebel</span>
+                </div>
+              </div>
+            </th>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag">À contacter</span></td>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status">
+                <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+                <time datetime="2027-01-12">12&nbsp;janvier</time>
+              </span>
+            </td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Appeler le Club</td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Nadia</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Licenciés&nbsp;:</span> 163</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Brouillons&nbsp;:</span> 0</td>
+            <td class="ws-table__cell ws-table__cell--actions" role="cell">
+              <div class="ws-table__actions">
+                <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="fc-mirebel" popovertarget="fc-mirebel-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="fc-mirebel-menu" aria-label="Actions pour FC Mirebel">
+                  <span class="ws-button__label">Actions</span>
+                  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+                </button>
+                <div class="ws-menu ws-menu--end" id="fc-mirebel-menu" popover role="menu" aria-labelledby="fc-mirebel">
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Changer l’Étape</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver le Club</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="ws-table__row" role="row" data-status="Perdu" data-referent="Farid" data-sport="Football" hidden>
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <div class="ws-table__identity">
+                <span class="ws-club-initials" data-theme="vert-blanc" aria-hidden="true">AV</span>
+                <div>
+                  <a class="ws-link ws-link--standalone" href="/clubs/a-s-vauclaire">A.S. Vauclaire</a>
+                  <span class="ws-table__detail">Vauclaire</span>
+                </div>
+              </div>
+            </th>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag">Perdu</span></td>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status">
+                <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+                <time datetime="2027-03-01">1er&nbsp;mars</time>
+              </span>
+            </td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Reprendre contact</td>
+            <td class="ws-table__cell ws-table__cell--secondary" role="cell">Farid</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Licenciés&nbsp;:</span> 209</td>
+            <td class="ws-table__cell ws-table__cell--numeric" role="cell"><span class="ws-table__repeat" aria-hidden="true">Brouillons&nbsp;:</span> 0</td>
+            <td class="ws-table__cell ws-table__cell--actions" role="cell">
+              <div class="ws-table__actions">
+                <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="a-s-vauclaire" popovertarget="a-s-vauclaire-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="a-s-vauclaire-menu" aria-label="Actions pour A.S. Vauclaire">
+                  <span class="ws-button__label">Actions</span>
+                  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+                </button>
+                <div class="ws-menu ws-menu--end" id="a-s-vauclaire-menu" popover role="menu" aria-labelledby="a-s-vauclaire">
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Changer l’Étape</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la fiche</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver le Club</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div data-empty hidden>
+        <div class="ws-empty-state">
+          <span class="ws-empty-state__disc" aria-hidden="true"><span class="ws-icon ws-icon--search_off"></span></span>
+          <h2 class="ws-empty-state__title">Aucun Club ne correspond à ces filtres</h2>
+          <p class="ws-empty-state__text">Retirez un filtre, ou cherchez un autre nom.</p>
+          <div class="ws-empty-state__action">
+            <button type="button" class="ws-button ws-button--secondary">
+              <span class="ws-button__label">Effacer les filtres</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav class="ws-pagination" aria-label="Pagination des Clubs">
+      <p class="ws-pagination__range">1 à 6 sur 16&nbsp;Clubs</p>
+      <ul class="ws-pagination__pages">
+        <li>
+          <a class="ws-pagination__step" href="?page=1" aria-label="Page précédente" aria-disabled="true" data-step="-1">
+            <span class="ws-icon ws-icon--chevron_left" aria-hidden="true"></span>
+            <span class="ws-pagination__step-label">Précédente</span>
+          </a>
+        </li>
+        <li class="ws-pagination__short">Page 1 sur 3</li>
+        <li class="ws-pagination__number"><a class="ws-pagination__page" href="?page=1" aria-label="Page 1" data-page="1" aria-current="page">1</a></li>
+        <li class="ws-pagination__number"><a class="ws-pagination__page" href="?page=2" aria-label="Page 2" data-page="2">2</a></li>
+        <li class="ws-pagination__number"><a class="ws-pagination__page" href="?page=3" aria-label="Page 3" data-page="3">3</a></li>
+        <li>
+          <a class="ws-pagination__step" href="?page=2" aria-label="Page suivante" data-step="1">
+            <span class="ws-pagination__step-label">Suivante</span>
+            <span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <p class="ws-visually-hidden" role="status" data-result></p>
+    <p class="ws-visually-hidden" role="status" data-sorted="16&nbsp;Clubs, triés par"></p>
+  </main>
+  <div class="ws-toast-region" role="status"></div>
+</div>
+
+<!-- exemple liste-telephone [telephone, bord, fond, hauteur 760] : La liste au téléphone : la Table passe en liste, l’action de chaque ligne à droite du nom -->
+<div class="ws-shell">
+  <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
+  <header class="ws-sidebar">
+    <div class="ws-sidebar__panel">
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <nav class="ws-sidebar__nav" aria-label="Navigation principale">
+        <ul class="ws-sidebar__entries">
+          <li>
+            <a class="ws-sidebar__entry" href="/accueil">
+              <span class="ws-icon ws-icon--home" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Accueil</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/inscriptions" aria-current="page">
+              <span class="ws-icon ws-icon--groups-plein" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Inscriptions</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/evenements">
+              <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Événements</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/paiements">
+              <span class="ws-icon ws-icon--payments" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Paiements</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <button type="button" class="ws-button ws-button--on-chrome ws-sidebar__assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+        <span class="ws-button__label">Ouvrir l’Assistant</span>
+      </button>
+      <div class="ws-sidebar__foot">
+        <p class="ws-sidebar__demo">Données fictives</p>
+        <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
+          <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+          <span class="ws-sidebar__label">Nadia Ferrand</span>
+        </button>
+        <div class="ws-menu" id="personne-menu" popover role="menu" aria-labelledby="personne">
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+            <span class="ws-icon ws-icon--logout" aria-hidden="true"></span>
+            Se déconnecter
+          </button>
+        </div>
+        <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__fold" aria-expanded="true">
+          <span class="ws-icon ws-icon--left_panel_close" aria-hidden="true"></span>
+          <span class="ws-button__label">Replier la navigation</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-sidebar__bar">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir la navigation" aria-haspopup="dialog" data-open>
+        <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+      </button>
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir l’Assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog class="ws-sidebar__drawer" aria-label="Navigation principale">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Fermer la navigation" data-close>
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </dialog>
+  </header>
+  <main class="ws-shell__main" id="contenu" tabindex="-1" data-page-size="6" data-one="licencié" data-many="licenciés">
+    <header class="ws-page-header">
+      <div class="ws-page-header__main">
+        <h1 class="ws-page-header__title">Inscriptions</h1>
+        <p class="ws-page-header__line">4 inscriptions, saison 2026-2027</p>
+      </div>
+      <div class="ws-page-header__actions">
+        <button type="button" class="ws-button">
+          <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+          <span class="ws-button__label">Ajouter un licencié</span>
+        </button>
+      </div>
+    </header>
+    <search class="ws-filter-bar">
+      <form class="ws-filter-bar__form" aria-label="Filtrer les inscriptions">
+        <div class="ws-filter-bar__controls">
+          <div class="ws-text-field ws-text-field--search ws-text-field--compact">
+            <label class="ws-field__label" for="q">Rechercher un licencié</label>
+            <div class="ws-text-field__control">
+              <span class="ws-icon ws-icon--search ws-text-field__icon" aria-hidden="true"></span>
+              <input class="ws-text-field__input" id="q" type="search" placeholder="Nom ou numéro" />
+              <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact ws-text-field__action" aria-label="Effacer la recherche" hidden>
+                <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+          <div class="ws-select ws-select--compact">
+            <label class="ws-field__label" for="categorie">Catégorie</label>
+            <div class="ws-select__control">
+              <select class="ws-select__input" id="categorie" name="categorie">
+                <option>Toutes</option>
+                <option>U13</option>
+                <option>U13 F</option>
+                <option>U15</option>
+                <option>Seniors</option>
+              </select>
+              <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="ws-select ws-select--compact">
+            <label class="ws-field__label" for="paiement">Paiement</label>
+            <div class="ws-select__control">
+              <select class="ws-select__input" id="paiement" name="paiement">
+                <option>Tous</option>
+                <option>Payé</option>
+                <option>Partiellement payé</option>
+              </select>
+              <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="ws-button ws-button--quiet ws-button--compact" data-reset hidden>
+          <span class="ws-button__label">Effacer les filtres</span>
+        </button>
+      </form>
+    </search>
+    <div class="ws-table">
+      <table class="ws-table__table" role="table">
+        <caption><span class="ws-visually-hidden">Inscriptions</span></caption>
+        <thead class="ws-table__head" role="rowgroup">
+          <tr class="ws-table__row" role="row">
+            <th class="ws-table__header" scope="col" role="columnheader">Licencié</th>
+            <th class="ws-table__header" scope="col" role="columnheader">Catégorie</th>
+            <th class="ws-table__header" scope="col" role="columnheader">Rôle</th>
+            <th class="ws-table__header" scope="col" role="columnheader">Paiement</th>
+            <th class="ws-table__header" scope="col" role="columnheader"><span class="ws-visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody class="ws-table__body" role="rowgroup">
+          <tr class="ws-table__row" role="row" data-status="" data-categorie="U13" data-paiement="Partiellement payé">
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <div class="ws-table__identity">
+                <span class="ws-avatar ws-avatar--32" aria-hidden="true">LC</span>
+                <div>
+                  <a class="ws-link ws-link--standalone" href="/inscriptions/lina-castel">Lina Castel</a>
+                  <span class="ws-table__detail">Licence 2546&nbsp;0031</span>
+                </div>
+              </div>
+            </th>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag ws-tag--blue">U13</span></td>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag">Joueur</span></td>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status ws-status--warning">
+                <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+                Partiellement payé
+              </span>
+            </td>
+            <td class="ws-table__cell ws-table__cell--actions" role="cell">
+              <div class="ws-table__actions">
+                <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="lina-castel" popovertarget="lina-castel-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="lina-castel-menu" aria-label="Actions pour Lina Castel">
+                  <span class="ws-button__label">Actions</span>
+                  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+                </button>
+                <div class="ws-menu ws-menu--end" id="lina-castel-menu" popover role="menu" aria-labelledby="lina-castel">
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Gérer le paiement</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Changer le statut</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver l’inscription</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="ws-table__row" role="row" data-status="" data-categorie="U13 F" data-paiement="Partiellement payé">
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <div class="ws-table__identity">
+                <span class="ws-avatar ws-avatar--32" aria-hidden="true">MF</span>
+                <div>
+                  <a class="ws-link ws-link--standalone" href="/inscriptions/maya-fontaine">Maya Fontaine</a>
+                  <span class="ws-table__detail">Licence 2546&nbsp;0058</span>
+                </div>
+              </div>
+            </th>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag ws-tag--blue">U13 F</span></td>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag">Joueur</span></td>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status ws-status--warning">
+                <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+                Partiellement payé
+              </span>
+            </td>
+            <td class="ws-table__cell ws-table__cell--actions" role="cell">
+              <div class="ws-table__actions">
+                <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="maya-fontaine" popovertarget="maya-fontaine-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="maya-fontaine-menu" aria-label="Actions pour Maya Fontaine">
+                  <span class="ws-button__label">Actions</span>
+                  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+                </button>
+                <div class="ws-menu ws-menu--end" id="maya-fontaine-menu" popover role="menu" aria-labelledby="maya-fontaine">
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Gérer le paiement</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Changer le statut</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver l’inscription</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="ws-table__row" role="row" data-status="" data-categorie="U15" data-paiement="Payé">
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <div class="ws-table__identity">
+                <span class="ws-avatar ws-avatar--32" aria-hidden="true">GA</span>
+                <div>
+                  <a class="ws-link ws-link--standalone" href="/inscriptions/gilles-aubry">Gilles Aubry</a>
+                  <span class="ws-table__detail">Licence 2546&nbsp;0047</span>
+                </div>
+              </div>
+            </th>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag ws-tag--indigo">U15</span></td>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag">Joueur</span></td>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status ws-status--success">
+                <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+                Payé
+              </span>
+            </td>
+            <td class="ws-table__cell ws-table__cell--actions" role="cell">
+              <div class="ws-table__actions">
+                <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="gilles-aubry" popovertarget="gilles-aubry-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="gilles-aubry-menu" aria-label="Actions pour Gilles Aubry">
+                  <span class="ws-button__label">Actions</span>
+                  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+                </button>
+                <div class="ws-menu ws-menu--end" id="gilles-aubry-menu" popover role="menu" aria-labelledby="gilles-aubry">
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Gérer le paiement</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Changer le statut</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver l’inscription</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="ws-table__row" role="row" data-status="" data-categorie="Seniors" data-paiement="Payé">
+            <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+              <div class="ws-table__identity">
+                <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+                <div>
+                  <a class="ws-link ws-link--standalone" href="/inscriptions/nadia-ferrand">Nadia Ferrand</a>
+                  <span class="ws-table__detail">Licence 2546&nbsp;0012</span>
+                </div>
+              </div>
+            </th>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag ws-tag--teal">Seniors</span></td>
+            <td class="ws-table__cell" role="cell"><span class="ws-tag">Dirigeant</span></td>
+            <td class="ws-table__cell" role="cell">
+              <span class="ws-status ws-status--success">
+                <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+                Payé
+              </span>
+            </td>
+            <td class="ws-table__cell ws-table__cell--actions" role="cell">
+              <div class="ws-table__actions">
+                <button type="button" class="ws-button ws-button--secondary ws-button--compact" id="nadia-ferrand" popovertarget="nadia-ferrand-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="nadia-ferrand-menu" aria-label="Actions pour Nadia Ferrand">
+                  <span class="ws-button__label">Actions</span>
+                  <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+                </button>
+                <div class="ws-menu ws-menu--end" id="nadia-ferrand-menu" popover role="menu" aria-labelledby="nadia-ferrand">
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Gérer le paiement</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Changer le statut</button>
+                  <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Archiver l’inscription</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div data-empty hidden>
+        <div class="ws-empty-state">
+          <span class="ws-empty-state__disc" aria-hidden="true"><span class="ws-icon ws-icon--search_off"></span></span>
+          <h2 class="ws-empty-state__title">Aucun licencié ne correspond à ces filtres</h2>
+          <p class="ws-empty-state__text">Retirez un filtre, ou cherchez un autre nom.</p>
+          <div class="ws-empty-state__action">
+            <button type="button" class="ws-button ws-button--secondary">
+              <span class="ws-button__label">Effacer les filtres</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav class="ws-pagination" hidden aria-label="Pagination des inscriptions">
+      <p class="ws-pagination__range">1 à 4 sur 4&nbsp;licenciés</p>
+      <ul class="ws-pagination__pages">
+        <li>
+          <a class="ws-pagination__step" href="?page=1" aria-label="Page précédente" aria-disabled="true" data-step="-1">
+            <span class="ws-icon ws-icon--chevron_left" aria-hidden="true"></span>
+            <span class="ws-pagination__step-label">Précédente</span>
+          </a>
+        </li>
+        <li class="ws-pagination__short">Page 1 sur 1</li>
+        <li class="ws-pagination__number"><a class="ws-pagination__page" href="?page=1" aria-label="Page 1" data-page="1" aria-current="page">1</a></li>
+        <li>
+          <a class="ws-pagination__step" href="?page=2" aria-label="Page suivante" data-step="1">
+            <span class="ws-pagination__step-label">Suivante</span>
+            <span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <p class="ws-visually-hidden" role="status" data-result></p>
+  </main>
+  <div class="ws-toast-region" role="status"></div>
+</div>
+
+<!-- exemple etats [fond] : La liste qui charge, qui est vide, ou qui échoue -->
+
+<!-- Chargement -->
+<div class="ws-table" aria-busy="true">
+  <table class="ws-table__table" role="table">
+    <caption><span class="ws-visually-hidden">Clubs suivis, en chargement</span></caption>
+    <thead class="ws-table__head" role="rowgroup">
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__header" scope="col" role="columnheader">Club</th>
+        <th class="ws-table__header" scope="col" role="columnheader">Étape</th>
+        <th class="ws-table__header" scope="col" role="columnheader">Échéance</th>
+        <th class="ws-table__header" scope="col" role="columnheader">Référent</th>
+      </tr>
+    </thead>
+    <tbody class="ws-table__body" role="rowgroup">
+      <tr class="ws-table__row" role="row">
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 160px" aria-hidden="true"></span></td>
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 80px" aria-hidden="true"></span></td>
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 120px" aria-hidden="true"></span></td>
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 64px" aria-hidden="true"></span></td>
+      </tr>
+      <tr class="ws-table__row" role="row">
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 136px" aria-hidden="true"></span></td>
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 80px" aria-hidden="true"></span></td>
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 120px" aria-hidden="true"></span></td>
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 64px" aria-hidden="true"></span></td>
+      </tr>
+      <tr class="ws-table__row" role="row">
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 152px" aria-hidden="true"></span></td>
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 80px" aria-hidden="true"></span></td>
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 120px" aria-hidden="true"></span></td>
+        <td class="ws-table__cell" role="cell"><span class="ws-skeleton ws-skeleton--line" style="width: 64px" aria-hidden="true"></span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Aucune fiche -->
+<div class="ws-table">
+  <table class="ws-table__table" role="table">
+    <caption><span class="ws-visually-hidden">Clubs suivis</span></caption>
+    <thead class="ws-table__head" role="rowgroup">
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__header" scope="col" role="columnheader">Club</th>
+        <th class="ws-table__header" scope="col" role="columnheader">Étape</th>
+        <th class="ws-table__header" scope="col" role="columnheader">Échéance</th>
+        <th class="ws-table__header" scope="col" role="columnheader">Référent</th>
+      </tr>
+    </thead>
+    <tbody class="ws-table__body" role="rowgroup">
+    </tbody>
+  </table>
+  <div class="ws-empty-state">
+    <span class="ws-empty-state__disc" aria-hidden="true"><span class="ws-icon ws-icon--groups"></span></span>
+    <h2 class="ws-empty-state__title">Aucun Club suivi pour l’instant</h2>
+    <p class="ws-empty-state__text">Ajoutez un Club&nbsp;: son suivi commence ici.</p>
+    <div class="ws-empty-state__action">
+      <button type="button" class="ws-button ws-button--secondary">
+        <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+        <span class="ws-button__label">Ajouter un Club</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Aucun résultat sous les filtres -->
+<div class="ws-table">
+  <table class="ws-table__table" role="table">
+    <caption><span class="ws-visually-hidden">Clubs filtrés</span></caption>
+    <thead class="ws-table__head" role="rowgroup">
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__header" scope="col" role="columnheader">Club</th>
+        <th class="ws-table__header" scope="col" role="columnheader">Étape</th>
+        <th class="ws-table__header" scope="col" role="columnheader">Échéance</th>
+        <th class="ws-table__header" scope="col" role="columnheader">Référent</th>
+      </tr>
+    </thead>
+    <tbody class="ws-table__body" role="rowgroup">
+    </tbody>
+  </table>
+  <div class="ws-empty-state">
+    <span class="ws-empty-state__disc" aria-hidden="true"><span class="ws-icon ws-icon--search_off"></span></span>
+    <h2 class="ws-empty-state__title">Aucun Club ne correspond à ces filtres</h2>
+    <p class="ws-empty-state__text">Retirez un filtre, ou cherchez un autre nom.</p>
+    <div class="ws-empty-state__action">
+      <button type="button" class="ws-button ws-button--secondary">
+        <span class="ws-button__label">Effacer les filtres</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Erreur de chargement -->
+<div class="ws-notice ws-notice--error" role="alert">
+  <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+  <div class="ws-notice__body">
+    <p class="ws-notice__title">La liste des Clubs ne s’est pas chargée</p>
+    <p>La connexion a échoué&nbsp;: vérifiez-la, puis rechargez la liste.</p>
+  </div>
+  <div class="ws-notice__action">
+    <button type="button" class="ws-button ws-button--secondary">
+      <span class="ws-button__label">Recharger la liste</span>
+    </button>
+  </div>
+</div>
+
+<!-- exemple fiche [large, bord, fond, hauteur 760] : La fiche en page : la Carte d’identité à gauche ; à droite, ses chiffres et ses Onglets -->
+<div class="ws-shell">
+  <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
+  <header class="ws-sidebar">
+    <div class="ws-sidebar__panel">
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <nav class="ws-sidebar__nav" aria-label="Navigation principale">
+        <ul class="ws-sidebar__entries">
+          <li>
+            <a class="ws-sidebar__entry" href="/accueil">
+              <span class="ws-icon ws-icon--home" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Accueil</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/inscriptions" aria-current="true">
+              <span class="ws-icon ws-icon--groups-plein" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Inscriptions</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/evenements">
+              <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Événements</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/paiements">
+              <span class="ws-icon ws-icon--payments" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Paiements</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <button type="button" class="ws-button ws-button--on-chrome ws-sidebar__assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+        <span class="ws-button__label">Ouvrir l’Assistant</span>
+      </button>
+      <div class="ws-sidebar__foot">
+        <p class="ws-sidebar__demo">Données fictives</p>
+        <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
+          <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+          <span class="ws-sidebar__label">Nadia Ferrand</span>
+        </button>
+        <div class="ws-menu" id="personne-menu" popover role="menu" aria-labelledby="personne">
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+            <span class="ws-icon ws-icon--logout" aria-hidden="true"></span>
+            Se déconnecter
+          </button>
+        </div>
+        <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__fold" aria-expanded="true">
+          <span class="ws-icon ws-icon--left_panel_close" aria-hidden="true"></span>
+          <span class="ws-button__label">Replier la navigation</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-sidebar__bar">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir la navigation" aria-haspopup="dialog" data-open>
+        <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+      </button>
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir l’Assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog class="ws-sidebar__drawer" aria-label="Navigation principale">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Fermer la navigation" data-close>
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </dialog>
+  </header>
+  <main class="ws-shell__main" id="contenu" tabindex="-1">
+    <div class="ws-record__path">
+      <a class="ws-link ws-link--standalone" href="/inscriptions">
+        <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+        Revenir aux Inscriptions
+      </a>
+      <a class="ws-link ws-link--standalone" href="/inscriptions/lina-castel">
+        Passer à l’inscription suivante
+        <span class="ws-icon ws-icon--arrow_forward" aria-hidden="true"></span>
+      </a>
+    </div>
+    <div class="ws-record">
+      <div class="ws-record__side">
+        <section class="ws-card" aria-labelledby="fiche">
+          <div class="ws-record__identity">
+            <div class="ws-record__who">
+              <span class="ws-avatar ws-avatar--64" aria-hidden="true">MF</span>
+              <h1 class="ws-record__name" id="fiche">Maya Fontaine</h1>
+              <div class="ws-record__tags">
+                <span class="ws-tag ws-tag--blue">U13 F</span>
+                <span class="ws-status ws-status--warning">
+                  <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+                  Partiellement payé
+                </span>
+              </div>
+            </div>
+            <div class="ws-record__facts">
+              <div class="ws-definition-list">
+                <dl class="ws-definition-list__pairs">
+                  <div class="ws-definition-list__pair">
+                    <dt class="ws-definition-list__term">Âge</dt>
+                    <dd class="ws-definition-list__value">12 ans</dd>
+                  </div>
+                  <div class="ws-definition-list__pair">
+                    <dt class="ws-definition-list__term">Rôle</dt>
+                    <dd class="ws-definition-list__value">Joueuse</dd>
+                  </div>
+                  <div class="ws-definition-list__pair">
+                    <dt class="ws-definition-list__term">Groupe</dt>
+                    <dd class="ws-definition-list__value">U13 F, le mercredi</dd>
+                  </div>
+                  <div class="ws-definition-list__pair">
+                    <dt class="ws-definition-list__term">Licence</dt>
+                    <dd class="ws-definition-list__value">2546&nbsp;0058</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+            <details class="ws-disclosure ws-disclosure--simple ws-record__facts--folded">
+              <summary class="ws-disclosure__summary">
+                <span class="ws-icon ws-icon--chevron_right ws-disclosure__chevron" aria-hidden="true"></span>
+                <span class="ws-disclosure__text">
+                  <span class="ws-disclosure__title">Âge, rôle, groupe</span>
+                </span>
+              </summary>
+              <div class="ws-disclosure__content">
+                <div class="ws-definition-list">
+                  <dl class="ws-definition-list__pairs">
+                    <div class="ws-definition-list__pair">
+                      <dt class="ws-definition-list__term">Âge</dt>
+                      <dd class="ws-definition-list__value">12 ans</dd>
+                    </div>
+                    <div class="ws-definition-list__pair">
+                      <dt class="ws-definition-list__term">Rôle</dt>
+                      <dd class="ws-definition-list__value">Joueuse</dd>
+                    </div>
+                    <div class="ws-definition-list__pair">
+                      <dt class="ws-definition-list__term">Groupe</dt>
+                      <dd class="ws-definition-list__value">U13 F, le mercredi</dd>
+                    </div>
+                    <div class="ws-definition-list__pair">
+                      <dt class="ws-definition-list__term">Licence</dt>
+                      <dd class="ws-definition-list__value">2546&nbsp;0058</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </details>
+            <div class="ws-record__actions">
+              <button type="button" class="ws-button">
+                <span class="ws-button__label">Gérer le paiement</span>
+              </button>
+              <button type="button" class="ws-button ws-button--secondary">
+                <span class="ws-button__label">Changer le statut</span>
+              </button>
+              <button type="button" class="ws-button ws-button--quiet">
+                <span class="ws-button__label">Archiver l’inscription</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="ws-record__work">
+        <div class="ws-number-band">
+          <ul class="ws-number-band__cards ws-number-band__cards--4" aria-label="Chiffres de l’inscription">
+            <li>
+              <div class="ws-number-card">
+                <span class="ws-visually-hidden">240&nbsp;€ Cotisation</span>
+                <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--payments"></span></span>
+                <span class="ws-number-card__value" aria-hidden="true">240&nbsp;€</span>
+                <span class="ws-number-card__label" aria-hidden="true">Cotisation</span>
+              </div>
+            </li>
+            <li>
+              <div class="ws-number-card ws-number-card--success">
+                <span class="ws-visually-hidden">80&nbsp;€ Encaissé</span>
+                <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--euro"></span></span>
+                <span class="ws-number-card__value" aria-hidden="true">80&nbsp;€</span>
+                <span class="ws-number-card__label" aria-hidden="true">Encaissé</span>
+              </div>
+            </li>
+            <li>
+              <div class="ws-number-card ws-number-card--upcoming">
+                <span class="ws-visually-hidden">160&nbsp;€ Programmé</span>
+                <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--event"></span></span>
+                <span class="ws-number-card__value" aria-hidden="true">160&nbsp;€</span>
+                <span class="ws-number-card__label" aria-hidden="true">Programmé</span>
+              </div>
+            </li>
+            <li>
+              <div class="ws-number-card ws-number-card--online">
+                <span class="ws-visually-hidden">Créé Compte app</span>
+                <span class="ws-number-card__disc" aria-hidden="true"><span class="ws-icon ws-icon--smartphone"></span></span>
+                <span class="ws-number-card__value" aria-hidden="true">Créé</span>
+                <span class="ws-number-card__label" aria-hidden="true">Compte app</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <div class="ws-tabs">
+            <div class="ws-tabs__list" role="tablist" aria-label="Fiche de Maya Fontaine">
+              <button type="button" class="ws-tabs__tab" role="tab" id="informations" aria-selected="true" aria-controls="informations-panneau">
+                Informations
+              </button>
+              <button type="button" class="ws-tabs__tab" role="tab" id="parents" aria-selected="false" aria-controls="parents-panneau" tabindex="-1">
+                Parents
+              </button>
+              <button type="button" class="ws-tabs__tab" role="tab" id="documents" aria-selected="false" aria-controls="documents-panneau" tabindex="-1">
+                <span class="ws-visually-hidden">Documents, 1 à vérifier</span>
+                <span aria-hidden="true">Documents</span>
+                <span class="ws-counter" aria-hidden="true">1</span>
+              </button>
+              <button type="button" class="ws-tabs__tab" role="tab" id="cotisation" aria-selected="false" aria-controls="cotisation-panneau" tabindex="-1">
+                Cotisation
+              </button>
+            </div>
+          </div>
+          <div class="ws-tabs__panel" role="tabpanel" id="informations-panneau" aria-labelledby="informations" tabindex="0">
+            <div class="ws-record__cards">
+              <section class="ws-card" aria-labelledby="identite">
+                <div class="ws-section-title ws-section-title--card">
+                  <h2 class="ws-section-title__text" id="identite">Identité</h2>
+                  <div class="ws-section-title__action">
+                    <button type="button" class="ws-button ws-button--secondary ws-button--compact" aria-label="Modifier&nbsp;: Identité">
+                      <span class="ws-button__label">Modifier</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="ws-definition-list">
+                  <dl class="ws-definition-list__pairs">
+                    <div class="ws-definition-list__pair">
+                      <dt class="ws-definition-list__term">Nom</dt>
+                      <dd class="ws-definition-list__value">Fontaine</dd>
+                    </div>
+                    <div class="ws-definition-list__pair">
+                      <dt class="ws-definition-list__term">Prénom</dt>
+                      <dd class="ws-definition-list__value">Maya</dd>
+                    </div>
+                    <div class="ws-definition-list__pair">
+                      <dt class="ws-definition-list__term">Née le</dt>
+                      <dd class="ws-definition-list__value">3&nbsp;mai 2014</dd>
+                    </div>
+                    <div class="ws-definition-list__pair">
+                      <dt class="ws-definition-list__term">Ville de naissance</dt>
+                      <dd class="ws-definition-list__value">Valbourg</dd>
+                    </div>
+                  </dl>
+                </div>
+              </section>
+              <section class="ws-card" aria-labelledby="licence">
+                <div class="ws-section-title ws-section-title--card">
+                  <h2 class="ws-section-title__text" id="licence">Licence</h2>
+                  <div class="ws-section-title__action">
+                    <button type="button" class="ws-button ws-button--secondary ws-button--compact" aria-label="Modifier&nbsp;: Licence">
+                      <span class="ws-button__label">Modifier</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="ws-definition-list">
+                  <dl class="ws-definition-list__pairs">
+                    <div class="ws-definition-list__pair">
+                      <dt class="ws-definition-list__term">Numéro</dt>
+                      <dd class="ws-definition-list__value">2546&nbsp;0058</dd>
+                    </div>
+                    <div class="ws-definition-list__pair">
+                      <dt class="ws-definition-list__term">Catégorie</dt>
+                      <dd class="ws-definition-list__value">U13 F</dd>
+                    </div>
+                    <div class="ws-definition-list__pair">
+                      <dt class="ws-definition-list__term">Nature</dt>
+                      <dd class="ws-definition-list__value">Renouvellement</dd>
+                    </div>
+                  </dl>
+                </div>
+              </section>
+              <section class="ws-card" aria-labelledby="contact">
+                <div class="ws-section-title ws-section-title--card">
+                  <h2 class="ws-section-title__text" id="contact">Contact et adresse</h2>
+                  <div class="ws-section-title__action">
+                    <button type="button" class="ws-button ws-button--secondary ws-button--compact" aria-label="Modifier&nbsp;: Contact et adresse">
+                      <span class="ws-button__label">Modifier</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="ws-definition-list">
+                  <dl class="ws-definition-list__pairs">
+                    <div class="ws-definition-list__pair">
+                      <dt class="ws-definition-list__term">E-mail</dt>
+                      <dd class="ws-definition-list__value"><a class="ws-link" href="mailto:maya@example.com">maya@example.com</a></dd>
+                    </div>
+                    <div class="ws-definition-list__pair">
+                      <dt class="ws-definition-list__term">Téléphone</dt>
+                      <dd class="ws-definition-list__value">06&nbsp;00&nbsp;00&nbsp;00&nbsp;14</dd>
+                    </div>
+                    <div class="ws-definition-list__pair">
+                      <dt class="ws-definition-list__term">Adresse</dt>
+                      <dd class="ws-definition-list__value">12 rue des Lilas, 06000 Valbourg</dd>
+                    </div>
+                  </dl>
+                </div>
+              </section>
+            </div>
+          </div>
+          <div class="ws-tabs__panel" role="tabpanel" id="parents-panneau" aria-labelledby="parents" tabindex="0" hidden>
+            <section class="ws-card" aria-labelledby="parents">
+              <div class="ws-section-title ws-section-title--card">
+                <h2 class="ws-section-title__text" id="parents">Parents</h2>
+              </div>
+              <div class="ws-card__body">
+                <p class="ws-person">
+                  <span class="ws-avatar ws-avatar--32" aria-hidden="true">CF</span>
+                  Claire Fontaine, 06&nbsp;00&nbsp;00&nbsp;00&nbsp;15
+                </p>
+              </div>
+            </section>
+          </div>
+          <div class="ws-tabs__panel" role="tabpanel" id="documents-panneau" aria-labelledby="documents" tabindex="0" hidden>
+            <section class="ws-card" aria-labelledby="documents">
+              <div class="ws-section-title ws-section-title--card">
+                <h2 class="ws-section-title__text" id="documents">Documents</h2>
+              </div>
+              <div class="ws-card__body">
+                <p>Le certificat médical attend une vérification.</p>
+              </div>
+              <div class="ws-card__footer">
+                <button type="button" class="ws-button ws-button--secondary">
+                  <span class="ws-button__label">Vérifier le document</span>
+                </button>
+              </div>
+            </section>
+          </div>
+          <div class="ws-tabs__panel" role="tabpanel" id="cotisation-panneau" aria-labelledby="cotisation" tabindex="0" hidden>
+            <section class="ws-card" aria-labelledby="echeances">
+              <div class="ws-section-title ws-section-title--card">
+                <h2 class="ws-section-title__text" id="echeances">Échéances</h2>
+              </div>
+              <div class="ws-card__body">
+                <div class="ws-progress ws-progress--success" style="--progress: 33.3">
+                  <div class="ws-progress__head">
+                    <span class="ws-progress__label" id="echeances-payees">Payé</span>
+                    <span class="ws-progress__value" aria-hidden="true">80&nbsp;€ sur 240&nbsp;€</span>
+                  </div>
+                  <progress class="ws-visually-hidden" value="80" max="240" aria-labelledby="echeances-payees" aria-valuetext="80&nbsp;€ sur 240&nbsp;€"></progress>
+                  <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div class="ws-toast-region" role="status"></div>
+</div>
+
+<!-- exemple fiche-telephone [telephone, bord, fond] : La fiche en page au téléphone : l’identité d’abord, sa Liste de définitions repliée ; la prochaine action ouvre la colonne de travail -->
+<div class="ws-shell">
+  <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
+  <header class="ws-sidebar">
+    <div class="ws-sidebar__panel">
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <nav class="ws-sidebar__nav" aria-label="Navigation principale">
+        <ul class="ws-sidebar__entries">
+          <li>
+            <a class="ws-sidebar__entry" href="/ma-journee">
+              <span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Ma journée</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/clubs" aria-current="true">
+              <span class="ws-icon ws-icon--groups-plein" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Clubs</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/chantiers">
+              <span class="ws-icon ws-icon--assignment" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Chantiers</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/brouillons">
+              <span class="ws-icon ws-icon--draft" aria-hidden="true"></span>
+              <span class="ws-visually-hidden">Brouillons, 4 à relire</span>
+              <span class="ws-sidebar__label" aria-hidden="true">Brouillons</span>
+              <span class="ws-counter ws-counter--on-chrome" aria-hidden="true">4</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <button type="button" class="ws-button ws-button--on-chrome ws-sidebar__assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+        <span class="ws-button__label">Ouvrir l’Assistant</span>
+      </button>
+      <div class="ws-sidebar__foot">
+        <p class="ws-sidebar__demo">Données fictives</p>
+        <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
+          <span class="ws-avatar ws-avatar--32" aria-hidden="true">Fa</span>
+          <span class="ws-sidebar__label">Farid</span>
+        </button>
+        <div class="ws-menu" id="personne-menu" popover role="menu" aria-labelledby="personne">
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+            <span class="ws-icon ws-icon--logout" aria-hidden="true"></span>
+            Se déconnecter
+          </button>
+        </div>
+        <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__fold" aria-expanded="true">
+          <span class="ws-icon ws-icon--left_panel_close" aria-hidden="true"></span>
+          <span class="ws-button__label">Replier la navigation</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-sidebar__bar">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir la navigation" aria-haspopup="dialog" data-open>
+        <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+      </button>
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir l’Assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog class="ws-sidebar__drawer" aria-label="Navigation principale">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Fermer la navigation" data-close>
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </dialog>
+  </header>
+  <main class="ws-shell__main" id="contenu" tabindex="-1">
+    <div class="ws-record__path">
+      <a class="ws-link ws-link--standalone" href="/clubs">
+        <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+        Revenir à la liste des Clubs
+      </a>
+      <a class="ws-link ws-link--standalone" href="/clubs/racing-de-morvelle">
+        Passer au Club suivant
+        <span class="ws-icon ws-icon--arrow_forward" aria-hidden="true"></span>
+      </a>
+    </div>
+    <div class="ws-record">
+      <div class="ws-record__side">
+        <section class="ws-card" aria-labelledby="fiche">
+          <div class="ws-record__identity">
+            <div class="ws-record__who">
+              <span class="ws-club-initials ws-club-initials--64" data-theme="vert-blanc" aria-hidden="true">FE</span>
+              <h1 class="ws-record__name" id="fiche">FC Exemple</h1>
+              <div class="ws-record__tags">
+                <span class="ws-tag">Rendez-vous</span>
+              </div>
+            </div>
+            <div class="ws-record__facts">
+              <div class="ws-definition-list">
+                <dl class="ws-definition-list__pairs">
+                  <div class="ws-definition-list__pair">
+                    <dt class="ws-definition-list__term">Ville</dt>
+                    <dd class="ws-definition-list__value">Valbourg (06)</dd>
+                  </div>
+                  <div class="ws-definition-list__pair">
+                    <dt class="ws-definition-list__term">Site</dt>
+                    <dd class="ws-definition-list__value"><a class="ws-link" href="https://fc.example.com">fc.example.com</a></dd>
+                  </div>
+                  <div class="ws-definition-list__pair">
+                    <dt class="ws-definition-list__term">Référent</dt>
+                    <dd class="ws-definition-list__value">Farid</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+            <details class="ws-disclosure ws-disclosure--simple ws-record__facts--folded">
+              <summary class="ws-disclosure__summary">
+                <span class="ws-icon ws-icon--chevron_right ws-disclosure__chevron" aria-hidden="true"></span>
+                <span class="ws-disclosure__text">
+                  <span class="ws-disclosure__title">Ville, site, Référent</span>
+                </span>
+              </summary>
+              <div class="ws-disclosure__content">
+                <div class="ws-definition-list">
+                  <dl class="ws-definition-list__pairs">
+                    <div class="ws-definition-list__pair">
+                      <dt class="ws-definition-list__term">Ville</dt>
+                      <dd class="ws-definition-list__value">Valbourg (06)</dd>
+                    </div>
+                    <div class="ws-definition-list__pair">
+                      <dt class="ws-definition-list__term">Site</dt>
+                      <dd class="ws-definition-list__value"><a class="ws-link" href="https://fc.example.com">fc.example.com</a></dd>
+                    </div>
+                    <div class="ws-definition-list__pair">
+                      <dt class="ws-definition-list__term">Référent</dt>
+                      <dd class="ws-definition-list__value">Farid</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </details>
+            <div class="ws-record__actions">
+              <button type="button" class="ws-button" id="etape" popovertarget="etape-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="etape-menu">
+                <span class="ws-button__label">Changer l’Étape</span>
+                <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+              </button>
+              <div class="ws-menu" id="etape-menu" popover role="menu" aria-labelledby="etape">
+                <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Proposition</button>
+                <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Signé</button>
+                <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Perdu</button>
+              </div>
+              <button type="button" class="ws-button ws-button--secondary" id="agent" popovertarget="agent-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="agent-menu">
+                <span class="ws-button__label">Lancer un Agent</span>
+                <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+              </button>
+              <div class="ws-menu" id="agent-menu" popover role="menu" aria-labelledby="agent">
+                <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Préparer le rendez-vous</button>
+                <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Rédiger un e-mail</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="ws-record__work">
+        <section class="ws-card ws-card--highlight" aria-labelledby="prochaine">
+          <div class="ws-section-title ws-section-title--card">
+            <h2 class="ws-section-title__text" id="prochaine">Prochaine action</h2>
+          </div>
+          <div class="ws-card__body">
+            <p>Fixer la date de la présentation au bureau.</p>
+            <p class="ws-person">
+              <span class="ws-avatar ws-avatar--32" aria-hidden="true">Fa</span>
+              Farid, demain
+            </p>
+          </div>
+          <div class="ws-card__footer">
+            <button type="button" class="ws-button">
+              <span class="ws-button__label">Marquer comme faite</span>
+            </button>
+          </div>
+        </section>
+        <div>
+          <div class="ws-tabs">
+            <div class="ws-tabs__list" role="tablist" aria-label="Fiche du FC Exemple">
+              <button type="button" class="ws-tabs__tab" role="tab" id="echanges" aria-selected="true" aria-controls="echanges-panneau">
+                Échanges
+              </button>
+              <button type="button" class="ws-tabs__tab" role="tab" id="interlocuteurs" aria-selected="false" aria-controls="interlocuteurs-panneau" tabindex="-1">
+                Interlocuteurs
+              </button>
+              <button type="button" class="ws-tabs__tab" role="tab" id="brouillons" aria-selected="false" aria-controls="brouillons-panneau" tabindex="-1">
+                <span class="ws-visually-hidden">Brouillons, 3 à relire</span>
+                <span aria-hidden="true">Brouillons</span>
+                <span class="ws-counter" aria-hidden="true">3</span>
+              </button>
+              <button type="button" class="ws-tabs__tab" role="tab" id="jalons" aria-selected="false" aria-controls="jalons-panneau" tabindex="-1">
+                Jalons
+              </button>
+              <button type="button" class="ws-tabs__tab" role="tab" id="journal" aria-selected="false" aria-controls="journal-panneau" tabindex="-1">
+                Journal
+              </button>
+            </div>
+          </div>
+          <div class="ws-tabs__panel" role="tabpanel" id="echanges-panneau" aria-labelledby="echanges" tabindex="0">
+            <section class="ws-card ws-timeline" aria-labelledby="titre-echanges">
+              <div class="ws-section-title ws-section-title--card">
+                <h2 class="ws-section-title__text" id="titre-echanges">Échanges</h2>
+                <div class="ws-section-title__action">
+                  <button type="button" class="ws-button ws-button--secondary ws-button--compact">
+                    <span class="ws-button__label">Noter un Échange</span>
+                  </button>
+                </div>
+              </div>
+              <h3 class="ws-timeline__day">Hier</h3>
+              <ol class="ws-timeline__items">
+                <li class="ws-timeline__item">
+                  <span class="ws-icon ws-icon--call ws-timeline__icon" aria-hidden="true"></span>
+                  <div class="ws-timeline__content">
+                    <p>
+                      <span class="ws-timeline__kind">Appel</span>
+                      avec Nadia Ferrand
+                    </p>
+                    <p class="ws-timeline__author">
+                      <span class="ws-avatar ws-avatar--24" aria-hidden="true">Fa</span>
+                      Farid
+                      <time datetime="2026-12-14T14:30">14&nbsp;h&nbsp;30</time>
+                    </p>
+                    <p>Le Club veut une application avant la reprise.</p>
+                  </div>
+                </li>
+                <li class="ws-timeline__item">
+                  <span class="ws-icon ws-icon--mail ws-timeline__icon" aria-hidden="true"></span>
+                  <div class="ws-timeline__content">
+                    <p>
+                      <span class="ws-timeline__kind">E-mail</span>
+                      à Nadia Ferrand
+                    </p>
+                    <p class="ws-timeline__author">
+                      <span class="ws-avatar ws-avatar--24" aria-hidden="true">Fa</span>
+                      Farid
+                      <time datetime="2026-12-14T09:12">9&nbsp;h&nbsp;12</time>
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+          </div>
+          <div class="ws-tabs__panel" role="tabpanel" id="interlocuteurs-panneau" aria-labelledby="interlocuteurs" tabindex="0" hidden>
+            <section class="ws-card" aria-labelledby="titre-interlocuteurs">
+              <div class="ws-section-title ws-section-title--card">
+                <h2 class="ws-section-title__text" id="titre-interlocuteurs">Interlocuteurs</h2>
+              </div>
+              <div class="ws-card__body">
+                <p class="ws-person">
+                  <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+                  Nadia Ferrand, Interlocuteur principal
+                </p>
+              </div>
+            </section>
+          </div>
+          <div class="ws-tabs__panel" role="tabpanel" id="brouillons-panneau" aria-labelledby="brouillons" tabindex="0" hidden>
+            <section class="ws-card" aria-labelledby="titre-brouillons">
+              <div class="ws-section-title ws-section-title--card">
+                <h2 class="ws-section-title__text" id="titre-brouillons">Brouillons</h2>
+              </div>
+              <div class="ws-card__body">
+                <p>Trois Brouillons attendent une relecture.</p>
+              </div>
+              <div class="ws-card__footer">
+                <button type="button" class="ws-button ws-button--secondary">
+                  <span class="ws-button__label">Relire les Brouillons</span>
+                </button>
+              </div>
+            </section>
+          </div>
+          <div class="ws-tabs__panel" role="tabpanel" id="jalons-panneau" aria-labelledby="jalons" tabindex="0" hidden>
+            <section class="ws-card" aria-labelledby="titre-jalons">
+              <div class="ws-section-title ws-section-title--card">
+                <h2 class="ws-section-title__text" id="titre-jalons">Jalons</h2>
+              </div>
+              <div class="ws-card__body">
+                <div class="ws-progress" style="--progress: 33.3">
+                  <div class="ws-progress__head">
+                    <span class="ws-progress__label" id="jalons-franchis">Jalons franchis</span>
+                    <span class="ws-progress__value" aria-hidden="true">2 sur 6</span>
+                  </div>
+                  <progress class="ws-visually-hidden" value="2" max="6" aria-labelledby="jalons-franchis" aria-valuetext="2 sur 6"></progress>
+                  <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="ws-tabs__panel" role="tabpanel" id="journal-panneau" aria-labelledby="journal" tabindex="0" hidden>
+            <section class="ws-card ws-timeline" aria-labelledby="titre-journal">
+              <div class="ws-section-title ws-section-title--card">
+                <h2 class="ws-section-title__text" id="titre-journal">Journal</h2>
+              </div>
+              <h3 class="ws-timeline__day">Vendredi 11&nbsp;décembre</h3>
+              <ol class="ws-timeline__items">
+                <li class="ws-timeline__item ws-timeline__item--event">
+                  <span class="ws-icon ws-icon--history ws-timeline__icon" aria-hidden="true"></span>
+                  <p>Étape&nbsp;: Contacté, puis Rendez-vous, Farid, <time datetime="2026-12-11T14:02">14&nbsp;h&nbsp;02</time></p>
+                </li>
+                <li class="ws-timeline__item ws-timeline__item--event">
+                  <span class="ws-icon ws-icon--history ws-timeline__icon" aria-hidden="true"></span>
+                  <p>Fiche créée, Farid, <time datetime="2026-12-11T09:00">9&nbsp;h</time></p>
+                </li>
+              </ol>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div class="ws-toast-region" role="status"></div>
+</div>
+
+<!-- exemple fiche-sans-portrait [large, bord, fond, hauteur 560] : Une fiche sans Écusson ni Portrait : l’En-tête de page, puis les Onglets sur toute la largeur -->
+<div class="ws-shell">
+  <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
+  <header class="ws-sidebar">
+    <div class="ws-sidebar__panel">
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <nav class="ws-sidebar__nav" aria-label="Navigation principale">
+        <ul class="ws-sidebar__entries">
+          <li>
+            <a class="ws-sidebar__entry" href="/ma-journee">
+              <span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Ma journée</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/clubs">
+              <span class="ws-icon ws-icon--groups" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Clubs</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/chantiers" aria-current="true">
+              <span class="ws-icon ws-icon--assignment-plein" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Chantiers</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/brouillons">
+              <span class="ws-icon ws-icon--draft" aria-hidden="true"></span>
+              <span class="ws-visually-hidden">Brouillons, 4 à relire</span>
+              <span class="ws-sidebar__label" aria-hidden="true">Brouillons</span>
+              <span class="ws-counter ws-counter--on-chrome" aria-hidden="true">4</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <button type="button" class="ws-button ws-button--on-chrome ws-sidebar__assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+        <span class="ws-button__label">Ouvrir l’Assistant</span>
+      </button>
+      <div class="ws-sidebar__foot">
+        <p class="ws-sidebar__demo">Données fictives</p>
+        <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
+          <span class="ws-avatar ws-avatar--32" aria-hidden="true">Fa</span>
+          <span class="ws-sidebar__label">Farid</span>
+        </button>
+        <div class="ws-menu" id="personne-menu" popover role="menu" aria-labelledby="personne">
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+            <span class="ws-icon ws-icon--logout" aria-hidden="true"></span>
+            Se déconnecter
+          </button>
+        </div>
+        <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__fold" aria-expanded="true">
+          <span class="ws-icon ws-icon--left_panel_close" aria-hidden="true"></span>
+          <span class="ws-button__label">Replier la navigation</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-sidebar__bar">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir la navigation" aria-haspopup="dialog" data-open>
+        <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+      </button>
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir l’Assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog class="ws-sidebar__drawer" aria-label="Navigation principale">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Fermer la navigation" data-close>
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </dialog>
+  </header>
+  <main class="ws-shell__main" id="contenu" tabindex="-1">
+    <header class="ws-page-header">
+      <div class="ws-page-header__main">
+        <a class="ws-link ws-link--standalone ws-page-header__back" href="/chantiers">
+          <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+          Tous les Chantiers
+        </a>
+        <h1 class="ws-page-header__title">Convocations du FC Exemple</h1>
+        <div class="ws-page-header__line">
+          <span class="ws-status">
+            <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+            Ouvert
+          </span>
+          <span class="ws-tag ws-tag--indigo">Application</span>
+        </div>
+      </div>
+      <div class="ws-page-header__actions">
+        <button type="button" class="ws-button">
+          <span class="ws-icon ws-icon--auto_awesome ws-button__icon" aria-hidden="true"></span>
+          <span class="ws-button__label">Faire avancer par un Agent</span>
+        </button>
+        <button type="button" class="ws-button ws-button--secondary" id="chantier" popovertarget="chantier-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="chantier-menu">
+          <span class="ws-button__label">Actions</span>
+          <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+        </button>
+        <div class="ws-menu ws-menu--end" id="chantier-menu" popover role="menu" aria-labelledby="chantier">
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier le Chantier</button>
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Fermer le Chantier</button>
+        </div>
+      </div>
+    </header>
+    <div>
+      <div class="ws-tabs">
+        <div class="ws-tabs__list" role="tablist" aria-label="Chantier">
+          <button type="button" class="ws-tabs__tab" role="tab" id="presentation" aria-selected="true" aria-controls="presentation-panneau">
+            Présentation
+          </button>
+          <button type="button" class="ws-tabs__tab" role="tab" id="taches" aria-selected="false" aria-controls="taches-panneau" tabindex="-1">
+            Tâches
+          </button>
+          <button type="button" class="ws-tabs__tab" role="tab" id="journal" aria-selected="false" aria-controls="journal-panneau" tabindex="-1">
+            Journal
+          </button>
+        </div>
+      </div>
+      <div class="ws-tabs__panel" role="tabpanel" id="presentation-panneau" aria-labelledby="presentation" tabindex="0">
+        <div class="ws-record__cards">
+          <section class="ws-card" aria-labelledby="le-chantier">
+            <div class="ws-section-title ws-section-title--card">
+              <h2 class="ws-section-title__text" id="le-chantier">Le Chantier</h2>
+              <div class="ws-section-title__action">
+                <button type="button" class="ws-button ws-button--secondary ws-button--compact" aria-label="Modifier&nbsp;: Le Chantier">
+                  <span class="ws-button__label">Modifier</span>
+                </button>
+              </div>
+            </div>
+            <div class="ws-definition-list">
+              <dl class="ws-definition-list__pairs">
+                <div class="ws-definition-list__pair">
+                  <dt class="ws-definition-list__term">Club</dt>
+                  <dd class="ws-definition-list__value"><a class="ws-link" href="/clubs/fc-exemple">FC Exemple</a></dd>
+                </div>
+                <div class="ws-definition-list__pair">
+                  <dt class="ws-definition-list__term">Responsable</dt>
+                  <dd class="ws-definition-list__value">Camille</dd>
+                </div>
+                <div class="ws-definition-list__pair">
+                  <dt class="ws-definition-list__term">Ouvert le</dt>
+                  <dd class="ws-definition-list__value">4&nbsp;décembre 2026</dd>
+                </div>
+                <div class="ws-definition-list__pair">
+                  <dt class="ws-definition-list__term">Échéance</dt>
+                  <dd class="ws-definition-list__value">29&nbsp;janvier 2027</dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+          <section class="ws-card" aria-labelledby="avancement">
+            <div class="ws-section-title ws-section-title--card">
+              <h2 class="ws-section-title__text" id="avancement">Avancement</h2>
+            </div>
+            <div class="ws-card__body">
+              <div class="ws-progress" style="--progress: 33.3">
+                <div class="ws-progress__head">
+                  <span class="ws-progress__label" id="taches-faites">Tâches faites</span>
+                  <span class="ws-progress__value" aria-hidden="true">1 sur 3</span>
+                </div>
+                <progress class="ws-visually-hidden" value="1" max="3" aria-labelledby="taches-faites" aria-valuetext="1 sur 3"></progress>
+                <span class="ws-progress__rail" aria-hidden="true"><span class="ws-progress__fill"></span></span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="ws-tabs__panel" role="tabpanel" id="taches-panneau" aria-labelledby="taches" tabindex="0" hidden>
+        <div class="ws-table">
+          <table class="ws-table__table" role="table">
+            <caption><span class="ws-visually-hidden">Tâches du Chantier</span></caption>
+            <thead class="ws-table__head" role="rowgroup">
+              <tr class="ws-table__row" role="row">
+                <th class="ws-table__header" scope="col" role="columnheader">Tâche</th>
+                <th class="ws-table__header" scope="col" role="columnheader">Statut</th>
+                <th class="ws-table__header" scope="col" role="columnheader">Responsable</th>
+                <th class="ws-table__header" scope="col" role="columnheader">Échéance</th>
+              </tr>
+            </thead>
+            <tbody class="ws-table__body" role="rowgroup">
+              <tr class="ws-table__row" role="row">
+                <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+                  <div class="ws-table__identity">
+                    <div>
+                      <a class="ws-link ws-link--standalone" href="/chantiers/convocations?tache=ecrire">Écrire le gabarit des Convocations</a>
+                    </div>
+                  </div>
+                </th>
+                <td class="ws-table__cell" role="cell">
+                  <span class="ws-status">
+                    <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+                    En cours
+                  </span>
+                </td>
+                <td class="ws-table__cell" role="cell">
+                  <p class="ws-person">
+                    <span class="ws-avatar ws-avatar--24" aria-hidden="true">Ca</span>
+                    Camille
+                  </p>
+                </td>
+                <td class="ws-table__cell" role="cell"><time datetime="2027-01-12">12&nbsp;janvier</time></td>
+              </tr>
+              <tr class="ws-table__row" role="row">
+                <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+                  <div class="ws-table__identity">
+                    <div>
+                      <a class="ws-link ws-link--standalone" href="/chantiers/convocations?tache=choisir">Choisir les champs d’une Convocation</a>
+                    </div>
+                  </div>
+                </th>
+                <td class="ws-table__cell" role="cell">
+                  <span class="ws-status ws-status--success">
+                    <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+                    Faite
+                  </span>
+                </td>
+                <td class="ws-table__cell" role="cell">
+                  <p class="ws-person">
+                    <span class="ws-avatar ws-avatar--24" aria-hidden="true">Fa</span>
+                    Farid
+                  </p>
+                </td>
+                <td class="ws-table__cell" role="cell"><time datetime="2027-01-05">5&nbsp;janvier</time></td>
+              </tr>
+              <tr class="ws-table__row" role="row">
+                <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+                  <div class="ws-table__identity">
+                    <div>
+                      <a class="ws-link ws-link--standalone" href="/chantiers/convocations?tache=envoyer">Envoyer la première Convocation</a>
+                    </div>
+                  </div>
+                </th>
+                <td class="ws-table__cell" role="cell">
+                  <span class="ws-status ws-status--warning">
+                    <span class="ws-icon ws-icon--lock" aria-hidden="true"></span>
+                    Bloquée
+                  </span>
+                </td>
+                <td class="ws-table__cell" role="cell">
+                  <p class="ws-person">
+                    <span class="ws-avatar ws-avatar--24" aria-hidden="true">Ca</span>
+                    Camille
+                  </p>
+                </td>
+                <td class="ws-table__cell" role="cell"><time datetime="2027-01-19">19&nbsp;janvier</time></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="ws-tabs__panel" role="tabpanel" id="journal-panneau" aria-labelledby="journal" tabindex="0" hidden>
+        <section class="ws-card ws-timeline" aria-labelledby="titre-journal">
+          <div class="ws-section-title ws-section-title--card">
+            <h2 class="ws-section-title__text" id="titre-journal">Journal</h2>
+          </div>
+          <h3 class="ws-timeline__day">Vendredi 11&nbsp;décembre</h3>
+          <ol class="ws-timeline__items">
+            <li class="ws-timeline__item ws-timeline__item--event">
+              <span class="ws-icon ws-icon--history ws-timeline__icon" aria-hidden="true"></span>
+              <p>Étape&nbsp;: Contacté, puis Rendez-vous, Farid, <time datetime="2026-12-11T14:02">14&nbsp;h&nbsp;02</time></p>
+            </li>
+            <li class="ws-timeline__item ws-timeline__item--event">
+              <span class="ws-icon ws-icon--history ws-timeline__icon" aria-hidden="true"></span>
+              <p>Fiche créée, Farid, <time datetime="2026-12-11T09:00">9&nbsp;h</time></p>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </div>
+  </main>
+  <div class="ws-toast-region" role="status"></div>
+</div>
+
+<!-- exemple fiche-en-panneau [large, bord, fond, hauteur 860] : La fiche en Panneau, à côté de sa liste : ouvrez une autre Tâche, fermez, rouvrez -->
+<div class="ws-shell">
+  <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
+  <header class="ws-sidebar">
+    <div class="ws-sidebar__panel">
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <nav class="ws-sidebar__nav" aria-label="Navigation principale">
+        <ul class="ws-sidebar__entries">
+          <li>
+            <a class="ws-sidebar__entry" href="/ma-journee">
+              <span class="ws-icon ws-icon--calendar_today" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Ma journée</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/clubs">
+              <span class="ws-icon ws-icon--groups" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Clubs</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/chantiers" aria-current="true">
+              <span class="ws-icon ws-icon--assignment-plein" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Chantiers</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/brouillons">
+              <span class="ws-icon ws-icon--draft" aria-hidden="true"></span>
+              <span class="ws-visually-hidden">Brouillons, 4 à relire</span>
+              <span class="ws-sidebar__label" aria-hidden="true">Brouillons</span>
+              <span class="ws-counter ws-counter--on-chrome" aria-hidden="true">4</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <button type="button" class="ws-button ws-button--on-chrome ws-sidebar__assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+        <span class="ws-button__label">Ouvrir l’Assistant</span>
+      </button>
+      <div class="ws-sidebar__foot">
+        <p class="ws-sidebar__demo">Données fictives</p>
+        <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
+          <span class="ws-avatar ws-avatar--32" aria-hidden="true">Fa</span>
+          <span class="ws-sidebar__label">Farid</span>
+        </button>
+        <div class="ws-menu" id="personne-menu" popover role="menu" aria-labelledby="personne">
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+            <span class="ws-icon ws-icon--logout" aria-hidden="true"></span>
+            Se déconnecter
+          </button>
+        </div>
+        <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__fold" aria-expanded="true">
+          <span class="ws-icon ws-icon--left_panel_close" aria-hidden="true"></span>
+          <span class="ws-button__label">Replier la navigation</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-sidebar__bar">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir la navigation" aria-haspopup="dialog" data-open>
+        <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+      </button>
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir l’Assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog class="ws-sidebar__drawer" aria-label="Navigation principale">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Fermer la navigation" data-close>
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </dialog>
+  </header>
+  <main class="ws-shell__main ws-shell__main--flush ws-sheet-screen" id="contenu" tabindex="-1">
+    <div class="ws-sheet-screen__list ws-record__work">
+      <header class="ws-page-header">
+        <div class="ws-page-header__main">
+          <a class="ws-link ws-link--standalone ws-page-header__back" href="/chantiers">
+            <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+            Tous les Chantiers
+          </a>
+          <h1 class="ws-page-header__title">Convocations du FC Exemple</h1>
+          <div class="ws-page-header__line">
+            <span class="ws-status">
+              <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+              Ouvert
+            </span>
+            <span class="ws-tag ws-tag--indigo">Application</span>
+          </div>
+        </div>
+        <div class="ws-page-header__actions">
+          <button type="button" class="ws-button">
+            <span class="ws-icon ws-icon--auto_awesome ws-button__icon" aria-hidden="true"></span>
+            <span class="ws-button__label">Faire avancer par un Agent</span>
+          </button>
+          <button type="button" class="ws-button ws-button--secondary" id="chantier" popovertarget="chantier-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="chantier-menu">
+            <span class="ws-button__label">Actions</span>
+            <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+          </button>
+          <div class="ws-menu ws-menu--end" id="chantier-menu" popover role="menu" aria-labelledby="chantier">
+            <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier le Chantier</button>
+            <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Fermer le Chantier</button>
+          </div>
+        </div>
+      </header>
+      <div>
+        <div class="ws-tabs">
+          <div class="ws-tabs__list" role="tablist" aria-label="Chantier">
+            <button type="button" class="ws-tabs__tab" role="tab" id="taches" aria-selected="true" aria-controls="taches-panneau">
+              Tâches
+            </button>
+            <button type="button" class="ws-tabs__tab" role="tab" id="journal" aria-selected="false" aria-controls="journal-panneau" tabindex="-1">
+              Journal
+            </button>
+          </div>
+        </div>
+        <div class="ws-tabs__panel" role="tabpanel" id="taches-panneau" aria-labelledby="taches" tabindex="0">
+          <div class="ws-table">
+            <table class="ws-table__table" role="table">
+              <caption><span class="ws-visually-hidden">Tâches du Chantier</span></caption>
+              <thead class="ws-table__head" role="rowgroup">
+                <tr class="ws-table__row" role="row">
+                  <th class="ws-table__header" scope="col" role="columnheader">Tâche</th>
+                  <th class="ws-table__header" scope="col" role="columnheader">Statut</th>
+                  <th class="ws-table__header" scope="col" role="columnheader">Responsable</th>
+                  <th class="ws-table__header" scope="col" role="columnheader">Échéance</th>
+                </tr>
+              </thead>
+              <tbody class="ws-table__body" role="rowgroup">
+                <tr class="ws-table__row" role="row" aria-current="true">
+                  <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+                    <div class="ws-table__identity">
+                      <div>
+                        <a class="ws-link ws-link--standalone" href="/chantiers/convocations?tache=ecrire" data-sheet="tache-ecrire">Écrire le gabarit des Convocations</a>
+                      </div>
+                    </div>
+                  </th>
+                  <td class="ws-table__cell" role="cell">
+                    <span class="ws-status">
+                      <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+                      En cours
+                    </span>
+                  </td>
+                  <td class="ws-table__cell" role="cell">
+                    <p class="ws-person">
+                      <span class="ws-avatar ws-avatar--24" aria-hidden="true">Ca</span>
+                      Camille
+                    </p>
+                  </td>
+                  <td class="ws-table__cell" role="cell"><time datetime="2027-01-12">12&nbsp;janvier</time></td>
+                </tr>
+                <tr class="ws-table__row" role="row" >
+                  <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+                    <div class="ws-table__identity">
+                      <div>
+                        <a class="ws-link ws-link--standalone" href="/chantiers/convocations?tache=choisir" data-sheet="tache-choisir">Choisir les champs d’une Convocation</a>
+                      </div>
+                    </div>
+                  </th>
+                  <td class="ws-table__cell" role="cell">
+                    <span class="ws-status ws-status--success">
+                      <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+                      Faite
+                    </span>
+                  </td>
+                  <td class="ws-table__cell" role="cell">
+                    <p class="ws-person">
+                      <span class="ws-avatar ws-avatar--24" aria-hidden="true">Fa</span>
+                      Farid
+                    </p>
+                  </td>
+                  <td class="ws-table__cell" role="cell"><time datetime="2027-01-05">5&nbsp;janvier</time></td>
+                </tr>
+                <tr class="ws-table__row" role="row" >
+                  <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">
+                    <div class="ws-table__identity">
+                      <div>
+                        <a class="ws-link ws-link--standalone" href="/chantiers/convocations?tache=envoyer" data-sheet="tache-envoyer">Envoyer la première Convocation</a>
+                      </div>
+                    </div>
+                  </th>
+                  <td class="ws-table__cell" role="cell">
+                    <span class="ws-status ws-status--warning">
+                      <span class="ws-icon ws-icon--lock" aria-hidden="true"></span>
+                      Bloquée
+                    </span>
+                  </td>
+                  <td class="ws-table__cell" role="cell">
+                    <p class="ws-person">
+                      <span class="ws-avatar ws-avatar--24" aria-hidden="true">Ca</span>
+                      Camille
+                    </p>
+                  </td>
+                  <td class="ws-table__cell" role="cell"><time datetime="2027-01-19">19&nbsp;janvier</time></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="ws-tabs__panel" role="tabpanel" id="journal-panneau" aria-labelledby="journal" tabindex="0" hidden>
+          <section class="ws-card ws-timeline" aria-labelledby="titre-journal">
+            <div class="ws-section-title ws-section-title--card">
+              <h2 class="ws-section-title__text" id="titre-journal">Journal</h2>
+            </div>
+            <h3 class="ws-timeline__day">Vendredi 11&nbsp;décembre</h3>
+            <ol class="ws-timeline__items">
+              <li class="ws-timeline__item ws-timeline__item--event">
+                <span class="ws-icon ws-icon--history ws-timeline__icon" aria-hidden="true"></span>
+                <p>Étape&nbsp;: Contacté, puis Rendez-vous, Farid, <time datetime="2026-12-11T14:02">14&nbsp;h&nbsp;02</time></p>
+              </li>
+              <li class="ws-timeline__item ws-timeline__item--event">
+                <span class="ws-icon ws-icon--history ws-timeline__icon" aria-hidden="true"></span>
+                <p>Fiche créée, Farid, <time datetime="2026-12-11T09:00">9&nbsp;h</time></p>
+              </li>
+            </ol>
+          </section>
+        </div>
+      </div>
+    </div>
+    <aside class="ws-sheet" id="tache-ecrire" aria-labelledby="tache-ecrire-titre">
+      <header class="ws-sheet__head">
+        <a class="ws-link ws-link--standalone ws-sheet__back" href="/chantiers/convocations">Revenir à la liste des Tâches</a>
+        <div class="ws-sheet__heading">
+          <h2 class="ws-sheet__title" id="tache-ecrire-titre" tabindex="-1">Écrire le gabarit des Convocations</h2>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--close ws-sheet__close" aria-label="Fermer le panneau">
+            <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="ws-sheet__tags">
+          <span class="ws-status">
+            <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+            En cours
+          </span>
+        </div>
+        <div class="ws-sheet__meta">
+          <span class="ws-person"><span class="ws-avatar ws-avatar--24" aria-hidden="true">Ca</span>Camille, responsable</span>
+          <span>Échéance le 12&nbsp;janvier</span>
+        </div>
+        <div class="ws-sheet__actions">
+          <button type="button" class="ws-button">
+            <span class="ws-button__label">Prendre la Tâche</span>
+          </button>
+          <button type="button" class="ws-button ws-button--secondary">
+            <span class="ws-button__label">Confier à un Agent</span>
+          </button>
+          <button type="button" class="ws-button ws-button--secondary" id="tache-ecrire-actions" popovertarget="tache-ecrire-actions-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="tache-ecrire-actions-menu">
+            <span class="ws-button__label">Actions</span>
+            <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+          </button>
+          <div class="ws-menu ws-menu--end" id="tache-ecrire-actions-menu" popover role="menu" aria-labelledby="tache-ecrire-actions">
+            <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la Tâche</button>
+            <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Écarter la Tâche</button>
+            <button type="button" class="ws-menu__item ws-menu__item--danger" role="menuitem" tabindex="-1">
+              <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+              Supprimer la Tâche
+            </button>
+          </div>
+        </div>
+      </header>
+      <div class="ws-sheet__body">
+        <section class="ws-card ws-card--highlight" aria-labelledby="tache-ecrire-description">
+          <div class="ws-section-title ws-section-title--card">
+            <h3 class="ws-section-title__text" id="tache-ecrire-description">Description</h3>
+          </div>
+          <div class="ws-card__body">
+            <p>Écrire le message que reçoit un joueur convoqué&nbsp;: le match, le lieu, l’heure du rendez-vous et comment répondre.</p>
+            <p>Il sert à tous les groupes du Club, des U7 aux Seniors.</p>
+            <p>Un Parent doit le comprendre sans ouvrir l’application.</p>
+          </div>
+        </section>
+        <section class="ws-card" aria-labelledby="tache-ecrire-blocages">
+          <div class="ws-section-title ws-section-title--card">
+            <h3 class="ws-section-title__text" id="tache-ecrire-blocages">Blocages</h3>
+          </div>
+          <div class="ws-line-list ws-record__relations">
+            <div>
+              <h4>Bloquée par</h4>
+              <ul class="ws-line-list__lines">
+                <li class="ws-line-list__line">
+                  <p class="ws-line-list__text">Choisir les champs d’une Convocation, faite</p>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4>Débloque</h4>
+              <ul class="ws-line-list__lines">
+                <li class="ws-line-list__line">
+                  <p class="ws-line-list__text">Envoyer la première Convocation</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section class="ws-card ws-timeline" aria-labelledby="tache-ecrire-journal">
+          <div class="ws-section-title ws-section-title--card">
+            <h3 class="ws-section-title__text" id="tache-ecrire-journal">Commentaires et journal</h3>
+          </div>
+          <div class="ws-card__body">
+            <div class="ws-text-field ws-text-field--multiline">
+              <label class="ws-field__label" for="tache-ecrire-commentaire">Ajouter un commentaire</label>
+              <textarea class="ws-text-field__input" id="tache-ecrire-commentaire" rows="3"></textarea>
+            </div>
+            <div>
+              <button type="button" class="ws-button ws-button--secondary ws-button--compact">
+                <span class="ws-button__label">Commenter la Tâche</span>
+              </button>
+            </div>
+          </div>
+          <h4 class="ws-timeline__day">Lundi 14&nbsp;décembre</h4>
+          <ol class="ws-timeline__items">
+            <li class="ws-timeline__item">
+              <span class="ws-icon ws-icon--chat ws-timeline__icon" aria-hidden="true"></span>
+              <div class="ws-timeline__content">
+                <p>
+                  <span class="ws-timeline__kind">Commentaire</span>
+                  de Farid
+                </p>
+                <p class="ws-timeline__author">
+                  <span class="ws-avatar ws-avatar--24" aria-hidden="true">Fa</span>
+                  Farid
+                  <time datetime="2026-12-14T11:20">11&nbsp;h&nbsp;20</time>
+                </p>
+                <p>Le Club dit «&nbsp;groupe&nbsp;», pas «&nbsp;équipe&nbsp;».</p>
+              </div>
+            </li>
+            <li class="ws-timeline__item ws-timeline__item--event">
+              <span class="ws-icon ws-icon--history ws-timeline__icon" aria-hidden="true"></span>
+              <p>Statut&nbsp;: à faire, puis en cours, Camille, <time datetime="2026-12-14T09:05">9&nbsp;h&nbsp;05</time></p>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </aside>
+    <aside class="ws-sheet" id="tache-choisir" aria-labelledby="tache-choisir-titre" hidden>
+      <header class="ws-sheet__head">
+        <a class="ws-link ws-link--standalone ws-sheet__back" href="/chantiers/convocations">Revenir à la liste des Tâches</a>
+        <div class="ws-sheet__heading">
+          <h2 class="ws-sheet__title" id="tache-choisir-titre" tabindex="-1">Choisir les champs d’une Convocation</h2>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--close ws-sheet__close" aria-label="Fermer le panneau">
+            <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="ws-sheet__tags">
+          <span class="ws-status ws-status--success">
+            <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+            Faite
+          </span>
+        </div>
+        <div class="ws-sheet__meta">
+          <span class="ws-person"><span class="ws-avatar ws-avatar--24" aria-hidden="true">Fa</span>Farid, responsable</span>
+          <span>Échéance le 5&nbsp;janvier</span>
+        </div>
+        <div class="ws-sheet__actions">
+          <button type="button" class="ws-button">
+            <span class="ws-button__label">Prendre la Tâche</span>
+          </button>
+          <button type="button" class="ws-button ws-button--secondary">
+            <span class="ws-button__label">Confier à un Agent</span>
+          </button>
+          <button type="button" class="ws-button ws-button--secondary" id="tache-choisir-actions" popovertarget="tache-choisir-actions-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="tache-choisir-actions-menu">
+            <span class="ws-button__label">Actions</span>
+            <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+          </button>
+          <div class="ws-menu ws-menu--end" id="tache-choisir-actions-menu" popover role="menu" aria-labelledby="tache-choisir-actions">
+            <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la Tâche</button>
+            <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Écarter la Tâche</button>
+            <button type="button" class="ws-menu__item ws-menu__item--danger" role="menuitem" tabindex="-1">
+              <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+              Supprimer la Tâche
+            </button>
+          </div>
+        </div>
+      </header>
+      <div class="ws-sheet__body">
+        <section class="ws-card ws-card--highlight" aria-labelledby="tache-choisir-description">
+          <div class="ws-section-title ws-section-title--card">
+            <h3 class="ws-section-title__text" id="tache-choisir-description">Description</h3>
+          </div>
+          <div class="ws-card__body">
+            <p>Lister ce qu’une Convocation doit dire, avec l’éducateur des U13.</p>
+          </div>
+        </section>
+        <section class="ws-card" aria-labelledby="tache-choisir-blocages">
+          <div class="ws-section-title ws-section-title--card">
+            <h3 class="ws-section-title__text" id="tache-choisir-blocages">Blocages</h3>
+          </div>
+          <div class="ws-line-list ws-record__relations">
+            <div>
+              <h4>Bloquée par</h4>
+              <ul class="ws-line-list__lines">
+                <li class="ws-line-list__line">
+                  <p class="ws-line-list__text">Aucune Tâche</p>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4>Débloque</h4>
+              <ul class="ws-line-list__lines">
+                <li class="ws-line-list__line">
+                  <p class="ws-line-list__text">Écrire le gabarit des Convocations</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section class="ws-card ws-timeline" aria-labelledby="tache-choisir-journal">
+          <div class="ws-section-title ws-section-title--card">
+            <h3 class="ws-section-title__text" id="tache-choisir-journal">Commentaires et journal</h3>
+          </div>
+          <div class="ws-card__body">
+            <div class="ws-text-field ws-text-field--multiline">
+              <label class="ws-field__label" for="tache-choisir-commentaire">Ajouter un commentaire</label>
+              <textarea class="ws-text-field__input" id="tache-choisir-commentaire" rows="3"></textarea>
+            </div>
+            <div>
+              <button type="button" class="ws-button ws-button--secondary ws-button--compact">
+                <span class="ws-button__label">Commenter la Tâche</span>
+              </button>
+            </div>
+          </div>
+          <h4 class="ws-timeline__day">Vendredi 11&nbsp;décembre</h4>
+          <ol class="ws-timeline__items">
+            <li class="ws-timeline__item ws-timeline__item--event">
+              <span class="ws-icon ws-icon--history ws-timeline__icon" aria-hidden="true"></span>
+              <p>Tâche créée, Farid, <time datetime="2026-12-11T16:00">16&nbsp;h</time></p>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </aside>
+    <aside class="ws-sheet" id="tache-envoyer" aria-labelledby="tache-envoyer-titre" hidden>
+      <header class="ws-sheet__head">
+        <a class="ws-link ws-link--standalone ws-sheet__back" href="/chantiers/convocations">Revenir à la liste des Tâches</a>
+        <div class="ws-sheet__heading">
+          <h2 class="ws-sheet__title" id="tache-envoyer-titre" tabindex="-1">Envoyer la première Convocation</h2>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--close ws-sheet__close" aria-label="Fermer le panneau">
+            <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="ws-sheet__tags">
+          <span class="ws-status ws-status--warning">
+            <span class="ws-icon ws-icon--lock" aria-hidden="true"></span>
+            Bloquée
+          </span>
+        </div>
+        <div class="ws-sheet__meta">
+          <span class="ws-person"><span class="ws-avatar ws-avatar--24" aria-hidden="true">Ca</span>Camille, responsable</span>
+          <span>Échéance le 19&nbsp;janvier</span>
+        </div>
+        <div class="ws-sheet__actions">
+          <button type="button" class="ws-button">
+            <span class="ws-button__label">Prendre la Tâche</span>
+          </button>
+          <button type="button" class="ws-button ws-button--secondary">
+            <span class="ws-button__label">Confier à un Agent</span>
+          </button>
+          <button type="button" class="ws-button ws-button--secondary" id="tache-envoyer-actions" popovertarget="tache-envoyer-actions-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="tache-envoyer-actions-menu">
+            <span class="ws-button__label">Actions</span>
+            <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+          </button>
+          <div class="ws-menu ws-menu--end" id="tache-envoyer-actions-menu" popover role="menu" aria-labelledby="tache-envoyer-actions">
+            <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Modifier la Tâche</button>
+            <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">Écarter la Tâche</button>
+            <button type="button" class="ws-menu__item ws-menu__item--danger" role="menuitem" tabindex="-1">
+              <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+              Supprimer la Tâche
+            </button>
+          </div>
+        </div>
+      </header>
+      <div class="ws-sheet__body">
+        <section class="ws-card ws-card--highlight" aria-labelledby="tache-envoyer-description">
+          <div class="ws-section-title ws-section-title--card">
+            <h3 class="ws-section-title__text" id="tache-envoyer-description">Description</h3>
+          </div>
+          <div class="ws-card__body">
+            <p>Convoquer les U13 pour le match du 23&nbsp;janvier, et suivre les réponses.</p>
+          </div>
+        </section>
+        <section class="ws-card" aria-labelledby="tache-envoyer-blocages">
+          <div class="ws-section-title ws-section-title--card">
+            <h3 class="ws-section-title__text" id="tache-envoyer-blocages">Blocages</h3>
+          </div>
+          <div class="ws-line-list ws-record__relations">
+            <div>
+              <h4>Bloquée par</h4>
+              <ul class="ws-line-list__lines">
+                <li class="ws-line-list__line">
+                  <p class="ws-line-list__text">Écrire le gabarit des Convocations</p>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4>Débloque</h4>
+              <ul class="ws-line-list__lines">
+                <li class="ws-line-list__line">
+                  <p class="ws-line-list__text">Aucune Tâche</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section class="ws-card ws-timeline" aria-labelledby="tache-envoyer-journal">
+          <div class="ws-section-title ws-section-title--card">
+            <h3 class="ws-section-title__text" id="tache-envoyer-journal">Commentaires et journal</h3>
+          </div>
+          <div class="ws-card__body">
+            <div class="ws-text-field ws-text-field--multiline">
+              <label class="ws-field__label" for="tache-envoyer-commentaire">Ajouter un commentaire</label>
+              <textarea class="ws-text-field__input" id="tache-envoyer-commentaire" rows="3"></textarea>
+            </div>
+            <div>
+              <button type="button" class="ws-button ws-button--secondary ws-button--compact">
+                <span class="ws-button__label">Commenter la Tâche</span>
+              </button>
+            </div>
+          </div>
+          <h4 class="ws-timeline__day">Vendredi 11&nbsp;décembre</h4>
+          <ol class="ws-timeline__items">
+            <li class="ws-timeline__item ws-timeline__item--event">
+              <span class="ws-icon ws-icon--history ws-timeline__icon" aria-hidden="true"></span>
+              <p>Tâche créée, Farid, <time datetime="2026-12-11T16:00">16&nbsp;h</time></p>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </aside>
+  </main>
+  <div class="ws-toast-region" role="status"></div>
+</div>
+
+<!-- exemple app [app, bord, fond, hauteur 700] : Dans l’app, la liste : une colonne de lignes, filtrée par des Puces -->
+<div class="ws-app">
+  <header class="ws-app__chrome">
+    <div class="ws-app__tools">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon" aria-label="Revenir à l’accueil">
+        <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+      </button>
+      <div class="ws-app__actions">
+        <button type="button" class="ws-button ws-button--on-chrome ws-button--icon" aria-label="Ouvrir les notifications">
+          <span class="ws-icon ws-icon--notifications" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <h1 class="ws-app__title">Licences</h1>
+    <svg class="ws-page-header__bands" viewBox="0 0 96 70" aria-hidden="true">
+      <g class="ws-page-header__accent"><path d="M3.8 8.4 55.7 24" /><path d="M67.7 27.6h.01" /></g>
+      <path d="M13.4 34.3 67.2 50.4" /><path d="M79.2 54h.01" />
+      <path d="M3.8 60.2 61.4 77.5" /><path d="M73.4 81.1h.01" />
+    </svg>
+  </header>
+  <main class="ws-app__main">
+    <span class="ws-crest ws-app__crest"><img src="{{identite.image}}" alt="{{identite.alt}}" /></span>
+    <div class="ws-filter-chips ws-filter-chips--single" role="group" aria-label="Filtrer par état">
+      <div class="ws-filter-chips__list">
+        <button type="button" class="ws-filter-chip" aria-pressed="true">
+          <span class="ws-icon ws-icon--check ws-filter-chip__check" aria-hidden="true"></span>
+          <span class="ws-filter-chip__label">Toutes</span>
+        </button>
+        <button type="button" class="ws-filter-chip" aria-pressed="false">
+          <span class="ws-icon ws-icon--check ws-filter-chip__check" aria-hidden="true"></span>
+          <span class="ws-filter-chip__label">À compléter</span>
+        </button>
+        <button type="button" class="ws-filter-chip" aria-pressed="false">
+          <span class="ws-icon ws-icon--check ws-filter-chip__check" aria-hidden="true"></span>
+          <span class="ws-filter-chip__label">Validées</span>
+        </button>
+        <button type="button" class="ws-filter-chip" aria-pressed="false">
+          <span class="ws-icon ws-icon--check ws-filter-chip__check" aria-hidden="true"></span>
+          <span class="ws-filter-chip__label">Refusées</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-card">
+      <ul class="ws-record-lines" aria-label="Licences">
+        <li>
+          <a class="ws-record-lines__line" href="/licences/lina-castel">
+            <span class="ws-avatar ws-avatar--48" aria-hidden="true">LC</span>
+            <span class="ws-record-lines__text">
+              <span class="ws-record-lines__name">Lina Castel</span>
+              <span class="ws-record-lines__detail">U13, joueuse</span>
+            </span>
+            <span class="ws-status ws-status--warning">
+              <span class="ws-icon ws-icon--warning" aria-hidden="true"></span>
+              À compléter
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="ws-record-lines__line" href="/licences/maya-fontaine">
+            <span class="ws-avatar ws-avatar--48" aria-hidden="true">MF</span>
+            <span class="ws-record-lines__text">
+              <span class="ws-record-lines__name">Maya Fontaine</span>
+              <span class="ws-record-lines__detail">U13 F, joueuse</span>
+            </span>
+            <span class="ws-status ws-status--success">
+              <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+              Validée
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="ws-record-lines__line" href="/licences/gilles-aubry">
+            <span class="ws-avatar ws-avatar--48" aria-hidden="true">GA</span>
+            <span class="ws-record-lines__text">
+              <span class="ws-record-lines__name">Gilles Aubry</span>
+              <span class="ws-record-lines__detail">U15, joueur</span>
+            </span>
+            <span class="ws-status ws-status--success">
+              <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+              Validée
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </main>
+  <nav class="ws-app__nav" aria-label="Navigation principale">
+    <ul class="ws-app__destinations">
+      <li>
+        <a class="ws-app__destination" href="/accueil" aria-current="true">
+          <span class="ws-icon ws-icon--home-plein" aria-hidden="true"></span>
+          <span>Accueil</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/matchs">
+          <span class="ws-icon ws-icon--terrain" aria-hidden="true"></span>
+          <span>Matchs</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/convocations">
+          <span class="ws-icon ws-icon--convocation" aria-hidden="true"></span>
+          <span>Convocations</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/messages">
+          <span class="ws-icon ws-icon--chat" aria-hidden="true"></span>
+          <span class="ws-visually-hidden">Messages, 2 non lus</span>
+          <span aria-hidden="true">Messages</span>
+          <span class="ws-counter ws-counter--on-chrome" aria-hidden="true">2</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+<!-- exemple app-fiche [app, bord, fond, hauteur 700] : Dans l’app, la fiche : un écran poussé, son retour dans le chrome -->
+<div class="ws-app">
+  <header class="ws-app__chrome">
+    <div class="ws-app__tools">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon" aria-label="Revenir aux licences">
+        <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+      </button>
+      <div class="ws-app__actions">
+        <button type="button" class="ws-button ws-button--on-chrome ws-button--icon" aria-label="Ouvrir les notifications">
+          <span class="ws-icon ws-icon--notifications" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <h1 class="ws-app__title">Licence</h1>
+    <svg class="ws-page-header__bands" viewBox="0 0 96 70" aria-hidden="true">
+      <g class="ws-page-header__accent"><path d="M3.8 8.4 55.7 24" /><path d="M67.7 27.6h.01" /></g>
+      <path d="M13.4 34.3 67.2 50.4" /><path d="M79.2 54h.01" />
+      <path d="M3.8 60.2 61.4 77.5" /><path d="M73.4 81.1h.01" />
+    </svg>
+  </header>
+  <main class="ws-app__main">
+    <span class="ws-crest ws-app__crest"><img src="{{identite.image}}" alt="{{identite.alt}}" /></span>
+    <section class="ws-card" aria-labelledby="fiche">
+      <div class="ws-record__identity">
+        <div class="ws-record__who">
+          <span class="ws-avatar ws-avatar--64" aria-hidden="true">LC</span>
+          <h2 class="ws-record__name" id="fiche">Lina Castel</h2>
+          <div class="ws-record__tags">
+            <span class="ws-tag ws-tag--blue">U13</span>
+            <span class="ws-status ws-status--warning">
+              <span class="ws-icon ws-icon--warning" aria-hidden="true"></span>
+              À compléter
+            </span>
+          </div>
+        </div>
+        <div class="ws-record__actions">
+          <button type="button" class="ws-button">
+            <span class="ws-button__label">Compléter la licence</span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <div>
+      <div class="ws-tabs">
+        <div class="ws-tabs__list" role="tablist" aria-label="Licence de Lina Castel">
+          <button type="button" class="ws-tabs__tab" role="tab" id="informations" aria-selected="true" aria-controls="informations-panneau">
+            Informations
+          </button>
+          <button type="button" class="ws-tabs__tab" role="tab" id="documents" aria-selected="false" aria-controls="documents-panneau" tabindex="-1">
+            <span class="ws-visually-hidden">Documents, 1 manquant</span>
+            <span aria-hidden="true">Documents</span>
+            <span class="ws-counter" aria-hidden="true">1</span>
+          </button>
+        </div>
+      </div>
+      <div class="ws-tabs__panel" role="tabpanel" id="informations-panneau" aria-labelledby="informations" tabindex="0">
+        <section class="ws-card" aria-labelledby="identite">
+          <div class="ws-section-title ws-section-title--card">
+            <h3 class="ws-section-title__text" id="identite">Identité</h3>
+          </div>
+          <div class="ws-definition-list">
+            <dl class="ws-definition-list__pairs">
+              <div class="ws-definition-list__pair">
+                <dt class="ws-definition-list__term">Née le</dt>
+                <dd class="ws-definition-list__value">8&nbsp;mars 2014</dd>
+              </div>
+              <div class="ws-definition-list__pair">
+                <dt class="ws-definition-list__term">Rôle</dt>
+                <dd class="ws-definition-list__value">Joueuse</dd>
+              </div>
+              <div class="ws-definition-list__pair">
+                <dt class="ws-definition-list__term">Groupe</dt>
+                <dd class="ws-definition-list__value">U13</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+      </div>
+      <div class="ws-tabs__panel" role="tabpanel" id="documents-panneau" aria-labelledby="documents" tabindex="0" hidden>
+        <section class="ws-card" aria-labelledby="titre-documents">
+          <div class="ws-section-title ws-section-title--card">
+            <h3 class="ws-section-title__text" id="titre-documents">Documents</h3>
+          </div>
+          <div class="ws-card__body">
+            <p>Le certificat médical manque.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <nav class="ws-app__nav" aria-label="Navigation principale">
+    <ul class="ws-app__destinations">
+      <li>
+        <a class="ws-app__destination" href="/accueil" aria-current="true">
+          <span class="ws-icon ws-icon--home-plein" aria-hidden="true"></span>
+          <span>Accueil</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/matchs">
+          <span class="ws-icon ws-icon--terrain" aria-hidden="true"></span>
+          <span>Matchs</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/convocations">
+          <span class="ws-icon ws-icon--convocation" aria-hidden="true"></span>
+          <span>Convocations</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/messages">
+          <span class="ws-icon ws-icon--chat" aria-hidden="true"></span>
+          <span class="ws-visually-hidden">Messages, 2 non lus</span>
+          <span aria-hidden="true">Messages</span>
+          <span class="ws-counter ws-counter--on-chrome" aria-hidden="true">2</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>
