@@ -155,23 +155,32 @@ export function Frame({
   }, [full, minimum])
 
   return (
-    <div
-      ref={box}
-      className="site-frame"
-      data-size={phone ? 'phone' : full ? 'wide' : undefined}
-      style={scale < 1 ? { height: height * scale } : undefined}
-    >
-      <iframe
-        // À une autre largeur, un cadre neuf : le précédent mesurait la sienne.
-        key={scale < 1 ? 'reduced' : 'full'}
-        ref={frame}
-        src={address}
-        title={title}
-        loading="lazy"
-        onLoad={send}
-        style={scale < 1 ? { height, width: full, transform: `scale(${scale})` } : { height }}
-      />
-    </div>
+    <>
+      <div
+        ref={box}
+        className="site-frame"
+        data-size={phone ? 'phone' : full ? 'wide' : undefined}
+        style={scale < 1 ? { height: height * scale } : undefined}
+      >
+        <iframe
+          // À une autre largeur, un cadre neuf : le précédent mesurait la sienne.
+          key={scale < 1 ? 'reduced' : 'full'}
+          ref={frame}
+          src={address}
+          title={title}
+          loading="lazy"
+          onLoad={send}
+          style={scale < 1 ? { height, width: full, transform: `scale(${scale})` } : { height }}
+        />
+      </div>
+      {/* Sans script, le cadre ne connaît pas la hauteur de son exemple : son adresse le montre entier. */}
+      <noscript>
+        <p className="site-frame__whole">
+          Sans JavaScript, ce cadre peut couper l’exemple.{' '}
+          <a href={address}>Ouvrir l’exemple entier</a>
+        </p>
+      </noscript>
+    </>
   )
 }
 

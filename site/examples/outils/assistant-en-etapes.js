@@ -35,7 +35,8 @@ export default function (root) {
     const names = [...lists[0].querySelectorAll('.ws-stepper__name')].map((n) => n.textContent)
     const folded = wizard.querySelector('.ws-stepper--folded .ws-disclosure__title')
     const rank = root.querySelector('[data-rank]')
-    let current = 0
+    /** L'étape ouverte au départ est celle que le HTML annonce comme courante. */
+    let current = [...lists[0].children].findIndex((item) => item.querySelector('[aria-current]'))
     /** La plus loin atteinte : les suivantes sont à venir, et ne se cliquent pas. */
     let reached = current
 

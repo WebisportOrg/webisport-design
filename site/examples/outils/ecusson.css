@@ -1,13 +1,17 @@
 /* L'Écusson d'un Club, ou l'Emblème sur un Support de Webisport, sur sa pastille claire (Fondation
    Écusson) : elle le porte sur tout chrome. Il n'est jamais recoloré, recadré ni ombré. */
 
-/* La taille est la largeur de l'image, jamais celle de la pastille, qui ajoute sa marge autour : 4 px
-   jusqu'à 40 px d'Écusson, 8 au-delà. */
+/* La taille est la largeur de l'image, jamais celle de la pastille : un rond qui laisse autour de l'image,
+   haute au plus de 1,15 fois sa largeur, 4 px jusqu'à 40 px d'Écusson, 8 au-delà. */
 .ws-crest {
   --crest-size: 38px;
+  --crest-margin: var(--ws-space-4);
+  box-sizing: content-box;
   flex: none;
-  width: fit-content;
-  padding: var(--ws-space-4);
+  display: grid;
+  place-items: center;
+  width: calc(var(--crest-size) * 1.15 + 2 * var(--crest-margin));
+  aspect-ratio: 1;
   border: 1px solid var(--ws-line);
   border-radius: var(--ws-radius-full);
   background: var(--ws-surface);
@@ -22,8 +26,8 @@
 /* À cheval sur le chrome et le contenu : la moitié sur le chrome. */
 .ws-crest--straddling {
   --crest-size: 56px;
+  --crest-margin: var(--ws-space-8);
   margin-bottom: calc(var(--crest-size) / -2);
-  padding: var(--ws-space-8);
   translate: 0 -50%;
 }
 

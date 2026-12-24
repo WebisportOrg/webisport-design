@@ -92,7 +92,7 @@
 
 /* Avec sa pastille, l'Emblème tient dans la hauteur d'un contrôle. */
 .ws-shell__bar .ws-crest {
-  --crest-size: 30px;
+  --crest-size: 26px;
 }
 
 .ws-shell__bar .ws-sidebar__person {

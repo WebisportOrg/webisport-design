@@ -48,6 +48,7 @@ test.describe('chaque Fiche a sa page', () => {
         await expect(page.getByRole('main').locator('dl').first()).not.toContainText('Oui')
       const tree = page.getByRole('navigation', { name: 'Toutes les Fiches' })
       await expect(tree.locator('[aria-current="page"]')).toHaveText(sheet.name)
+      await expect(tree.locator('[aria-current="page"]')).toBeInViewport({ ratio: 1 })
       const toc = page.getByRole('navigation', { name: 'Sur cette page' })
       const sections = await page.getByRole('main').getByRole('heading', { level: 2 }).count()
       await expect(toc.getByRole('listitem')).toHaveCount(sections)

@@ -79,7 +79,7 @@ Un Modèle n'a jamais de code dans un paquet (ADR 0012) : il s'assemble dans le 
 
 ## Exemple
 
-L'exemple est décrit ici ; la Fiche passera Spécifiée avec sa Planche, sous l'identité Webisport et sous le Thème de référence « Jaune et bleu nuit ».
+L'exemple est décrit ici<!-- provenance:debut --> ; la Fiche passera Spécifiée avec sa Planche, sous l'identité Webisport et sous le Thème de référence « Jaune et bleu nuit »<!-- provenance:fin -->.
 
 - **Webigestion, connexion d'un Interlocuteur, sous l'identité Webisport** : sur le chrome bleu, « Webigestion » en Fjalla One capitales blanches ; à droite, trois bandes. Le contenu clair, centré, porte l'Emblème à cheval sur son bord haut, à gauche, sur sa pastille blanche, et son coin haut droit arrondi de 24. Dedans : « Se connecter » en `h1`, « Recevez un code par e-mail pour vous connecter. », le Champ « Adresse e-mail », le Bouton principal « Recevoir un code ». À l'écran suivant : « Saisir le code », le Champ « Code reçu par e-mail », « Se connecter », puis « Renvoyer le code » et « Changer d'adresse ».
 - **Tableau de bord du FC Exemple, sous « Jaune et bleu nuit »** : sur le chrome bleu nuit, l'Écusson fictif des Planches sur sa pastille claire et « FC Exemple » ; le contenu clair porte « Accès refusé » en `h1`, « Votre compte n'a pas accès au tableau de bord du FC Exemple. Demandez l'accès à la personne qui gère le tableau de bord du Club. », et le Bouton « Se déconnecter ».
