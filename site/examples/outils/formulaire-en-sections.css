@@ -1,0 +1,43 @@
+@import "./enveloppe.css";
+@import "./formulaire-en-etapes.css";
+@import "./case-a-cocher.css";
+@import "./choix-unique.css";
+@import "./etiquette.css";
+@import "./grille-de-saisie.css";
+@import "./lien.css";
+@import "./liste-de-choix.css";
+@import "./liste-de-definitions.css";
+@import "./statut.css";
+
+/* À côté des sections, les Étapes restent en vue ; plus hautes que l'écran, elles défilent seules. */
+@media (min-width: 1024px) {
+  .ws-form--sections > .ws-stepper {
+    position: sticky;
+    top: var(--ws-space-24);
+    max-height: calc(100dvh - 2 * var(--ws-space-24));
+    overflow-y: auto;
+  }
+}
+
+/* Page seule : l'aplat prend toute la largeur, son texte et les colonnes gardent la leur. */
+.ws-shell--single {
+  --form-width: 1048px;
+}
+
+.ws-shell--single .ws-page-header--chrome {
+  padding-inline: max(var(--ws-space-16), (100% - var(--form-width)) / 2 + var(--ws-space-32));
+}
+
+.ws-shell--single .ws-page-content {
+  max-width: var(--form-width);
+  margin-inline: auto;
+}
+
+/* Une seule section, page seule : la colonne de lecture se centre, sous un En-tête à sa largeur. */
+.ws-shell--single .ws-shell__main:not(.ws-shell__main--flush) {
+  max-width: calc(720px + 2 * var(--ws-space-32));
+}
+
+.ws-form__guide {
+  margin-top: var(--ws-space-12);
+}

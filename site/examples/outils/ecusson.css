@@ -46,3 +46,10 @@
   font-weight: var(--ws-font-weight-regular);
   line-height: 1;
 }
+
+/* En tête de la fiche d'un Club, à la taille du Portrait d'une personne. */
+.ws-club-initials--64 {
+  width: 64px;
+  height: 64px;
+  font-size: var(--ws-font-size-title-2);
+}

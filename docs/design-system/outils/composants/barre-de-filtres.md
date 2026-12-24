@@ -29,6 +29,8 @@ La Barre de filtres restreint les lignes d'une [Table](table.md) : chercher un C
 6. **Filtres actifs** : sous les contrôles, à `space-8`, une rangée de Puces de filtre retirables, précédée du libellé « Filtres actifs » en `text-muted`, qui dit chaque valeur choisie dans un Choix multiple, dont le résumé ne les montre pas toutes : les Choix multiples dans leur ordre dans la Barre, puis leurs valeurs dans l'ordre des options. Elle ne sert qu'aux Choix multiples : la recherche, une Liste de choix et les Puces montrent déjà leur valeur (arbitrage de Victor, #24). Sans valeur choisie, la rangée disparaît.
 7. **Choix de la vue** (facultatif) : quand la liste a plusieurs présentations (Table, Calendrier), un [Choix de la vue](choix-de-la-vue.md) compact, poussé à droite de la Carte. Il ne filtre rien, et « Effacer les filtres » ne le remet pas à sa valeur par défaut.
 
+<!-- exemple barre-de-filtres:deux-vues -->
+
 Les contrôles sont alignés sur leur bas, séparés de `space-12` à l'horizontale et de `space-8` à la verticale quand ils passent à la ligne. Leur hauteur est la hauteur compacte du Bouton, `control-height-compact` (32 px, voir [Bouton](bouton.md)).
 
 ## Variantes

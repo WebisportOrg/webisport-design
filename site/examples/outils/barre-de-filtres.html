@@ -136,6 +136,53 @@
   </form>
 </search>
 
+<!-- exemple deux-vues [fond] : Une liste à deux présentations : le Choix de la vue, compact, à droite de la Carte -->
+<search class="ws-filter-bar">
+  <form class="ws-filter-bar__form" aria-label="Filtrer les entraînements">
+    <div class="ws-filter-bar__controls">
+      <div class="ws-text-field ws-text-field--search ws-text-field--compact">
+        <label class="ws-field__label" for="v-q">Rechercher un entraînement</label>
+        <div class="ws-text-field__control">
+          <span class="ws-icon ws-icon--search ws-text-field__icon" aria-hidden="true"></span>
+          <input class="ws-text-field__input" id="v-q" type="search" placeholder="Groupe ou lieu" />
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact ws-text-field__action" aria-label="Effacer la recherche" hidden>
+            <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="ws-select ws-select--compact">
+        <label class="ws-field__label" for="v-groupe">Groupe</label>
+        <div class="ws-select__control">
+          <select class="ws-select__input" id="v-groupe">
+            <option>Tous</option>
+            <option>U13</option>
+            <option>Seniors</option>
+          </select>
+          <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+        </div>
+      </div>
+      <fieldset class="ws-view-switch ws-view-switch--compact">
+        <legend class="ws-visually-hidden">Vue des entraînements</legend>
+        <label class="ws-view-switch__segment">
+          <input class="ws-visually-hidden" type="radio" name="v-vue" value="table" checked />
+          <span class="ws-icon ws-icon--table ws-view-switch__icon" aria-hidden="true"></span>
+          <span class="ws-icon ws-icon--table-plein ws-view-switch__icon--chosen" aria-hidden="true"></span>
+          Table
+        </label>
+        <label class="ws-view-switch__segment">
+          <input class="ws-visually-hidden" type="radio" name="v-vue" value="calendrier" />
+          <span class="ws-icon ws-icon--calendar_month ws-view-switch__icon" aria-hidden="true"></span>
+          <span class="ws-icon ws-icon--calendar_month-plein ws-view-switch__icon--chosen" aria-hidden="true"></span>
+          Calendrier
+        </label>
+      </fieldset>
+    </div>
+    <button type="button" class="ws-button ws-button--quiet ws-button--compact" data-reset hidden>
+      <span class="ws-button__label">Effacer les filtres</span>
+    </button>
+  </form>
+</search>
+
 <!-- exemple etroite [fond] : Étroite : chaque contrôle prend toute la largeur, la recherche en tête -->
 <div style="max-width: 400px">
   <search class="ws-filter-bar">

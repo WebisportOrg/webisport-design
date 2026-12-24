@@ -1,0 +1,1268 @@
+<!-- exemple sections [large, bord, fond] : Un formulaire de plusieurs sections : l’en-tête au chrome, les Étapes à gauche ; pressez « Créer la fiche » pour voir ce qui manque -->
+<div class="ws-shell">
+  <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
+  <header class="ws-sidebar">
+    <div class="ws-sidebar__panel">
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <nav class="ws-sidebar__nav" aria-label="Navigation principale">
+        <ul class="ws-sidebar__entries">
+          <li>
+            <a class="ws-sidebar__entry" href="/accueil">
+              <span class="ws-icon ws-icon--home" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Accueil</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/inscriptions" aria-current="true">
+              <span class="ws-icon ws-icon--groups-plein" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Inscriptions</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/evenements">
+              <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Événements</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/paiements">
+              <span class="ws-icon ws-icon--payments" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Paiements</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <button type="button" class="ws-button ws-button--on-chrome ws-sidebar__assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+        <span class="ws-button__label">Ouvrir l’Assistant</span>
+      </button>
+      <div class="ws-sidebar__foot">
+        <p class="ws-sidebar__demo">Données fictives</p>
+        <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
+          <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+          <span class="ws-sidebar__label">Nadia Ferrand</span>
+        </button>
+        <div class="ws-menu" id="personne-menu" popover role="menu" aria-labelledby="personne">
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+            <span class="ws-icon ws-icon--logout" aria-hidden="true"></span>
+            Se déconnecter
+          </button>
+        </div>
+        <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__fold" aria-expanded="true">
+          <span class="ws-icon ws-icon--left_panel_close" aria-hidden="true"></span>
+          <span class="ws-button__label">Replier la navigation</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-sidebar__bar">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir la navigation" aria-haspopup="dialog" data-open>
+        <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+      </button>
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir l’Assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog class="ws-sidebar__drawer" aria-label="Navigation principale">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Fermer la navigation" data-close>
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </dialog>
+  </header>
+  <main class="ws-shell__main ws-shell__main--flush" id="contenu" tabindex="-1">
+    <header class="ws-page-header ws-page-header--chrome">
+      <div class="ws-page-header__main">
+        <a class="ws-link ws-link--standalone ws-link--on-chrome ws-page-header__back" href="/inscriptions">
+          <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+          Inscriptions
+        </a>
+        <h1 class="ws-page-header__title" id="titre-formulaire">Ajouter un licencié</h1>
+        <p class="ws-page-header__line">Saison 2026-2027. Tous les Champs sont obligatoires, sauf mention contraire.</p>
+      </div>
+      <svg class="ws-page-header__bands" viewBox="0 0 96 70" aria-hidden="true">
+        <g class="ws-page-header__accent"><path d="M3.8 8.4 55.7 24" /><path d="M67.7 27.6h.01" /></g>
+        <path d="M13.4 34.3 67.2 50.4" /><path d="M79.2 54h.01" />
+        <path d="M3.8 60.2 61.4 77.5" /><path d="M73.4 81.1h.01" />
+      </svg>
+    </header>
+    <div class="ws-page-content">
+      <form class="ws-form ws-form--sections ws-stepper-form" aria-labelledby="titre-formulaire" data-done="Fiche de Lina Castel créée" novalidate>
+        <nav class="ws-card ws-stepper" aria-label="Sections du formulaire">
+          <ol class="ws-stepper__steps">
+            <li>
+              <a class="ws-stepper__step ws-stepper__step--done" href="#identite">
+                <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                <span class="ws-stepper__text" aria-hidden="true">
+                  <span class="ws-stepper__name">Identité</span>
+                  <span class="ws-stepper__note" hidden>à corriger</span>
+                </span>
+                <span class="ws-visually-hidden">Identité, faite</span>
+              </a>
+            </li>
+            <li>
+              <a class="ws-stepper__step ws-stepper__step--done" href="#licence">
+                <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                <span class="ws-stepper__text" aria-hidden="true">
+                  <span class="ws-stepper__name">Licence</span>
+                  <span class="ws-stepper__note" hidden>à corriger</span>
+                </span>
+                <span class="ws-visually-hidden">Licence, faite</span>
+              </a>
+            </li>
+            <li>
+              <a class="ws-stepper__step ws-stepper__step--upcoming" href="#contact">
+                <span class="ws-stepper__mark" aria-hidden="true">3</span>
+                <span class="ws-stepper__text" aria-hidden="true">
+                  <span class="ws-stepper__name">Contact</span>
+                  <span class="ws-stepper__note" hidden>à corriger</span>
+                </span>
+                <span class="ws-visually-hidden">Contact, à venir</span>
+              </a>
+            </li>
+            <li>
+              <a class="ws-stepper__step ws-stepper__step--upcoming" href="#adresse" aria-current="step">
+                <span class="ws-stepper__mark" aria-hidden="true">4</span>
+                <span class="ws-stepper__text" aria-hidden="true">
+                  <span class="ws-stepper__name">Adresse</span>
+                  <span class="ws-stepper__note" hidden>à corriger</span>
+                </span>
+                <span class="ws-visually-hidden">Adresse, étape courante</span>
+              </a>
+            </li>
+          </ol>
+        </nav>
+        <nav class="ws-stepper ws-stepper--folded" aria-label="Sections du formulaire">
+          <details class="ws-disclosure">
+            <summary class="ws-disclosure__summary">
+              <span class="ws-icon ws-icon--chevron_right ws-disclosure__chevron" aria-hidden="true"></span>
+              <span class="ws-disclosure__text"><span class="ws-disclosure__title">Étape 4 sur 4&nbsp;: Adresse</span></span>
+            </summary>
+            <div class="ws-disclosure__content">
+              <ol class="ws-stepper__steps">
+                <li>
+                  <a class="ws-stepper__step ws-stepper__step--done" href="#identite">
+                    <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                    <span class="ws-stepper__text" aria-hidden="true">
+                      <span class="ws-stepper__name">Identité</span>
+                      <span class="ws-stepper__note" hidden>à corriger</span>
+                    </span>
+                    <span class="ws-visually-hidden">Identité, faite</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="ws-stepper__step ws-stepper__step--done" href="#licence">
+                    <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                    <span class="ws-stepper__text" aria-hidden="true">
+                      <span class="ws-stepper__name">Licence</span>
+                      <span class="ws-stepper__note" hidden>à corriger</span>
+                    </span>
+                    <span class="ws-visually-hidden">Licence, faite</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="ws-stepper__step ws-stepper__step--upcoming" href="#contact">
+                    <span class="ws-stepper__mark" aria-hidden="true">3</span>
+                    <span class="ws-stepper__text" aria-hidden="true">
+                      <span class="ws-stepper__name">Contact</span>
+                      <span class="ws-stepper__note" hidden>à corriger</span>
+                    </span>
+                    <span class="ws-visually-hidden">Contact, à venir</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="ws-stepper__step ws-stepper__step--upcoming" href="#adresse" aria-current="step">
+                    <span class="ws-stepper__mark" aria-hidden="true">4</span>
+                    <span class="ws-stepper__text" aria-hidden="true">
+                      <span class="ws-stepper__name">Adresse</span>
+                      <span class="ws-stepper__note" hidden>à corriger</span>
+                    </span>
+                    <span class="ws-visually-hidden">Adresse, étape courante</span>
+                  </a>
+                </li>
+              </ol>
+            </div>
+          </details>
+        </nav>
+        <div class="ws-form__column">
+          <div class="ws-notice ws-notice--error" tabindex="-1" data-summary hidden>
+            <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+            <div class="ws-notice__body">
+              <p class="ws-notice__title">1 erreur à corriger</p>
+              <ul class="ws-form__errors">
+              </ul>
+            </div>
+          </div>
+          <section class="ws-card" aria-labelledby="identite">
+            <div class="ws-section-title ws-section-title--card ws-section-title--numbered">
+              <span class="ws-section-title__number" aria-hidden="true">1</span>
+              <h2 class="ws-section-title__text" id="identite" tabindex="-1">Identité</h2>
+            </div>
+            <div class="ws-form__fields">
+              <div class="ws-form__line ws-form__line--2">
+                <div class="ws-text-field">
+                  <label class="ws-field__label" for="nom">Nom</label>
+                  <input class="ws-text-field__input" id="nom" type="text" value="Castel" required autocomplete="off" aria-describedby="nom-erreur" />
+                  <p class="ws-field__error" id="nom-erreur" hidden>
+                    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                    Le nom manque&nbsp;: écrivez-le.
+                  </p>
+                </div>
+                <div class="ws-text-field">
+                  <label class="ws-field__label" for="prenom">Prénom</label>
+                  <input class="ws-text-field__input" id="prenom" type="text" value="Lina" required autocomplete="off" aria-describedby="prenom-erreur" />
+                  <p class="ws-field__error" id="prenom-erreur" hidden>
+                    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                    Le prénom manque&nbsp;: écrivez-le.
+                  </p>
+                </div>
+              </div>
+              <div class="ws-form__line ws-form__line--3">
+                <div class="ws-text-field">
+                  <label class="ws-field__label" for="naissance">Date de naissance</label>
+                  <input class="ws-text-field__input" id="naissance" type="date" value="2014-03-08" required aria-describedby="naissance-erreur" />
+                  <p class="ws-field__error" id="naissance-erreur" hidden>
+                    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                    La date de naissance manque&nbsp;: choisissez-la.
+                  </p>
+                </div>
+                <div class="ws-text-field">
+                  <label class="ws-field__label" for="ville-naissance">Ville de naissance</label>
+                  <input class="ws-text-field__input" id="ville-naissance" type="text" value="Valbourg" required aria-describedby="ville-naissance-erreur" />
+                  <p class="ws-field__error" id="ville-naissance-erreur" hidden>
+                    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                    La ville de naissance manque&nbsp;: écrivez-la.
+                  </p>
+                </div>
+                <div class="ws-select">
+                  <label class="ws-field__label" for="genre">Genre</label>
+                  <div class="ws-select__control">
+                    <select class="ws-select__input" id="genre">
+                      <option>Femme</option>
+                      <option>Homme</option>
+                    </select>
+                    <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ws-card" aria-labelledby="licence">
+            <div class="ws-section-title ws-section-title--card ws-section-title--numbered">
+              <span class="ws-section-title__number" aria-hidden="true">2</span>
+              <h2 class="ws-section-title__text" id="licence" tabindex="-1">Licence</h2>
+            </div>
+            <div class="ws-form__fields">
+              <fieldset class="ws-checkbox-group">
+                <legend class="ws-field__label">Catégories</legend>
+                <div class="ws-checkbox-group__options">
+                  <label class="ws-checkbox ws-checkbox--framed">
+                    <input class="ws-checkbox__input" type="checkbox" name="categories" value="u11" />
+                    U11
+                  </label>
+                  <label class="ws-checkbox ws-checkbox--framed">
+                    <input class="ws-checkbox__input" type="checkbox" name="categories" value="u13" checked />
+                    U13
+                  </label>
+                  <label class="ws-checkbox ws-checkbox--framed">
+                    <input class="ws-checkbox__input" type="checkbox" name="categories" value="u15" />
+                    U15
+                  </label>
+                  <label class="ws-checkbox ws-checkbox--framed">
+                    <input class="ws-checkbox__input" type="checkbox" name="categories" value="seniors" />
+                    Seniors
+                  </label>
+                </div>
+              </fieldset>
+              <div class="ws-form__line ws-form__line--2">
+                <div class="ws-select">
+                  <label class="ws-field__label" for="role">Rôle</label>
+                  <div class="ws-select__control">
+                    <select class="ws-select__input" id="role">
+                      <option>Joueur</option>
+                      <option>Éducateur</option>
+                      <option>Dirigeant</option>
+                    </select>
+                    <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <div class="ws-select">
+                  <label class="ws-field__label" for="nature">Nature de la demande</label>
+                  <div class="ws-select__control">
+                    <select class="ws-select__input" id="nature">
+                      <option>Nouvelle licence</option>
+                      <option>Renouvellement</option>
+                      <option>Changement de Club</option>
+                    </select>
+                    <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ws-card" aria-labelledby="contact">
+            <div class="ws-section-title ws-section-title--card ws-section-title--numbered">
+              <span class="ws-section-title__number" aria-hidden="true">3</span>
+              <h2 class="ws-section-title__text" id="contact" tabindex="-1">Contact</h2>
+            </div>
+            <div class="ws-form__fields">
+              <div class="ws-form__line ws-form__line--2">
+                <div class="ws-text-field">
+                  <label class="ws-field__label" for="email">E-mail (facultatif)</label>
+                  <input class="ws-text-field__input" id="email" type="email" autocomplete="off" aria-describedby="email-erreur" />
+                  <p class="ws-field__error" id="email-erreur" hidden>
+                    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                    L’adresse n’est pas complète&nbsp;: écrivez-la comme nom@example.com.
+                  </p>
+                </div>
+                <div class="ws-text-field">
+                  <label class="ws-field__label" for="telephone">Téléphone (facultatif)</label>
+                  <input class="ws-text-field__input" id="telephone" type="tel" autocomplete="off" />
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ws-card" aria-labelledby="adresse">
+            <div class="ws-section-title ws-section-title--card ws-section-title--numbered">
+              <span class="ws-section-title__number" aria-hidden="true">4</span>
+              <h2 class="ws-section-title__text" id="adresse" tabindex="-1">Adresse</h2>
+            </div>
+            <div class="ws-form__fields">
+              <div class="ws-text-field">
+                <label class="ws-field__label" for="rue">Adresse</label>
+                <input class="ws-text-field__input" id="rue" type="text" value="12 rue des Lilas" required autocomplete="off" aria-describedby="rue-erreur" />
+                <p class="ws-field__error" id="rue-erreur" hidden>
+                  <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                  L’adresse manque&nbsp;: écrivez-la.
+                </p>
+              </div>
+              <div class="ws-form__line ws-form__line--3">
+                <div class="ws-text-field">
+                  <label class="ws-field__label" for="code-postal">Code postal</label>
+                  <input class="ws-text-field__input" id="code-postal" type="text" value="0600" required inputmode="numeric" pattern="[0-9]{5}" autocomplete="off" aria-describedby="code-postal-erreur" />
+                  <p class="ws-field__error" id="code-postal-erreur" hidden>
+                    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                    Le code postal a 5 chiffres&nbsp;: complétez-le.
+                  </p>
+                </div>
+                <div class="ws-text-field">
+                  <label class="ws-field__label" for="ville">Ville</label>
+                  <input class="ws-text-field__input" id="ville" type="text" value="Valbourg" required autocomplete="off" aria-describedby="ville-erreur" />
+                  <p class="ws-field__error" id="ville-erreur" hidden>
+                    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                    La ville manque&nbsp;: écrivez-la.
+                  </p>
+                </div>
+                <div class="ws-select">
+                  <label class="ws-field__label" for="pays">Pays</label>
+                  <div class="ws-select__control">
+                    <select class="ws-select__input" id="pays">
+                      <option>France</option>
+                      <option>Belgique</option>
+                      <option>Suisse</option>
+                    </select>
+                    <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="ws-form__foot">
+            <div class="ws-form__buttons">
+              <button type="button" class="ws-button ws-button--secondary">
+                <span class="ws-button__label">Annuler</span>
+              </button>
+              <button type="submit" class="ws-button">
+                <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+                <span class="ws-button__label">Créer la fiche</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+  <div class="ws-toast-region" role="status"></div>
+</div>
+
+<!-- exemple telephone [telephone, bord, fond] : Au téléphone : les Étapes se replient en une ligne, et chaque Champ prend toute la largeur -->
+<div class="ws-shell">
+  <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
+  <header class="ws-sidebar">
+    <div class="ws-sidebar__panel">
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <nav class="ws-sidebar__nav" aria-label="Navigation principale">
+        <ul class="ws-sidebar__entries">
+          <li>
+            <a class="ws-sidebar__entry" href="/accueil">
+              <span class="ws-icon ws-icon--home" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Accueil</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/inscriptions" aria-current="true">
+              <span class="ws-icon ws-icon--groups-plein" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Inscriptions</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/evenements">
+              <span class="ws-icon ws-icon--event" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Événements</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/paiements">
+              <span class="ws-icon ws-icon--payments" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Paiements</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <button type="button" class="ws-button ws-button--on-chrome ws-sidebar__assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+        <span class="ws-button__label">Ouvrir l’Assistant</span>
+      </button>
+      <div class="ws-sidebar__foot">
+        <p class="ws-sidebar__demo">Données fictives</p>
+        <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
+          <span class="ws-avatar ws-avatar--32" aria-hidden="true">NF</span>
+          <span class="ws-sidebar__label">Nadia Ferrand</span>
+        </button>
+        <div class="ws-menu" id="personne-menu" popover role="menu" aria-labelledby="personne">
+          <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+            <span class="ws-icon ws-icon--logout" aria-hidden="true"></span>
+            Se déconnecter
+          </button>
+        </div>
+        <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__fold" aria-expanded="true">
+          <span class="ws-icon ws-icon--left_panel_close" aria-hidden="true"></span>
+          <span class="ws-button__label">Replier la navigation</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-sidebar__bar">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir la navigation" aria-haspopup="dialog" data-open>
+        <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+      </button>
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.support}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.support}}</span>
+      </a>
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir l’Assistant">
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog class="ws-sidebar__drawer" aria-label="Navigation principale">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Fermer la navigation" data-close>
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </dialog>
+  </header>
+  <main class="ws-shell__main ws-shell__main--flush" id="contenu" tabindex="-1">
+    <header class="ws-page-header ws-page-header--chrome">
+      <div class="ws-page-header__main">
+        <a class="ws-link ws-link--standalone ws-link--on-chrome ws-page-header__back" href="/inscriptions">
+          <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+          Inscriptions
+        </a>
+        <h1 class="ws-page-header__title" id="titre-formulaire">Ajouter un licencié</h1>
+        <p class="ws-page-header__line">Saison 2026-2027. Tous les Champs sont obligatoires, sauf mention contraire.</p>
+      </div>
+      <svg class="ws-page-header__bands" viewBox="0 0 96 70" aria-hidden="true">
+        <g class="ws-page-header__accent"><path d="M3.8 8.4 55.7 24" /><path d="M67.7 27.6h.01" /></g>
+        <path d="M13.4 34.3 67.2 50.4" /><path d="M79.2 54h.01" />
+        <path d="M3.8 60.2 61.4 77.5" /><path d="M73.4 81.1h.01" />
+      </svg>
+    </header>
+    <div class="ws-page-content">
+      <form class="ws-form ws-form--sections ws-stepper-form" aria-labelledby="titre-formulaire" data-done="Fiche de Lina Castel créée" novalidate>
+        <nav class="ws-card ws-stepper" aria-label="Sections du formulaire">
+          <ol class="ws-stepper__steps">
+            <li>
+              <a class="ws-stepper__step ws-stepper__step--done" href="#identite">
+                <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                <span class="ws-stepper__text" aria-hidden="true">
+                  <span class="ws-stepper__name">Identité</span>
+                  <span class="ws-stepper__note" hidden>à corriger</span>
+                </span>
+                <span class="ws-visually-hidden">Identité, faite</span>
+              </a>
+            </li>
+            <li>
+              <a class="ws-stepper__step ws-stepper__step--upcoming" href="#licence" aria-current="step">
+                <span class="ws-stepper__mark" aria-hidden="true">2</span>
+                <span class="ws-stepper__text" aria-hidden="true">
+                  <span class="ws-stepper__name">Licence</span>
+                  <span class="ws-stepper__note" hidden>à corriger</span>
+                </span>
+                <span class="ws-visually-hidden">Licence, étape courante</span>
+              </a>
+            </li>
+          </ol>
+        </nav>
+        <nav class="ws-stepper ws-stepper--folded" aria-label="Sections du formulaire">
+          <details class="ws-disclosure">
+            <summary class="ws-disclosure__summary">
+              <span class="ws-icon ws-icon--chevron_right ws-disclosure__chevron" aria-hidden="true"></span>
+              <span class="ws-disclosure__text"><span class="ws-disclosure__title">Étape 2 sur 2&nbsp;: Licence</span></span>
+            </summary>
+            <div class="ws-disclosure__content">
+              <ol class="ws-stepper__steps">
+                <li>
+                  <a class="ws-stepper__step ws-stepper__step--done" href="#identite">
+                    <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                    <span class="ws-stepper__text" aria-hidden="true">
+                      <span class="ws-stepper__name">Identité</span>
+                      <span class="ws-stepper__note" hidden>à corriger</span>
+                    </span>
+                    <span class="ws-visually-hidden">Identité, faite</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="ws-stepper__step ws-stepper__step--upcoming" href="#licence" aria-current="step">
+                    <span class="ws-stepper__mark" aria-hidden="true">2</span>
+                    <span class="ws-stepper__text" aria-hidden="true">
+                      <span class="ws-stepper__name">Licence</span>
+                      <span class="ws-stepper__note" hidden>à corriger</span>
+                    </span>
+                    <span class="ws-visually-hidden">Licence, étape courante</span>
+                  </a>
+                </li>
+              </ol>
+            </div>
+          </details>
+        </nav>
+        <div class="ws-form__column">
+          <div class="ws-notice ws-notice--error" tabindex="-1" data-summary hidden>
+            <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+            <div class="ws-notice__body">
+              <p class="ws-notice__title">1 erreur à corriger</p>
+              <ul class="ws-form__errors">
+              </ul>
+            </div>
+          </div>
+          <section class="ws-card" aria-labelledby="identite">
+            <div class="ws-section-title ws-section-title--card ws-section-title--numbered">
+              <span class="ws-section-title__number" aria-hidden="true">1</span>
+              <h2 class="ws-section-title__text" id="identite" tabindex="-1">Identité</h2>
+            </div>
+            <div class="ws-form__fields">
+              <div class="ws-form__line ws-form__line--2">
+                <div class="ws-text-field">
+                  <label class="ws-field__label" for="nom">Nom</label>
+                  <input class="ws-text-field__input" id="nom" type="text" value="Castel" required autocomplete="off" aria-describedby="nom-erreur" />
+                  <p class="ws-field__error" id="nom-erreur" hidden>
+                    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                    Le nom manque&nbsp;: écrivez-le.
+                  </p>
+                </div>
+                <div class="ws-text-field">
+                  <label class="ws-field__label" for="prenom">Prénom</label>
+                  <input class="ws-text-field__input" id="prenom" type="text" value="Lina" required autocomplete="off" aria-describedby="prenom-erreur" />
+                  <p class="ws-field__error" id="prenom-erreur" hidden>
+                    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                    Le prénom manque&nbsp;: écrivez-le.
+                  </p>
+                </div>
+              </div>
+              <div class="ws-form__line ws-form__line--3">
+                <div class="ws-text-field">
+                  <label class="ws-field__label" for="naissance">Date de naissance</label>
+                  <input class="ws-text-field__input" id="naissance" type="date" value="2014-03-08" required aria-describedby="naissance-erreur" />
+                  <p class="ws-field__error" id="naissance-erreur" hidden>
+                    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                    La date de naissance manque&nbsp;: choisissez-la.
+                  </p>
+                </div>
+                <div class="ws-text-field">
+                  <label class="ws-field__label" for="ville-naissance">Ville de naissance</label>
+                  <input class="ws-text-field__input" id="ville-naissance" type="text" value="Valbourg" required aria-describedby="ville-naissance-erreur" />
+                  <p class="ws-field__error" id="ville-naissance-erreur" hidden>
+                    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                    La ville de naissance manque&nbsp;: écrivez-la.
+                  </p>
+                </div>
+                <div class="ws-select">
+                  <label class="ws-field__label" for="genre">Genre</label>
+                  <div class="ws-select__control">
+                    <select class="ws-select__input" id="genre">
+                      <option>Femme</option>
+                      <option>Homme</option>
+                    </select>
+                    <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ws-card" aria-labelledby="licence">
+            <div class="ws-section-title ws-section-title--card ws-section-title--numbered">
+              <span class="ws-section-title__number" aria-hidden="true">2</span>
+              <h2 class="ws-section-title__text" id="licence" tabindex="-1">Licence</h2>
+            </div>
+            <div class="ws-form__fields">
+              <fieldset class="ws-checkbox-group">
+                <legend class="ws-field__label">Catégories</legend>
+                <div class="ws-checkbox-group__options">
+                  <label class="ws-checkbox ws-checkbox--framed">
+                    <input class="ws-checkbox__input" type="checkbox" name="categories" value="u11" />
+                    U11
+                  </label>
+                  <label class="ws-checkbox ws-checkbox--framed">
+                    <input class="ws-checkbox__input" type="checkbox" name="categories" value="u13" checked />
+                    U13
+                  </label>
+                  <label class="ws-checkbox ws-checkbox--framed">
+                    <input class="ws-checkbox__input" type="checkbox" name="categories" value="u15" />
+                    U15
+                  </label>
+                  <label class="ws-checkbox ws-checkbox--framed">
+                    <input class="ws-checkbox__input" type="checkbox" name="categories" value="seniors" />
+                    Seniors
+                  </label>
+                </div>
+              </fieldset>
+              <div class="ws-form__line ws-form__line--2">
+                <div class="ws-select">
+                  <label class="ws-field__label" for="role">Rôle</label>
+                  <div class="ws-select__control">
+                    <select class="ws-select__input" id="role">
+                      <option>Joueur</option>
+                      <option>Éducateur</option>
+                      <option>Dirigeant</option>
+                    </select>
+                    <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <div class="ws-select">
+                  <label class="ws-field__label" for="nature">Nature de la demande</label>
+                  <div class="ws-select__control">
+                    <select class="ws-select__input" id="nature">
+                      <option>Nouvelle licence</option>
+                      <option>Renouvellement</option>
+                      <option>Changement de Club</option>
+                    </select>
+                    <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="ws-form__foot">
+            <div class="ws-form__buttons">
+              <button type="submit" class="ws-button">
+                <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+                <span class="ws-button__label">Créer la fiche</span>
+              </button>
+              <button type="button" class="ws-button ws-button--secondary">
+                <span class="ws-button__label">Annuler</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+  <div class="ws-toast-region" role="status"></div>
+</div>
+
+<!-- exemple une-section [large, bord, fond] : Une seule section, enregistrée au fil de la saisie : ni numéro ni Étapes ; envoyez-la sans le tarif des Seniors -->
+<div class="ws-shell ws-shell--single">
+  <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
+  <header class="ws-shell__bar">
+    <a class="ws-sidebar__brand" href="/" aria-label="{{identite.nom}}, accueil">
+      <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+      <span class="ws-sidebar__name">{{identite.nom}}</span>
+    </a>
+    <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
+      Nadia Ferrand
+      <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+    </button>
+    <div class="ws-menu ws-menu--end" id="personne-menu" popover role="menu" aria-labelledby="personne">
+      <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+        <span class="ws-icon ws-icon--logout" aria-hidden="true"></span>
+        Se déconnecter
+      </button>
+    </div>
+  </header>
+  <main class="ws-shell__main" id="contenu" tabindex="-1">
+    <header class="ws-page-header">
+      <div class="ws-page-header__main">
+        <a class="ws-link ws-link--standalone ws-page-header__back" href="/actions">
+          <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+          Toutes vos actions
+        </a>
+        <h1 class="ws-page-header__title" id="titre-formulaire">Remplir la grille des cotisations</h1>
+        <div class="ws-page-header__line">
+          <span class="ws-status ws-status--error">
+            <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+            En retard
+          </span>
+          <span class="ws-tag">Kit d’entrée</span>
+        </div>
+      </div>
+    </header>
+    <form class="ws-form ws-form--sections" aria-labelledby="titre-formulaire" data-done="Cotisations envoyées à Webisport" novalidate>
+      <div class="ws-form__column">
+        <div class="ws-notice ws-notice--error" tabindex="-1" data-summary hidden>
+          <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+          <div class="ws-notice__body">
+            <p class="ws-notice__title">1 erreur à corriger</p>
+            <ul class="ws-form__errors">
+            </ul>
+          </div>
+        </div>
+        <section class="ws-card" aria-labelledby="attente">
+          <div class="ws-section-title ws-section-title--card">
+            <h2 class="ws-section-title__text" id="attente">Ce qu’on attend</h2>
+          </div>
+          <div class="ws-definition-list">
+            <dl class="ws-definition-list__pairs">
+              <div class="ws-definition-list__pair">
+                <dt class="ws-definition-list__term">Ce qu’on attend</dt>
+                <dd class="ws-definition-list__value">Le tarif de chaque catégorie, et en combien de fois il se paie.</dd>
+              </div>
+              <div class="ws-definition-list__pair">
+                <dt class="ws-definition-list__term">Pourquoi</dt>
+                <dd class="ws-definition-list__value">L’app le montre aux Parents avant l’inscription.</dd>
+              </div>
+              <div class="ws-definition-list__pair">
+                <dt class="ws-definition-list__term">Combien de temps</dt>
+                <dd class="ws-definition-list__value">Dix minutes, avec la grille votée en assemblée.</dd>
+              </div>
+              <div class="ws-definition-list__pair">
+                <dt class="ws-definition-list__term">Exemple</dt>
+                <dd class="ws-definition-list__value">U11 – U13, 170&nbsp;€, en 3 fois</dd>
+              </div>
+            </dl>
+          </div>
+          <p class="ws-form__guide"><a class="ws-link ws-link--standalone" href="/guides/cotisations">Guide pas à pas&nbsp;: la grille des cotisations</a></p>
+        </section>
+        <section class="ws-card" aria-labelledby="cotisations">
+          <div class="ws-section-title ws-section-title--card">
+            <h2 class="ws-section-title__text" id="cotisations">Cotisations</h2>
+          </div>
+          <div class="ws-card__body">
+            <div class="ws-editable-grid">
+              <table class="ws-editable-grid__table" role="table">
+                <caption class="ws-editable-grid__caption">Grille des cotisations, saison 2026-2027</caption>
+                <thead class="ws-editable-grid__head" role="rowgroup">
+                  <tr role="row">
+                    <th class="ws-editable-grid__header" scope="col" role="columnheader" id="cot-categorie">Catégorie</th>
+                    <th class="ws-editable-grid__header" scope="col" role="columnheader" id="cot-annees">Années de naissance</th>
+                    <th class="ws-editable-grid__header" scope="col" role="columnheader" id="cot-tarif">Tarif (€)</th>
+                    <th class="ws-editable-grid__header" scope="col" role="columnheader" id="cot-paiement">Paiement en</th>
+                    <td class="ws-editable-grid__header" role="cell"></td>
+                  </tr>
+                </thead>
+                <tbody role="rowgroup">
+                  <tr class="ws-editable-grid__row" role="row">
+                    <td class="ws-editable-grid__cell" role="cell">
+                      <div class="ws-text-field ws-text-field--compact">
+                        <label class="ws-field__label" for="cot-categorie-1" aria-hidden="true">Catégorie</label>
+                        <input class="ws-text-field__input" id="cot-categorie-1" type="text" value="U7 – U9" aria-labelledby="cot-categorie cot-ligne-1" />
+                      </div>
+                    </td>
+                    <td class="ws-editable-grid__cell" role="cell">
+                      <div class="ws-text-field ws-text-field--compact">
+                        <label class="ws-field__label" for="cot-annees-1" aria-hidden="true">Années de naissance</label>
+                        <input class="ws-text-field__input" id="cot-annees-1" type="text" value="2018 – 2020" aria-labelledby="cot-annees cot-ligne-1" />
+                      </div>
+                    </td>
+                    <td class="ws-editable-grid__cell" role="cell">
+                      <div class="ws-text-field ws-text-field--compact">
+                        <label class="ws-field__label" for="cot-tarif-1" aria-hidden="true">Tarif (€)</label>
+                        <input class="ws-text-field__input" id="cot-tarif-1" type="text" inputmode="numeric" value="150" required data-error="Il manque 1 tarif" aria-labelledby="cot-tarif cot-ligne-1" />
+                      </div>
+                    </td>
+                    <td class="ws-editable-grid__cell" role="cell">
+                      <div class="ws-select ws-select--compact">
+                        <label class="ws-field__label" for="cot-paiement-1" aria-hidden="true">Paiement en</label>
+                        <div class="ws-select__control">
+                          <select class="ws-select__input" id="cot-paiement-1" aria-labelledby="cot-paiement cot-ligne-1">
+                            <option>1 fois</option>
+                            <option selected>3 fois</option>
+                            <option>4 fois</option>
+                          </select>
+                          <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
+                      <span id="cot-ligne-1" hidden>U7 – U9</span>
+                      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne U7 – U9" data-remove>
+                        <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class="ws-editable-grid__row" role="row">
+                    <td class="ws-editable-grid__cell" role="cell">
+                      <div class="ws-text-field ws-text-field--compact">
+                        <label class="ws-field__label" for="cot-categorie-2" aria-hidden="true">Catégorie</label>
+                        <input class="ws-text-field__input" id="cot-categorie-2" type="text" value="U11 – U13" aria-labelledby="cot-categorie cot-ligne-2" />
+                      </div>
+                    </td>
+                    <td class="ws-editable-grid__cell" role="cell">
+                      <div class="ws-text-field ws-text-field--compact">
+                        <label class="ws-field__label" for="cot-annees-2" aria-hidden="true">Années de naissance</label>
+                        <input class="ws-text-field__input" id="cot-annees-2" type="text" value="2014 – 2017" aria-labelledby="cot-annees cot-ligne-2" />
+                      </div>
+                    </td>
+                    <td class="ws-editable-grid__cell" role="cell">
+                      <div class="ws-text-field ws-text-field--compact">
+                        <label class="ws-field__label" for="cot-tarif-2" aria-hidden="true">Tarif (€)</label>
+                        <input class="ws-text-field__input" id="cot-tarif-2" type="text" inputmode="numeric" value="170" required data-error="Il manque 1 tarif" aria-labelledby="cot-tarif cot-ligne-2" />
+                      </div>
+                    </td>
+                    <td class="ws-editable-grid__cell" role="cell">
+                      <div class="ws-select ws-select--compact">
+                        <label class="ws-field__label" for="cot-paiement-2" aria-hidden="true">Paiement en</label>
+                        <div class="ws-select__control">
+                          <select class="ws-select__input" id="cot-paiement-2" aria-labelledby="cot-paiement cot-ligne-2">
+                            <option>1 fois</option>
+                            <option selected>3 fois</option>
+                            <option>4 fois</option>
+                          </select>
+                          <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
+                      <span id="cot-ligne-2" hidden>U11 – U13</span>
+                      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne U11 – U13" data-remove>
+                        <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class="ws-editable-grid__row" role="row">
+                    <td class="ws-editable-grid__cell" role="cell">
+                      <div class="ws-text-field ws-text-field--compact">
+                        <label class="ws-field__label" for="cot-categorie-3" aria-hidden="true">Catégorie</label>
+                        <input class="ws-text-field__input" id="cot-categorie-3" type="text" value="Seniors" aria-labelledby="cot-categorie cot-ligne-3" />
+                      </div>
+                    </td>
+                    <td class="ws-editable-grid__cell" role="cell">
+                      <div class="ws-text-field ws-text-field--compact">
+                        <label class="ws-field__label" for="cot-annees-3" aria-hidden="true">Années de naissance</label>
+                        <input class="ws-text-field__input" id="cot-annees-3" type="text" value="2008 et avant" aria-labelledby="cot-annees cot-ligne-3" />
+                      </div>
+                    </td>
+                    <td class="ws-editable-grid__cell" role="cell">
+                      <div class="ws-text-field ws-text-field--compact">
+                        <label class="ws-field__label" for="cot-tarif-3" aria-hidden="true">Tarif (€)</label>
+                        <input class="ws-text-field__input" id="cot-tarif-3" type="text" inputmode="numeric" required data-error="Il manque 1 tarif" aria-labelledby="cot-tarif cot-ligne-3" />
+                      </div>
+                    </td>
+                    <td class="ws-editable-grid__cell" role="cell">
+                      <div class="ws-select ws-select--compact">
+                        <label class="ws-field__label" for="cot-paiement-3" aria-hidden="true">Paiement en</label>
+                        <div class="ws-select__control">
+                          <select class="ws-select__input" id="cot-paiement-3" aria-labelledby="cot-paiement cot-ligne-3">
+                            <option selected>1 fois</option>
+                            <option>3 fois</option>
+                            <option>4 fois</option>
+                          </select>
+                          <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
+                      <span id="cot-ligne-3" hidden>Seniors</span>
+                      <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne Seniors" data-remove>
+                        <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="ws-editable-grid__foot">
+                <button type="button" class="ws-button ws-button--secondary" data-add>
+                  <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+                  <span class="ws-button__label">Ajouter une catégorie</span>
+                </button>
+              </div>
+              <span class="ws-visually-hidden" role="status"></span>
+            </div>
+            <div class="ws-text-field ws-text-field--multiline">
+              <label class="ws-field__label" for="reductions">Réductions (facultatif)</label>
+              <textarea class="ws-text-field__input" id="reductions" rows="3" aria-describedby="reductions-aide"></textarea>
+              <p class="ws-field__help" id="reductions-aide">Une fratrie, un Dirigeant qui joue&nbsp;: dites la règle en une phrase.</p>
+            </div>
+          </div>
+        </section>
+        <div class="ws-form__foot">
+          <div class="ws-form__buttons">
+            <div class="ws-form__state" data-autosave data-saved="Enregistré à l’instant" data-scope=".ws-form">
+              <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+              <span data-saving hidden>Enregistrement…</span>
+              <span role="status">Enregistré à l’instant</span>
+              <button type="button" class="ws-button ws-button--quiet ws-button--compact">
+                <span class="ws-button__label">Réessayer</span>
+              </button>
+            </div>
+            <button type="submit" class="ws-button">
+              <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+              <span class="ws-button__label">Envoyer à Webisport</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </main>
+  <div class="ws-toast-region" role="status"></div>
+</div>
+
+<!-- exemple a-corriger [large, bord, fond] : Renvoyé par l’équipe : sa remarque en tête, et le Champ qu’elle vise en erreur -->
+<div class="ws-shell ws-shell--single">
+  <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
+  <header class="ws-shell__bar">
+    <a class="ws-sidebar__brand" href="/" aria-label="{{identite.nom}}, accueil">
+      <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+      <span class="ws-sidebar__name">{{identite.nom}}</span>
+    </a>
+    <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
+      Nadia Ferrand
+      <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+    </button>
+    <div class="ws-menu ws-menu--end" id="personne-menu" popover role="menu" aria-labelledby="personne">
+      <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+        <span class="ws-icon ws-icon--logout" aria-hidden="true"></span>
+        Se déconnecter
+      </button>
+    </div>
+  </header>
+  <main class="ws-shell__main ws-shell__main--flush" id="contenu" tabindex="-1">
+    <header class="ws-page-header ws-page-header--chrome">
+      <div class="ws-page-header__main">
+        <a class="ws-link ws-link--standalone ws-link--on-chrome ws-page-header__back" href="/actions">
+          <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+          Toutes vos actions
+        </a>
+        <h1 class="ws-page-header__title" id="titre-formulaire">Informations légales</h1>
+        <div class="ws-page-header__line">
+          <span class="ws-status ws-status--warning">
+            <span class="ws-icon ws-icon--warning" aria-hidden="true"></span>
+            À corriger
+          </span>
+          <span class="ws-tag">Kit d’entrée</span>
+        </div>
+      </div>
+      <svg class="ws-page-header__bands" viewBox="0 0 96 70" aria-hidden="true">
+        <g class="ws-page-header__accent"><path d="M3.8 8.4 55.7 24" /><path d="M67.7 27.6h.01" /></g>
+        <path d="M13.4 34.3 67.2 50.4" /><path d="M79.2 54h.01" />
+        <path d="M3.8 60.2 61.4 77.5" /><path d="M73.4 81.1h.01" />
+      </svg>
+    </header>
+    <div class="ws-page-content">
+      <div class="ws-notice ws-notice--warning">
+        <span class="ws-icon ws-icon--warning ws-notice__icon" aria-hidden="true"></span>
+        <div class="ws-notice__body">
+          <p class="ws-notice__title">À corriger</p>
+          <p>Le numéro RNA commence par W suivi de 9 chiffres&nbsp;: celui saisi en a 8. Il figure sur le récépissé de la préfecture.</p>
+        </div>
+      </div>
+      <form class="ws-form ws-form--sections ws-stepper-form" aria-labelledby="titre-formulaire" data-done="Informations légales envoyées à Webisport" novalidate>
+        <nav class="ws-card ws-stepper" aria-label="Sections du formulaire">
+          <ol class="ws-stepper__steps">
+            <li>
+              <a class="ws-stepper__step ws-stepper__step--invalid" href="#association" aria-current="step">
+                <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--error"></span></span>
+                <span class="ws-stepper__text" aria-hidden="true">
+                  <span class="ws-stepper__name">Association</span>
+                  <span class="ws-stepper__note">à corriger</span>
+                </span>
+                <span class="ws-visually-hidden">Association, étape courante, à corriger</span>
+              </a>
+            </li>
+            <li>
+              <a class="ws-stepper__step ws-stepper__step--done" href="#siege">
+                <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                <span class="ws-stepper__text" aria-hidden="true">
+                  <span class="ws-stepper__name">Siège</span>
+                  <span class="ws-stepper__note" hidden>à corriger</span>
+                </span>
+                <span class="ws-visually-hidden">Siège, faite</span>
+              </a>
+            </li>
+          </ol>
+        </nav>
+        <nav class="ws-stepper ws-stepper--folded" aria-label="Sections du formulaire">
+          <details class="ws-disclosure">
+            <summary class="ws-disclosure__summary">
+              <span class="ws-icon ws-icon--chevron_right ws-disclosure__chevron" aria-hidden="true"></span>
+              <span class="ws-disclosure__text"><span class="ws-disclosure__title">Étape 1 sur 2&nbsp;: Association</span></span>
+            </summary>
+            <div class="ws-disclosure__content">
+              <ol class="ws-stepper__steps">
+                <li>
+                  <a class="ws-stepper__step ws-stepper__step--invalid" href="#association" aria-current="step">
+                    <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--error"></span></span>
+                    <span class="ws-stepper__text" aria-hidden="true">
+                      <span class="ws-stepper__name">Association</span>
+                      <span class="ws-stepper__note">à corriger</span>
+                    </span>
+                    <span class="ws-visually-hidden">Association, étape courante, à corriger</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="ws-stepper__step ws-stepper__step--done" href="#siege">
+                    <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                    <span class="ws-stepper__text" aria-hidden="true">
+                      <span class="ws-stepper__name">Siège</span>
+                      <span class="ws-stepper__note" hidden>à corriger</span>
+                    </span>
+                    <span class="ws-visually-hidden">Siège, faite</span>
+                  </a>
+                </li>
+              </ol>
+            </div>
+          </details>
+        </nav>
+        <div class="ws-form__column">
+          <div class="ws-notice ws-notice--error" tabindex="-1" data-summary hidden>
+            <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+            <div class="ws-notice__body">
+              <p class="ws-notice__title">1 erreur à corriger</p>
+              <ul class="ws-form__errors">
+              </ul>
+            </div>
+          </div>
+          <section class="ws-card" aria-labelledby="association">
+            <div class="ws-section-title ws-section-title--card ws-section-title--numbered">
+              <span class="ws-section-title__number" aria-hidden="true">1</span>
+              <h2 class="ws-section-title__text" id="association" tabindex="-1">Association</h2>
+            </div>
+            <div class="ws-form__fields">
+              <div class="ws-text-field">
+                <label class="ws-field__label" for="association-nom">Nom de l’association</label>
+                <input class="ws-text-field__input" id="association-nom" type="text" value="FC Exemple" required aria-describedby="association-nom-erreur" />
+                <p class="ws-field__error" id="association-nom-erreur" hidden>
+                  <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                  Le nom manque&nbsp;: écrivez-le.
+                </p>
+              </div>
+              <div class="ws-text-field">
+                <label class="ws-field__label" for="rna">Numéro RNA</label>
+                <input class="ws-text-field__input" id="rna" type="text" value="W06200123" required pattern="W[0-9]{9}" aria-describedby="rna-erreur" aria-invalid="true" />
+                <p class="ws-field__error" id="rna-erreur">
+                  <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                  Le numéro RNA commence par W suivi de 9 chiffres&nbsp;: celui saisi en a 8. Il figure sur le récépissé de la préfecture.
+                </p>
+              </div>
+            </div>
+          </section>
+          <section class="ws-card" aria-labelledby="siege">
+            <div class="ws-section-title ws-section-title--card ws-section-title--numbered">
+              <span class="ws-section-title__number" aria-hidden="true">2</span>
+              <h2 class="ws-section-title__text" id="siege" tabindex="-1">Siège</h2>
+            </div>
+            <div class="ws-form__fields">
+              <div class="ws-text-field">
+                <label class="ws-field__label" for="siege-rue">Adresse du siège</label>
+                <input class="ws-text-field__input" id="siege-rue" type="text" value="3 allée du Stade" required aria-describedby="siege-rue-erreur" />
+                <p class="ws-field__error" id="siege-rue-erreur" hidden>
+                  <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                  L’adresse manque&nbsp;: écrivez-la.
+                </p>
+              </div>
+              <div class="ws-form__line ws-form__line--2">
+                <div class="ws-text-field">
+                  <label class="ws-field__label" for="siege-cp">Code postal</label>
+                  <input class="ws-text-field__input" id="siege-cp" type="text" value="06000" required inputmode="numeric" pattern="[0-9]{5}" aria-describedby="siege-cp-erreur" />
+                  <p class="ws-field__error" id="siege-cp-erreur" hidden>
+                    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                    Le code postal a 5 chiffres&nbsp;: complétez-le.
+                  </p>
+                </div>
+                <div class="ws-text-field">
+                  <label class="ws-field__label" for="siege-ville">Ville</label>
+                  <input class="ws-text-field__input" id="siege-ville" type="text" value="Valbourg" required aria-describedby="siege-ville-erreur" />
+                  <p class="ws-field__error" id="siege-ville-erreur" hidden>
+                    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                    La ville manque&nbsp;: écrivez-la.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="ws-form__foot">
+            <div class="ws-form__buttons">
+              <div class="ws-form__state" data-autosave data-saved="Enregistré à l’instant" data-scope=".ws-form">
+                <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+                <span data-saving hidden>Enregistrement…</span>
+                <span role="status">Enregistré le 14&nbsp;déc. à 21&nbsp;h&nbsp;12</span>
+                <button type="button" class="ws-button ws-button--quiet ws-button--compact">
+                  <span class="ws-button__label">Réessayer</span>
+                </button>
+              </div>
+              <button type="submit" class="ws-button">
+                <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+                <span class="ws-button__label">Envoyer à Webisport</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+  <div class="ws-toast-region" role="status"></div>
+</div>
+
+<!-- exemple lecture [large, bord, fond] : Envoyé, il se lit seulement, jusqu’au retour de l’équipe -->
+<div class="ws-shell ws-shell--single">
+  <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
+  <header class="ws-shell__bar">
+    <a class="ws-sidebar__brand" href="/" aria-label="{{identite.nom}}, accueil">
+      <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+      <span class="ws-sidebar__name">{{identite.nom}}</span>
+    </a>
+    <button type="button" class="ws-sidebar__person" id="personne" popovertarget="personne-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="personne-menu">
+      Nadia Ferrand
+      <span class="ws-icon ws-icon--expand_more" aria-hidden="true"></span>
+    </button>
+    <div class="ws-menu ws-menu--end" id="personne-menu" popover role="menu" aria-labelledby="personne">
+      <button type="button" class="ws-menu__item" role="menuitem" tabindex="-1">
+        <span class="ws-icon ws-icon--logout" aria-hidden="true"></span>
+        Se déconnecter
+      </button>
+    </div>
+  </header>
+  <main class="ws-shell__main ws-shell__main--flush" id="contenu" tabindex="-1">
+    <header class="ws-page-header ws-page-header--chrome">
+      <div class="ws-page-header__main">
+        <a class="ws-link ws-link--standalone ws-link--on-chrome ws-page-header__back" href="/actions">
+          <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+          Toutes vos actions
+        </a>
+        <h1 class="ws-page-header__title" id="titre-formulaire">Informations légales</h1>
+        <div class="ws-page-header__line">
+          <span class="ws-status ws-status--success">
+            <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+            Envoyé
+          </span>
+          <span class="ws-tag">Kit d’entrée</span>
+        </div>
+      </div>
+      <svg class="ws-page-header__bands" viewBox="0 0 96 70" aria-hidden="true">
+        <g class="ws-page-header__accent"><path d="M3.8 8.4 55.7 24" /><path d="M67.7 27.6h.01" /></g>
+        <path d="M13.4 34.3 67.2 50.4" /><path d="M79.2 54h.01" />
+        <path d="M3.8 60.2 61.4 77.5" /><path d="M73.4 81.1h.01" />
+      </svg>
+    </header>
+    <div class="ws-page-content">
+      <div class="ws-form ws-form--sections">
+        <nav class="ws-card ws-stepper" aria-label="Sections du formulaire">
+          <ol class="ws-stepper__steps">
+            <li>
+              <a class="ws-stepper__step ws-stepper__step--done" href="#association" aria-current="step">
+                <span class="ws-stepper__mark" aria-hidden="true">1</span>
+                <span class="ws-stepper__text" aria-hidden="true">
+                  <span class="ws-stepper__name">Association</span>
+                  <span class="ws-stepper__note" hidden>à corriger</span>
+                </span>
+                <span class="ws-visually-hidden">Association, étape courante, faite</span>
+              </a>
+            </li>
+            <li>
+              <a class="ws-stepper__step ws-stepper__step--done" href="#siege">
+                <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                <span class="ws-stepper__text" aria-hidden="true">
+                  <span class="ws-stepper__name">Siège</span>
+                  <span class="ws-stepper__note" hidden>à corriger</span>
+                </span>
+                <span class="ws-visually-hidden">Siège, faite</span>
+              </a>
+            </li>
+          </ol>
+        </nav>
+        <nav class="ws-stepper ws-stepper--folded" aria-label="Sections du formulaire">
+          <details class="ws-disclosure">
+            <summary class="ws-disclosure__summary">
+              <span class="ws-icon ws-icon--chevron_right ws-disclosure__chevron" aria-hidden="true"></span>
+              <span class="ws-disclosure__text"><span class="ws-disclosure__title">Étape 1 sur 2&nbsp;: Association</span></span>
+            </summary>
+            <div class="ws-disclosure__content">
+              <ol class="ws-stepper__steps">
+                <li>
+                  <a class="ws-stepper__step ws-stepper__step--done" href="#association" aria-current="step">
+                    <span class="ws-stepper__mark" aria-hidden="true">1</span>
+                    <span class="ws-stepper__text" aria-hidden="true">
+                      <span class="ws-stepper__name">Association</span>
+                      <span class="ws-stepper__note" hidden>à corriger</span>
+                    </span>
+                    <span class="ws-visually-hidden">Association, étape courante, faite</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="ws-stepper__step ws-stepper__step--done" href="#siege">
+                    <span class="ws-stepper__mark" aria-hidden="true"><span class="ws-icon ws-icon--check"></span></span>
+                    <span class="ws-stepper__text" aria-hidden="true">
+                      <span class="ws-stepper__name">Siège</span>
+                      <span class="ws-stepper__note" hidden>à corriger</span>
+                    </span>
+                    <span class="ws-visually-hidden">Siège, faite</span>
+                  </a>
+                </li>
+              </ol>
+            </div>
+          </details>
+        </nav>
+        <div class="ws-form__column">
+          <div class="ws-notice">
+            <span class="ws-icon ws-icon--info ws-notice__icon" aria-hidden="true"></span>
+            <div class="ws-notice__body">
+              <p class="ws-notice__title">Webisport relit vos informations</p>
+              <p>Vous serez prévenu s’il faut corriger.</p>
+            </div>
+          </div>
+          <section class="ws-card" aria-labelledby="association">
+            <div class="ws-section-title ws-section-title--card ws-section-title--numbered">
+              <span class="ws-section-title__number" aria-hidden="true">1</span>
+              <h2 class="ws-section-title__text" id="association" tabindex="-1">Association</h2>
+            </div>
+            <div class="ws-definition-list">
+              <dl class="ws-definition-list__pairs">
+                <div class="ws-definition-list__pair">
+                  <dt class="ws-definition-list__term">Nom de l’association</dt>
+                  <dd class="ws-definition-list__value">FC Exemple</dd>
+                </div>
+                <div class="ws-definition-list__pair">
+                  <dt class="ws-definition-list__term">Numéro RNA</dt>
+                  <dd class="ws-definition-list__value ws-definition-list__value--code">W062001234</dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+          <section class="ws-card" aria-labelledby="siege">
+            <div class="ws-section-title ws-section-title--card ws-section-title--numbered">
+              <span class="ws-section-title__number" aria-hidden="true">2</span>
+              <h2 class="ws-section-title__text" id="siege" tabindex="-1">Siège</h2>
+            </div>
+            <div class="ws-definition-list">
+              <dl class="ws-definition-list__pairs">
+                <div class="ws-definition-list__pair">
+                  <dt class="ws-definition-list__term">Adresse du siège</dt>
+                  <dd class="ws-definition-list__value">3 allée du Stade</dd>
+                </div>
+                <div class="ws-definition-list__pair">
+                  <dt class="ws-definition-list__term">Code postal et ville</dt>
+                  <dd class="ws-definition-list__value">06000 Valbourg</dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div class="ws-toast-region" role="status"></div>
+</div>

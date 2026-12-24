@@ -1,0 +1,74 @@
+@import "./enveloppe.css";
+@import "./avis.css";
+@import "./bande-de-chiffres.css";
+@import "./barre-de-progression.css";
+@import "./carte.css";
+@import "./etat-vide.css";
+@import "./liste-de-definitions.css";
+@import "./portrait.css";
+@import "./squelette.css";
+@import "./statut.css";
+@import "./table.css";
+@import "./titre-de-section.css";
+
+/* Les Cartes en rangées de deux ou de trois, à la même hauteur ; une seule colonne au téléphone. */
+.ws-home__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-24);
+}
+
+@media (min-width: 1024px) {
+  .ws-home__row--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ws-home__row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Une courte liste : la personne ou la chose, puis son montant ou son état. */
+.ws-home__lines {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ws-home__line {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-8) var(--ws-space-12);
+  padding-block: var(--ws-space-12);
+}
+
+.ws-home__line:first-child {
+  padding-top: 0;
+}
+
+.ws-home__line:last-child {
+  padding-bottom: 0;
+}
+
+.ws-home__line + .ws-home__line {
+  border-top: 1px solid var(--ws-line);
+}
+
+.ws-home__line > :nth-last-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.ws-home__detail {
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+}
+
+.ws-home__amount {
+  font-family: var(--ws-font-display);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

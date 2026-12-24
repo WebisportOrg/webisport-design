@@ -45,6 +45,11 @@
   width: var(--ws-control-height-compact);
 }
 
+/* Une valeur courte se lit en entier, à côté du chevron. */
+.ws-editable-grid__cell .ws-select {
+  min-width: 96px;
+}
+
 /* L'en-tête de la colonne dit déjà le libellé à l'œil. */
 .ws-editable-grid__cell .ws-field__label {
   display: none;

@@ -5,14 +5,10 @@
 // Un exemple est un fragment nommé de `site/examples/<partie>/<composant>.html`, sous la feuille du
 // même nom. La recette entière est dans `docs/agents/exemples.md`. Ce module est la seule grammaire :
 // le site et sa construction (`site/examples/build.ts`) lisent les fichiers par lui.
-//
-// La liste d'attente est un dossier : un fichier vide par Fiche pas encore illustrée, pour que deux
-// personnes en retirent sans se gêner. Elle ne peut que raccourcir.
 import { posix } from 'node:path'
 import { type Doc, FINISHED_STATUSES, frontMatter, PARTS, type Part, sheets, text } from './doc.ts'
 
 export const EXAMPLES = 'site/examples'
-export const WAITING = `${EXAMPLES}/waiting`
 const RECIPE = 'docs/agents/exemples.md'
 
 // --- La balise d'une Fiche ------------------------------------------------------------------------
@@ -44,10 +40,19 @@ const withoutCode = (md: string) => md.replace(FENCED_CODE, (b) => b.replace(/[^
 
 /**
  * Ce que l'ouverture d'un exemple règle : sa mise en page (`ligne`, `grille`), son fond (`chrome`,
- * `fond`), l'absence de marge (`bord`), sa largeur (`app`, un téléphone ; `large`, un écran de
- * bureau), et sa hauteur minimale (`hauteur <px>`).
+ * `fond`), l'absence de marge (`bord`), sa largeur (`app`, un téléphone ; `telephone`, la forme web
+ * d'un téléphone ; `large`, un écran de bureau), et sa hauteur minimale (`hauteur <px>`).
  */
-export const OPTIONS = ['ligne', 'grille', 'chrome', 'fond', 'bord', 'app', 'large'] as const
+export const OPTIONS = [
+  'ligne',
+  'grille',
+  'chrome',
+  'fond',
+  'bord',
+  'app',
+  'telephone',
+  'large',
+] as const
 export type Option = (typeof OPTIONS)[number]
 
 export interface Fragment {
@@ -174,29 +179,9 @@ const iconsOf = (html: string) =>
 
 // --- Le contrôle ----------------------------------------------------------------------------------
 
-/**
- * Les 41 Fiches sans exemple à la naissance du contrôle (#81). Cette liste ne change plus : une Fiche
- * qui n'y est pas naît avec son exemple. Celles qui attendent encore sont les fichiers de `WAITING`.
- */
-const WAITING_AT_FIRST = new Set(
-  [
-    'accueil annonce assistant-en-etapes avis bande-de-chiffres barre-de-filtres',
-    'barre-de-progression barre-laterale boite-de-chiffres calendrier-mensuel carte',
-    'carte-de-chiffres choix-de-la-vue choix-multiple confirmation ecran-d-acces en-tete-de-page',
-    'enveloppe envoi-de-fichier etapes etat-vide fenetre fil-date formulaire-en-sections',
-    'graphe-des-blocages grille-de-saisie liste-de-definitions liste-de-lignes liste-et-sa-fiche',
-    'menu onglets pagination panneau portrait puces-de-filtre saisie-de-texte-mis-en-forme',
-    'section-repliable squelette table texte-a-copier titre-de-section',
-  ].flatMap((line) => line.split(' ').map((slug) => `outils/${slug}`)),
-)
-
 export function checkExamples(doc: Doc): string[] {
   const faults: string[] = []
   const all = sheets(doc)
-  const keyOf = (path: string) => `${path.split('/')[0]}/${posix.basename(path, '.md')}`
-  const waiting = new Set(
-    PARTS.flatMap((part) => doc.lister(`${WAITING}/${part}`).map((slug) => `${part}/${slug}`)),
-  )
 
   const icons = new Set(ICON_FOLDERS.flatMap((folder) => doc.lister(folder)))
   /** Les exemples de chaque fichier, avec ceux qu'une balise cite. */
@@ -247,29 +232,12 @@ export function checkExamples(doc: Doc): string[] {
       else file.cited.add(tag.example)
     }
     const status = text(frontMatter(content)?.champs ?? {}, 'statut') ?? ''
-    if (
-      type !== 'fondation' &&
-      FINISHED_STATUSES.includes(status) &&
-      comments.length === 0 &&
-      !waiting.has(keyOf(path))
-    )
+    if (type !== 'fondation' && FINISHED_STATUSES.includes(status) && comments.length === 0)
       faults.push(`${path} : Fiche ${status} sans exemple : lui en donner un (${RECIPE})`)
   }
 
   for (const [path, { names, cited }] of files)
     for (const name of names.filter((n) => !cited.has(n)))
       fileFaults.push(`${path} : aucune Fiche ne cite l’exemple « ${name} »`)
-
-  for (const key of waiting) {
-    const sheet = all.find((s) => s.type !== 'fondation' && keyOf(s.chemin) === key)
-    const file = `${WAITING}/${key}`
-    if (!sheet) faults.push(`${file} : aucune Fiche de ce nom, supprimer ce fichier`)
-    else if (tagComments(withoutCode(sheet.contenu)).length > 0)
-      faults.push(`${file} : la Fiche a son exemple, supprimer ce fichier`)
-    else if (!WAITING_AT_FIRST.has(key))
-      faults.push(
-        `${file} : la liste d’attente ne peut que raccourcir : donner son exemple à la Fiche`,
-      )
-  }
   return [...faults, ...fileFaults]
 }

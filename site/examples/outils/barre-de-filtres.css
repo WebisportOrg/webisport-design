@@ -4,6 +4,7 @@
 @import "./puces-de-filtre.css";
 @import "./section-repliable.css";
 @import "./bouton.css";
+@import "./choix-de-la-vue.css";
 
 /* Sa propre Carte, compacte à toutes les largeurs. */
 .ws-filter-bar {
@@ -38,6 +39,12 @@
 /* La recherche, au moins le double d'une Liste de choix. */
 .ws-filter-bar__controls > .ws-text-field {
   flex: 1 1 288px;
+}
+
+/* Le Choix de la vue ne filtre rien : il se tient à droite de la Carte. */
+.ws-filter-bar .ws-view-switch {
+  flex: none;
+  margin-left: auto;
 }
 
 /* Les Filtres actifs : leur libellé, puis leurs Puces, sur la même rangée. */

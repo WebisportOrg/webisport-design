@@ -1,0 +1,250 @@
+@import "./barre-laterale.css";
+@import "./en-tete-de-page.css";
+@import "./barre-de-progression.css";
+@import "./liste-de-lignes.css";
+@import "./annonce.css";
+
+/* --- Web : le chrome à gauche, le contenu clair à côté ------------------------------------------- */
+
+.ws-shell {
+  min-height: 100dvh;
+  background: var(--ws-background);
+}
+
+/* Le premier élément focalisable de la page, visible à son focus. */
+.ws-shell__skip {
+  position: fixed;
+  z-index: 2;
+  top: var(--ws-space-8);
+  left: var(--ws-space-8);
+  padding: var(--ws-space-8) var(--ws-space-16);
+  border-radius: var(--ws-radius-control);
+  background: var(--ws-surface);
+  color: var(--ws-colored-text);
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.ws-shell__skip:not(:focus) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Les blocs de la page, l'un sous l'autre. */
+.ws-shell__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ws-space-24);
+  min-width: 0;
+  padding: var(--ws-space-24) var(--ws-space-32);
+}
+
+.ws-shell__main:focus-visible {
+  outline-offset: calc(-1 * var(--ws-focus-width));
+}
+
+.ws-shell__main > .ws-page-header {
+  margin-bottom: 0;
+}
+
+/* L'En-tête au chrome et le Panneau vont jusqu'aux bords du contenu. */
+.ws-shell__main--flush {
+  display: block;
+  padding: 0;
+}
+
+/* Le point de rupture large : la Barre latérale rejoint la grille. */
+@media (min-width: 1024px) {
+  .ws-shell {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .ws-shell--single {
+    display: block;
+  }
+}
+
+@media (max-width: 1023px) {
+  .ws-shell__main:not(.ws-shell__main--flush) {
+    padding: var(--ws-space-16);
+  }
+}
+
+/* --- Web, page seule : une barre haute, à toutes les largeurs ------------------------------------- */
+
+.ws-shell__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ws-space-16);
+  padding: var(--ws-space-12) var(--ws-space-32);
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
+}
+
+.ws-shell__bar .ws-sidebar__brand {
+  margin: 0;
+}
+
+/* Avec sa pastille, l'Emblème tient dans la hauteur d'un contrôle. */
+.ws-shell__bar .ws-crest {
+  --crest-size: 30px;
+}
+
+.ws-shell__bar .ws-sidebar__person {
+  flex: none;
+}
+
+.ws-shell--single .ws-shell__main {
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+/* Un formulaire de plusieurs sections y pose ses Étapes à gauche, sous un aplat sur toute la largeur. */
+.ws-shell--single .ws-shell__main--flush {
+  max-width: none;
+}
+
+@media (max-width: 639px) {
+  .ws-shell__bar {
+    padding-inline: var(--ws-space-16);
+  }
+}
+
+/* --- Le contenu d'exemple : l'identité d'un Club dans une Carte ----------------------------------- */
+
+.ws-shell__club {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-16);
+}
+
+/* --- App : le grand chrome, l'Écusson à cheval, la navigation basse ------------------------------- */
+
+.ws-app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--ws-background);
+  font-size: var(--ws-font-size-body);
+  line-height: var(--ws-line-height-body);
+}
+
+/* Il descend sous le coin du contenu. */
+.ws-app__chrome {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--ws-space-8) var(--ws-space-16);
+  padding: var(--ws-space-8) var(--ws-space-16) calc(var(--ws-space-48) + var(--ws-radius-corner));
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
+}
+
+/* Le retour à gauche, les actions de l'écran à droite. */
+.ws-app__tools {
+  grid-column: 1 / -1;
+  display: flex;
+  min-height: var(--ws-target-touch);
+  margin-inline: calc(-1 * var(--ws-space-12));
+}
+
+.ws-app__actions {
+  display: flex;
+  margin-left: auto;
+}
+
+.ws-app__tools .ws-button--on-chrome {
+  border-color: transparent;
+}
+
+.ws-app__title {
+  align-self: start;
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-1);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: var(--ws-line-height-title-1);
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.ws-app__main {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ws-space-16);
+  margin-top: calc(-1 * var(--ws-radius-corner));
+  padding: var(--ws-space-16);
+  border-radius: 0 var(--ws-radius-corner) 0 0;
+  background: var(--ws-background);
+}
+
+/* Une rangée qui défile se coupe au bord de l'écran, au retrait du contenu. */
+.ws-app__main .ws-filter-chips__list {
+  margin-right: calc(-1 * var(--ws-space-16));
+}
+
+/* À cheval, à gauche : la moitié sur le chrome. Il appartient au contenu, et part avec lui. */
+.ws-app__crest.ws-crest {
+  --crest-size: 56px;
+  margin-top: calc(-1 * (var(--crest-size) / 2 + var(--ws-space-16) + var(--ws-space-4)));
+}
+
+.ws-app__nav {
+  position: sticky;
+  bottom: 0;
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
+}
+
+.ws-app__destinations {
+  display: flex;
+  gap: var(--ws-space-4);
+  margin: 0;
+  padding: var(--ws-space-8) var(--ws-space-8) max(var(--ws-space-8), env(safe-area-inset-bottom));
+  list-style: none;
+}
+
+.ws-app__destinations li {
+  flex: 1 1 0;
+  min-width: min-content;
+}
+
+.ws-app__destination {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--ws-space-2);
+  min-height: var(--ws-target-touch);
+  padding: var(--ws-space-4);
+  border-radius: var(--ws-radius-control);
+  color: inherit;
+  font-size: var(--ws-font-size-detail);
+  font-weight: var(--ws-font-weight-semibold);
+  line-height: var(--ws-line-height-detail);
+  text-decoration: none;
+}
+
+.ws-app__destination .ws-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.ws-app__destination[aria-current] {
+  background: var(--ws-accent);
+  color: var(--ws-on-accent);
+}
+
+/* Le Compteur se pose sur le coin de l'icône. */
+.ws-app__destination .ws-counter {
+  position: absolute;
+  top: 0;
+  left: calc(50% + var(--ws-space-4));
+}

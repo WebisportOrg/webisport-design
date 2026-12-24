@@ -63,6 +63,11 @@
   text-align: start;
 }
 
+/* Un classement ne se coupe pas : la colonne prend sa largeur. */
+.ws-table__cell > .ws-tag {
+  white-space: nowrap;
+}
+
 .ws-table__row + .ws-table__row > .ws-table__cell {
   border-top: 1px solid var(--ws-line);
 }

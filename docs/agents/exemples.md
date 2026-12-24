@@ -10,8 +10,7 @@ Rien n'est à inscrire dans un registre : tout se découvre par ses fichiers, et
 2. **Écrire** `site/examples/<partie>/<fiche>.html` et `.css` (et `.js` si le natif ne suffit pas). `<fiche>` est le nom du fichier de la Fiche. À imiter : `bouton` (des états), `champ` (un comportement, d'autres feuilles).
 3. **Poser les balises** dans la Fiche, `<!-- exemple <fiche>:<exemple> -->`, seules sur leur ligne, après le texte ou le tableau qu'elles illustrent. La première de la Fiche donne l'aperçu en tête : choisir l'exemple qui fait reconnaître le Composant, d'ordinaire ses variantes.
 4. **Remplir « Migration »** : déplacer dans cette rubrique, en dernier, les phrases sur ce que la Fiche remplace et ce qui disparaît. Un déplacement, sans perte de texte ni changement de règle.
-5. **Supprimer** `site/examples/waiting/<partie>/<fiche>`, le fichier vide qui la mettait en attente. Cette liste ne peut que raccourcir.
-6. **Relire** (`pnpm site:exemples`), puis **vérifier** (plus bas), et `pnpm design:tokens` pour la copie de la doc dans le skill.
+5. **Relire** (`pnpm site:exemples`), puis **vérifier** (plus bas), et `pnpm design:tokens` pour la copie de la doc dans le skill.
 
 ## Un exemple
 
@@ -41,7 +40,8 @@ Les options, entre crochets et séparées par des virgules :
 | `chrome`, `fond` | posé sur le chrome du Thème, ou sur le fond de l'écran ; sinon sur `surface` |
 | `bord` | sans marge : une Enveloppe, une Barre latérale |
 | `app` | une forme propre à l'app : largeur de téléphone, et la mention que ce n'est pas le widget Flutter |
-| `large` | un écran de bureau de 1280 px, réduit à la colonne : un Modèle |
+| `telephone` | la forme web d'un téléphone, à 390 px, sans la mention de l'app |
+| `large` | un écran de bureau de 1280 px, réduit à la colonne, avec un lien pour l'ouvrir à sa taille : un Modèle. Sa forme de téléphone est un autre exemple |
 | `hauteur <px>` | une hauteur minimale : la place d'une Fenêtre ou d'un Panneau, qui ne pousse pas la page |
 
 Ce qui flotte en `position: absolute` (une liste ouverte) agrandit déjà le cadre tout seul. `hauteur` sert à ce qui est `fixed` ou dans la couche du dessus (`<dialog>`, `popover`).
@@ -51,7 +51,7 @@ Ce qui flotte en `position: absolute` (une liste ouverte) agrandit déjà le cad
 - Les classes `.ws-*` de la rubrique « Plateformes », `.ws-<identifiant>` si la Fiche n'a pas de version PHP. Seulement des variables `--ws-*`.
 - Le CSS du plugin (`assets/outils/composants/composants.css`) est un bon départ, relu face à la Fiche et sans `.ws-outils`, sans ce qui lui est propre. Ce dépôt est public et le plugin privé : rien d'autre n'en sort.
 - **Réemployer la feuille d'un autre** : `@import "./bouton.css";` en tête de la sienne. Une feuille importée amène les siennes et son JavaScript. Un Composant ne se redessine jamais dans un autre ; un Modèle importe tout ce qu'il assemble, et sa feuille ne porte que la mise en page.
-- **Une feuille sans Fiche** sert à plusieurs : `champ-textes.css` (libellé, aide et erreur d'un contrôle), `ecusson.css` (l'Écusson sur sa pastille, et celui d'un Club dans une liste), `compteur-dessin.css` (le Compteur, dans une entrée ou un onglet).
+- **Une feuille sans Fiche** sert à plusieurs : `champ-textes.css` (libellé, aide et erreur d'un contrôle), `ecusson.css` (l'Écusson sur sa pastille, et celui d'un Club dans une liste), `compteur-dessin.css` (le Compteur, dans une entrée ou un onglet), `formulaire-en-etapes.css` (les Étapes, la colonne de lecture et le pied d'un formulaire long, avec son résumé des erreurs et son enregistrement).
 - **L'app** : la section `[data-platform="app"]` en fin de feuille, pour les seules mesures qui changent (`target-touch`, corps de 16 px).
 - `base.css` vaut partout : la police, l'anneau de focus, `ws-visually-hidden`, `ws-icon`.
 
@@ -72,7 +72,7 @@ Elle reçoit l'exemple, et se rappelle quand le Thème change l'identité montr�
 ## Le contenu
 
 - **Fictif partout** (ADR 0004) : « A.S. Port-Lavande », « V.B.C. Briancelle », « U.S. de Valbourg », « FC Exemple », « Nadia Ferrand », les numéros `06 00 00 00 …`, les adresses `@example.com`. Jamais une donnée, une capture ou une couleur d'un Club réel.
-- **L'identité change avec le Thème** : `{{identite.image}}`, `{{identite.alt}}` et `{{identite.nom}}` donnent l'Emblème et « Webisport », ou l'Écusson fictif et « A.S. Port-Lavande » sous un Thème de Club. Ne jamais écrire l'un ou l'autre en dur dans un exemple qui montre l'identité de l'écran.
+- **L'identité change avec le Thème** : `{{identite.image}}`, `{{identite.alt}}` et `{{identite.nom}}` donnent l'Emblème et « Webisport », ou l'Écusson fictif et « A.S. Port-Lavande » sous un Thème de Club. `{{identite.support}}` est le nom que porte le chrome d'un Outil : « Webigestion », ou le Club. Ne jamais écrire l'un ou l'autre en dur dans un exemple qui montre l'identité de l'écran.
   ```html
   <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span> {{identite.nom}}
   ```
@@ -89,7 +89,7 @@ pnpm site:exemples bouton --telephone                # à largeur de téléphone
 La commande donne le chemin de chaque image. La relire face à la Fiche, variante par variante et état par état, puis essayer le comportement avec `pnpm site` : aucun test ne compare un rendu.
 
 ```sh
-pnpm exec vitest run coherence/doc.test.ts           # balises, liste d'attente, classes et icônes
+pnpm exec vitest run coherence/doc.test.ts           # balises, classes et icônes
 pnpm site:verifier bouton champ --themes webisport,jaune-bleu-nuit
 ```
 

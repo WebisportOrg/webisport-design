@@ -105,7 +105,7 @@ export function Frame({
 }: {
   address: string
   title: string
-  size: 'column' | 'app' | 'large'
+  size: 'column' | 'phone' | 'large'
   height?: number | undefined
 }) {
   const frame = useRef<HTMLIFrameElement>(null)

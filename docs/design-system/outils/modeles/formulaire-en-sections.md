@@ -9,7 +9,7 @@ resume: Un formulaire long mené en page, sous un en-tête au chrome, ses sectio
 
 ## Problème et usage
 
-Un formulaire de plus de quelques Champs se perd en une seule colonne de libellés : on ne sait plus où l'on en est, ni ce qui reste. Chaque Support recode le sien : `LicenceSectionCard` et `EventFormSection` dans l'app, les cartes de réglages et la modale de formulaire du tableau de bord, et les cinq formulaires du Portail Club de Webigestion (identité, informations légales, groupes, cotisations, planning), que des Dirigeants bénévoles remplissent souvent sur téléphone, en plusieurs fois (#30). Ce Modèle fixe leur forme commune : une page, des sections numérotées, la liste des Étapes à gauche, un enregistrement qui ne perd rien, et une reprise claire quand l'équipe demande une correction.
+Un formulaire de plus de quelques Champs se perd en une seule colonne de libellés : on ne sait plus où l'on en est, ni ce qui reste. Les cinq formulaires du Portail Club de Webigestion (identité, informations légales, groupes, cotisations, planning) se remplissent souvent sur téléphone, en plusieurs fois, par des Dirigeants bénévoles (#30). Ce Modèle fixe leur forme commune : une page, des sections numérotées, la liste des Étapes à gauche, un enregistrement qui ne perd rien, et une reprise claire quand l'équipe demande une correction.
 
 **Un formulaire de plusieurs sections va toujours en page** (`long-form-on-page`), jamais dans une Fenêtre ni un Panneau : la secrétaire voit tout le plan, passe d'une section à l'autre et retrouve sa place, y compris au téléphone avec un Parent.
 
@@ -41,6 +41,8 @@ Un Modèle n'a jamais de code dans un paquet (ADR 0012) : le formulaire, ses don
 - **Le pied**, après la dernière section : le Bouton principal (« Envoyer à Webisport », « Enregistrer »), un Bouton secondaire au besoin (« Annuler »), et l'état de l'enregistrement.
 - **Le résumé des erreurs**, à l'envoi : un Avis d'erreur en tête du formulaire, sous l'En-tête, qui liste chaque erreur en [Lien](../composants/lien.md) vers son Champ.
 
+<!-- exemple formulaire-en-sections:sections -->
+
 ## Disposition
 
 - **Grand écran** (au-dessus du point de rupture large de l'[Enveloppe](enveloppe.md), 1024 px) : l'en-tête au chrome prend toute la largeur ; dessous, deux colonnes alignées en haut, avec un écart de `space-24` : les Étapes, sur 240 px, qui restent en vue quand la page défile, et les sections, sur une colonne de lecture de 720 px au plus. La première rangée monte de `space-48` sur le chrome (Fiche [En-tête de page](../composants/en-tete-de-page.md)). Les Cartes s'empilent avec un écart de `space-24`. Une Grille de saisie prend la largeur de sa section, jamais plus.
@@ -48,6 +50,8 @@ Un Modèle n'a jamais de code dans un paquet (ADR 0012) : le formulaire, ses don
 - **Dans une section** : les Champs se posent sur une grille, avec un écart de `space-16`. **Jusqu'à trois Champs courts et liés par ligne** (date, ville de naissance et genre ; code postal, ville et pays) au-dessus de 640 px de section ; deux, pour des Champs moyens (nom et prénom) ; un seul, pour une adresse ou un texte long. Jamais plus de trois. Sous 640 px, tous s'empilent, dans l'ordre du code. La largeur d'un Champ dit la longueur de ce qu'on y écrit ; des Champs sans lien ne partagent pas une ligne pour gagner de la place.
 - **Le pied** suit la dernière section, dans le flux de la page : **il ne colle jamais au bas de l'écran**. Une barre collée mange l'écran quand la personne agrandit le texte, et masque le Champ qu'on remplit. Il n'a ni Carte ni relief. L'état de l'enregistrement se pose à gauche du Bouton principal au-dessus de 640 px, et sous lui dessous.
 - **Sur téléphone** : une seule colonne. L'en-tête au chrome prolonge la barre haute, le titre à 30 px ; les Étapes passent dans une Section repliable fermée, au-dessus de la première section (« Étape 2 sur 4 : Licence ») ; les Cartes prennent toute la largeur du contenu, au retrait de `space-16` ; les Boutons du pied sont en largeur pleine (Fiche [Bouton](../composants/bouton.md)), le principal en premier.
+
+<!-- exemple formulaire-en-sections:telephone -->
 
 ## Comportement
 
@@ -63,16 +67,22 @@ Un Modèle n'a jamais de code dans un paquet (ADR 0012) : le formulaire, ses don
 - **Échec** : l'état passe à « Non enregistré : la connexion a échoué. » suivi d'un Bouton discret « Réessayer », en `error` avec son icône ; la saisie reste dans le Champ, rien n'est perdu, et un nouvel essai part à la prochaine sortie de Champ. Quitter la page tant qu'un changement n'est pas enregistré le fait confirmer par le navigateur.
 - **Une valeur invalide** (un SIRET de 13 chiffres) s'enregistre quand même, en brouillon, et son erreur se montre à la sortie du Champ (règle du Champ) : on peut s'arrêter au milieu et revenir.
 
+<!-- exemple formulaire-en-sections:une-section -->
+
 ### Envoyer
 
 - **Le Bouton d'envoi n'est jamais désactivé** (Fiche [Bouton](../composants/bouton.md)) : l'envoyer incomplet pose en tête le résumé des erreurs, qui en dit le nombre puis liste chacune (« Il manque 1 tarif : Seniors. »), y met le focus, et marque chaque Champ en erreur ; l'étape de chaque section fautive passe à « à corriger ». Chaque erreur du résumé est un Lien qui met le focus dans son Champ.
 - **Complet** : l'envoi part ; après la réponse du serveur, une [Annonce](../composants/annonce.md) le confirme (« Cotisations envoyées à Webisport »), le Statut passe à « Envoyé », et le formulaire passe en lecture.
 - **En lecture** : envoyé, le formulaire se lit seulement jusqu'au retour de l'équipe : les Champs deviennent du texte (une [Liste de définitions](../composants/liste-de-definitions.md) par section, une Grille de saisie devient une Table), sans pied ni Bouton d'envoi. Les Étapes restent, pour s'y repérer. Un Avis neutre dit ce qui va suivre (« Webisport relit vos cotisations ; vous serez prévenu s'il faut corriger. »).
 
+<!-- exemple formulaire-en-sections:lecture -->
+
 ### Reprendre un formulaire à corriger
 
 - L'équipe le renvoie avec une remarque : le Statut passe à « À corriger », le formulaire redevient modifiable, l'Avis d'attention « À corriger » cite la remarque en tête, et le Champ que vise la remarque est marqué en erreur avec la même phrase quand l'équipe l'a désigné.
 - Corriger et envoyer suit le même chemin que le premier envoi ; l'Avis reste jusqu'au nouvel envoi.
+
+<!-- exemple formulaire-en-sections:a-corriger -->
 
 ### Enregistrer à l'envoi
 
@@ -132,3 +142,7 @@ L'exemple est décrit ici ; Clubs et personnes sont fictifs.
 - **À éviter** · Reflex · relecture `long-form-on-page` : le même formulaire dans une Fenêtre ou un Panneau modal.
 - **À éviter** · Reflex · relecture : une barre d'actions collée au bas de l'écran.
 - **À éviter** · Reflex · relecture : quatre Champs sur une ligne, ou trois Champs sans lien pour raccourcir la page.
+
+## Migration
+
+Chaque Support recode le sien, que ce Modèle remplace : `LicenceSectionCard` et `EventFormSection` dans l'app, les cartes de réglages et la modale de formulaire du tableau de bord, et les cinq formulaires du Portail Club de Webigestion.

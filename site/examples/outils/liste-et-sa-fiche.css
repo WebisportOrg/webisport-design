@@ -1,0 +1,194 @@
+@import "./enveloppe.css";
+@import "./avis.css";
+@import "./bande-de-chiffres.css";
+@import "./barre-de-filtres.css";
+@import "./barre-de-progression.css";
+@import "./carte.css";
+@import "./champ.css";
+@import "./ecusson.css";
+@import "./etat-vide.css";
+@import "./etiquette.css";
+@import "./fil-date.css";
+@import "./liste-de-definitions.css";
+@import "./liste-de-lignes.css";
+@import "./menu.css";
+@import "./onglets.css";
+@import "./pagination.css";
+@import "./panneau.css";
+@import "./portrait.css";
+@import "./puces-de-filtre.css";
+@import "./section-repliable.css";
+@import "./statut.css";
+@import "./table.css";
+@import "./titre-de-section.css";
+
+/* --- La fiche en page : la Carte d'identité à gauche, la colonne de travail à droite --------------- */
+
+/* Le Lien de retour et le passage au suivant, au-dessus des deux colonnes. */
+.ws-record__path {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--ws-space-4) var(--ws-space-16);
+}
+
+.ws-record__path .ws-link {
+  gap: var(--ws-space-4);
+}
+
+.ws-record__path .ws-icon {
+  width: 1em;
+  height: 1em;
+}
+
+.ws-record {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--ws-space-24);
+}
+
+.ws-record__identity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-16);
+}
+
+.ws-record__who {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--ws-space-8);
+  text-align: center;
+}
+
+.ws-record__name {
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-1);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: var(--ws-line-height-title-1);
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.ws-record__tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ws-space-8);
+}
+
+.ws-record__actions {
+  display: grid;
+  gap: var(--ws-space-8);
+}
+
+.ws-record__work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-24);
+}
+
+/* Les Cartes d'un onglet vont par deux quand chacune garde 360 px. */
+.ws-record__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  align-items: start;
+  gap: var(--ws-space-24);
+}
+
+/* La Liste de définitions se replie sous le point de rupture large : l'une ou l'autre se montre. */
+@media (max-width: 1023px) {
+  .ws-record__facts {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ws-record {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+
+  .ws-record__facts--folded {
+    display: none;
+  }
+}
+
+/* Elle reste sous les yeux, dans une fenêtre assez haute pour la tenir entière. */
+@media (min-width: 1024px) and (min-height: 45rem) {
+  .ws-record__side {
+    position: sticky;
+    top: var(--ws-space-24);
+  }
+}
+
+/* --- La fiche en Panneau : deux Blocs de relations côte à côte ------------------------------------- */
+
+.ws-record__relations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--ws-space-16) var(--ws-space-24);
+}
+
+.ws-record__relations h4 {
+  margin-bottom: var(--ws-space-8);
+  font-size: inherit;
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+/* La liste de la fiche en Panneau est la page d'un Chantier : ses blocs gardent l'écart de l'Enveloppe. */
+.ws-sheet-screen__list.ws-record__work {
+  align-content: start;
+}
+
+.ws-record__work > .ws-page-header {
+  margin-bottom: 0;
+}
+
+/* --- Dans l'app : une colonne de lignes, chacune une cible ------------------------------------------ */
+
+.ws-record-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ws-record-lines li + li {
+  border-top: 1px solid var(--ws-line);
+}
+
+.ws-record-lines li:first-child > * {
+  padding-top: 0;
+}
+
+.ws-record-lines li:last-child > * {
+  padding-bottom: 0;
+}
+
+.ws-record-lines__line {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-12);
+  min-height: var(--ws-target-touch);
+  padding-block: var(--ws-space-12);
+  color: inherit;
+  text-decoration: none;
+}
+
+.ws-record-lines__text {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+}
+
+.ws-record-lines__name {
+  color: var(--ws-colored-text);
+  font-weight: var(--ws-font-weight-semibold);
+  text-decoration: underline;
+}
+
+.ws-record-lines__detail {
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+}
