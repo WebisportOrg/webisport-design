@@ -73,6 +73,8 @@ Les trois jeux de couleurs d'un Club (ADR 0004) disparaissent un à un :
 - **Spécifiées avant les Pilotes** : Couleur, Typographie, Écusson, Règles, Accessibilité, Rédaction.
 - **Avant la v1** : Espacement, Rayon, Élévation, Icônes, E-mails du club, Emblème et Néo, Assistant.
 
+**Amendement ([#86](https://github.com/WebisportOrg/webisport-design/issues/86), décembre 2026).** Il n'y a pas de Fondation Rayon : trois valeurs ne remplissent pas une Fiche. Les arrondis 4, 8 et plein ont leur tableau dans la Fondation Espacement ; le coin de 24 reste dans Signatures.
+
 ## Inventaires
 
 Chaque Gamme a son inventaire (`docs/design-system/<gamme>/inventaire.md`), sur la forme de ceux de Katalyx :
