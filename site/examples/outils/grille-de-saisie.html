@@ -1,0 +1,585 @@
+<!-- exemple grille [hauteur 440] : Une ligne par catégorie : ajoutez, retirez, annulez -->
+<div class="ws-editable-grid">
+  <table class="ws-editable-grid__table" role="table">
+    <caption class="ws-editable-grid__caption">Grille des cotisations, saison 2026-2027</caption>
+    <thead class="ws-editable-grid__head" role="rowgroup">
+      <tr role="row">
+        <th class="ws-editable-grid__header" scope="col" role="columnheader" id="cotisations-categorie">Catégorie</th>
+        <th class="ws-editable-grid__header" scope="col" role="columnheader" id="cotisations-annees">Années de naissance</th>
+        <th class="ws-editable-grid__header" scope="col" role="columnheader" id="cotisations-tarif">Tarif (€)</th>
+        <th class="ws-editable-grid__header" scope="col" role="columnheader" id="cotisations-paiement">Paiement en</th>
+        <td class="ws-editable-grid__header" role="cell"></td>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr class="ws-editable-grid__row" role="row">
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="cotisations-categorie-1" aria-hidden="true">Catégorie</label>
+            <input class="ws-text-field__input" id="cotisations-categorie-1" type="text" value="U6 – U9" aria-labelledby="cotisations-categorie cotisations-ligne-1" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="cotisations-annees-1" aria-hidden="true">Années de naissance</label>
+            <input class="ws-text-field__input" id="cotisations-annees-1" type="text" value="2018 à 2021" aria-labelledby="cotisations-annees cotisations-ligne-1" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="cotisations-tarif-1" aria-hidden="true">Tarif (€)</label>
+            <input class="ws-text-field__input" id="cotisations-tarif-1" type="text" inputmode="numeric" value="110" aria-labelledby="cotisations-tarif cotisations-ligne-1" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-select ws-select--compact">
+            <label class="ws-field__label" for="cotisations-paiement-1" aria-hidden="true">Paiement en</label>
+            <div class="ws-select__control">
+              <select class="ws-select__input" id="cotisations-paiement-1" aria-labelledby="cotisations-paiement cotisations-ligne-1">
+                <option value="1" selected>1 fois</option>
+                <option value="3">3 fois</option>
+                <option value="4">4 fois</option>
+              </select>
+              <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+            </div>
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
+          <span id="cotisations-ligne-1" hidden>U6 – U9</span>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne U6 – U9" data-remove>
+            <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+          </button>
+        </td>
+      </tr>
+      <tr class="ws-editable-grid__row" role="row">
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="cotisations-categorie-2" aria-hidden="true">Catégorie</label>
+            <input class="ws-text-field__input" id="cotisations-categorie-2" type="text" value="U11 – U13" aria-labelledby="cotisations-categorie cotisations-ligne-2" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="cotisations-annees-2" aria-hidden="true">Années de naissance</label>
+            <input class="ws-text-field__input" id="cotisations-annees-2" type="text" value="2014 à 2017" aria-labelledby="cotisations-annees cotisations-ligne-2" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="cotisations-tarif-2" aria-hidden="true">Tarif (€)</label>
+            <input class="ws-text-field__input" id="cotisations-tarif-2" type="text" inputmode="numeric" value="130" aria-labelledby="cotisations-tarif cotisations-ligne-2" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-select ws-select--compact">
+            <label class="ws-field__label" for="cotisations-paiement-2" aria-hidden="true">Paiement en</label>
+            <div class="ws-select__control">
+              <select class="ws-select__input" id="cotisations-paiement-2" aria-labelledby="cotisations-paiement cotisations-ligne-2">
+                <option value="1">1 fois</option>
+                <option value="3" selected>3 fois</option>
+                <option value="4">4 fois</option>
+              </select>
+              <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+            </div>
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
+          <span id="cotisations-ligne-2" hidden>U11 – U13</span>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne U11 – U13" data-remove>
+            <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+          </button>
+        </td>
+      </tr>
+      <tr class="ws-editable-grid__row" role="row">
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="cotisations-categorie-3" aria-hidden="true">Catégorie</label>
+            <input class="ws-text-field__input" id="cotisations-categorie-3" type="text" value="U15 – U18" aria-labelledby="cotisations-categorie cotisations-ligne-3" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="cotisations-annees-3" aria-hidden="true">Années de naissance</label>
+            <input class="ws-text-field__input" id="cotisations-annees-3" type="text" value="2009 à 2013" aria-labelledby="cotisations-annees cotisations-ligne-3" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="cotisations-tarif-3" aria-hidden="true">Tarif (€)</label>
+            <input class="ws-text-field__input" id="cotisations-tarif-3" type="text" inputmode="numeric" value="150" aria-labelledby="cotisations-tarif cotisations-ligne-3" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-select ws-select--compact">
+            <label class="ws-field__label" for="cotisations-paiement-3" aria-hidden="true">Paiement en</label>
+            <div class="ws-select__control">
+              <select class="ws-select__input" id="cotisations-paiement-3" aria-labelledby="cotisations-paiement cotisations-ligne-3">
+                <option value="1">1 fois</option>
+                <option value="3" selected>3 fois</option>
+                <option value="4">4 fois</option>
+              </select>
+              <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+            </div>
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
+          <span id="cotisations-ligne-3" hidden>U15 – U18</span>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne U15 – U18" data-remove>
+            <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+          </button>
+        </td>
+      </tr>
+      <tr class="ws-editable-grid__row" role="row">
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="cotisations-categorie-4" aria-hidden="true">Catégorie</label>
+            <input class="ws-text-field__input" id="cotisations-categorie-4" type="text" value="Seniors" aria-labelledby="cotisations-categorie cotisations-ligne-4" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="cotisations-annees-4" aria-hidden="true">Années de naissance</label>
+            <input class="ws-text-field__input" id="cotisations-annees-4" type="text" value="2008 et avant" aria-labelledby="cotisations-annees cotisations-ligne-4" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="cotisations-tarif-4" aria-hidden="true">Tarif (€)</label>
+            <input class="ws-text-field__input" id="cotisations-tarif-4" type="text" inputmode="numeric" value="180" aria-labelledby="cotisations-tarif cotisations-ligne-4" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-select ws-select--compact">
+            <label class="ws-field__label" for="cotisations-paiement-4" aria-hidden="true">Paiement en</label>
+            <div class="ws-select__control">
+              <select class="ws-select__input" id="cotisations-paiement-4" aria-labelledby="cotisations-paiement cotisations-ligne-4">
+                <option value="1">1 fois</option>
+                <option value="3">3 fois</option>
+                <option value="4" selected>4 fois</option>
+              </select>
+              <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+            </div>
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
+          <span id="cotisations-ligne-4" hidden>Seniors</span>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne Seniors" data-remove>
+            <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="ws-editable-grid__foot">
+    <button type="button" class="ws-button ws-button--secondary" aria-describedby="cotisations-aide" data-add>
+      <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+      <span class="ws-button__label">Ajouter une ligne</span>
+    </button>
+    <p class="ws-field__help" id="cotisations-aide">Toutes les colonnes sont obligatoires.</p>
+  </div>
+  <span class="ws-visually-hidden" role="status"></span>
+</div>
+<div class="ws-toast-region" role="status"></div>
+
+<!-- exemple etroite [grille] : Dans un conteneur étroit, chaque ligne devient un bloc -->
+<div class="ws-editable-grid">
+  <table class="ws-editable-grid__table" role="table">
+    <caption class="ws-editable-grid__caption">Grille des cotisations, saison 2026-2027</caption>
+    <thead class="ws-editable-grid__head" role="rowgroup">
+      <tr role="row">
+        <th class="ws-editable-grid__header" scope="col" role="columnheader" id="etroite-categorie">Catégorie</th>
+        <th class="ws-editable-grid__header" scope="col" role="columnheader" id="etroite-annees">Années de naissance</th>
+        <th class="ws-editable-grid__header" scope="col" role="columnheader" id="etroite-tarif">Tarif (€)</th>
+        <th class="ws-editable-grid__header" scope="col" role="columnheader" id="etroite-paiement">Paiement en</th>
+        <td class="ws-editable-grid__header" role="cell"></td>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr class="ws-editable-grid__row" role="row">
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="etroite-categorie-1" aria-hidden="true">Catégorie</label>
+            <input class="ws-text-field__input" id="etroite-categorie-1" type="text" value="U6 – U9" aria-labelledby="etroite-categorie etroite-ligne-1" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="etroite-annees-1" aria-hidden="true">Années de naissance</label>
+            <input class="ws-text-field__input" id="etroite-annees-1" type="text" value="2018 à 2021" aria-labelledby="etroite-annees etroite-ligne-1" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="etroite-tarif-1" aria-hidden="true">Tarif (€)</label>
+            <input class="ws-text-field__input" id="etroite-tarif-1" type="text" inputmode="numeric" value="110" aria-labelledby="etroite-tarif etroite-ligne-1" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-select ws-select--compact">
+            <label class="ws-field__label" for="etroite-paiement-1" aria-hidden="true">Paiement en</label>
+            <div class="ws-select__control">
+              <select class="ws-select__input" id="etroite-paiement-1" aria-labelledby="etroite-paiement etroite-ligne-1">
+                <option value="1" selected>1 fois</option>
+                <option value="3">3 fois</option>
+                <option value="4">4 fois</option>
+              </select>
+              <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+            </div>
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
+          <span id="etroite-ligne-1" hidden>U6 – U9</span>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne U6 – U9" data-remove>
+            <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+          </button>
+        </td>
+      </tr>
+      <tr class="ws-editable-grid__row" role="row">
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="etroite-categorie-2" aria-hidden="true">Catégorie</label>
+            <input class="ws-text-field__input" id="etroite-categorie-2" type="text" value="U11 – U13" aria-labelledby="etroite-categorie etroite-ligne-2" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="etroite-annees-2" aria-hidden="true">Années de naissance</label>
+            <input class="ws-text-field__input" id="etroite-annees-2" type="text" value="2014 à 2017" aria-labelledby="etroite-annees etroite-ligne-2" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="etroite-tarif-2" aria-hidden="true">Tarif (€)</label>
+            <input class="ws-text-field__input" id="etroite-tarif-2" type="text" inputmode="numeric" value="130" aria-labelledby="etroite-tarif etroite-ligne-2" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-select ws-select--compact">
+            <label class="ws-field__label" for="etroite-paiement-2" aria-hidden="true">Paiement en</label>
+            <div class="ws-select__control">
+              <select class="ws-select__input" id="etroite-paiement-2" aria-labelledby="etroite-paiement etroite-ligne-2">
+                <option value="1">1 fois</option>
+                <option value="3" selected>3 fois</option>
+                <option value="4">4 fois</option>
+              </select>
+              <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+            </div>
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
+          <span id="etroite-ligne-2" hidden>U11 – U13</span>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne U11 – U13" data-remove>
+            <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="ws-editable-grid__foot">
+    <button type="button" class="ws-button ws-button--secondary" aria-describedby="etroite-aide" data-add>
+      <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+      <span class="ws-button__label">Ajouter une ligne</span>
+    </button>
+    <p class="ws-field__help" id="etroite-aide">Toutes les colonnes sont obligatoires.</p>
+  </div>
+  <span class="ws-visually-hidden" role="status"></span>
+</div>
+
+<!-- exemple erreur : Une cellule en erreur, et l’Avis qui la résume -->
+<div class="ws-notice ws-notice--error" role="alert" tabindex="-1">
+  <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+  <div class="ws-notice__body">
+    <p class="ws-notice__title">La grille n’est pas enregistrée</p>
+    <p><a class="ws-link" href="#erreur-tarif-2">U11 – U13&nbsp;: le tarif manque.</a></p>
+  </div>
+</div>
+<div class="ws-editable-grid">
+  <table class="ws-editable-grid__table" role="table">
+    <caption class="ws-editable-grid__caption">Grille des cotisations, saison 2026-2027</caption>
+    <thead class="ws-editable-grid__head" role="rowgroup">
+      <tr role="row">
+        <th class="ws-editable-grid__header" scope="col" role="columnheader" id="erreur-categorie">Catégorie</th>
+        <th class="ws-editable-grid__header" scope="col" role="columnheader" id="erreur-annees">Années de naissance</th>
+        <th class="ws-editable-grid__header" scope="col" role="columnheader" id="erreur-tarif">Tarif (€)</th>
+        <th class="ws-editable-grid__header" scope="col" role="columnheader" id="erreur-paiement">Paiement en</th>
+        <td class="ws-editable-grid__header" role="cell"></td>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr class="ws-editable-grid__row" role="row">
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="erreur-categorie-1" aria-hidden="true">Catégorie</label>
+            <input class="ws-text-field__input" id="erreur-categorie-1" type="text" value="U6 – U9" aria-labelledby="erreur-categorie erreur-ligne-1" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="erreur-annees-1" aria-hidden="true">Années de naissance</label>
+            <input class="ws-text-field__input" id="erreur-annees-1" type="text" value="2018 à 2021" aria-labelledby="erreur-annees erreur-ligne-1" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="erreur-tarif-1" aria-hidden="true">Tarif (€)</label>
+            <input class="ws-text-field__input" id="erreur-tarif-1" type="text" inputmode="numeric" value="110" aria-labelledby="erreur-tarif erreur-ligne-1" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-select ws-select--compact">
+            <label class="ws-field__label" for="erreur-paiement-1" aria-hidden="true">Paiement en</label>
+            <div class="ws-select__control">
+              <select class="ws-select__input" id="erreur-paiement-1" aria-labelledby="erreur-paiement erreur-ligne-1">
+                <option value="1" selected>1 fois</option>
+                <option value="3">3 fois</option>
+                <option value="4">4 fois</option>
+              </select>
+              <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+            </div>
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
+          <span id="erreur-ligne-1" hidden>U6 – U9</span>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne U6 – U9" data-remove>
+            <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+          </button>
+        </td>
+      </tr>
+      <tr class="ws-editable-grid__row" role="row">
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="erreur-categorie-2" aria-hidden="true">Catégorie</label>
+            <input class="ws-text-field__input" id="erreur-categorie-2" type="text" value="U11 – U13" aria-labelledby="erreur-categorie erreur-ligne-2" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="erreur-annees-2" aria-hidden="true">Années de naissance</label>
+            <input class="ws-text-field__input" id="erreur-annees-2" type="text" value="2014 à 2017" aria-labelledby="erreur-annees erreur-ligne-2" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="erreur-tarif-2" aria-hidden="true">Tarif (€)</label>
+            <input class="ws-text-field__input" id="erreur-tarif-2" type="text" inputmode="numeric" aria-labelledby="erreur-tarif erreur-ligne-2" aria-invalid="true" aria-describedby="erreur-tarif-2-erreur" />
+            <p class="ws-field__error" id="erreur-tarif-2-erreur">
+              <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+              Le tarif manque&nbsp;: écrivez-le en euros.
+            </p>
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-select ws-select--compact">
+            <label class="ws-field__label" for="erreur-paiement-2" aria-hidden="true">Paiement en</label>
+            <div class="ws-select__control">
+              <select class="ws-select__input" id="erreur-paiement-2" aria-labelledby="erreur-paiement erreur-ligne-2">
+                <option value="1">1 fois</option>
+                <option value="3" selected>3 fois</option>
+                <option value="4">4 fois</option>
+              </select>
+              <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+            </div>
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
+          <span id="erreur-ligne-2" hidden>U11 – U13</span>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne U11 – U13" data-remove>
+            <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="ws-editable-grid__foot">
+    <button type="button" class="ws-button ws-button--secondary" aria-describedby="erreur-aide" data-add>
+      <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+      <span class="ws-button__label">Ajouter une ligne</span>
+    </button>
+    <p class="ws-field__help" id="erreur-aide">Toutes les colonnes sont obligatoires.</p>
+  </div>
+  <span class="ws-visually-hidden" role="status"></span>
+</div>
+
+<!-- exemple maximum : Au plus, l’ajout est désactivé et l’aide dit pourquoi -->
+<div class="ws-editable-grid" data-max="3">
+  <table class="ws-editable-grid__table" role="table">
+    <caption class="ws-editable-grid__caption">Grille des cotisations, saison 2026-2027</caption>
+    <thead class="ws-editable-grid__head" role="rowgroup">
+      <tr role="row">
+        <th class="ws-editable-grid__header" scope="col" role="columnheader" id="maximum-categorie">Catégorie</th>
+        <th class="ws-editable-grid__header" scope="col" role="columnheader" id="maximum-annees">Années de naissance</th>
+        <th class="ws-editable-grid__header" scope="col" role="columnheader" id="maximum-tarif">Tarif (€)</th>
+        <th class="ws-editable-grid__header" scope="col" role="columnheader" id="maximum-paiement">Paiement en</th>
+        <td class="ws-editable-grid__header" role="cell"></td>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr class="ws-editable-grid__row" role="row">
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="maximum-categorie-1" aria-hidden="true">Catégorie</label>
+            <input class="ws-text-field__input" id="maximum-categorie-1" type="text" value="U6 – U9" aria-labelledby="maximum-categorie maximum-ligne-1" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="maximum-annees-1" aria-hidden="true">Années de naissance</label>
+            <input class="ws-text-field__input" id="maximum-annees-1" type="text" value="2018 à 2021" aria-labelledby="maximum-annees maximum-ligne-1" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="maximum-tarif-1" aria-hidden="true">Tarif (€)</label>
+            <input class="ws-text-field__input" id="maximum-tarif-1" type="text" inputmode="numeric" value="110" aria-labelledby="maximum-tarif maximum-ligne-1" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-select ws-select--compact">
+            <label class="ws-field__label" for="maximum-paiement-1" aria-hidden="true">Paiement en</label>
+            <div class="ws-select__control">
+              <select class="ws-select__input" id="maximum-paiement-1" aria-labelledby="maximum-paiement maximum-ligne-1">
+                <option value="1" selected>1 fois</option>
+                <option value="3">3 fois</option>
+                <option value="4">4 fois</option>
+              </select>
+              <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+            </div>
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
+          <span id="maximum-ligne-1" hidden>U6 – U9</span>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne U6 – U9" data-remove>
+            <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+          </button>
+        </td>
+      </tr>
+      <tr class="ws-editable-grid__row" role="row">
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="maximum-categorie-2" aria-hidden="true">Catégorie</label>
+            <input class="ws-text-field__input" id="maximum-categorie-2" type="text" value="U11 – U13" aria-labelledby="maximum-categorie maximum-ligne-2" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="maximum-annees-2" aria-hidden="true">Années de naissance</label>
+            <input class="ws-text-field__input" id="maximum-annees-2" type="text" value="2014 à 2017" aria-labelledby="maximum-annees maximum-ligne-2" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="maximum-tarif-2" aria-hidden="true">Tarif (€)</label>
+            <input class="ws-text-field__input" id="maximum-tarif-2" type="text" inputmode="numeric" value="130" aria-labelledby="maximum-tarif maximum-ligne-2" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-select ws-select--compact">
+            <label class="ws-field__label" for="maximum-paiement-2" aria-hidden="true">Paiement en</label>
+            <div class="ws-select__control">
+              <select class="ws-select__input" id="maximum-paiement-2" aria-labelledby="maximum-paiement maximum-ligne-2">
+                <option value="1">1 fois</option>
+                <option value="3" selected>3 fois</option>
+                <option value="4">4 fois</option>
+              </select>
+              <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+            </div>
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
+          <span id="maximum-ligne-2" hidden>U11 – U13</span>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne U11 – U13" data-remove>
+            <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+          </button>
+        </td>
+      </tr>
+      <tr class="ws-editable-grid__row" role="row">
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="maximum-categorie-3" aria-hidden="true">Catégorie</label>
+            <input class="ws-text-field__input" id="maximum-categorie-3" type="text" value="U15 – U18" aria-labelledby="maximum-categorie maximum-ligne-3" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="maximum-annees-3" aria-hidden="true">Années de naissance</label>
+            <input class="ws-text-field__input" id="maximum-annees-3" type="text" value="2009 à 2013" aria-labelledby="maximum-annees maximum-ligne-3" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-text-field ws-text-field--compact">
+            <label class="ws-field__label" for="maximum-tarif-3" aria-hidden="true">Tarif (€)</label>
+            <input class="ws-text-field__input" id="maximum-tarif-3" type="text" inputmode="numeric" value="150" aria-labelledby="maximum-tarif maximum-ligne-3" />
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell" role="cell">
+          <div class="ws-select ws-select--compact">
+            <label class="ws-field__label" for="maximum-paiement-3" aria-hidden="true">Paiement en</label>
+            <div class="ws-select__control">
+              <select class="ws-select__input" id="maximum-paiement-3" aria-labelledby="maximum-paiement maximum-ligne-3">
+                <option value="1">1 fois</option>
+                <option value="3" selected>3 fois</option>
+                <option value="4">4 fois</option>
+              </select>
+              <span class="ws-icon ws-icon--expand_more ws-select__chevron" aria-hidden="true"></span>
+            </div>
+          </div>
+        </td>
+        <td class="ws-editable-grid__cell ws-editable-grid__cell--remove" role="cell">
+          <span id="maximum-ligne-3" hidden>U15 – U18</span>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon ws-button--compact" aria-label="Retirer la ligne U15 – U18" data-remove>
+            <span class="ws-icon ws-icon--delete" aria-hidden="true"></span>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="ws-editable-grid__foot">
+    <button type="button" class="ws-button ws-button--secondary" aria-describedby="maximum-aide" data-add disabled>
+      <span class="ws-icon ws-icon--add ws-button__icon" aria-hidden="true"></span>
+      <span class="ws-button__label">Ajouter une ligne</span>
+    </button>
+    <p class="ws-field__help" id="maximum-aide">3 catégories au plus.</p>
+  </div>
+  <span class="ws-visually-hidden" role="status"></span>
+</div>
+
+<!-- exemple lecture [fond] : Le formulaire envoyé, elle se lit comme une Table -->
+<div class="ws-table">
+  <table class="ws-table__table" role="table">
+    <caption class="ws-table__caption">Grille des cotisations, saison 2026-2027</caption>
+    <thead class="ws-table__head" role="rowgroup">
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__header" scope="col" role="columnheader">Catégorie</th>
+        <th class="ws-table__header" scope="col" role="columnheader">Années de naissance</th>
+        <th class="ws-table__header ws-table__header--numeric" scope="col" role="columnheader">Tarif</th>
+        <th class="ws-table__header" scope="col" role="columnheader">Paiement en</th>
+      </tr>
+    </thead>
+    <tbody class="ws-table__body" role="rowgroup">
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">U6 – U9</th>
+        <td class="ws-table__cell" role="cell">2018 à 2021</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell">110&nbsp;€</td>
+        <td class="ws-table__cell" role="cell"><span class="ws-table__repeat">Paiement en </span>1 fois</td>
+      </tr>
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">U11 – U13</th>
+        <td class="ws-table__cell" role="cell">2014 à 2017</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell">130&nbsp;€</td>
+        <td class="ws-table__cell" role="cell"><span class="ws-table__repeat">Paiement en </span>3 fois</td>
+      </tr>
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">U15 – U18</th>
+        <td class="ws-table__cell" role="cell">2009 à 2013</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell">150&nbsp;€</td>
+        <td class="ws-table__cell" role="cell"><span class="ws-table__repeat">Paiement en </span>3 fois</td>
+      </tr>
+      <tr class="ws-table__row" role="row">
+        <th class="ws-table__cell ws-table__cell--identity" scope="row" role="rowheader">Seniors</th>
+        <td class="ws-table__cell" role="cell">2008 et avant</td>
+        <td class="ws-table__cell ws-table__cell--numeric" role="cell">180&nbsp;€</td>
+        <td class="ws-table__cell" role="cell"><span class="ws-table__repeat">Paiement en </span>4 fois</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
