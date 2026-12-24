@@ -39,8 +39,9 @@ export default function (root) {
 
   for (const selection of root.querySelectorAll('.ws-table-selection')) {
     const count = selection.querySelector('[role="status"]')
-    root.addEventListener('change', () => {
-      const checked = root.querySelectorAll('.ws-table__cell--select :checked').length
+    const zone = selection.parentElement
+    zone.addEventListener('change', () => {
+      const checked = zone.querySelectorAll('.ws-table__cell--select :checked').length
       selection.hidden = checked === 0
       count.textContent = checked > 1 ? `${checked} licenciés cochés` : `${checked} licencié coché`
     })

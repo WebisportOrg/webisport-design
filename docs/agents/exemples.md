@@ -51,7 +51,7 @@ Ce qui flotte en `position: absolute` (une liste ouverte) agrandit déjà le cad
 - Les classes `.ws-*` de la rubrique « Plateformes », `.ws-<identifiant>` si la Fiche n'a pas de version PHP. Seulement des variables `--ws-*`.
 - Le CSS du plugin (`assets/outils/composants/composants.css`) est un bon départ, relu face à la Fiche et sans `.ws-outils`, sans ce qui lui est propre. Ce dépôt est public et le plugin privé : rien d'autre n'en sort.
 - **Réemployer la feuille d'un autre** : `@import "./bouton.css";` en tête de la sienne. Une feuille importée amène les siennes et son JavaScript. Un Composant ne se redessine jamais dans un autre ; un Modèle importe tout ce qu'il assemble, et sa feuille ne porte que la mise en page.
-- **Une feuille sans Fiche** sert à plusieurs : `champ-textes.css` (libellé, aide et erreur d'un contrôle), `ecusson.css` (l'Écusson sur sa pastille).
+- **Une feuille sans Fiche** sert à plusieurs : `champ-textes.css` (libellé, aide et erreur d'un contrôle), `ecusson.css` (l'Écusson sur sa pastille, et celui d'un Club dans une liste), `compteur-dessin.css` (le Compteur, dans une entrée ou un onglet).
 - **L'app** : la section `[data-platform="app"]` en fin de feuille, pour les seules mesures qui changent (`target-touch`, corps de 16 px).
 - `base.css` vaut partout : la police, l'anneau de focus, `ws-visually-hidden`, `ws-icon`.
 
@@ -67,7 +67,7 @@ export default function (root) {
 }
 ```
 
-Elle reçoit l'exemple, et se rappelle quand le Thème change l'identité montrée : ne rien chercher hors de `root`. L'exemple doit se lire sans elle. Un lien et un formulaire ne mènent nulle part, le cadre les retient.
+Elle reçoit l'exemple, et se rappelle quand le Thème change l'identité montrée : ne rien chercher hors de `root`, et poser ses écouteurs sur les éléments de l'exemple, jamais sur `root`, qui les garderait en double. Un Menu dont le déclencheur porte `aria-expanded="true"` s'ouvre au montage : c'est ainsi qu'un exemple le montre ouvert, avec l'option `hauteur`. L'exemple doit se lire sans elle. Un lien et un formulaire ne mènent nulle part, le cadre les retient.
 
 ## Le contenu
 
