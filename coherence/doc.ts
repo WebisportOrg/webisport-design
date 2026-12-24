@@ -8,7 +8,8 @@ import { join, posix } from 'node:path'
 /** La racine de la doc, depuis la racine du dépôt. */
 export const DOC_ROOT = 'docs/design-system'
 
-export const REPO = join(import.meta.dirname, '..')
+// Turbopack ne donne pas `import.meta.dirname` au build du site, qui passe le dépôt à `readDoc`.
+export const REPO = import.meta.dirname === undefined ? '' : join(import.meta.dirname, '..')
 
 export interface Doc {
   /** Les fichiers Markdown de la doc, par chemin POSIX relatif à `docs/design-system/`. */
@@ -392,6 +393,10 @@ export function fileName(name: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
 }
+
+/** La phrase avec sa majuscule : l'énoncé d'une règle s'écrit en minuscule après ses deux-points. */
+export const capitalized = (sentence: string) =>
+  sentence.charAt(0).toLocaleUpperCase('fr') + sentence.slice(1)
 
 /** L'ancre qu'un titre reçoit sur GitHub (sans le suffixe des doublons). */
 export function anchorOf(title: string): string {

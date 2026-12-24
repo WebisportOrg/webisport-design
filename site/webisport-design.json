@@ -1,0 +1,32 @@
+{
+  "range": "outils",
+  "identity": "webisport",
+  "rules": [
+    "accent-as-error",
+    "context-vocabulary",
+    "crest-altered",
+    "deprecated-element",
+    "email-spelling",
+    "emoji-as-icon",
+    "emoji-in-text",
+    "empty-words",
+    "foreign-font",
+    "foreign-icon-family",
+    "formal-address",
+    "french-typography",
+    "gradient-or-glow",
+    "hardcoded-color",
+    "hardcoded-radius",
+    "hardcoded-spacing",
+    "icon-button-without-name",
+    "manual-role-override",
+    "middle-dot",
+    "missing-alt",
+    "museum-decor",
+    "narrow-nbsp-unreplaced",
+    "outline-none",
+    "placeholder-published",
+    "uppercase-in-source"
+  ],
+  "ratchet": {}
+}

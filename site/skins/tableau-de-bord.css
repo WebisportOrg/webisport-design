@@ -1,0 +1,294 @@
+/* Variante « Tableau de bord » : la couleur est dans la navigation. La barre de tête et l'arbre
+   forment un seul chrome, comme la Barre latérale de Webigestion, avec l'entrée courante en blanc au
+   filet d'accent. Le contenu est clair : une Carte par rubrique, détachée du fond par le relief doux. */
+html[data-skin="tableau-de-bord"] {
+  & .site-header {
+    padding: var(--ws-space-8) var(--ws-space-24) var(--ws-space-8) var(--ws-space-16);
+    background: var(--ws-chrome);
+    border: 0;
+    color: var(--ws-on-chrome);
+  }
+
+  & .site-brand {
+    gap: var(--ws-space-12);
+    color: inherit;
+  }
+
+  /* Sur le bleu, l'Emblème se pose sur une pastille blanche (ADR 0010). */
+  & .site-brand__emblem {
+    background: var(--ws-focus-backing);
+    border-radius: var(--ws-radius-full);
+  }
+
+  & .site-header > .site-nav a {
+    color: inherit;
+  }
+
+  & .site-header > .site-nav a:hover {
+    background: var(--ws-chrome-veil);
+  }
+
+  & .site-header > .site-nav a[aria-current] {
+    background: var(--ws-surface);
+    color: var(--ws-colored-text);
+    text-decoration: none;
+  }
+
+  & .site-version,
+  & .site-menu > summary {
+    color: inherit;
+  }
+
+  & .site-search input {
+    border-color: var(--ws-surface);
+  }
+
+  /* L'arbre, au chrome jusqu'en bas de la page. */
+  & .site-page {
+    grid-template-columns: 280px minmax(0, 1fr) 216px;
+    padding-left: 0;
+  }
+
+  & .site-page__tree {
+    background: var(--ws-chrome);
+    color: var(--ws-on-chrome);
+  }
+
+  & .site-page__tree .site-tree {
+    padding: var(--ws-space-24) var(--ws-space-16);
+    scrollbar-color: var(--ws-on-chrome) transparent;
+    scrollbar-width: thin;
+  }
+
+  & .site-page__tree .site-tree :is(.site-tree__entry, .site-tree__entry--upcoming) {
+    color: inherit;
+  }
+
+  & .site-page__tree :is(a.site-tree__entry, summary):hover {
+    background: var(--ws-chrome-veil);
+  }
+
+  /* L'entrée courante de la Barre latérale : une forme blanche, un filet d'accent à sa gauche. */
+  & .site-page__tree a.site-tree__entry[aria-current] {
+    background: var(--ws-surface);
+    border-left: 4px solid var(--ws-accent);
+    color: var(--ws-colored-text);
+    text-decoration: none;
+  }
+
+  & .site-page__tree a.site-tree__entry[aria-current]:hover {
+    background: var(--ws-surface);
+  }
+
+  & .site-title {
+    font-size: var(--ws-font-size-display);
+    line-height: var(--ws-line-height-display);
+  }
+
+  /* L'identité de la Fiche : une rangée de cases, comme une Liste de définitions. */
+  & .site-identity {
+    display: flex;
+    gap: 0;
+    margin-top: var(--ws-space-24);
+    padding: var(--ws-space-16) 0;
+    background: var(--ws-surface);
+    border-radius: var(--ws-radius-card);
+    box-shadow: var(--ws-shadow-soft);
+  }
+
+  & .site-identity > div {
+    flex: 1 1 auto;
+    padding: 0 var(--ws-space-24);
+  }
+
+  & .site-identity > div + div {
+    border-left: 1px solid var(--ws-line);
+  }
+
+  /* Une Carte par rubrique. */
+  & :is(.site-section, .site-floor, .site-preview, .home-kind, .home-starts > li, .home-news) {
+    padding: var(--ws-space-24);
+    background: var(--ws-surface);
+    border-radius: var(--ws-radius-card);
+    box-shadow: var(--ws-shadow-soft);
+  }
+
+  & :is(.site-section, .site-floor, .site-preview) {
+    margin-top: var(--ws-space-24);
+  }
+
+  & .site-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ws-space-12);
+    justify-content: center;
+    padding-block: var(--ws-space-48);
+  }
+
+  /* Le numéro d'une rubrique, dans le disque des sections d'un formulaire. */
+  & .site-section__title {
+    align-items: center;
+  }
+
+  & .site-section__number {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    background: var(--ws-theme-tint);
+    border-radius: var(--ws-radius-full);
+    font-size: var(--ws-font-size-label);
+    line-height: var(--ws-line-height-label);
+  }
+
+  /* « Ce qui ne se négocie pas » est l'information principale : la Carte Mise en avant. */
+  & .site-floor {
+    border: 1px solid var(--ws-colored-text);
+  }
+
+  & .site-table th {
+    background: var(--ws-background);
+    border: 0;
+  }
+
+  & .site-toc__title {
+    font-family: var(--ws-font-display);
+    font-size: var(--ws-font-size-label);
+    font-weight: var(--ws-font-weight-regular);
+    line-height: var(--ws-line-height-label);
+    text-transform: uppercase;
+  }
+
+  /* L'Accueil : un écran d'ensemble, avec sa Bande de chiffres et ses Cartes. */
+  & .home-hero {
+    max-width: 820px;
+  }
+
+  & .home-figures > li {
+    display: grid;
+    justify-items: center;
+    padding: var(--ws-space-16) var(--ws-space-16) var(--ws-space-12);
+    background: var(--ws-surface);
+    border-bottom: 4px solid var(--ws-chrome);
+    border-radius: var(--ws-radius-card);
+    box-shadow: var(--ws-shadow-soft);
+  }
+
+  & .home-figures__disc {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: var(--ws-space-8);
+    background: var(--ws-theme-tint);
+    border-radius: var(--ws-radius-full);
+    color: var(--ws-colored-text);
+  }
+
+  & .home-figures__label {
+    font-size: var(--ws-font-size-body-dense);
+    font-weight: var(--ws-font-weight-semibold);
+  }
+
+  & .home-starts p {
+    padding-top: var(--ws-space-4);
+    font-size: var(--ws-font-size-body-dense);
+    line-height: var(--ws-line-height-body-dense);
+  }
+
+  & .home-part {
+    border: 0;
+  }
+
+  & .home-part + .home-part {
+    padding-top: var(--ws-space-32);
+  }
+
+  & .home-kind h4 {
+    padding-bottom: var(--ws-space-12);
+  }
+
+  & .home-kind li {
+    font-size: var(--ws-font-size-body-dense);
+    line-height: var(--ws-line-height-body-dense);
+  }
+
+  @media (min-width: 1024px) {
+    /* Les Composants prennent la place, les Fondations et les Modèles tiennent en une colonne. */
+    & .home-part__kinds:has([data-kind="composant"]) {
+      grid-template: auto 1fr / minmax(0, 3fr) minmax(0, 1fr);
+      align-items: start;
+    }
+
+    & .home-kind[data-kind="composant"] {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+    }
+
+    & .home-kind:is([data-kind="fondation"], [data-kind="modele"]) ul {
+      columns: auto;
+    }
+
+    & .home-part__kinds:not(:has([data-kind="composant"])) .home-kind ul {
+      columns: 240px;
+    }
+  }
+
+  @media (max-width: 1279px) {
+    & .site-page {
+      grid-template-columns: 264px minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 1023px) {
+    & .site-page {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 0 var(--ws-space-16);
+    }
+
+    & .site-header {
+      padding: var(--ws-space-8) var(--ws-space-16) var(--ws-space-12);
+    }
+
+    & .site-menu__panel {
+      background: var(--ws-surface);
+      color: var(--ws-text);
+    }
+  }
+
+  @media (max-width: 639px) {
+    & .site-title {
+      font-size: var(--ws-font-size-title-1);
+      line-height: var(--ws-line-height-title-1);
+    }
+
+    & :is(.site-section, .site-floor, .site-preview, .home-kind, .home-starts > li, .home-news) {
+      padding: var(--ws-space-16);
+    }
+
+    & .site-preview {
+      padding-block: var(--ws-space-24);
+    }
+
+    & .site-identity {
+      display: grid;
+      gap: var(--ws-space-12);
+    }
+
+    & .site-identity > div {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      align-items: center;
+      padding: 0 var(--ws-space-16);
+    }
+
+    & .site-identity > div + div {
+      border: 0;
+    }
+
+    & .home-figures > li {
+      padding: var(--ws-space-12) var(--ws-space-4);
+    }
+  }
+}

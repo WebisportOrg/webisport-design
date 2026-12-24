@@ -17,11 +17,12 @@
 //   phrase qui raconte d'où vient une valeur. Une balise en début de ligne est seule sur sa ligne.
 //
 // Ajouter une sorte de bloc : un membre de plus dans `Block`, reconnu dans `split`, puis rendu par
-// `site/app/components/blocks.tsx`.
+// `site/components/blocks.tsx`.
 import { posix } from 'node:path'
 import { Marked, type Token, type Tokens } from 'marked'
 import {
   anchorOf,
+  capitalized,
   DOC_ROOT,
   type Doc,
   FOLDERS,
@@ -152,7 +153,8 @@ export const addressOf = (part: Part, slug: string) => `/${part}/${slug}/`
 /** Les règles entières d'une partie. `/socle/regles/` est la page de la Fiche « Règles ». */
 export const rulesAddress = (part: Part) => addressOf(part, 'toutes-les-regles')
 
-const SHEET = /^docs\/design-system\/(socle|outils|publication)\/(?:fondations|composants|modeles)\/([^/]+)\.md$/
+const SHEET =
+  /^docs\/design-system\/(socle|outils|publication)\/(?:fondations|composants|modeles)\/([^/]+)\.md$/
 const RULES = /^docs\/design-system\/(socle|outils|publication)\/regles\.md$/
 /** Un fichier de ce dépôt cité par son adresse sur GitHub, sur une branche. */
 const ON_BRANCH = `${REPOSITORY}/blob/main/`
@@ -193,8 +195,8 @@ const REFERENCE = [
   String.raw`(?:conseil|spec|ticket) ${ISSUE}`,
   String.raw`récits? \d+(?:(?:, | et )\d+)*`,
   'ticket des tracés',
-  String.raw`(?:relevée?s? (?:sur|dans) le )?prototype de Webigestion`,
-  String.raw`relevée?s? par la QA de ${ISSUE}`,
+  String.raw`(?:relev(?:é|ée|és|ées) (?:sur|dans) le )?prototype de Webigestion`,
+  String.raw`relev(?:é|ée|és|ées) par la QA de ${ISSUE}`,
   String.raw`capture [A-Z]\d+`,
   // Une ligne d'un prototype de direction : `O:l.226-235`.
   String.raw`[OP]:l\.\d+(?:-\d+)?`,
@@ -212,12 +214,33 @@ const withoutHistory = (md: string) =>
     .replace(PROVENANCE, '')
     .replace(CODE_OR_REFERENCES, (_, code: string | undefined) => code ?? '')
 
+// --- La typographie française (`french-typography`) ------------------------------------------------
+
+/** Ce qui ne se compose pas : le code et les balises, avec leurs adresses. */
+const NOT_TEXT = /(<code\b[\s\S]*?<\/code>|<[^>]+>)/
+
+/**
+ * Le texte tel qu'il se montre : les Fiches s'écrivent avec des espaces et des apostrophes simples,
+ * le site pose les insécables et l'apostrophe typographique. Prend du HTML ou du texte seul.
+ */
+export const typeset = (html: string) =>
+  html
+    .split(NOT_TEXT)
+    .map((part, i) =>
+      i % 2 === 1
+        ? part
+        : part
+            .replace(/&#39;|'/g, '’')
+            .replace(/« /g, '«\u00a0')
+            .replace(/ (?=[»;:!?])/g, '\u00a0')
+            .replace(/(\d) (?=(?:px|dp|pt|mm|ms|s|€|%)(?![\p{L}\d]))/gu, '$1\u00a0'),
+    )
+    .join('')
+
 // --- La lecture -----------------------------------------------------------------------------------
 
 const RULE =
   /^\*\*(Règle|À faire|À éviter)\*\* · (Floor|Reflex|Finish) · ([^:`]+?)(?: `([^`]+)`)? : ([\s\S]*)$/
-
-const capitalized = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 /** `from` : le chemin du fichier lu, depuis la racine du dépôt. */
 function parser(from: string, github: string) {
@@ -227,8 +250,9 @@ function parser(from: string, github: string) {
       if (t.type === 'link') t.href = rewrite(t.href, from, github)
     },
   })
-  const inline = (s: string) => md.parseInline(withoutHistory(s)) as string
-  return { md, inline }
+  const inline = (s: string) => typeset(md.parseInline(withoutHistory(s)) as string)
+  const block = (tokens: Token[]) => typeset(md.parser(tokens))
+  return { md, inline, block }
 }
 
 /** Une cellule en texte : sans accents graves, un lien réduit à son libellé. */
@@ -260,7 +284,10 @@ function readRulesTable(t: Tokens.Table, inline: (s: string) => string): Rule[] 
 }
 
 /** Une liste, découpée en suites de puces ordinaires et de règles, dans l'ordre. */
-function splitList(items: Tokens.List, md: Marked, inline: (s: string) => string): Block[] {
+function splitList(
+  items: Tokens.List,
+  { inline, block }: Pick<ReturnType<typeof parser>, 'inline' | 'block'>,
+): Block[] {
   type Run = { rules: Rule[] } | { items: Tokens.ListItem[]; start: number }
   const runs: Run[] = []
   const first = typeof items.start === 'number' ? items.start : 1
@@ -283,7 +310,7 @@ function splitList(items: Tokens.List, md: Marked, inline: (s: string) => string
   return runs.map((r) =>
     'rules' in r
       ? { type: 'rules', rules: r.rules }
-      : { type: 'html', html: md.parser([{ ...items, start: r.start, items: r.items }]) },
+      : { type: 'html', html: block([{ ...items, start: r.start, items: r.items }]) },
   )
 }
 
@@ -296,11 +323,10 @@ interface Document {
 
 /** Les rubriques d'un texte de la doc, et leurs blocs. */
 function split(body: string, from: string, github: string): Document {
-  const { md, inline } = parser(from, github)
+  const { md, inline, block } = parser(from, github)
   const tokens: Token[] = md.lexer(withoutHistory(body))
   md.walkTokens(tokens, (t) => {
-    if (t.type === 'link')
-      (t as Tokens.Link).href = rewrite((t as Tokens.Link).href, from, github)
+    if (t.type === 'link') (t as Tokens.Link).href = rewrite((t as Tokens.Link).href, from, github)
   })
 
   const result: Document = { introduction: [], sections: [] }
@@ -317,8 +343,9 @@ function split(body: string, from: string, github: string): Document {
 
   for (const t of tokens) {
     if (t.type === 'heading') {
-      const title = plainText((t as Tokens.Heading).text).trim()
-      const anchor = uniqueAnchor(title)
+      const written = plainText((t as Tokens.Heading).text).trim()
+      const anchor = uniqueAnchor(written)
+      const title = typeset(written)
       if (t.depth === 1) result.title = title
       else if (t.depth === 2) {
         blocks = []
@@ -326,7 +353,7 @@ function split(body: string, from: string, github: string): Document {
         result.sections.push({ number, title, anchor, blocks })
         hidden = false
       } else {
-        hidden = HISTORY.test(title)
+        hidden = HISTORY.test(written)
         if (!hidden) blocks.push({ type: 'subtitle', title, anchor })
       }
       continue
@@ -354,10 +381,10 @@ function split(body: string, from: string, github: string): Document {
       continue
     }
     if (t.type === 'list') {
-      blocks.push(...splitList(t as Tokens.List, md, inline))
+      blocks.push(...splitList(t as Tokens.List, { inline, block }))
       continue
     }
-    blocks.push({ type: 'html', html: md.parser([t]) })
+    blocks.push({ type: 'html', html: block([t]) })
   }
   return result
 }
@@ -387,7 +414,7 @@ export function readSheet(
   const [, folder = '', file = ''] = path.split('/')
   const part = partOf(path)
   const kind = FOLDERS[folder]
-  if (!part || !kind) throw new Error(`${path} : ce n’est pas une Fiche`)
+  if (!part || !kind) throw new Error(`${path} : ce n’est pas une Fiche`)
   const slug = file.replace(/\.md$/, '')
   const from = `${DOC_ROOT}/${path}`
   const header = frontMatter(source)
@@ -406,13 +433,13 @@ export function readSheet(
     slug,
     address: addressOf(part, slug),
     source: `${github}${from}`,
-    name: text(fields, 'nom') ?? slug,
+    name: typeset(text(fields, 'nom') ?? slug),
     status: text(fields, 'statut') ?? '',
     summary: inline(text(fields, 'resume') ?? ''),
     identifiers: list(fields, 'identifiant'),
     platforms: list(fields, 'plateformes'),
     theme: list(fields, 'theme'),
-    ...(replacement ? { replacement } : {}),
+    ...(replacement ? { replacement: typeset(replacement) } : {}),
     platformNames: readPlatformNames(sections),
     sections,
     ...(migration
@@ -438,7 +465,7 @@ export function readRules(
   { github = GITHUB }: Partial<Context> = {},
 ): RulesPage {
   const part = partOf(path)
-  if (!part) throw new Error(`${path} : ce n’est pas un fichier de règles`)
+  if (!part) throw new Error(`${path} : ce n’est pas un fichier de règles`)
   const from = `${DOC_ROOT}/${path}`
   const { title = '', introduction, sections } = split(source, from, github)
   return {
@@ -471,13 +498,14 @@ export function inventory(doc: Doc): Entry[] {
     readInventory(doc, part).entrees.flatMap((e) => {
       const kind = LAYERS[e.couche]
       if (!kind || !['P1', 'P2'].includes(e.priorite)) return []
-      if (written.some((w) => w.part === part && w.kind === kind && w.name === e.nom)) return []
+      if (written.some((w) => w.part === part && w.kind === kind && w.name === typeset(e.nom)))
+        return []
       return [
         {
           part,
           kind,
           slug: fileName(e.nom),
-          name: e.nom,
+          name: typeset(e.nom),
           status: UPCOMING,
           summary: '',
           priority: e.priorite,
@@ -509,10 +537,7 @@ export interface Term {
 }
 
 /** Les termes du `GLOSSARY.md` du dépôt, dans leur ordre, avec leur section (récit 16). */
-export function readGlossary(
-  source: string,
-  { github = GITHUB }: Partial<Context> = {},
-): Term[] {
+export function readGlossary(source: string, { github = GITHUB }: Partial<Context> = {}): Term[] {
   const { inline } = parser('GLOSSARY.md', github)
   const terms: Term[] = []
   let section = ''
@@ -523,11 +548,11 @@ export function readGlossary(
     const definition = withoutHistory(capitalized(lines.join(' ').trim()))
     terms.push({
       section,
-      name,
+      name: typeset(name),
       anchor: anchorOf(name),
       definition: inline(definition),
-      plain: plainText(definition).replace(/\b_|_\b/g, ''),
-      ...(avoid ? { avoid } : {}),
+      plain: typeset(plainText(definition)),
+      ...(avoid ? { avoid: typeset(plainText(avoid)) } : {}),
     })
     current = undefined
   }

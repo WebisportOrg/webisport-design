@@ -46,7 +46,7 @@ describe('l’en-tête de la Fiche', () => {
       source: `${GITHUB}docs/design-system/outils/composants/bouton.md`,
       name: 'Bouton',
       status: 'Spécifiée',
-      summary: 'Déclenche une action : enregistrer.',
+      summary: 'Déclenche une action\u00a0: enregistrer.',
       identifiers: ['Button'],
       platforms: ['flutter', 'php'],
       theme: ['chrome', 'dérivé'],
@@ -221,7 +221,7 @@ describe('ce qui est masqué au lecteur', () => {
   it.each([
     ['Le fond est blanc (ADR 0015).', 'Le fond est blanc.'],
     ['Le fond (ADR 0015 et 0016) est blanc.', 'Le fond est blanc.'],
-    ['Deux choses (ADR 0004, 0006 et 0015) : l’une.', 'Deux choses : l’une.'],
+    ['Deux choses (ADR 0004, 0006 et 0015) : l’une.', 'Deux choses\u00a0: l’une.'],
     ['Six secondes (arbitrage de Victor, #24).', 'Six secondes.'],
     ['Le voile (ADR 0016, amendement, #63).', 'Le voile.'],
     ['Le trait (amendement de l’ADR 0016, #63).', 'Le trait.'],
@@ -240,7 +240,7 @@ describe('ce qui est masqué au lecteur', () => {
     'Une marge (Signature 1, ADR 0005).',
     'Un code (#1a2b3c).',
   ])('une parenthèse qui porte une information reste entière : %s', (source) => {
-    expect(html(source)).toBe(`<p>${source}</p>`)
+    expect(html(source)?.replaceAll('\u00a0', ' ')).toBe(`<p>${source}</p>`)
   })
 
   it('un renvoi écrit dans du code reste', () => {
@@ -265,7 +265,7 @@ describe('ce qui est masqué au lecteur', () => {
       ].join('\n'),
     )
     expect(blocks(page)).toEqual([
-      { type: 'html', html: '<p>Quatre tailles. La plus petite fait 24 px.</p>\n' },
+      { type: 'html', html: '<p>Quatre tailles. La plus petite fait 24\u00a0px.</p>\n' },
       { type: 'html', html: '<p>La suite.</p>\n' },
     ])
   })
@@ -296,13 +296,55 @@ describe('ce qui est masqué au lecteur', () => {
         type: 'table',
         table: {
           headers: ['Convention', 'Valeur'],
-          rows: [['rayon', '4 px']],
+          rows: [['rayon', '4\u00a0px']],
           raw: [['rayon', '4 px']],
         },
       },
       { type: 'subtitle', title: 'L’échelle', anchor: 'léchelle' },
       { type: 'html', html: '<p>Gardé.</p>\n' },
     ])
+  })
+})
+
+describe('la typographie française du texte montré', () => {
+  it('pose les insécables et l’apostrophe typographique, sans toucher au code ni aux adresses', () => {
+    const page = button(
+      'Usage',
+      "Il dit « OK » ; l'app l'écrit : `l'id : 1`, à 48 px.\n\n| A |\n|---|\n| Prêt ? 12 € |",
+    )
+    expect(blocks(page)).toEqual([
+      {
+        type: 'html',
+        html: '<p>Il dit «\u00a0OK\u00a0»\u00a0; l’app l’écrit\u00a0: <code>l&#39;id : 1</code>, à 48\u00a0px.</p>\n',
+      },
+      {
+        type: 'table',
+        table: { headers: ['A'], rows: [['Prêt\u00a0? 12\u00a0€']], raw: [['Prêt ? 12 €']] },
+      },
+    ])
+  })
+
+  it('vaut pour le nom, le résumé, les titres et les règles, et l’ancre ne change pas', () => {
+    const page = read(
+      'outils/modeles/ecran.md',
+      sheetOf("nom: Écran d'accès\nstatut: Prête\nresume: L'entrée : un mot.", ["L'état"], {
+        "L'état": "- **Règle** · Reflex · relecture : l'état se dit.\n\n### Et l'autre",
+      }),
+    )
+    expect(page).toMatchObject({
+      name: 'Écran d’accès',
+      summary: 'L’entrée\u00a0: un mot.',
+      sections: [
+        {
+          title: 'L’état',
+          anchor: 'létat',
+          blocks: [
+            { type: 'rules', rules: [{ html: 'L’état se dit.' }] },
+            { type: 'subtitle', title: 'Et l’autre' },
+          ],
+        },
+      ],
+    })
   })
 })
 
@@ -400,10 +442,9 @@ describe('l’inventaire des Fiches', () => {
     const doc = docOf({
       'outils/inventaire.md': INVENTORY,
       'outils/composants/bouton.md': sheetOf(`${BUTTON}\nidentifiant: [Button]`, ['Usage']),
-      'socle/fondations/couleur.md': sheetOf(
-        'nom: Couleur\nstatut: Prête\nresume: Les couleurs.',
-        ['Rôle'],
-      ),
+      'socle/fondations/couleur.md': sheetOf('nom: Couleur\nstatut: Prête\nresume: Les couleurs.', [
+        'Rôle',
+      ]),
     })
     expect(inventory(doc)).toEqual([
       {

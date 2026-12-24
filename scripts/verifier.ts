@@ -3,9 +3,13 @@
 // chacune garde sa sortie, montrée d'un bloc à sa fin, puis un bilan donne la durée de chacune. Le
 // code de sortie est 1 dès qu'une étape échoue. Repris de Katalyx (`scripts/verifier.ts`).
 //
+// `pnpm verifier:rapide` (`--rapide`) s'en tient à ce qui répond en quelques secondes : biome, le
+// typage, Vitest et le `design:check` du site. Il sert pendant un ticket, et ne remplace pas la
+// commande entière, que la CI joue toujours.
+//
 // Ajouter une étape : une ligne dans ÉTAPES, qui lance un script du package.json. La CI
 // (`.github/workflows/verifier.yml`) ne lance que `pnpm verifier` : rien d'autre à toucher, sauf un
-// outil système à installer dans le workflow (Flutter, gitleaks).
+// outil système à installer dans le workflow (Flutter, gitleaks, le navigateur de Playwright).
 import { spawn } from 'node:child_process'
 
 interface Etape {
@@ -13,17 +17,26 @@ interface Etape {
   commande: string[]
   /** Au-delà, l'étape est arrêtée et comptée en échec. */
   delaiMs?: number
+  /** `rapide` : dans les deux commandes. `rapide seulement` : une étape de la complète, écourtée. */
+  passage?: 'rapide' | 'rapide seulement'
 }
 
 const ETAPES: Etape[] = [
   // Biome : format et organisation des imports.
-  { nom: 'biome', commande: ['pnpm', 'lint'] },
-  { nom: 'typecheck', commande: ['pnpm', 'typecheck'] },
+  { nom: 'biome', commande: ['pnpm', 'lint'], passage: 'rapide' },
+  { nom: 'typecheck', commande: ['pnpm', 'typecheck'], passage: 'rapide' },
   // Vitest : la chaîne des jetons, le test de dérive, la règle de dérivation et `deriver`, les
-  // formats de nombre, la release et les tests de la doc.
-  { nom: 'vitest', commande: ['pnpm', 'test'], delaiMs: 10 * 60_000 },
+  // formats de nombre, la release, les tests de la doc et la lecture d'une Fiche par le site.
+  { nom: 'vitest', commande: ['pnpm', 'test'], delaiMs: 10 * 60_000, passage: 'rapide' },
   // Le paquet Dart : les constantes générées s'analysent, les formats de nombre passent leurs tests.
   { nom: 'dart', commande: ['pnpm', 'dart'], delaiMs: 10 * 60_000 },
+  // Le site de documentation : `design:check`, la construction, les liens, puis Playwright et axe.
+  { nom: 'site', commande: ['pnpm', 'site:verifier'], delaiMs: 10 * 60_000 },
+  {
+    nom: 'design:check du site',
+    commande: ['pnpm', '--filter', 'webisport-design-site', 'design:check'],
+    passage: 'rapide seulement',
+  },
   // Aucun secret dans l'historique (gitleaks, récit 3).
   { nom: 'gitleaks', commande: ['pnpm', 'secrets'] },
 ]
@@ -73,9 +86,13 @@ function lancer(etape: Etape): Promise<Bilan> {
   })
 }
 
+const rapide = process.argv.includes('--rapide')
+const etapes = ETAPES.filter((e) =>
+  rapide ? e.passage !== undefined : e.passage !== 'rapide seulement',
+)
 const debut = performance.now()
-process.stdout.write(`verifier : ${ETAPES.map((e) => e.nom).join(', ')} lancés ensemble…\n`)
-const bilans = await Promise.all(ETAPES.map(lancer))
+process.stdout.write(`verifier : ${etapes.map((e) => e.nom).join(', ')} lancés ensemble…\n`)
+const bilans = await Promise.all(etapes.map(lancer))
 const largeur = Math.max(5, ...bilans.map((b) => b.nom.length))
 process.stdout.write(
   `${[
