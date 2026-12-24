@@ -1,0 +1,168 @@
+@import "./bouton.css";
+@import "./case-a-cocher.css";
+@import "./champ.css";
+
+.ws-choice-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ws-space-4);
+  min-width: 0;
+}
+
+.ws-choice-picker__details {
+  position: relative;
+}
+
+/* L'allure d'une Liste de choix. */
+.ws-choice-picker__summary {
+  width: 100%;
+  margin: 0;
+  color: var(--ws-text);
+  font: inherit;
+  text-align: start;
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-4);
+  min-height: var(--ws-control-height);
+  padding: 0 var(--ws-space-8) 0 var(--ws-space-12);
+  border: 1px solid var(--ws-field-border);
+  border-radius: var(--ws-radius-control);
+  background: var(--ws-surface);
+  list-style: none;
+  cursor: pointer;
+}
+
+.ws-choice-picker__summary::-webkit-details-marker {
+  display: none;
+}
+
+.ws-choice-picker__summary:hover {
+  border-color: var(--ws-text);
+}
+
+.ws-choice-picker--compact .ws-choice-picker__summary {
+  min-height: var(--ws-control-height-compact);
+}
+
+.ws-choice-picker__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ws-choice-picker__value--none,
+.ws-choice-picker__chevron {
+  color: var(--ws-text-muted);
+}
+
+[open] > .ws-choice-picker__summary .ws-choice-picker__chevron {
+  transform: rotate(180deg);
+}
+
+.ws-choice-picker__summary[aria-invalid="true"] {
+  border-color: var(--ws-error);
+}
+
+.ws-choice-picker__summary[aria-disabled="true"] {
+  border: 1px dashed var(--ws-field-border);
+  background: var(--ws-background);
+  color: var(--ws-text-muted);
+  cursor: not-allowed;
+}
+
+.ws-choice-picker:has([aria-disabled="true"]) .ws-field__label {
+  color: var(--ws-text-muted);
+}
+
+.ws-choice-picker__panel {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + var(--ws-space-4));
+  left: 0;
+  width: max-content;
+  min-width: 100%;
+  max-width: min(20rem, calc(100vw - 2 * var(--ws-space-16)));
+  margin: 0;
+  padding: var(--ws-space-8) var(--ws-space-12);
+  border: 1px solid var(--ws-line);
+  border-radius: var(--ws-radius-card);
+  background: var(--ws-surface);
+  box-shadow: var(--ws-shadow-soft);
+}
+
+.ws-choice-picker__panel .ws-text-field--search {
+  margin-bottom: var(--ws-space-8);
+}
+
+/* Huit cases visibles, puis elles défilent ; le retrait laisse voir l'anneau de focus. */
+.ws-choice-picker__options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-4);
+  max-height: calc(
+    8 *
+    (var(--ws-line-height-body-dense) + 3 * var(--ws-space-4)) +
+    var(--ws-space-4)
+  );
+  margin: 0 calc(-1 * var(--ws-space-4));
+  padding: var(--ws-space-4);
+  overflow-y: auto;
+}
+
+.ws-choice-picker__family {
+  padding-top: var(--ws-space-4);
+  color: var(--ws-text-muted);
+}
+
+.ws-choice-picker__empty {
+  color: var(--ws-text-muted);
+}
+
+/* Dans l'app, le résumé ouvre une page de choix, dont chaque ligne est une cible. */
+[data-platform="app"] .ws-choice-picker__summary {
+  min-height: var(--ws-target-touch);
+}
+
+[data-platform="app"] .ws-choice-picker {
+  font-size: var(--ws-font-size-body);
+  line-height: var(--ws-line-height-body);
+}
+
+.ws-choice-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ws-space-16);
+}
+
+.ws-choice-page__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-8);
+  padding: var(--ws-space-4) var(--ws-space-8);
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
+}
+
+.ws-choice-page__bar .ws-button {
+  border-color: transparent;
+}
+
+.ws-choice-page__title {
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-3);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: var(--ws-line-height-title-3);
+  text-transform: uppercase;
+}
+
+.ws-choice-page__options {
+  margin: 0 var(--ws-space-8);
+  padding: 0;
+  border: 0;
+}
+
+.ws-choice-page > .ws-button {
+  margin: 0 var(--ws-space-16) var(--ws-space-16);
+}
