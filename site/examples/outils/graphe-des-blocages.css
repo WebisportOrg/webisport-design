@@ -65,10 +65,10 @@
   outline: 1px solid var(--ws-colored-text);
 }
 
-/* Faite ou Écartée : jamais une opacité, qui ferait passer son texte sous le contraste. */
+/* Faite ou Écartée : jamais une opacité, qui ferait passer son texte sous le contraste, ni le fond
+   de l'écran, où l'Étiquette et le Statut neutres se perdraient. */
 .ws-blocking-graph__task--closed {
   border-color: var(--ws-line);
-  background: var(--ws-background);
   box-shadow: none;
 }
 
