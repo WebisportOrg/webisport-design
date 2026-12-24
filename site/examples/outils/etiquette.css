@@ -1,0 +1,42 @@
+@import "./statut.css";
+
+.ws-tag {
+  display: inline-block;
+  padding: var(--ws-space-2) var(--ws-space-8);
+  border-radius: var(--ws-radius-control);
+  background: var(--ws-background);
+  color: var(--ws-text);
+  font-size: var(--ws-font-size-body-dense);
+  font-weight: var(--ws-font-weight-semibold);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+.ws-tag--blue {
+  background: var(--ws-tag-blue-tint);
+  color: var(--ws-tag-blue);
+}
+
+.ws-tag--indigo {
+  background: var(--ws-tag-indigo-tint);
+  color: var(--ws-tag-indigo);
+}
+
+.ws-tag--teal {
+  background: var(--ws-tag-teal-tint);
+  color: var(--ws-tag-teal);
+}
+
+.ws-tag--sand {
+  background: var(--ws-tag-sand-tint);
+  color: var(--ws-tag-sand);
+}
+
+/* Une suite d'Étiquettes passe à la ligne entre deux Étiquettes. */
+.ws-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ws-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

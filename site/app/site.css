@@ -601,6 +601,153 @@ a.site-tree__entry:hover,
   background: transparent;
 }
 
+/* --- Les exemples ------------------------------------------------------------------------------- */
+
+/* Le sélecteur reste en vue : on compare un exemple d'un Club à l'autre sans remonter. */
+.site-theme {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 280px) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ws-space-4) var(--ws-space-12);
+  margin-top: var(--ws-space-24);
+  padding: var(--ws-space-8) 0;
+  background: var(--ws-background);
+  border-bottom: 1px solid var(--ws-line-strong);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+html:has(.site-theme) {
+  scroll-padding-top: calc(var(--ws-control-height) + var(--ws-space-32));
+}
+
+.site-theme label {
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.site-theme__control {
+  position: relative;
+  display: block;
+}
+
+.site-theme select {
+  width: 100%;
+  min-height: var(--ws-control-height);
+  padding: 0 var(--ws-space-32) 0 var(--ws-space-12);
+  background: var(--ws-surface);
+  border: 1px solid var(--ws-field-border);
+  border-radius: var(--ws-radius-control);
+  color: var(--ws-text);
+  text-overflow: ellipsis;
+  appearance: none;
+}
+
+.site-theme select:hover {
+  border-color: var(--ws-text);
+}
+
+.site-theme__control .site-icon {
+  position: absolute;
+  inset-block: 0;
+  right: var(--ws-space-8);
+  margin-block: auto;
+  color: var(--ws-text-muted);
+  pointer-events: none;
+}
+
+.site-theme p {
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-caption);
+  line-height: var(--ws-line-height-caption);
+}
+
+.site-preview {
+  margin-top: var(--ws-space-16);
+}
+
+.site-frame {
+  overflow: hidden;
+  background: var(--ws-surface);
+  border: 1px solid var(--ws-line-strong);
+  border-radius: var(--ws-radius-card);
+}
+
+.site-frame[data-size="app"] {
+  width: 100%;
+  max-width: 392px;
+  margin-inline: auto;
+}
+
+.site-frame iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  transform-origin: 0 0;
+}
+
+.site-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-12);
+  padding-block: var(--ws-space-12);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+.site-example figcaption {
+  display: grid;
+  gap: var(--ws-space-4);
+}
+
+.site-example figcaption strong {
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.site-example :is(figcaption span, .site-example__note, .site-example__bar span) {
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-detail);
+  line-height: var(--ws-line-height-detail);
+}
+
+.site-example__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-12);
+  padding-bottom: var(--ws-space-8);
+}
+
+.site-example__bar p {
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.site-example__bar .site-button {
+  min-height: var(--ws-control-height-compact);
+  padding: var(--ws-space-4) var(--ws-space-12);
+}
+
+.site-example .site-code {
+  max-height: 320px;
+  overflow: auto;
+}
+
+.site-example__detail summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-4);
+  min-height: var(--ws-target-pointer);
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.site-example__detail > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-8);
+  padding-top: var(--ws-space-8);
+}
+
 /* --- Les règles --------------------------------------------------------------------------------- */
 
 .site-rules {
@@ -1036,9 +1183,27 @@ a.site-tree__entry:hover,
   .home {
     padding: var(--ws-space-32) var(--ws-space-16);
   }
+
+  .site-theme {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .site-theme select {
+    min-height: var(--ws-target-touch);
+    font-size: var(--ws-font-size-body);
+  }
+
+  .site-theme p {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 639px) {
+  /* Le sélecteur y prend trois lignes. */
+  html:has(.site-theme) {
+    scroll-padding-top: calc(var(--ws-target-touch) + var(--ws-space-48) + var(--ws-space-32));
+  }
+
   .site-footer {
     align-items: flex-start;
     gap: var(--ws-space-16);

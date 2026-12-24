@@ -6,6 +6,7 @@
 import type { CSSProperties } from 'react'
 import { foundationOf, ruleAddress, term } from '../lib/data.ts'
 import type { Block, Level, Part, Rule, Table } from '../lib/sheet.ts'
+import { ExampleFigure } from './example.tsx'
 
 /** Où la doc explique les trois niveaux. */
 export const LEVELS_ADDRESS = '/socle/regles/#les-niveaux'
@@ -211,5 +212,7 @@ export function RenderBlock({
           <code>{block.code}</code>
         </pre>
       )
+    case 'example':
+      return <ExampleFigure part={part} tag={block} />
   }
 }

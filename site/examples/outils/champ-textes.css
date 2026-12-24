@@ -1,0 +1,33 @@
+/* Le libellé, l'aide et l'erreur d'un contrôle, tels que la Fiche Champ les décrit : la Liste de
+   choix, la Case à cocher, le Choix unique et l'Interrupteur les reprennent. */
+
+.ws-field__label {
+  padding: 0;
+  color: var(--ws-text);
+  font-size: var(--ws-font-size-body-dense);
+  font-weight: var(--ws-font-weight-semibold);
+  line-height: var(--ws-line-height-body-dense);
+}
+
+.ws-field__help {
+  margin: 0;
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-caption);
+  line-height: var(--ws-line-height-caption);
+}
+
+.ws-field__error {
+  display: flex;
+  gap: var(--ws-space-4);
+  margin: 0;
+  color: var(--ws-error);
+  font-size: var(--ws-font-size-table);
+  line-height: var(--ws-line-height-table);
+}
+
+/* L'icône, de 16 px, se centre sur la première ligne de la phrase. */
+.ws-field__error .ws-icon {
+  width: 16px;
+  height: 16px;
+  margin-top: calc((var(--ws-line-height-table) - 16px) / 2);
+}

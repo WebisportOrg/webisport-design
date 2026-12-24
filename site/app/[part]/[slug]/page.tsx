@@ -3,14 +3,13 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { LEVELS_ADDRESS, LevelTag, Prose, RenderBlock } from '../../../components/blocks.tsx'
+import { Preview } from '../../../components/example.tsx'
 import { Icon } from '../../../components/icon.tsx'
 import { KIND_NAMES, PART_NAMES, platformName } from '../../../components/labels.ts'
 import { PageSection, PageTitle, ReadingPage } from '../../../components/reading-page.tsx'
 import { Status } from '../../../components/status.tsx'
 import { allPages, entryNamed, pageOf } from '../../../lib/data.ts'
 import type { SheetPage } from '../../../lib/sheet.ts'
-import { ButtonPreview } from '../../../skins/button-preview.tsx'
-import { SKINS_ENABLED } from '../../../skins/skins.tsx'
 
 interface Props {
   params: Promise<{ part: string; slug: string }>
@@ -54,7 +53,7 @@ export default async function SheetRoute({ params }: Props) {
       }
     >
       <Notice page={page} />
-      {SKINS_ENABLED && page.address === '/outils/bouton/' && <ButtonPreview />}
+      {page.preview && <Preview part={page.part} tag={page.preview} />}
       {hasFloor && <Floor page={page} />}
       {page.sections.map((s) => (
         <PageSection key={s.anchor} section={s}>

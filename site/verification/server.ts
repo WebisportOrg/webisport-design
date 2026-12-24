@@ -18,24 +18,30 @@ const TYPES: Record<string, string> = {
 }
 
 /** Le fichier que sert une adresse du site, ou `undefined`. */
-export function fileOf(address: string): string | undefined {
+export function fileOf(address: string, root = OUTPUT): string | undefined {
   const relative = normalize(decodeURIComponent(address)).replace(/^(\.\.[/\\])+/, '')
-  const target = join(OUTPUT, relative)
+  const target = join(root, relative)
   if (existsSync(target) && statSync(target).isFile()) return target
   const index = join(target, 'index.html')
   return existsSync(index) ? index : undefined
 }
 
-/** Sert le site construit. Sans `port`, le système en donne un libre. */
-export async function serve(port = 0): Promise<{ origin: string; close: () => void }> {
+/** Sert le site construit, ou un autre dossier. Sans `port`, le système en donne un libre. */
+export async function serve(
+  port = 0,
+  root = OUTPUT,
+): Promise<{ origin: string; close: () => void }> {
   const server = createServer((request, response) => {
-    const file = fileOf(new URL(request.url ?? '/', 'http://x').pathname)
+    const file = fileOf(new URL(request.url ?? '/', 'http://x').pathname, root)
     response.writeHead(file ? 200 : 404, {
       'content-type': file
         ? (TYPES[extname(file)] ?? 'application/octet-stream')
         : (TYPES['.html'] ?? ''),
     })
-    createReadStream(file ?? join(OUTPUT, '404.html')).pipe(response)
+    if (file) createReadStream(file).pipe(response)
+    else if (existsSync(join(root, '404.html')))
+      createReadStream(join(root, '404.html')).pipe(response)
+    else response.end()
   })
   await new Promise<void>((resolve, reject) => {
     server.once('error', reject)

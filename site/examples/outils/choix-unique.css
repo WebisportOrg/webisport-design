@@ -1,0 +1,150 @@
+@import "./champ-textes.css";
+
+.ws-radio-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ws-radio-group > :is(.ws-field__label, .ws-field__help) {
+  margin-bottom: var(--ws-space-4);
+}
+
+.ws-radio-group > .ws-field__error {
+  margin-top: var(--ws-space-4);
+}
+
+.ws-radio-group__options {
+  display: grid;
+  gap: var(--ws-space-4);
+}
+
+/* La ligne : le rond et son libellé, cliquables ensemble. */
+.ws-radio {
+  --box: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ws-space-8);
+  min-height: var(--ws-target-pointer);
+  padding: var(--ws-space-4) var(--ws-space-8);
+  border-radius: var(--ws-radius-control);
+  color: var(--ws-text);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+  transition: background-color var(--ws-duration-fast);
+  cursor: pointer;
+}
+
+.ws-radio__input {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--box);
+  height: var(--box);
+  /* Centré sur la première ligne de son libellé. */
+  margin: calc((var(--ws-line-height-body-dense) - var(--box)) / 2) 0 0;
+  border: 1px solid var(--ws-field-border);
+  border-radius: var(--ws-radius-full);
+  background: var(--ws-surface);
+  appearance: none;
+  cursor: inherit;
+}
+
+.ws-radio__input:checked {
+  border-color: var(--ws-colored-text);
+}
+
+.ws-radio__input:checked::before {
+  content: "";
+  width: 50%;
+  height: 50%;
+  border-radius: var(--ws-radius-full);
+  background: var(--ws-colored-text);
+}
+
+.ws-radio:hover .ws-radio__input:not(:checked) {
+  border-color: var(--ws-text);
+}
+
+/* Choisie, la ligne prend la Teinte du Thème. */
+.ws-radio:has(:checked) {
+  background: var(--ws-theme-tint);
+  color: var(--ws-colored-text);
+}
+
+.ws-radio:has(:checked):hover {
+  background: var(--ws-theme-tint-strong);
+}
+
+.ws-radio__help {
+  display: block;
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-caption);
+  line-height: var(--ws-line-height-caption);
+}
+
+.ws-radio:has(:checked) .ws-radio__help {
+  color: var(--ws-colored-text);
+}
+
+.ws-radio__input[aria-invalid="true"]:not(:checked) {
+  border-color: var(--ws-error);
+}
+
+.ws-radio:has(:disabled) {
+  background: transparent;
+  color: var(--ws-text-muted);
+  cursor: not-allowed;
+}
+
+.ws-radio .ws-radio__input:disabled {
+  border: 1px dashed var(--ws-field-border);
+  background: var(--ws-background);
+}
+
+.ws-radio__input:disabled::before {
+  background: var(--ws-text-muted);
+}
+
+/* En ligne : deux ou trois options d'un mot, chacune encadrée. */
+.ws-radio-group--inline .ws-radio-group__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ws-space-8);
+}
+
+.ws-radio-group--inline .ws-radio {
+  align-items: center;
+  min-height: var(--ws-control-height);
+  padding: var(--ws-space-4) var(--ws-space-12);
+  border: 1px solid var(--ws-field-border);
+}
+
+.ws-radio-group--inline .ws-radio__input {
+  margin-top: 0;
+}
+
+.ws-radio-group--inline .ws-radio:has(:checked) {
+  border-color: var(--ws-colored-text);
+}
+
+/* En contraste forcé, le point se perd : il prend la couleur du système. */
+@media (forced-colors: active) {
+  .ws-radio__input::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+/* Dans l'app, chaque ligne entière est une cible. */
+[data-platform="app"] .ws-radio {
+  align-items: center;
+  min-height: var(--ws-target-touch);
+  font-size: var(--ws-font-size-body);
+  line-height: var(--ws-line-height-body);
+}
+
+[data-platform="app"] .ws-radio__input {
+  margin-top: 0;
+}

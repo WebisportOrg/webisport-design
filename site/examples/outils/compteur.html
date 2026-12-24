@@ -1,0 +1,56 @@
+<!-- exemple fond-clair [ligne] : Sur un fond clair -->
+<a class="ws-counter-entry" href="/brouillons">
+  <span class="ws-visually-hidden">Brouillons, 4 à relire</span>
+  <span aria-hidden="true">Brouillons</span>
+  <span class="ws-counter" aria-hidden="true">4</span>
+</a>
+
+<!-- exemple sur-le-chrome [ligne, chrome] : Sur le chrome -->
+<a class="ws-counter-entry" href="/brouillons">
+  <span class="ws-visually-hidden">Brouillons, 4 à relire</span>
+  <span aria-hidden="true">Brouillons</span>
+  <span class="ws-counter ws-counter--on-chrome" aria-hidden="true">4</span>
+</a>
+
+<!-- exemple places [ligne] : En ligne après un libellé, et posé sur une icône -->
+<!-- En ligne -->
+<a class="ws-counter-entry" href="/signalements">
+  <span class="ws-visually-hidden">Signalements, 12 à traiter</span>
+  <span aria-hidden="true">Signalements</span>
+  <span class="ws-counter" aria-hidden="true">12</span>
+</a>
+
+<!-- Sur une icône -->
+<button type="button" class="ws-button ws-button--quiet ws-button--icon" aria-label="Ouvrir le panier, 3&nbsp;articles">
+  <span class="ws-icon ws-icon--shopping_cart" aria-hidden="true"></span>
+  <span class="ws-counter ws-counter--overlay" aria-hidden="true">3</span>
+</button>
+
+<!-- exemple plafond [ligne] : Un chiffre, deux chiffres, et au-delà de 99 -->
+<a class="ws-counter-entry" href="/brouillons">
+  <span class="ws-visually-hidden">Brouillons, 4 à relire</span>
+  <span aria-hidden="true">Brouillons</span>
+  <span class="ws-counter" aria-hidden="true">4</span>
+</a>
+<a class="ws-counter-entry" href="/signalements">
+  <span class="ws-visually-hidden">Signalements, 27 à traiter</span>
+  <span aria-hidden="true">Signalements</span>
+  <span class="ws-counter" aria-hidden="true">27</span>
+</a>
+<a class="ws-counter-entry" href="/inscriptions">
+  <span class="ws-visually-hidden">Inscriptions, plus de 99 à traiter</span>
+  <span aria-hidden="true">Inscriptions</span>
+  <span class="ws-counter" aria-hidden="true">99+</span>
+</a>
+
+<!-- exemple app [app, chrome] : Dans l’app, sur le panier de la barre haute -->
+<div class="ws-counter-bar">
+  <span class="ws-crest">
+    <img src="{{identite.image}}" alt="" />
+  </span>
+  <p>{{identite.nom}}</p>
+  <button type="button" class="ws-button ws-button--on-chrome ws-button--icon" aria-label="Ouvrir le panier, 3&nbsp;articles">
+    <span class="ws-icon ws-icon--shopping_cart" aria-hidden="true"></span>
+    <span class="ws-counter ws-counter--on-chrome ws-counter--overlay" aria-hidden="true">3</span>
+  </button>
+</div>

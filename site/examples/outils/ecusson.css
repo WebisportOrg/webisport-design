@@ -1,0 +1,23 @@
+/* L'Écusson d'un Club, ou l'Emblème sur un Support de Webisport, sur sa pastille claire (Fondation
+   Écusson) : elle le porte sur tout chrome. Il n'est jamais recoloré, recadré ni ombré. */
+
+.ws-crest {
+  --crest-size: 38px;
+  box-sizing: content-box;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--crest-size);
+  height: var(--crest-size);
+  padding: var(--ws-space-4);
+  border: 1px solid var(--ws-line);
+  border-radius: var(--ws-radius-full);
+  background: var(--ws-surface);
+}
+
+/* La diagonale de l'image tient dans le rond. */
+.ws-crest img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+}

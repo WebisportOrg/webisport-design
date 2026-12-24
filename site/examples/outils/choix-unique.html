@@ -1,0 +1,133 @@
+<!-- exemple en-colonne : En colonne, avec l’aide de chaque option -->
+<fieldset class="ws-radio-group">
+  <legend class="ws-field__label">Mode de paiement</legend>
+  <div class="ws-radio-group__options">
+    <label class="ws-radio">
+      <input class="ws-radio__input" type="radio" name="paiement" aria-labelledby="paiement-virement-libelle" aria-describedby="paiement-virement-aide" checked />
+      <span>
+        <span id="paiement-virement-libelle">Virement</span>
+        <span class="ws-radio__help" id="paiement-virement-aide">Le Club reçoit la somme sous deux jours.</span>
+      </span>
+    </label>
+    <label class="ws-radio">
+      <input class="ws-radio__input" type="radio" name="paiement" aria-labelledby="paiement-cheque-libelle" aria-describedby="paiement-cheque-aide" />
+      <span>
+        <span id="paiement-cheque-libelle">Chèque</span>
+        <span class="ws-radio__help" id="paiement-cheque-aide">À remettre au secrétariat du Club.</span>
+      </span>
+    </label>
+    <label class="ws-radio">
+      <input class="ws-radio__input" type="radio" name="paiement" aria-labelledby="paiement-especes-libelle" aria-describedby="paiement-especes-aide" />
+      <span>
+        <span id="paiement-especes-libelle">Espèces</span>
+        <span class="ws-radio__help" id="paiement-especes-aide">Contre un reçu signé.</span>
+      </span>
+    </label>
+  </div>
+</fieldset>
+
+<!-- exemple en-ligne : En ligne, pour deux ou trois options d’un mot : sans choix au départ -->
+<fieldset class="ws-radio-group ws-radio-group--inline">
+  <legend class="ws-field__label">Le Membre a-t-il déjà été licencié&nbsp;?</legend>
+  <div class="ws-radio-group__options">
+    <label class="ws-radio">
+      <input class="ws-radio__input" type="radio" name="licencie" required />
+      Oui
+    </label>
+    <label class="ws-radio">
+      <input class="ws-radio__input" type="radio" name="licencie" required />
+      Non
+    </label>
+  </div>
+</fieldset>
+
+<!-- exemple etats [grille] : Chaque état -->
+<!-- Non choisi, et choisi -->
+<fieldset class="ws-radio-group">
+  <legend class="ws-field__label">Lieu</legend>
+  <div class="ws-radio-group__options">
+    <label class="ws-radio">
+      <input class="ws-radio__input" type="radio" name="repos" />
+      Extérieur
+    </label>
+    <label class="ws-radio">
+      <input class="ws-radio__input" type="radio" name="repos" checked />
+      Salle
+    </label>
+  </div>
+</fieldset>
+
+<!-- Survol -->
+<fieldset class="ws-radio-group">
+  <legend class="ws-field__label">Lieu</legend>
+  <div class="ws-radio-group__options">
+    <label class="ws-radio">
+      <input class="ws-radio__input" type="radio" name="survol" />
+      Extérieur
+    </label>
+    <label class="ws-radio">
+      <input class="ws-radio__input" type="radio" name="survol" checked />
+      Salle
+    </label>
+  </div>
+</fieldset>
+
+<!-- Focus -->
+<fieldset class="ws-radio-group">
+  <legend class="ws-field__label">Lieu</legend>
+  <div class="ws-radio-group__options">
+    <label class="ws-radio">
+      <input class="ws-radio__input" type="radio" name="focus" checked />
+      Salle
+    </label>
+  </div>
+</fieldset>
+
+<!-- Désactivé -->
+<fieldset class="ws-radio-group">
+  <legend class="ws-field__label">Lieu</legend>
+  <div class="ws-radio-group__options">
+    <label class="ws-radio">
+      <input class="ws-radio__input" type="radio" name="desactive" disabled />
+      Extérieur
+    </label>
+    <label class="ws-radio">
+      <input class="ws-radio__input" type="radio" name="desactive" checked disabled />
+      Salle
+    </label>
+  </div>
+</fieldset>
+
+<!-- Erreur -->
+<fieldset class="ws-radio-group ws-radio-group--inline" aria-describedby="erreur-message">
+  <legend class="ws-field__label">Le Membre a-t-il déjà été licencié&nbsp;?</legend>
+  <div class="ws-radio-group__options">
+    <label class="ws-radio">
+      <input class="ws-radio__input" type="radio" name="erreur" required aria-invalid="true" />
+      Oui
+    </label>
+    <label class="ws-radio">
+      <input class="ws-radio__input" type="radio" name="erreur" required aria-invalid="true" />
+      Non
+    </label>
+  </div>
+  <p class="ws-field__error" id="erreur-message">
+    <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+    Aucune réponse&nbsp;: choisissez Oui ou Non.
+  </p>
+</fieldset>
+
+<!-- exemple app [app] : Dans l’app, une ligne de 48 px par option -->
+<fieldset class="ws-radio-group">
+  <legend class="ws-field__label">Âge du Membre</legend>
+  <div class="ws-radio-group__options">
+    <label class="ws-radio">
+      <input class="ws-radio__input" type="radio" name="age" checked />
+      Moins de 18 ans
+    </label>
+    <label class="ws-radio">
+      <input class="ws-radio__input" type="radio" name="age" />
+      18 ans et plus
+    </label>
+  </div>
+</fieldset>

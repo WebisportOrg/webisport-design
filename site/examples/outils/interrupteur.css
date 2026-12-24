@@ -1,0 +1,129 @@
+@import "./champ-textes.css";
+
+.ws-switch {
+  display: grid;
+  gap: var(--ws-space-4);
+}
+
+/* La ligne entière, libellé et rail, est la cible. */
+.ws-switch__line {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-16);
+  min-height: var(--ws-target-pointer);
+  color: var(--ws-text);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+  cursor: pointer;
+}
+
+.ws-switch__rail {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 24px;
+  margin: 0;
+  border: 1px solid var(--ws-field-border);
+  border-radius: var(--ws-radius-full);
+  background: var(--ws-surface);
+  appearance: none;
+  cursor: inherit;
+}
+
+/* Le bouton du rail, à `space-4` de son bord, filet compris. */
+.ws-switch__rail::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--ws-space-4) - 1px);
+  left: calc(var(--ws-space-4) - 1px);
+  width: 16px;
+  height: 16px;
+  border-radius: var(--ws-radius-full);
+  background: var(--ws-text-muted);
+  transition: translate var(--ws-duration-fast) var(--ws-easing-enter);
+}
+
+.ws-switch__line:hover .ws-switch__rail:not(:checked) {
+  border-color: var(--ws-text);
+}
+
+.ws-switch__rail:checked {
+  border-color: var(--ws-colored-text);
+  background: var(--ws-colored-text);
+}
+
+.ws-switch__rail:checked::before {
+  background: var(--ws-surface);
+  translate: 16px;
+}
+
+.ws-switch__line:has(:disabled) {
+  color: var(--ws-text-muted);
+  cursor: not-allowed;
+}
+
+.ws-switch__line .ws-switch__rail:disabled {
+  border: 1px dashed var(--ws-field-border);
+  background: var(--ws-background);
+}
+
+.ws-switch__rail:disabled::before {
+  background: var(--ws-text-muted);
+}
+
+/* Une liste de réglages : une ligne par réglage, séparées d'un filet, et le rail au bout, à droite. */
+.ws-switch-list .ws-switch__line {
+  justify-content: space-between;
+}
+
+.ws-switch-list > .ws-switch {
+  padding-block: var(--ws-space-12);
+}
+
+.ws-switch-list > .ws-switch + .ws-switch {
+  border-top: 1px solid var(--ws-line);
+}
+
+/* En contraste forcé, le bouton du rail prend la couleur du système. */
+@media (forced-colors: active) {
+  .ws-switch__rail::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+/* Dans l'app, les mesures de Material 3, et la coche dans le bouton du rail actif. */
+[data-platform="app"] .ws-switch__line {
+  min-height: var(--ws-target-touch);
+  font-size: var(--ws-font-size-body);
+  line-height: var(--ws-line-height-body);
+}
+
+[data-platform="app"] .ws-switch__rail {
+  width: 52px;
+  height: 32px;
+}
+
+[data-platform="app"] .ws-switch__rail::before {
+  width: 24px;
+  height: 24px;
+}
+
+[data-platform="app"] .ws-switch__rail:checked::before {
+  translate: 20px;
+}
+
+[data-platform="app"] .ws-switch__rail:checked::after {
+  content: "";
+  position: absolute;
+  top: calc((30px - 16px) / 2);
+  right: calc(var(--ws-space-4) - 1px + (24px - 16px) / 2);
+  width: 16px;
+  height: 16px;
+  background: var(--ws-colored-text);
+  mask: url("../icones/check.svg") center / contain no-repeat;
+}
+
+[data-platform="app"] .ws-switch__rail:checked:disabled::after {
+  background: var(--ws-background);
+}

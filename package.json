@@ -22,6 +22,7 @@
     "planches": "node planches/construire.ts",
     "site": "pnpm --filter webisport-design-site dev",
     "site:habillages": "node scripts/site-habillages.ts",
+    "site:exemples": "node scripts/site-exemples.ts",
     "site:verifier": "node scripts/site-verifier.ts"
   },
   "devDependencies": {

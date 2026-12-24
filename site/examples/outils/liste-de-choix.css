@@ -1,0 +1,161 @@
+@import "./champ-textes.css";
+
+.ws-select {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ws-space-4);
+  min-width: 0;
+}
+
+.ws-select__control {
+  --icon: 20px;
+  position: relative;
+}
+
+.ws-select__input {
+  display: block;
+  width: 100%;
+  min-height: var(--ws-control-height);
+  margin: 0;
+  padding: 0 calc(var(--icon) + 2 * var(--ws-space-8)) 0 var(--ws-space-12);
+  border: 1px solid var(--ws-field-border);
+  border-radius: var(--ws-radius-control);
+  background: var(--ws-surface);
+  color: var(--ws-text);
+  font-family: var(--ws-font-text);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+  text-overflow: ellipsis;
+  appearance: none;
+}
+
+.ws-select__input:hover {
+  border-color: var(--ws-text);
+}
+
+/* L'invite, une option qu'on ne peut pas choisir, tant qu'elle est affichée. */
+.ws-select__input:has(> option[value=""]:checked) {
+  color: var(--ws-text-muted);
+}
+
+.ws-select__input option {
+  color: var(--ws-text);
+}
+
+.ws-select__input[aria-invalid="true"] {
+  border-color: var(--ws-error);
+}
+
+.ws-select:has(:disabled:not(option)) .ws-field__label {
+  color: var(--ws-text-muted);
+}
+
+.ws-select__input:disabled {
+  border: 1px dashed var(--ws-field-border);
+  background: var(--ws-background);
+  color: var(--ws-text-muted);
+  /* Chrome pâlit un `select` désactivé : jamais d'opacité globale. */
+  opacity: 1;
+}
+
+.ws-select__chevron {
+  position: absolute;
+  inset-block: 0;
+  right: var(--ws-space-8);
+  margin-block: auto;
+  color: var(--ws-text-muted);
+  pointer-events: none;
+}
+
+.ws-select--compact .ws-select__input {
+  min-height: var(--ws-control-height-compact);
+}
+
+/* La liste dessinée de la variante à recherche, sous le contrôle et à sa largeur. */
+.ws-select__popup {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + var(--ws-space-4));
+  width: 100%;
+  /* Huit options visibles, puis elle défile. */
+  max-height: calc(8 * (1lh + 2 * var(--ws-space-8)) + 2 * var(--ws-space-4));
+  padding: var(--ws-space-4);
+  overflow-y: auto;
+  border: 1px solid var(--ws-line);
+  border-radius: var(--ws-radius-card);
+  background: var(--ws-surface);
+  box-shadow: var(--ws-shadow-soft);
+  transition: opacity var(--ws-duration-fast);
+}
+
+@starting-style {
+  .ws-select__popup {
+    opacity: 0;
+  }
+}
+
+.ws-select__options {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ws-select__option {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-8);
+  padding: var(--ws-space-8);
+  border-radius: var(--ws-radius-control);
+  color: var(--ws-text);
+  cursor: pointer;
+}
+
+/* La place de la coche est gardée, pour que les libellés s'alignent. */
+.ws-select__option::before {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.ws-select__option[aria-selected="true"] {
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.ws-select__option[aria-selected="true"]::before {
+  background: currentColor;
+  mask: url("../icones/check.svg") center / contain no-repeat;
+}
+
+.ws-select__option:hover,
+.ws-select__option[data-active] {
+  background: var(--ws-background);
+}
+
+.ws-select__empty {
+  margin: 0;
+  padding: var(--ws-space-8);
+  color: var(--ws-text-muted);
+}
+
+/* Sur téléphone, la valeur fait 16 px, comme la saisie d'un Champ. */
+@media (max-width: 639px) {
+  .ws-select__input,
+  .ws-select__popup {
+    font-size: var(--ws-font-size-body);
+    line-height: var(--ws-line-height-body);
+  }
+}
+
+/* Dans l'app, la hauteur et chaque option sont celles du toucher. */
+[data-platform="app"] .ws-select__input {
+  min-height: var(--ws-target-touch);
+}
+
+[data-platform="app"] .ws-select__option {
+  min-height: var(--ws-target-touch);
+}
+
+[data-platform="app"] .ws-select__popup {
+  max-height: calc(8 * var(--ws-target-touch) + 2 * var(--ws-space-4));
+}

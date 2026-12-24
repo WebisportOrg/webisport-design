@@ -1,0 +1,169 @@
+@import "./champ-textes.css";
+
+/* La ligne : la case et son libellé, cliquables ensemble. */
+.ws-checkbox {
+  --box: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ws-space-8);
+  min-height: var(--ws-target-pointer);
+  padding: var(--ws-space-4) var(--ws-space-8);
+  border-radius: var(--ws-radius-control);
+  color: var(--ws-text);
+  font-size: var(--ws-font-size-body-dense);
+  line-height: var(--ws-line-height-body-dense);
+  transition: background-color var(--ws-duration-fast);
+  cursor: pointer;
+}
+
+.ws-checkbox__input {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--box);
+  height: var(--box);
+  /* Centrée sur la première ligne de son libellé. */
+  margin: calc((var(--ws-line-height-body-dense) - var(--box)) / 2) 0 0;
+  border: 1px solid var(--ws-field-border);
+  border-radius: var(--ws-radius-control);
+  background: var(--ws-surface);
+  appearance: none;
+  cursor: inherit;
+}
+
+.ws-checkbox__input:is(:checked, :indeterminate) {
+  border-color: var(--ws-colored-text);
+  background: var(--ws-colored-text);
+}
+
+.ws-checkbox__input:is(:checked, :indeterminate)::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: var(--ws-surface);
+  mask: url("../icones/check.svg") center / contain no-repeat;
+}
+
+.ws-checkbox__input:indeterminate::before {
+  mask-image: url("../icones/remove.svg");
+}
+
+.ws-checkbox:hover .ws-checkbox__input:not(:checked, :indeterminate) {
+  border-color: var(--ws-text);
+}
+
+/* Cochée, la ligne prend la Teinte du Thème. */
+.ws-checkbox:has(:checked) {
+  background: var(--ws-theme-tint);
+  color: var(--ws-colored-text);
+}
+
+.ws-checkbox:has(:checked):hover {
+  background: var(--ws-theme-tint-strong);
+}
+
+.ws-checkbox__input[aria-invalid="true"]:not(:checked) {
+  border-color: var(--ws-error);
+}
+
+.ws-checkbox:has(:disabled) {
+  background: transparent;
+  color: var(--ws-text-muted);
+  cursor: not-allowed;
+}
+
+.ws-checkbox .ws-checkbox__input:disabled {
+  border: 1px dashed var(--ws-field-border);
+  background: var(--ws-background);
+}
+
+.ws-checkbox__input:disabled::before {
+  background: var(--ws-text-muted);
+}
+
+/* Encadrée : une option courte d'un formulaire, à la hauteur du Bouton. */
+.ws-checkbox--framed {
+  align-items: center;
+  min-height: var(--ws-control-height);
+  padding: var(--ws-space-4) var(--ws-space-12);
+  border: 1px solid var(--ws-field-border);
+}
+
+.ws-checkbox--framed .ws-checkbox__input {
+  margin-top: 0;
+}
+
+.ws-checkbox--framed:has(:checked) {
+  border-color: var(--ws-colored-text);
+}
+
+/* De ligne, dans une Table : sans libellé ni teinte, et une cible plus large que son dessin. */
+.ws-checkbox--row {
+  display: inline-grid;
+  place-items: center;
+  width: var(--ws-target-pointer);
+  height: var(--ws-target-pointer);
+  padding: 0;
+}
+
+.ws-checkbox--row .ws-checkbox__input {
+  margin: 0;
+}
+
+.ws-checkbox--row:has(:checked),
+.ws-checkbox--row:has(:checked):hover {
+  background: transparent;
+}
+
+/* L'aide et l'erreur s'alignent sur le libellé. */
+.ws-checkbox-field {
+  --box: 18px;
+  display: grid;
+  gap: var(--ws-space-4);
+}
+
+.ws-checkbox-field > :is(.ws-field__help, .ws-field__error) {
+  margin-left: calc(var(--box) + 2 * var(--ws-space-8));
+}
+
+.ws-checkbox-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ws-checkbox-group > .ws-field__label {
+  margin-bottom: var(--ws-space-4);
+}
+
+.ws-checkbox-group__options {
+  display: grid;
+  gap: var(--ws-space-4);
+}
+
+.ws-checkbox-group__options:has(> .ws-checkbox--framed) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ws-space-8);
+}
+
+/* En contraste forcé, la case pleine se perd : la coche prend la couleur du système. */
+@media (forced-colors: active) {
+  .ws-checkbox__input::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+/* Dans l'app, la ligne entière est la cible. */
+[data-platform="app"] .ws-checkbox {
+  align-items: center;
+  min-height: var(--ws-target-touch);
+  font-size: var(--ws-font-size-body);
+  line-height: var(--ws-line-height-body);
+}
+
+[data-platform="app"] .ws-checkbox__input {
+  margin-top: 0;
+}

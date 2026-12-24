@@ -5,9 +5,12 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { readDoc, sheets } from '../../coherence/doc.ts'
+import { type Fragment, readSheetImports, type Tag } from '../../coherence/exemples.ts'
+import { type ExampleSheet, readExamples } from './examples.ts'
 import { loadReleases, type Releases } from './releases.ts'
 import {
   type Entry,
+  GITHUB,
   inventory,
   PARTS,
   type Part,
@@ -17,6 +20,7 @@ import {
   readSheet,
   type SheetPage,
   type Term,
+  typeset,
   VERSION,
 } from './sheet.ts'
 
@@ -121,4 +125,51 @@ export function foundationOf(part: Part, token: string): string | undefined {
   if (THEME_ROLES.has(token)) return part === 'socle' ? undefined : THEME_ADDRESS
   const primitive = /^\{(.+)\}$/.exec(String(ROLES[part]?.get(token) ?? ''))?.[1]
   return primitive ? PRIMITIVE_ADDRESSES.get(primitive) : undefined
+}
+
+// --- Les exemples (récits 27 à 40) ----------------------------------------------------------------
+
+/** L'identité Webisport puis chaque Thème de référence, avec le cas qu'il éprouve. */
+export const THEMES = Object.entries(
+  (
+    JSON.parse(readRepo('tokens/themes-de-reference.json')) as {
+      themes: Record<string, { name: string; case: string }>
+    }
+  ).themes,
+).map(([id, { name, case: hardCase }]) => ({ id, name, case: typeset(hardCase) }))
+
+const exampleSheets = new Map<string, ExampleSheet>()
+
+export interface Example extends Fragment {
+  /** Sa feuille, telle qu'écrite dans `site/examples/`. */
+  css: string
+  /** Les autres feuilles qu'elle réemploie, par leur nom : une Fiche, ou un fichier sans la sienne. */
+  reused: { name: string; address: string }[]
+  /** Le comportement que le natif ne donne pas, s'il y en a. */
+  js?: string
+}
+
+/** L'exemple qu'une balise cite, prêt à montrer. */
+export function exampleOf(part: Part, { component, example }: Tag): Example {
+  const key = `${part}/${component}`
+  const sheet = exampleSheets.get(key) ?? readExamples(part, component, doc.lire)
+  exampleSheets.set(key, sheet)
+  const fragment = sheet.fragments.find((f) => f.name === example)
+  if (!fragment) throw new Error(`${key} : l’exemple « ${example} » n’existe pas`)
+  const path = `site/examples/${key}.css`
+  const css = doc.lire(path) ?? ''
+  const js = doc.lire(path.replace(/css$/, 'js'))
+  return {
+    ...fragment,
+    title: typeset(fragment.title),
+    css: css.trim(),
+    reused: readSheetImports(path, css).imports.map((file) => {
+      const slug = file.replace(/^.*\/|\.css$/g, '')
+      const page = pageOf(part, slug)
+      return page
+        ? { name: page.name, address: page.address }
+        : { name: `${slug}.css`, address: `${GITHUB}${file}` }
+    }),
+    ...(js ? { js: js.trim() } : {}),
+  }
 }

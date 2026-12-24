@@ -4,8 +4,8 @@
 // (l'arbre, l'index), les règles d'une partie et le Glossaire.
 //
 // Ce qu'il fait au texte, et rien d'autre : il lit l'en-tête, découpe les rubriques (`##`) en blocs,
-// extrait les règles en données, lit les tableaux de jetons avec leur famille, isole « Migration »,
-// masque l'histoire des arbitrages et réécrit les liens. Le site ajoute la mise en scène, jamais un
+// extrait les règles en données, lit les tableaux de jetons avec leur famille, fait un bloc de chaque
+// balise d'exemple, isole « Migration », masque l'histoire des arbitrages et réécrit les liens. Le site ajoute la mise en scène, jamais un
 // second texte. Repris de Katalyx (`site/lib/fiche.ts`), identifiants en anglais.
 //
 // Ce qui est masqué :
@@ -38,6 +38,7 @@ import {
   sheets,
   text,
 } from '../../coherence/doc.ts'
+import { readTags, type Tag } from '../../coherence/exemples.ts'
 import { readInventory } from '../../coherence/inventaires.ts'
 import { RULES_HEADER } from '../../coherence/regles.ts'
 import designPackage from '../../packages/design/package.json' with { type: 'json' }
@@ -81,6 +82,8 @@ export type Block =
   | { type: 'tokens'; family: string; table: Table }
   | { type: 'table'; table: Table }
   | { type: 'code'; language: string; code: string }
+  /** Un exemple de `site/examples/`, là où sa balise le pose (récit 28). */
+  | ({ type: 'example' } & Tag)
 
 export interface Section {
   /** `01`, `02`… dans l'ordre de la Fiche. */
@@ -112,6 +115,8 @@ export interface SheetPage {
   /** Le nom du Composant sur chaque plateforme, lu dans la rubrique « Plateformes » (récit 33). */
   platformNames: { platform: string; name: string }[]
   sections: Section[]
+  /** L'exemple de sa première balise : l'aperçu en tête de la page (récit 27). */
+  preview?: Tag
   /** Ce que la Fiche remplace, hors des rubriques numérotées. */
   migration?: Omit<Section, 'number'>
   /** Les règles Floor de la Fiche : « Ce qui ne se négocie pas » (récit 20). */
@@ -363,6 +368,7 @@ function split(body: string, from: string, github: string): Document {
       const start = /jetons:debut\s+([\w-]+)/.exec(t.raw)
       if (start) family = start[1]
       else if (/jetons:fin/.test(t.raw)) family = undefined
+      blocks.push(...readTags(t.raw).map((tag): Block => ({ type: 'example', ...tag })))
       continue
     }
     if (t.type === 'table') {
@@ -427,6 +433,7 @@ export function readSheet(
     .flatMap((s) => s.blocks.flatMap((b) => (b.type === 'rules' ? b.rules : [])))
     .filter((r) => r.level === 'Floor')
   const replacement = text(fields, 'remplacant')
+  const preview = sections.flatMap((s) => s.blocks).find((b) => b.type === 'example')
   return {
     part,
     kind,
@@ -442,6 +449,7 @@ export function readSheet(
     ...(replacement ? { replacement: typeset(replacement) } : {}),
     platformNames: readPlatformNames(sections),
     sections,
+    ...(preview ? { preview: { component: preview.component, example: preview.example } } : {}),
     ...(migration
       ? {
           migration: {

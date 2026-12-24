@@ -11,7 +11,7 @@ resume: Fait choisir une seule valeur dans une liste fermée, repliée dans un c
 
 ## Usage
 
-La Liste de choix fait choisir une valeur dans une liste fermée : un sport, un Équipier, une origine, un pays, un groupe. Elle part du `<select>` natif (ADR 0013), qui tient seul le clavier, la recherche par lettre et le lecteur d'écran. Elle remplace `CountriesDropdown`, `GroupsDropdown`, `GroupDropdown` et les `<select>` bruts.
+La Liste de choix fait choisir une valeur dans une liste fermée : un sport, un Équipier, une origine, un pays, un groupe. Elle part du `<select>` natif (ADR 0013), qui tient seul le clavier, la recherche par lettre et le lecteur d'écran.
 
 - **Deux à cinq options qu'on gagne à voir toutes** (Oui ou Non, un mode de paiement) prennent le [Choix unique](choix-unique.md) : une Liste de choix les cache derrière un clic.
 - **Plusieurs valeurs** : des [Cases à cocher](case-a-cocher.md) pour quelques options, des [Puces de filtre](puces-de-filtre.md) dans une Barre de filtres, le [Choix multiple](choix-multiple.md) au-delà. La Liste de choix n'a jamais de `multiple`.
@@ -32,8 +32,14 @@ La Liste de choix fait choisir une valeur dans une liste fermée : un sport, un 
 | Variante | Élément | Emploi |
 |---|---|---|
 | **simple** (défaut) | `<select>` natif | jusqu'à 15 options, le seuil de Katalyx (au-delà, chercher une option par sa première lettre ne suffit plus) |
-| **à recherche** | un champ qui filtre une liste à la frappe (`Combobox` de Base UI en React) | au-delà : un pays, un Club parmi tous, un Membre ; `CountriesDropdown` y passe |
+| **à recherche** | un champ qui filtre une liste à la frappe (`Combobox` de Base UI en React) | au-delà : un pays, un Club parmi tous, un Membre |
 | **compacte** | l'une ou l'autre, à `control-height-compact` (32 px) | la Barre de filtres, une ligne de Table |
+
+<!-- exemple liste-de-choix:simple -->
+
+<!-- exemple liste-de-choix:recherche -->
+
+<!-- exemple liste-de-choix:compacte -->
 
 La **liste ouverte à recherche** se pose sous le contrôle, à sa largeur au moins, sur `surface`, au relief `shadow-soft`, au filet de 1 px `line` et au rayon `radius-card`, comme le [Menu](menu.md) ; elle défile au-delà de huit options visibles. L'option survolée ou atteinte au clavier prend le fond `background` ; l'option choisie porte l'icône `check` à gauche et la graisse `font-weight-semibold`. Quand rien ne correspond, une ligne en `text-muted` le dit (« Aucun pays ne contient « zé » »).
 
@@ -50,6 +56,10 @@ Des options se rangent en groupes nommés (`<optgroup>`) quand la liste a des fa
 | Erreur | filet `error`, message d'erreur dessous avec son icône, `aria-invalid="true"` |
 | Désactivée | fond `background`, bordure tiretée de 1 px `field-border`, valeur en `text-muted` ; `disabled` natif |
 
+<!-- exemple liste-de-choix:etats -->
+
+<!-- exemple liste-de-choix:ouverte -->
+
 ## Comportement
 
 - **Choix** : au clavier (flèches, première lettre, Entrée) ou au pointeur, par le navigateur pour la variante simple.
@@ -58,6 +68,8 @@ Des options se rangent en groupes nommés (`<optgroup>`) quand la liste a des fa
 - **Changement** : choisir une valeur ne lance jamais une action ni ne change d'écran (WCAG 3.2.2) ; dans une Barre de filtres, la liste filtrée se met à jour sur place.
 - **Toucher** : dans l'app, la liste s'ouvre en menu sous le contrôle ; chaque option fait au moins `target-touch` de haut.
 - **Mouvement** : la liste dessinée paraît et disparaît sans glissement ; au plus un fondu de `duration-fast`, coupé sous le mouvement réduit.
+
+<!-- exemple liste-de-choix:app -->
 
 ## Rédaction
 
@@ -149,3 +161,7 @@ Le relief et le filet `line` de la liste ouverte sont décoratifs. La Liste de c
 | Flutter | `WSSelect`, avec `WSSelect.searchable` | le code partagé des Applications (`webisport/lib/core/widgets/`) ; `webisport_design` ne livre aucun widget (ADR 0011) | `DropdownButtonFormField` habillé par le `ThemeData` (simple) ; `DropdownMenu` avec `enableFilter` (à recherche) |
 | PHP | `.ws-select`, avec `--compact` | le plugin : le rendu dans `include/dashboard/components/`, la feuille du tableau de bord pour les styles | `<select>` natif ; la variante à recherche, quand le tableau de bord en aura besoin, suit le motif `combobox` de l'APG écrit à la main sur un `<input>` (ADR 0013) |
 | React | `<Select>`, avec `searchable` | Webigestion (le paquet ne livre aucun Composant React, ADR 0011) | `<select>` natif (simple) ; `Combobox` de Base UI (à recherche), stylé par les rôles `--ws-*` (ADR 0013) |
+
+## Migration
+
+La Liste de choix remplace `CountriesDropdown`, `GroupsDropdown`, `GroupDropdown` et les `<select>` bruts. `CountriesDropdown` passe à la variante à recherche.

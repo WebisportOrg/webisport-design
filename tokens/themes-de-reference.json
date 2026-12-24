@@ -5,7 +5,8 @@
       "name": "Identité Webisport",
       "color1": "{color.webisport.blue}",
       "color2": "{color.webisport.red}",
-      "case": "L’identité passe par la même règle : le bleu fait le chrome, le rouge l’accent (récit 27)."
+      "case": "L’identité passe par la même règle : le bleu fait le chrome, le rouge l’accent.",
+      "provenance": "Récit 27."
     },
     "jaune-bleu-nuit": {
       "name": "Jaune et bleu nuit",
@@ -47,13 +48,15 @@
       "name": "Démo foot",
       "color1": "#1b32b5",
       "color2": "#dd3333",
-      "case": "Le Thème du Club fictif de l’Application de démonstration du football, relevé dans proto/direction-outils (2f78a3e) et gardé par Victor (#21)."
+      "case": "Le Thème du Club fictif de l’Application de démonstration du football.",
+      "provenance": "Relevé dans proto/direction-outils (2f78a3e) et gardé par Victor (#21)."
     },
     "webivolley": {
       "name": "webivolley",
       "color1": "#0b4f5c",
       "color2": "#f28c28",
-      "case": "Le Thème du Club fictif de l’Application de démonstration du volley. Inventé au ticket #17, retenu par le conseil du ticket #18."
+      "case": "Le Thème du Club fictif de l’Application de démonstration du volley.",
+      "provenance": "Inventé au ticket #17, retenu par le conseil du ticket #18."
     },
     "rouge-fonce-blanc": {
       "name": "Rouge foncé et blanc",

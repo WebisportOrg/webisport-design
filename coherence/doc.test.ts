@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest'
 import { UPCOMING_SHEETS } from './a-venir.ts'
 import { PARTS, readDoc } from './doc.ts'
+import { checkExamples } from './exemples.ts'
 import { checkFloorCopy } from './floor.ts'
 import { checkBoundary } from './frontiere.ts'
 import { checkInventories } from './inventaires.ts'
@@ -41,6 +42,9 @@ describe('la doc du dépôt', () => {
   })
   it('Fiches et gabarits : rubriques et statuts', () => {
     expect(checkSections(doc, { gabaritsExiges: true })).toEqual([])
+  })
+  it('chaque Composant et chaque Modèle a ses exemples, ou attend les siens (docs/agents/exemples.md)', () => {
+    expect(checkExamples(doc)).toEqual([])
   })
   it('identifiants uniques dans les trois regles.md, niveaux et vérificateurs connus', () => {
     expect(checkRules(doc)).toEqual([])
