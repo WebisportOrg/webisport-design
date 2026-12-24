@@ -342,6 +342,32 @@ test.describe('un écran entier dans la page de sa Fiche', () => {
       .toBeLessThan(100)
   })
 
+  test('ignore la hauteur du cadre étroit, arrivée après le passage à sa vraie largeur', async ({
+    page,
+  }) => {
+    test.skip(!covers('accueil'), 'la vérification ne porte pas sur l’Accueil')
+    // Le message part entre la mesure de la colonne et le nouveau cadre : l'instant où il se perdait.
+    await page.addInitScript(() => {
+      window.ResizeObserver = class extends ResizeObserver {
+        constructor(callback: ResizeObserverCallback) {
+          super((entries, observer) => {
+            callback(entries, observer)
+            const frame = entries[0]?.target.querySelector('iframe')
+            if (!frame || frame.style.transform) return
+            const data = { example: frame.getAttribute('src'), height: 3000 }
+            window.dispatchEvent(new MessageEvent('message', { data, source: frame.contentWindow }))
+          })
+        }
+      }
+    })
+    await page.goto('/outils/accueil/')
+    const frame = page.locator('[data-example="accueil:tableau-de-bord"] iframe')
+    await frame.scrollIntoViewIfNeeded()
+    await expect(frame).toHaveCSS('transform', /^matrix/)
+    await expect(frame.contentFrame().locator('html')).toHaveAttribute('data-ready', 'true')
+    await expect.poll(() => frame.evaluate((el) => el.clientHeight)).toBeLessThan(2000)
+  })
+
   test('nomme le Support dans son chrome : Webigestion, ou le Club', async ({ page }) => {
     await page.goto('/outils/enveloppe/')
     const frame = await frameOf(page.locator('[data-example="enveloppe:web"]'))
