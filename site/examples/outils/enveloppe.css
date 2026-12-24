@@ -185,11 +185,6 @@
   background: var(--ws-background);
 }
 
-/* Une rangée qui défile se coupe au bord de l'écran, au retrait du contenu. */
-.ws-app__main .ws-filter-chips__list {
-  margin-right: calc(-1 * var(--ws-space-16));
-}
-
 /* À cheval, à gauche : la moitié sur le chrome. Il appartient au contenu, et part avec lui. */
 .ws-app__crest.ws-crest {
   --crest-size: 56px;

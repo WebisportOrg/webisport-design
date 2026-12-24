@@ -48,17 +48,19 @@ test.describe('chaque exemple se charge, tient dans son cadre et passe axe sous 
       const judged = new Set<string>()
       for (const { id } of THEMES) {
         // Le message que la page envoie, écouté ici après le cadre : il l'a donc déjà appliqué.
-        const { applied, html } = await page.evaluate(async (theme) => {
+        const { applied, blocks, html } = await page.evaluate(async (theme) => {
           const received = new Promise((r) => addEventListener('message', r, { once: true }))
           postMessage({ theme }, location.origin)
           await received
           const example = document.querySelector('.example')
           return {
             applied: document.documentElement.dataset.theme,
+            blocks: example?.childElementCount,
             html: example?.innerHTML.replace(/ecusson-[\w-]+/g, 'ecusson') ?? '',
           }
         }, id)
         expect(applied).toBe(id)
+        expect(blocks, `l’exemple est vide sous « ${id} »`).toBeGreaterThan(0)
         const scope = judged.has(html) ? 'colors' : 'example'
         judged.add(html)
         expect(await axeViolations(page, scope), `axe sous « ${id} »`).toEqual([])

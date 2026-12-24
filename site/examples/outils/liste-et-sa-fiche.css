@@ -147,6 +147,11 @@
 
 /* --- Dans l'app : une colonne de lignes, chacune une cible ------------------------------------------ */
 
+/* Une rangée qui défile se coupe au bord de l'écran, au retrait du contenu. */
+.ws-app__main .ws-filter-chips__list {
+  margin-right: calc(-1 * var(--ws-space-16));
+}
+
 .ws-record-lines {
   margin: 0;
   padding: 0;

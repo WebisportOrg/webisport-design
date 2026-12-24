@@ -122,7 +122,7 @@ const rendered = (code: string) =>
 /** Le même exemple à l'identité d'un Club, que `frame.js` met à sa place sous un Thème de Club. */
 const clubCopy = (code: string) =>
   // ast-grep-ignore: context-vocabulary — l’élément HTML `template`, pas un mot de l’interface.
-  `\n    <template id="club">${rendered(codeFor(code, 'club'))}</template>`
+  `\n    <template id="example-club">${rendered(codeFor(code, 'club'))}</template>`
 
 const THEME_SCRIPT = `try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('${THEME_KEY}')||'${WEBISPORT}'}catch{}`
 
