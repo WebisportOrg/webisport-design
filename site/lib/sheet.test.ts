@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest'
 import { readDoc, sheets } from '../../coherence/doc.ts'
 import { docOf, sheetOf } from '../../coherence/essai.ts'
+import { readTags } from '../../coherence/exemples.ts'
 import {
   type Block,
   inventory,
@@ -103,6 +104,33 @@ describe('les rubriques', () => {
       blocks: [{ type: 'html', html: '<p>Il remplace <code>WhiteButton</code>.</p>\n' }],
     })
     expect(button('Usage', 'Texte.').migration).toBeUndefined()
+  })
+})
+
+describe('les exemples', () => {
+  it('une balise devient un bloc, à sa place dans la rubrique qu’elle illustre', () => {
+    const page = button(
+      'Variantes',
+      'Avant.\n\n<!-- exemple bouton:variantes -->\n<!-- exemple bouton:tailles -->\n\nAprès.',
+    )
+    expect(blocks(page)).toEqual([
+      { type: 'html', html: '<p>Avant.</p>\n' },
+      { type: 'example', component: 'bouton', example: 'variantes' },
+      { type: 'example', component: 'bouton', example: 'tailles' },
+      { type: 'html', html: '<p>Après.</p>\n' },
+    ])
+  })
+
+  it('la première de la Fiche donne l’aperçu', () => {
+    const page = read(
+      'outils/composants/bouton.md',
+      sheetOf(BUTTON, ['Usage', 'Variantes', 'États'], {
+        Variantes: '<!-- exemple bouton:variantes -->',
+        États: '<!-- exemple bouton:etats -->',
+      }),
+    )
+    expect(page.preview).toEqual({ component: 'bouton', example: 'variantes' })
+    expect(button('Usage', 'Texte.').preview).toBeUndefined()
   })
 })
 
@@ -523,6 +551,16 @@ describe('les vraies Fiches de la doc', () => {
       const page = read(s.chemin, s.contenu)
       expect(page.name, s.chemin).not.toBe('')
       expect(page.sections.length, s.chemin).toBeGreaterThan(5)
+    }
+  })
+
+  it('montrent chaque exemple que leurs balises citent', () => {
+    for (const s of all) {
+      const shown = read(s.chemin, s.contenu).sections.flatMap((x) => x.blocks)
+      expect(
+        shown.flatMap((b) => (b.type === 'example' ? [`${b.component}:${b.example}`] : [])),
+        s.chemin,
+      ).toEqual(readTags(s.contenu).map((t) => `${t.component}:${t.example}`))
     }
   })
 
