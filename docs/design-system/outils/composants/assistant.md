@@ -253,6 +253,7 @@ Les contrastes des Boutons, des Statuts et de l'Avis sont dans leurs Fiches. Le 
 | `line-height-body-dense` | 20 px | leur interligne |
 | `font-weight-semibold` | 600 | le titre d'une Carte, le bonjour |
 | `radius-card` | 8 px | un message de la personne, une Carte |
+| `shadow-soft` | `0 1px 2px 0 rgba(21, 25, 30, 0.05), 0 3px 10px 0 rgba(21, 25, 30, 0.07)` | le relief d'une Carte et d'un Avis |
 | `space-4` | 4 px | entre deux vérifications, deux étapes, deux Boutons d'icône |
 | `space-8` | 8 px | le retrait vertical d'un message ; entre deux Boutons, deux suggestions |
 | `space-12` | 12 px | le retrait latéral d'un message ; entre les parties d'une réponse et d'une Carte |

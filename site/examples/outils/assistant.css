@@ -30,6 +30,10 @@
     grid-template-columns: minmax(0, 1fr) var(--assistant-width, 420px);
   }
 
+  .ws-shell--single > .ws-shell__main {
+    width: 100%;
+  }
+
   .ws-shell > .ws-assistant {
     position: sticky;
     top: 0;

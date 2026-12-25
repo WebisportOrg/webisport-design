@@ -714,6 +714,8 @@ describe('webisport-design verifier : le tutoiement de l’Assistant', () => {
           'export const b = `Dis-moi ce que tu cherches',
           'Ton enfant est convoqué samedi`',
           "export const c = 'Ton enfant attend // tutoiement: Assistant'",
+          'export const d = `Ton enfant attend samedi // tutoiement:  Assistant',
+          '`',
           '',
         ].join('\n'),
         'include/assistant.php':
@@ -732,13 +734,13 @@ describe('webisport-design verifier : le tutoiement de l’Assistant', () => {
           '',
         ].join('\n'),
         'include/panneau.php':
-          "<?php /* tutoiement: Assistant */\n$a = 'Dis-moi ce que tu cherches'; ?>\n<!-- tutoiement: Assistant -->\n<p>Dis-moi ce que tu cherches</p>\n<p>Ton enfant est convoqué samedi</p>\n",
+          "<?php /* tutoiement: Assistant */\n$a = 'Dis-moi ce que tu cherches'; ?>\n<!-- tutoiement: Assistant -->\n<p>Dis-moi ce que tu cherches</p>\n<p>Ton enfant est convoqué samedi</p>\n<?php /* tutoiement: Assistant */ ?>\n<p>Dis-moi ce que tu cherches</p>\n<p>Dis-moi ce que tu cherches <?php /* tutoiement: Assistant */ ?></p>\n",
       },
       [ICI, 'include/assistant.php', 'include/panneau.php', 'src/Assistant.tsx'],
     )
     const r = lancer(racine, ['verifier'])
     expect(r.code).toBe(1)
-    expect(refus(r.sortie, ICI)).toEqual(['1', '4', '6'])
+    expect(refus(r.sortie, ICI)).toEqual(['1', '4', '6', '7'])
     expect(refus(r.sortie, 'include/assistant.php')).toEqual(['2'])
     expect(refus(r.sortie, 'include/panneau.php')).toEqual(['5'])
     expect(refus(r.sortie, 'src/Assistant.tsx')).toEqual([])
@@ -747,10 +749,14 @@ describe('webisport-design verifier : le tutoiement de l’Assistant', () => {
   it('refuse au hook un repère mal placé, et un fichier déclaré par un lien', () => {
     const racine = avecAssistant({ [AILLEURS]: '// tutoiement: Assistant\nexport const a = 1\n' }, [
       'assets/lien.js',
+      'alias/assistant.js',
     ])
     symlinkSync(join(racine, ICI), join(racine, 'assets/lien.js'))
+    symlinkSync(join(racine, 'assets'), join(racine, 'alias'))
     expect(lancer(racine, ['verifier', '--floor', AILLEURS]).code).toBe(1)
-    expect(lancer(racine, ['verifier']).sortie).toContain('« assistant » nomme assets/lien.js')
+    const { sortie } = lancer(racine, ['verifier'])
+    expect(sortie).toContain('« assistant » nomme assets/lien.js')
+    expect(sortie).toContain('« assistant » nomme alias/assistant.js')
   })
 
   it('garde la déclaration quand init est relancé et quand le Cliquet baisse', () => {

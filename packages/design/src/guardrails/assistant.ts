@@ -6,7 +6,7 @@
 //   ligne, ou seul sur la ligne du dessus. Le repère ne vaut que pour cette ligne : le message que
 //   l'Assistant prépare pour un Parent, écrit à côté, reste jugé. Un texte de plusieurs lignes n'a
 //   qu'une façon de passer, porter le repère sur chacune : un heredoc s'écrit donc en chaînes.
-import { lstatSync } from 'node:fs'
+import { existsSync, realpathSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Diagnostic } from './ratchet.ts'
 import { CONFIGURATION, fromRoot } from './support.ts'
@@ -15,7 +15,7 @@ const RULE = 'formal-address'
 const MARK = 'tutoiement: Assistant'
 const COMMENT = String.raw`(?:\/\/|\/\*|#|<!--)`
 /** Après le repère : la fin du commentaire, puis des balises fermantes. */
-const END = String.raw`(?:\*\/\s*\}?|-->|\?>)?\s*(?:<\/[\w.]+>\s*)*$`
+const END = String.raw`(?:\*\/\s*(?:\}|\?>)?|-->|\?>)?\s*(?:<\/[\w.-]*>\s*)*$`
 const MARKED = new RegExp(String.raw`${COMMENT}\s*tutoiement\s*:\s*(.*?)\s*${END}`)
 /** La ligne ne porte que le repère : il vaut pour la suivante. */
 const ALONE = new RegExp(String.raw`^\s*(?:<\?php\s+|\{\s*)?${COMMENT}\s*tutoiement\b`)
@@ -39,7 +39,7 @@ export function checkAssistant(sources: Map<string, string>, declared: string[])
       const mark = MARKED.exec(text)
       if (!mark) return
       const line = i + 1
-      if (mark[1] !== 'Assistant')
+      if (mark[1] !== 'Assistant' || !mark[0].includes(MARK))
         refused.push(
           `${file}:${line} : tutoiement refusé : seul « ${MARK} » est reconnu, car seul l’Assistant tutoie`,
         )
@@ -55,11 +55,19 @@ export function checkAssistant(sources: Map<string, string>, declared: string[])
 
 /** Les fichiers déclarés qui n'en sont pas : un dossier ou un motif ouvrirait plus que l'Assistant. */
 export function checkDeclaration(root: string, declared: string[]): string[] {
-  return declared
-    .filter(
-      (f) =>
-        fromRoot(root, f) !== f || !lstatSync(join(root, f), { throwIfNoEntry: false })?.isFile(),
+  // Le vrai chemin est celui qui est écrit : un lien, à n'importe quel niveau, mènerait ailleurs.
+  const base = realpathSync(root)
+  const isOwnFile = (f: string) => {
+    const path = join(base, f)
+    return (
+      fromRoot(root, f) === f &&
+      existsSync(path) &&
+      realpathSync(path) === path &&
+      statSync(path).isFile()
     )
+  }
+  return declared
+    .filter((f) => !isOwnFile(f))
     .map(
       (f) =>
         `${CONFIGURATION} : « assistant » nomme ${f}, qui n’est pas un fichier du Support ; nommer chaque fichier, depuis sa racine`,
