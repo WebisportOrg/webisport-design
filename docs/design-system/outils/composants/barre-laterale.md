@@ -79,7 +79,7 @@ La page courante ne repose jamais sur la seule couleur : la forme claire et l'ic
 - **Grand écran** : la Barre latérale reste en place quand la page défile ; si sa navigation dépasse la hauteur de l'écran, elle défile seule, l'en-tête et le pied restent.
 - **Repliée** : le bouton « Replier la navigation » (icône `left_panel_close`, `aria-expanded`), au pied, la replie ; « Déplier la navigation » la rouvre. Le choix est gardé par le navigateur.
 - **Tiroir** : le bouton « Ouvrir la navigation » ouvre le tiroir en modale ; le focus va au bouton « Fermer la navigation ». Échap, ce bouton, un clic sur le voile ou le choix d'une entrée le ferment ; le focus revient au bouton d'ouverture (`modal-focus`). La page dessous est inerte tant qu'il est ouvert. Si l'écran passe au-dessus du point de rupture, le tiroir se ferme et la Barre latérale reprend sa place.
-- **Assistant** : le Bouton ouvre l'Assistant à la demande ; rien ne flotte sur l'écran avant. À sa fermeture, le focus revient au Bouton. Dans l'Assistant, seule la Rédaction du design system s'applique.
+- **Assistant** : le Bouton ouvre l'Assistant à la demande ; rien ne flotte sur l'écran avant. À sa fermeture, le focus revient au Bouton. Le panneau qu'il ouvre est l'[Assistant](assistant.md).
 - **Mouvement** : le tiroir glisse depuis la gauche par sa position seule, en `duration-slow` (280 ms), avec `easing-enter` à l'ouverture et `easing-exit` à la fermeture. Sous le mouvement réduit, il apparaît et disparaît sans glisser. Le voile du survol change en `duration-fast`. Le passage de dépliée à repliée est instantané.
 - **Pointeur et toucher** : une entrée se suit d'un clic ou d'un toucher sur toute sa largeur, Compteur compris.
 

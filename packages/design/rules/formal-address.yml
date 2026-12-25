@@ -1,10 +1,10 @@
 # formal-address (Floor) : les Supports vouvoient, notifications push comprises (ADR 0009 ; récit 59).
-# Seul l’Assistant tutoie, par la Levée écrite dans sa Fiche. « ton » après un déterminant est le nom
-# (« le ton du message »), pas le possessif (#27).
+# Seul l’Assistant tutoie, dans son code et sous son repère (`src/guardrails/assistant.ts`). « ton »
+# après un déterminant est le nom (« le ton du message »), pas le possessif (#27).
 id: formal-address/dart
 language: dart
 severity: error
-message: 'formal-address : tutoiement ; les Supports vouvoient (« Vous êtes convoqué »), voir doc/socle/fondations/redaction.md'
+message: 'formal-address : tutoiement ; les Supports vouvoient (« Vous êtes convoqué »), seul l’Assistant tutoie (doc/outils/composants/assistant.md), voir doc/socle/fondations/redaction.md'
 rule:
   kind: string_literal
   all:
@@ -19,7 +19,7 @@ rule:
 id: formal-address/php
 language: php
 severity: error
-message: 'formal-address : tutoiement ; les Supports vouvoient (« Vous êtes convoqué »), voir doc/socle/fondations/redaction.md'
+message: 'formal-address : tutoiement ; les Supports vouvoient (« Vous êtes convoqué »), seul l’Assistant tutoie (doc/outils/composants/assistant.md), voir doc/socle/fondations/redaction.md'
 rule:
   kind: string_content
   all:
@@ -34,7 +34,7 @@ rule:
 id: formal-address/tsx
 language: tsx
 severity: error
-message: 'formal-address : tutoiement ; les Supports vouvoient (« Vous êtes convoqué »), voir doc/socle/fondations/redaction.md'
+message: 'formal-address : tutoiement ; les Supports vouvoient (« Vous êtes convoqué »), seul l’Assistant tutoie (doc/outils/composants/assistant.md), voir doc/socle/fondations/redaction.md'
 rule:
   any:
     - kind: string_fragment

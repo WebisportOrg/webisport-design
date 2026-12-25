@@ -21,6 +21,7 @@ Pour choisir :
 - Une tâche courte (un formulaire de quelques Champs, une question) prend la [Fenêtre](fenetre.md). Une question avant une action qu'on ne défait pas prend la [Confirmation](confirmation.md).
 - Une fiche qui a une identité et des Onglets, qu'on lit pour elle-même (un Club, un licencié), prend la fiche en page du Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md).
 - **Un formulaire de plusieurs sections va en page** (`long-form-on-page`), dans le Modèle [Formulaire en sections](../modeles/formulaire-en-sections.md), jamais dans un Panneau. Une **fiche modifiable sur place**, elle, reste dans le Panneau non modal, même à plusieurs Cartes : la chose existe déjà, et on l'ouvre depuis sa liste pour la relire et la retoucher (une Publication). La créer, ou la remplir de bout en bout en plusieurs sections, est un formulaire (#73).
+- **La conversation avec l'Assistant** est le Panneau de l'[Assistant](assistant.md), dont la Fiche dit les écarts : sa largeur, son pied, et l'absence d'adresse.
 - La navigation sur téléphone prend le tiroir de la [Barre latérale](barre-laterale.md), qui n'est pas un Panneau. Les feuilles du bas de l'app (`ReportSheet`) sont une autre entrée, la Feuille du bas (P2).
 
 ## Anatomie

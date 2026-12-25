@@ -1,0 +1,705 @@
+<!-- exemple panneau [large, bord, fond, hauteur 860] : À côté de la page : envoyez un message, acceptez l’action, ouvrez l’historique, fermez -->
+<div class="ws-shell">
+  <a class="ws-shell__skip" href="#contenu">Aller au contenu</a>
+  <header class="ws-sidebar">
+    <div class="ws-sidebar__panel">
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.nom}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.nom}}</span>
+      </a>
+      <nav class="ws-sidebar__nav" aria-label="Navigation principale">
+        <ul class="ws-sidebar__entries">
+          <li>
+            <a class="ws-sidebar__entry" href="/accueil">
+              <span class="ws-icon ws-icon--home" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Accueil</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/convocations" aria-current="page">
+              <span class="ws-icon ws-icon--assignment-plein" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Convocations</span>
+            </a>
+          </li>
+          <li>
+            <a class="ws-sidebar__entry" href="/groupes">
+              <span class="ws-icon ws-icon--groups" aria-hidden="true"></span>
+              <span class="ws-sidebar__label">Groupes</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <button type="button" class="ws-button ws-button--on-chrome ws-sidebar__assistant" aria-haspopup="dialog" data-assistant-open>
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+        <span class="ws-button__label">Ouvrir l’Assistant</span>
+      </button>
+    </div>
+    <div class="ws-sidebar__bar">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir la navigation" aria-haspopup="dialog" data-open>
+        <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+      </button>
+      <a class="ws-sidebar__brand" href="/" aria-label="{{identite.nom}}, accueil">
+        <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span>
+        <span class="ws-sidebar__name">{{identite.nom}}</span>
+      </a>
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Ouvrir l’Assistant" aria-haspopup="dialog" data-assistant-open>
+        <span class="ws-icon ws-icon--auto_awesome" aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog class="ws-sidebar__drawer" aria-label="Navigation principale">
+      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon ws-sidebar__tool ws-sidebar__touch" aria-label="Fermer la navigation" data-close>
+        <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      </button>
+    </dialog>
+  </header>
+  <main class="ws-shell__main" id="contenu" tabindex="-1">
+    <header class="ws-page-header">
+      <div class="ws-page-header__main">
+        <h1 class="ws-page-header__title">Convocations</h1>
+        <p class="ws-page-header__line">Samedi 19&nbsp;décembre, 2 matchs</p>
+      </div>
+    </header>
+    <section class="ws-card" aria-labelledby="attente">
+      <div class="ws-section-title ws-section-title--card">
+        <h2 class="ws-section-title__text" id="attente">Sans réponse</h2>
+      </div>
+      <div class="ws-line-list">
+        <ul class="ws-line-list__lines" aria-labelledby="attente">
+          <li class="ws-line-list__line">
+            <p class="ws-line-list__text" id="attente-1">Lina Roux, U11</p>
+            <div class="ws-line-list__actions">
+              <button type="button" class="ws-button ws-button--secondary ws-button--compact" aria-describedby="attente-1">
+                <span class="ws-button__label">Relancer le Parent</span>
+              </button>
+            </div>
+          </li>
+          <li class="ws-line-list__line">
+            <p class="ws-line-list__text" id="attente-2">Sami Ferrand, U13</p>
+            <div class="ws-line-list__actions">
+              <button type="button" class="ws-button ws-button--secondary ws-button--compact" aria-describedby="attente-2">
+                <span class="ws-button__label">Relancer le Parent</span>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <dialog class="ws-sheet ws-assistant" id="assistant" aria-labelledby="assistant-titre" open>
+    <div class="ws-sheet__head">
+      <div class="ws-sheet__heading">
+        <h2 class="ws-sheet__title" id="assistant-titre">Assistant</h2>
+        <div class="ws-assistant__tools">
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon" aria-label="Voir l’historique" data-history>
+            <span class="ws-icon ws-icon--history" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon" aria-label="Commencer une conversation" data-new>
+            <span class="ws-icon ws-icon--add" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" aria-label="Fermer l’Assistant" data-assistant-close>
+            <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="ws-sheet__body">
+      <div class="ws-assistant__thread" role="log" aria-label="Conversation">
+        <div class="ws-assistant__message ws-assistant__message--person"><span class="ws-visually-hidden">Toi&nbsp;: </span>Pourquoi Claire Roux ne voit pas les convocations de Lina&nbsp;?</div>
+        <div class="ws-assistant__message">
+          <span class="ws-visually-hidden">Assistant&nbsp;:</span>
+          <ul class="ws-assistant__checks">
+            <li class="ws-assistant__check"><span class="ws-icon ws-icon--check" aria-hidden="true"></span>Je lis la fiche de Lina Roux</li>
+            <li class="ws-assistant__check"><span class="ws-icon ws-icon--check" aria-hidden="true"></span>Je lis les comptes reliés à Lina</li>
+          </ul>
+          <div class="ws-assistant__text">
+            <p>Claire Roux a bien un compte, mais il n’est pas relié à Lina. L’app ne lui montre donc pas ses convocations.</p>
+          </div>
+          <article class="ws-card ws-assistant__card" aria-labelledby="carte-lina">
+            <h3 class="ws-assistant__title" id="carte-lina">Claire Roux n’est pas reliée à Lina</h3>
+            <div class="ws-assistant__action">
+              <span class="ws-status ws-status--warning">
+                <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span> <!-- tutoiement: Assistant -->
+                En attente de ton accord
+              </span>
+              <div class="ws-definition-list">
+                <dl class="ws-definition-list__pairs">
+                  <div class="ws-definition-list__pair">
+                    <dt class="ws-definition-list__term">Ce que je vais faire</dt>
+                    <dd class="ws-definition-list__value">J’ajoute Claire Roux comme Parent de Lina.</dd>
+                  </div>
+                  <div class="ws-definition-list__pair">
+                    <dt class="ws-definition-list__term">Effet</dt>
+                    <dd class="ws-definition-list__value">Elle voit les convocations de Lina dans l’app.</dd>
+                  </div>
+                  <div class="ws-definition-list__pair">
+                    <dt class="ws-definition-list__term">Notifications</dt>
+                    <dd class="ws-definition-list__value">Aucune.</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="ws-assistant__buttons">
+                <button type="button" class="ws-button" data-confirm="Claire Roux est reliée à Lina.">
+                  <span class="ws-button__label">Relier le compte</span>
+                </button>
+                <button type="button" class="ws-button ws-button--secondary" data-refuse>
+                  <span class="ws-button__label">Écarter l’action</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="ws-assistant__feedback" role="group" aria-label="Avis sur cette réponse">
+          <span>Cette réponse t’est utile&nbsp;?</span> <!-- tutoiement: Assistant -->
+          <button type="button" class="ws-button ws-button--secondary ws-button--compact" data-useful="yes">
+            <span class="ws-button__label">Réponse utile</span>
+          </button>
+          <button type="button" class="ws-button ws-button--secondary ws-button--compact" data-useful="no">
+            <span class="ws-button__label">Réponse inutile</span>
+          </button>
+        </div>
+      </div>
+      <section class="ws-assistant__history" aria-label="Historique">
+        <button type="button" class="ws-button ws-button--quiet ws-button--compact ws-assistant__back" data-back>
+          <span class="ws-icon ws-icon--arrow_back ws-button__icon" aria-hidden="true"></span>
+          <span class="ws-button__label">Revenir à la conversation</span>
+        </button>
+        <article class="ws-card ws-assistant__card" aria-labelledby="panneau-conversations">
+          <h3 class="ws-assistant__title" id="panneau-conversations">Conversations</h3>
+          <ul class="ws-assistant__entries">
+            <li class="ws-assistant__entry">
+              <button type="button" class="ws-button ws-button--quiet ws-button--compact" data-conversation>
+                <span class="ws-button__label">Les convocations de Lina</span>
+              </button>
+              <span class="ws-assistant__date">Aujourd’hui</span>
+            </li>
+            <li class="ws-assistant__entry">
+              <button type="button" class="ws-button ws-button--quiet ws-button--compact" data-conversation>
+                <span class="ws-button__label">Un paiement en attente</span>
+              </button>
+              <span class="ws-assistant__date">Hier</span>
+            </li>
+            <li class="ws-assistant__entry">
+              <button type="button" class="ws-button ws-button--quiet ws-button--compact" data-conversation>
+                <span class="ws-button__label">Créer le groupe du stage</span>
+              </button>
+              <span class="ws-assistant__date">12&nbsp;décembre</span>
+            </li>
+          </ul>
+        </article>
+        <article class="ws-card ws-assistant__card" aria-labelledby="panneau-demandes">
+          <h3 class="ws-assistant__title" id="panneau-demandes">Demandes au support</h3>
+          <ul class="ws-assistant__entries">
+            <li class="ws-assistant__entry">
+              <span>Deux comptes pour le même Parent</span>
+              <span class="ws-status">
+                <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+                En cours
+              </span>
+            </li>
+            <li class="ws-assistant__entry">
+              <span>Un paiement compté deux fois</span>
+              <span class="ws-status ws-status--success">
+                <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+                Résolue
+              </span>
+            </li>
+          </ul>
+        </article>
+      </section>
+    </div>
+    <form class="ws-assistant__form">
+      <div class="ws-text-field ws-text-field--multiline">
+        <label class="ws-field__label" for="message">Ton message</label> <!-- tutoiement: Assistant -->
+        <textarea class="ws-text-field__input" id="message" rows="1" enterkeyhint="send" aria-describedby="message-aide"></textarea>
+      </div>
+      <div class="ws-assistant__send">
+        <p class="ws-field__help" id="message-aide">Entrée envoie, Maj + Entrée va à la ligne. Je ne change rien sans ton accord.</p> <!-- tutoiement: Assistant -->
+        <button type="submit" class="ws-button ws-button--secondary">
+          <span class="ws-button__label">Envoyer le message</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+  <div class="ws-toast-region" role="status"></div>
+</div>
+
+<!-- exemple accueil [largeur 800, bord, fond, hauteur 640] : L’accueil d’une conversation, modal sous 1280 px -->
+<div class="ws-shell ws-shell--single">
+  <main class="ws-shell__main" id="contenu">
+    <header class="ws-page-header">
+      <div class="ws-page-header__main">
+        <h1 class="ws-page-header__title">Accueil</h1>
+        <p class="ws-page-header__line">Mardi 15&nbsp;décembre</p>
+      </div>
+    </header>
+    <section class="ws-card" aria-labelledby="verifier">
+      <div class="ws-section-title ws-section-title--card">
+        <h2 class="ws-section-title__text" id="verifier">À vérifier</h2>
+      </div>
+      <div class="ws-card__body">
+        <p>Deux Parents ne sont pas reliés à leur enfant.</p>
+      </div>
+      <div class="ws-card__footer">
+        <button type="button" class="ws-button ws-button--secondary" aria-haspopup="dialog" data-assistant-open>
+          <span class="ws-button__label">Ouvrir l’Assistant</span>
+        </button>
+      </div>
+    </section>
+  </main>
+  <dialog class="ws-sheet ws-assistant" id="assistant" aria-labelledby="assistant-titre" open>
+    <div class="ws-sheet__head">
+      <div class="ws-sheet__heading">
+        <h2 class="ws-sheet__title" id="assistant-titre">Assistant</h2>
+        <div class="ws-assistant__tools">
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon" aria-label="Voir l’historique" data-history>
+            <span class="ws-icon ws-icon--history" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--icon" aria-label="Commencer une conversation" data-new>
+            <span class="ws-icon ws-icon--add" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ws-button ws-button--quiet ws-button--close ws-button--icon" aria-label="Fermer l’Assistant" data-assistant-close>
+            <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="ws-sheet__body">
+      <div class="ws-assistant__thread" role="log" aria-label="Conversation">
+        <div class="ws-assistant__message">
+          <span class="ws-visually-hidden">Assistant&nbsp;:</span>
+          <p class="ws-assistant__hello">Bonjour Nadia</p>
+          <div class="ws-assistant__text">
+            <p>Dis-moi ce qui coince&nbsp;: je vérifie les données du Club et je te propose une solution.</p> <!-- tutoiement: Assistant -->
+          </div>
+          <ul class="ws-assistant__suggestions">
+            <li>
+              <button type="button" class="ws-button ws-button--secondary">
+                <span class="ws-button__label">Qui n’a pas répondu pour samedi&nbsp;?</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="ws-button ws-button--secondary">
+                <span class="ws-button__label">Quels Parents ne sont pas reliés à leur enfant&nbsp;?</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="ws-button ws-button--secondary">
+                <span class="ws-button__label">Comment créer une convocation&nbsp;?</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <section class="ws-assistant__history" aria-label="Historique">
+        <button type="button" class="ws-button ws-button--quiet ws-button--compact ws-assistant__back" data-back>
+          <span class="ws-icon ws-icon--arrow_back ws-button__icon" aria-hidden="true"></span>
+          <span class="ws-button__label">Revenir à la conversation</span>
+        </button>
+        <article class="ws-card ws-assistant__card" aria-labelledby="panneau-conversations">
+          <h3 class="ws-assistant__title" id="panneau-conversations">Conversations</h3>
+          <ul class="ws-assistant__entries">
+            <li class="ws-assistant__entry">
+              <button type="button" class="ws-button ws-button--quiet ws-button--compact" data-conversation>
+                <span class="ws-button__label">Les convocations de Lina</span>
+              </button>
+              <span class="ws-assistant__date">Aujourd’hui</span>
+            </li>
+            <li class="ws-assistant__entry">
+              <button type="button" class="ws-button ws-button--quiet ws-button--compact" data-conversation>
+                <span class="ws-button__label">Un paiement en attente</span>
+              </button>
+              <span class="ws-assistant__date">Hier</span>
+            </li>
+            <li class="ws-assistant__entry">
+              <button type="button" class="ws-button ws-button--quiet ws-button--compact" data-conversation>
+                <span class="ws-button__label">Créer le groupe du stage</span>
+              </button>
+              <span class="ws-assistant__date">12&nbsp;décembre</span>
+            </li>
+          </ul>
+        </article>
+        <article class="ws-card ws-assistant__card" aria-labelledby="panneau-demandes">
+          <h3 class="ws-assistant__title" id="panneau-demandes">Demandes au support</h3>
+          <ul class="ws-assistant__entries">
+            <li class="ws-assistant__entry">
+              <span>Deux comptes pour le même Parent</span>
+              <span class="ws-status">
+                <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+                En cours
+              </span>
+            </li>
+            <li class="ws-assistant__entry">
+              <span>Un paiement compté deux fois</span>
+              <span class="ws-status ws-status--success">
+                <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+                Résolue
+              </span>
+            </li>
+          </ul>
+        </article>
+      </section>
+    </div>
+    <form class="ws-assistant__form">
+      <div class="ws-text-field ws-text-field--multiline">
+        <label class="ws-field__label" for="message">Ton message</label> <!-- tutoiement: Assistant -->
+        <textarea class="ws-text-field__input" id="message" rows="1" enterkeyhint="send" aria-describedby="message-aide"></textarea>
+      </div>
+      <div class="ws-assistant__send">
+        <p class="ws-field__help" id="message-aide">Entrée envoie, Maj + Entrée va à la ligne. Je ne change rien sans ton accord.</p> <!-- tutoiement: Assistant -->
+        <button type="submit" class="ws-button ws-button--secondary">
+          <span class="ws-button__label">Envoyer le message</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+  <div class="ws-toast-region" role="status"></div>
+</div>
+
+<!-- exemple reflexion [telephone, fond] : La réflexion en cours, puis finie -->
+<!-- En cours -->
+<div class="ws-assistant__message">
+  <span class="ws-visually-hidden">Assistant&nbsp;:</span>
+  <ul class="ws-assistant__checks">
+    <li class="ws-assistant__check"><span class="ws-icon ws-icon--check" aria-hidden="true"></span>Je lis la fiche de Lina Roux</li>
+    <li class="ws-assistant__check"><span class="ws-icon ws-icon--progress_activity" aria-hidden="true"></span>Je lis les comptes reliés à Lina</li>
+  </ul>
+</div>
+
+<!-- Finie -->
+<div class="ws-assistant__message">
+  <span class="ws-visually-hidden">Assistant&nbsp;:</span>
+  <ul class="ws-assistant__checks">
+    <li class="ws-assistant__check"><span class="ws-icon ws-icon--check" aria-hidden="true"></span>Je lis la fiche de Lina Roux</li>
+    <li class="ws-assistant__check"><span class="ws-icon ws-icon--check" aria-hidden="true"></span>Je lis les comptes reliés à Lina</li>
+  </ul>
+  <div class="ws-assistant__text">
+    <p>Le compte de Claire Roux n’est pas relié à Lina.</p>
+  </div>
+</div>
+
+<!-- exemple cartes [telephone, fond, hauteur 700] : La réponse en Cartes, et un message au vouvoiement pour un Parent -->
+<div class="ws-assistant__message">
+  <span class="ws-visually-hidden">Assistant&nbsp;:</span>
+  <div class="ws-assistant__text">
+    <p>Deux inscriptions du groupe U11 ont besoin de toi.</p> <!-- tutoiement: Assistant -->
+  </div>
+  <article class="ws-card ws-assistant__card" aria-labelledby="carte-attente">
+    <span class="ws-status ws-status--warning">
+      <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+      Au Parent d’agir
+    </span>
+    <h3 class="ws-assistant__title" id="carte-attente">La cotisation de Lina n’est pas réglée</h3>
+    <div class="ws-assistant__text">
+      <p>Son Parent n’a pas fini le paiement.</p>
+    </div>
+    <div class="ws-copyable-text">
+      <p class="ws-field__label" id="message-parent">Message pour le Parent</p>
+      <div class="ws-copyable-text__block" aria-labelledby="message-parent">Bonjour,
+
+Votre cotisation n’est pas encore réglée. Vous pouvez la payer dans l’app, dans la rubrique «&nbsp;Mes paiements&nbsp;».
+
+Le Club</div>
+      <div class="ws-copyable-text__foot">
+        <button type="button" class="ws-button ws-button--secondary ws-button--compact" data-copied="Message copié">
+          <span class="ws-icon ws-icon--content_copy ws-button__icon" aria-hidden="true"></span>
+          <span class="ws-button__label">Copier le message</span>
+        </button>
+      </div>
+    </div>
+    <a class="ws-link ws-link--standalone" href="/inscriptions?fiche=lina">Voir l’inscription de Lina Roux</a>
+  </article>
+  <article class="ws-card ws-assistant__card" aria-labelledby="carte-normal">
+    <span class="ws-status ws-status--success">
+      <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+      Tout va bien
+    </span>
+    <h3 class="ws-assistant__title" id="carte-normal">L’inscription de Sami est complète</h3>
+    <div class="ws-assistant__text">
+      <p>Son paiement est arrivé ce matin.</p>
+    </div>
+  </article>
+</div>
+<div class="ws-toast-region" role="status"></div>
+
+<!-- exemple action [telephone, fond] : L’action proposée, de la demande au résultat -->
+<!-- Proposée -->
+<article class="ws-card ws-assistant__card" aria-labelledby="action-1">
+  <h3 class="ws-assistant__title" id="action-1">Relier Claire Roux à Lina</h3>
+  <div class="ws-assistant__action">
+    <span class="ws-status ws-status--warning">
+      <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span> <!-- tutoiement: Assistant -->
+      En attente de ton accord
+    </span>
+    <div class="ws-definition-list">
+      <dl class="ws-definition-list__pairs">
+        <div class="ws-definition-list__pair">
+          <dt class="ws-definition-list__term">Ce que je vais faire</dt>
+          <dd class="ws-definition-list__value">J’ajoute Claire Roux comme Parent de Lina.</dd>
+        </div>
+        <div class="ws-definition-list__pair">
+          <dt class="ws-definition-list__term">Effet</dt>
+          <dd class="ws-definition-list__value">Elle voit les convocations de Lina dans l’app.</dd>
+        </div>
+        <div class="ws-definition-list__pair">
+          <dt class="ws-definition-list__term">Notifications</dt>
+          <dd class="ws-definition-list__value">Aucune.</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="ws-assistant__buttons">
+      <button type="button" class="ws-button" data-confirm="Claire Roux est reliée à Lina.">
+        <span class="ws-button__label">Relier le compte</span>
+      </button>
+      <button type="button" class="ws-button ws-button--secondary" data-refuse>
+        <span class="ws-button__label">Écarter l’action</span>
+      </button>
+    </div>
+  </div>
+</article>
+
+<!-- Faite, et qu’on peut défaire -->
+<article class="ws-card ws-assistant__card" aria-labelledby="action-2">
+  <h3 class="ws-assistant__title" id="action-2">Relier Claire Roux à Lina</h3>
+  <div class="ws-assistant__action">
+    <span class="ws-status ws-status--success">
+      <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+      Fait
+    </span>
+    <p>Claire Roux est reliée à Lina.</p>
+    <button type="button" class="ws-button ws-button--secondary ws-button--compact">
+      <span class="ws-button__label">Annuler cette action</span>
+    </button>
+  </div>
+</article>
+
+<!-- Échouée -->
+<article class="ws-card ws-assistant__card" aria-labelledby="action-3">
+  <h3 class="ws-assistant__title" id="action-3">Relier Claire Roux à Lina</h3>
+  <div class="ws-assistant__action">
+    <span class="ws-status ws-status--error">
+      <span class="ws-icon ws-icon--error" aria-hidden="true"></span>
+      Échec
+    </span>
+    <p>Le compte de Claire Roux a été supprimé entre-temps. Demande-lui d’en créer un, puis repose-moi la question.</p>
+  </div>
+</article>
+
+<!-- Écartée -->
+<article class="ws-card ws-assistant__card" aria-labelledby="action-4">
+  <h3 class="ws-assistant__title" id="action-4">Relier Claire Roux à Lina</h3>
+  <div class="ws-assistant__action">
+    <span class="ws-status">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      Écartée
+    </span>
+  </div>
+</article>
+
+<!-- exemple plusieurs [telephone, fond] : Plusieurs actions en attente, à faire en une fois -->
+<div class="ws-assistant__message">
+  <span class="ws-visually-hidden">Assistant&nbsp;:</span>
+  <article class="ws-card ws-assistant__card" aria-labelledby="lot-1">
+    <h3 class="ws-assistant__title" id="lot-1">Relier Claire Roux à Lina</h3>
+    <div class="ws-assistant__action">
+      <span class="ws-status ws-status--warning">
+        <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span> <!-- tutoiement: Assistant -->
+        En attente de ton accord
+      </span>
+      <div class="ws-definition-list">
+        <dl class="ws-definition-list__pairs">
+          <div class="ws-definition-list__pair">
+            <dt class="ws-definition-list__term">Ce que je vais faire</dt>
+            <dd class="ws-definition-list__value">J’ajoute Claire Roux comme Parent de Lina.</dd>
+          </div>
+          <div class="ws-definition-list__pair">
+            <dt class="ws-definition-list__term">Effet</dt>
+            <dd class="ws-definition-list__value">Elle voit les convocations de Lina dans l’app.</dd>
+          </div>
+          <div class="ws-definition-list__pair">
+            <dt class="ws-definition-list__term">Notifications</dt>
+            <dd class="ws-definition-list__value">Aucune.</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="ws-assistant__buttons">
+        <button type="button" class="ws-button ws-button--secondary">
+          <span class="ws-button__label">Relier le compte</span>
+        </button>
+        <button type="button" class="ws-button ws-button--secondary">
+          <span class="ws-button__label">Écarter l’action</span>
+        </button>
+      </div>
+    </div>
+  </article>
+  <article class="ws-card ws-assistant__card" aria-labelledby="lot-2">
+    <h3 class="ws-assistant__title" id="lot-2">Relier Karim Ferrand à Sami</h3>
+    <div class="ws-assistant__action">
+      <span class="ws-status ws-status--warning">
+        <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span> <!-- tutoiement: Assistant -->
+        En attente de ton accord
+      </span>
+      <div class="ws-definition-list">
+        <dl class="ws-definition-list__pairs">
+          <div class="ws-definition-list__pair">
+            <dt class="ws-definition-list__term">Ce que je vais faire</dt>
+            <dd class="ws-definition-list__value">J’ajoute Karim Ferrand comme Parent de Sami.</dd>
+          </div>
+          <div class="ws-definition-list__pair">
+            <dt class="ws-definition-list__term">Effet</dt>
+            <dd class="ws-definition-list__value">Il voit les convocations de Sami dans l’app.</dd>
+          </div>
+          <div class="ws-definition-list__pair">
+            <dt class="ws-definition-list__term">Notifications</dt>
+            <dd class="ws-definition-list__value">Aucune.</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="ws-assistant__buttons">
+        <button type="button" class="ws-button ws-button--secondary">
+          <span class="ws-button__label">Relier le compte</span>
+        </button>
+        <button type="button" class="ws-button ws-button--secondary">
+          <span class="ws-button__label">Écarter l’action</span>
+        </button>
+      </div>
+    </div>
+  </article>
+  <button type="button" class="ws-button">
+    <span class="ws-button__label">Faire les 2 actions</span>
+  </button>
+</div>
+
+<!-- exemple support [telephone, fond] : La transmission au support, avec un commentaire -->
+<article class="ws-card ws-assistant__card" aria-labelledby="support-1">
+  <h3 class="ws-assistant__title" id="support-1">Transmettre au support</h3>
+  <div class="ws-assistant__action">
+    <span class="ws-status ws-status--warning">
+      <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span> <!-- tutoiement: Assistant -->
+      En attente de ton accord
+    </span>
+    <div class="ws-definition-list">
+      <dl class="ws-definition-list__pairs">
+        <div class="ws-definition-list__pair">
+          <dt class="ws-definition-list__term">Ce que je vais faire</dt>
+          <dd class="ws-definition-list__value">J’envoie cette conversation à l’équipe Webisport.</dd>
+        </div>
+        <div class="ws-definition-list__pair">
+          <dt class="ws-definition-list__term">Effet</dt>
+          <dd class="ws-definition-list__value">Elle te répond par e-mail.</dd> <!-- tutoiement: Assistant -->
+        </div>
+        <div class="ws-definition-list__pair">
+          <dt class="ws-definition-list__term">Notifications</dt>
+          <dd class="ws-definition-list__value">Un e-mail à l’équipe Webisport.</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="ws-text-field ws-text-field--multiline">
+      <label class="ws-field__label" for="commentaire">Commentaire (facultatif)</label>
+      <textarea class="ws-text-field__input" id="commentaire" rows="3"></textarea>
+    </div>
+    <div class="ws-assistant__buttons">
+      <button type="button" class="ws-button">
+        <span class="ws-button__label">Envoyer au support</span>
+      </button>
+      <button type="button" class="ws-button ws-button--secondary">
+        <span class="ws-button__label">Écarter l’action</span>
+      </button>
+    </div>
+  </div>
+</article>
+
+<!-- exemple guide [telephone, fond] : Le guide pas à pas -->
+<div class="ws-assistant__message">
+  <span class="ws-visually-hidden">Assistant&nbsp;:</span>
+  <article class="ws-card ws-assistant__card" aria-labelledby="guide-1">
+    <h3 class="ws-assistant__title" id="guide-1">Créer une convocation</h3>
+    <ol class="ws-assistant__guide">
+      <li>Ouvre «&nbsp;Convocations&nbsp;» dans la navigation.</li>
+      <li>Choisis le match du samedi.</li>
+      <li>Coche les joueurs, puis envoie.</li>
+    </ol>
+    <button type="button" class="ws-button ws-assistant__back ws-button--secondary" data-show>
+      <span class="ws-button__label">Me montrer</span>
+    </button>
+  </article>
+</div>
+
+<!-- exemple avis [telephone, fond] : L’avis sur la réponse, demandé puis donné -->
+<!-- Demandé -->
+<div class="ws-assistant__feedback" role="group" aria-label="Avis sur cette réponse">
+  <span>Cette réponse t’est utile&nbsp;?</span> <!-- tutoiement: Assistant -->
+  <button type="button" class="ws-button ws-button--secondary ws-button--compact" data-useful="yes">
+    <span class="ws-button__label">Réponse utile</span>
+  </button>
+  <button type="button" class="ws-button ws-button--secondary ws-button--compact" data-useful="no">
+    <span class="ws-button__label">Réponse inutile</span>
+  </button>
+</div>
+
+<!-- Réponse inutile -->
+<p class="ws-assistant__feedback">Merci pour ton retour. Reformule ta question, ou demande-moi de la transmettre au support.</p> <!-- tutoiement: Assistant -->
+
+<!-- exemple erreur [telephone, fond] : Une réponse qui n’arrive pas -->
+<div class="ws-assistant__message ws-assistant__message--person"><span class="ws-visually-hidden">Toi&nbsp;: </span>Qui n’a pas répondu pour samedi&nbsp;?</div>
+<div class="ws-notice ws-notice--error">
+  <span class="ws-icon ws-icon--error ws-notice__icon" aria-hidden="true"></span>
+  <div class="ws-notice__body">
+    <p class="ws-notice__title">Je n’ai pas pu répondre</p>
+    <p>La connexion s’est coupée. Ton message est gardé&nbsp;: relance-moi.</p> <!-- tutoiement: Assistant -->
+  </div>
+  <div class="ws-notice__action">
+    <button type="button" class="ws-button ws-button--secondary">
+      <span class="ws-button__label">Relancer la réponse</span>
+    </button>
+  </div>
+</div>
+
+<!-- exemple historique [telephone, fond] : L’historique : les conversations, puis les demandes au support -->
+<section class="ws-assistant__history" aria-label="Historique">
+  <button type="button" class="ws-button ws-button--quiet ws-button--compact ws-assistant__back" data-back>
+    <span class="ws-icon ws-icon--arrow_back ws-button__icon" aria-hidden="true"></span>
+    <span class="ws-button__label">Revenir à la conversation</span>
+  </button>
+  <article class="ws-card ws-assistant__card" aria-labelledby="historique-conversations">
+    <h3 class="ws-assistant__title" id="historique-conversations">Conversations</h3>
+    <ul class="ws-assistant__entries">
+      <li class="ws-assistant__entry">
+        <button type="button" class="ws-button ws-button--quiet ws-button--compact" data-conversation>
+          <span class="ws-button__label">Les convocations de Lina</span>
+        </button>
+        <span class="ws-assistant__date">Aujourd’hui</span>
+      </li>
+      <li class="ws-assistant__entry">
+        <button type="button" class="ws-button ws-button--quiet ws-button--compact" data-conversation>
+          <span class="ws-button__label">Un paiement en attente</span>
+        </button>
+        <span class="ws-assistant__date">Hier</span>
+      </li>
+      <li class="ws-assistant__entry">
+        <button type="button" class="ws-button ws-button--quiet ws-button--compact" data-conversation>
+          <span class="ws-button__label">Créer le groupe du stage</span>
+        </button>
+        <span class="ws-assistant__date">12&nbsp;décembre</span>
+      </li>
+    </ul>
+  </article>
+  <article class="ws-card ws-assistant__card" aria-labelledby="historique-demandes">
+    <h3 class="ws-assistant__title" id="historique-demandes">Demandes au support</h3>
+    <ul class="ws-assistant__entries">
+      <li class="ws-assistant__entry">
+        <span>Deux comptes pour le même Parent</span>
+        <span class="ws-status">
+          <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+          En cours
+        </span>
+      </li>
+      <li class="ws-assistant__entry">
+        <span>Un paiement compté deux fois</span>
+        <span class="ws-status ws-status--success">
+          <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+          Résolue
+        </span>
+      </li>
+    </ul>
+  </article>
+</section>

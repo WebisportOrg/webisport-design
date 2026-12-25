@@ -1,0 +1,271 @@
+@import "./panneau.css";
+@import "./champ.css";
+@import "./avis.css";
+@import "./texte-a-copier.css";
+@import "./liste-de-definitions.css";
+
+/* Un Panneau à la largeur d'une conversation, toujours sur le fond de l'écran : il porte des Cartes. */
+.ws-assistant {
+  --assistant-width: 420px;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--ws-background);
+}
+
+.ws-assistant:not([open]) {
+  display: none;
+}
+
+/* À côté de la page, qu'il pousse. */
+@media (min-width: 1280px) {
+  .ws-shell:has(> .ws-assistant[open]) {
+    grid-template-columns: auto minmax(0, 1fr) var(--assistant-width, 420px);
+  }
+
+  .ws-shell > .ws-assistant {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    max-height: none;
+    border-left: 1px solid var(--ws-line);
+  }
+}
+
+.ws-assistant.ws-sheet--modal {
+  width: min(var(--assistant-width), 100vw);
+}
+
+/* Sur téléphone, tout l'écran. */
+@media (max-width: 639px) {
+  .ws-assistant.ws-sheet--modal {
+    width: 100vw;
+    border-left: 0;
+  }
+}
+
+.ws-assistant .ws-sheet__head,
+.ws-assistant .ws-sheet__body {
+  padding: var(--ws-space-16);
+}
+
+.ws-assistant .ws-sheet__body {
+  position: relative;
+  background: var(--ws-background);
+}
+
+.ws-assistant__tools {
+  display: flex;
+  gap: var(--ws-space-4);
+}
+
+/* --- Le fil ---------------------------------------------------------------------------------------- */
+
+.ws-assistant__thread,
+.ws-assistant__message,
+.ws-assistant__history {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-16);
+}
+
+.ws-assistant__message {
+  gap: var(--ws-space-12);
+}
+
+/* Ce que dit la personne : à droite, à la Teinte du Thème. L'Assistant parle à même le fond. */
+.ws-assistant__message--person {
+  justify-self: end;
+  max-width: 85%;
+  padding: var(--ws-space-8) var(--ws-space-12);
+  border: 1px solid transparent;
+  border-radius: var(--ws-radius-card);
+  background: var(--ws-theme-tint);
+  color: var(--ws-colored-text);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.ws-assistant__text {
+  display: grid;
+  gap: var(--ws-space-8);
+  overflow-wrap: anywhere;
+}
+
+.ws-assistant__text :is(ul, ol),
+.ws-assistant__guide {
+  display: grid;
+  gap: var(--ws-space-4);
+  margin: 0;
+  padding-left: var(--ws-space-24);
+}
+
+.ws-assistant__hello {
+  font-weight: var(--ws-font-weight-semibold);
+}
+
+.ws-assistant__suggestions {
+  display: grid;
+  gap: var(--ws-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ws-assistant__suggestions .ws-button {
+  justify-content: start;
+  width: 100%;
+  text-align: start;
+}
+
+/* Ce qu'il vérifie, une ligne par étape. */
+.ws-assistant__checks {
+  display: grid;
+  gap: var(--ws-space-4);
+  margin: 0;
+  padding: 0;
+  color: var(--ws-text-muted);
+  list-style: none;
+}
+
+.ws-assistant__check {
+  display: flex;
+  gap: var(--ws-space-8);
+}
+
+.ws-assistant__check .ws-icon--progress_activity {
+  animation: ws-spin 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-assistant__check .ws-icon--progress_activity {
+    animation: none;
+  }
+}
+
+/* --- La réponse en Cartes -------------------------------------------------------------------------- */
+
+.ws-assistant__card.ws-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ws-space-12);
+  padding: var(--ws-space-16);
+}
+
+.ws-assistant__card > .ws-status {
+  justify-self: start;
+}
+
+/* Une phrase, pas le nom d'une section : elle s'écrit comme le titre d'un Avis. */
+.ws-assistant__title {
+  font-size: inherit;
+  font-weight: var(--ws-font-weight-semibold);
+  line-height: inherit;
+}
+
+.ws-assistant__action {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--ws-space-12);
+}
+
+.ws-assistant__action > :is(.ws-definition-list, .ws-text-field) {
+  justify-self: stretch;
+}
+
+* + .ws-assistant__action {
+  padding-top: var(--ws-space-12);
+  border-top: 1px solid var(--ws-line);
+}
+
+.ws-assistant__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ws-space-8);
+}
+
+.ws-assistant__feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ws-space-4) var(--ws-space-8);
+  color: var(--ws-text-muted);
+}
+
+/* La question garde sa ligne : ses deux réponses restent côte à côte. */
+.ws-assistant__feedback > span {
+  flex-basis: 100%;
+}
+
+/* --- L'historique ---------------------------------------------------------------------------------- */
+
+.ws-assistant__entries {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ws-assistant__entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ws-space-4) var(--ws-space-12);
+  padding: var(--ws-space-8) 0;
+}
+
+.ws-assistant__entry + .ws-assistant__entry {
+  border-top: 1px solid var(--ws-line);
+}
+
+.ws-assistant__entry .ws-button {
+  padding-inline: 0;
+  text-align: start;
+}
+
+/* Elle ouvre une conversation : son nom se voit cliquable au repos. */
+.ws-assistant__entry .ws-button__label {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.ws-assistant__date {
+  color: var(--ws-text-muted);
+}
+
+.ws-assistant__back {
+  justify-self: start;
+}
+
+/* --- La saisie ------------------------------------------------------------------------------------- */
+
+.ws-assistant__form {
+  display: grid;
+  flex: none;
+  gap: var(--ws-space-8);
+  padding: var(--ws-space-12) var(--ws-space-16);
+  border-top: 1px solid var(--ws-line);
+  background: var(--ws-surface);
+}
+
+/* Une ligne au départ, six au plus. */
+.ws-assistant__form .ws-text-field__input {
+  min-height: var(--ws-control-height);
+  max-height: calc(6lh + 2 * var(--ws-space-8) + 2px);
+}
+
+.ws-assistant__send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ws-space-8) var(--ws-space-16);
+}
+
+.ws-assistant__send .ws-field__help {
+  flex: 1 1 200px;
+}

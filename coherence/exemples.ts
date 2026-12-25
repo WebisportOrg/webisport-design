@@ -72,6 +72,9 @@ const OPENING = new RegExp(
   String.raw`^<!--\s*exemple\s+(${NAME})(?:\s+\[([^\]]*)\])?\s+:\s+([\s\S]+?)\s*-->$`,
 )
 
+/** Le repère d'un texte de l'Assistant (sa Fiche) : pour `design:check`, ni rendu ni montré. */
+const ASSISTANT_MARK = /[^\S\n]*<!-- tutoiement: Assistant -->/g
+
 /** Les exemples d'un fichier, dans leur ordre, et ses fautes, chacune avec sa ligne. */
 export function readFragments(source: string): {
   fragments: Fragment[]
@@ -101,6 +104,7 @@ export function readFragments(source: string): {
       options: [],
       code: source
         .slice(opening.index + opening[0].length, openings[i + 1]?.index)
+        .replace(ASSISTANT_MARK, '')
         .replace(/^\s*\n|\s+$/g, ''),
     }
     for (const option of written.split(',').map((o) => o.trim())) {

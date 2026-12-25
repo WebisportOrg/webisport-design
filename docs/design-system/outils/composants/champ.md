@@ -43,7 +43,7 @@ Le type natif dit le clavier et l'aide à la saisie : `text`, `email`, `tel`, `u
 
 ### Texte long
 
-Un `<textarea>` qui grandit avec son contenu, de trois lignes au départ jusqu'à dix, puis défile (arbitrage de Victor, #24 ; trois lignes montrent qu'on peut écrire long sans prendre la place d'une Fenêtre ; dix tiennent un message à un Dirigeant dans un écran de portable). Il n'a pas de poignée de redimensionnement. Sur le web, il prend `field-sizing: content` là où le navigateur le connaît, avec une hauteur minimale et maximale ; sinon un script recalcule sa hauteur à la saisie. Entrée y passe à la ligne : il n'envoie jamais le formulaire.
+Un `<textarea>` qui grandit avec son contenu, de trois lignes au départ jusqu'à dix, puis défile (arbitrage de Victor, #24 ; trois lignes montrent qu'on peut écrire long sans prendre la place d'une Fenêtre ; dix tiennent un message à un Dirigeant dans un écran de portable). Il n'a pas de poignée de redimensionnement. Sur le web, il prend `field-sizing: content` là où le navigateur le connaît, avec une hauteur minimale et maximale ; sinon un script recalcule sa hauteur à la saisie. Entrée y passe à la ligne : il n'envoie jamais le formulaire, sauf dans la conversation avec l'[Assistant](assistant.md), où l'aide le dit.
 
 <!-- exemple champ:texte-long -->
 

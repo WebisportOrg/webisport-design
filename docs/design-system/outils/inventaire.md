@@ -5,7 +5,7 @@ La liste des Composants et des Modèles de la Gamme Outils, et leur priorité, �
 ## Comment le lire
 
 - **Supports** : les apps Flutter (un seul Support, ADR 0011), le tableau de bord et le SaaS de gestion. wp-admin n'est pas un Support.
-- **P1** : la Fiche passe Spécifiée avant le code du Pilote qui en a besoin, et Prête à `v1.0.0`. Une entrée est P1 si elle existe déjà dans deux Supports des Outils, ou si un second Support des Outils l'emploiera avant la v1. Le **rang** donne l'ordre des Fiches et de la `0.x` qui les publie : ce dont le SaaS de gestion a besoin d'abord (connexion, suivi des Clubs, tâches en liste). Un Composant dont seul Webigestion a besoin entre aussi en P1, avec les plateformes `react` seules, parce que Webigestion ne code aucun écran sans Fiche Spécifiée (amendement de l'ADR 0012, #36).
+- **P1** : la Fiche passe Spécifiée avant le code du Pilote qui en a besoin, et Prête à `v1.0.0`. Une entrée est P1 si elle existe déjà dans deux Supports des Outils, ou si un second Support des Outils l'emploiera avant la v1. Le **rang** donne l'ordre des Fiches et de la `0.x` qui les publie : ce dont le SaaS de gestion a besoin d'abord (connexion, suivi des Clubs, tâches en liste). Un Composant dont seul Webigestion a besoin entre aussi en P1, avec les plateformes `react` seules, parce que Webigestion ne code aucun écran sans Fiche Spécifiée (amendement de l'ADR 0012, #36). L'Assistant y entre avec la plateforme `php` seule (#97).
 - **P2** : listée, sans Fiche. **P3** : candidate.
 - **Identifiant** : décliné en `WS<Identifiant>` dans Flutter, `<Identifiant>` dans React, `.ws-<identifiant>` dans le CSS du plugin.
 - **Plateformes** : où l'entrée doit exister (`flutter`, `php`, `react`), pas ce que livre le paquet. `webisport_design` ne livre aucun widget, le paquet aucun Composant React (ADR 0011). Un Modèle n'est jamais livré en code.
@@ -66,6 +66,7 @@ La liste des Composants et des Modèles de la Gamme Outils, et leur priorité, �
 | 9 | Composant | Graphe des blocages | `BlockingGraph` | react | P1 | dérivé | Les Tâches d'un Chantier de Webigestion par vagues, avec les flèches de leurs blocages (#36). Webigestion seul : entré par l'amendement de l'ADR 0012. Toujours au choix à côté de la Table. |
 | 9 | Composant | Liste de lignes | `LineList` | react | P1 | dérivé | Les listes « Pas encore précisé » et « Hors du Chantier » de l'Aperçu d'un Chantier de Webigestion (#36). Webigestion seul : entrée par l'amendement de l'ADR 0012. Des lignes qu'on ajoute et retire une à une, chaque geste pour sa seule ligne. |
 | 10 | Composant | Panneau | `Sheet` | flutter, php, react | P1 | — | La Fenêtre large qui sert de fiche dans Webigestion (la Tâche, `TaskDialogs.tsx` ; la Publication, `PublicationDialog.tsx`), les panneaux latéraux faits main du tableau de bord. Non modal, à côté de la liste, avec son adresse ; modal, sur le voile, pour une tâche longue. Passé de P2 à P1 par l'ADR 0014 (#40). |
+| 10 | Composant | Assistant | `Assistant` | php | P1 | chrome, dérivé | Le panneau d'`assistant.js` (`.wsa-*`) du tableau de bord. Tableau de bord seul : entré par l'amendement de l'ADR 0012 (#97). Un Panneau de conversation à côté de la page ; le seul écran qui tutoie. |
 
 ## P2
 

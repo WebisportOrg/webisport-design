@@ -16,6 +16,8 @@ export interface Configuration {
   range: Range
   /** L'identité que porte le Support : celle de Webisport, ou celle d'un Club. */
   identity: Identity
+  /** Les fichiers de l'Assistant, les seuls où un texte repéré tutoie (`assistant.ts`). */
+  assistant: string[]
   /** Les règles lint actives à la version du paquet qu'`init` a vue : une montée les change. */
   rules: string[]
   ratchet: Ratchet
@@ -35,19 +37,25 @@ export function readConfiguration(root: string): Configuration | string {
     return `${CONFIGURATION} : « range » vaut ${RANGES.join(' ou ')}`
   if (!IDENTITIES.includes(raw.identity as Identity))
     return `${CONFIGURATION} : « identity » vaut ${IDENTITIES.join(' ou ')}`
+  const assistant: unknown = raw.assistant ?? []
+  if (!Array.isArray(assistant) || !assistant.every((f) => typeof f === 'string'))
+    return `${CONFIGURATION} : « assistant » est une liste de fichiers`
   return {
     range: raw.range as Range,
     identity: raw.identity as Identity,
+    assistant,
     rules: raw.rules ?? [],
     ratchet: raw.ratchet ?? {},
   }
 }
 
 export function writeConfiguration(root: string, configuration: Configuration): void {
-  const { range, identity, rules, ratchet } = configuration
+  const { range, identity, assistant, rules, ratchet } = configuration
+  // Un Support sans Assistant n'en porte pas la clé.
+  const declared = assistant.length > 0 ? { assistant } : {}
   writeFileSync(
     join(root, CONFIGURATION),
-    `${JSON.stringify({ range, identity, rules, ratchet: sortRatchet(ratchet) }, null, 2)}\n`,
+    `${JSON.stringify({ range, identity, ...declared, rules, ratchet: sortRatchet(ratchet) }, null, 2)}\n`,
   )
 }
 

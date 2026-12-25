@@ -65,6 +65,9 @@ Ce que tu vérifies, dans cet ordre :
    Fenêtre… Une Levée (`ast-grep-ignore: <règle> — <raison>` ou
    `levée: <règle> — <raison>`) est une exception assumée : juge si sa raison tient, ne la
    signale pas comme un oubli. Une Levée sur une règle Floor est toujours bloquante.
+   Le repère `tutoiement: Assistant` n'est pas une Levée : il est bloquant sur un texte qui ne
+   s'adresse pas à la personne que l'Assistant aide (un message pour un Parent, une notification),
+   ou dans un fichier déclaré qui n'est pas à l'Assistant.
 4. Les captures : ce que les pixels montrent et qu'aucun lint ne mesure (une hiérarchie confuse,
    l'accent posé comme une erreur, un Écusson illisible sur le chrome, un texte coupé).
 5. Les règles Finish : du soin, jamais bloquant.

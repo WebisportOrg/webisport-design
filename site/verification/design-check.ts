@@ -6,8 +6,10 @@
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
+import { checkAssistant, withoutAssistant } from '../../packages/design/src/guardrails/assistant.ts'
 import { scan } from '../../packages/design/src/guardrails/engine.ts'
 import { activeRules, readLevels } from '../../packages/design/src/guardrails/rules.ts'
+import { readConfiguration } from '../../packages/design/src/guardrails/support.ts'
 import { verify } from '../../packages/design/src/guardrails/verify.ts'
 import { typeset } from '../lib/typeset.ts'
 
@@ -47,11 +49,19 @@ try {
         return file
       })
   const files = [...copied('examples', '.html', asTsx), ...copied('content', '.md', proseAsTsx)]
-  const { diagnostics, others } = scan(
-    copy,
-    files,
-    activeRules('outils', 'webisport', readLevels()),
+  const found = scan(copy, files, activeRules('outils', 'webisport', readLevels()))
+  // Le tutoiement de l'Assistant, repéré dans le HTML d'origine : la copie n'a plus de commentaire.
+  const configuration = readConfiguration(SITE)
+  const declared = typeof configuration === 'string' ? [] : configuration.assistant
+  const sources = new Map(
+    files.map((f) => [f, readFileSync(join(SITE, f.replace(/\.tsx$/, '')), 'utf8')]),
   )
+  const assistant = checkAssistant(
+    sources,
+    declared.map((f) => `${f}.tsx`),
+  )
+  const diagnostics = withoutAssistant(found.diagnostics, assistant)
+  const others = [...found.others, ...assistant.refused]
   for (const { file, line, message } of diagnostics)
     console.log(`site/${file.replace(/\.tsx$/, '')}:${line}  ${message}`)
   for (const other of others) console.log(other)

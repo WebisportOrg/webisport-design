@@ -28,6 +28,8 @@ Décidé à la Question [Chaîne de génération, distribution et garde-fous](ht
 
 Webigestion, déployé depuis un poste sur son serveur (son ADR 0005), est le premier Support dans ce cas. « Seulement les hooks » reste écarté : un hook se contourne, et ne garde pas la voie de production.
 
+**Amendement ([#97](https://github.com/WebisportOrg/webisport-design/issues/97), décembre 2026).** Le contrôle des Levées reconnaît aussi le tutoiement de l'Assistant, la seule exception à une règle Floor. Sa forme et ses raisons sont dans l'amendement de l'ADR 0009. Aucune autre règle Floor n'en a, et le mécanisme n'en prévoit pas d'autre.
+
 ## Le premier lot Floor
 
 - couleur en dur : hex, `Color(0x…)`, `rgb()`, classe Tailwind hors du pont ;

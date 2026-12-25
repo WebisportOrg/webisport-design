@@ -32,6 +32,8 @@ Décidé à la Question [Rédaction et accessibilité](https://github.com/Webisp
 
 **Amendement ([#65](https://github.com/WebisportOrg/webisport-design/issues/65), décembre 2026).** Une image produite par le paquet (les SVG des stores) écrit elle-même ses capitales, parce que le moteur qui la rend peut ignorer le style ; elle garde la casse d'origine en `aria-label`.
 
+**Amendement ([#97](https://github.com/WebisportOrg/webisport-design/issues/97), décembre 2026).** Le tutoiement de l'Assistant n'est pas une Levée : `formal-address` est Floor, et une Levée n'en excepte aucun. C'est une exception à part, la seule d'une règle Floor, que `webisport-design verifier` reconnaît à deux conditions tenues ensemble : le fichier est nommé dans la clé `assistant` de `webisport-design.json`, et le texte porte le repère `tutoiement: Assistant` sur sa ligne ou seul au-dessus. Déclarer les fichiers ne suffit pas, parce que le code de l'Assistant écrit aussi pour les Parents ; le repère seul ne suffit pas, parce qu'il se poserait partout. Écartés : `formal-address` en Reflex, qui ouvrirait le tutoiement à tout Support par une Levée ; une raison par texte, qui se recopierait. La Fiche est dans les Outils, pas au Socle, qui n'a aucun Composant (ADR 0003) ; la Rédaction qu'elle fixe vaut aussi sur WhatsApp.
+
 ## Accessibilité
 
 **WCAG 2.2 AA, entièrement en Floor, sur tous les Supports des deux Gammes, E-mails compris.** Le RGAA sert de grille de critères, selon la méthode du DSFR, sans déclaration de conformité. L'obligation légale fait l'objet d'une recherche à part.

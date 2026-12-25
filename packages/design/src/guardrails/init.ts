@@ -190,7 +190,13 @@ export function init(
   hooks(root)
   skill(root)
   const rules = activeRules(range, identity)
-  writeConfiguration(root, { range, identity, rules, ratchet: kept?.ratchet ?? {} })
+  writeConfiguration(root, {
+    range,
+    identity,
+    assistant: kept?.assistant ?? [],
+    rules,
+    ratchet: kept?.ratchet ?? {},
+  })
   write(
     `webisport-design init : Gamme ${range}, identité ${identity}, ${rules.length} règles actives ; script design:check, hooks de ${SETTINGS}, skill ${SKILL_TARGET} et ${CONFIGURATION} à jour. Lancer « npm run design:check », et absorber l’existant d’une règle nouvelle par « npx webisport-design verifier --absorber=<règle> ».`,
   )

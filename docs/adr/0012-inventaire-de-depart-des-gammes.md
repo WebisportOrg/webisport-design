@@ -22,6 +22,7 @@ Décidé à la Question [Inventaire de départ des Gammes Outils et Publication]
   - **la Boîte de chiffres** perd ses variantes Filtre et Lien, reprises par la Bande de chiffres, désormais faite de Cartes de chiffres ;
   - **l'anneau** est une forme de la Barre de progression, pas un Composant ;
   - **la frise d'échéances** reste dans le tableau de bord, en P3, jusqu'à ce qu'un second Support l'emploie ; de même, aucun Composant de graphique : une Fiche de Fondation « Graphiques » en donne les règles.
+- **Amendement ([#97](https://github.com/WebisportOrg/webisport-design/issues/97), décembre 2026).** L'Assistant entre en P1 avec la plateforme `php` seule, bien que le tableau de bord soit seul à l'afficher : son panneau y est réécrit, il porte la seule exception à une règle Floor, et cette exception doit être écrite dans une Fiche. Le code vit dans le plugin.
 - **wp-admin n'est pas un Support.** Il garde l'interface native de WordPress, réservée à l'équipe ; les couleurs du Club le quittent pour le formulaire du Thème du tableau de bord (ADR 0006).
 
 ## Nommer

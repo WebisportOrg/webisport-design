@@ -1,6 +1,7 @@
 {
   "range": "outils",
   "identity": "webisport",
+  "assistant": ["examples/outils/assistant.html", "examples/outils/assistant.js"],
   "rules": [
     "accent-as-error",
     "context-vocabulary",
