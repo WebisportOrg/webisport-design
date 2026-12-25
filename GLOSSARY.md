@@ -38,7 +38,7 @@ _Avoid_: bot, chatbot, IA, assistant WhatsApp, assistant Webiclub (deux noms pou
 
 **Thème de Club** :
 Les valeurs d'identité propres à un Club, deux couleurs et son écusson, que le design system substitue à celles de Webisport sur les Supports du Club, dans toutes les Gammes. Ce n'est pas une couche : il ne change ni la structure, ni les Composants, ni la typographie, ni les couleurs d'état, ni l'accessibilité. Un Support porte une seule identité, celle d'un Club ou celle de Webisport, fixée à sa création.
-_Avoid_: marque blanche (le principe, pas l'objet), skin, couleurs du club, `ws_theme`, police du club
+_Avoid_: marque blanche (le principe, pas l'objet), skin, couleurs du club, `ws_theme`, police du club, thème (seul : se confond avec le thème WordPress)
 
 **Thème résolu** :
 Les rôles de couleur calculés depuis les deux couleurs d'un Club par la règle de dérivation du design system, enregistrés avec elles. Les Supports du Club n'emploient que lui, jamais les couleurs brutes. Le **Thème de mise en service** est le Thème résolu figé dans l'Application de Club à sa construction, qu'elle emploie tant qu'elle n'a pas lu plus récent.
