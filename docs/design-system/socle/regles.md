@@ -88,7 +88,7 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 
 | Identifiant | Niveau | Vérificateur | Énoncé | Source |
 |---|---|---|---|---|
-| `formal-address` | Floor | lint, relecture | Les Supports vouvoient, notifications push comprises, sans exception pour les mineurs. Seul l'Assistant tutoie, par la Levée écrite dans sa Fiche. | ADR 0009 ; récit 59 |
+| `formal-address` | Floor | lint, relecture | Les Supports vouvoient, notifications push comprises, sans exception pour les mineurs. Seul l'Assistant tutoie la personne qu'il aide, dans les fichiers que `webisport-design.json` déclare et sous le repère `tutoiement: Assistant` (sa Fiche) ; ce qu'il prépare pour un Parent vouvoie. | ADR 0009 ; récit 59 ; #97 |
 | `french-typography` | Floor | lint | Typographie française : insécable avant « ; : ! ? » et dans les « », apostrophe typographique, U+00A0 dans les nombres. Hors code et hors texte dans une autre langue. | ADR 0009 |
 | `middle-dot` | Floor | lint | Aucun point médian, ni en écriture inclusive abrégée ni en séparateur : une tournure neutre le remplace. | ADR 0009 ; hallmark 63 |
 | `empty-words` | Floor | lint | Aucune expression de la liste fermée des mots creux, tenue dans [Rédaction](fondations/redaction.md). | ADR 0009 ; hallmark 19 |

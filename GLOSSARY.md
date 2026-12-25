@@ -9,7 +9,7 @@ L'unique design system de Webisport, pour tous ses Supports, ceux à l'identité
 _Avoid_: charte, kit de marque (l'actuel `webisport-studio/brand/`, qu'il doit remplacer ou absorber), les design systems (au pluriel)
 
 **Support** :
-Ce qui applique le design system à un public : une app Flutter, le tableau de bord, Webigestion, un Site public du club, les E-mails du club, le site webisport.com, une forme de contenu de `webisport-studio` (tutoriel, film, visuel, présentation, document). Les apps Flutter, qui partagent un code, forment un seul Support. L'Assistant n'est un Support que pour la Rédaction ; wp-admin n'en est pas un.
+Ce qui applique le design system à un public : une app Flutter, le tableau de bord, Webigestion, un Site public du club, les E-mails du club, le site webisport.com, une forme de contenu de `webisport-studio` (tutoriel, film, visuel, présentation, document). Les apps Flutter, qui partagent un code, forment un seul Support. L'Assistant sur WhatsApp n'est un Support que pour la Rédaction ; wp-admin n'en est pas un.
 _Avoid_: produit, canal, surface
 
 **Socle** :
@@ -33,7 +33,7 @@ La Gamme des Supports qu'on lit ou qu'on regarde : les Sites publics du club, we
 _Avoid_: vitrine, marketing, éditorial
 
 **Assistant** :
-L'assistant conversationnel de Webisport, sur WhatsApp comme dans le tableau de bord. Il n'est un Support que pour la Rédaction : il tutoie la personne qu'il aide, par une Levée, et suit toutes les autres règles.
+L'assistant conversationnel de Webisport, sur WhatsApp comme dans le tableau de bord. Il tutoie la personne qu'il aide, seule exception au vouvoiement, et suit toutes les autres règles. Dans le tableau de bord, son panneau est un Composant des Outils ; sur WhatsApp, il n'est un Support que pour la Rédaction.
 _Avoid_: bot, chatbot, IA, assistant WhatsApp, assistant Webiclub (deux noms pour le même)
 
 **Thème de Club** :

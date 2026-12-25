@@ -12,14 +12,14 @@ La Rédaction fixe la façon d'écrire de tous les Supports (ADR 0009). Elle par
 
 - **Les Supports vouvoient**, notifications push comprises, sans exception pour les mineurs : l'app ne sait pas qui lit, le compte d'un Parent sert souvent pour l'enfant.
 - **Qui parle** : sur les Supports d'un Club, l'interface ne dit ni « je » ni « nous » ; elle décrit ce qui se passe et, quand il faut un émetteur, nomme le Club (« Le FC Exemple a modifié l'entraînement »). Webisport ne dit « nous » que sur ses propres Supports et dans « Propulsé par Webisport ».
-- **L'Assistant** tutoie la personne qu'il aide, par une Levée écrite dans sa Fiche (second lot), et dit « je » ; les messages qu'il prépare pour un Parent restent au vouvoiement.
+- **L'Assistant** tutoie la personne qu'il aide, par une exception écrite dans sa Fiche, dans les Outils, et dit « je » ; les messages qu'il prépare pour un Parent restent au vouvoiement.
 - **Ce qu'écrit le Club** (articles du Site public, Textes modifiables, messages aux Membres) lui appartient : les outils l'aident seulement, avec un alt proposé et des textes par défaut conformes.
 
 Elle ne fixe pas : les textes de chaque Composant, dans sa Fiche, ni le catalogue des fonctions et de leurs preuves (`webisport-context/docs/communication/fonctions-et-preuves.md`).
 
 ## Règles
 
-- **Règle** · Floor · lint, relecture `formal-address` : les Supports vouvoient ; seul l'Assistant tutoie, par sa Levée.
+- **Règle** · Floor · lint, relecture `formal-address` : les Supports vouvoient ; seul l'Assistant tutoie, dans son code et sous son repère.
 - **Règle** · Floor · lint `french-typography` : insécable avant « ; : ! ? » et dans les « », apostrophe typographique, U+00A0 dans les nombres.
 - **Règle** · Floor · lint `middle-dot` : aucun point médian ; une tournure neutre le remplace.
 - **Règle** · Floor · lint `empty-words` : aucune expression de la liste fermée ci-dessous.

@@ -11,7 +11,7 @@ resume: Un texte en lecture seule, montré en entier et sélectionnable, à coll
 
 ## Usage
 
-Le Texte à copier montre un texte préparé pour être collé ailleurs : l'invite à coller dans T3 Code, Claude Code ou Codex, dans la Fenêtre des points d'entrée d'un Chantier de Webigestion (« Ouvrir avec un Agent », « Faire avancer par un Agent », « Confier à un Agent », #36) ; le message préparé par l'assistant du tableau de bord.
+Le Texte à copier montre un texte préparé pour être collé ailleurs : l'invite à coller dans T3 Code, Claude Code ou Codex, dans la Fenêtre des points d'entrée d'un Chantier de Webigestion (« Ouvrir avec un Agent », « Faire avancer par un Agent », « Confier à un Agent », #36) ; le message que l'[Assistant](assistant.md) prépare pour un Parent.
 
 - **Une valeur qu'on modifie** est un [Champ](champ.md). Le Texte à copier n'est jamais un Champ désactivé ou en lecture seule : sa Fiche l'interdit, et un champ grisé se lit comme indisponible.
 - **Une valeur qu'on lit sans la copier** s'écrit en texte, dans une [Liste de définitions](liste-de-definitions.md).

@@ -526,6 +526,8 @@ test.describe('la Saisie de texte mis en forme, variante Visuelle', () => {
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
     await expect(zone).toBeFocused()
+    // Le navigateur rend le focus avant que l'éditeur, au `close`, ne remette le curseur.
+    await expect.poll(() => page.evaluate(() => getSelection()?.anchorOffset)).toBe(1)
     await page.keyboard.type('X')
     await expect(link).toHaveCount(0)
     await expect(zone).toHaveText('IXnscrivez-vous')
@@ -665,6 +667,90 @@ test.describe('la Saisie de texte mis en forme, variante Visuelle', () => {
     await expect(zone.locator('b, strong')).toHaveCount(0)
     await page.keyboard.press('ControlOrMeta+z')
     await expect(zone).toHaveText('Les séances ont lieu le mercredi.')
+  })
+})
+
+test.describe('l’Assistant', () => {
+  test.skip(!covers('assistant'), 'la vérification ne porte pas sur l’Assistant')
+  const parts = (page: Page) => ({
+    panel: page.getByRole('dialog', { name: 'Assistant' }),
+    opener: page.getByRole('button', { name: 'Ouvrir l’Assistant' }),
+    field: page.getByRole('textbox', { name: 'Ton message' }),
+  })
+  const open = async (page: Page, width: number) => {
+    await page.setViewportSize({ width, height: 860 })
+    await page.goto('/exemples/outils/assistant/panneau/')
+    await expect(page.locator('html')).toHaveAttribute('data-ready', 'true')
+  }
+
+  test('pousse la page, se ferme par Échap et rend le focus', async ({ page }) => {
+    await open(page, 1280)
+    const { panel, opener, field } = parts(page)
+    const main = page.getByRole('main')
+    const pushed = await main.evaluate((el) => el.clientWidth)
+    await field.focus()
+    await page.keyboard.press('Escape')
+    await expect(panel).toBeHidden()
+    await expect(opener).toBeFocused()
+    expect(await main.evaluate((el) => el.clientWidth)).toBe(pushed + 420)
+    await page.keyboard.press('Control+j')
+    await expect(field).toBeFocused()
+    // Fermé sur l'historique, il se rouvre sur la conversation.
+    await panel.getByRole('button', { name: 'Voir l’historique' }).click()
+    await expect(field).toBeHidden()
+    await page.keyboard.press('Escape')
+    await opener.click()
+    await expect(field).toBeFocused()
+  })
+
+  test('envoie par Entrée, pas par Maj + Entrée, et une question à la fois', async ({ page }) => {
+    await open(page, 1280)
+    const { panel, field } = parts(page)
+    await field.fill('Une ligne')
+    await page.keyboard.press('Shift+Enter')
+    await page.keyboard.type('puis une autre')
+    await expect(field).toHaveValue('Une ligne\npuis une autre')
+    await page.keyboard.press('Enter')
+    await expect(field).toHaveValue('')
+    await expect(panel.getByText('Je lis la page ouverte')).toBeVisible()
+    await field.fill('Trop tôt')
+    await page.keyboard.press('Enter')
+    await expect(field).toHaveValue('Trop tôt')
+    await expect(panel.getByText('Dans cet exemple')).toBeVisible()
+    await page.keyboard.press('Enter')
+    await expect(field).toHaveValue('')
+  })
+
+  test('ne dit une action faite qu’après la réponse, et la défait', async ({ page }) => {
+    await open(page, 1280)
+    const { panel } = parts(page)
+    const done = panel.getByText('Fait', { exact: true })
+    await panel.getByRole('button', { name: 'Relier le compte' }).click()
+    await expect(panel.getByRole('button', { name: 'Écarter l’action' })).toBeDisabled()
+    await expect(panel.getByText('Liaison du compte')).toBeAttached()
+    await expect(done).toHaveCount(0)
+    await expect(done).toBeFocused()
+    await panel.getByRole('button', { name: 'Annuler cette action' }).click()
+    await expect(panel.getByText('Annulée')).toBeFocused()
+  })
+
+  test('sous 1280 px, il est modal, rend le focus, et garde la saisie en changeant de forme', async ({
+    page,
+  }) => {
+    await open(page, 390)
+    const { panel, opener, field } = parts(page)
+    const modal = () => panel.evaluate((el) => el.matches(':modal'))
+    expect(await modal()).toBe(true)
+    expect(await panel.evaluate((el) => el.clientWidth)).toBe(390)
+    await field.fill('En cours')
+    await page.setViewportSize({ width: 1280, height: 860 })
+    await expect.poll(modal).toBe(false)
+    await expect(field).toHaveValue('En cours')
+    await page.setViewportSize({ width: 390, height: 860 })
+    await expect.poll(modal).toBe(true)
+    await panel.getByRole('button', { name: 'Fermer l’Assistant' }).click()
+    await expect(panel).toBeHidden()
+    await expect(opener).toBeFocused()
   })
 })
 

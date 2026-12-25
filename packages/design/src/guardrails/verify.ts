@@ -1,7 +1,7 @@
 // `webisport-design verifier` (ADR 0008, récit 55) : trois choses, et rien d'autre (ni les tests
 // du Support, ni ses lints propres, ni capture) :
 //   1. le lint des règles Floor et Reflex de la Gamme, passé par le Cliquet ;
-//   2. le contrôle des Levées ;
+//   2. le contrôle des Levées, et du tutoiement de l'Assistant (`assistant.ts`) ;
 //   3. l'accord du skill et du paquet.
 //
 //   verifier                        tout le Support (le script `design:check`)
@@ -17,6 +17,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { checkAgreement } from './agreement.ts'
+import { checkAssistant, checkDeclaration, withoutAssistant } from './assistant.ts'
 import { branchBase, gitIn } from './base.ts'
 import { scan } from './engine.ts'
 import { addedEntries, applyRatchet, type Ratchet, sortRatchet } from './ratchet.ts'
@@ -51,6 +52,7 @@ function baseConfiguration(
       configuration: {
         range: raw.range ?? 'outils',
         identity: raw.identity ?? 'webisport',
+        assistant: raw.assistant ?? [],
         rules: raw.rules ?? [],
         ratchet: raw.ratchet ?? {},
       },
@@ -119,13 +121,15 @@ export function verify(
   const sources = readSources(root, files)
   const waivers = checkWaivers(sources, levels)
   const result = scan(root, files, rules)
-  const diagnostics = unwaived(result.diagnostics, waivers.accepted)
+  const assistant = checkAssistant(sources, configuration.assistant)
+  const diagnostics = withoutAssistant(unwaived(result.diagnostics, waivers.accepted), assistant)
 
   if (floor) {
     const verdict = applyRatchet(diagnostics, configuration.ratchet, { files })
     const lines = verdict.failures
       .filter((e) => levels.get(e.rule)?.niveau === 'Floor')
       .flatMap((e) => e.diagnostics.map((d) => `${d.file}:${d.line}  ${d.message}`))
+      .concat(assistant.refused)
     if (lines.length === 0) return true
     write(
       'webisport-design verifier --floor : règles Floor en échec (aucune Levée ne les autorise) :',
@@ -184,6 +188,13 @@ export function verify(
     ok = false
     write('\nLevées refusées :')
     for (const r of waivers.refused) write(`  ${r}`)
+  }
+
+  const informal = [...checkDeclaration(root, configuration.assistant), ...assistant.refused]
+  if (informal.length > 0) {
+    ok = false
+    write('\nTutoiement de l’Assistant, refusé (doc/outils/composants/assistant.md) :')
+    for (const r of informal) write(`  ${r}`)
   }
 
   const disagreements = checkAgreement(root)

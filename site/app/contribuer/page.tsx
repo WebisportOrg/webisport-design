@@ -142,7 +142,8 @@ export default function Contribute() {
         <p className="site-text">
           Une règle Reflex a de vraies exceptions. La Levée les écrit à côté du code, avec sa
           raison : au moins 24 caractères, propres à cet endroit. Une règle Floor n’en admet
-          jamais : si elle bloque, arrêtez-vous et signalez-le.
+          jamais : si elle bloque, arrêtez-vous et signalez-le. Seul le tutoiement de{' '}
+          <a href="/outils/assistant/">l’Assistant</a> a son exception, dite dans sa Fiche.
         </p>
         <Command
           code={`/* ast-grep-ignore: hardcoded-spacing — l’image du plan est calée au pixel sur sa légende */

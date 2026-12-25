@@ -79,6 +79,7 @@ Elle reçoit l'exemple, et se rappelle quand le Thème change l'identité montr�
   ```html
   <span class="ws-crest"><img src="{{identite.image}}" alt="" /></span> {{identite.nom}}
   ```
+- **Le tutoiement** n'est permis qu'à l'exemple de l'Assistant : chaque ligne qui tutoie y porte `<!-- tutoiement: Assistant -->`, que le site ne rend ni ne montre.
 - **Une autre image** se dessine en SVG dans `site/examples/images/`, et s'écrit `src="images/<fichier>"`.
 
 ## Relire et vérifier

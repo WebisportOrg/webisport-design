@@ -162,6 +162,7 @@ const configuration = (racine: string) =>
   JSON.parse(readFileSync(join(racine, 'webisport-design.json'), 'utf8')) as {
     range: string
     identity: string
+    assistant?: string[]
     rules: string[]
     ratchet: Record<string, Record<string, number>>
   }
@@ -595,6 +596,182 @@ describe('webisport-design verifier : les Levées', () => {
     const r = lancer(racine, ['verifier'])
     expect(r.code).toBe(1)
     expect(r.sortie).toContain('lib/a.dart — hardcoded-color, Floor (paire nouvelle)')
+  })
+})
+
+describe('webisport-design verifier : le tutoiement de l’Assistant', () => {
+  const ICI = 'assets/assistant.js'
+  const AILLEURS = 'assets/accueil.js'
+  /** Un Support qui déclare le fichier de son Assistant. */
+  const avecAssistant = (fichiers: Record<string, string>, assistant: unknown = [ICI]) => {
+    const racine = supportInitialise(OUTILS, { [ICI]: 'export const a = 1\n', ...fichiers })
+    writeFileSync(
+      join(racine, 'webisport-design.json'),
+      JSON.stringify({ ...configuration(racine), assistant }),
+    )
+    return racine
+  }
+  const refus = (sortie: string, fichier: string) =>
+    [...sortie.matchAll(new RegExp(`^ {2}${fichier}:(\\d+) {2}formal-address`, 'gm'))].map(
+      (m) => m[1],
+    )
+
+  it('passe dans le code de l’Assistant, sur la ligne repérée ou sous le repère seul', () => {
+    const racine = avecAssistant(
+      {
+        [ICI]: [
+          "export const hello = 'Dis-moi ce que tu cherches' // tutoiement: Assistant",
+          '// tutoiement: Assistant',
+          "export const foot = 'Je ne change rien sans ton accord'",
+          '/* tutoiement: Assistant */',
+          "export const thanks = 'Merci pour ton retour'",
+          '',
+        ].join('\n'),
+        'include/assistant.php':
+          "<?php\n$a = 'Tu n’as plus les droits'; # tutoiement: Assistant\n// tutoiement: Assistant\n$b = 'Je modifie ta fiche';\n",
+        'src/Assistant.tsx':
+          'export const A = () => (\n  <div>\n    {/* tutoiement: Assistant */}\n    <p>Dis-moi ce que tu cherches</p>\n  </div>\n)\n',
+      },
+      [ICI, 'include/assistant.php', 'src/Assistant.tsx'],
+    )
+    const r = lancer(racine, ['verifier'])
+    expect(r.code, r.sortie).toBe(0)
+    expect(lancer(racine, ['verifier', '--floor', ICI]).code).toBe(0)
+  })
+
+  it('échoue sans repère dans ce même code : un message pour un Parent reste au vouvoiement', () => {
+    const racine = avecAssistant({
+      [ICI]: [
+        "export const hello = 'Dis-moi ce que tu cherches' // tutoiement: Assistant",
+        "export const parent = 'Ton enfant est convoqué samedi'",
+        '// tutoiement: Assistant',
+        "export const foot = 'Je ne change rien sans ton accord'",
+        "export const other = 'Ta cotisation est en retard'",
+        '',
+      ].join('\n'),
+    })
+    const r = lancer(racine, ['verifier'])
+    expect(r.code).toBe(1)
+    expect(refus(r.sortie, ICI)).toEqual(['2', '5'])
+    expect(lancer(racine, ['verifier', '--floor', ICI]).code).toBe(1)
+  })
+
+  it('échoue hors de l’Assistant, repère compris', () => {
+    const racine = avecAssistant({
+      [AILLEURS]:
+        "// tutoiement: Assistant\nexport const push = 'Tu es convoqué samedi'\nexport const b = 'Ta fiche est à jour'\n",
+    })
+    const r = lancer(racine, ['verifier'])
+    expect(r.code).toBe(1)
+    expect(refus(r.sortie, AILLEURS)).toEqual(['2', '3'])
+    expect(r.sortie).toContain(`${AILLEURS}:1 : tutoiement refusé : ce fichier n’est pas déclaré`)
+    expect(lancer(racine, ['verifier', '--floor', AILLEURS]).code).toBe(1)
+  })
+
+  it('n’ouvre aucune autre règle sur la ligne repérée', () => {
+    const racine = avecAssistant({
+      [ICI]:
+        "export const hello = 'Tu peux souffler 👋 découvrez la suite' // tutoiement: Assistant\n",
+    })
+    const r = lancer(racine, ['verifier'])
+    expect(r.code).toBe(1)
+    expect(r.sortie).toContain('— emoji-in-text, Floor')
+    expect(r.sortie).toContain('— empty-words, Floor')
+    expect(r.sortie).not.toContain('— formal-address')
+  })
+
+  it('refuse un autre repère, une Levée à sa place, et un fichier déclaré qui n’en est pas un', () => {
+    const racine = avecAssistant(
+      {
+        [ICI]: [
+          "export const a = 'Dis-moi ce que tu cherches' // tutoiement: Accueil",
+          `// ast-grep-ignore: formal-address — ${RAISON}`,
+          "export const b = 'Je ne change rien sans ton accord'",
+          '',
+        ].join('\n'),
+      },
+      [ICI, 'assets', 'assets/disparu.js', '../ailleurs.js'],
+    )
+    const r = lancer(racine, ['verifier'])
+    expect(r.code).toBe(1)
+    expect(refus(r.sortie, ICI)).toEqual(['1', '3'])
+    expect(r.sortie).toContain(`${ICI}:1 : tutoiement refusé : seul « tutoiement: Assistant »`)
+    expect(r.sortie).toContain(`${ICI}:2 : Levée refusée sur formal-address, règle Floor`)
+    for (const f of ['assets', 'assets/disparu.js', '../ailleurs.js'])
+      expect(r.sortie).toContain(`webisport-design.json : « assistant » nomme ${f}`)
+    expect(lancer(avecAssistant({}, 'assets/assistant.js'), ['verifier']).sortie).toContain(
+      '« assistant » est une liste de fichiers',
+    )
+  })
+
+  it('juge chaque ligne d’un texte qui en a plusieurs, et n’y lit aucun repère', () => {
+    const racine = avecAssistant(
+      {
+        [ICI]: [
+          'export const a = `Bonjour // tutoiement: Assistant',
+          'Ton enfant est convoqué samedi`',
+          '// tutoiement: Assistant',
+          'export const b = `Dis-moi ce que tu cherches',
+          'Ton enfant est convoqué samedi`',
+          "export const c = 'Ton enfant attend // tutoiement: Assistant'",
+          'export const d = `Ton enfant attend samedi // tutoiement:  Assistant',
+          '`',
+          '',
+        ].join('\n'),
+        'include/assistant.php':
+          '<?php\n$a = "Bonjour # tutoiement: Assistant\nTon enfant est convoqué samedi";\n',
+        'src/Assistant.tsx': [
+          'export const A = () => (',
+          '  <div>',
+          '    <span>',
+          '      <i />',
+          '      {/* tutoiement: Assistant */}',
+          '      En attente de ton accord',
+          '    </span>',
+          '    <p>Dis-moi ce que tu cherches {/* tutoiement: Assistant */}</p>',
+          '  </div>',
+          ')',
+          '',
+        ].join('\n'),
+        'include/panneau.php':
+          "<?php /* tutoiement: Assistant */\n$a = 'Dis-moi ce que tu cherches'; ?>\n<!-- tutoiement: Assistant -->\n<p>Dis-moi ce que tu cherches</p>\n<p>Ton enfant est convoqué samedi</p>\n<?php /* tutoiement: Assistant */ ?>\n<p>Dis-moi ce que tu cherches</p>\n<p>Dis-moi ce que tu cherches <?php /* tutoiement: Assistant */ ?></p>\n",
+      },
+      [ICI, 'include/assistant.php', 'include/panneau.php', 'src/Assistant.tsx'],
+    )
+    const r = lancer(racine, ['verifier'])
+    expect(r.code).toBe(1)
+    expect(refus(r.sortie, ICI)).toEqual(['1', '4', '6', '7'])
+    expect(refus(r.sortie, 'include/assistant.php')).toEqual(['2'])
+    expect(refus(r.sortie, 'include/panneau.php')).toEqual(['5'])
+    expect(refus(r.sortie, 'src/Assistant.tsx')).toEqual([])
+  })
+
+  it('refuse au hook un repère mal placé, et un fichier déclaré par un lien', () => {
+    const racine = avecAssistant({ [AILLEURS]: '// tutoiement: Assistant\nexport const a = 1\n' }, [
+      'assets/lien.js',
+      'alias/assistant.js',
+    ])
+    symlinkSync(join(racine, ICI), join(racine, 'assets/lien.js'))
+    symlinkSync(join(racine, 'assets'), join(racine, 'alias'))
+    expect(lancer(racine, ['verifier', '--floor', AILLEURS]).code).toBe(1)
+    const { sortie } = lancer(racine, ['verifier'])
+    expect(sortie).toContain('« assistant » nomme assets/lien.js')
+    expect(sortie).toContain('« assistant » nomme alias/assistant.js')
+  })
+
+  it('garde la déclaration quand init est relancé et quand le Cliquet baisse', () => {
+    const racine = avecAssistant({ [AILLEURS]: 'export const a = 1\n' })
+    writeFileSync(
+      join(racine, 'webisport-design.json'),
+      JSON.stringify({
+        ...configuration(racine),
+        ratchet: { [AILLEURS]: { 'formal-address': 1 } },
+      }),
+    )
+    expect(lancer(racine, ['verifier']).sortie).toContain('Cliquet à la baisse')
+    expect(configuration(racine).assistant).toEqual([ICI])
+    lancer(racine, ['init', ...OUTILS])
+    expect(configuration(racine).assistant).toEqual([ICI])
   })
 })
 

@@ -77,7 +77,7 @@ Pour monter le paquet : épingler la nouvelle version exacte de `@webisport/desi
 
 **Un garde-fou qui échoue ne se contourne pas : s'arrêter et le signaler.**
 
-- **Une règle Floor** n'a jamais de Levée : pas de `ast-grep-ignore`, pas de `levée:`, pas de détour par un autre nom, pas d'entrée ajoutée à la main dans le Cliquet. S'arrêter, dire quelle règle bloque et pourquoi aucun rôle ni aucune Fiche ne permet de faire la tâche, et laisser Victor trancher.
+- **Une règle Floor** n'a jamais de Levée : pas de `ast-grep-ignore`, pas de `levée:`, pas de détour par un autre nom, pas d'entrée ajoutée à la main dans le Cliquet. S'arrêter, dire quelle règle bloque et pourquoi aucun rôle ni aucune Fiche ne permet de faire la tâche, et laisser Victor trancher. Une seule exception, le tutoiement de l'Assistant : ses fichiers sont déclarés dans `webisport-design.json` et chaque texte porte le repère `tutoiement: Assistant` ([sa Fiche](doc/outils/composants/assistant.md)). Ne jamais déclarer un autre fichier, ni poser le repère sur un texte destiné à un Parent.
 - **Une règle Reflex** admet une Levée quand l'exception est réelle : `ast-grep-ignore: <identifiant> — <raison>` sur la ligne au-dessus, pour une règle vérifiée par le lint ; `levée: <identifiant> — <raison>` à côté du code, pour une règle jugée à la relecture. Une raison d'au moins 24 caractères, propre à cet endroit, jamais recopiée d'une autre Levée.
 - **Aucun Composant ne convient** : coder le besoin dans le Support, avec des rôles existants. Un Composant ne naît qu'au deuxième Support de la Gamme qui en a besoin : on le propose alors par une issue sur `webisport-design`.
 
@@ -147,7 +147,7 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 
 | Identifiant | Niveau | Vérificateur | Énoncé | Source |
 |---|---|---|---|---|
-| `formal-address` | Floor | lint, relecture | Les Supports vouvoient, notifications push comprises, sans exception pour les mineurs. Seul l'Assistant tutoie, par la Levée écrite dans sa Fiche. | ADR 0009 ; récit 59 |
+| `formal-address` | Floor | lint, relecture | Les Supports vouvoient, notifications push comprises, sans exception pour les mineurs. Seul l'Assistant tutoie la personne qu'il aide, dans les fichiers que `webisport-design.json` déclare et sous le repère `tutoiement: Assistant` (sa Fiche) ; ce qu'il prépare pour un Parent vouvoie. | ADR 0009 ; récit 59 ; #97 |
 | `french-typography` | Floor | lint | Typographie française : insécable avant « ; : ! ? » et dans les « », apostrophe typographique, U+00A0 dans les nombres. Hors code et hors texte dans une autre langue. | ADR 0009 |
 | `middle-dot` | Floor | lint | Aucun point médian, ni en écriture inclusive abrégée ni en séparateur : une tournure neutre le remplace. | ADR 0009 ; hallmark 63 |
 | `empty-words` | Floor | lint | Aucune expression de la liste fermée des mots creux, tenue dans [Rédaction](doc/socle/fondations/redaction.md). | ADR 0009 ; hallmark 19 |

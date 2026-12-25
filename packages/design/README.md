@@ -77,12 +77,15 @@ npm run design:check                                        # webisport-design v
 |---|---|
 | `range` | La Gamme du Support : `outils` ou `publication`. |
 | `identity` | `webisport`, ou `club` pour un Support qui porte le Thème d'un Club : la règle `emblem-on-club-support` n'y juge qu'alors. |
+| `assistant` | Facultatif : les fichiers du code de l'Assistant, les seuls où un texte repéré tutoie. `init` garde la liste. |
 | `rules` | Les règles lint actives à cette version du paquet. |
 | `ratchet` | Le Cliquet : par fichier et par règle, les infractions héritées tolérées. Il ne fait que baisser. |
 
 `webisport-design verifier` fait trois choses, et rien d'autre : le lint des règles Floor et Reflex à travers le Cliquet (une infraction nouvelle est refusée, Floor compris ; une baisse est acceptée et réécrite), le contrôle des Levées (refusées sur un Floor, sur un identifiant inconnu, avec une raison de moins de 24 caractères ou recopiée) et l'accord du skill et du paquet. Les options : `--absorber=<règle,…>` fait entrer l'existant d'une règle nouvelle dans le Cliquet, dans la PR qui monte le paquet ; `--modifies` ne juge que les fichiers modifiés depuis la base de la branche ; `--floor <fichier>` ne rend que les échecs Floor d'un fichier.
 
 Une Levée, pour une règle Reflex seulement, s'écrit dans un commentaire, sur la ligne au-dessus du code qu'elle excepte : `ast-grep-ignore: <règle> — <raison>`. Pour une règle jugée à la relecture : `levée: <règle> — <raison>`. Un `ast-grep-ignore` nu, ou suffixé d'un langage, est refusé : il lèverait toutes les règles.
+
+Le tutoiement de l'Assistant est la seule exception à une règle Floor. Il passe dans un fichier nommé par `assistant`, sur une ligne qui porte le repère `tutoiement: Assistant` dans un commentaire, ou sous une ligne qui ne porte que lui. Un texte de plusieurs lignes le porte sur chacune. Il n'ouvre que `formal-address`.
 
 Ne sont jamais jugés : les dépendances (`node_modules/`, `vendor/`), les sorties (`build/`, `dist/`, `.dart_tool/`), le code généré (`*.g.dart`, `*.freezed.dart`), les tests, `.claude/` et la copie du paquet (`assets/vendor/webisport-design/`). Le code de la visite spatiale du Musée vit sous un dossier `museum/` : c'est le seul endroit où les jetons du Décor sont permis. Un fichier PHP est lu deux fois : son code entre `<?php` et `?>` (chaînes, heredocs) par les documents `php`, puis le HTML écrit hors des balises PHP par les documents `html` (attributs, balises) et, dans ses `<style>`, par les documents `css`. Un attribut écrit par PHP au milieu d'une balise (`<img <?php echo $attrs; ?>>`) n'y est pas vu : écrire `alt` et `style` en clair.
 
