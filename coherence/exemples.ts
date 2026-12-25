@@ -73,7 +73,8 @@ const OPENING = new RegExp(
 )
 
 /** Le repère d'un texte de l'Assistant (sa Fiche) : pour `design:check`, ni rendu ni montré. */
-const ASSISTANT_MARK = /[^\S\n]*<!-- tutoiement: Assistant -->/g
+const ASSISTANT_MARK =
+  /^[^\S\n]*<!-- tutoiement: Assistant -->\n|[^\S\n]*<!-- tutoiement: Assistant -->/gm
 
 /** Les exemples d'un fichier, dans leur ordre, et ses fautes, chacune avec sa ligne. */
 export function readFragments(source: string): {

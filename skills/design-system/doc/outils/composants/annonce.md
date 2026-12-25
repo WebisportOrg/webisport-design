@@ -23,7 +23,7 @@ L'Annonce dit le résultat d'une action quand l'écran ne le montre pas de lui-m
 2. **Annonce** : un aplat `text` à l'encre `surface`, relief `shadow-soft`, rayon `radius-control`, retraits `space-8` et `space-12`, largeur maximale 440 px, sans filet : son fond foncé suffit à la détacher du contenu clair, et le relief dit qu'elle flotte. Jamais d'ombre dure (`hard-shadow-misused`).
 3. **Icône** : à gauche, 20 px, à l'encre `surface`, selon le ton ; décorative, puisque le texte dit le résultat.
 4. **Texte** : une phrase, DM Sans `font-size-body-dense` (`line-height-body-dense`), à l'encre `surface`.
-5. **Action** facultative, une seule : « Annuler » après une action qu'on peut défaire ; un bouton texte à l'encre `surface`, en `font-weight-semibold`, souligné (arbitrage de Victor, #24 ; le Bouton discret prend `colored-text`, qui ne tient pas sur l'aplat `text`).
+5. **Action** facultative, une seule : « Annuler » après une action qu'on peut défaire, ou « Pourquoi ? » après une erreur, qui pose la question à l'[Assistant](assistant.md) là où il est allumé ; un bouton texte à l'encre `surface`, en `font-weight-semibold`, souligné (arbitrage de Victor, #24 ; le Bouton discret prend `colored-text`, qui ne tient pas sur l'aplat `text`).
 6. **Fermer** : un bouton d'icône `close`, nommé « Fermer l'annonce », à droite.
 
 Les icônes et les capitales suivent les conventions de [Bouton](bouton.md) ; l'Annonce n'a pas de titre en Fjalla One.
@@ -72,7 +72,7 @@ L'apparition et la disparition sont un fondu d'opacité de `duration-fast`, sans
 - **Règle** · Reflex · relecture `error-message` : une Annonce d'erreur dit ce qui s'est passé, puis quoi faire, sans « Une erreur est survenue » seul ni « Veuillez ».
 - **Règle** · Reflex · relecture `exclamation-mark` : aucune Annonce ne finit par un point d'exclamation (« Inscription enregistrée », pas « Inscription validée ! »).
 - **Règle** · Reflex · relecture `who-speaks` : sur un Support d'un Club, l'Annonce ne dit ni « je » ni « nous ».
-- **Règle** · Reflex · relecture : l'action dit son verbe, « Annuler », jamais « OK ».
+- **Règle** · Reflex · relecture : l'action dit son verbe, « Annuler », jamais « OK » ; « Pourquoi ? » est la seule question.
 
 ## Accessibilité
 

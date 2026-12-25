@@ -60,6 +60,7 @@ export interface Scan {
 interface Match {
   ruleId: string
   file: string
+  text: string
   message: string
   range: { start: { line: number } }
 }
@@ -154,6 +155,7 @@ function run(root: string, files: string[], rules: string[], globs: string[], so
           rule: ruleOf(m.ruleId),
           line: m.range.start.line + 1,
           message: m.message,
+          text: m.text,
         })
       }
       // Code 1 : des diagnostics d'erreur, ce qui est attendu. Au-delà, ast-grep a échoué.

@@ -88,7 +88,7 @@
   <dialog class="ws-sheet ws-assistant" id="assistant" aria-labelledby="assistant-titre" open>
     <div class="ws-sheet__head">
       <div class="ws-sheet__heading">
-        <h2 class="ws-sheet__title" id="assistant-titre">Assistant</h2>
+        <h2 class="ws-sheet__title" id="assistant-titre" tabindex="-1">Assistant</h2>
         <div class="ws-assistant__tools">
           <button type="button" class="ws-button ws-button--quiet ws-button--icon" aria-label="Voir l’historique" data-history>
             <span class="ws-icon ws-icon--history" aria-hidden="true"></span>
@@ -118,8 +118,8 @@
             <h3 class="ws-assistant__title" id="carte-lina">Claire Roux n’est pas reliée à Lina</h3>
             <div class="ws-assistant__action">
               <span class="ws-status ws-status--warning">
-                <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span> <!-- tutoiement: Assistant -->
-                En attente de ton accord
+                <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+                En attente de ton accord <!-- tutoiement: Assistant -->
               </span>
               <div class="ws-definition-list">
                 <dl class="ws-definition-list__pairs">
@@ -138,13 +138,15 @@
                 </dl>
               </div>
               <div class="ws-assistant__buttons">
-                <button type="button" class="ws-button" data-confirm="Claire Roux est reliée à Lina.">
+                <button type="button" class="ws-button" data-confirm="Claire Roux est reliée à Lina." data-doing="Liaison du compte">
+                  <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
                   <span class="ws-button__label">Relier le compte</span>
                 </button>
                 <button type="button" class="ws-button ws-button--secondary" data-refuse>
                   <span class="ws-button__label">Écarter l’action</span>
                 </button>
               </div>
+              <span class="ws-visually-hidden" role="status"></span>
             </div>
           </article>
         </div>
@@ -159,7 +161,7 @@
         </div>
       </div>
       <section class="ws-assistant__history" aria-label="Historique">
-        <button type="button" class="ws-button ws-button--quiet ws-button--compact ws-assistant__back" data-back>
+        <button type="button" class="ws-button ws-button--quiet ws-button--compact ws-assistant__start" data-back>
           <span class="ws-icon ws-icon--arrow_back ws-button__icon" aria-hidden="true"></span>
           <span class="ws-button__label">Revenir à la conversation</span>
         </button>
@@ -249,7 +251,7 @@
   <dialog class="ws-sheet ws-assistant" id="assistant" aria-labelledby="assistant-titre" open>
     <div class="ws-sheet__head">
       <div class="ws-sheet__heading">
-        <h2 class="ws-sheet__title" id="assistant-titre">Assistant</h2>
+        <h2 class="ws-sheet__title" id="assistant-titre" tabindex="-1">Assistant</h2>
         <div class="ws-assistant__tools">
           <button type="button" class="ws-button ws-button--quiet ws-button--icon" aria-label="Voir l’historique" data-history>
             <span class="ws-icon ws-icon--history" aria-hidden="true"></span>
@@ -291,7 +293,7 @@
         </div>
       </div>
       <section class="ws-assistant__history" aria-label="Historique">
-        <button type="button" class="ws-button ws-button--quiet ws-button--compact ws-assistant__back" data-back>
+        <button type="button" class="ws-button ws-button--quiet ws-button--compact ws-assistant__start" data-back>
           <span class="ws-icon ws-icon--arrow_back ws-button__icon" aria-hidden="true"></span>
           <span class="ws-button__label">Revenir à la conversation</span>
         </button>
@@ -427,8 +429,8 @@ Le Club</div>
   <h3 class="ws-assistant__title" id="action-1">Relier Claire Roux à Lina</h3>
   <div class="ws-assistant__action">
     <span class="ws-status ws-status--warning">
-      <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span> <!-- tutoiement: Assistant -->
-      En attente de ton accord
+      <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+      En attente de ton accord <!-- tutoiement: Assistant -->
     </span>
     <div class="ws-definition-list">
       <dl class="ws-definition-list__pairs">
@@ -447,13 +449,15 @@ Le Club</div>
       </dl>
     </div>
     <div class="ws-assistant__buttons">
-      <button type="button" class="ws-button" data-confirm="Claire Roux est reliée à Lina.">
+      <button type="button" class="ws-button" data-confirm="Claire Roux est reliée à Lina." data-doing="Liaison du compte">
+        <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
         <span class="ws-button__label">Relier le compte</span>
       </button>
       <button type="button" class="ws-button ws-button--secondary" data-refuse>
         <span class="ws-button__label">Écarter l’action</span>
       </button>
     </div>
+    <span class="ws-visually-hidden" role="status"></span>
   </div>
 </article>
 
@@ -466,7 +470,7 @@ Le Club</div>
       Fait
     </span>
     <p>Claire Roux est reliée à Lina.</p>
-    <button type="button" class="ws-button ws-button--secondary ws-button--compact">
+    <button type="button" class="ws-button ws-button--secondary ws-button--compact" data-undo>
       <span class="ws-button__label">Annuler cette action</span>
     </button>
   </div>
@@ -502,8 +506,8 @@ Le Club</div>
     <h3 class="ws-assistant__title" id="lot-1">Relier Claire Roux à Lina</h3>
     <div class="ws-assistant__action">
       <span class="ws-status ws-status--warning">
-        <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span> <!-- tutoiement: Assistant -->
-        En attente de ton accord
+        <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+        En attente de ton accord <!-- tutoiement: Assistant -->
       </span>
       <div class="ws-definition-list">
         <dl class="ws-definition-list__pairs">
@@ -535,8 +539,8 @@ Le Club</div>
     <h3 class="ws-assistant__title" id="lot-2">Relier Karim Ferrand à Sami</h3>
     <div class="ws-assistant__action">
       <span class="ws-status ws-status--warning">
-        <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span> <!-- tutoiement: Assistant -->
-        En attente de ton accord
+        <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+        En attente de ton accord <!-- tutoiement: Assistant -->
       </span>
       <div class="ws-definition-list">
         <dl class="ws-definition-list__pairs">
@@ -564,7 +568,7 @@ Le Club</div>
       </div>
     </div>
   </article>
-  <button type="button" class="ws-button">
+  <button type="button" class="ws-button ws-assistant__start">
     <span class="ws-button__label">Faire les 2 actions</span>
   </button>
 </div>
@@ -574,8 +578,8 @@ Le Club</div>
   <h3 class="ws-assistant__title" id="support-1">Transmettre au support</h3>
   <div class="ws-assistant__action">
     <span class="ws-status ws-status--warning">
-      <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span> <!-- tutoiement: Assistant -->
-      En attente de ton accord
+      <span class="ws-icon ws-icon--schedule" aria-hidden="true"></span>
+      En attente de ton accord <!-- tutoiement: Assistant -->
     </span>
     <div class="ws-definition-list">
       <dl class="ws-definition-list__pairs">
@@ -618,7 +622,7 @@ Le Club</div>
       <li>Choisis le match du samedi.</li>
       <li>Coche les joueurs, puis envoie.</li>
     </ol>
-    <button type="button" class="ws-button ws-assistant__back ws-button--secondary" data-show>
+    <button type="button" class="ws-button ws-button--secondary ws-assistant__start">
       <span class="ws-button__label">Me montrer</span>
     </button>
   </article>
@@ -656,7 +660,7 @@ Le Club</div>
 
 <!-- exemple historique [telephone, fond] : L’historique : les conversations, puis les demandes au support -->
 <section class="ws-assistant__history" aria-label="Historique">
-  <button type="button" class="ws-button ws-button--quiet ws-button--compact ws-assistant__back" data-back>
+  <button type="button" class="ws-button ws-button--quiet ws-button--compact ws-assistant__start" data-back>
     <span class="ws-icon ws-icon--arrow_back ws-button__icon" aria-hidden="true"></span>
     <span class="ws-button__label">Revenir à la conversation</span>
   </button>

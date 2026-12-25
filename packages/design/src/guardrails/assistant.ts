@@ -4,8 +4,9 @@
 // - le fichier est du code de l'Assistant : `webisport-design.json` le nomme dans `assistant` ;
 // - le texte porte le repère `tutoiement: Assistant`, dans un commentaire du langage, au bout de sa
 //   ligne, ou seul sur la ligne du dessus. Le repère ne vaut que pour cette ligne : le message que
-//   l'Assistant prépare pour un Parent, écrit à côté, reste jugé.
-import { statSync } from 'node:fs'
+//   l'Assistant prépare pour un Parent, écrit à côté, reste jugé. Un texte de plusieurs lignes n'a
+//   qu'une façon de passer, porter le repère sur chacune : un heredoc s'écrit donc en chaînes.
+import { lstatSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Diagnostic } from './ratchet.ts'
 import { CONFIGURATION, fromRoot } from './support.ts'
@@ -13,9 +14,11 @@ import { CONFIGURATION, fromRoot } from './support.ts'
 const RULE = 'formal-address'
 const MARK = 'tutoiement: Assistant'
 const COMMENT = String.raw`(?:\/\/|\/\*|#|<!--)`
-const MARKED = new RegExp(String.raw`${COMMENT}\s*tutoiement\s*:\s*(.*?)\s*(?:\*\/\s*\}?|-->)?\s*$`)
+/** Après le repère : la fin du commentaire, puis des balises fermantes. */
+const END = String.raw`(?:\*\/\s*\}?|-->|\?>)?\s*(?:<\/[\w.]+>\s*)*$`
+const MARKED = new RegExp(String.raw`${COMMENT}\s*tutoiement\s*:\s*(.*?)\s*${END}`)
 /** La ligne ne porte que le repère : il vaut pour la suivante. */
-const ALONE = new RegExp(String.raw`^\s*\{?\s*${COMMENT}\s*tutoiement\b`)
+const ALONE = new RegExp(String.raw`^\s*(?:<\?php\s+|\{\s*)?${COMMENT}\s*tutoiement\b`)
 
 export interface AssistantCheck {
   refused: string[]
@@ -55,7 +58,7 @@ export function checkDeclaration(root: string, declared: string[]): string[] {
   return declared
     .filter(
       (f) =>
-        fromRoot(root, f) !== f || !statSync(join(root, f), { throwIfNoEntry: false })?.isFile(),
+        fromRoot(root, f) !== f || !lstatSync(join(root, f), { throwIfNoEntry: false })?.isFile(),
     )
     .map(
       (f) =>
@@ -63,6 +66,18 @@ export function checkDeclaration(root: string, declared: string[]): string[] {
     )
 }
 
-/** Les diagnostics que l'exception ne couvre pas : toute autre règle, et tout texte sans repère. */
+/** Les lignes d'un diagnostic qui portent du texte : un texte JSX commence à la fin de la précédente. */
+const textLines = ({ line, text }: Diagnostic) =>
+  text.split('\n').flatMap((part, i) => (part.trim() ? [line + i] : []))
+
+/**
+ * Les diagnostics que l'exception ne couvre pas : toute autre règle, tout texte dont une ligne n'a pas
+ * le repère, et un repère écrit dans le texte lui-même, qui n'est pas un commentaire.
+ */
 export const withoutAssistant = (diagnostics: Diagnostic[], { accepted }: AssistantCheck) =>
-  diagnostics.filter((d) => d.rule !== RULE || !accepted.has(`${d.file}:${d.line}`))
+  diagnostics.filter(
+    (d) =>
+      d.rule !== RULE ||
+      d.text.includes(MARK) ||
+      !textLines(d).every((line) => accepted.has(`${d.file}:${line}`)),
+  )

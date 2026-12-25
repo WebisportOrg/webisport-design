@@ -25,6 +25,11 @@
     grid-template-columns: auto minmax(0, 1fr) var(--assistant-width, 420px);
   }
 
+  .ws-shell--single:has(> .ws-assistant[open]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--assistant-width, 420px);
+  }
+
   .ws-shell > .ws-assistant {
     position: sticky;
     top: 0;
@@ -36,6 +41,12 @@
 
 .ws-assistant.ws-sheet--modal {
   width: min(var(--assistant-width), 100vw);
+  border-left: 1px solid var(--ws-line);
+}
+
+/* Son corps est sur le fond, même modal : un Avis y garde son relief, comme une Carte. */
+.ws-assistant.ws-sheet--modal .ws-notice:not(:focus-visible) {
+  box-shadow: var(--ws-shadow-soft);
 }
 
 /* Sur téléphone, tout l'écran. */
@@ -237,7 +248,7 @@
   color: var(--ws-text-muted);
 }
 
-.ws-assistant__back {
+.ws-assistant__start {
   justify-self: start;
 }
 

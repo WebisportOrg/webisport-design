@@ -129,6 +129,7 @@ export function verify(
     const lines = verdict.failures
       .filter((e) => levels.get(e.rule)?.niveau === 'Floor')
       .flatMap((e) => e.diagnostics.map((d) => `${d.file}:${d.line}  ${d.message}`))
+      .concat(assistant.refused)
     if (lines.length === 0) return true
     write(
       'webisport-design verifier --floor : règles Floor en échec (aucune Levée ne les autorise) :',

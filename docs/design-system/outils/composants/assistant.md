@@ -130,7 +130,7 @@ Pas de variante Flutter ni React : seul le tableau de bord en a un.
 
 **Le panneau**
 
-- **Ouvrir** porte le focus au Champ, et `Ctrl + J` (`⌘ + J` sur Mac) l'ouvre ou le ferme de partout. Ouvert avec une question déjà posée, le focus va au titre de l'Assistant : il n'y a rien à taper.
+- **Ouvrir** porte le focus au Champ, et `Ctrl + J` (`⌘ + J` sur Mac) l'ouvre ou le ferme de partout. Ouvert avec une question déjà posée, le focus va au titre de l'Assistant (`tabindex="-1"`) : il n'y a rien à taper. Fermé sur l'historique, il se rouvre sur la conversation.
 - **Fermer** : par son Bouton, ou par Échap quand le focus est dans le panneau. Le focus revient à ce qui l'a ouvert, même si la page l'a redessiné depuis, sinon à « Ouvrir l'Assistant ».
 - **D'une page à l'autre** : la conversation est gardée le temps de la session du navigateur. À côté de la page, le panneau reste ouvert au changement de page, sans prendre le focus. Modal, il se ferme : il cacherait la page demandée.
 - **Passage d'une forme à l'autre** : quand la fenêtre franchit 1280 px, le panneau reste ouvert, avec son fil et la saisie en cours.
@@ -142,7 +142,7 @@ Pas de variante Flutter ni React : seul le tableau de bord en a un.
 - **Pendant une réponse**, on peut taper la question suivante, mais pas l'envoyer : le Bouton est `aria-disabled` et garde sa place.
 - **Défilement** : le fil va au début de ce qui arrive, jamais à sa fin. Il ne bouge pas si la personne est remontée lire.
 - **Une réponse interrompue** par un changement de page reprend seule à l'ouverture de la page suivante.
-- **Un message non envoyé** reste dans le fil, sous son Avis d'erreur ; « Relancer la réponse » le renvoie sans qu'on le retape.
+- **Un message non envoyé** reste dans le fil, au-dessus de l'Avis d'erreur ; « Relancer la réponse » le renvoie sans qu'on le retape.
 
 **L'action**
 
@@ -150,7 +150,7 @@ Pas de variante Flutter ni React : seul le tableau de bord en a un.
 - « Faire les 2 actions » s'arrête au premier échec : les actions suivantes restent en attente.
 - Une action faite met à jour la page ouverte à côté, quand elle montre ce qui a changé.
 
-**« Me montrer »** ouvre la page, puis donne le focus à l'élément désigné et l'amène à l'écran. L'anneau de focus se voit alors même à la souris, jusqu'à ce que le focus parte. Si l'élément n'existe pas, une Annonce le dit (« Je n'ai pas trouvé « Relancer » sur cette page. »).
+**« Me montrer »** ouvre la page, puis donne le focus à l'élément désigné et l'amène à l'écran. L'anneau de focus se voit alors même à la souris, jusqu'à ce que le focus parte : `:focus-visible` ne s'y applique pas toujours, l'élément porte donc un attribut que la feuille habille du même anneau, retiré au `blur`. Un titre ou un texte reçoit `tabindex="-1"` pour la même durée. Si l'élément n'existe pas, une Annonce le dit (« Je n'ai pas trouvé « Relancer » sur cette page. »).
 
 **« Pourquoi ? »** est l'action d'une Annonce d'erreur du tableau de bord, quand l'Assistant est allumé : il s'ouvre et envoie le message d'erreur, avec la page où il est paru.
 
@@ -174,7 +174,7 @@ L'Assistant tutoie la personne qu'il aide, et dit « je ». C'est la seule excep
    const parentMessage = 'Votre cotisation n’est pas encore réglée.'
    ```
 
-Le repère ne vaut que pour une ligne et pour cette règle. Sans lui, un tutoiement échoue même dans le code de l'Assistant ; hors de ces fichiers, il échoue même avec lui. **Un message destiné à quelqu'un d'autre ne prend jamais le repère** : un message pour un Parent, une notification, un e-mail vouvoient. Les consignes données au modèle de langage ne sont pas jugées ; elles lui demandent de tenir ces règles.
+Le repère ne vaut que pour une ligne et pour cette règle. Un texte de plusieurs lignes le porte sur chacune ; un heredoc, qui ne peut pas contenir de commentaire, s'écrit donc en chaînes. Sans lui, un tutoiement échoue même dans le code de l'Assistant ; hors de ces fichiers, il échoue même avec lui. Une suggestion, que la personne envoie en tutoyant l'Assistant (« Peux-tu vérifier les paiements ? »), prend aussi le repère. **Un message destiné à quelqu'un d'autre ne prend jamais le repère** : un message pour un Parent, une notification, un e-mail vouvoient. Les consignes données au modèle de langage ne sont pas jugées ; elles lui demandent de tenir ces règles.
 
 ### Les textes
 
@@ -182,7 +182,7 @@ Le repère ne vaut que pour une ligne et pour cette règle. Sans lui, un tutoiem
 - **Règle** · Floor · lint `emoji-in-text` : aucun émoji, ni dans ses textes fixes, ni dans ses réponses.
 - **Règle** · Floor · relecture `nothing-invented` : il ne dit que ce qu'il a lu ; quand il ne sait pas, il le dit.
 - **Règle** · Floor · relecture `fake-success` : il ne dit jamais qu'une action est faite avant la réponse du serveur.
-- **Règle** · Reflex · relecture `button-label` : le Bouton d'une action dit ce qu'elle fait (« Relier le compte »), jamais « Confirmer » ni « OK ».
+- **Règle** · Reflex · relecture `button-label` : le Bouton d'une action dit ce qu'elle fait (« Relier le compte »), jamais « Confirmer » ni « OK » ; sa zone d'annonce le dit pendant l'attente (« Liaison du compte »).
 - **Règle** · Reflex · relecture `error-message` : une erreur dit ce qui s'est passé, puis quoi faire, sans code ni message brut du serveur.
 - **Règle** · Reflex · relecture `exclamation-mark` : aucun point d'exclamation, même pour remercier.
 - **Règle** · Reflex · relecture : une vérification s'écrit au présent et nomme ce qui est lu (« Je lis la fiche de Lina Roux »), jamais « Chargement… ».
@@ -202,6 +202,7 @@ Le repère ne vaut que pour une ligne et pour cette règle. Sans lui, un tutoiem
 
 | Touche | Effet |
 |---|---|
+| Tab, Maj + Tab | parcourent le panneau ; à côté de la page, en sortent ; modal, y restent |
 | Ctrl + J, ⌘ + J | ouvre l'Assistant et va au Champ, ou le ferme |
 | Entrée | dans le Champ, envoie le message |
 | Maj + Entrée | dans le Champ, va à la ligne |
@@ -257,7 +258,10 @@ Les contrastes des Boutons, des Statuts et de l'Avis sont dans leurs Fiches. Le 
 | `space-12` | 12 px | le retrait latéral d'un message ; entre les parties d'une réponse et d'une Carte |
 | `space-16` | 16 px | les retraits du panneau et des Cartes ; entre deux messages |
 | `space-24` | 24 px | le retrait d'une liste |
+| `control-height` | 40 px | la hauteur du Champ au départ |
 | `duration-medium` | 180 ms | le glissement du panneau modal |
+| `easing-enter` | `cubic-bezier(0.2, 0, 0, 1)` | son ouverture |
+| `easing-exit` | `cubic-bezier(0.4, 0, 1, 1)` | sa fermeture |
 | `focus` | `#15191e` | l'anneau de focus |
 | `focus-backing` | `#ffffff` | le contre-anneau |
 <!-- jetons:fin -->

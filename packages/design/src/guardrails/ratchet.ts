@@ -11,6 +11,8 @@ export interface Diagnostic {
   rule: string
   line: number
   message: string
+  /** Le texte en cause, qui peut courir sur plusieurs lignes. */
+  text: string
 }
 
 /** Par fichier, par règle, le nombre d'infractions héritées tolérées. */

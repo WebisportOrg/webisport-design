@@ -704,6 +704,55 @@ describe('webisport-design verifier : le tutoiement de l’Assistant', () => {
     )
   })
 
+  it('juge chaque ligne d’un texte qui en a plusieurs, et n’y lit aucun repère', () => {
+    const racine = avecAssistant(
+      {
+        [ICI]: [
+          'export const a = `Bonjour // tutoiement: Assistant',
+          'Ton enfant est convoqué samedi`',
+          '// tutoiement: Assistant',
+          'export const b = `Dis-moi ce que tu cherches',
+          'Ton enfant est convoqué samedi`',
+          "export const c = 'Ton enfant attend // tutoiement: Assistant'",
+          '',
+        ].join('\n'),
+        'include/assistant.php':
+          '<?php\n$a = "Bonjour # tutoiement: Assistant\nTon enfant est convoqué samedi";\n',
+        'src/Assistant.tsx': [
+          'export const A = () => (',
+          '  <div>',
+          '    <span>',
+          '      <i />',
+          '      {/* tutoiement: Assistant */}',
+          '      En attente de ton accord',
+          '    </span>',
+          '    <p>Dis-moi ce que tu cherches {/* tutoiement: Assistant */}</p>',
+          '  </div>',
+          ')',
+          '',
+        ].join('\n'),
+        'include/panneau.php':
+          "<?php /* tutoiement: Assistant */\n$a = 'Dis-moi ce que tu cherches'; ?>\n<!-- tutoiement: Assistant -->\n<p>Dis-moi ce que tu cherches</p>\n<p>Ton enfant est convoqué samedi</p>\n",
+      },
+      [ICI, 'include/assistant.php', 'include/panneau.php', 'src/Assistant.tsx'],
+    )
+    const r = lancer(racine, ['verifier'])
+    expect(r.code).toBe(1)
+    expect(refus(r.sortie, ICI)).toEqual(['1', '4', '6'])
+    expect(refus(r.sortie, 'include/assistant.php')).toEqual(['2'])
+    expect(refus(r.sortie, 'include/panneau.php')).toEqual(['5'])
+    expect(refus(r.sortie, 'src/Assistant.tsx')).toEqual([])
+  })
+
+  it('refuse au hook un repère mal placé, et un fichier déclaré par un lien', () => {
+    const racine = avecAssistant({ [AILLEURS]: '// tutoiement: Assistant\nexport const a = 1\n' }, [
+      'assets/lien.js',
+    ])
+    symlinkSync(join(racine, ICI), join(racine, 'assets/lien.js'))
+    expect(lancer(racine, ['verifier', '--floor', AILLEURS]).code).toBe(1)
+    expect(lancer(racine, ['verifier']).sortie).toContain('« assistant » nomme assets/lien.js')
+  })
+
   it('garde la déclaration quand init est relancé et quand le Cliquet baisse', () => {
     const racine = avecAssistant({ [AILLEURS]: 'export const a = 1\n' })
     writeFileSync(

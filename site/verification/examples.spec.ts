@@ -526,6 +526,8 @@ test.describe('la Saisie de texte mis en forme, variante Visuelle', () => {
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
     await expect(zone).toBeFocused()
+    // Le navigateur rend le focus avant que l'éditeur, au `close`, ne remette le curseur.
+    await expect.poll(() => page.evaluate(() => getSelection()?.anchorOffset)).toBe(1)
     await page.keyboard.type('X')
     await expect(link).toHaveCount(0)
     await expect(zone).toHaveText('IXnscrivez-vous')
@@ -693,6 +695,12 @@ test.describe('l’Assistant', () => {
     expect(await main.evaluate((el) => el.clientWidth)).toBe(pushed + 420)
     await page.keyboard.press('Control+j')
     await expect(field).toBeFocused()
+    // Fermé sur l'historique, il se rouvre sur la conversation.
+    await panel.getByRole('button', { name: 'Voir l’historique' }).click()
+    await expect(field).toBeHidden()
+    await page.keyboard.press('Escape')
+    await opener.click()
+    await expect(field).toBeFocused()
   })
 
   test('envoie par Entrée, pas par Maj + Entrée, et une question à la fois', async ({ page }) => {
@@ -719,6 +727,7 @@ test.describe('l’Assistant', () => {
     const done = panel.getByText('Fait', { exact: true })
     await panel.getByRole('button', { name: 'Relier le compte' }).click()
     await expect(panel.getByRole('button', { name: 'Écarter l’action' })).toBeDisabled()
+    await expect(panel.getByText('Liaison du compte')).toBeAttached()
     await expect(done).toHaveCount(0)
     await expect(done).toBeFocused()
     await panel.getByRole('button', { name: 'Annuler cette action' }).click()

@@ -85,7 +85,7 @@ npm run design:check                                        # webisport-design v
 
 Une Levée, pour une règle Reflex seulement, s'écrit dans un commentaire, sur la ligne au-dessus du code qu'elle excepte : `ast-grep-ignore: <règle> — <raison>`. Pour une règle jugée à la relecture : `levée: <règle> — <raison>`. Un `ast-grep-ignore` nu, ou suffixé d'un langage, est refusé : il lèverait toutes les règles.
 
-Le tutoiement de l'Assistant est la seule exception à une règle Floor. Il passe dans un fichier nommé par `assistant`, sur une ligne qui porte le repère `tutoiement: Assistant` dans un commentaire, ou sous une ligne qui ne porte que lui. Il n'ouvre que `formal-address`.
+Le tutoiement de l'Assistant est la seule exception à une règle Floor. Il passe dans un fichier nommé par `assistant`, sur une ligne qui porte le repère `tutoiement: Assistant` dans un commentaire, ou sous une ligne qui ne porte que lui. Un texte de plusieurs lignes le porte sur chacune. Il n'ouvre que `formal-address`.
 
 Ne sont jamais jugés : les dépendances (`node_modules/`, `vendor/`), les sorties (`build/`, `dist/`, `.dart_tool/`), le code généré (`*.g.dart`, `*.freezed.dart`), les tests, `.claude/` et la copie du paquet (`assets/vendor/webisport-design/`). Le code de la visite spatiale du Musée vit sous un dossier `museum/` : c'est le seul endroit où les jetons du Décor sont permis. Un fichier PHP est lu deux fois : son code entre `<?php` et `?>` (chaînes, heredocs) par les documents `php`, puis le HTML écrit hors des balises PHP par les documents `html` (attributs, balises) et, dans ses `<style>`, par les documents `css`. Un attribut écrit par PHP au milieu d'une balise (`<img <?php echo $attrs; ?>>`) n'y est pas vu : écrire `alt` et `style` en clair.
 

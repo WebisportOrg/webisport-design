@@ -32,7 +32,7 @@ function message(who, ...content) {
     'div',
     `ws-assistant__message${who === 'Toi' ? ' ws-assistant__message--person' : ''}`,
   )
-  el.append(make('span', 'ws-visually-hidden', `${who} : `), ...content)
+  el.append(make('span', 'ws-visually-hidden', `${who}\u00a0: `), ...content)
   return el
 }
 
@@ -53,7 +53,49 @@ function settle(action, { tone, name, label, text, undo }) {
   status.focus()
 }
 
+/** L'action proposée et l'avis sur la réponse, dans le panneau ou montrés seuls. */
+function answers(root, later) {
+  for (const button of root.querySelectorAll('[data-confirm]')) {
+    const action = button.closest('.ws-assistant__action')
+    const refuse = action.querySelector('[data-refuse]')
+    button.addEventListener('click', () => {
+      if (button.ariaBusy === 'true') return
+      button.ariaBusy = 'true'
+      button.ariaDisabled = 'true'
+      refuse.disabled = true
+      action.querySelector('[role="status"]').textContent = button.dataset.doing
+      later(() => {
+        const text = button.dataset.confirm
+        settle(action, { tone: 'success', name: 'check', label: 'Fait', text, undo: true })
+      })
+    })
+    refuse.addEventListener('click', () => settle(action, { name: 'close', label: 'Écartée' }))
+  }
+  for (const button of root.querySelectorAll('[data-undo]'))
+    button.addEventListener('click', () =>
+      settle(button.closest('.ws-assistant__action'), { name: 'close', label: 'Annulée' }),
+    )
+  for (const button of root.querySelectorAll('[data-useful]'))
+    button.addEventListener('click', () => {
+      const text = button.dataset.useful === 'yes' ? TEXTS.useful : TEXTS.useless
+      const thanks = make('p', 'ws-assistant__feedback', text)
+      thanks.tabIndex = -1
+      button.closest('.ws-assistant__feedback').replaceWith(thanks)
+      thanks.focus()
+    })
+}
+
 export default function (root, signal) {
+  /** Ce que le serveur doit encore répondre : une conversation quittée, ou remontée, ne l'attend plus. */
+  const waiting = new Set()
+  const later = (answer) => waiting.add(setTimeout(answer, STEP))
+  const forget = () => {
+    for (const timer of waiting) clearTimeout(timer)
+    waiting.clear()
+  }
+  signal.addEventListener('abort', forget)
+  answers(root, later)
+
   const panel = root.querySelector('dialog.ws-assistant')
   if (!panel) return
   const openers = [...root.querySelectorAll('[data-assistant-open]')]
@@ -92,6 +134,7 @@ export default function (root, signal) {
   const close = () => panel.close()
   const show = () => {
     open()
+    showHistory(false)
     input.focus()
   }
   for (const opener of openers) opener.addEventListener('click', show)
@@ -129,9 +172,8 @@ export default function (root, signal) {
     })
 
   // --- La conversation ---
-  let answer
-  const wait = (waiting) => {
-    send.ariaDisabled = waiting ? 'true' : null
+  const wait = (busy) => {
+    send.ariaDisabled = busy ? 'true' : null
   }
   const say = (el) => {
     thread.append(el)
@@ -139,7 +181,7 @@ export default function (root, signal) {
     body.scrollTop = el.offsetTop - 16
   }
   panel.querySelector('[data-new]').addEventListener('click', () => {
-    clearTimeout(answer)
+    forget()
     wait(false)
     showHistory(false)
     thread.replaceChildren(message('Assistant', make('p', '', TEXTS.welcome)))
@@ -157,14 +199,14 @@ export default function (root, signal) {
     const el = message('Assistant', checks)
     step('Je lis la page ouverte')
     say(el)
-    answer = setTimeout(() => {
+    later(() => {
       step('Je lis les données du Club')
-      answer = setTimeout(() => {
+      later(() => {
         step()
         el.append(make('p', '', TEXTS.answer))
         wait(false)
-      }, STEP)
-    }, STEP)
+      })
+    })
   }
   // Une suggestion part telle quelle, comme si on l'avait écrite.
   for (const button of thread.querySelectorAll('.ws-assistant__suggestions .ws-button'))
@@ -190,32 +232,4 @@ export default function (root, signal) {
     e.preventDefault()
     form.requestSubmit()
   })
-
-  // --- L'action proposée, et l'avis sur la réponse ---
-  for (const button of thread.querySelectorAll('[data-confirm]')) {
-    const action = button.closest('.ws-assistant__action')
-    const refuse = action.querySelector('[data-refuse]')
-    button.addEventListener('click', () => {
-      if (button.ariaBusy === 'true') return
-      button.ariaBusy = 'true'
-      button.ariaDisabled = 'true'
-      refuse.disabled = true
-      setTimeout(() => {
-        const text = button.dataset.confirm
-        settle(action, { tone: 'success', name: 'check', label: 'Fait', text, undo: true })
-      }, STEP)
-    })
-    refuse.addEventListener('click', () => settle(action, { name: 'close', label: 'Écartée' }))
-  }
-  for (const button of thread.querySelectorAll('[data-useful]'))
-    button.addEventListener('click', () => {
-      const thanks = make(
-        'p',
-        'ws-assistant__feedback',
-        button.dataset.useful === 'yes' ? TEXTS.useful : TEXTS.useless,
-      )
-      thanks.tabIndex = -1
-      button.closest('.ws-assistant__feedback').replaceWith(thanks)
-      thanks.focus()
-    })
 }
