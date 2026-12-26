@@ -106,7 +106,7 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 
 | Identifiant | Niveau | Vérificateur | Énoncé | Source |
 |---|---|---|---|---|
-| `context-vocabulary` | Reflex | lint | Le vocabulaire de `webisport-context/CONTEXT.md` : un terme « _Avoid_ » est signalé, depuis une liste générée de ce fichier, jamais recopiée (« Parent », pas « tuteur »). | ADR 0009 ; récit 60 |
+| `context-vocabulary` | Reflex | lint | Le vocabulaire de `webisport-context/GLOSSARY.md` : un terme « _Avoid_ » est signalé, depuis une liste générée de ce fichier, jamais recopiée (« Parent », pas « tuteur »). | ADR 0009 ; récit 60 |
 | `email-spelling` | Reflex | lint | On écrit « e-mail », jamais « email » ni « mail ». | ADR 0009 |
 | `who-speaks` | Reflex | relecture | Sur un Support d'un Club, l'interface ne dit ni « je » ni « nous » : elle décrit ce qui se passe, et nomme le Club quand il faut un émetteur. Webisport ne dit « nous » que sur ses propres Supports. | ADR 0009 |
 | `aligned-figures` | Reflex | relecture | Tout chiffre qui s'aligne (montant, score, colonne, Boîte de chiffres) est en Fjalla One avec `tnum` ; DM Sans n'a pas de chiffres tabulaires. | ADR 0005 |

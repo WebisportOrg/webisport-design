@@ -1,6 +1,6 @@
-// La liste des termes « _Avoid_ » (récit 60) : tirée de `webisport-context/CONTEXT.md`, jamais
+// La liste des termes « _Avoid_ » (récit 60) : tirée de `webisport-context/GLOSSARY.md`, jamais
 // recopiée. La règle qui la juge est sous le test de dérive ; ici, l'extraction, et l'accord de
-// `vocabulaire/avoid.json` avec CONTEXT.md au commit qu'il épingle, quand le dépôt voisin est là.
+// `vocabulaire/avoid.json` avec GLOSSARY.md au commit qu'il épingle, quand le dépôt voisin est là.
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -32,7 +32,7 @@ Une rencontre.
 _Avoid_: match (for a Plateau Game), tuteur
 `
 
-describe('vocabulaire : la liste tirée de CONTEXT.md', () => {
+describe('vocabulaire : la liste tirée de GLOSSARY.md', () => {
   const list = extractAvoid(CONTEXT, 'abc1234')
 
   it('garde chaque terme, le terme à dire et sa précision', () => {
@@ -76,7 +76,7 @@ describe('vocabulaire : la liste tirée de CONTEXT.md', () => {
   it('porte sa provenance : dépôt, commit et empreinte du fichier lu', () => {
     expect(list.source).toEqual({
       repository: 'WebisportOrg/webisport-context',
-      path: 'CONTEXT.md',
+      path: 'GLOSSARY.md',
       commit: 'abc1234',
       sha256: expect.stringMatching(/^[0-9a-f]{64}$/),
     })
@@ -93,7 +93,7 @@ describe('vocabulaire : la copie épinglée', () => {
   // En CI, le dépôt voisin (privé) n'est pas là : la règle reste tenue par le test de dérive, depuis
   // la liste épinglée. Sur un poste qui a l'espace de travail, la liste est régénérée et comparée.
   it.skipIf(readValue === undefined)(
-    'est exactement la liste tirée de CONTEXT.md au commit épinglé (lancer pnpm vocabulaire)',
+    'est exactement la liste tirée de GLOSSARY.md au commit épinglé (lancer pnpm vocabulaire)',
     () => {
       const expectedValue = avoidJson(extractAvoid(readValue?.texte ?? '', readValue?.commit ?? ''))
       expect(readFileSync(join(REPO, AVOID_LIST), 'utf8')).toBe(expectedValue)

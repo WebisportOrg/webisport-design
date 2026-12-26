@@ -8,7 +8,7 @@ resume: Comment écrivent les Supports de Webisport (vouvoiement, qui parle, typ
 
 ## Rôle
 
-La Rédaction fixe la façon d'écrire de tous les Supports (ADR 0009). Elle part des règles du kit de marque (phrases courtes, concrètes, au présent ; les personnes portent l'émotion, les écrans apportent la preuve) et du vocabulaire de `webisport-context/CONTEXT.md` (ADR 0002). Chaque Gamme y ajoute sa section : les textes d'interface des Outils, les titres de la Publication.
+La Rédaction fixe la façon d'écrire de tous les Supports (ADR 0009). Elle part des règles du kit de marque (phrases courtes, concrètes, au présent ; les personnes portent l'émotion, les écrans apportent la preuve) et du vocabulaire de `webisport-context/GLOSSARY.md` (ADR 0002). Chaque Gamme y ajoute sa section : les textes d'interface des Outils, les titres de la Publication.
 
 - **Les Supports vouvoient**, notifications push comprises, sans exception pour les mineurs : l'app ne sait pas qui lit, le compte d'un Parent sert souvent pour l'enfant.
 - **Qui parle** : sur les Supports d'un Club, l'interface ne dit ni « je » ni « nous » ; elle décrit ce qui se passe et, quand il faut un émetteur, nomme le Club (« Le FC Exemple a modifié l'entraînement »). Webisport ne dit « nous » que sur ses propres Supports et dans « Propulsé par Webisport ».
@@ -27,7 +27,7 @@ Elle ne fixe pas : les textes de chaque Composant, dans sa Fiche, ni le catalogu
 - **Règle** · Floor · lint `placeholder-published` : un fait manquant s'écrit `[À compléter]` et n'est jamais publié.
 - **Règle** · Floor · lint `emoji-in-text` : aucun émoji dans un texte.
 - **Règle** · Floor · lint `uppercase-in-source` : le texte s'écrit en casse normale ; les capitales viennent du style.
-- **Règle** · Reflex · lint `context-vocabulary` : le vocabulaire de `CONTEXT.md` ; un terme « _Avoid_ » est signalé (« Parent », pas « tuteur » ni « représentant légal »).
+- **Règle** · Reflex · lint `context-vocabulary` : le vocabulaire de `webisport-context/GLOSSARY.md` ; un terme « _Avoid_ » est signalé (« Parent », pas « tuteur » ni « représentant légal »).
 - **Règle** · Reflex · lint `email-spelling` : « e-mail ».
 - **Règle** · Reflex · relecture `who-speaks` : ni « je » ni « nous » sur un Support d'un Club.
 
@@ -100,4 +100,4 @@ Une liste fermée, cherchée en minuscules et en mot entier, l'apostrophe droite
 
 ## Jetons
 
-Aucun jeton. La liste des mots creux vit ici et nulle part ailleurs : `pnpm design:tokens` en écrit la règle ast-grep `empty-words`. La liste des termes « _Avoid_ » est tirée de `webisport-context/CONTEXT.md` par `pnpm vocabulaire`, jamais recopiée, et `pnpm design:tokens` en écrit la règle `context-vocabulary` (récit 60) ; un terme borné à un contexte (« for … », « when … ») reste à la relecture.
+Aucun jeton. La liste des mots creux vit ici et nulle part ailleurs : `pnpm design:tokens` en écrit la règle ast-grep `empty-words`. La liste des termes « _Avoid_ » est tirée de `webisport-context/GLOSSARY.md` par `pnpm vocabulaire`, jamais recopiée, et `pnpm design:tokens` en écrit la règle `context-vocabulary` (récit 60) ; un terme borné à un contexte (« for … », « when … ») reste à la relecture.

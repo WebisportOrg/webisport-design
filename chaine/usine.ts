@@ -169,7 +169,7 @@ export async function produce(root: string): Promise<ProductionResult> {
       files.set(`${PACKAGE}/${text}`, readFileSync(join(root, text), 'utf8'))
 
   // Les garde-fous : niveaux des règles, mots creux et vocabulaire, depuis la doc et la liste tirée
-  // de CONTEXT.md. Un dépôt d'essai sans doc n'en produit pas.
+  // de GLOSSARY.md. Un dépôt d'essai sans doc n'en produit pas.
   const doc = readDoc(root)
   const levels = levelsJson(doc)
   if (levels !== undefined) {

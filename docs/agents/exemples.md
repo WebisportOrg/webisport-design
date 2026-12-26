@@ -28,7 +28,7 @@ Un fichier `.html` porte plusieurs exemples, chacun ouvert par un commentaire en
 - **Le nom** (`etats`) est celui de la balise, en minuscules et tirets. **Le titre** suit les deux-points.
 - **Le HTML montré est exactement celui qui est rendu** : ni classe ni attribut qui ne servirait qu'au site.
 - **Un commentaire en début de ligne ouvre un cas**, dont il devient la légende. Une légende qui contient « survol », « appui » ou « focus » **montre cet état** sans pointeur ni clavier : la construction applique `:hover`, `:active` et `:focus-visible` à tout ce que ce cas contient, et axe en mesure les contrastes sous chaque Thème. Écrire donc un seul élément focalisable dans un cas « Focus ».
-- **Les textes** suivent la Rédaction : `’`, `&nbsp;` devant `: ; ! ?`, vocabulaire de CONTEXT.md.
+- **Les textes** suivent la Rédaction : `’`, `&nbsp;` devant `: ; ! ?`, vocabulaire de `webisport-context/GLOSSARY.md`.
 
 Les options, entre crochets et séparées par des virgules :
 

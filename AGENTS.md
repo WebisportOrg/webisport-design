@@ -3,7 +3,7 @@
 Le design system de Webisport : l'identité commune, le Thème de chaque Club et leur application aux Supports de Webisport (applications Flutter des Clubs et apps sportives, tableau de bord et sites WordPress des Clubs, site public, contenus de `webisport-studio`). Le design system de Katalyx (`../../Katalyx/katalyx-design/`) sert de référence de méthode ; le Système de design de l'État (DSFR) et Material Design servent de références de rigueur.
 Vocabulaire dans `GLOSSARY.md`.
 
-Le vocabulaire partagé de Webisport vit dans `../webisport-context/CONTEXT.md` ; le kit de marque actuel (logos, polices) dans `../webisport-studio/brand/`.
+Le vocabulaire partagé de Webisport vit dans `../webisport-context/GLOSSARY.md` ; le kit de marque actuel (logos, polices) dans `../webisport-studio/brand/`.
 
 ## L'usine
 
@@ -20,7 +20,7 @@ Un workspace pnpm (ADR 0007) : la racine, privée, porte la source (`tokens/`), 
 - `pnpm planches` : écrit les Planches du Socle dans `node_modules/.cache/planches/`, depuis les sorties de la chaîne (`--captures` pour des PNG). Elles ne sont jamais comparées par capture.
 - `pnpm polices` : régénère les polices depuis `assets/polices/`, seulement quand une source ou le script change.
 - `pnpm release <x.y.z>` : aligne la version, régénère, vérifie, commite et tague. Ne pousse rien.
-- `pnpm vocabulaire` : tire la liste des termes « _Avoid_ » de `../webisport-context/CONTEXT.md` (au commit qu'a en tête ce dépôt voisin, jamais modifié) dans `vocabulaire/avoid.json`, avec sa provenance ; puis `pnpm design:tokens` en écrit la règle `context-vocabulary`. Un test compare la liste à CONTEXT.md au commit épinglé quand le dépôt voisin est là ; la CI, qui ne l'a pas, juge la règle par le test de dérive.
+- `pnpm vocabulaire` : tire la liste des termes « _Avoid_ » de `../webisport-context/GLOSSARY.md` (au commit qu'a en tête ce dépôt voisin, jamais modifié) dans `vocabulaire/avoid.json`, avec sa provenance ; puis `pnpm design:tokens` en écrit la règle `context-vocabulary`. Un test compare la liste à GLOSSARY.md au commit épinglé quand le dépôt voisin est là ; la CI, qui ne l'a pas, juge la règle par le test de dérive.
 - Les tracés de l'identité (`assets/identite/` : logo, Emblème, Néo et sa variante) et les glyphes métier (`assets/icones/`) sont des SVG écrits à la main, jamais produits par un modèle d'image ni par un outil de vectorisation (amendement de l'ADR 0010) ; leur provenance est dans `assets/identite/SOURCES.md`. `pnpm design:tokens` les livre dans `packages/design/identite/` et `icones/`, et décline le logo. Un tracé changé se pose sur sa Planche (Identité, Icônes) à côté de sa source, et n'est validé que par Victor.
 - Aucune couleur, capture ni donnée d'un Club réel, nulle part : seulement l'identité Webisport et des Thèmes de référence fictifs (ADR 0004).
 - La règle de dérivation du Thème de Club n'existe qu'une fois, dans `packages/design/src/theme/` (ADR 0006). Les Thèmes de référence s'écrivent dans `tokens/themes-de-reference.json` (deux couleurs chacun, plus un contexte du modifier `club` dans le resolver) ; `pnpm design:tokens` en écrit les `tokens/club-*.tokens.json` et les vecteurs du plugin, à ne jamais modifier à la main.

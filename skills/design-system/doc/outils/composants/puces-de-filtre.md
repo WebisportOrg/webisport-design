@@ -79,7 +79,7 @@ Une valeur sans ligne n'est pas désactivée : elle reste pressable et mène à 
 - **Règle** · Reflex · relecture : la Puce par défaut d'un choix unique dit « Tous » ou « Toutes », accordée au nom des fiches filtrées.
 - **Règle** · Floor · lint `uppercase-in-source` : le libellé s'écrit en casse normale, et reste en casse normale à l'écran.
 - **Règle** · Reflex · relecture : le bouton de retrait d'une Puce retirable se nomme par la valeur (« Retirer le filtre Football »).
-- **Règle** · Reflex · lint `context-vocabulary` : une valeur prend le mot de `CONTEXT.md` (« Plateau », pas « site »).
+- **Règle** · Reflex · lint `context-vocabulary` : une valeur prend le mot de `webisport-context/GLOSSARY.md` (« Plateau », pas « site »).
 
 ## Accessibilité
 

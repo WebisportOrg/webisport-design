@@ -2,7 +2,7 @@
 
 Le design system reprend la méthode de `katalyx-design` (ADR 0003 de Katalyx) : un **Socle** commun, des familles de Supports au-dessus, des Fondations, Composants, Modèles et Fiches aux statuts Brouillon, Spécifiée, Prête et Dépréciée, les niveaux Floor / Reflex / Finish avec la Levée, et un Composant qui naît au deuxième Support de sa famille.
 
-Seuls les noms changent. Dans le domaine de Webisport, « Déclinaison » désigne une variante d'un produit de la boutique, et « Produit » ce produit lui-même (`webisport-context/CONTEXT.md`). La couche des familles s'appelle donc **Gamme**, et il y en a deux :
+Seuls les noms changent. Dans le domaine de Webisport, « Déclinaison » désigne une variante d'un produit de la boutique, et « Produit » ce produit lui-même (`webisport-context/GLOSSARY.md`). La couche des familles s'appelle donc **Gamme**, et il y en a deux :
 
 - **Outils** : les Supports dont on se sert. Ce sont les apps Flutter (apps sportives, Applications de Club, Musée compris) et le tableau de bord. Les écrans de match en sont le modèle.
 - **Publication** : les Supports qu'on lit ou qu'on regarde. Ce sont les Sites publics du club, webisport.com et les contenus de `webisport-studio`.

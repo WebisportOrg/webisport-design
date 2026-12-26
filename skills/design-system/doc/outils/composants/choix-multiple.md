@@ -85,7 +85,7 @@ Une option qu'on ne peut pas choisir reste visible, désactivée comme la Case �
 - **Règle** · Reflex · relecture : la ligne « aucun résultat » de la recherche reprend la saisie, pour qu'on voie la faute de frappe.
 - **Règle** · Reflex · relecture `error-message` : l'erreur dit ce qui manque, puis quoi faire (« Aucune catégorie choisie : choisissez-en au moins une. »).
 - **Règle** · Floor · lint `uppercase-in-source` : le libellé, le résumé et les options s'écrivent en casse normale, et restent en casse normale à l'écran.
-- **Règle** · Reflex · lint `context-vocabulary` : une option prend le mot de `CONTEXT.md` (« Licencié », pas « adhérent »).
+- **Règle** · Reflex · lint `context-vocabulary` : une option prend le mot de `webisport-context/GLOSSARY.md` (« Licencié », pas « adhérent »).
 
 ## Accessibilité
 

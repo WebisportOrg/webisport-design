@@ -77,7 +77,7 @@ Aucun : l'Étiquette ne prend pas le focus et ne réagit ni au pointeur ni au to
 - **Règle** · Reflex · relecture : un ou deux mots, sans verbe (« Football », « Principal », « Interne »).
 - **Règle** · Reflex · relecture : une même catégorie garde le même libellé et la même teinte dans tout le Support.
 - **Règle** · Floor · lint `uppercase-in-source` : le libellé s'écrit en casse normale ; une Étiquette n'est jamais en capitales.
-- **Règle** · Reflex · lint `context-vocabulary` : le libellé prend le vocabulaire de `CONTEXT.md` (« Parent », « Dirigeant »).
+- **Règle** · Reflex · lint `context-vocabulary` : le libellé prend le vocabulaire de `webisport-context/GLOSSARY.md` (« Parent », « Dirigeant »).
 
 ## Accessibilité
 

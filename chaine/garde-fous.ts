@@ -6,7 +6,7 @@
 // - `empty-words.yml` : la règle ast-grep des mots creux, écrite depuis le tableau de la Fiche
 //   Rédaction, la seule source de la liste (récit 59).
 // - `context-vocabulary.yml` : la règle ast-grep des termes « _Avoid_ », écrite depuis
-//   `vocabulaire/avoid.json`, lui-même tiré de `webisport-context/CONTEXT.md` par `pnpm vocabulaire`
+//   `vocabulaire/avoid.json`, lui-même tiré de `webisport-context/GLOSSARY.md` par `pnpm vocabulaire`
 //   (récit 60).
 // - `gradient-or-glow.yml` : la règle ast-grep des ombres, écrite par `chaine/ombres.ts`.
 import { codes, type Doc, namedTables, visibleText } from '../coherence/doc.ts'
@@ -108,9 +108,9 @@ export function contextVocabularyRule(avoid: AvoidList): string {
       conditions.push(`regex: ${q('\\p{L}\\s+\\p{L}')}`)
       return documents(
         `context-vocabulary/${t.slug}`,
-        `context-vocabulary : « ${t.avoid} » est à éviter ; dire « ${t.use} » (webisport-context/CONTEXT.md), voir doc/socle/fondations/redaction.md`,
+        `context-vocabulary : « ${t.avoid} » est à éviter ; dire « ${t.use} » (webisport-context/GLOSSARY.md), voir doc/socle/fondations/redaction.md`,
         conditions,
       )
     })
-  return `${HEADER(`vocabulaire/avoid.json (${avoid.source.repository}@${avoid.source.commit.slice(0, 7)}:${avoid.source.path})`)}# context-vocabulary (Reflex) : un terme « _Avoid_ » de CONTEXT.md est signalé (ADR 0009 ; récit 60).\n${docs.join('---\n')}`
+  return `${HEADER(`vocabulaire/avoid.json (${avoid.source.repository}@${avoid.source.commit.slice(0, 7)}:${avoid.source.path})`)}# context-vocabulary (Reflex) : un terme « _Avoid_ » de GLOSSARY.md est signalé (ADR 0009 ; récit 60).\n${docs.join('---\n')}`
 }

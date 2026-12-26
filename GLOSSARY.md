@@ -1,6 +1,6 @@
 # webisport-design
 
-Le design system de Webisport : ce qui fait qu'un écran, une page, un e-mail ou un contenu se reconnaît comme Webisport, ou comme le Club qui le porte, et comment cela s'applique à chaque Support. Le vocabulaire métier (Club, Membre, Match, Convocation…) est celui de `../webisport-context/CONTEXT.md`.
+Le design system de Webisport : ce qui fait qu'un écran, une page, un e-mail ou un contenu se reconnaît comme Webisport, ou comme le Club qui le porte, et comment cela s'applique à chaque Support. Le vocabulaire métier (Club, Membre, Match, Convocation…) est celui de `../webisport-context/GLOSSARY.md`.
 
 ## Structure
 
@@ -220,6 +220,6 @@ _Avoid_: donut, camembert, jauge
 
 **Badge** : recouvrait trois choses, le Statut, l'Étiquette et le Compteur. Le design system ne l'emploie plus, ni dans la doc ni dans les noms.
 
-**Déclinaison** : déjà pris par le domaine Webisport, où il désigne une variante d'un produit de la boutique (Product Variant, `webisport-context/CONTEXT.md`). Le design system ne l'emploie pas, même pour nommer ses couches : il dit Gamme.
+**Déclinaison** : déjà pris par le domaine Webisport, où il désigne une variante d'un produit de la boutique (Product Variant, `webisport-context/GLOSSARY.md`). Le design system ne l'emploie pas, même pour nommer ses couches : il dit Gamme.
 
 **Produit** : désigne dans le domaine un produit de la boutique. Le design system ne l'emploie pas pour nommer une Gamme : il dit Outils.

@@ -1,5 +1,5 @@
 // La liste des termes « _Avoid_ » (récit 60, ADR 0009) : le vocabulaire partagé de Webisport vit
-// dans `webisport-context/CONTEXT.md`, un autre dépôt, privé. La liste n'est jamais recopiée à la
+// dans `webisport-context/GLOSSARY.md`, un autre dépôt, privé. La liste n'est jamais recopiée à la
 // main : `pnpm vocabulaire` la tire de ce fichier, au commit qu'il a en tête, et l'écrit dans
 // `vocabulaire/avoid.json` avec sa provenance (dépôt, commit, empreinte SHA-256 du fichier lu).
 // `pnpm design:tokens` en écrit la règle ast-grep `context-vocabulary`, sous le test de dérive.
@@ -17,7 +17,7 @@ import { createHash } from 'node:crypto'
 
 export const AVOID_LIST = 'vocabulaire/avoid.json'
 export const CONTEXT_REPOSITORY = 'WebisportOrg/webisport-context'
-export const CONTEXT_PATH = 'CONTEXT.md'
+export const CONTEXT_PATH = 'GLOSSARY.md'
 
 /** Des expressions du design system que le vocabulaire partagé ne nomme pas en titre. */
 const DESIGN_SYSTEM_PHRASES = [
@@ -29,7 +29,7 @@ const DESIGN_SYSTEM_PHRASES = [
 ]
 
 export interface AvoidTerm {
-  /** Le terme à éviter, tel qu'écrit dans CONTEXT.md. */
+  /** Le terme à éviter, tel qu'écrit dans GLOSSARY.md. */
   avoid: string
   /** Le terme du vocabulaire à dire à la place. */
   use: string
@@ -88,7 +88,7 @@ const wholeWord = (term: string, expression: string) =>
     'iu',
   ).test(expression)
 
-/** La liste tirée du texte de CONTEXT.md, avec sa provenance. */
+/** La liste tirée du texte de GLOSSARY.md, avec sa provenance. */
 export function extractAvoid(context: string, commit: string): AvoidList {
   const titles: string[] = []
   const lines: { avoid: string; use: string; qualifier?: string }[] = []
@@ -142,7 +142,7 @@ export const avoidJson = (list: AvoidList) =>
   `${JSON.stringify(
     {
       $comment:
-        'Généré par `pnpm vocabulaire` depuis webisport-context/CONTEXT.md (récit 60) : ne pas modifier à la main.',
+        'Généré par `pnpm vocabulaire` depuis webisport-context/GLOSSARY.md (récit 60) : ne pas modifier à la main.',
       ...list,
     },
     null,
@@ -152,7 +152,7 @@ export const avoidJson = (list: AvoidList) =>
 /** Le dépôt `webisport-context` voisin, là où l'espace de travail le range. */
 export const CONTEXT_CHECKOUT = '../webisport-context'
 
-/** CONTEXT.md tel que commité dans `folder` à `ref`, et le commit lu ; `undefined` sans dépôt. */
+/** GLOSSARY.md tel que commité dans `folder` à `ref`, et le commit lu ; `undefined` sans dépôt. */
 export function readContext(
   folder: string,
   ref = 'HEAD',

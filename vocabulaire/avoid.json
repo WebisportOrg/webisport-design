@@ -1,10 +1,10 @@
 {
-  "$comment": "Généré par `pnpm vocabulaire` depuis webisport-context/CONTEXT.md (récit 60) : ne pas modifier à la main.",
+  "$comment": "Généré par `pnpm vocabulaire` depuis webisport-context/GLOSSARY.md (récit 60) : ne pas modifier à la main.",
   "source": {
     "repository": "WebisportOrg/webisport-context",
-    "path": "CONTEXT.md",
-    "commit": "79d62481437838c8d885692720737194d425826e",
-    "sha256": "dbb75cc0f9744287d0abec1a4a6a325d6fa636fb5f86985f9920f4cc7d6bd17b"
+    "path": "GLOSSARY.md",
+    "commit": "7a16b4b4040290f777f2bf59cace0fecbacb942e",
+    "sha256": "46f092b37364941094aa6f9fe21ac201fe797fa4bf070b2ba3a678045b2907e3"
   },
   "terms": [
     {
@@ -117,6 +117,22 @@
       "except": []
     },
     {
+      "avoid": "groupe",
+      "use": "Poule",
+      "qualifier": "for a pool; a Group is the Club's own team group",
+      "lint": false,
+      "slug": "groupe",
+      "except": []
+    },
+    {
+      "avoid": "poule",
+      "use": "Poule",
+      "qualifier": "for a Plateau",
+      "lint": false,
+      "slug": "poule",
+      "except": []
+    },
+    {
       "avoid": "équipe 1M/2M",
       "use": "Équipe engagée",
       "lint": true,
@@ -143,6 +159,20 @@
       "qualifier": "for a Match",
       "lint": false,
       "slug": "rencontre",
+      "except": []
+    },
+    {
+      "avoid": "résultat manuel",
+      "use": "Score saisi par le club",
+      "lint": true,
+      "slug": "resultat-manuel",
+      "except": []
+    },
+    {
+      "avoid": "score provisoire",
+      "use": "Score saisi par le club",
+      "lint": true,
+      "slug": "score-provisoire",
       "except": []
     },
     {
@@ -212,13 +242,6 @@
         "Rédacteur du site public",
         "Site public"
       ]
-    },
-    {
-      "avoid": "poule",
-      "use": "Plateau",
-      "lint": true,
-      "slug": "poule",
-      "except": []
     },
     {
       "avoid": "Foot animation match",

@@ -19,7 +19,7 @@ Décidé à la Question [Rédaction et accessibilité](https://github.com/Webisp
   - aucun émoji dans un texte ;
   - le texte s'écrit en casse normale dans la source, et les capitales de la Signature 1 viennent du style.
 - **Reflex** :
-  - le vocabulaire de `webisport-context/CONTEXT.md` : les termes « _Avoid_ » sont contrôlés par une liste générée depuis ce fichier, jamais recopiée ;
+  - le vocabulaire de `webisport-context/GLOSSARY.md` : les termes « _Avoid_ » sont contrôlés par une liste générée depuis ce fichier, jamais recopiée ;
   - l'orthographe « e-mail ».
 - **Outils (Reflex)** :
   - un bouton dit un verbe et son objet, jamais « OK », « Valider », « Oui » ni « Confirmer » seuls ;

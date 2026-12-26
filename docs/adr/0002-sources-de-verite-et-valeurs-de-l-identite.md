@@ -13,7 +13,7 @@ Décidé à la Question [Identité de Webisport : personnalité, Signatures, sou
 - Les deux valeurs restent telles quelles : le blanc y tient 8,1:1 et 5,2:1.
 - **Polices** : Fjalla One pour les titres, les noms et les chiffres (elle porte la Signature des capitales condensées), DM Sans pour le texte. Public Sans (tableau de bord) et les six familles de webisport.com disparaissent. Les E-mails du club gardent la pile de polices du système.
 - **Aucune identité par sport** : Webifootball, Webivolley et l'app `webisport` multisport partagent la même identité Webisport. Le sport se lit par le nom de l'app, ses pictogrammes et son vocabulaire, jamais par une couleur.
-- **Ton** : les règles du kit (phrases courtes, concrètes, au présent ; les personnes portent l'émotion, les écrans apportent la preuve ; vocabulaire de `webisport-context/CONTEXT.md`) sont le point de départ de la Rédaction.
+- **Ton** : les règles du kit (phrases courtes, concrètes, au présent ; les personnes portent l'émotion, les écrans apportent la preuve ; vocabulaire de `webisport-context/GLOSSARY.md`) sont le point de départ de la Rédaction.
 
 ## DM Sans, gardée sous condition
 
