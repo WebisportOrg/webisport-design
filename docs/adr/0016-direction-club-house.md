@@ -47,6 +47,16 @@ Les adjectifs ne changent pas : lisible, fiable, fier. Pour tous les Supports :
 - **Un état vide porte une pastille**, dans les apps aussi. Les bandes n'y restent possibles que si l'en-tête n'en porte pas, puisqu'un écran n'en a qu'un groupe.
 - **Le trait oblique est debout** (5 × 16 px, incliné de 18°), et non plus couché (16 × 6 px), dans les deux Gammes : une Signature n'a pas deux formes. Le Site public change donc aussi sur ce point, sans attendre son passage à « Club-house ».
 
+**Amendement ([#99](https://github.com/WebisportOrg/webisport-design/issues/99), décembre 2026).** Il revient sur la première précision ci-dessus. Au vu des écrans entiers de l'app, et non plus d'une planche, l'ombre dure réservée au score lui retirait son volume, et la date d'un match ne ressortait plus. **Dans l'app :**
+
+- **L'ombre dure va sous le score, sous les dates** (cartes de match et d'événement, vignettes de l'Accueil), **sous les jours du Sélecteur de jours et sous les deux Boutons de réponse**, « Présent » et « Absent ». Celle de « Présent » est d'un vert plus foncé que son aplat, par un jeton à elle, seule ombre à la couleur d'un sujet. Les autres Boutons restent à plat, pour que l'app et le tableau de bord aient le même.
+- **Le relief doux va aussi sous les Boutons ronds** : ceux de l'en-tête, à cheval sur le contenu, et le flottant. Ils flottent sur la page, comme un Menu ouvert.
+- **Les bandes vont sous le titre**, à droite, rognées par le contenu, et s'effacent quand l'en-tête a un « + ». Le titre passe à droite, parce que l'Écusson et les boutons occupent la gauche.
+- **Rien ne part au défilement**, contre l'arbitrage de #24 : une bande claire sous l'en-tête empêche le contenu de passer sous l'Écusson, qui en était la raison.
+- **Un écran de détail** n'a ni Écusson, ni bandes : le retour et le titre.
+
+Le principe à garder pour les autres écrans : on uniformise sans perdre un repère de couleur, un logo, un volume ou une hiérarchie que l'app a déjà, et un outil de navigation reste discret. Écartés : l'ombre dure sous les Boutons secondaires ; les jours à plat ; les mois et les jours en Puces de filtre ; l'en-tête de l'ancienne Fiche, plus haut, titre à gauche.
+
 ## Le crible
 
 Une règle de style est **Floor** seulement si le tri l'a classée en dérive, si aucun écran retenu n'en a besoin et si on ne lui trouve pas d'exception légitime. Elle est **Reflex** si son abus défigure l'écran, et Finish ou retirée sinon.
@@ -73,6 +83,8 @@ Une règle de style est **Floor** seulement si le tri l'a classée en dérive, s
 | `button-or-link` | Reflex, nouvelle | Un Bouton agit, un Lien mène ailleurs. Un Bouton peut ouvrir la page où l'action commence (« Ajouter un licencié »). |
 | `long-form-on-page` | Reflex, nouvelle | Un formulaire de plusieurs sections prend une page, avec des sections numérotées et l'en-tête au chrome. Une seule section reste en Fenêtre ou en Panneau modal. |
 | `grey-button` | Reflex, nouvelle | Aucun Bouton gris : le secondaire prend la Teinte du Thème, le gris reste au désactivé. |
+
+**Amendement ([#99](https://github.com/WebisportOrg/webisport-design/issues/99), décembre 2026).** Aucune règle ne change de niveau. `hard-shadow-misused`, `soft-relief-misused`, `bands-misused`, `accent-is-rare`, `button-or-link`, `button-label`, `tag-neutral-or-reserved`, `one-color-one-subject` et `gradient-or-glow` nomment désormais leurs exceptions dans l'app ; `regles.md` porte l'énoncé en vigueur. « Voir plus », sur la ligne d'un titre de section, y est un Bouton secondaire ; le web garde son Lien.
 
 - **Couvert sans règle nouvelle** : `contrast-pairs` (Floor) interdit déjà le texte sur l'aplat d'un sujet et la 3ᵉ série du Club en courbe.
 - **Inchangées** : `spaced-capitals`, `emoji-as-icon`, `foreign-icon-family`, `foreign-font`, `hardcoded-color`, `manual-role-override`, `unicode-styled-text` (Floor) ; `hardcoded-spacing`, `hardcoded-radius`, `bounce`, `dark-theme`, `aligned-figures` (Reflex) ; et toutes les règles d'accessibilité, d'honnêteté, de Rédaction, d'Écusson, d'Emblème et de Néo.

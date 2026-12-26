@@ -66,6 +66,21 @@ return Container(
 );
 ```
 
+## Prendre ses icônes
+
+Material Symbols Rounded vient du paquet pub `material_symbols_icons`, à une version épinglée. Les glyphes métier (maillot, terrain, convocation…) viennent de `webisport_design`, en SVG, avec `flutter_svg`.
+
+```dart
+const Icon(Symbols.notifications_rounded, weight: 400);
+SvgPicture.asset(
+  WsGlyphs.convocation,
+  width: 24,
+  height: 24,
+  excludeFromSemantics: true, // le bouton ou le libellé la nomme
+  colorFilter: ColorFilter.mode(brand.onChrome, BlendMode.srcIn),
+);
+```
+
 ## Vérifier
 
 Une cible fait au moins 48 × 48 dp, et l'écran tient quand le texte double. Une fois tout vert, [faites relire](/bien-demarrer/agent/#faire-relire) avant d'ouvrir la PR.
@@ -77,7 +92,8 @@ npm run design:check
 
 ## Ensuite
 
-- [Enveloppe](/outils/enveloppe/), le chrome et la navigation basse
+- [Enveloppe](/outils/enveloppe/), l'en-tête, la navigation basse, le Menu et le grand écran
+- [Sélecteur de jours](/outils/selecteur-de-jours/) et [Décompte des présences](/outils/decompte-des-presences/), les deux pièces propres à l'app
 - [Signatures](/socle/signatures/), le coin, les bandes et l'ombre dure
 - [Accessibilité](/socle/accessibilite/), les cibles et l'agrandissement
 - [Thèmes de Club](/themes-de-club/), ce que l'app reçoit

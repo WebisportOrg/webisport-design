@@ -1,5 +1,6 @@
 # foreign-icon-family (Floor) : une seule famille d'icônes, Material Symbols Rounded, et les glyphes
-# métier redessinés sur sa grille (ADR 0005, 0008).
+# métier redessinés sur sa grille (ADR 0005, 0008). `Webi2`, `WebisportIcons` et `WSIconsV3` sont les
+# trois anciennes polices d'icônes de l'app (#99).
 id: foreign-icon-family/dart
 language: dart
 severity: error
@@ -10,7 +11,7 @@ rule:
       has:
         field: object
         kind: identifier
-        regex: '^(Icons|CupertinoIcons|FontAwesomeIcons|FaIcon|LucideIcons|TablerIcons|Webi2)$'
+        regex: '^(Icons|CupertinoIcons|FontAwesomeIcons|FaIcon|LucideIcons|TablerIcons|Webi2|WebisportIcons|WSIconsV3)$'
     - kind: import_specification
       regex: 'font_awesome|lucide|tabler|octicons|cupertino_icons|webi2'
 ---

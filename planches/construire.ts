@@ -481,10 +481,10 @@ function reliefBoard(c: Context): string {
 <div style="${box};width:280px"><h3 class="titre">${obliqueMark(c)}Sans relief</h3>Le même bloc, pour comparer.</div>
 </div>
 <h2>L'ombre dure</h2>
-<p class="note">Sous les chiffres d'un match, ou le seul chiffre mis en avant d'un écran ; dans l'app, sous le score seulement. Elle ne se cumule pas avec le relief doux : <span class="hex">${c.css('shadow-hard')}</span>.</p>
+<p class="note">Sous les chiffres d'un match, ou le seul chiffre mis en avant d'un écran ; dans l'app, aussi sous les dates, les jours et les deux Boutons de réponse. Elle ne se cumule pas avec le relief doux : <span class="hex">${c.css('shadow-hard')}</span>.</p>
 <div style="${line};align-items:center">
 <span class="numbox ombre on" style="width:52px;height:60px;font-size:var(--ws-font-size-title-1)">3</span><span class="fj">–</span><span class="numbox ombre" style="width:52px;height:60px;font-size:var(--ws-font-size-title-1)">1</span>
-<span class="numbox" style="width:52px;height:60px"><span style="font-size:var(--ws-font-size-title-2);line-height:var(--ws-line-height-title-2)">12</span><span style="font-size:var(--ws-font-size-label);line-height:var(--ws-line-height-label)">Sam</span></span><span>Un jour, une date : en aplat, sans ombre.</span>
+<span class="numbox ombre" style="width:52px;height:60px"><span style="font-size:var(--ws-font-size-title-2);line-height:var(--ws-line-height-title-2)">12</span><span style="font-size:var(--ws-font-size-label);line-height:var(--ws-line-height-label)">Sam</span></span><span>La date d'un match, dans l'app ; sur le web, elle est en aplat dans une liste.</span>
 </div>`,
   )
 }
@@ -555,6 +555,13 @@ function typographyBoard(c: Context): string {
   )
 }
 
+/** Une icône Material Symbols Rounded du site, à la couleur du texte. */
+const symbol = (name: string) =>
+  readFileSync(join(REPO, 'site/icons', `${name}.svg`), 'utf8').replace(
+    '<svg ',
+    '<svg fill="currentColor" aria-hidden="true" ',
+  )
+
 /** Les Signatures dans un écran d'app : chrome, bandes, Écusson à cheval, coin de 24, trait, languette, score. */
 function appScreen(t: ResolvedThemeEntry, c: Context): string {
   const rule = mix(t.theme.chrome, t.theme.onChrome, 0.28)
@@ -563,12 +570,13 @@ function appScreen(t: ResolvedThemeEntry, c: Context): string {
     ['19', 'Sam', '10:30', 'AS Modèle'],
   ]
   return `<div style="background:var(--ws-background);border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--ws-line)">
-<div style="position:relative;height:118px;background:var(--ws-chrome);color:var(--ws-on-chrome);padding:16px">
-<div class="fj" style="font-size:24px">Matchs</div><div style="font-size:12px">Calendrier U13</div>
-<div style="position:absolute;right:-6px;top:28px">${bands({ width: 96, height: 70, colors: [t.theme.accent, rule, rule], count: 3, thickness: 8, slope: slopeOf(c) })}</div>
-<div style="position:absolute;left:16px;bottom:-26px;z-index:2">${crestOf(t, 48, c)}</div>
+<div style="position:relative;height:92px;overflow:hidden;background:var(--ws-chrome);color:var(--ws-on-chrome);padding:8px 16px">
+<div class="fj" style="font-size:var(--ws-font-size-title-1);line-height:var(--ws-line-height-title-1);text-align:right">Matchs</div>
+<div style="position:absolute;right:16px;top:44px">${bands({ width: 96, height: 70, colors: [t.theme.accent, rule, rule], count: 3, thickness: 8, slope: slopeOf(c) })}</div>
 </div>
-<div style="background:var(--ws-background);border-radius:0 24px 0 0;margin-top:-24px;position:relative;padding:60px 16px 16px">
+<div style="position:relative;background:var(--ws-chrome)"><div style="background:var(--ws-background);border-radius:0 24px 0 0;height:36px"></div>
+<div style="position:absolute;left:16px;top:0;translate:0 -50%;display:flex;align-items:center;gap:8px"><span style="display:grid;place-items:center;width:68px;height:68px;border-radius:var(--ws-radius-full);background:var(--ws-surface);box-shadow:0 0 0 1px var(--ws-line)">${crestOf(t, 44, c)}</span>${['chat', 'notifications', 'storefront'].map((icon) => `<span style="display:grid;place-items:center;width:48px;height:48px;border-radius:var(--ws-radius-full);background:var(--ws-surface);color:var(--ws-text);box-shadow:var(--ws-shadow-soft)">${symbol(icon)}</span>`).join('')}</div></div>
+<div style="background:var(--ws-background);padding:12px 16px 16px">
 <h3 class="titre">${obliqueMark(c)}Prochains matchs</h3>
 <div style="display:flex;gap:8px;margin:0 0 12px"><span class="bouton" style="background:var(--ws-chrome);color:var(--ws-on-chrome);border-radius:var(--ws-radius-full)">Octobre</span><span class="bouton" style="background:var(--ws-surface);box-shadow:inset 0 0 0 1px var(--ws-line-strong);border-radius:var(--ws-radius-full)">Novembre</span></div>
 ${matches
@@ -577,7 +585,7 @@ ${matches
       [day, sem, hour, adv],
       i,
     ) => `<div style="display:flex;gap:12px;align-items:center;background:var(--ws-surface);border-radius:var(--ws-radius-card);box-shadow:var(--ws-shadow-soft);padding:var(--ws-space-16);margin-bottom:var(--ws-space-16)">
-<span class="numbox ${i === 0 ? 'on' : 'date'}" style="width:52px;height:60px"><span style="font-size:var(--ws-font-size-title-2);line-height:var(--ws-line-height-title-2)">${day}</span><span style="font-size:var(--ws-font-size-label);line-height:var(--ws-line-height-label)">${sem}</span></span>
+<span class="numbox ombre date" style="width:52px;height:60px"><span style="font-size:var(--ws-font-size-title-2);line-height:var(--ws-line-height-title-2)">${day}</span><span style="font-size:var(--ws-font-size-label);line-height:var(--ws-line-height-label)">${sem}</span></span>
 <div><div class="fj" style="font-size:var(--ws-font-size-title-3)">${adv}</div><div style="font-size:var(--ws-font-size-detail);color:var(--ws-text-muted)">${hour} · Stade municipal</div><a href="#" style="color:var(--ws-colored-text);font-weight:600;font-size:var(--ws-font-size-detail);text-underline-offset:3px">Voir la convocation</a></div></div>`,
   )
   .join('')}
@@ -585,12 +593,15 @@ ${matches
 </div>
 <nav style="display:flex;background:var(--ws-chrome);color:var(--ws-on-chrome);height:56px">${[
     'Accueil',
+    'Infos club',
     'Matchs',
-    'Club',
+    'Convocations',
+    'Calendrier',
+    'Menu',
   ]
     .map(
       (o, i) =>
-        `<span class="fj" style="flex:1;display:flex;align-items:center;justify-content:center;font-size:12px;${i === 1 ? 'background:var(--ws-accent);color:var(--ws-on-accent)' : ''}">${o}</span>`,
+        `<span style="flex:1 1 auto;display:flex;align-items:center;justify-content:center;font-family:var(--ws-font-display);font-size:var(--ws-font-size-label);${i === 2 ? 'background:var(--ws-accent);color:var(--ws-on-accent)' : ''}">${o}</span>`,
     )
     .join('')}</nav>
 </div>`
@@ -624,7 +635,7 @@ function signaturesBoard(c: Context): string {
   return page(
     'Signatures',
     'outils',
-    `<p class="note">Les Signatures (ADR 0001, réécrites par l'ADR 0016) sous chaque Thème. Constantes : capitales condensées, chrome foncé et contenu clair, trait oblique devant un titre. De lieu : coin de 24 px sur le chrome, bandes diagonales, ombre dure sous le score. Pente des bandes ${c.css('number.band-slope').replace('.', ',')}, trait incliné de ${c.css('number.band-marker-skew').replace('-', '')}°, ombre dure de ${pixels(c.css('dimension.hard-shadow-x'))} et ${pixels(c.css('dimension.hard-shadow-y'))} px. L'app a son coin et ses bandes ; une page ordinaire du tableau de bord n'a ni l'un ni les autres.</p>
+    `<p class="note">Les Signatures (ADR 0001, réécrites par l'ADR 0016) sous chaque Thème. Constantes : capitales condensées, chrome foncé et contenu clair, trait oblique devant un titre. De lieu : coin de 24 px sur le chrome, bandes diagonales, ombre dure sous le score et, dans l'app, sous les dates, les jours et les deux Boutons de réponse. Pente des bandes ${c.css('number.band-slope').replace('.', ',')}, trait incliné de ${c.css('number.band-marker-skew').replace('-', '')}°, ombre dure de ${pixels(c.css('dimension.hard-shadow-x'))} et ${pixels(c.css('dimension.hard-shadow-y'))} px. L'app a son coin et ses bandes ; une page ordinaire du tableau de bord n'a ni l'un ni les autres.</p>
 <h2>Direction « Club-house » : app et tableau de bord</h2>
 ${byTheme(c, (t) => `${appScreen(t, c)}${dashboardScreen(t, c)}`)}
 <h2>Grandes bandes : le bloc en Affiche (Publication, écran de démarrage)</h2>

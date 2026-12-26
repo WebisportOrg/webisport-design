@@ -16,7 +16,7 @@ Le Calendrier mensuel montre des éléments datés dans le mois qui les contient
 - Le Calendrier peut être la **seconde lecture** d'une liste de l'écran (la [Table](table.md) des entraînements du tableau de bord), sous la même [Barre de filtres](barre-de-filtres.md) ; il peut aussi être la seule vue, comme le Calendrier éditorial de Webigestion. Il ne crée rien seul ; créer un élément est un [Bouton](bouton.md) de l'[En-tête de page](en-tete-de-page.md), pas un clic sur un jour.
 - **Choisir une date** dans un formulaire est le [Champ](champ.md) de type date, jamais ce Composant.
 - **Une seule journée** ou une heure précise à placer ne se montrent pas ici : le Calendrier ne connaît que les jours, pas les heures. Un élément porte son heure dans son titre court s'il le faut.
-- Les sélecteurs de jours et de mois des écrans de match de l'app restent hors inventaire.
+- Dans l'app, on choisit un mois puis un jour dans le [Sélecteur de jours](selecteur-de-jours.md).
 
 ## Anatomie
 

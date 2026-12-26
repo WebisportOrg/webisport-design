@@ -47,23 +47,6 @@
   </div>
 </div>
 
-<!-- exemple jours [ligne, fond] : En aplat, des jours : le jour choisi passe au chrome, sans ombre -->
-<p class="ws-number-box ws-number-box--flat">
-  <span class="ws-visually-hidden">Samedi 19&nbsp;décembre</span>
-  <span class="ws-number-box__value ws-number-box__value--time" aria-hidden="true">19</span>
-  <span class="ws-number-box__value ws-number-box__value--weekday" aria-hidden="true">sam.</span>
-</p>
-<p class="ws-number-box ws-number-box--flat ws-number-box--chrome">
-  <span class="ws-visually-hidden">Dimanche 20&nbsp;décembre, jour choisi</span>
-  <span class="ws-number-box__value ws-number-box__value--time" aria-hidden="true">20</span>
-  <span class="ws-number-box__value ws-number-box__value--weekday" aria-hidden="true">dim.</span>
-</p>
-<p class="ws-number-box ws-number-box--flat">
-  <span class="ws-visually-hidden">Lundi 21&nbsp;décembre</span>
-  <span class="ws-number-box__value ws-number-box__value--time" aria-hidden="true">21</span>
-  <span class="ws-number-box__value ws-number-box__value--weekday" aria-hidden="true">lun.</span>
-</p>
-
 <!-- exemple etats [fond] : Match nul, score inconnu, chargement -->
 <!-- Match nul : aucune Boîte au chrome -->
 <div>
@@ -97,7 +80,7 @@
   </div>
 </div>
 
-<!-- exemple app [app, fond] : Dans l’app, l’ombre dure va sous le score seulement -->
+<!-- exemple app [app, fond] : Dans l’app, l’ombre dure va sous le score et sous les dates : carte de match, vignette de l’Accueil -->
 <div class="ws-card">
   <div>
     <p class="ws-visually-hidden">FC Exemple 4, A.S. Port-Lavande 1</p>
@@ -113,7 +96,7 @@
   <div>
     <p class="ws-visually-hidden">Dimanche 20&nbsp;décembre, 12&nbsp;h&nbsp;30, FC Exemple contre A.S. Port-Lavande</p>
     <div class="ws-match ws-match--date" aria-hidden="true">
-      <span class="ws-number-box ws-number-box--flat" aria-hidden="true">
+      <span class="ws-number-box ws-number-box--date" aria-hidden="true">
         <span class="ws-number-box__value ws-number-box__value--day">20</span>
         <span class="ws-number-box__value ws-number-box__value--weekday">dim.</span>
         <span class="ws-number-box__value ws-number-box__value--time">12&nbsp;h&nbsp;30</span>
@@ -125,3 +108,14 @@
     </div>
   </div>
 </div>
+<article class="ws-card ws-thumbnail">
+  <div class="ws-thumbnail__image" aria-hidden="true"><span class="ws-icon ws-icon--image"></span></div>
+  <div class="ws-thumbnail__body">
+    <p class="ws-visually-hidden">Samedi 12&nbsp;décembre, 8&nbsp;h</p>
+    <span class="ws-number-box ws-number-box--thumbnail" aria-hidden="true">
+      <span class="ws-number-box__value">sam. 12 déc.</span>
+      <span class="ws-number-box__value">8&nbsp;h</span>
+    </span>
+    <h3 class="ws-link__title">Vide-grenier</h3>
+  </div>
+</article>

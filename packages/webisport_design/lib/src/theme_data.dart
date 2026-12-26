@@ -235,8 +235,8 @@ TextStyle _style(String family, double size, double lineHeight, [FontWeight? wei
   color: WsTokens.text,
 );
 
-/// L'échelle de la Gamme Outils (ADR 0005) : Fjalla One pour les titres et les libellés, DM Sans
-/// pour le texte. Les capitales de la Signature 1 se posent par le style, dans le Composant.
+/// L'échelle de la Gamme Outils (ADR 0005) : Fjalla One pour les titres et les petits titres, DM Sans
+/// pour le texte et le libellé d'un contrôle (`labelLarge`, Fiche Bouton). Les capitales de la Signature 1 se posent par le style, dans le Composant.
 TextTheme wsTextTheme() {
   const display = WsTokens.fontDisplay;
   const text = WsTokens.fontText;
@@ -254,7 +254,12 @@ TextTheme wsTextTheme() {
     titleLarge: title2,
     titleMedium: title3,
     titleSmall: label,
-    labelLarge: label,
+    labelLarge: _style(
+      text,
+      WsTokens.fontSizeBodyDense,
+      WsTokens.lineHeightBodyDense,
+      WsTokens.fontWeightSemibold,
+    ),
     labelMedium: label,
     labelSmall: _style(text, WsTokens.fontSizeCaption, WsTokens.lineHeightCaption),
     bodyLarge: _style(text, WsTokens.fontSizeBody, WsTokens.lineHeightBody),
@@ -263,14 +268,55 @@ TextTheme wsTextTheme() {
   );
 }
 
+/// Le survol et l'appui, que la Fiche Bouton rend de même.
+bool _isActive(Set<WidgetState> states) =>
+    !states.contains(WidgetState.disabled) &&
+    (states.contains(WidgetState.hovered) || states.contains(WidgetState.pressed));
+
+/// L'habillage commun des Boutons (Fiche Bouton) : une forme, une cible, un libellé, et le désactivé
+/// sans opacité. Le tireté du désactivé, que Material ne sait pas tracer, revient au widget.
+ButtonStyle _buttonStyle({
+  required TextStyle? label,
+  required Color foreground,
+  Color? background,
+  Color? active,
+}) => ButtonStyle(
+  backgroundColor: WidgetStateProperty.resolveWith(
+    (states) => switch (states) {
+      _ when states.contains(WidgetState.disabled) => WsTokens.background,
+      _ when _isActive(states) => active ?? background,
+      _ => background,
+    },
+  ),
+  foregroundColor: WidgetStateProperty.resolveWith(
+    (states) => states.contains(WidgetState.disabled) ? WsTokens.textMuted : foreground,
+  ),
+  // Le voile de Material changerait les fonds de la Fiche.
+  overlayColor: const WidgetStatePropertyAll(Color(0x00000000)),
+  // Sans ce voile, le focus se voit par un filet ; l'anneau double revient au widget.
+  side: WidgetStateProperty.resolveWith(
+    (states) => states.contains(WidgetState.focused)
+        ? const BorderSide(color: WsTokens.focus, width: WsTokens.focusWidth)
+        : BorderSide.none,
+  ),
+  elevation: const WidgetStatePropertyAll(0),
+  shape: const WidgetStatePropertyAll(
+    RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(WsTokens.radiusControl))),
+  ),
+  minimumSize: const WidgetStatePropertyAll(Size(WsTokens.targetTouch, WsTokens.targetTouch)),
+  // Un Bouton dont le fond ne change pas souligne son libellé.
+  textStyle: WidgetStateProperty.resolveWith(
+    (states) => active == null && _isActive(states)
+        ? label?.copyWith(decoration: TextDecoration.underline)
+        : label,
+  ),
+);
+
 /// Le `ThemeData` complet d'une app Flutter, sous un Thème résolu ([WsResolvedTheme.webisport] pour
 /// les apps à l'identité Webisport).
 ThemeData wsThemeData(WsResolvedTheme theme) {
   final scheme = wsColorScheme(theme);
   final textTheme = wsTextTheme();
-  const control = RoundedRectangleBorder(
-    borderRadius: BorderRadius.all(Radius.circular(WsTokens.radiusControl)),
-  );
   return ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
@@ -286,32 +332,25 @@ ThemeData wsThemeData(WsResolvedTheme theme) {
       scrolledUnderElevation: 0,
       titleTextStyle: textTheme.titleLarge?.copyWith(color: theme.onChrome),
     ),
-    // Le bouton principal est en aplat de chrome (ADR 0004).
+    // Le principal en aplat de chrome, le secondaire à la Teinte du Thème, sans filet, et le discret en
+    // texte (Fiche Bouton). `FilledButton.tonal` prendrait le chrome : le secondaire est `OutlinedButton`.
     filledButtonTheme: FilledButtonThemeData(
-      style: FilledButton.styleFrom(
-        backgroundColor: theme.chrome,
-        foregroundColor: theme.onChrome,
-        shape: control,
-        minimumSize: const Size(WsTokens.targetTouch, WsTokens.targetTouch),
-        textStyle: textTheme.labelLarge,
+      style: _buttonStyle(
+        label: textTheme.labelLarge,
+        background: theme.chrome,
+        foreground: theme.onChrome,
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        foregroundColor: theme.coloredText,
-        side: BorderSide(color: theme.coloredText),
-        shape: control,
-        minimumSize: const Size(WsTokens.targetTouch, WsTokens.targetTouch),
-        textStyle: textTheme.labelLarge,
+      style: _buttonStyle(
+        label: textTheme.labelLarge,
+        background: theme.themeTint,
+        active: theme.themeTintStrong,
+        foreground: theme.coloredText,
       ),
     ),
     textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(
-        foregroundColor: theme.coloredText,
-        shape: control,
-        minimumSize: const Size(WsTokens.targetTouch, WsTokens.targetTouch),
-        textStyle: textTheme.labelLarge,
-      ),
+      style: _buttonStyle(label: textTheme.labelLarge, foreground: theme.coloredText),
     ),
     cardTheme: const CardThemeData(
       color: WsTokens.surface,
@@ -334,11 +373,11 @@ ThemeData wsThemeData(WsResolvedTheme theme) {
     inputDecorationTheme: const InputDecorationTheme(
       border: OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(WsTokens.radiusControl)),
-        borderSide: BorderSide(color: WsTokens.lineStrong),
+        borderSide: BorderSide(color: WsTokens.fieldBorder),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(WsTokens.radiusControl)),
-        borderSide: BorderSide(color: WsTokens.lineStrong),
+        borderSide: BorderSide(color: WsTokens.fieldBorder),
       ),
     ),
   );

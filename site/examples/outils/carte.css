@@ -18,6 +18,11 @@
   border-color: var(--ws-colored-text);
 }
 
+/* Au bord vif, dans l'app seulement : une publication, une actualité, un projet. */
+.ws-card--edge {
+  border-top: 4px solid var(--ws-theme-mark);
+}
+
 .ws-card__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

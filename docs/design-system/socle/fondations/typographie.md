@@ -83,6 +83,10 @@ Qui prend quoi, dans les Outils :
 | Titre de Carte, nom d'équipe, question d'une Confirmation, titre d'un État vide | Titre 3, 19/24 px, partout<!-- provenance:debut --> : le 17 px n'existe plus<!-- provenance:fin --> |
 | En-tête de Table, titre de groupe, Compteur | petites capitales, Fjalla One 13/16 px |
 | Libellé d'un contrôle, d'un Statut ou d'une Étiquette | DM Sans 14/20 px, en casse normale |
+| Libellé d'une destination de l'app | Fjalla One 13/16 px, en casse normale : la police étroite fait tenir six destinations |
+| « Présent » et « Absent », dans l'app | Fjalla One 19/24 px, en casse normale : les seuls Boutons hors de DM Sans |
+| Entrée du Menu de l'app | Titre 3, 19/24 px |
+| Mois et jour du Sélecteur de jours de l'app | Fjalla One, 13/16 px en capitales pour le mois ; 16/24 px pour le jour, à la taille du corps |
 | Texte d'une Table | DM Sans 14/20 px |
 | Nom d'une personne dans une Table | le corps, DM Sans 16/24 px |
 | Information secondaire sous ce nom (un numéro, une date) | DM Sans 13/18 px |

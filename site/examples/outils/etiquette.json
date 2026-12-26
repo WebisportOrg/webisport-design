@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Services",
+    "color": "#e02f2f",
+    "ink": "#ffffff"
+  },
+  {
+    "name": "Restauration",
+    "color": "#8421e0",
+    "ink": "#ffffff"
+  },
+  {
+    "name": "Loisirs",
+    "color": "#7bd63c",
+    "ink": "#15191e"
+  },
+  {
+    "name": "Santé",
+    "color": "#2f7fbf",
+    "ink": "#000000"
+  }
+]

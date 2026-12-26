@@ -2767,26 +2767,13 @@
 
 <!-- exemple app [app, bord, fond, hauteur 700] : Dans l’app, la liste : une colonne de lignes, filtrée par des Puces -->
 <div class="ws-app">
-  <header class="ws-app__chrome">
-    <div class="ws-app__tools">
-      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon" aria-label="Revenir à l’accueil">
-        <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
-      </button>
-      <div class="ws-app__actions">
-        <button type="button" class="ws-button ws-button--on-chrome ws-button--icon" aria-label="Ouvrir les notifications">
-          <span class="ws-icon ws-icon--notifications" aria-hidden="true"></span>
-        </button>
-      </div>
-    </div>
+  <header class="ws-app__chrome ws-app__chrome--detail">
+    <button type="button" class="ws-button ws-button--on-chrome ws-button--icon" aria-label="Revenir à l’accueil">
+      <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+    </button>
     <h1 class="ws-app__title">Licences</h1>
-    <svg class="ws-page-header__bands" viewBox="0 0 96 70" aria-hidden="true">
-      <g class="ws-page-header__accent"><path d="M3.8 8.4 55.7 24" /><path d="M67.7 27.6h.01" /></g>
-      <path d="M13.4 34.3 67.2 50.4" /><path d="M79.2 54h.01" />
-      <path d="M3.8 60.2 61.4 77.5" /><path d="M73.4 81.1h.01" />
-    </svg>
   </header>
   <main class="ws-app__main">
-    <span class="ws-crest ws-crest--straddling ws-app__crest"><img src="{{identite.image}}" alt="{{identite.alt}}" /></span>
     <div class="ws-filter-chips ws-filter-chips--single" role="group" aria-label="Filtrer par état">
       <div class="ws-filter-chips__list">
         <button type="button" class="ws-filter-chip" aria-pressed="true">
@@ -2860,8 +2847,14 @@
         </a>
       </li>
       <li>
+        <a class="ws-app__destination" href="/infos">
+          <span class="ws-icon ws-icon--campaign" aria-hidden="true"></span>
+          <span>Infos club</span>
+        </a>
+      </li>
+      <li>
         <a class="ws-app__destination" href="/matchs">
-          <span class="ws-icon ws-icon--terrain" aria-hidden="true"></span>
+          <span class="ws-icon ws-icon--sports_soccer" aria-hidden="true"></span>
           <span>Matchs</span>
         </a>
       </li>
@@ -2872,12 +2865,16 @@
         </a>
       </li>
       <li>
-        <a class="ws-app__destination" href="/messages">
-          <span class="ws-icon ws-icon--chat" aria-hidden="true"></span>
-          <span class="ws-visually-hidden">Messages, 2 non lus</span>
-          <span aria-hidden="true">Messages</span>
-          <span class="ws-counter ws-counter--on-chrome" aria-hidden="true">2</span>
+        <a class="ws-app__destination" href="/calendrier">
+          <span class="ws-icon ws-icon--calendar_month" aria-hidden="true"></span>
+          <span>Calendrier</span>
         </a>
+      </li>
+      <li>
+        <button type="button" class="ws-app__destination" aria-haspopup="dialog">
+          <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+          <span>Menu</span>
+        </button>
       </li>
     </ul>
   </nav>
@@ -2885,26 +2882,13 @@
 
 <!-- exemple app-fiche [app, bord, fond, hauteur 700] : Dans l’app, la fiche : un écran poussé, son retour dans le chrome -->
 <div class="ws-app">
-  <header class="ws-app__chrome">
-    <div class="ws-app__tools">
-      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon" aria-label="Revenir aux licences">
-        <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
-      </button>
-      <div class="ws-app__actions">
-        <button type="button" class="ws-button ws-button--on-chrome ws-button--icon" aria-label="Ouvrir les notifications">
-          <span class="ws-icon ws-icon--notifications" aria-hidden="true"></span>
-        </button>
-      </div>
-    </div>
+  <header class="ws-app__chrome ws-app__chrome--detail">
+    <button type="button" class="ws-button ws-button--on-chrome ws-button--icon" aria-label="Revenir aux licences">
+      <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+    </button>
     <h1 class="ws-app__title">Licence</h1>
-    <svg class="ws-page-header__bands" viewBox="0 0 96 70" aria-hidden="true">
-      <g class="ws-page-header__accent"><path d="M3.8 8.4 55.7 24" /><path d="M67.7 27.6h.01" /></g>
-      <path d="M13.4 34.3 67.2 50.4" /><path d="M79.2 54h.01" />
-      <path d="M3.8 60.2 61.4 77.5" /><path d="M73.4 81.1h.01" />
-    </svg>
   </header>
   <main class="ws-app__main">
-    <span class="ws-crest ws-crest--straddling ws-app__crest"><img src="{{identite.image}}" alt="{{identite.alt}}" /></span>
     <section class="ws-card" aria-labelledby="fiche">
       <div class="ws-record__identity">
         <div class="ws-record__who">
@@ -2982,8 +2966,14 @@
         </a>
       </li>
       <li>
+        <a class="ws-app__destination" href="/infos">
+          <span class="ws-icon ws-icon--campaign" aria-hidden="true"></span>
+          <span>Infos club</span>
+        </a>
+      </li>
+      <li>
         <a class="ws-app__destination" href="/matchs">
-          <span class="ws-icon ws-icon--terrain" aria-hidden="true"></span>
+          <span class="ws-icon ws-icon--sports_soccer" aria-hidden="true"></span>
           <span>Matchs</span>
         </a>
       </li>
@@ -2994,12 +2984,16 @@
         </a>
       </li>
       <li>
-        <a class="ws-app__destination" href="/messages">
-          <span class="ws-icon ws-icon--chat" aria-hidden="true"></span>
-          <span class="ws-visually-hidden">Messages, 2 non lus</span>
-          <span aria-hidden="true">Messages</span>
-          <span class="ws-counter ws-counter--on-chrome" aria-hidden="true">2</span>
+        <a class="ws-app__destination" href="/calendrier">
+          <span class="ws-icon ws-icon--calendar_month" aria-hidden="true"></span>
+          <span>Calendrier</span>
         </a>
+      </li>
+      <li>
+        <button type="button" class="ws-app__destination" aria-haspopup="dialog">
+          <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+          <span>Menu</span>
+        </button>
       </li>
     </ul>
   </nav>

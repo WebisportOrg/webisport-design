@@ -23,12 +23,14 @@ Le Titre de section nomme une partie d'un écran (« En retard », « Cette sema
 1. **Trait oblique** : un trait debout de 5 × 16 px, incliné de 18°, en aplat `theme-mark`, centré sur la hauteur des capitales de la première ligne. Sa géométrie est celle de la Fondation Signatures (rôles `band-marker-width`, `band-marker-height` et `band-marker-skew`), jamais redessinée. Écart de `space-8` avec le titre.
 2. **Titre** : en Fjalla One (`font-display`), capitales par le style, interlettrage nul, en `text` ; sa taille dépend de la variante. Il passe à la ligne sous lui-même, jamais sous le trait.
 3. **Complément** (facultatif) : à droite, aligné sur la première ligne, un compte de ce que contient la section (« 5 »), en Fjalla One avec `tnum`, à la taille du titre, en `text` (règle `aligned-figures`).
-4. **Action** (facultative) : à droite, à la place du compte ou après lui. C'est un petit [Bouton](bouton.md) secondaire, compact sur le web (« Modifier »), un [Lien](lien.md) si elle mène ailleurs (« Voir tous les paiements »), ou le déclencheur d'un [Menu](menu.md) (« Gérer la Demo »). Jamais un Bouton principal.
+4. **Action** (facultative) : à droite, à la place du compte ou après lui. C'est un petit [Bouton](bouton.md) secondaire, compact sur le web (« Modifier »), un [Lien](lien.md) si elle mène ailleurs (« Voir tous les paiements »), ou le déclencheur d'un [Menu](menu.md) (« Gérer la Demo »). Jamais un Bouton principal. **Dans l'app**, ce qui mène à la suite de la section est « Voir plus », un Bouton secondaire de 48 px, sur la ligne du titre (#99) ; sur le web, c'est toujours un Lien.
 5. **Numéro** (facultatif) : devant le trait, à `space-8`, le repère de l'étape, un disque de 28 px à `theme-tint` avec le numéro en `colored-text`, Fjalla One `font-size-label`. Seulement devant les sections d'un [Formulaire en sections](../modeles/formulaire-en-sections.md), où il répond à la liste des [Étapes](etapes.md).
 
 <!-- exemple titre-de-section:ecran -->
 
 <!-- exemple titre-de-section:actions -->
+
+<!-- exemple titre-de-section:voir-plus -->
 
 <!-- exemple titre-de-section:numero -->
 
@@ -53,7 +55,7 @@ Le Titre de section n'est pas interactif : il n'a qu'un état, le repos, mesuré
 
 - Le trait et le titre ne bougent jamais ; aucune entrée en scène (`fade-in-on-entry`).
 - Le titre passe à la ligne autant qu'il le faut, à toute taille de texte ; le compte et l'action restent alignés sur sa première ligne.
-- En colonne étroite, l'action passe sous le titre, par la requête de conteneur de la Carte ou de la section.
+- En colonne étroite, l'action passe sous le titre, par la requête de conteneur de la Carte ou de la section. **« Voir plus », dans l'app, y reste** : le titre long passe à la ligne à côté de lui. Le Bouton se centre sur la première ligne du titre, sans la pousser.
 
 <!-- exemple titre-de-section:app -->
 
@@ -63,6 +65,7 @@ Le Titre de section n'est pas interactif : il n'a qu'un état, le repos, mesuré
 - **Règle** · Floor · lint `uppercase-in-source` : le titre s'écrit en casse normale dans la source ; les capitales viennent du style.
 - **Règle** · Reflex · relecture `colored-title-word` : aucun mot du titre mis en valeur par la couleur, la graisse ou un surlignage.
 - **Règle** · Floor · relecture `spaced-capitals` : les capitales du titre gardent un interlettrage nul.
+- **Règle** · Reflex · relecture `button-label` : « Voir plus » s'écrit seul, et son nom accessible commence par lui puis reprend le titre (« Voir plus : Projets solidaires »).
 - **Règle** · Reflex · relecture : le compte se lit avec ce qu'il compte (« 5 actions ») par un texte masqué, sans l'écrire à l'écran.
 
 ## Accessibilité
@@ -89,6 +92,7 @@ Le Titre de section n'est pas interactif : il n'a qu'un état, le repos, mesuré
 - **À éviter** · Floor · lint `uppercase-in-source` : `title.toUpperCase()` dans le widget, comme `ChapterWidget` aujourd'hui.
 - **À faire** · Floor · relecture `decorative-not-hidden` : masquer le trait aux technologies d'assistance.
 - **À éviter** · Reflex · relecture `bands-misused` : un groupe de bandes à la place du trait, ou sous le titre.
+- **À éviter** · Reflex · relecture `button-or-link` : « Voir plus » en Bouton dans le tableau de bord ; c'est un Lien, qui nomme ce qu'il ouvre (« Voir tous les paiements »).
 - **À faire** · Finish · relecture `heading-levels` : un `h2` sous l'En-tête de page, un `h3` dans une Carte de cette section.
 - **À éviter** · Reflex · relecture `accent-is-rare` : le trait à `accent` sur un fond clair ; un accent quasi blanc y disparaît, `theme-mark` règle le cas.
 - **À éviter** · Reflex · relecture : changer la couleur du trait pour dire un état (« En retard » en `error`) ; l'état passe par un Statut.
@@ -115,6 +119,7 @@ Le Titre de section n'est pas interactif : il n'a qu'un état, le repos, mesuré
 | `band-marker-width` | 5 px | la largeur du trait |
 | `band-marker-height` | 16 px | la hauteur du trait |
 | `band-marker-skew` | -18 | l'inclinaison du trait, en degrés |
+| `target-touch` | 48 px | la hauteur de « Voir plus », dans l'app |
 | `space-8` | 8 px | entre le numéro, le trait et le titre |
 | `space-12` | 12 px | sous le titre |
 | `space-32` | 32 px | au-dessus d'un titre d'écran |

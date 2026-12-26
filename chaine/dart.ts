@@ -1,11 +1,12 @@
 // Les constantes Dart du paquet `webisport_design` (ADR 0006, récits 12 et 17). Katalyx n'a aucun
-// émetteur Dart : celui-ci est neuf. Deux fichiers :
+// émetteur Dart : celui-ci est neuf. Trois fichiers :
 // - `tokens.g.dart` : `WsTokens`, les rôles de la Gamme Outils (les apps Flutter en sont), et
 //   `WsWebisportTheme`, les rôles de marque de l'identité Webisport (le contexte `webisport` du
 //   modifier `club`). Le `ThemeData` du ticket #17 les lit ; un Club fournit les siens par son
 //   Thème résolu, jamais par ce fichier ;
 // - `museum_decor.g.dart` : `WsMuseumDecor`, le Décor du Musée, sous un nom qui l'isole. C'est sa
-//   seule sortie : il n'existe pas sur le web.
+//   seule sortie : il n'existe pas sur le web ;
+// - `glyphs.g.dart` : `WsGlyphs`, les chemins des glyphes métier livrés dans `icones/`.
 // Toutes les couleurs sortent en `Color(0xAARRGGBB)`, depuis le hex `srgb` de la source et son
 // alpha : `FF` pour une couleur opaque, l'alpha arrondi sur 255 pour un calque translucide (le voile,
 // le relief doux).
@@ -18,6 +19,9 @@ import {
   tokensOf,
   unhandledType,
 } from './lire.ts'
+
+/** Le nom du paquet Dart, préfixe de ses polices et de ses assets dans une app. */
+const DART_PACKAGE_NAME = 'webisport_design'
 
 const HEADER =
   '// Généré par `pnpm design:tokens` depuis tokens/ (ADR 0006) : ne pas modifier à la main.'
@@ -49,7 +53,9 @@ function constant(j: Token): string | undefined {
     case 'fontWeight':
       return `static const FontWeight ${name} = FontWeight.w${j.valeur};`
     case 'fontFamily':
-      return `static const String ${name} = '${j.valeur[0]}';`
+      // Flutter enregistre la police d'un paquet sous ce préfixe chez qui l'emploie : un nom nu ne
+      // trouve rien, sans erreur (#99).
+      return `static const String ${name} = 'packages/${DART_PACKAGE_NAME}/${j.valeur[0]}';`
     case 'duration': {
       const m = j.valeur
       const ms = m.unit === 's' ? m.value * 1000 : m.value
@@ -120,6 +126,25 @@ export function decorDart(source: Source): string {
       'Les matières de la visite spatiale du Musée, hors des rôles de la Gamme Outils.',
       tokens.filter((j) => isDecor(j.nom)),
     ),
+    '',
+  ].join('\n')
+}
+
+/** Les glyphes métier du paquet Dart : un chemin d'asset par tracé, `-plein` devenant `Filled`. */
+export function glyphsDart(files: string[]): string {
+  const lines = files.map((file) => {
+    const name = file.replace(/\.svg$/, '')
+    const filled = name.endsWith('-plein')
+    const base = camel(name.replace(/-plein$/, ''))
+    return `  static const String ${base}${filled ? 'Filled' : ''} = 'packages/${DART_PACKAGE_NAME}/icones/${file}';`
+  })
+  return [
+    HEADER.replace('tokens/', 'assets/icones/'),
+    '/// Les glyphes métier, sur la grille de Material Symbols Rounded : au contour, et en plein pour',
+    "/// l'état actif. Des chemins d'asset SVG, à donner tels quels à `SvgPicture.asset`.",
+    'abstract final class WsGlyphs {',
+    ...lines,
+    '}',
     '',
   ].join('\n')
 }

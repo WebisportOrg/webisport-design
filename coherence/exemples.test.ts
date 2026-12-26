@@ -90,7 +90,7 @@ describe('exemples : les balises des Fiches et leurs fragments', () => {
     })
     expect(checkExamples(doc)).toEqual([
       'site/examples/outils/bouton.html:5 : l’exemple « variantes » est écrit deux fois',
-      'site/examples/outils/bouton.html:7 : option « tablette » inconnue (ligne, grille, chrome, fond, bord, app, telephone, large, largeur <px>, hauteur <px>)',
+      'site/examples/outils/bouton.html:7 : option « tablette » inconnue (ligne, grille, chrome, fond, bord, app, telephone, large, largeur <px>, hauteur <px>, texte <pour cent>)',
       'site/examples/outils/bouton.html:9 : ouverture mal formée, attendu <!-- exemple <nom> [options] : <titre> --> : <!-- exemple sans titre -->',
       'site/examples/outils/bouton.html : aucune Fiche ne cite l’exemple « tailles »',
       'site/examples/outils/bouton.html : aucune Fiche ne cite l’exemple « app »',

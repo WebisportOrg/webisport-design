@@ -5,7 +5,8 @@
 // Ce qu'elle refuse d'une ombre, à n'importe quelle couche :
 // - un flou écrit à la main, en dur, en `calc()` ou en cran d'espacement ;
 // - une ombre dure à une couleur qui dit quelque chose : un sujet, un classement ou le Club.
-// Ce qu'elle laisse passer : le relief doux et l'ombre dure par leur jeton, l'ombre dure en
+// Ce qu'elle laisse passer : le relief doux et l'ombre dure par leur jeton (celle de « Présent »,
+// `shadow-hard-success`, est la seule à la couleur d'un sujet, et ne passe que par lui), l'ombre dure en
 // `shadow-color` (`hard-shadow-misused` la juge à la relecture), un anneau (un étalement sans
 // décalage ni flou) et un filet intérieur (`inset`, sans flou), quelle que soit leur couleur, et un
 // flou nul.
@@ -61,7 +62,7 @@ const CLASS = String.raw`(?:^|\s)(?:[\w-]+:)*`
 const ARBITRARY_SHADOW = String.raw`${CLASS}\[?(?:[\w-]+-)?shadow(?:-\[|:)`
 
 /** Une ombre décalée, par son jeton ou en classe arbitraire, sans `inset`. */
-const OFFSET_SHADOW = String.raw`shadow-(?:(?:hard|soft)(?:\s|$)|\[(?:[^\]\s]*,_?)?(?:${OFFSET}_${LENGTH}|${LENGTH}_${OFFSET})(?:_${LENGTH}){0,2}(?:_(?:var\([^()]*\)|#[0-9a-fA-F]+))?[,\]])`
+const OFFSET_SHADOW = String.raw`shadow-(?:(?:hard(?:-success)?|soft)(?:\s|$)|\[(?:[^\]\s]*,_?)?(?:${OFFSET}_${LENGTH}|${LENGTH}_${OFFSET})(?:_${LENGTH}){0,2}(?:_(?:var\([^()]*\)|#[0-9a-fA-F]+))?[,\]])`
 /** La classe qui donne à une ombre la couleur d'un sujet. */
 const COLOR_CLASS = String.raw`shadow-(?:${ROLE}|\[color:${ROLE_COLOR}\]|\(color:--(?:ws|color)-${ROLE}\))(?:/\S+)?(?:\s|$)`
 /** Un anneau, un filet intérieur ou une ombre inconnue : la couleur est peut-être la sienne. */

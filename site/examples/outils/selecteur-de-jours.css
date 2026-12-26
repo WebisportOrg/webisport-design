@@ -1,0 +1,103 @@
+/* Deux rangées discrètes, dans une zone à toucher plus grande que leur dessin. */
+.ws-day-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Chaque rangée défile seule, jusqu'aux bords de l'écran. */
+:is(.ws-day-picker__months, .ws-day-picker__days) {
+  display: flex;
+  align-items: center;
+  margin-inline: calc(-1 * var(--ws-space-16));
+  padding-inline: var(--ws-space-16);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ws-day-picker__months {
+  gap: var(--ws-space-8);
+}
+
+.ws-day-picker__days {
+  justify-content: space-between;
+}
+
+:is(.ws-day-picker__month, .ws-day-picker__day) {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: var(--ws-target-touch);
+  min-height: var(--ws-target-touch);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ws-radius-control);
+  background: none;
+  font-family: var(--ws-font-display);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+/* L'anneau reste dans la rangée, qui rogne ce qui dépasse. */
+:is(.ws-day-picker__month, .ws-day-picker__day):focus-visible {
+  outline-offset: calc(-1 * var(--ws-focus-width));
+}
+
+.ws-day-picker__month span {
+  display: grid;
+  place-items: center;
+  min-height: 30px;
+  padding-inline: var(--ws-space-16);
+  border: 1px solid var(--ws-colored-text);
+  border-radius: var(--ws-radius-full);
+  color: var(--ws-colored-text);
+  font-size: var(--ws-font-size-label);
+  line-height: var(--ws-line-height-label);
+  text-transform: uppercase;
+}
+
+.ws-day-picker__year {
+  flex: none;
+  display: flex;
+  align-items: center;
+  color: var(--ws-text-muted);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-label);
+  line-height: var(--ws-line-height-label);
+}
+
+.ws-day-picker__year .ws-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Un jour sans élément est gris ; il se choisit quand même. */
+.ws-day-picker__day span {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 30px;
+  border: 1px solid transparent;
+  border-radius: var(--ws-radius-control);
+  background: var(--ws-line);
+  box-shadow: var(--ws-shadow-hard);
+  color: var(--ws-text-muted);
+  font-size: var(--ws-font-size-body);
+  line-height: var(--ws-line-height-body);
+}
+
+.ws-day-picker__day--filled span {
+  background: var(--ws-surface);
+  color: var(--ws-colored-text);
+}
+
+:is(.ws-day-picker__month, .ws-day-picker__day):active span {
+  background: var(--ws-theme-tint);
+  color: var(--ws-colored-text);
+}
+
+:is(.ws-day-picker__month, .ws-day-picker__day)[aria-pressed="true"] span {
+  border-color: var(--ws-chrome);
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
+}

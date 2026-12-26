@@ -3,6 +3,11 @@
 @import "./barre-de-progression.css";
 @import "./liste-de-lignes.css";
 @import "./annonce.css";
+@import "./fenetre.css";
+@import "./selecteur-de-jours.css";
+@import "./decompte-des-presences.css";
+@import "./boite-de-chiffres.css";
+@import "./etat-vide.css";
 
 /* --- Web : le chrome à gauche, le contenu clair à côté ------------------------------------------- */
 
@@ -134,80 +139,177 @@
   line-height: var(--ws-line-height-body);
 }
 
-/* Il descend sous le coin du contenu. */
+/* Il reste en place : le titre à droite, puis l'Écusson et les boutons à cheval sur la limite du
+   contenu, qu'une bande claire prolonge. Le contenu passe dessous, jamais sous l'Écusson. */
 .ws-app__chrome {
+  --app-band: calc(var(--ws-radius-corner) + var(--ws-space-12));
+  position: sticky;
+  z-index: 1;
+  top: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: var(--ws-space-8) var(--ws-space-16);
-  padding: var(--ws-space-8) var(--ws-space-16) calc(var(--ws-space-48) + var(--ws-radius-corner));
+  padding: var(--ws-space-8) var(--ws-space-16) calc(var(--ws-space-48) + var(--app-band));
   background: var(--ws-chrome);
   color: var(--ws-on-chrome);
 }
 
-/* Le retour à gauche, les actions de l'écran à droite. */
-.ws-app__tools {
-  grid-column: 1 / -1;
-  display: flex;
-  min-height: var(--ws-target-touch);
-  margin-inline: calc(-1 * var(--ws-space-12));
-}
-
-.ws-app__actions {
-  display: flex;
-  margin-left: auto;
-}
-
-.ws-app__tools .ws-button--on-chrome {
-  border-color: transparent;
+/* La bande claire, et le coin haut droit du contenu. */
+.ws-app__chrome::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--app-band);
+  border-radius: 0 var(--ws-radius-corner) 0 0;
+  background: var(--ws-background);
 }
 
 .ws-app__title {
-  align-self: start;
+  margin: 0;
   font-family: var(--ws-font-display);
   font-size: var(--ws-font-size-title-1);
   font-weight: var(--ws-font-weight-regular);
   line-height: var(--ws-line-height-title-1);
   overflow-wrap: anywhere;
+  text-align: end;
   text-transform: uppercase;
 }
 
+/* Sous le titre, à droite, rognées par le contenu. */
+.ws-app__chrome .ws-page-header__bands {
+  position: absolute;
+  right: var(--ws-space-16);
+  bottom: calc(var(--app-band) + var(--ws-space-48) - 70px);
+}
+
+/* Centrée sur la limite du chrome et du contenu. */
+.ws-app__straddle {
+  position: absolute;
+  z-index: 1;
+  inset: auto var(--ws-space-16) var(--app-band);
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-8);
+  translate: 0 50%;
+}
+
+.ws-app__crest {
+  --crest-size: 44px;
+  --crest-margin: var(--ws-space-8);
+  margin-inline: calc(-1 * var(--ws-space-4)) var(--ws-space-4);
+}
+
+.ws-app__create {
+  margin-left: auto;
+}
+
+/* Un écran de détail : le retour, puis le titre ; ni Écusson, ni bandes. */
+.ws-app__chrome--detail {
+  --app-band: var(--ws-radius-corner);
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-4);
+  padding: var(--ws-space-8) var(--ws-space-16) calc(var(--ws-space-8) + var(--app-band))
+    var(--ws-space-4);
+}
+
+.ws-app__chrome--detail .ws-app__title {
+  text-align: start;
+}
+
+.ws-app__chrome--detail .ws-button--on-chrome {
+  flex: none;
+  border-color: transparent;
+}
+
 .ws-app__main {
-  position: relative;
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--ws-space-16);
-  margin-top: calc(-1 * var(--ws-radius-corner));
-  padding: var(--ws-space-16);
-  border-radius: 0 var(--ws-radius-corner) 0 0;
+  padding: var(--ws-space-12) var(--ws-space-16) var(--ws-space-16);
+}
+
+/* Ce qui prend le focus ne reste ni sous l'en-tête, ni sous la barre. */
+.ws-app__main :focus-visible {
+  scroll-margin-block: calc(
+      var(--ws-line-height-title-1) +
+      2 *
+      var(--ws-space-48) +
+      var(--ws-space-8)
+    )
+    calc(var(--ws-target-touch) + var(--ws-space-32));
+}
+
+/* Le nom de l'enfant, dans son cadre. */
+.ws-app__for {
+  flex: 1 1 100%;
+  display: grid;
+  margin: 0;
+  padding: var(--ws-space-8) var(--ws-space-12);
+  border-radius: var(--ws-radius-control);
   background: var(--ws-background);
 }
 
-/* À cheval, à gauche. Il appartient au contenu, et part avec lui. */
-.ws-app__crest {
-  margin-top: calc(-1 * var(--ws-space-16));
+.ws-app__for strong {
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-3);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: var(--ws-line-height-title-3);
+}
+
+.ws-app .ws-card__footer > :is(.ws-answer, .ws-attendance-count) {
+  flex: 1 1 100%;
+}
+
+.ws-app .ws-card__footer > .ws-status {
+  align-self: center;
+  margin-right: auto;
 }
 
 .ws-app__nav {
-  position: sticky;
-  bottom: 0;
   background: var(--ws-chrome);
   color: var(--ws-on-chrome);
 }
 
+:is(.ws-app > .ws-app__nav, .ws-app__bottom) {
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+}
+
+/* Une ligne ; puis deux rangées de trois, et trois de deux, dès qu'un libellé ne tient plus. Les seuils
+   se comptent en `em`, à la taille du libellé : ils suivent la largeur de l'écran comme le texte agrandi. */
+.ws-app__nav {
+  container-type: inline-size;
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-label);
+  line-height: var(--ws-line-height-label);
+}
+
 .ws-app__destinations {
   display: flex;
-  gap: var(--ws-space-4);
+  flex-wrap: wrap;
+  gap: var(--ws-space-4) 0;
   margin: 0;
-  padding: var(--ws-space-8) var(--ws-space-8) max(var(--ws-space-8), env(safe-area-inset-bottom));
+  padding: var(--ws-space-8) var(--ws-space-4) max(var(--ws-space-8), env(safe-area-inset-bottom));
   list-style: none;
 }
 
-.ws-app__destinations li {
-  flex: 1 1 0;
-  min-width: min-content;
+.ws-app__destinations > li {
+  flex: 1 1 auto;
+  min-width: max-content;
+}
+
+@container (max-width: 26.1em) {
+  .ws-app__destinations > li {
+    flex-basis: 26%;
+  }
+}
+
+@container (max-width: 13em) {
+  .ws-app__destinations > li {
+    flex-basis: 40%;
+  }
 }
 
 .ws-app__destination {
@@ -216,14 +318,22 @@
   justify-items: center;
   align-content: center;
   gap: var(--ws-space-2);
+  width: 100%;
+  min-width: var(--ws-target-touch);
   min-height: var(--ws-target-touch);
   padding: var(--ws-space-4);
+  border: 0;
   border-radius: var(--ws-radius-control);
+  background: none;
   color: inherit;
-  font-size: var(--ws-font-size-detail);
-  font-weight: var(--ws-font-weight-semibold);
-  line-height: var(--ws-line-height-detail);
+  font: inherit;
   text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ws-app__destination:active {
+  background: var(--ws-chrome-veil);
 }
 
 .ws-app__destination .ws-icon {
@@ -241,4 +351,225 @@
   position: absolute;
   top: 0;
   left: calc(50% + var(--ws-space-4));
+}
+
+/* Le Bouton flottant, au-dessus de la barre ; la fin du contenu lui laisse sa place. */
+.ws-app__bottom .ws-button--floating {
+  position: absolute;
+  right: var(--ws-space-16);
+  bottom: calc(100% + var(--ws-space-16));
+}
+
+.ws-app:has(.ws-button--floating) .ws-app__main {
+  padding-bottom: calc(var(--ws-target-touch) + var(--ws-space-8) + var(--ws-space-32));
+}
+
+/* Le grand écran : la barre passe à gauche, étroite, et la liste se pose à côté de sa fiche. */
+@media (min-width: 800px) {
+  .ws-app {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .ws-app > :is(.ws-app__chrome, main) {
+    grid-column: 2;
+  }
+
+  /* Sur un écran de détail, la barre quitte le bas, et le Bouton flottant y reste. */
+  .ws-app__bottom {
+    display: contents;
+  }
+
+  .ws-app__bottom .ws-button--floating {
+    position: fixed;
+    bottom: var(--ws-space-16);
+  }
+
+  .ws-app :is(.ws-app__nav, .ws-app__bottom > .ws-app__nav) {
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    grid-area: 1 / 1 / -1 / 2;
+    display: grid;
+    align-content: center;
+    height: 100dvh;
+    overflow-y: auto;
+    container-type: normal;
+  }
+
+  .ws-app__destinations {
+    flex-flow: column;
+    gap: var(--ws-space-16);
+    min-width: 96px;
+    padding: var(--ws-space-8);
+  }
+
+  .ws-app__destinations > li {
+    flex-basis: auto;
+  }
+
+  /* La liste et sa fiche défilent chacune seule, sous l'en-tête. */
+  .ws-app:has(.ws-app__main--pair) {
+    height: 100dvh;
+  }
+
+  .ws-app__main--pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: stretch;
+    gap: 0;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .ws-app__pane {
+    min-height: 0;
+    padding: var(--ws-space-12) var(--ws-space-24) var(--ws-space-24);
+    overflow-y: auto;
+  }
+
+  .ws-app__pane + .ws-app__pane {
+    border-left: 1px solid var(--ws-line);
+  }
+
+  .ws-app__pane:focus-visible {
+    outline-offset: calc(-1 * var(--ws-focus-width));
+  }
+}
+
+.ws-app__pane {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ws-space-16);
+}
+
+/* --- App : le Menu, un tiroir à droite, à plat ---------------------------------------------------- */
+
+.ws-app-menu {
+  position: fixed;
+  z-index: 2;
+  inset: 0 0 0 auto;
+  width: min(304px, 100vw - var(--ws-space-48));
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: var(--ws-space-16);
+  overflow-y: auto;
+  border: 0;
+  background: var(--ws-background);
+  color: var(--ws-text);
+}
+
+.ws-app-menu[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ws-space-16);
+}
+
+/* Il glisse depuis la droite, comme le tiroir de la Barre latérale depuis la gauche ; sous le mouvement
+   réduit, la durée du jeton est nulle. */
+.ws-app-menu,
+.ws-app-menu::backdrop {
+  transition:
+    translate var(--ws-duration-slow) var(--ws-easing-exit),
+    opacity var(--ws-duration-slow) var(--ws-easing-exit),
+    display var(--ws-duration-slow) allow-discrete,
+    overlay var(--ws-duration-slow) allow-discrete;
+}
+
+.ws-app-menu {
+  translate: 100% 0;
+}
+
+.ws-app-menu::backdrop {
+  background: var(--ws-scrim);
+  opacity: 0;
+}
+
+.ws-app-menu[open] {
+  translate: 0 0;
+  transition-timing-function: var(--ws-easing-enter);
+}
+
+.ws-app-menu[open]::backdrop {
+  opacity: 1;
+  transition-timing-function: var(--ws-easing-enter);
+}
+
+@starting-style {
+  .ws-app-menu[open] {
+    translate: 100% 0;
+  }
+
+  .ws-app-menu[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.ws-app-menu__head,
+.ws-app-menu__person {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-12);
+}
+
+.ws-app-menu__head .ws-section-title {
+  flex: 1;
+  margin: 0;
+}
+
+.ws-app-menu p {
+  margin: 0;
+}
+
+.ws-app-menu__entries {
+  display: grid;
+  gap: var(--ws-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ws-app-menu__entry {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-12);
+  min-height: var(--ws-target-touch);
+  padding-left: var(--ws-space-8);
+  border-left: 3px solid var(--ws-theme-mark);
+  color: var(--ws-text);
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-3);
+  line-height: var(--ws-line-height-title-3);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.ws-app-menu__entry:is(:hover, :active) {
+  background: var(--ws-theme-tint);
+}
+
+.ws-app-menu__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--ws-radius-control);
+  background: var(--ws-chrome);
+  color: var(--ws-on-chrome);
+}
+
+.ws-app-menu__icon .ws-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.ws-app-menu__foot {
+  display: grid;
+  gap: var(--ws-space-12);
+  margin-top: auto;
+  text-align: center;
 }

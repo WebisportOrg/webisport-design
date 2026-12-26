@@ -117,17 +117,17 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 
 | Identifiant | Niveau | Vérificateur | Énoncé | Source |
 |---|---|---|---|---|
-| `hardcoded-color` | Floor | lint | Aucune couleur hors des rôles : ni hex, ni `Color(0x…)`, ni `rgb()`, ni classe Tailwind que le pont ne définit pas, ni couleur de Material (`Colors.green`). | ADR 0002, 0008 ; hallmark 48, 74 |
+| `hardcoded-color` | Floor | lint | Aucune couleur hors des rôles : ni hex, ni `Color(0x…)`, ni `rgb()`, ni classe Tailwind que le pont ne définit pas, ni couleur de Material (`Colors.green`). Une couleur lue dans les données (celle d'une Étiquette, choisie par le Club) n'est pas écrite dans le code : elle passe, sans repli en dur. | ADR 0002, 0008 ; hallmark 48, 74 |
 | `foreign-font` | Floor | lint | Aucune police hors de Fjalla One et DM Sans, qui viennent du paquet : ni `google_fonts`, ni import Google Fonts, ni `font-family` en dur. Les E-mails du club gardent la pile du système. | ADR 0002, 0008 ; hallmark 1 |
 | `manual-role-override` | Floor | lint | Aucun rôle de couleur surchargé à la main : ni `copyWith(primary:)` ni `ColorScheme.fromSeed`, ni variable `--ws-*` redéfinie hors du bloc injecté depuis le Thème résolu. | ADR 0004, 0008 |
-| `raw-club-color` | Floor | relecture | Un Support d'un Club n'emploie que le Thème résolu, jamais une des deux couleurs saisies par le Club. | ADR 0004, 0006 ; récit 53 |
+| `raw-club-color` | Floor | relecture | Un Support d'un Club n'emploie que le Thème résolu, jamais une des deux couleurs saisies par le Club. La couleur que le Club donne à une valeur de classement (le secteur d'un partenaire) n'est pas une couleur de son Thème : elle ne sert qu'à l'Étiquette de cette valeur. | ADR 0004, 0006 ; récit 53 |
 | `accent-as-error` | Floor | lint | L'accent (et le rouge `#DA1212`) ne signale jamais une erreur : une erreur prend le rôle `error`. | ADR 0002, 0008 ; récit 42 |
 | `crest-altered` | Floor | lint | L'Écusson n'est ni recoloré, ni filtré, ni ombré dans le code (`ColorFiltered`, `filter`, ombre). | ADR 0004, 0008 |
 | `crest-misplaced` | Floor | relecture | L'Écusson n'est ni recadré, ni déformé, ni placé dans les bandes ; il garde sa zone de protection, et se pose sur une pastille claire quand son fond ne le porte pas (voir [Écusson](doc/socle/fondations/ecusson.md)). | ADR 0004 |
 | `emblem-on-club-support` | Floor | lint | L'Emblème et Néo ne sont jamais référencés sur un Support à l'identité d'un Club. | ADR 0001, 0008, 0010 |
 | `emblem-altered` | Floor | relecture | L'Emblème et Néo ne sont ni recolorés, ni mis en dégradé, ni répétés en motif, ni placés dans les bandes ou à côté d'un Écusson, ni redessinés à la volée ; l'Emblème fait au moins 24 px avec une zone d'un quart de sa taille, Néo au moins 96 px. | ADR 0010 |
 | `neo-placement` | Floor | relecture | Néo est un Guide : tutoriels, aide, carton de fin. Jamais en tête d'une page, dans un état vide ni dans une bulle de promesse ; sur fond foncé tant que sa variante aux membres bleu nuit n'est pas validée. | ADR 0010 |
-| `powered-by-misplaced` | Floor | relecture | Sur un Support d'un Club, Webisport n'apparaît que par « Propulsé par Webisport », à ses places fixes (écran « À propos », pied du Site public, pied des E-mails, fiches des stores), jamais dans le chrome ni à côté de l'Écusson. | ADR 0001 |
+| `powered-by-misplaced` | Floor | relecture | Sur un Support d'un Club, Webisport n'apparaît que par « Propulsé par Webisport », à ses places fixes (écran « À propos », pied du Menu de l'app, pied du Site public, pied des E-mails, fiches des stores), jamais dans le chrome ni à côté de l'Écusson. | ADR 0001 |
 | `token-source` | Floor | test | Un jeton de la source a un nom en anglais ASCII en kebab-case sans mot d'état, une couleur en hex `srgb`, et un rôle a sa `$description`, son usage et ce qu'il faut éviter. Une valeur libre est marquée « à arbitrer » avec sa provenance. | ADR 0006 ; récits 9 à 11 |
 | `museum-decor` | Floor | lint, test | Les jetons du Décor du Musée ne vivent que dans `decor.tokens.json`, ne sortent qu'en Dart, et ne s'emploient que dans la visite spatiale peinte. | ADR 0005, 0006 ; récit 17 |
 | `narrow-nbsp-unreplaced` | Floor | lint | Un format de nombre maison remplace l'espace fine insécable U+202F par l'insécable U+00A0 : DM Sans n'a pas le glyphe. | ADR 0005, 0008 ; récit 36 |
@@ -137,9 +137,9 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 
 | Identifiant | Niveau | Vérificateur | Énoncé | Source |
 |---|---|---|---|---|
-| `gradient-or-glow` | Floor | lint | Ni dégradé, ni halo, ni bokeh, ni flou d'arrière-plan, ni ombre colorée. Le relief doux passe par son jeton seulement. Le remplissage sous une courbe est un aplat léger. | ADR 0001, 0008, 0016 ; hallmark 2a, 29 |
+| `gradient-or-glow` | Floor | lint | Ni dégradé, ni halo, ni bokeh, ni flou d'arrière-plan, ni ombre colorée. Le relief doux passe par son jeton seulement, comme l'ombre dure verte de « Présent » dans l'app (`shadow-hard-success`), seule ombre à la couleur d'un sujet. Le remplissage sous une courbe est un aplat léger. | ADR 0001, 0008, 0016 ; hallmark 2a, 29 |
 | `emoji-as-icon` | Floor | lint | Aucun émoji en guise d'icône. | ADR 0008 ; hallmark 30a |
-| `foreign-icon-family` | Floor | lint | Une seule famille d'icônes, Material Symbols Rounded (graisse 400, contour, plein pour l'état actif), et les glyphes métier redessinés sur sa grille : ni Tabler, ni Dashicons, ni Lucide, ni Octicons, ni `Icons.` classique, ni `Webi2`. | ADR 0005, 0008 ; hallmark 30b |
+| `foreign-icon-family` | Floor | lint | Une seule famille d'icônes, Material Symbols Rounded (graisse 400, contour, plein pour l'état actif), et les glyphes métier redessinés sur sa grille : ni Tabler, ni Dashicons, ni Lucide, ni Octicons, ni `Icons.` classique, ni les trois anciennes polices de l'app (`Webi2`, `WebisportIcons`, `WSIconsV3`), ni `Webi2`. | ADR 0005, 0008 ; hallmark 30b |
 | `spaced-capitals` | Floor | relecture | Aucun libellé en capitales espacées : les capitales de Fjalla One gardent un interlettrage nul. | hallmark 54, 67 |
 | `unicode-styled-text` | Floor | relecture | Aucun texte en lettres stylées d'Unicode (« gras mathématique ») : un lecteur d'écran le lit lettre à lettre. | ADR 0009 ; état des lieux |
 
@@ -169,8 +169,8 @@ Ces règles bloquent, et aucune Levée ne les autorise.
 |---|---|---|---|---|
 | `meets-guideline` | Floor | test | Les tests de widgets d'une app passent `meetsGuideline` : taille des cibles (`androidTapTargetGuideline`, `iOSTapTargetGuideline`), cibles nommées (`labeledTapTargetGuideline`) et contraste du texte (`textContrastGuideline`). | ADR 0009 ; récit 84 |
 | `axe-core` | Floor | test | Une page web des Outils (tableau de bord, Webigestion) passe axe-core sans violation. | ADR 0009 ; récit 97 |
-| `colored-text-role` | Floor | relecture | Sur fond clair, ce qui porte la couleur du Club (un lien, un onglet actif, un texte coloré ou son filet) prend `colored-text`, dérivé du chrome, jamais l'accent ni une teinte de l'accent. Un filet à la couleur d'un sujet relève de `one-color-one-subject` : celui d'une Carte de chiffres (l'aplat du sujet, ou `chrome` pour le sujet Club), d'un Avis ou d'un élément du Calendrier (l'encre de son état). | ADR 0005 ; #55, #65 |
-| `one-color-one-subject` | Floor | relecture | Une Couleur de sujet ne désigne que son sujet ; sans sujet, on prend le neutre ou la couleur du Club. | ADR 0015, 0016 |
+| `colored-text-role` | Floor | relecture | Sur fond clair, ce qui porte la couleur du Club (un lien, un onglet actif, un texte coloré ou son filet) prend `colored-text`, dérivé du chrome, jamais l'accent ni une teinte de l'accent. Un filet à la couleur d'un sujet relève de `one-color-one-subject` : celui d'une Carte de chiffres (l'aplat du sujet, ou `chrome` pour le sujet Club), d'un Avis ou d'un élément du Calendrier (l'encre de son état). Le filet d'une entrée du Menu de l'app et le bord vif d'une Carte, décoratifs, relèvent d'`accent-is-rare` : ils prennent `theme-mark`. | ADR 0005 ; #55, #65 |
+| `one-color-one-subject` | Floor | relecture | Une Couleur de sujet ne désigne que son sujet ; sans sujet, on prend le neutre ou la couleur du Club. Un Bouton n'en prend une que pour répondre « Présent » ou « Absent » dans l'app. La couleur qu'un Club donne à une Étiquette, et le fond que l'auteur donne à sa publication, ne sont ni une Couleur de sujet ni un état : ce sont des choix, qui ne disent rien et ne servent nulle part ailleurs. | ADR 0015, 0016 |
 | `status-with-icon` | Floor | relecture | Un Statut porte toujours une icône et un mot. | ADR 0015, 0016 |
 
 ## Floor de la Gamme Publication

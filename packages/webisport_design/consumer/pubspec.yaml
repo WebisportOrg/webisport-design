@@ -1,0 +1,23 @@
+# Une app d'essai, qui tire le paquet comme le font les Applications : Flutter enregistre les polices
+# et les assets d'un paquet sous un autre nom chez qui l'emploie, ce que ses propres tests ne voient
+# pas (#99). Jamais publiée ; `pnpm dart` en lance les tests.
+name: webisport_design_consumer
+description: L'app d'essai du paquet webisport_design.
+publish_to: none
+
+environment:
+  sdk: ^3.10.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  webisport_design:
+    path: ..
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

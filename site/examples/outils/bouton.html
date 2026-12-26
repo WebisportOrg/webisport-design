@@ -171,3 +171,101 @@
 <button type="button" class="ws-button ws-button--secondary">
   <span class="ws-button__label">Enregistrer le brouillon</span>
 </button>
+
+<!-- exemple reponse [app] : Répondre à une convocation ou à un entraînement, dans l’app seulement -->
+<!-- Repos -->
+<div class="ws-answer" role="group" aria-label="Réponse de Gabriel Bertrand">
+  <button type="button" class="ws-button ws-button--absent">
+    <span class="ws-icon ws-icon--close ws-button__icon" aria-hidden="true"></span>
+    <span class="ws-button__label">Absent</span>
+  </button>
+  <button type="button" class="ws-button ws-button--present">
+    <span class="ws-icon ws-icon--check ws-button__icon" aria-hidden="true"></span>
+    <span class="ws-button__label">Présent</span>
+  </button>
+</div>
+
+<!-- Appui -->
+<div class="ws-answer" role="group" aria-label="Réponse de Gabriel Bertrand">
+  <button type="button" class="ws-button ws-button--absent">
+    <span class="ws-icon ws-icon--close ws-button__icon" aria-hidden="true"></span>
+    <span class="ws-button__label">Absent</span>
+  </button>
+  <button type="button" class="ws-button ws-button--present">
+    <span class="ws-icon ws-icon--check ws-button__icon" aria-hidden="true"></span>
+    <span class="ws-button__label">Présent</span>
+  </button>
+</div>
+
+<!-- Désactivé : la réponse n’est plus possible -->
+<div class="ws-answer" role="group" aria-label="Réponse de Gabriel Bertrand">
+  <button type="button" class="ws-button ws-button--absent" disabled>
+    <span class="ws-icon ws-icon--close ws-button__icon" aria-hidden="true"></span>
+    <span class="ws-button__label">Absent</span>
+  </button>
+  <button type="button" class="ws-button ws-button--present" disabled>
+    <span class="ws-icon ws-icon--check ws-button__icon" aria-hidden="true"></span>
+    <span class="ws-button__label">Présent</span>
+  </button>
+</div>
+
+<!-- Chargement : l’autre réponse attend -->
+<div class="ws-answer" role="group" aria-label="Réponse de Gabriel Bertrand">
+  <button type="button" class="ws-button ws-button--absent" disabled>
+    <span class="ws-icon ws-icon--close ws-button__icon" aria-hidden="true"></span>
+    <span class="ws-button__label">Absent</span>
+  </button>
+  <button type="button" class="ws-button ws-button--present" aria-busy="true" aria-disabled="true">
+    <span class="ws-icon ws-icon--check ws-button__icon" aria-hidden="true"></span>
+    <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+    <span class="ws-button__label">Présent</span>
+  </button>
+</div>
+
+<!-- exemple reponse-a-essayer [app] : La réponse, à essayer : l’envoi, puis le Statut et « Modifier mon choix » -->
+<div>
+  <p id="pour">Convocation pour Gabriel Bertrand</p>
+  <div class="ws-answer" data-sending="Envoi de la réponse" role="group" aria-labelledby="pour">
+    <button type="button" class="ws-button ws-button--absent">
+      <span class="ws-icon ws-icon--close ws-button__icon" aria-hidden="true"></span>
+      <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+      <span class="ws-button__label">Absent</span>
+    </button>
+    <button type="button" class="ws-button ws-button--present">
+      <span class="ws-icon ws-icon--check ws-button__icon" aria-hidden="true"></span>
+      <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
+      <span class="ws-button__label">Présent</span>
+    </button>
+  </div>
+  <div class="ws-answered" hidden>
+    <span class="ws-status ws-status--error" data-answer="absent">
+      <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+      Absent
+    </span>
+    <span class="ws-status ws-status--success" data-answer="present">
+      <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+      Présent
+    </span>
+    <button type="button" class="ws-button ws-button--secondary">
+      <span class="ws-button__label">Modifier mon choix</span>
+    </button>
+  </div>
+  <span class="ws-visually-hidden" role="status"></span>
+</div>
+
+<!-- exemple ronds [app, ligne, fond] : Les Boutons ronds de l’app : dans l’en-tête, 48 px ; flottant, 56 px -->
+<!-- Repos -->
+<button type="button" class="ws-button ws-button--icon ws-button--round" aria-label="Ouvrir les messages">
+  <span class="ws-icon ws-icon--chat" aria-hidden="true"></span>
+</button>
+<button type="button" class="ws-button ws-button--icon ws-button--floating" aria-label="Ajouter une photo">
+  <span class="ws-icon ws-icon--add_a_photo" aria-hidden="true"></span>
+</button>
+
+<!-- Appui -->
+<button type="button" class="ws-button ws-button--icon ws-button--round" aria-label="Ouvrir les messages">
+  <span class="ws-icon ws-icon--chat" aria-hidden="true"></span>
+</button>
+<button type="button" class="ws-button ws-button--icon ws-button--floating" aria-label="Ajouter une photo">
+  <span class="ws-icon ws-icon--add_a_photo" aria-hidden="true"></span>
+</button>

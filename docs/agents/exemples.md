@@ -39,10 +39,11 @@ Les options, entre crochets et séparées par des virgules :
 | `grille` | les éléments, ou les cas, dans des colonnes égales : des contrôles étroits |
 | `chrome`, `fond` | posé sur le chrome du Thème, ou sur le fond de l'écran ; sinon sur `surface` |
 | `bord` | sans marge : une Enveloppe, une Barre latérale |
-| `app` | une forme propre à l'app : largeur de téléphone, et la mention que ce n'est pas le widget Flutter |
+| `app` | une forme propre à l'app : largeur de téléphone, et la mention que ce n'est pas le widget Flutter ; avec `large`, sa forme sur grand écran |
 | `telephone` | la forme web d'un téléphone, à 390 px, sans la mention de l'app |
 | `large` | un écran de bureau de 1280 px, réduit à la colonne, avec un lien pour l'ouvrir à sa taille : un Modèle. Sa forme de téléphone est un autre exemple |
 | `largeur <px>` | la même chose à une autre largeur : la forme large d'un Composant qui ne tient pas dans la colonne, dont le cadre fait 806 px, soit 758 sans sa marge |
+| `texte <pour cent>` | le texte agrandi par le téléphone : `texte 200` pour montrer ce que devient une mise en page |
 | `hauteur <px>` | une hauteur minimale : la place d'une Fenêtre ou d'un Panneau, qui ne pousse pas la page |
 
 Ce qui flotte en `position: absolute` (une liste ouverte) agrandit déjà le cadre tout seul. `hauteur` sert à ce qui est `fixed` ou dans la couche du dessus (`<dialog>`, `popover`).

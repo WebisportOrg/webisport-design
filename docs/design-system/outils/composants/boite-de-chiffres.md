@@ -4,19 +4,19 @@ statut: Spécifiée
 identifiant: [NumberBox]
 plateformes: [flutter, php, react]
 theme: [chrome]
-resume: Le cadre qui porte un chiffre d'un match (score, date, heure) ou le seul chiffre qu'un écran met en avant, en Fjalla One à chiffres tabulaires ; le score porte l'ombre dure, le gagnant l'aplat de chrome.
+resume: Le cadre qui porte un chiffre d'un match (score, date, heure) ou le seul chiffre qu'un écran met en avant, en Fjalla One à chiffres tabulaires ; le score porte l'ombre dure, comme les dates dans l'app, et le gagnant l'aplat de chrome.
 ---
 
 # Boîte de chiffres
 
 ## Usage
 
-La Boîte de chiffres porte **un chiffre d'un match** (le score, la date, l'heure, le jour) ou **le seul chiffre qu'un écran met en avant** (le total d'une commande, l'heure d'un rendez-vous). C'est la seule surface qui peut porter l'ombre dure (Signature 2, ADR 0016).
+La Boîte de chiffres porte **un chiffre d'un match** (le score, la date, l'heure, le jour) ou **le seul chiffre qu'un écran met en avant** (le total d'une commande, l'heure d'un rendez-vous). C'est la surface de l'ombre dure (Signature 2, ADR 0016) ; dans l'app, le [Sélecteur de jours](selecteur-de-jours.md) et les deux Boutons de réponse ([Bouton](bouton.md)) la portent aussi.
 
 - **Elle ne filtre rien et ne mène nulle part** : c'est le rôle de la [Carte de chiffres](carte-de-chiffres.md).
 - **Les chiffres clés d'un écran d'ensemble**, qui se comptent et se comparent, sont des Cartes de chiffres dans une [Bande de chiffres](bande-de-chiffres.md). Une Boîte n'entre pas dans une Bande.
 - Un nombre dans une ligne de Table reste dans sa cellule, sans Boîte. Un petit nombre à côté d'un libellé de navigation est un [Compteur](compteur.md).
-- Les écrans de match de l'app restent hors inventaire : ils posent des Boîtes selon cette Fiche. Le sélecteur de jours est un contrôle de l'app, qui emploie le dessin de la Boîte ; le clic, la cible et le focus sont les siens.
+- Les écrans de match de l'app restent hors inventaire : ils posent des Boîtes selon cette Fiche. Les jours d'un mois, qui se pressent, sont le [Sélecteur de jours](selecteur-de-jours.md).
 
 ## Anatomie
 
@@ -30,8 +30,8 @@ Tout est centré dans la Boîte. Elle n'a ni pastille, ni icône, ni filet de co
 |---|---|
 | le score ; le seul chiffre mis en avant | `font-size-title-1`, `line-height-title-1` |
 | le numéro du jour, dans la date d'un match | `font-size-title-2`, `line-height-title-2` |
-| l'heure sous la date ; le jour d'un sélecteur | `font-size-title-3`, `line-height-title-3` |
-| le jour de la semaine sous le numéro (« dim. ») | `font-size-label`, `line-height-label` |
+| l'heure sous la date | `font-size-title-3`, `line-height-title-3` |
+| le jour de la semaine sous le numéro (« dim. ») ; la date et l'heure d'une vignette (« sam. 12 déc. », « 8 h ») | `font-size-label`, `line-height-label` |
 
 La date d'un match est une seule Boîte : le numéro, le jour, l'heure, l'un sous l'autre.
 
@@ -46,17 +46,16 @@ La date d'un match est une seule Boîte : le numéro, le jour, l'heure, l'un sou
 | Variante | Fond | Filet | Ombre dure | Pour |
 |---|---|---|---|---|
 | **Ombrée** | `surface` | 1 px `line` | oui | le score ; le seul chiffre mis en avant |
-| **En aplat** | `background` dans une Carte, `surface` sur le fond de l'écran | aucun | non | la date, l'heure, un jour |
-| **Au chrome** | `chrome`, contenu en `on-chrome` | aucun | comme la Boîte qu'elle distingue | le score gagnant, avec son ombre ; le jour sélectionné, sans |
+| **Date de l'app** | `background` dans une Carte ; `surface` sur l'image d'une vignette | aucun dans une Carte, 1 px `line` sur une image | oui | la date d'une carte de match ou d'événement, et celle d'une vignette de l'Accueil |
+| **En aplat** | `background` dans une Carte, `surface` sur le fond de l'écran | aucun | non | la date et l'heure sur le web ; dans l'app, l'heure d'un match à venir, entre les deux équipes |
+| **Au chrome** | `chrome`, contenu en `on-chrome` | aucun | comme la Boîte qu'elle distingue | le score gagnant, avec son ombre |
 
-- **Dans l'app, l'ombre dure va sous le score seulement.** Une dizaine d'ombres dures dans une liste de matchs, à côté du relief doux des Cartes, brouillent la lecture ; réservée au score, l'ombre le fait ressortir (ADR 0016, amendement, #63).
+- **Dans l'app, l'ombre dure va sous le score et sous les dates** : c'est ce qu'on cherche des yeux dans une liste de matchs (ADR 0016, amendement, #99). Sur l'image d'une vignette, la date chevauche son bord bas de `space-24`.
 - **Dans le tableau de bord et Webigestion**, une date ou une heure de match peut la porter aussi, hors d'une liste. Elle n'est jamais obligatoire.
 - **Le seul chiffre mis en avant** : un par écran, jamais à côté d'une Bande de chiffres.
 - La Boîte ne porte jamais le relief doux : les deux ombres ne se cumulent pas. Elle peut se poser dans une Carte, qui garde le sien.
 
 Pas de ton d'état : le chiffre ne prend aucune Couleur de sujet. L'issue d'un match se dit en mots ou par un [Statut](statut.md) (« Terminé », « Forfait »).
-
-<!-- exemple boite-de-chiffres:jours -->
 
 <!-- exemple boite-de-chiffres:app -->
 
@@ -103,8 +102,8 @@ L'ombre `shadow-hard` et le filet `line` sont décoratifs et ne sont pas tenus �
 
 ## À faire / À éviter
 
-- **À faire** · Reflex · relecture `hard-shadow-misused` : dans l'app, l'ombre dure sous les deux Boîtes du score, et sous rien d'autre.
-- **À éviter** · Reflex · relecture `hard-shadow-misused` : l'ombre dure sous chaque date d'une liste de matchs, ou sous une Carte.
+- **À faire** · Reflex · relecture `hard-shadow-misused` : dans l'app, l'ombre dure sous les deux Boîtes du score et sous la date de chaque carte.
+- **À éviter** · Reflex · relecture `hard-shadow-misused` : l'ombre dure sous chaque date d'une liste du tableau de bord, ou sous une Carte.
 - **À faire** · Reflex · relecture `aligned-figures` : le chiffre en Fjalla One avec `tnum`.
 - **À éviter** · Reflex · relecture : une Boîte qui filtre une liste ou ouvre une page ; c'est une Carte de chiffres.
 - **À éviter** · Floor · lint `gradient-or-glow` : une ombre floue sous le score.
@@ -115,10 +114,10 @@ L'ombre `shadow-hard` et le filet `line` sont décoratifs et ne sont pas tenus �
 <!-- jetons:debut boite-de-chiffres-jetons -->
 | Jeton | Valeur | Emploi |
 |---|---|---|
-| `surface` | `#fcfdfe` | le fond de la Boîte ombrée ; en aplat, sur le fond de l'écran |
-| `background` | `#eef1f4` | le fond en aplat, dans une Carte |
+| `surface` | `#fcfdfe` | le fond de la Boîte ombrée ; en aplat, sur le fond de l'écran ; la date d'une vignette |
+| `background` | `#eef1f4` | le fond en aplat, et celui d'une date de l'app, dans une Carte |
 | `line` | `#dde2e7` | le filet de la Boîte ombrée |
-| `chrome` | `#004aad` | l'aplat du score gagnant et du jour sélectionné |
+| `chrome` | `#004aad` | l'aplat du score gagnant |
 | `on-chrome` | `#ffffff` | le contenu sur cet aplat |
 | `text` | `#15191e` | le chiffre |
 | `text-muted` | `#56616e` | le libellé |
@@ -130,14 +129,16 @@ L'ombre `shadow-hard` et le filet `line` sont décoratifs et ne sont pas tenus �
 | `line-height-title-1` | 36 px | son interligne |
 | `font-size-title-2` | 22 px | le numéro du jour d'un match |
 | `line-height-title-2` | 28 px | son interligne |
-| `font-size-title-3` | 19 px | l'heure, le jour d'un sélecteur |
+| `font-size-title-3` | 19 px | l'heure |
 | `line-height-title-3` | 24 px | son interligne |
-| `font-size-label` | 13 px | le jour de la semaine |
+| `font-size-label` | 13 px | le jour de la semaine ; la date d'une vignette |
 | `line-height-label` | 16 px | son interligne |
 | `font-size-body-dense` | 14 px | le libellé |
 | `line-height-body-dense` | 20 px | son interligne |
+| `space-4` | 4 px | le retrait vertical sur une vignette |
 | `space-8` | 8 px | le retrait vertical |
 | `space-12` | 12 px | le retrait horizontal |
+| `space-24` | 24 px | ce que la date d'une vignette couvre de son image |
 <!-- jetons:fin -->
 
 La géométrie de l'ombre dure n'est pas redéfinie ici : elle est dans la Fondation [Signatures](../../socle/fondations/signatures.md).
@@ -147,7 +148,7 @@ La géométrie de l'ombre dure n'est pas redéfinie ici : elle est dans la Fonda
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
 | Flutter | `WSNumberBox` | un `Container` à `BoxShadow` sans flou (`blurRadius: 0`) | code partagé des Applications, `webisport/lib/core/widgets/` (`webisport_design` ne livre aucun widget, ADR 0011) |
-| PHP | `.ws-number-box`, modificateurs `--flat`, `--chrome` | un `<div>` | le plugin, tableau de bord |
+| PHP | `.ws-number-box`, modificateurs `--flat`, `--chrome` ; `--date` et `--thumbnail` n'existent que dans l'app | un `<div>` | le plugin, tableau de bord |
 | React | `NumberBox` | un `<div>`, aucune primitive de Base UI (ADR 0013) | Webigestion (le paquet ne livre aucun Composant React) |
 
 Les conventions communes (rayons, typographie, espacements) sont celles de la Fiche [Bouton](bouton.md).

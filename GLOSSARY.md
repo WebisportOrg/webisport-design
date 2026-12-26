@@ -53,16 +53,16 @@ La couleur du Club en version pâle, calculée avec le Thème résolu, qui color
 _Avoid_: lavis (réservé aux Couleurs de sujet), couleur secondaire, primaire claire
 
 **Couleur de sujet** :
-Une couleur fixe qui désigne le même sujet sur tous les écrans des Outils : vert pour l'argent reçu, orange pour ce qui est à traiter, rose pour ce qui est en retard ou refusé, cyan pour ce qui est à venir, violet pour l'app et le paiement en ligne. Le vert, l'orange et le rose sont les couleurs d'état. Elle ne vient jamais du Club, et elle est toujours accompagnée d'un mot.
+Une couleur fixe qui désigne le même sujet sur tous les écrans des Outils : vert pour l'argent reçu et la présence, orange pour ce qui est à traiter, rose pour ce qui est en retard ou refusé et pour l'absence, cyan pour ce qui est à venir, violet pour l'app et le paiement en ligne. Le vert, l'orange et le rose sont les couleurs d'état. Elle ne vient jamais du Club, et elle est toujours accompagnée d'un mot.
 _Avoid_: couleur de catégorie, couleur de carte, palette, arc-en-ciel
 
 **Lavis** :
-Le fond clair d'une Couleur de sujet, sous le texte d'un Statut ou l'icône d'une pastille, jamais sous un Avis. Il est plus vif que la Teinte du Thème, pour que les deux ne se confondent pas.
+Le fond clair d'une Couleur de sujet, sous le texte d'un Statut, l'icône d'une pastille ou une tuile du Décompte des présences, jamais sous un Avis. Il est plus vif que la Teinte du Thème, pour que les deux ne se confondent pas.
 _Avoid_: teinte (réservé au Thème et aux Étiquettes), fond pastel
 
 **Relief doux** :
-L'ombre légère et neutre, la même partout, qui détache du fond une Carte, sans filet, ou ce qui flotte sur la page (un Menu, une Annonce), avec un filet si le fond est clair. Elle n'est jamais colorée, et ne va jamais sous un Bouton.
-_Avoid_: ombre portée, ombre dure (celle d'une Boîte de chiffres), halo, élévation (la Fondation)
+L'ombre légère et neutre, la même partout, qui détache du fond une Carte, sans filet, ou ce qui flotte sur la page (un Menu, une Annonce), avec un filet si le fond est clair. Elle n'est jamais colorée, et ne va jamais sous un Bouton, sauf les Boutons ronds de l'app, qui flottent.
+_Avoid_: ombre portée, ombre dure (décalée et sans flou), halo, élévation (la Fondation)
 
 **Club-house** :
 La direction visuelle des Outils : claire, colorée et aérée, à la couleur du Club, comme l'endroit où l'on fait tourner le club. Elle vaut pour le tableau de bord, Webigestion et toutes les apps, et remplacera « Programme » dans la Publication.
@@ -91,7 +91,7 @@ Le logo d'un Club, sa propriété. Sur les Supports du Club, il tient la place d
 _Avoid_: logo du club, blason, emblème (réservé à Webisport)
 
 **Boîte de chiffres** :
-Le cadre qui porte un chiffre d'un match (score, date, heure) ou le seul chiffre qu'un écran met en avant, en Fjalla One à chiffres tabulaires. Elle ne filtre rien et ne mène nulle part. Elle peut porter l'ombre dure décalée, qui ne va nulle part ailleurs (dans l'app, sous le score seulement), et passe en aplat de chrome pour la valeur mise en avant, comme le score gagnant. C'est un Composant de chaque Gamme, avec sa Fiche dans chacune.
+Le cadre qui porte un chiffre d'un match (score, date, heure) ou le seul chiffre qu'un écran met en avant, en Fjalla One à chiffres tabulaires. Elle ne filtre rien et ne mène nulle part. Elle peut porter l'ombre dure décalée (dans l'app, le score et les dates ; les jours et les deux Boutons de réponse l'ont aussi), et passe en aplat de chrome pour la valeur mise en avant, comme le score gagnant. C'est un Composant de chaque Gamme, avec sa Fiche dans chacune.
 _Avoid_: carte de statistique, KPI, badge, Carte de chiffres (un chiffre parmi les chiffres clés)
 
 **Carte de chiffres** :
@@ -115,7 +115,7 @@ Une famille de valeurs (couleur, typographie, espacement, écusson…), décrite
 _Avoid_: base, variables, style
 
 **Composant** :
-Un élément d'interface ou de contenu, avec sa Fiche, qui sert dans au moins deux Supports d'une même Gamme. Le Socle n'en a aucun. Sa Fiche naît au deuxième Support de sa Gamme, quelle que soit la plateforme ; son code partagé naît au deuxième Support de sa plateforme. Les apps Flutter comptent pour un seul Support, chaque forme de contenu du Studio pour un Support. Un élément qui ne sert qu'à un Support reste dans ce Support, même si ce Support est un Pilote ; seule exception, un Composant dont seul Webigestion a besoin a sa Fiche dès le premier écran qui l'emploie, sans code partagé, parce que Webigestion ne code aucun écran sans Fiche Spécifiée (amendement de l'ADR 0012). Un Composant présent dans les deux Gammes y porte le même nom, avec une Fiche dans chacune.
+Un élément d'interface ou de contenu, avec sa Fiche, qui sert dans au moins deux Supports d'une même Gamme. Le Socle n'en a aucun. Sa Fiche naît au deuxième Support de sa Gamme, quelle que soit la plateforme ; son code partagé naît au deuxième Support de sa plateforme. Les apps Flutter comptent pour un seul Support, chaque forme de contenu du Studio pour un Support. Un élément qui ne sert qu'à un Support reste dans ce Support, même si ce Support est un Pilote ; deux exceptions (amendements de l'ADR 0012) : un Composant dont seul Webigestion a besoin a sa Fiche dès le premier écran qui l'emploie, sans code partagé, parce que Webigestion ne code aucun écran sans Fiche Spécifiée ; un Composant qui porte une exception à une règle a la sienne pour qu'elle y soit écrite, même s'il ne sert qu'à un Support (l'Assistant, le Sélecteur de jours, le Décompte des présences). Un Composant présent dans les deux Gammes y porte le même nom, avec une Fiche dans chacune.
 _Avoid_: widget, bloc, élément partagé
 
 **Modèle** :
@@ -197,8 +197,20 @@ Le Composant qui dit l'état d'une chose (payé, en attente, forfait, présent),
 _Avoid_: badge, pastille, puce
 
 **Étiquette** :
-Le Composant qui classe une chose (secteur d'un partenaire, catégorie du wiki, rôle d'un licencié), sans état ni icône. Il est neutre, ou prend une teinte de classement sans signification, jamais la Teinte du Thème ni une Couleur de sujet.
+Le Composant qui classe une chose (secteur d'un partenaire, catégorie du wiki, rôle d'un licencié), sans état ni icône. Il est neutre, ou prend une teinte de classement sans signification, jamais la Teinte du Thème ni une Couleur de sujet. Dans l'app, une valeur dont le Club choisit la couleur la garde en fond.
 _Avoid_: badge, tag, catégorie
+
+**Sélecteur de jours** :
+Le Composant de l'app qui mène une liste de matchs ou d'événements à une date : un mois, puis un jour. Il reste plus discret que la liste.
+_Avoid_: calendrier (le Calendrier mensuel, ou l'écran), Puces de filtre, frise
+
+**Décompte des présences** :
+Les trois tuiles d'une carte de match de l'app, présents, en attente, absents. C'est le seul endroit où l'on dit « tuile ».
+_Avoid_: Carte de chiffres, Statut, statistiques
+
+**Menu de l'app** :
+Le tiroir de droite qu'ouvre la dernière destination de la navigation basse, avec les autres pages de l'app, à plat. Il fait partie du Modèle Enveloppe, et n'est pas le Composant Menu, une liste d'actions qui flotte.
+_Avoid_: tiroir seul (celui de la Barre latérale), profil, menu hamburger
 
 **Compteur** :
 Le nombre posé sur une icône (panier, entrée de navigation).

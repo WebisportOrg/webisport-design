@@ -31,3 +31,11 @@
   bottom: 50%;
   left: 50%;
 }
+
+/* Sur un Bouton rond de l'app, il se pose au coin du bouton : à deux chiffres, il couvrirait l'icône.
+   Il grandit vers l'extérieur avec le texte. */
+.ws-button--round > .ws-counter--overlay {
+  /* Le bas et la gauche du nombre à 20 px : fixes, quelle que soit la taille du texte. */
+  bottom: calc(100% - 20px);
+  left: calc(100% - 20px);
+}
