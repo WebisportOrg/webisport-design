@@ -1,0 +1,3 @@
+.ws-button--present {
+  box-shadow: 2px 3px 0 0 var(--ws-success);
+}

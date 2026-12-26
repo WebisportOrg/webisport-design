@@ -307,6 +307,21 @@
         }
       }
     },
+    "success-shade": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0314, 0.2039, 0.1255],
+        "alpha": 1,
+        "hex": "#083420"
+      },
+      "$description": "Le vert plus foncé que l’encre du succès, pour la seule ombre dure de « Présent ».",
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "proto/club-house c612ea1a du dépôt webisport (color.success mêlé de 45 % de noir) ; tranché par Victor, #99"
+        }
+      }
+    },
     "warning": {
       "$type": "color",
       "$value": {
@@ -1239,6 +1254,27 @@
       "$extensions": {
         "fr.webisport.design": {
           "source": "ADR 0005 (ombre dure 2/3, sans flou)"
+        }
+      }
+    },
+    "hard-success": {
+      "$type": "shadow",
+      "$value": {
+        "color": "{color.success-shade}",
+        "offsetX": "{dimension.hard-shadow-x}",
+        "offsetY": "{dimension.hard-shadow-y}",
+        "blur": {
+          "value": 0,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "amendement de l’ADR 0016 (#99) : l’ombre dure sous « Présent »"
         }
       }
     },

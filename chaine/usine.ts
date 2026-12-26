@@ -7,7 +7,7 @@
 // Ce que l'usine produit, en chemins relatifs à la racine du dépôt :
 // - `packages/design/outils.css`, `publication.css` et `tailwind.css` ;
 // - `packages/design/email/valeurs.json`, la table des valeurs des E-mails ;
-// - `packages/webisport_design/lib/src/tokens.g.dart` et `museum_decor.g.dart` ;
+// - `packages/webisport_design/lib/src/tokens.g.dart`, `museum_decor.g.dart` et `glyphs.g.dart` ;
 // - `packages/design/LICENSE` et `TRADEMARKS.md`, copiés de la racine ;
 // - les Thèmes de référence (`chaine/clubs.ts`) : `tokens/club-<id>.tokens.json`, calculés par la
 //   règle de dérivation, `packages/design/src/theme/socle.g.ts` et
@@ -18,7 +18,8 @@
 // - ce que lisent les garde-fous du paquet (`chaine/garde-fous.ts`) : `packages/design/rules/`
 //   `levels.json`, `empty-words.yml`, `context-vocabulary.yml` et `gradient-or-glow.yml` ;
 // - `packages/design/identite/` et `icones/`, les tracés de `assets/identite/` et `assets/icones/`
-//   et les déclinaisons du logo (`chaine/identite.ts`).
+//   et les déclinaisons du logo (`chaine/identite.ts`) ; `packages/webisport_design/icones/`, les
+//   mêmes glyphes métier pour les apps.
 // Les polices ne sont pas produites ici : le script `polices` les écrit, avec un manifeste
 // d'empreintes que l'usine lit pour écrire les `@font-face`.
 import {
@@ -46,7 +47,7 @@ import {
   vectors,
 } from './clubs.ts'
 import { checkContrasts, checkSource } from './controles.ts'
-import { decorDart, tokensDart } from './dart.ts'
+import { decorDart, glyphsDart, tokensDart } from './dart.ts'
 import { emailValues } from './email.ts'
 import { MARKER, rewriteSheet } from './fondations.ts'
 import {
@@ -77,7 +78,12 @@ export const VECTORS = `${PACKAGE}/derivation/vecteurs.json`
  * Les dossiers dont l'usine possède tout le contenu : un fichier qu'elle ne produit plus y est
  * retiré, et le test de dérive y refuse un fichier en trop.
  */
-export const OUTPUT_FOLDERS = [DOC_COPY, `${PACKAGE}/${IDENTITY}`, `${PACKAGE}/${ICONS}`]
+export const OUTPUT_FOLDERS = [
+  DOC_COPY,
+  `${PACKAGE}/${IDENTITY}`,
+  `${PACKAGE}/${ICONS}`,
+  `${DART_PACKAGE}/${ICONS}`,
+]
 
 export type Content = string | Uint8Array
 
@@ -164,6 +170,13 @@ export async function produce(root: string): Promise<ProductionResult> {
   const drawings = identity(root, source)
   faults.push(...drawings.fautes)
   for (const [path, content] of drawings.fichiers) files.set(`${PACKAGE}/${path}`, content)
+  // Les glyphes métier sortent aussi pour les apps : les mêmes fichiers, et leurs chemins en Dart.
+  const glyphs = [...drawings.fichiers].filter(([path]) => path.startsWith(`${ICONS}/`))
+  for (const [path, content] of glyphs) files.set(`${DART_PACKAGE}/${path}`, content)
+  files.set(
+    `${DART_PACKAGE}/lib/src/glyphs.g.dart`,
+    glyphsDart(glyphs.map(([path]) => path.slice(ICONS.length + 1))),
+  )
   for (const text of ['LICENSE', 'TRADEMARKS.md'])
     if (existsSync(join(root, text)))
       files.set(`${PACKAGE}/${text}`, readFileSync(join(root, text), 'utf8'))

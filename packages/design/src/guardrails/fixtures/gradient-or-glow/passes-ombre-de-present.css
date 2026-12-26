@@ -1,0 +1,5 @@
+/* L'ombre de « Présent » : la seule ombre dure à la couleur d'un sujet, par son jeton. */
+.ws-button--present {
+  background: var(--ws-success);
+  box-shadow: var(--ws-shadow-hard-success);
+}

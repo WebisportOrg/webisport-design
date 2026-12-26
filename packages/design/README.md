@@ -1,6 +1,6 @@
 # @webisport/design
 
-Le design system Webisport pour le web et Node : les variables `--ws-*` des Gammes Outils (`outils.css`) et Publication (`publication.css`), le pont Tailwind v4 (`tailwind.css`), la règle de dérivation du Thème de Club (`@webisport/design/theme`) et ses vecteurs (`derivation/vecteurs.json`), la commande `webisport-design`, les formats de nombre (`@webisport/design/number-format`), la règle des deux lettres (`@webisport/design/initials`) et ses vecteurs (`initiales/vecteurs.json`), la table des valeurs des E-mails (`email/valeurs.json`), les polices en woff2 (`polices/`), les tracés de l'identité (`identite/`), les glyphes métier (`icones/`) et les gabarits de l'Écusson (`@webisport/design/crest-templates`).
+Le design system Webisport pour le web et Node : les variables `--ws-*` des Gammes Outils (`outils.css`) et Publication (`publication.css`), le pont Tailwind v4 (`tailwind.css`), la règle de dérivation du Thème de Club (`@webisport/design/theme`) et ses vecteurs (`derivation/vecteurs.json`), la commande `webisport-design`, les formats de nombre (`@webisport/design/number-format`), la règle des deux lettres (`@webisport/design/initials`) et ses vecteurs (`initiales/vecteurs.json`), l'encre d'une Étiquette à la couleur du Club (`@webisport/design/tag-ink`) et ses vecteurs (`etiquette/vecteurs.json`), la table des valeurs des E-mails (`email/valeurs.json`), les polices en woff2 (`polices/`), les tracés de l'identité (`identite/`), les glyphes métier (`icones/`) et les gabarits de l'Écusson (`@webisport/design/crest-templates`).
 
 Tout ce paquet est généré depuis la source du dépôt [`webisport-design`](https://github.com/WebisportOrg/webisport-design) : ne rien y modifier à la main. Le code est sous licence MIT ; le nom, le logo, l'Emblème et Néo de Webisport sont réservés (`TRADEMARKS.md`) ; les polices sont sous OFL.
 
@@ -160,6 +160,20 @@ clubInitials('Racing Club de la Plaine') // « RC » : les articles et « de » 
 ```
 
 Les cas de la règle sont dans `initiales/vecteurs.json` (`person` et `club`, chacun `{ name, initials }`) : une autre implémentation, comme celle du plugin, s'y vérifie. Le portage PHP du plugin, qui calcule les initiales côté serveur, est une des deux exceptions nommées de `uppercase-in-source` : il met la première lettre en capitale dans la fonction ou la méthode qui la porte, nommée `initial`, `initials`, `…_initials` ou `…Initials` (#54).
+
+## L'encre d'une Étiquette : `@webisport/design/tag-ink`
+
+Dans l'app, une valeur dont le Club choisit la couleur (le secteur d'un partenaire, la catégorie d'un article du wiki) garde cette couleur en fond d'Étiquette (Fiche Étiquette). `tagInk` rend l'encre à poser dessus : le blanc s'il tient 4,5:1, sinon l'encre foncée du Socle, sinon le noir pur. Une couleur qui n'est pas un `#rrggbb` lève une `TypeError` : l'Étiquette est alors neutre.
+
+```js
+import { tagInk } from '@webisport/design/tag-ink'
+
+tagInk('#e02f2f') // « #ffffff »
+tagInk('#7bd63c') // « #15191e »
+tagInk('#777777') // « #000000 » : ni le blanc (4,48:1) ni l'encre foncée (3,94:1) ne tiennent
+```
+
+Les cas sont dans `etiquette/vecteurs.json` (`tagInk`, chacun `{ color, ink, why }`) ; `webisport_design` s'y vérifie aussi.
 
 ## Les gabarits de l'Écusson : `@webisport/design/crest-templates`
 

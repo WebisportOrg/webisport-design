@@ -47,6 +47,7 @@
 //    vifs.
 import { argbFromHex, Hct, hexFromArgb } from '@material/material-color-utilities'
 import { contrast, type Hex, isHex, luminance } from './contrast.ts'
+import { AA, inkOn } from './ink.ts'
 
 /** La version de la règle, portée par chaque Thème résolu (récit 24). */
 export const RULE_VERSION = 4
@@ -56,8 +57,6 @@ export const RULE_VERSION = 4
  */
 export const KNOWN_RULE_VERSIONS: readonly number[] = [4]
 
-/** Le niveau visé pour chaque paire déclarée : l'AA, pour un texte courant (WCAG 1.4.3). */
-export const AA = 4.5
 /** Le niveau visé pour un élément graphique, comme la courbe d'une série (WCAG 1.4.11). */
 export const GRAPHIC = 3
 /** En dessous de ce rapport entre les deux couleurs, elles se distinguent mal (avertissement). */
@@ -201,14 +200,6 @@ function normalize(value: string, label: string): string {
   if (!isHex(value))
     throw new TypeError(`${label} illisible : « ${String(value)} », attendu #rrggbb`)
   return value.toLowerCase()
-}
-
-/** L'encre d'un aplat : celle du Socle qui contraste le plus, ou le noir ou le blanc purs. */
-function inkOn(background: string, socle: Socle): string {
-  const best = (inks: string[]) =>
-    inks.reduce((a, b) => (contrast(b, background) > contrast(a, background) ? b : a))
-  const ink = best([socle.inkLight, socle.inkDark])
-  return contrast(ink, background) >= AA ? ink : best(['#ffffff', '#000000'])
 }
 
 /**

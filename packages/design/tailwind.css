@@ -97,6 +97,7 @@
   --radius-corner: var(--ws-radius-corner);
   --radius-full: var(--ws-radius-full);
   --shadow-hard: var(--ws-shadow-hard);
+  --shadow-hard-success: var(--ws-shadow-hard-success);
   --shadow-soft: var(--ws-shadow-soft);
   --ease-enter: var(--ws-easing-enter);
   --ease-exit: var(--ws-easing-exit);

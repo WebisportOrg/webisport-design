@@ -182,7 +182,7 @@
     "$description": "La couleur de l’ombre dure.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Ombre dure des Boîtes de chiffres.",
+        "usage": "Ombre dure, sous ce que liste shadow-hard.",
         "avoid": "Un texte ou un filet.",
         "contrast": []
       }
@@ -194,7 +194,7 @@
     "$description": "L’encre du succès, de l’argent reçu et de la présence (ADR 0015).",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Texte et icône du sujet, sur son lavis ou un fond clair, toujours avec un mot.",
+        "usage": "Texte et icône du sujet, sur son lavis ou un fond clair, toujours avec un mot ; l’aplat du seul Bouton « Présent », à l’encre surface.",
         "avoid": "Un autre sujet ; la couleur seule pour porter le sens.",
         "contrast": [
           {
@@ -299,7 +299,7 @@
   "error": {
     "$type": "color",
     "$value": "{color.error}",
-    "$description": "L’encre de l’erreur, du retard et du refus (ADR 0015).",
+    "$description": "L’encre de l’erreur, du retard, du refus et de l’absence (ADR 0015).",
     "$extensions": {
       "fr.webisport.design": {
         "usage": "Texte et icône du sujet, sur son lavis ou un fond clair, toujours avec un mot.",
@@ -1083,8 +1083,19 @@
     "$description": "L’ombre dure décalée de 2/3, sans flou (Signature 2).",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Les Boîtes de chiffres seulement.",
+        "usage": "Une Boîte de chiffres ; dans l’app, aussi un jour du Sélecteur de jours et le Bouton « Absent » d’une réponse.",
         "avoid": "Une Carte, une Fenêtre : employer shadow-soft sous une Carte."
+      }
+    }
+  },
+  "shadow-hard-success": {
+    "$type": "shadow",
+    "$value": "{shadow.hard-success}",
+    "$description": "L’ombre dure sous le Bouton « Présent », d’un vert plus foncé que son aplat.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Le Bouton « Présent » d’une réponse à une convocation ou à un entraînement, dans l’app seulement.",
+        "avoid": "Tout le reste : « Absent », une Boîte de chiffres et un jour prennent shadow-hard."
       }
     }
   },
@@ -1094,8 +1105,8 @@
     "$description": "Le relief doux, neutre et unique, à deux couches.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Une Carte, sans filet ; ce qui flotte sur la page (Menu, liste ouverte, Annonce).",
-        "avoid": "Un Bouton, un Champ, un Statut, une Étiquette ; avec l’ombre dure."
+        "usage": "Une Carte, sans filet ; ce qui flotte sur la page (Menu, liste ouverte, Annonce, Bouton rond de l’app).",
+        "avoid": "Un Bouton posé dans la page, un Champ, un Statut, une Étiquette ; avec l’ombre dure. Un Bouton rond de l’app flotte sur la page, et la prend."
       }
     }
   },

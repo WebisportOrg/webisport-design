@@ -368,7 +368,9 @@ describe('pnpm design:tokens : les constantes Dart', () => {
     expect(dart).toContain('static const Color textMuted = Color(0xFF56616E);')
     expect(dart).toContain('static const double radiusCorner = 24;')
     expect(dart).toContain('static const double fontSizeLabel = 13;')
-    expect(dart).toContain("static const String fontDisplay = 'Fjalla One';")
+    expect(dart).toContain(
+      "static const String fontDisplay = 'packages/webisport_design/Fjalla One';",
+    )
     expect(dart).toContain('static const Duration durationMedium = Duration(milliseconds: 180);')
     expect(dart).toContain('abstract final class WsWebisportTheme {')
     expect(dart).toContain('static const Color chrome = Color(0xFF004AAD);')

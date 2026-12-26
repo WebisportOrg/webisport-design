@@ -40,7 +40,7 @@ abstract final class WsTokens {
   static const Color warningTint = Color(0xFFFFE4C0);
   /// L’aplat de ce qui est à traiter.
   static const Color warningSolid = Color(0xFFD37B00);
-  /// L’encre de l’erreur, du retard et du refus (ADR 0015).
+  /// L’encre de l’erreur, du retard, du refus et de l’absence (ADR 0015).
   static const Color error = Color(0xFF96184F);
   /// Le lavis de l’erreur.
   static const Color errorTint = Color(0xFFFFD4E9);
@@ -75,9 +75,9 @@ abstract final class WsTokens {
   /// Le fond de la teinte de classement sable.
   static const Color tagSandTint = Color(0xFFEEE4DC);
   /// Fjalla One, en capitales par le style (Signature 1).
-  static const String fontDisplay = 'Fjalla One';
+  static const String fontDisplay = 'packages/webisport_design/Fjalla One';
   /// DM Sans, la police du texte.
-  static const String fontText = 'DM Sans';
+  static const String fontText = 'packages/webisport_design/DM Sans';
   /// La graisse courante.
   static const FontWeight fontWeightRegular = FontWeight.w400;
   /// La graisse appuyée de DM Sans.
@@ -158,6 +158,8 @@ abstract final class WsTokens {
   static const double radiusFull = 9999;
   /// L’ombre dure décalée de 2/3, sans flou (Signature 2).
   static const BoxShadow shadowHard = BoxShadow(color: Color(0xFFAEB8C3), offset: Offset(2, 3), blurRadius: 0, spreadRadius: 0);
+  /// L’ombre dure sous le Bouton « Présent », d’un vert plus foncé que son aplat.
+  static const BoxShadow shadowHardSuccess = BoxShadow(color: Color(0xFF083420), offset: Offset(2, 3), blurRadius: 0, spreadRadius: 0);
   /// Le relief doux, neutre et unique, à deux couches.
   static const List<BoxShadow> shadowSoft = [BoxShadow(color: Color(0x0D15191E), offset: Offset(0, 1), blurRadius: 2, spreadRadius: 0), BoxShadow(color: Color(0x1215191E), offset: Offset(0, 3), blurRadius: 10, spreadRadius: 0)];
   /// La largeur du trait oblique (Signature 4).
