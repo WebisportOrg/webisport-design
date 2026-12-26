@@ -29,11 +29,11 @@
       "default": "./dist/initials/index.js"
     },
     "./initiales/vecteurs.json": "./initiales/vecteurs.json",
-    "./tag-ink": {
-      "types": "./dist/tag-ink/index.d.ts",
-      "default": "./dist/tag-ink/index.js"
+    "./ink": {
+      "types": "./dist/ink/index.d.ts",
+      "default": "./dist/ink/index.js"
     },
-    "./etiquette/vecteurs.json": "./etiquette/vecteurs.json",
+    "./encre/vecteurs.json": "./encre/vecteurs.json",
     "./crest-templates": {
       "types": "./dist/crest/templates.d.ts",
       "default": "./dist/crest/templates.js"

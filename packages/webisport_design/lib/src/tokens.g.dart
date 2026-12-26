@@ -156,6 +156,20 @@ abstract final class WsTokens {
   static const double radiusCorner = 24;
   /// Le rayon plein.
   static const double radiusFull = 9999;
+  /// Le fond « Blanc » d’une publication, choisi par son auteur.
+  static const Color postWhite = Color(0xFFFFFFFF);
+  /// Le fond « Rouge » d’une publication, choisi par son auteur.
+  static const Color postRed = Color(0xFFE30613);
+  /// Le fond « Noir » d’une publication, choisi par son auteur.
+  static const Color postBlack = Color(0xFF242424);
+  /// Le fond « Vert » d’une publication, choisi par son auteur.
+  static const Color postGreen = Color(0xFF2A9D8F);
+  /// Le fond « Violet » d’une publication, choisi par son auteur.
+  static const Color postPurple = Color(0xFF8338EC);
+  /// Le fond « Jaune » d’une publication, choisi par son auteur.
+  static const Color postYellow = Color(0xFFE9C46A);
+  /// Le fond « Bleu » d’une publication, choisi par son auteur.
+  static const Color postBlue = Color(0xFF264653);
   /// L’ombre dure décalée de 2/3, sans flou (Signature 2).
   static const BoxShadow shadowHard = BoxShadow(color: Color(0xFFAEB8C3), offset: Offset(2, 3), blurRadius: 0, spreadRadius: 0);
   /// L’ombre dure sous le Bouton « Présent », d’un vert plus foncé que son aplat.

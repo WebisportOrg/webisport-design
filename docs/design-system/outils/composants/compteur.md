@@ -46,7 +46,7 @@ La pilule est neutre, à l'encre `text` sur fond clair et inversée en `surface`
 | Place (`placement`) | Où | Pose |
 |---|---|---|
 | `inline` | après le libellé d'une entrée de navigation ou d'un Onglet | dans le flux, à `space-8` du libellé ; dans la Barre latérale, poussé au bout de l'entrée |
-| `overlay` | sur un bouton d'icône (panier de l'app) | sur le coin haut droit de l'icône, qu'il ne couvre pas plus qu'au quart ; il reste dans la zone de toucher du bouton ; sur un Bouton rond de l'app, au coin haut droit du bouton |
+| `overlay` | sur un bouton d'icône (panier de l'app) | sur le coin haut droit de l'icône, qu'il ne couvre pas plus qu'au quart ; il reste dans la zone de toucher du bouton ; sur un Bouton rond de l'app, au coin haut droit du bouton, d'où il grandit vers l'extérieur avec le texte, pour ne pas couvrir l'icône |
 
 <!-- exemple compteur:places -->
 

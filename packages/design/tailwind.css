@@ -96,6 +96,13 @@
   --radius-card: var(--ws-radius-card);
   --radius-corner: var(--ws-radius-corner);
   --radius-full: var(--ws-radius-full);
+  --color-post-white: var(--ws-post-white);
+  --color-post-red: var(--ws-post-red);
+  --color-post-black: var(--ws-post-black);
+  --color-post-green: var(--ws-post-green);
+  --color-post-purple: var(--ws-post-purple);
+  --color-post-yellow: var(--ws-post-yellow);
+  --color-post-blue: var(--ws-post-blue);
   --shadow-hard: var(--ws-shadow-hard);
   --shadow-hard-success: var(--ws-shadow-hard-success);
   --shadow-soft: var(--ws-shadow-soft);

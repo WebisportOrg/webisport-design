@@ -1,7 +1,7 @@
-// L'encre d'une Étiquette dont le Club choisit la couleur : le secteur d'un partenaire, la catégorie
-// d'un article du wiki (Fiche Étiquette, #99). Le paquet npm fait de même
-// (`packages/design/src/tag-ink/index.ts`), et les deux se vérifient sur
-// `packages/design/etiquette/vecteurs.json`. Ce n'est pas une dérivation : aucune couleur n'est
+// L'encre d'un fond dont la couleur vient des données (#99) : une Étiquette dont le Club choisit la
+// couleur (Fiche Étiquette), ou une publication (Fondation Couleur). Le paquet npm fait de même
+// (`packages/design/src/ink/index.ts`), et les deux se vérifient sur
+// `packages/design/encre/vecteurs.json`. Ce n'est pas une dérivation : aucune couleur n'est
 // calculée, une encre est choisie parmi trois.
 import 'dart:math' as math;
 import 'dart:ui' show Color;
@@ -23,11 +23,11 @@ double _contrast(Color a, Color b) {
   return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
 }
 
-/// L'encre à poser sur [color], une couleur opaque : le blanc s'il tient 4,5:1, sinon l'encre foncée
+/// L'encre à poser sur [background], une couleur opaque : le blanc s'il tient 4,5:1, sinon l'encre foncée
 /// du Socle, sinon le noir pur. Une Étiquette sans couleur reste neutre et ne l'appelle pas.
-Color tagInk(Color color) {
+Color inkOn(Color background) {
   for (final ink in [_white, WsTokens.text]) {
-    if (_contrast(ink, color) >= 4.5) return ink;
+    if (_contrast(ink, background) >= 4.5) return ink;
   }
   return _black;
 }

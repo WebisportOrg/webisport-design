@@ -38,6 +38,7 @@ L'Écusson fictif des Planches (un bouclier de rapport 1,15) sert à les juger.
 | taille minimale à l'écran | 24 px de large (barre latérale repliée, liste) ; 28 px dans une ligne de match | ADR 0010, aligné sur l'Emblème ; conseil #18 |
 | zone de protection | un quart de sa largeur, au moins 4 px, libre de texte, de trait et de bandes | ADR 0010, aligné sur l'Emblème ; conseil #18 |
 | Écusson à cheval sur le contenu (app) | 44 px sur sa pastille de 68 px, dont la moitié sur le chrome : une rangée avec les Boutons ronds de 48 px, sans dépasser la bande claire de l'en-tête | #99 |
+| Écusson à cheval d'un Écran d'accès | 56 px, dont la moitié sur le chrome : il y est seul, sans Boutons à côté de lui | O:l.291 |
 | Écusson de la barre latérale | 38 px | O:l.360 |
 | Écusson ou initiales de la Carte d'identité d'une fiche en page | 64 px, comme le Portrait | #73 |
 | Écusson de l'en-tête des E-mails | 50 px | P:l.428 |

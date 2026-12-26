@@ -13,7 +13,7 @@ class SectorTag extends StatelessWidget {
     final fill = color;
     return ColoredBox(
       color: fill ?? WsTokens.background,
-      child: Text(label, style: TextStyle(color: fill == null ? WsTokens.text : tagInk(fill))),
+      child: Text(label, style: TextStyle(color: fill == null ? WsTokens.text : inkOn(fill))),
     );
   }
 }

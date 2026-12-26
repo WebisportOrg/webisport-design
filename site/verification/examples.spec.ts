@@ -754,6 +754,110 @@ test.describe('l’Assistant', () => {
   })
 })
 
+test.describe('les pièces de l’app', () => {
+  const open = async (page: Page, address: string, width: number, height = 760) => {
+    await page.setViewportSize({ width, height })
+    await page.goto(`/exemples/outils/${address}/`)
+    await expect(page.locator('html')).toHaveAttribute('data-ready', 'true')
+  }
+
+  test('la navigation basse passe à deux, puis trois rangées, sans déborder ni couper un mot', async ({
+    page,
+  }) => {
+    test.skip(!covers('enveloppe'), 'la vérification ne porte pas sur l’Enveloppe')
+    for (const [name, width, rows] of [
+      ['app', 390, [6]],
+      ['app', 360, [6]],
+      ['app-texte-agrandi', 360, [3, 3]],
+      ['app-texte-tres-agrandi', 360, [2, 2, 2]],
+    ] as const) {
+      await open(page, `enveloppe/${name}`, width)
+      const tops = await page
+        .locator('.ws-app__destinations > li')
+        .evaluateAll((all) => all.map((el) => Math.round(el.getBoundingClientRect().top)))
+      expect(
+        [...new Set(tops)].map((top) => tops.filter((t) => t === top).length),
+        `${name} à ${width} px`,
+      ).toEqual(rows)
+      const cut = await page
+        .locator('.ws-app__destination')
+        .evaluateAll((all) => all.filter((el) => el.scrollWidth > el.clientWidth).length)
+      expect(cut).toBe(0)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+    }
+  })
+
+  test('le Menu se ferme par son voile et par une entrée, pas par un appui dans le tiroir', async ({
+    page,
+  }) => {
+    test.skip(!covers('enveloppe'), 'la vérification ne porte pas sur l’Enveloppe')
+    await open(page, 'enveloppe/app-menu', 390, 860)
+    const menu = page.getByRole('dialog', { name: 'Menu' })
+    const opener = page.getByRole('button', { name: 'Menu', exact: true })
+    await menu.click({ position: { x: 150, y: 5 } })
+    await expect(menu).toBeVisible()
+    await page.mouse.click(20, 400)
+    await expect(menu).toBeHidden()
+    await expect(opener).toBeFocused()
+    await opener.click()
+    await menu.getByRole('link', { name: 'Projets' }).click()
+    await expect(menu).toBeHidden()
+  })
+
+  test('sur grand écran, la liste et la fiche défilent chacune seule, et le détail garde son en-tête', async ({
+    page,
+  }) => {
+    test.skip(!covers('enveloppe'), 'la vérification ne porte pas sur l’Enveloppe')
+    await open(page, 'enveloppe/app-grand-ecran', 1180, 560)
+    const list = page.getByRole('region', { name: 'Convocations du jour' })
+    await list.evaluate((el) => el.scrollTo(0, 100))
+    expect(await list.evaluate((el) => el.scrollTop)).toBe(100)
+    await open(page, 'enveloppe/app-detail', 1180)
+    const box = (name: string) =>
+      page.locator(name).evaluate((el) => {
+        const { left, top, right, bottom } = el.getBoundingClientRect()
+        return { left, top, right, bottom }
+      })
+    const [nav, head, main] = [
+      await box('.ws-app__nav'),
+      await box('.ws-app__chrome'),
+      await box('main'),
+    ]
+    expect(head.left).toBe(nav.right)
+    expect(head.right).toBe(1180)
+    expect(main.top).toBe(head.bottom)
+  })
+
+  test('choisir un jour, puis un mois, montre sa liste et se dit', async ({ page }) => {
+    test.skip(!covers('selecteur-de-jours'), 'la vérification ne porte pas sur le Sélecteur')
+    await open(page, 'selecteur-de-jours/app', 390)
+    const day = (name: string) => page.getByRole('button', { name })
+    await expect(page.locator('[data-day]:visible')).toHaveCount(2)
+    await day('Dimanche 29 novembre, 1 match').click()
+    await expect(day('Dimanche 29 novembre, 1 match')).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('[data-day]:visible')).toHaveCount(1)
+    await day('Lundi 30 novembre, aucun match').press('Enter')
+    await expect(page.getByText('Aucun match ce jour-là')).toBeVisible()
+    await page.getByRole('button', { name: 'Décembre' }).click()
+    await expect(day('Samedi 5 décembre, 1 match')).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByRole('group', { name: 'Jours de décembre' })).toBeVisible()
+  })
+
+  test('une réponse s’envoie, devient un Statut, et se modifie', async ({ page }) => {
+    test.skip(!covers('bouton'), 'la vérification ne porte pas sur le Bouton')
+    await open(page, 'bouton/reponse-a-essayer', 390)
+    const present = page.getByRole('button', { name: 'Présent' })
+    await present.click()
+    await expect(page.getByRole('status')).toHaveText('Envoi de la réponse')
+    await expect(page.getByRole('button', { name: 'Absent' })).toBeDisabled()
+    const change = page.getByRole('button', { name: 'Modifier mon choix' })
+    await expect(change).toBeFocused()
+    await expect(page.locator('.ws-status:visible')).toHaveText(/Présent/)
+    await change.click()
+    await expect(present).toBeEnabled()
+  })
+})
+
 test.describe('un écran entier dans la page de sa Fiche', () => {
   test.skip(!covers('enveloppe'), 'la vérification ne porte pas sur l’Enveloppe')
 

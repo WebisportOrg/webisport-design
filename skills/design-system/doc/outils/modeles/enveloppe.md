@@ -73,6 +73,8 @@ Le grand chrome, l'Écusson à cheval, le coin, les bandes et la navigation bass
 
 <!-- exemple enveloppe:app-texte-agrandi -->
 
+<!-- exemple enveloppe:app-texte-tres-agrandi -->
+
 <!-- exemple enveloppe:app-detail -->
 
 <!-- exemple enveloppe:app-menu -->
@@ -83,7 +85,7 @@ Le grand chrome, l'Écusson à cheval, le coin, les bandes et la navigation bass
 
 - La navigation quitte le bas pour une **barre étroite au chrome, à gauche**, sur toute la hauteur : les mêmes destinations, dans le même ordre, l'une sous l'autre, centrées, avec les mêmes icônes, libellés et onglet actif à l'accent. Elle fait 96 px, et s'élargit avec le texte agrandi ; plus haute que l'écran, elle défile. Ce n'est pas la [Barre latérale](../composants/barre-laterale.md) du web : pas d'Écusson, pas de pied, pas de repli.
 - L'en-tête est **celui du téléphone**, sur toute la largeur restante : le titre à droite, la rangée à cheval, les bandes ou le « + ».
-- **La liste se pose à côté de sa fiche**, à parts égales, séparées par un filet `line`, chacune défilant seule. La fiche n'a pas d'en-tête de détail : l'élément choisi reste dans la liste. Tant que rien n'est choisi, un [État vide](../composants/etat-vide.md) le dit (« Choisissez un match pour voir sa fiche »). Un écran sans fiche garde une colonne.
+- **La liste se pose à côté de sa fiche**, à parts égales, séparées par un filet `line`, chacune défilant seule. La fiche n'y a pas d'en-tête de détail : l'élément choisi reste dans la liste. Un écran de détail sans liste, comme une étape de licence, garde le sien, au-dessus d'une seule colonne, et son Bouton flottant reste en bas à droite. Tant que rien n'est choisi, un [État vide](../composants/etat-vide.md) le dit (« Choisissez un match pour voir sa fiche »). Un écran sans fiche garde une colonne.
 - « Menu » ouvre le même tiroir, à droite.
 
 <!-- exemple enveloppe:app-grand-ecran -->

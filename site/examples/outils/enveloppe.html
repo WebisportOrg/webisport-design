@@ -179,24 +179,24 @@
   <main class="ws-app__main">
     <div class="ws-day-picker">
       <div class="ws-day-picker__months" role="group" aria-label="Mois">
-          <button type="button" class="ws-day-picker__month" aria-pressed="true"><span>Novembre</span></button>
-          <button type="button" class="ws-day-picker__month" aria-pressed="false"><span>Décembre</span></button>
+          <button type="button" class="ws-day-picker__month" data-month="2026-11" aria-pressed="true"><span>Novembre</span></button>
+          <button type="button" class="ws-day-picker__month" data-month="2026-12" aria-pressed="false"><span>Décembre</span></button>
           <span class="ws-day-picker__year">2027<span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span></span>
-          <button type="button" class="ws-day-picker__month" aria-pressed="false"><span>Janvier</span></button>
-          <button type="button" class="ws-day-picker__month" aria-pressed="false"><span>Février</span></button>
-          <button type="button" class="ws-day-picker__month" aria-pressed="false"><span>Mars</span></button>
+          <button type="button" class="ws-day-picker__month" data-month="2027-01" aria-pressed="false"><span>Janvier</span></button>
+          <button type="button" class="ws-day-picker__month" data-month="2027-02" aria-pressed="false"><span>Février</span></button>
+          <button type="button" class="ws-day-picker__month" data-month="2027-03" aria-pressed="false"><span>Mars</span></button>
       </div>
       <div class="ws-day-picker__days" role="group" aria-label="Jours de novembre">
           <button type="button" class="ws-day-picker__day" aria-pressed="false" aria-label="Mardi 24&nbsp;novembre, aucun&nbsp;match"><span>24</span></button>
           <button type="button" class="ws-day-picker__day" aria-pressed="false" aria-label="Mercredi 25&nbsp;novembre, aucun&nbsp;match"><span>25</span></button>
           <button type="button" class="ws-day-picker__day" aria-pressed="false" aria-label="Jeudi 26&nbsp;novembre, aucun&nbsp;match"><span>26</span></button>
           <button type="button" class="ws-day-picker__day" aria-pressed="false" aria-label="Vendredi 27&nbsp;novembre, aucun&nbsp;match"><span>27</span></button>
-          <button type="button" class="ws-day-picker__day ws-day-picker__day--filled" aria-pressed="true" aria-label="Samedi 28&nbsp;novembre, 3&nbsp;matchs"><span>28</span></button>
-          <button type="button" class="ws-day-picker__day ws-day-picker__day--filled" aria-pressed="false" aria-label="Dimanche 29&nbsp;novembre, 1&nbsp;match"><span>29</span></button>
+          <button type="button" class="ws-day-picker__day ws-day-picker__day--filled" aria-pressed="true" aria-label="Samedi 28&nbsp;novembre, 2&nbsp;matchs"><span>28</span></button>
+          <button type="button" class="ws-day-picker__day" aria-pressed="false" aria-label="Dimanche 29&nbsp;novembre, aucun&nbsp;match"><span>29</span></button>
           <button type="button" class="ws-day-picker__day" aria-pressed="false" aria-label="Lundi 30&nbsp;novembre, aucun&nbsp;match"><span>30</span></button>
       </div>
     </div>
-    <article class="ws-card" aria-labelledby="match-1">
+    <article class="ws-card" aria-labelledby="match-1" data-day="2026-11-28">
       <h2 class="ws-visually-hidden" id="match-1">U.S. de Valbourg contre FC Exemple, samedi 28&nbsp;novembre, 14&nbsp;h</h2>
       <div class="ws-match ws-match--date" aria-hidden="true">
         <span class="ws-number-box ws-number-box--date" aria-hidden="true">
@@ -211,19 +211,35 @@
       </div>
       <div class="ws-card__footer">
         <p class="ws-app__for" id="pour"><span class="ws-card__secondary">Convocation pour</span> <strong>Gabriel Bertrand</strong></p>
-        <div class="ws-answer" role="group" aria-labelledby="pour">
+        <div class="ws-answer" data-sending="Envoi de la réponse" role="group" aria-labelledby="pour">
           <button type="button" class="ws-button ws-button--absent">
             <span class="ws-icon ws-icon--close ws-button__icon" aria-hidden="true"></span>
+            <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
             <span class="ws-button__label">Absent</span>
           </button>
           <button type="button" class="ws-button ws-button--present">
             <span class="ws-icon ws-icon--check ws-button__icon" aria-hidden="true"></span>
+            <span class="ws-icon ws-icon--progress_activity ws-button__spinner" aria-hidden="true"></span>
             <span class="ws-button__label">Présent</span>
           </button>
         </div>
+        <div class="ws-answered" hidden>
+          <span class="ws-status ws-status--error" data-answer="absent">
+            <span class="ws-icon ws-icon--close" aria-hidden="true"></span>
+            Absent
+          </span>
+          <span class="ws-status ws-status--success" data-answer="present">
+            <span class="ws-icon ws-icon--check" aria-hidden="true"></span>
+            Présent
+          </span>
+          <button type="button" class="ws-button ws-button--secondary">
+            <span class="ws-button__label">Modifier mon choix</span>
+          </button>
+        </div>
+        <span class="ws-visually-hidden" role="status"></span>
       </div>
     </article>
-    <article class="ws-card" aria-labelledby="match-2">
+    <article class="ws-card" aria-labelledby="match-2" data-day="2026-11-28">
       <h2 class="ws-visually-hidden" id="match-2">FC Exemple contre V.B.C. Briancelle, samedi 28&nbsp;novembre, 16&nbsp;h</h2>
       <div class="ws-match ws-match--date" aria-hidden="true">
         <span class="ws-number-box ws-number-box--date" aria-hidden="true">
@@ -247,55 +263,52 @@
         </button>
       </div>
     </article>
+    <p data-day-empty hidden>Aucun match ce jour-là</p>
   </main>
   <nav class="ws-app__nav" aria-label="Navigation principale">
-    <div class="ws-app__destinations" role="list">
-      <div class="ws-app__trio">
-        <div role="listitem">
-          <a class="ws-app__destination" href="/accueil">
-            <span class="ws-icon ws-icon--home" aria-hidden="true"></span>
-            <span>Accueil</span>
-          </a>
-        </div>
-        <div role="listitem">
-          <a class="ws-app__destination" href="/infos">
-            <span class="ws-icon ws-icon--campaign" aria-hidden="true"></span>
-            <span>Infos club</span>
-          </a>
-        </div>
-        <div role="listitem">
-          <a class="ws-app__destination" href="/matchs">
-            <span class="ws-icon ws-icon--sports_soccer" aria-hidden="true"></span>
-            <span>Matchs</span>
-          </a>
-        </div>
-      </div>
-      <div class="ws-app__trio">
-        <div role="listitem">
-          <a class="ws-app__destination" href="/convocations" aria-current="page">
-            <span class="ws-icon ws-icon--convocation-plein" aria-hidden="true"></span>
-            <span>Convocations</span>
-          </a>
-        </div>
-        <div role="listitem">
-          <a class="ws-app__destination" href="/calendrier">
-            <span class="ws-icon ws-icon--calendar_month" aria-hidden="true"></span>
-            <span>Calendrier</span>
-          </a>
-        </div>
-        <div role="listitem">
-          <button type="button" class="ws-app__destination" aria-haspopup="dialog">
-            <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
-            <span>Menu</span>
-          </button>
-        </div>
-      </div>
-    </div>
+    <ul class="ws-app__destinations">
+      <li>
+        <a class="ws-app__destination" href="/accueil">
+          <span class="ws-icon ws-icon--home" aria-hidden="true"></span>
+          <span>Accueil</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/infos">
+          <span class="ws-icon ws-icon--campaign" aria-hidden="true"></span>
+          <span>Infos club</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/matchs">
+          <span class="ws-icon ws-icon--sports_soccer" aria-hidden="true"></span>
+          <span>Matchs</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/convocations" aria-current="page">
+          <span class="ws-icon ws-icon--convocation-plein" aria-hidden="true"></span>
+          <span>Convocations</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/calendrier">
+          <span class="ws-icon ws-icon--calendar_month" aria-hidden="true"></span>
+          <span>Calendrier</span>
+        </a>
+      </li>
+      <li>
+        <button type="button" class="ws-app__destination" aria-haspopup="dialog">
+          <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+          <span>Menu</span>
+        </button>
+      </li>
+    </ul>
   </nav>
 </div>
 
-<!-- exemple app-texte-agrandi [app, bord, fond, hauteur 760] : Le texte à 200&nbsp;% : la barre passe sur deux rangées de trois, sans libellé tronqué -->
-<div class="ws-app ws-app--text-200">
+<!-- exemple app-texte-agrandi [app, bord, fond, texte 200, hauteur 760] : Le texte à 200&nbsp;% : la barre passe sur deux rangées de trois, sans libellé tronqué -->
+<div class="ws-app">
   <header class="ws-app__chrome">
     <h1 class="ws-app__title">Matchs</h1>
     <div class="ws-app__straddle">
@@ -323,48 +336,114 @@
     </section>
   </main>
   <nav class="ws-app__nav" aria-label="Navigation principale">
-    <div class="ws-app__destinations" role="list">
-      <div class="ws-app__trio">
-        <div role="listitem">
-          <a class="ws-app__destination" href="/accueil">
-            <span class="ws-icon ws-icon--home" aria-hidden="true"></span>
-            <span>Accueil</span>
-          </a>
-        </div>
-        <div role="listitem">
-          <a class="ws-app__destination" href="/infos">
-            <span class="ws-icon ws-icon--campaign" aria-hidden="true"></span>
-            <span>Infos club</span>
-          </a>
-        </div>
-        <div role="listitem">
-          <a class="ws-app__destination" href="/matchs" aria-current="page">
-            <span class="ws-icon ws-icon--sports_soccer-plein" aria-hidden="true"></span>
-            <span>Matchs</span>
-          </a>
-        </div>
-      </div>
-      <div class="ws-app__trio">
-        <div role="listitem">
-          <a class="ws-app__destination" href="/convocations">
-            <span class="ws-icon ws-icon--convocation" aria-hidden="true"></span>
-            <span>Convocations</span>
-          </a>
-        </div>
-        <div role="listitem">
-          <a class="ws-app__destination" href="/calendrier">
-            <span class="ws-icon ws-icon--calendar_month" aria-hidden="true"></span>
-            <span>Calendrier</span>
-          </a>
-        </div>
-        <div role="listitem">
-          <button type="button" class="ws-app__destination" aria-haspopup="dialog">
-            <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
-            <span>Menu</span>
-          </button>
-        </div>
-      </div>
+    <ul class="ws-app__destinations">
+      <li>
+        <a class="ws-app__destination" href="/accueil">
+          <span class="ws-icon ws-icon--home" aria-hidden="true"></span>
+          <span>Accueil</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/infos">
+          <span class="ws-icon ws-icon--campaign" aria-hidden="true"></span>
+          <span>Infos club</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/matchs" aria-current="page">
+          <span class="ws-icon ws-icon--sports_soccer-plein" aria-hidden="true"></span>
+          <span>Matchs</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/convocations">
+          <span class="ws-icon ws-icon--convocation" aria-hidden="true"></span>
+          <span>Convocations</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/calendrier">
+          <span class="ws-icon ws-icon--calendar_month" aria-hidden="true"></span>
+          <span>Calendrier</span>
+        </a>
+      </li>
+      <li>
+        <button type="button" class="ws-app__destination" aria-haspopup="dialog">
+          <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+          <span>Menu</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+<!-- exemple app-texte-tres-agrandi [app, bord, fond, texte 300, hauteur 760] : Au-delà, ici à 300&nbsp;% : trois rangées de deux -->
+<div class="ws-app">
+  <header class="ws-app__chrome">
+    <h1 class="ws-app__title">Matchs</h1>
+    <div class="ws-app__straddle">
+      <span class="ws-crest ws-app__crest"><img src="{{identite.image}}" alt="{{identite.alt}}" /></span>
+      <button type="button" class="ws-button ws-button--icon ws-button--round" aria-label="Ouvrir les messages, 2 non lus">
+        <span class="ws-icon ws-icon--chat" aria-hidden="true"></span>
+        <span class="ws-counter ws-counter--overlay" aria-hidden="true">2</span>
+      </button>
+      <button type="button" class="ws-button ws-button--icon ws-button--round" aria-label="Ouvrir les notifications, 12 nouvelles">
+        <span class="ws-icon ws-icon--notifications" aria-hidden="true"></span>
+        <span class="ws-counter ws-counter--overlay" aria-hidden="true">12</span>
+      </button>
+      <button type="button" class="ws-button ws-button--icon ws-button--round" aria-label="Ouvrir la boutique">
+        <span class="ws-icon ws-icon--storefront" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="ws-button ws-button--icon ws-button--round ws-app__create" aria-label="Ajouter un match">
+        <span class="ws-icon ws-icon--add" aria-hidden="true"></span>
+      </button>
     </div>
+  </header>
+  <main class="ws-app__main">
+    <section class="ws-card" aria-labelledby="agrandi">
+      <h2 class="ws-link__title" id="agrandi">FC Exemple</h2>
+      <p>Samedi, 14&nbsp;h</p>
+    </section>
+  </main>
+  <nav class="ws-app__nav" aria-label="Navigation principale">
+    <ul class="ws-app__destinations">
+      <li>
+        <a class="ws-app__destination" href="/accueil">
+          <span class="ws-icon ws-icon--home" aria-hidden="true"></span>
+          <span>Accueil</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/infos">
+          <span class="ws-icon ws-icon--campaign" aria-hidden="true"></span>
+          <span>Infos club</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/matchs" aria-current="page">
+          <span class="ws-icon ws-icon--sports_soccer-plein" aria-hidden="true"></span>
+          <span>Matchs</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/convocations">
+          <span class="ws-icon ws-icon--convocation" aria-hidden="true"></span>
+          <span>Convocations</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/calendrier">
+          <span class="ws-icon ws-icon--calendar_month" aria-hidden="true"></span>
+          <span>Calendrier</span>
+        </a>
+      </li>
+      <li>
+        <button type="button" class="ws-app__destination" aria-haspopup="dialog">
+          <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+          <span>Menu</span>
+        </button>
+      </li>
+    </ul>
   </nav>
 </div>
 
@@ -396,48 +475,44 @@
     <p>Le Menu s’ouvre par la dernière destination de la barre.</p>
   </main>
   <nav class="ws-app__nav" aria-label="Navigation principale">
-    <div class="ws-app__destinations" role="list">
-      <div class="ws-app__trio">
-        <div role="listitem">
-          <a class="ws-app__destination" href="/accueil" aria-current="page">
-            <span class="ws-icon ws-icon--home-plein" aria-hidden="true"></span>
-            <span>Accueil</span>
-          </a>
-        </div>
-        <div role="listitem">
-          <a class="ws-app__destination" href="/infos">
-            <span class="ws-icon ws-icon--campaign" aria-hidden="true"></span>
-            <span>Infos club</span>
-          </a>
-        </div>
-        <div role="listitem">
-          <a class="ws-app__destination" href="/matchs">
-            <span class="ws-icon ws-icon--sports_soccer" aria-hidden="true"></span>
-            <span>Matchs</span>
-          </a>
-        </div>
-      </div>
-      <div class="ws-app__trio">
-        <div role="listitem">
-          <a class="ws-app__destination" href="/convocations">
-            <span class="ws-icon ws-icon--convocation" aria-hidden="true"></span>
-            <span>Convocations</span>
-          </a>
-        </div>
-        <div role="listitem">
-          <a class="ws-app__destination" href="/calendrier">
-            <span class="ws-icon ws-icon--calendar_month" aria-hidden="true"></span>
-            <span>Calendrier</span>
-          </a>
-        </div>
-        <div role="listitem">
-          <button type="button" class="ws-app__destination" aria-haspopup="dialog" command="show-modal" commandfor="menu">
-            <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
-            <span>Menu</span>
-          </button>
-        </div>
-      </div>
-    </div>
+    <ul class="ws-app__destinations">
+      <li>
+        <a class="ws-app__destination" href="/accueil" aria-current="page">
+          <span class="ws-icon ws-icon--home-plein" aria-hidden="true"></span>
+          <span>Accueil</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/infos">
+          <span class="ws-icon ws-icon--campaign" aria-hidden="true"></span>
+          <span>Infos club</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/matchs">
+          <span class="ws-icon ws-icon--sports_soccer" aria-hidden="true"></span>
+          <span>Matchs</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/convocations">
+          <span class="ws-icon ws-icon--convocation" aria-hidden="true"></span>
+          <span>Convocations</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/calendrier">
+          <span class="ws-icon ws-icon--calendar_month" aria-hidden="true"></span>
+          <span>Calendrier</span>
+        </a>
+      </li>
+      <li>
+        <button type="button" class="ws-app__destination" aria-haspopup="dialog" command="show-modal" commandfor="menu">
+          <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+          <span>Menu</span>
+        </button>
+      </li>
+    </ul>
   </nav>
 </div>
 <dialog class="ws-app-menu" id="menu" aria-label="Menu" open>
@@ -545,48 +620,44 @@
       <span class="ws-icon ws-icon--add_a_photo" aria-hidden="true"></span>
     </button>
     <nav class="ws-app__nav" aria-label="Navigation principale">
-      <div class="ws-app__destinations" role="list">
-        <div class="ws-app__trio">
-          <div role="listitem">
-            <a class="ws-app__destination" href="/accueil">
-              <span class="ws-icon ws-icon--home" aria-hidden="true"></span>
-              <span>Accueil</span>
-            </a>
-          </div>
-          <div role="listitem">
-            <a class="ws-app__destination" href="/infos">
-              <span class="ws-icon ws-icon--campaign" aria-hidden="true"></span>
-              <span>Infos club</span>
-            </a>
-          </div>
-          <div role="listitem">
-            <a class="ws-app__destination" href="/matchs" aria-current="true">
-              <span class="ws-icon ws-icon--sports_soccer-plein" aria-hidden="true"></span>
-              <span>Matchs</span>
-            </a>
-          </div>
-        </div>
-        <div class="ws-app__trio">
-          <div role="listitem">
-            <a class="ws-app__destination" href="/convocations">
-              <span class="ws-icon ws-icon--convocation" aria-hidden="true"></span>
-              <span>Convocations</span>
-            </a>
-          </div>
-          <div role="listitem">
-            <a class="ws-app__destination" href="/calendrier">
-              <span class="ws-icon ws-icon--calendar_month" aria-hidden="true"></span>
-              <span>Calendrier</span>
-            </a>
-          </div>
-          <div role="listitem">
-            <button type="button" class="ws-app__destination" aria-haspopup="dialog">
-              <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
-              <span>Menu</span>
-            </button>
-          </div>
-        </div>
-      </div>
+      <ul class="ws-app__destinations">
+        <li>
+          <a class="ws-app__destination" href="/accueil">
+            <span class="ws-icon ws-icon--home" aria-hidden="true"></span>
+            <span>Accueil</span>
+          </a>
+        </li>
+        <li>
+          <a class="ws-app__destination" href="/infos">
+            <span class="ws-icon ws-icon--campaign" aria-hidden="true"></span>
+            <span>Infos club</span>
+          </a>
+        </li>
+        <li>
+          <a class="ws-app__destination" href="/matchs" aria-current="true">
+            <span class="ws-icon ws-icon--sports_soccer-plein" aria-hidden="true"></span>
+            <span>Matchs</span>
+          </a>
+        </li>
+        <li>
+          <a class="ws-app__destination" href="/convocations">
+            <span class="ws-icon ws-icon--convocation" aria-hidden="true"></span>
+            <span>Convocations</span>
+          </a>
+        </li>
+        <li>
+          <a class="ws-app__destination" href="/calendrier">
+            <span class="ws-icon ws-icon--calendar_month" aria-hidden="true"></span>
+            <span>Calendrier</span>
+          </a>
+        </li>
+        <li>
+          <button type="button" class="ws-app__destination" aria-haspopup="dialog">
+            <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+            <span>Menu</span>
+          </button>
+        </li>
+      </ul>
     </nav>
   </div>
 </div>
@@ -594,48 +665,44 @@
 <!-- exemple app-grand-ecran [app, large, bord, fond, hauteur 760] : À partir de 800&nbsp;px : une barre étroite à gauche, et la liste à côté de sa fiche -->
 <div class="ws-app">
   <nav class="ws-app__nav" aria-label="Navigation principale">
-    <div class="ws-app__destinations" role="list">
-      <div class="ws-app__trio">
-        <div role="listitem">
-          <a class="ws-app__destination" href="/accueil">
-            <span class="ws-icon ws-icon--home" aria-hidden="true"></span>
-            <span>Accueil</span>
-          </a>
-        </div>
-        <div role="listitem">
-          <a class="ws-app__destination" href="/infos">
-            <span class="ws-icon ws-icon--campaign" aria-hidden="true"></span>
-            <span>Infos club</span>
-          </a>
-        </div>
-        <div role="listitem">
-          <a class="ws-app__destination" href="/matchs">
-            <span class="ws-icon ws-icon--sports_soccer" aria-hidden="true"></span>
-            <span>Matchs</span>
-          </a>
-        </div>
-      </div>
-      <div class="ws-app__trio">
-        <div role="listitem">
-          <a class="ws-app__destination" href="/convocations" aria-current="page">
-            <span class="ws-icon ws-icon--convocation-plein" aria-hidden="true"></span>
-            <span>Convocations</span>
-          </a>
-        </div>
-        <div role="listitem">
-          <a class="ws-app__destination" href="/calendrier">
-            <span class="ws-icon ws-icon--calendar_month" aria-hidden="true"></span>
-            <span>Calendrier</span>
-          </a>
-        </div>
-        <div role="listitem">
-          <button type="button" class="ws-app__destination" aria-haspopup="dialog">
-            <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
-            <span>Menu</span>
-          </button>
-        </div>
-      </div>
-    </div>
+    <ul class="ws-app__destinations">
+      <li>
+        <a class="ws-app__destination" href="/accueil">
+          <span class="ws-icon ws-icon--home" aria-hidden="true"></span>
+          <span>Accueil</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/infos">
+          <span class="ws-icon ws-icon--campaign" aria-hidden="true"></span>
+          <span>Infos club</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/matchs">
+          <span class="ws-icon ws-icon--sports_soccer" aria-hidden="true"></span>
+          <span>Matchs</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/convocations" aria-current="page">
+          <span class="ws-icon ws-icon--convocation-plein" aria-hidden="true"></span>
+          <span>Convocations</span>
+        </a>
+      </li>
+      <li>
+        <a class="ws-app__destination" href="/calendrier">
+          <span class="ws-icon ws-icon--calendar_month" aria-hidden="true"></span>
+          <span>Calendrier</span>
+        </a>
+      </li>
+      <li>
+        <button type="button" class="ws-app__destination" aria-haspopup="dialog">
+          <span class="ws-icon ws-icon--menu" aria-hidden="true"></span>
+          <span>Menu</span>
+        </button>
+      </li>
+    </ul>
   </nav>
   <header class="ws-app__chrome">
     <h1 class="ws-app__title">Convocations</h1>
@@ -658,27 +725,27 @@
     </div>
   </header>
   <main class="ws-app__main ws-app__main--pair">
-    <div class="ws-app__pane">
+    <section class="ws-app__pane" aria-label="Convocations du jour" tabindex="0">
       <div class="ws-day-picker">
         <div class="ws-day-picker__months" role="group" aria-label="Mois">
-            <button type="button" class="ws-day-picker__month" aria-pressed="true"><span>Novembre</span></button>
-            <button type="button" class="ws-day-picker__month" aria-pressed="false"><span>Décembre</span></button>
+            <button type="button" class="ws-day-picker__month" data-month="2026-11" aria-pressed="true"><span>Novembre</span></button>
+            <button type="button" class="ws-day-picker__month" data-month="2026-12" aria-pressed="false"><span>Décembre</span></button>
             <span class="ws-day-picker__year">2027<span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span></span>
-            <button type="button" class="ws-day-picker__month" aria-pressed="false"><span>Janvier</span></button>
-            <button type="button" class="ws-day-picker__month" aria-pressed="false"><span>Février</span></button>
-            <button type="button" class="ws-day-picker__month" aria-pressed="false"><span>Mars</span></button>
+            <button type="button" class="ws-day-picker__month" data-month="2027-01" aria-pressed="false"><span>Janvier</span></button>
+            <button type="button" class="ws-day-picker__month" data-month="2027-02" aria-pressed="false"><span>Février</span></button>
+            <button type="button" class="ws-day-picker__month" data-month="2027-03" aria-pressed="false"><span>Mars</span></button>
         </div>
         <div class="ws-day-picker__days" role="group" aria-label="Jours de novembre">
             <button type="button" class="ws-day-picker__day" aria-pressed="false" aria-label="Mardi 24&nbsp;novembre, aucun&nbsp;match"><span>24</span></button>
             <button type="button" class="ws-day-picker__day" aria-pressed="false" aria-label="Mercredi 25&nbsp;novembre, aucun&nbsp;match"><span>25</span></button>
             <button type="button" class="ws-day-picker__day" aria-pressed="false" aria-label="Jeudi 26&nbsp;novembre, aucun&nbsp;match"><span>26</span></button>
             <button type="button" class="ws-day-picker__day" aria-pressed="false" aria-label="Vendredi 27&nbsp;novembre, aucun&nbsp;match"><span>27</span></button>
-            <button type="button" class="ws-day-picker__day ws-day-picker__day--filled" aria-pressed="true" aria-label="Samedi 28&nbsp;novembre, 3&nbsp;matchs"><span>28</span></button>
-            <button type="button" class="ws-day-picker__day ws-day-picker__day--filled" aria-pressed="false" aria-label="Dimanche 29&nbsp;novembre, 1&nbsp;match"><span>29</span></button>
+            <button type="button" class="ws-day-picker__day ws-day-picker__day--filled" aria-pressed="true" aria-label="Samedi 28&nbsp;novembre, 2&nbsp;matchs"><span>28</span></button>
+            <button type="button" class="ws-day-picker__day" aria-pressed="false" aria-label="Dimanche 29&nbsp;novembre, aucun&nbsp;match"><span>29</span></button>
             <button type="button" class="ws-day-picker__day" aria-pressed="false" aria-label="Lundi 30&nbsp;novembre, aucun&nbsp;match"><span>30</span></button>
         </div>
       </div>
-      <article class="ws-card" aria-labelledby="match-1">
+      <article class="ws-card" aria-labelledby="match-1" data-day="2026-11-28">
         <h2 class="ws-visually-hidden" id="match-1">U.S. de Valbourg contre FC Exemple, samedi 28&nbsp;novembre, 14&nbsp;h</h2>
         <div class="ws-match ws-match--date" aria-hidden="true">
           <span class="ws-number-box ws-number-box--date" aria-hidden="true">
@@ -709,7 +776,7 @@
           </div>
         </div>
       </article>
-      <article class="ws-card" aria-labelledby="match-2">
+      <article class="ws-card" aria-labelledby="match-2" data-day="2026-11-28">
         <h2 class="ws-visually-hidden" id="match-2">FC Exemple contre V.B.C. Briancelle, samedi 28&nbsp;novembre, 16&nbsp;h</h2>
         <div class="ws-match ws-match--date" aria-hidden="true">
           <span class="ws-number-box ws-number-box--date" aria-hidden="true">
@@ -740,8 +807,9 @@
           </div>
         </div>
       </article>
-    </div>
-    <section class="ws-app__pane" aria-labelledby="fiche">
+    <p data-day-empty hidden>Aucun match ce jour-là</p>
+    </section>
+    <section class="ws-app__pane" aria-labelledby="fiche" tabindex="0">
       <h2 class="ws-link__title" id="fiche">U.S. de Valbourg – FC Exemple</h2>
       <div class="ws-card">
         <div class="ws-section-title ws-section-title--card">

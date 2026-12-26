@@ -112,7 +112,8 @@ const clubCopy = (code: string) =>
 const THEME_SCRIPT = `try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('${THEME_KEY}')||'${WEBISPORT}'}catch{}`
 
 function framePage(part: Part, component: string, fragment: Fragment, scripts: string[]): string {
-  const { name, title, options, height, code } = fragment
+  // Les textes sont en `rem` : agrandir la racine fait ce que fait le réglage du téléphone.
+  const { name, title, options, height, text, code } = fragment
   const pick = (...among: string[]) => options.find((o) => among.includes(o))
   const attributes = {
     class: options.includes('bord') ? 'example example--flush' : 'example',
@@ -124,7 +125,7 @@ function framePage(part: Part, component: string, fragment: Fragment, scripts: s
   }
   const club = showsIdentity(code) ? clubCopy(code) : ''
   return `<!doctype html>
-<html lang="fr" data-theme="${WEBISPORT}" data-example="${component}:${name}"${options.includes('app') ? ' data-platform="app"' : ''}>
+<html lang="fr" data-theme="${WEBISPORT}" data-example="${component}:${name}"${options.includes('app') ? ' data-platform="app"' : ''}${text ? ` style="font-size: ${text}%"` : ''}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

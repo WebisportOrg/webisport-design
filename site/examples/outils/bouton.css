@@ -1,3 +1,5 @@
+@import "./statut.css";
+
 .ws-button {
   display: inline-flex;
   align-items: center;
@@ -94,6 +96,20 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--ws-space-12);
+}
+
+/* La réponse donnée, et de quoi la changer. */
+.ws-answered {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ws-space-8);
+}
+
+:is(.ws-answer, .ws-answered, .ws-answered > *)[hidden] {
+  display: none;
 }
 
 /* Deux largeurs égales ; le texte agrandi les fait passer l'un sous l'autre. */

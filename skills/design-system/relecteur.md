@@ -57,7 +57,7 @@ Ce que tu vérifies, dans cet ordre :
    Club qui n'est pas celle du Thème résolu. Un manquement Floor est toujours bloquant.
 2. La fidélité aux Fiches touchées : chaque état décrit avec ses rôles, le comportement (focus,
    clavier, Échap), les règles de la rubrique « Rédaction » et les paires À faire / À éviter.
-3. Les règles Reflex : le relief doux sous un Bouton ou une Fenêtre, l'ombre dure hors d'un score
+3. Les règles Reflex : le relief doux sous une Fenêtre ou un Bouton (sauf un Bouton rond de l'app), l'ombre dure hors d'un score
    ou du seul chiffre mis en avant (dans l'app, aussi les dates, les jours et les deux Boutons de
    réponse), la Carte dans une Carte, la pastille et les bandes hors de
    leurs places, l'accent qui déborde, le contenu mis en scène au chargement, les transitions, les

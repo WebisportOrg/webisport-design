@@ -1,0 +1,24 @@
+{
+  "$comment": "Écrit à la main : les cas de l’encre d’un fond venu des données, une Étiquette à la couleur du Club ou une publication (#99). Le blanc s’il tient 4,5:1, sinon l’encre foncée du Socle, sinon le noir pur. Le TypeScript et le Dart s’y vérifient.",
+  "inkOn": [
+    { "color": "#e02f2f", "ink": "#ffffff", "why": "un rouge : le blanc tient 4,55:1" },
+    { "color": "#8421e0", "ink": "#ffffff", "why": "un violet foncé" },
+    { "color": "#000000", "ink": "#ffffff", "why": "le noir" },
+    { "color": "#767676", "ink": "#ffffff", "why": "le gris le plus clair où le blanc tient" },
+    {
+      "color": "#777777",
+      "ink": "#000000",
+      "why": "ni le blanc (4,48:1) ni l’encre foncée (3,94:1)"
+    },
+    { "color": "#2f7fbf", "ink": "#000000", "why": "un bleu moyen : 4,28:1 et 4,13:1" },
+    { "color": "#7bd63c", "ink": "#15191e", "why": "un vert clair" },
+    { "color": "#27B5EC", "ink": "#15191e", "why": "un cyan, saisi en majuscules" },
+    { "color": "#ffffff", "ink": "#15191e", "why": "le blanc" },
+    { "color": "#e30613", "ink": "#ffffff", "why": "le fond « Rouge » d’une publication" },
+    { "color": "#242424", "ink": "#ffffff", "why": "le fond « Noir » d’une publication" },
+    { "color": "#2a9d8f", "ink": "#15191e", "why": "le fond « Vert » d’une publication" },
+    { "color": "#8338ec", "ink": "#ffffff", "why": "le fond « Violet » d’une publication" },
+    { "color": "#e9c46a", "ink": "#15191e", "why": "le fond « Jaune » d’une publication" },
+    { "color": "#264653", "ink": "#ffffff", "why": "le fond « Bleu » d’une publication" }
+  ]
+}

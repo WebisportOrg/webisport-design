@@ -94,6 +94,8 @@ La réponse à une convocation ou à un entraînement est le geste le plus fréq
 
 <!-- exemple bouton:reponse -->
 
+<!-- exemple bouton:reponse-a-essayer -->
+
 ### Les Boutons ronds de l'app
 
 Des Boutons d'icône seule, ronds (`radius-full`), qui **flottent sur la page** : ils portent donc le relief doux, que les autres Boutons n'ont jamais (`soft-relief-misused`). Le web n'en a pas.
@@ -266,7 +268,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | PHP | `.ws-button`, avec `.ws-button--secondary`, `--quiet`, `--danger`, `--on-chrome`, `--compact`, `--icon`, et `--close` pour le bouton Fermer | le plugin : le rendu dans `include/dashboard/components/` (`Webisport_Dashboard_Actions::button`), la feuille du tableau de bord pour les styles | `<button type="button">` natif, `<a href>` pour ouvrir la page où l'action commence |
 | React | `<Button>` | Webigestion (le paquet ne livre aucun Composant React, ADR 0011) | `<button>` natif (ADR 0013) ; l'ouverture d'une page passe par la prop `render`, qui reçoit le `<a>` ou le lien du routeur |
 
-Le `ThemeData` de `webisport_design` habille les boutons de Material : `radius-control`, `target-touch`, le libellé en DM Sans demi-gras à `font-size-body-dense`, le principal au chrome, le secondaire à `theme-tint` sans filet, le discret en `colored-text`, et le fond et le libellé du désactivé. Le widget de l'app ajoute ce que Material ne sait pas faire : la bordure tiretée du désactivé, l'anneau de focus double et le libellé souligné. `FilledButton.tonal` ne s'emploie pas : Material lui donne le thème de `FilledButton`, donc le chrome.
+Le `ThemeData` de `webisport_design` habille les boutons de Material : `radius-control`, `target-touch`, le libellé en DM Sans demi-gras à `font-size-body-dense`, le principal au chrome, le secondaire à `theme-tint` sans filet, le discret en `colored-text`, le survol et l'appui (la teinte appuyée du secondaire, le libellé souligné des deux autres, sans le voile de Material), et le fond et le libellé du désactivé. Le focus y est un filet de 2 px en `focus`. Le widget de l'app ajoute ce que Material ne sait pas tracer : la bordure tiretée du désactivé et l'anneau de focus double. `FilledButton.tonal` ne s'emploie pas : Material lui donne le thème de `FilledButton`, donc le chrome.
 
 ### Les icônes par plateforme
 

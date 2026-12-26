@@ -53,6 +53,8 @@ Un Club bleu approche du violet, un Club vert du succès, un Club rouge de l'err
 - **Répondre à une convocation ou à un entraînement prend les couleurs de la présence et de l'absence** : « Présent » en aplat `success` à encre claire, « Absent » en `error` sur `surface`. C'est l'encre du sujet qui fait l'aplat, pas `success-solid`, qui ne porte toujours aucun texte. Aucun autre Bouton ne prend une Couleur de sujet.
 - **Le Lavis** va aussi sous les trois tuiles du Décompte des présences.
 
+**Les fonds des publications ([#99](https://github.com/WebisportOrg/webisport-design/issues/99), décembre 2026).** L'auteur d'une publication choisit son fond parmi sept couleurs, que l'app écrivait dans son code. Elles restent, et le Socle les fournit. C'est un choix qui ne dit rien, comme la couleur qu'un Club donne à une Étiquette : ni une Couleur de sujet, ni un état. L'encre se choisit de la même façon.
+
 ## Les Étiquettes
 
 Une Étiquette est neutre ou prend une des quatre teintes de classement, fixes et sans signification :
@@ -66,7 +68,7 @@ Une Étiquette est neutre ou prend une des quatre teintes de classement, fixes e
 
 Elle ne prend jamais la teinte du Club, qui dit « actif » ou « cliquable », ni la couleur d'un sujet. Elle n'a jamais d'icône. La valeur la plus courante d'une liste (« Joueur ») est neutre. Le Support attribue les teintes dans une seule table : une valeur garde la sienne sur tous les écrans, plusieurs valeurs peuvent partager la même. Une liste saisie librement par le Club reste neutre.
 
-**Amendement ([#99](https://github.com/WebisportOrg/webisport-design/issues/99), décembre 2026).** Quand le Club choisit lui-même la couleur d'une valeur (le secteur d'un partenaire, la catégorie d'un article du wiki), **l'Étiquette de l'app garde cette couleur en fond**. L'encre se choisit dans le paquet, par `tagInk` : le blanc s'il tient 4,5:1, sinon l'encre foncée du Socle, sinon le noir pur, le seul qui tienne sur quelques teintes moyennes. Ce n'est pas une seconde dérivation (ADR 0006) : aucune couleur n'est calculée, et la règle est celle de l'encre d'un aplat du Thème, écrite une fois en TypeScript et une fois en Dart, sur les mêmes vecteurs. Le tableau de bord garde sa pastille de couleur à côté du nom. Écartés : le neutre, quatre teintes fixes (le Club ne choisirait plus), et la pastille dans l'app.
+**Amendement ([#99](https://github.com/WebisportOrg/webisport-design/issues/99), décembre 2026).** Quand le Club choisit lui-même la couleur d'une valeur (le secteur d'un partenaire, la catégorie d'un article du wiki), **l'Étiquette de l'app garde cette couleur en fond**. L'encre se choisit dans le paquet, par `inkOn` : le blanc s'il tient 4,5:1, sinon l'encre foncée du Socle, sinon le noir pur, le seul qui tienne sur quelques teintes moyennes. Ce n'est pas une seconde dérivation (ADR 0006) : aucune couleur n'est calculée, et la règle est celle de l'encre d'un aplat du Thème, écrite une fois en TypeScript et une fois en Dart, sur les mêmes vecteurs. Le tableau de bord garde sa pastille de couleur à côté du nom. Écartés : le neutre, quatre teintes fixes (le Club ne choisirait plus), et la pastille dans l'app.
 
 ## Les graphiques
 

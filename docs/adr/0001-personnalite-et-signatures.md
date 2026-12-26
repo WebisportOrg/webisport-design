@@ -25,6 +25,8 @@ Changer une Signature demande un nouvel ADR, ou un amendement de celui-ci. L'Emb
 
 Sur les Supports d'un Club, Webisport n'apparaît que par une **mention discrète** « Propulsé par Webisport », à des places fixes : écran « À propos » de l'app, pied du Site public, pied des E-mails, fiches des stores. Elle n'apparaît jamais dans le chrome ni à côté de l'écusson.
 
+**Amendement ([#99](https://github.com/WebisportOrg/webisport-design/issues/99), décembre 2026).** Le pied du Menu de l'app est une place de plus : la mention y remplace « By Webisport © », tout en bas du tiroir, sur fond clair et loin de l'écusson.
+
 Décidé à la Question [Identité de Webisport : personnalité, Signatures, sources de vérité et sport](https://github.com/WebisportOrg/webisport-design/issues/5).
 
 ## Exception : les E-mails du club

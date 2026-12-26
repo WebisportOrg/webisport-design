@@ -110,7 +110,7 @@ Les ratios de l'action sont calculés sous le Thème Webisport ; sous le Thème 
 - **À éviter** · Reflex · relecture : deux actions, ou une croix d'icône seule pour fermer l'Avis.
 - **À faire** · Reflex · relecture : un Avis d'erreur en `role="alert"`, rendu quand l'erreur arrive.
 - **À faire** · Reflex · relecture : une Carte blanche au filet du sujet, qui se voit sans écraser la page.
-- **À éviter** · Reflex · relecture : le lavis d'un sujet sous un Avis ; il reste au Statut et à la pastille.
+- **À éviter** · Reflex · relecture : le lavis d'un sujet sous un Avis ; il reste au Statut, à la pastille et au Décompte des présences de l'app.
 - **À éviter** · Reflex · relecture `card-kit` : le relief sous un Avis posé dans une Carte ou une Fenêtre.
 - **À éviter** · Reflex · relecture `icon-on-tinted-disc` : l'icône de l'Avis posée sur une pastille colorée.
 - **À éviter** · Floor · lint `accent-as-error` : un Avis d'erreur à l'accent du Thème, ou un Avis d'information au chrome.

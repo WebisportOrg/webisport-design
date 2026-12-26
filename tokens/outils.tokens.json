@@ -95,7 +95,7 @@
     "$description": "Le voile clair posé sur le chrome sous un élément survolé.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Le survol d’une entrée de la Barre latérale et de « Ouvrir l’Assistant » ; le filet au-dessus de son pied.",
+        "usage": "Le survol d’une entrée de la Barre latérale et de « Ouvrir l’Assistant » ; le filet au-dessus de son pied ; dans l’app, l’appui d’une destination et du Bouton rond flottant.",
         "avoid": "Un fond clair ; un second voile par-dessus : le libellé on-chrome ne tient 4,5:1 que sur un seul.",
         "contrast": []
       }
@@ -219,7 +219,7 @@
     "$description": "Le lavis du succès.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Fond d’un Statut ou d’une pastille du sujet.",
+        "usage": "Fond d’un Statut ou d’une pastille du sujet ; dans l’app, d’une tuile du Décompte des présences.",
         "avoid": "Un fond d’Avis ou de page.",
         "contrast": []
       }
@@ -273,7 +273,7 @@
     "$description": "Le lavis de ce qui est à traiter.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Fond d’un Statut ou d’une pastille du sujet.",
+        "usage": "Fond d’un Statut ou d’une pastille du sujet ; dans l’app, d’une tuile du Décompte des présences.",
         "avoid": "Un fond d’Avis ou de page.",
         "contrast": []
       }
@@ -327,7 +327,7 @@
     "$description": "Le lavis de l’erreur.",
     "$extensions": {
       "fr.webisport.design": {
-        "usage": "Fond d’un Statut ou d’une pastille du sujet.",
+        "usage": "Fond d’un Statut ou d’une pastille du sujet ; dans l’app, d’une tuile du Décompte des présences.",
         "avoid": "Un fond d’Avis ou de page.",
         "contrast": []
       }
@@ -1074,6 +1074,90 @@
       "fr.webisport.design": {
         "usage": "Pilules, Portraits.",
         "avoid": "Un bouton rectangulaire."
+      }
+    }
+  },
+  "post-white": {
+    "$type": "color",
+    "$value": "{color.post-white}",
+    "$description": "Le fond « Blanc » d’une publication, choisi par son auteur.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Le fond du texte d’une publication dont l’auteur a choisi « Blanc », sous l’encre que rend inkOn.",
+        "avoid": "Un état, un sujet, un classement ou tout autre fond.",
+        "contrast": []
+      }
+    }
+  },
+  "post-red": {
+    "$type": "color",
+    "$value": "{color.post-red}",
+    "$description": "Le fond « Rouge » d’une publication, choisi par son auteur.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Le fond du texte d’une publication dont l’auteur a choisi « Rouge », sous l’encre que rend inkOn.",
+        "avoid": "Un état, un sujet, un classement ou tout autre fond.",
+        "contrast": []
+      }
+    }
+  },
+  "post-black": {
+    "$type": "color",
+    "$value": "{color.post-black}",
+    "$description": "Le fond « Noir » d’une publication, choisi par son auteur.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Le fond du texte d’une publication dont l’auteur a choisi « Noir », sous l’encre que rend inkOn.",
+        "avoid": "Un état, un sujet, un classement ou tout autre fond.",
+        "contrast": []
+      }
+    }
+  },
+  "post-green": {
+    "$type": "color",
+    "$value": "{color.post-green}",
+    "$description": "Le fond « Vert » d’une publication, choisi par son auteur.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Le fond du texte d’une publication dont l’auteur a choisi « Vert », sous l’encre que rend inkOn.",
+        "avoid": "Un état, un sujet, un classement ou tout autre fond.",
+        "contrast": []
+      }
+    }
+  },
+  "post-purple": {
+    "$type": "color",
+    "$value": "{color.post-purple}",
+    "$description": "Le fond « Violet » d’une publication, choisi par son auteur.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Le fond du texte d’une publication dont l’auteur a choisi « Violet », sous l’encre que rend inkOn.",
+        "avoid": "Un état, un sujet, un classement ou tout autre fond.",
+        "contrast": []
+      }
+    }
+  },
+  "post-yellow": {
+    "$type": "color",
+    "$value": "{color.post-yellow}",
+    "$description": "Le fond « Jaune » d’une publication, choisi par son auteur.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Le fond du texte d’une publication dont l’auteur a choisi « Jaune », sous l’encre que rend inkOn.",
+        "avoid": "Un état, un sujet, un classement ou tout autre fond.",
+        "contrast": []
+      }
+    }
+  },
+  "post-blue": {
+    "$type": "color",
+    "$value": "{color.post-blue}",
+    "$description": "Le fond « Bleu » d’une publication, choisi par son auteur.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Le fond du texte d’une publication dont l’auteur a choisi « Bleu », sous l’encre que rend inkOn.",
+        "avoid": "Un état, un sujet, un classement ou tout autre fond.",
+        "contrast": []
       }
     }
   },

@@ -265,6 +265,104 @@
         }
       }
     },
+    "post-white": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1.0, 1.0, 1.0],
+        "alpha": 1,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "l’app d’avant « Club-house » (webipackage, constants.dart, « Blanc ») ; gardé par Victor, #99"
+        }
+      }
+    },
+    "post-red": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.8902, 0.0235, 0.0745],
+        "alpha": 1,
+        "hex": "#e30613"
+      },
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "l’app d’avant « Club-house » (webipackage, constants.dart, « Rouge ») ; gardé par Victor, #99"
+        }
+      }
+    },
+    "post-black": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1412, 0.1412, 0.1412],
+        "alpha": 1,
+        "hex": "#242424"
+      },
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "l’app d’avant « Club-house » (webipackage, constants.dart, « Noir ») ; gardé par Victor, #99"
+        }
+      }
+    },
+    "post-green": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1647, 0.6157, 0.5608],
+        "alpha": 1,
+        "hex": "#2a9d8f"
+      },
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "l’app d’avant « Club-house » (webipackage, constants.dart, « Vert ») ; gardé par Victor, #99"
+        }
+      }
+    },
+    "post-purple": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.5137, 0.2196, 0.9255],
+        "alpha": 1,
+        "hex": "#8338ec"
+      },
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "l’app d’avant « Club-house » (webipackage, constants.dart, « Violet ») ; gardé par Victor, #99"
+        }
+      }
+    },
+    "post-yellow": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9137, 0.7686, 0.4157],
+        "alpha": 1,
+        "hex": "#e9c46a"
+      },
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "l’app d’avant « Club-house » (webipackage, constants.dart, « Jaune ») ; gardé par Victor, #99"
+        }
+      }
+    },
+    "post-blue": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.149, 0.2745, 0.3255],
+        "alpha": 1,
+        "hex": "#264653"
+      },
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "l’app d’avant « Club-house » (webipackage, constants.dart, « Bleu ») ; gardé par Victor, #99"
+        }
+      }
+    },
     "success": {
       "$type": "color",
       "$value": {

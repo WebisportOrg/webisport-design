@@ -8,7 +8,7 @@ resume: Les couleurs du Socle (identité Webisport, encres, neutres, cinq Couleu
 
 ## Rôle
 
-La Couleur fixe toutes les valeurs brutes de couleur de Webisport : les deux couleurs de l'identité et leur variante foncée, deux encres, une rampe de neutres légèrement bleutés, le chrome de repli, cinq Couleurs de sujet en trois valeurs chacune, et quatre teintes de classement. Une Gamme n'en crée aucune : elle les choisit par des rôles (`background`, `surface`, `text`, `line`, `error`…), écrits dans la source des jetons avec leur usage, ce qu'il faut éviter et leurs paires de contraste.
+La Couleur fixe toutes les valeurs brutes de couleur de Webisport : les deux couleurs de l'identité et leur variante foncée, deux encres, une rampe de neutres légèrement bleutés, le chrome de repli, cinq Couleurs de sujet en trois valeurs chacune, quatre teintes de classement et les sept fonds des publications. Une Gamme n'en crée aucune : elle les choisit par des rôles (`background`, `surface`, `text`, `line`, `error`…), écrits dans la source des jetons avec leur usage, ce qu'il faut éviter et leurs paires de contraste.
 
 Deux principes (ADR 0015 et 0016) :
 
@@ -172,7 +172,7 @@ L'aplat de l'erreur, framboise foncé à 0° de teinte HCT, s'écarte de 26,3° 
 
 Quatre teintes fixes, sans signification, pour les Étiquettes des Outils seulement. Le Support les attribue dans une seule table : une valeur garde la sienne sur tous les écrans, et plusieurs valeurs peuvent partager la même. La valeur la plus courante d'une liste (« Joueur ») reste neutre, comme une liste que le Club saisit librement sans lui donner de couleur. Une Étiquette n'a ni icône, ni Teinte du Thème, ni Couleur de sujet (`tag-neutral-or-reserved`).
 
-**Quand le Club choisit la couleur d'une valeur** (le secteur d'un partenaire, la catégorie d'un article du wiki), l'app la garde en fond d'Étiquette. Ce n'est ni un rôle, ni une couleur de son Thème : une donnée, que rien ne reprend ailleurs. Son encre se choisit par `tagInk`, dans le paquet : le blanc s'il tient 4,5:1, sinon l'encre foncée `color.ink.dark`, sinon le noir pur, qui tient toujours là où les deux autres échouent (`#777777` : 4,48:1, 3,94:1, puis 4,69:1).
+**Quand le Club choisit la couleur d'une valeur** (le secteur d'un partenaire, la catégorie d'un article du wiki), l'app la garde en fond d'Étiquette. Ce n'est ni un rôle, ni une couleur de son Thème : une donnée, que rien ne reprend ailleurs. Son encre se choisit par `inkOn`, dans le paquet : le blanc s'il tient 4,5:1, sinon l'encre foncée `color.ink.dark`, sinon le noir pur, qui tient toujours là où les deux autres échouent (`#777777` : 4,48:1, 3,94:1, puis 4,69:1).
 
 <!-- jetons:debut couleur-classement -->
 | Jeton | Valeur | Emploi | Provenance |
@@ -194,6 +194,37 @@ Pas d'opacité globale, l'aplat retiré, un fond neutre clair et un motif qui di
 | Texte | Fond | Motif |
 |---|---|---|
 | `color.neutral.600` | `color.neutral.100` | bordure tiretée de 1 px, `color.neutral.500` |
+
+### Les fonds des publications
+
+L'auteur d'une publication de l'app peut lui donner un fond, parmi sept noms (#99). L'app et le tableau de bord enregistrent le nom ; le paquet donne la couleur, que nul n'écrit dans son code (`hardcoded-color`).
+
+| Nom enregistré | Rôle |
+|---|---|
+| Blanc | `post-white` |
+| Rouge | `post-red` |
+| Noir | `post-black` |
+| Vert | `post-green` |
+| Violet | `post-purple` |
+| Jaune | `post-yellow` |
+| Bleu | `post-blue` |
+
+<!-- jetons:debut couleur-publications -->
+| Jeton | Valeur | Emploi | Provenance |
+|---|---|---|---|
+| `color.post-white` | `#ffffff` | sous l'encre foncée | #99 |
+| `color.post-red` | `#e30613` | sous l'encre claire | #99 |
+| `color.post-black` | `#242424` | sous l'encre claire | #99 |
+| `color.post-green` | `#2a9d8f` | sous l'encre foncée : le blanc n'y fait que 3,32:1 | #99 |
+| `color.post-purple` | `#8338ec` | sous l'encre claire | #99 |
+| `color.post-yellow` | `#e9c46a` | sous l'encre foncée | #99 |
+| `color.post-blue` | `#264653` | sous l'encre claire | #99 |
+<!-- jetons:fin -->
+
+- **C'est le choix de l'auteur, sans signification** : ni une Couleur de sujet, ni un état (`one-color-one-subject`). Un fond vert ne dit pas « reçu », un fond rouge ne dit pas « erreur ».
+- **Son encre vient de `inkOn`**, comme celle d'une Étiquette à la couleur du Club : le blanc s'il tient 4,5:1, sinon l'encre foncée. Un lien y prend cette encre et reste souligné, jamais `colored-text`.
+- **Ils ne servent qu'à ce fond** : ni Carte, ni Bouton, ni bandeau. Le bord vif de la publication reste à `theme-mark`.
+- Un nom inconnu prend « Blanc ».
 
 ## Accessibilité
 

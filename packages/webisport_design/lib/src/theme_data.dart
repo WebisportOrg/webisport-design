@@ -268,31 +268,48 @@ TextTheme wsTextTheme() {
   );
 }
 
+/// Le survol et l'appui, que la Fiche Bouton rend de même.
+bool _isActive(Set<WidgetState> states) =>
+    !states.contains(WidgetState.disabled) &&
+    (states.contains(WidgetState.hovered) || states.contains(WidgetState.pressed));
+
 /// L'habillage commun des Boutons (Fiche Bouton) : une forme, une cible, un libellé, et le désactivé
 /// sans opacité. Le tireté du désactivé, que Material ne sait pas tracer, revient au widget.
 ButtonStyle _buttonStyle({
   required TextStyle? label,
   required Color foreground,
   Color? background,
-  Color? pressed,
+  Color? active,
 }) => ButtonStyle(
   backgroundColor: WidgetStateProperty.resolveWith(
     (states) => switch (states) {
       _ when states.contains(WidgetState.disabled) => WsTokens.background,
-      _ when states.contains(WidgetState.pressed) => pressed ?? background,
+      _ when _isActive(states) => active ?? background,
       _ => background,
     },
   ),
   foregroundColor: WidgetStateProperty.resolveWith(
     (states) => states.contains(WidgetState.disabled) ? WsTokens.textMuted : foreground,
   ),
-  side: const WidgetStatePropertyAll(BorderSide.none),
+  // Le voile de Material changerait les fonds de la Fiche.
+  overlayColor: const WidgetStatePropertyAll(Color(0x00000000)),
+  // Sans ce voile, le focus se voit par un filet ; l'anneau double revient au widget.
+  side: WidgetStateProperty.resolveWith(
+    (states) => states.contains(WidgetState.focused)
+        ? const BorderSide(color: WsTokens.focus, width: WsTokens.focusWidth)
+        : BorderSide.none,
+  ),
   elevation: const WidgetStatePropertyAll(0),
   shape: const WidgetStatePropertyAll(
     RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(WsTokens.radiusControl))),
   ),
   minimumSize: const WidgetStatePropertyAll(Size(WsTokens.targetTouch, WsTokens.targetTouch)),
-  textStyle: WidgetStatePropertyAll(label),
+  // Un Bouton dont le fond ne change pas souligne son libellé.
+  textStyle: WidgetStateProperty.resolveWith(
+    (states) => active == null && _isActive(states)
+        ? label?.copyWith(decoration: TextDecoration.underline)
+        : label,
+  ),
 );
 
 /// Le `ThemeData` complet d'une app Flutter, sous un Thème résolu ([WsResolvedTheme.webisport] pour
@@ -328,7 +345,7 @@ ThemeData wsThemeData(WsResolvedTheme theme) {
       style: _buttonStyle(
         label: textTheme.labelLarge,
         background: theme.themeTint,
-        pressed: theme.themeTintStrong,
+        active: theme.themeTintStrong,
         foreground: theme.coloredText,
       ),
     ),

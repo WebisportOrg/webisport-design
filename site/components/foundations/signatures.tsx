@@ -10,7 +10,7 @@ const slope = () => {
   return valeur
 }
 
-/** L'ombre dure, là où elle va, et la date du web, qui n'en a pas. */
+/** L'ombre dure, là où elle va, et la date d'une liste du web, qui n'en a pas. */
 export const HardShadow = () => (
   <Themed>
     <ul className="fd-cases">
@@ -35,7 +35,7 @@ export const HardShadow = () => (
             12
           </span>
         </p>
-        <p>Une date sur le web : en aplat, sans ombre. Dans l’app, elle la porte.</p>
+        <p>Une date dans une liste du web : en aplat, sans ombre. Dans l’app, elle la porte.</p>
       </li>
     </ul>
   </Themed>
@@ -131,7 +131,7 @@ export function Bands() {
     <Themed>
       <ul className="fd-cases">
         <li>
-          <div className="fd-bands" aria-hidden="true">
+          <div className="fd-bands fd-bands--app" aria-hidden="true">
             <span>Matchs</span>
             <span dangerouslySetInnerHTML={{ __html: small }} />
           </div>

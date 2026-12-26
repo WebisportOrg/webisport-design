@@ -647,6 +647,24 @@
   overflow: visible;
 }
 
+/* L'en-tête de l'app : le titre à droite, les bandes dessous, rognées par le contenu. */
+.fd-bands--app {
+  height: 92px;
+  border-radius: 0;
+}
+
+.fd-bands--app > :first-child {
+  max-width: none;
+  padding: var(--ws-space-8) var(--ws-space-16);
+  font-size: var(--ws-font-size-title-1);
+  line-height: var(--ws-line-height-title-1);
+  text-align: end;
+}
+
+.fd-bands--app > :last-child {
+  inset: calc(var(--ws-space-8) + var(--ws-line-height-title-1)) var(--ws-space-16) auto auto;
+}
+
 .fd-bands--large {
   height: 208px;
 }

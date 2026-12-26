@@ -47,7 +47,7 @@
 //    vifs.
 import { argbFromHex, Hct, hexFromArgb } from '@material/material-color-utilities'
 import { contrast, type Hex, isHex, luminance } from './contrast.ts'
-import { AA, inkOn } from './ink.ts'
+import { AA, inkWith } from './ink.ts'
 
 /** La version de la règle, portée par chaque Thème résolu (récit 24). */
 export const RULE_VERSION = 4
@@ -295,9 +295,9 @@ export function deriveThemeWith(socle: Socle, color1: string, color2: string): R
     color1: c1,
     color2: c2,
     chrome,
-    onChrome: inkOn(chrome, socle),
+    onChrome: inkWith(chrome, socle),
     accent,
-    onAccent: inkOn(accent, socle),
+    onAccent: inkWith(accent, socle),
     coloredText: coloredTextFrom(chrome, [
       ...socle.coloredTextBackgrounds,
       themeTint,
