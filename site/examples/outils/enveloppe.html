@@ -809,13 +809,19 @@
       </article>
     <p data-day-empty hidden>Aucun match ce jour-là</p>
     </section>
-    <section class="ws-app__pane" aria-labelledby="fiche" tabindex="0">
-      <h2 class="ws-link__title" id="fiche">U.S. de Valbourg – FC Exemple</h2>
-      <div class="ws-card">
+    <section class="ws-app__pane" aria-label="Fiche du match" tabindex="0">
+      <h2 class="ws-link__title" data-detail-day="2026-11-28">U.S. de Valbourg – FC Exemple</h2>
+      <div class="ws-card" data-detail-day="2026-11-28">
         <div class="ws-section-title ws-section-title--card">
           <h3 class="ws-section-title__text">Rendez-vous</h3>
         </div>
         <p>13&nbsp;h&nbsp;15, au stade municipal de Valbourg</p>
+      </div>
+      <div data-detail-empty hidden>
+        <div class="ws-empty-state">
+          <span class="ws-empty-state__disc" aria-hidden="true"><span class="ws-icon ws-icon--sports_soccer"></span></span>
+          <h2 class="ws-empty-state__title">Choisissez un match pour voir sa fiche</h2>
+        </div>
       </div>
     </section>
   </main>

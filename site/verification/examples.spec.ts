@@ -812,6 +812,11 @@ test.describe('les pièces de l’app', () => {
     const list = page.getByRole('region', { name: 'Convocations du jour' })
     await list.evaluate((el) => el.scrollTo(0, 100))
     expect(await list.evaluate((el) => el.scrollTop)).toBe(100)
+    const detail = page.getByRole('region', { name: 'Fiche du match' })
+    await expect(detail.getByText('Rendez-vous')).toBeVisible()
+    await page.getByRole('button', { name: 'Décembre' }).click()
+    await expect(detail.getByText('Rendez-vous')).toBeHidden()
+    await expect(detail.getByText('Choisissez un match pour voir sa fiche')).toBeVisible()
     await open(page, 'enveloppe/app-detail', 1180)
     const box = (name: string) =>
       page.locator(name).evaluate((el) => {
@@ -833,6 +838,8 @@ test.describe('les pièces de l’app', () => {
     await open(page, 'selecteur-de-jours/app', 390)
     const day = (name: string) => page.getByRole('button', { name })
     await expect(page.locator('[data-day]:visible')).toHaveCount(2)
+    await expect(page.locator('.ws-day-picker__day')).toHaveCount(30)
+    await expect(day('Samedi 28 novembre, 2 matchs')).toBeInViewport()
     await day('Dimanche 29 novembre, 1 match').click()
     await expect(day('Dimanche 29 novembre, 1 match')).toHaveAttribute('aria-pressed', 'true')
     await expect(page.locator('[data-day]:visible')).toHaveCount(1)

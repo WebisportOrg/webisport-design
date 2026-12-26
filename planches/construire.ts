@@ -555,6 +555,13 @@ function typographyBoard(c: Context): string {
   )
 }
 
+/** Une icône Material Symbols Rounded du site, à la couleur du texte. */
+const symbol = (name: string) =>
+  readFileSync(join(REPO, 'site/icons', `${name}.svg`), 'utf8').replace(
+    '<svg ',
+    '<svg fill="currentColor" aria-hidden="true" ',
+  )
+
 /** Les Signatures dans un écran d'app : chrome, bandes, Écusson à cheval, coin de 24, trait, languette, score. */
 function appScreen(t: ResolvedThemeEntry, c: Context): string {
   const rule = mix(t.theme.chrome, t.theme.onChrome, 0.28)
@@ -568,7 +575,7 @@ function appScreen(t: ResolvedThemeEntry, c: Context): string {
 <div style="position:absolute;right:16px;top:44px">${bands({ width: 96, height: 70, colors: [t.theme.accent, rule, rule], count: 3, thickness: 8, slope: slopeOf(c) })}</div>
 </div>
 <div style="position:relative;background:var(--ws-chrome)"><div style="background:var(--ws-background);border-radius:0 24px 0 0;height:36px"></div>
-<div style="position:absolute;left:16px;top:0;translate:0 -50%;display:flex;align-items:center;gap:8px">${crestOf(t, 44, c)}${['Messages', 'Notifications', 'Boutique'].map(() => '<span style="width:48px;height:48px;border-radius:var(--ws-radius-full);background:var(--ws-surface);box-shadow:var(--ws-shadow-soft)"></span>').join('')}</div></div>
+<div style="position:absolute;left:16px;top:0;translate:0 -50%;display:flex;align-items:center;gap:8px"><span style="display:grid;place-items:center;width:68px;height:68px;border-radius:var(--ws-radius-full);background:var(--ws-surface);box-shadow:0 0 0 1px var(--ws-line)">${crestOf(t, 44, c)}</span>${['chat', 'notifications', 'storefront'].map((icon) => `<span style="display:grid;place-items:center;width:48px;height:48px;border-radius:var(--ws-radius-full);background:var(--ws-surface);color:var(--ws-text);box-shadow:var(--ws-shadow-soft)">${symbol(icon)}</span>`).join('')}</div></div>
 <div style="background:var(--ws-background);padding:12px 16px 16px">
 <h3 class="titre">${obliqueMark(c)}Prochains matchs</h3>
 <div style="display:flex;gap:8px;margin:0 0 12px"><span class="bouton" style="background:var(--ws-chrome);color:var(--ws-on-chrome);border-radius:var(--ws-radius-full)">Octobre</span><span class="bouton" style="background:var(--ws-surface);box-shadow:inset 0 0 0 1px var(--ws-line-strong);border-radius:var(--ws-radius-full)">Novembre</span></div>
