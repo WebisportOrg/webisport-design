@@ -5,6 +5,7 @@
 //
 //   /exemples/<partie>/<composant>/<exemple>/   la page d'un exemple, `?theme=<id>` pour l'ouvrir seul
 //   /exemples/<partie>/<composant>.css, .js     sa feuille avec celles qu'elle importe, et son script
+//   /exemples/<partie>/<composant>.json         les données d'un Club que ce script lit, s'il en a
 //   /exemples/base.css                          les jetons, chaque Thème, les icônes et la base
 //
 // Une seule page vaut pour tous les Thèmes : ils sont dans la feuille de base, et `frame.js` en change
@@ -191,7 +192,7 @@ function build(): number {
     const folder = join(HERE, part)
     if (!existsSync(folder)) continue
     for (const file of readdirSync(folder)) {
-      if (file.endsWith('.js')) write(`${part}/${file}`, here(`${part}/${file}`))
+      if (/\.js(on)?$/.test(file)) write(`${part}/${file}`, here(`${part}/${file}`))
       if (!file.endsWith('.html')) continue
       const component = basename(file, '.html')
       const { fragments, chain } = readExamples(part, component, readRepo)

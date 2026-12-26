@@ -28,7 +28,7 @@ Décidé à la Question [Les rôles de couleur du Club dans l'interface](https:/
 | Couleur du Club | `theme-*`, `chrome` | le sujet principal du Support (les licenciés, dans le tableau de bord) | dérivé | dérivée | chrome |
 | Vert | `success` | argent reçu, succès, présence | `#c1f0d5` | `#0f5f3a` | `#139961` |
 | Orange | `warning` | à traiter, reste à encaisser | `#ffe4c0` | `#7a4300` | `#d37b00` |
-| Rose | `error` | en retard, refusé, erreur | `#ffd4e9` | `#96184f` | `#ad2762` |
+| Rose | `error` | en retard, refusé, erreur, absence | `#ffd4e9` | `#96184f` | `#ad2762` |
 | Cyan | `upcoming` | à venir, programmé | `#bfe9f9` | `#0a5872` | `#1191b7` |
 | Violet | `online` | app et paiement en ligne | `#f1d6fe` | `#662493` | `#8d49c8` |
 
@@ -47,6 +47,12 @@ Un Club bleu approche du violet, un Club vert du succès, un Club rouge de l'err
 
 **Complément ([ADR 0016](0016-direction-club-house.md)).** Le niveau de ces règles est fixé dans l'ADR 0016, dont « une couleur, un sujet » en Floor et « l'accent est rare » en Reflex.
 
+**Amendement ([#99](https://github.com/WebisportOrg/webisport-design/issues/99), décembre 2026).** Appliquées telles quelles à l'app, ces règles lui retiraient ses rappels de la couleur vive du Club et des repères de couleur que ses membres connaissent. Trois précisions, **dans l'app seulement**, prises par Victor sur le prototype de ses onze écrans :
+
+- **Deux touches de plus** : un bord haut de 4 px sur les publications, les actualités et les projets, et le filet des entrées du Menu, à `theme-mark`. Pas sur les cartes de match ni d'événement : partout, le bord ne distinguerait plus rien.
+- **Répondre à une convocation ou à un entraînement prend les couleurs de la présence et de l'absence** : « Présent » en aplat `success` à encre claire, « Absent » en `error` sur `surface`. C'est l'encre du sujet qui fait l'aplat, pas `success-solid`, qui ne porte toujours aucun texte. Aucun autre Bouton ne prend une Couleur de sujet.
+- **Le Lavis** va aussi sous les trois tuiles du Décompte des présences.
+
 ## Les Étiquettes
 
 Une Étiquette est neutre ou prend une des quatre teintes de classement, fixes et sans signification :
@@ -59,6 +65,8 @@ Une Étiquette est neutre ou prend une des quatre teintes de classement, fixes e
 | `tag-sand` | `#eee4dc` | `#654029` |
 
 Elle ne prend jamais la teinte du Club, qui dit « actif » ou « cliquable », ni la couleur d'un sujet. Elle n'a jamais d'icône. La valeur la plus courante d'une liste (« Joueur ») est neutre. Le Support attribue les teintes dans une seule table : une valeur garde la sienne sur tous les écrans, plusieurs valeurs peuvent partager la même. Une liste saisie librement par le Club reste neutre.
+
+**Amendement ([#99](https://github.com/WebisportOrg/webisport-design/issues/99), décembre 2026).** Quand le Club choisit lui-même la couleur d'une valeur (le secteur d'un partenaire, la catégorie d'un article du wiki), **l'Étiquette de l'app garde cette couleur en fond**. L'encre se choisit dans le paquet, par `tagInk` : le blanc s'il tient 4,5:1, sinon l'encre foncée du Socle, sinon le noir pur, le seul qui tienne sur quelques teintes moyennes. Ce n'est pas une seconde dérivation (ADR 0006) : aucune couleur n'est calculée, et la règle est celle de l'encre d'un aplat du Thème, écrite une fois en TypeScript et une fois en Dart, sur les mêmes vecteurs. Le tableau de bord garde sa pastille de couleur à côté du nom. Écartés : le neutre, quatre teintes fixes (le Club ne choisirait plus), et la pastille dans l'app.
 
 ## Les graphiques
 

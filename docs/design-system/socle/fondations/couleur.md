@@ -30,14 +30,14 @@ Un Thème de Club n'est pas une valeur du Socle : un Club fixe deux couleurs, et
 | `chrome`, `on-chrome` | la couleur la plus foncée, en aplat exact, et son encre | l'en-tête, la navigation, le Bouton principal, la 1ʳᵉ série d'un graphique | les deux |
 | `accent`, `on-accent` | l'autre couleur, en aplat exact, et son encre | des touches rares, voir plus bas | les deux |
 | `colored-text` | le texte coloré, dérivé du chrome | un lien, un onglet actif, un texte coloré sur fond clair | les deux |
-| `theme-mark` | l'accent, ou le chrome si l'accent est quasi blanc | le trait oblique, sur fond clair | les deux |
+| `theme-mark` | l'accent, ou le chrome si l'accent est quasi blanc | le trait oblique, sur fond clair ; dans l'app, le bord des publications, des actualités et des projets, et le filet des entrées du Menu | les deux |
 | `theme-tint` | la Teinte du Thème, pâle | Bouton secondaire, élément actif ou coché, pastille du sujet « Club », Portrait, fond des barres et des anneaux | Outils |
 | `theme-tint-strong` | la même, appuyée | le survol et l'appui de ce qui est à la Teinte du Thème ; le disque de l'étape courante | Outils |
 | `theme-series-2`, `theme-series-3` | la 2ᵉ et la 3ᵉ série | un graphique, la 3ᵉ jamais en courbe | Outils |
 
 - **La Teinte du Thème et les séries viennent du chrome**, ou de l'autre couleur du Club quand le chrome est presque gris ou au repli : l'interface d'un Club « Jaune et ciel » ou « Noir et orange » n'est pas grise.
 - **Le texte coloré** tient 4,5:1 sur chaque fond clair où il se pose : `background`, `surface`, les deux teintes du Thème et les cinq Lavis. Il descend de ton jusque-là, à la teinte du chrome. Il n'y a pas d'autre encre du Club.
-- **L'accent est rare** (`accent-is-rare`) : le filet de l'entrée active du menu, le trait oblique, les bandes, et l'onglet actif de la navigation basse des apps. Le Bouton principal est au chrome. Quasi blanc, l'accent ne sert que sur le chrome ; `theme-mark` règle le cas du trait oblique. Le filet aux deux couleurs des E-mails du club, fixé par l'ADR 0010, reste.
+- **L'accent est rare** (`accent-is-rare`) : le filet de l'entrée active du menu, le trait oblique, les bandes et, dans les apps, l'onglet actif de la navigation basse, le bord haut des publications, des actualités et des projets, et le filet des entrées du Menu. Le Bouton principal est au chrome. Quasi blanc, l'accent ne sert que sur le chrome ; `theme-mark` règle le cas du trait, du bord et du filet, posés sur fond clair. Le filet aux deux couleurs des E-mails du club, fixé par l'ADR 0010, reste.
 - **Un rôle qui manque** à un Thème enregistré avant la version 4 prend son repli, écrit dans les vecteurs : le fond d'écran pour les teintes, le chrome pour le trait et les séries. Un Support ne dérive jamais rien.
 
 Une couleur est quasi blanche à partir d'un ton HCT de 90. Quand le chrome passe au repli, l'accent est celle des deux couleurs qui contraste le plus avec lui (tranché par Victor, #21).
@@ -54,7 +54,7 @@ Un Club vert approche du succès, un Club rouge de l'erreur, un Club bleu canard
 - **Règle** · Floor · relecture `raw-club-color` : un Support d'un Club n'emploie que le Thème résolu, jamais une couleur saisie par le Club.
 - **Règle** · Floor · lint `accent-as-error` : l'accent et le rouge `#DA1212` ne signalent jamais une erreur.
 - **Règle** · Floor · relecture `meaning-by-color-alone` : une Couleur de sujet est toujours doublée d'un mot, et un Statut d'une icône et d'un mot.
-- **Règle** · Reflex · relecture `accent-is-rare` : l'accent se limite au filet de l'entrée active, au trait oblique, aux bandes et à l'onglet actif de la navigation basse des apps ; le Bouton principal est au chrome.
+- **Règle** · Reflex · relecture `accent-is-rare` : l'accent se limite au filet de l'entrée active, au trait oblique, aux bandes et, dans les apps, à l'onglet actif, au bord des publications, des actualités et des projets et au filet du Menu ; le Bouton principal est au chrome.
 - **Règle** · Reflex · relecture : la Teinte du Thème dit « le Club », « actif » ou « cliquable », jamais un état ni un classement.
 - **Règle** · Floor · test `contrast-pairs` : l'aplat d'un sujet (`-solid`) ne porte jamais de texte ; il se pose sur `surface`.
 - **Règle** · Reflex · relecture : le chrome et l'accent ne se posent jamais l'un sur l'autre en texte ; l'accent se pose sur le chrome en aplat, avec `on-accent` dedans.
@@ -141,14 +141,15 @@ Le sujet principal d'un Support (les licenciés, dans le tableau de bord) prend 
 
 Chaque couleur a **trois valeurs**, chacune à sa place :
 
-- **le nom nu est l'encre** : le texte et l'icône du sujet, sur son Lavis ou sur un fond clair ;
-- **`-tint` est le Lavis** : le fond d'un Statut ou d'une pastille, jamais celui d'un Avis ni d'une page, qu'il écraserait ;
+- **le nom nu est l'encre** : le texte et l'icône du sujet, sur son Lavis ou sur un fond clair ; `success` fait aussi le fond du seul Bouton « Présent » de l'app ;
+- **`-tint` est le Lavis** : le fond d'un Statut, d'une pastille ou d'une tuile du Décompte des présences de l'app, jamais celui d'un Avis ni d'une page, qu'il écraserait ;
 - **`-solid` est l'aplat** : un filet, une barre, un anneau, une courbe, sur `surface`. Il ne porte jamais de texte.
 
 <!-- jetons:debut couleur-sujets -->
 | Jeton | Valeur | Emploi | Provenance |
 |---|---|---|---|
 | `color.success` | `#0f5f3a` | l'encre : argent reçu, succès, présence | ADR 0015 |
+| `color.success-shade` | `#083420` | l'ombre dure de « Présent », dans l'app, et rien d'autre | #99 |
 | `color.success-tint` | `#c1f0d5` | le Lavis | ADR 0015 |
 | `color.success-solid` | `#139961` | l'aplat | ADR 0015 |
 | `color.warning` | `#7a4300` | l'encre : à traiter, reste à encaisser | ADR 0015 |
@@ -169,7 +170,9 @@ L'aplat de l'erreur, framboise foncé à 0° de teinte HCT, s'écarte de 26,3° 
 
 ### Les teintes de classement
 
-Quatre teintes fixes, sans signification, pour les Étiquettes des Outils seulement. Le Support les attribue dans une seule table : une valeur garde la sienne sur tous les écrans, et plusieurs valeurs peuvent partager la même. La valeur la plus courante d'une liste (« Joueur ») reste neutre, comme une liste que le Club saisit librement. Une Étiquette n'a ni icône, ni Teinte du Thème, ni Couleur de sujet (`tag-neutral-or-reserved`).
+Quatre teintes fixes, sans signification, pour les Étiquettes des Outils seulement. Le Support les attribue dans une seule table : une valeur garde la sienne sur tous les écrans, et plusieurs valeurs peuvent partager la même. La valeur la plus courante d'une liste (« Joueur ») reste neutre, comme une liste que le Club saisit librement sans lui donner de couleur. Une Étiquette n'a ni icône, ni Teinte du Thème, ni Couleur de sujet (`tag-neutral-or-reserved`).
+
+**Quand le Club choisit la couleur d'une valeur** (le secteur d'un partenaire, la catégorie d'un article du wiki), l'app la garde en fond d'Étiquette. Ce n'est ni un rôle, ni une couleur de son Thème : une donnée, que rien ne reprend ailleurs. Son encre se choisit par `tagInk`, dans le paquet : le blanc s'il tient 4,5:1, sinon l'encre foncée `color.ink.dark`, sinon le noir pur, qui tient toujours là où les deux autres échouent (`#777777` : 4,48:1, 3,94:1, puis 4,69:1).
 
 <!-- jetons:debut couleur-classement -->
 | Jeton | Valeur | Emploi | Provenance |

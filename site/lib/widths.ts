@@ -7,7 +7,7 @@ import type { Fragment } from '../../coherence/exemples.ts'
 export const COLUMN = 806
 /** Le même cadre, sur un téléphone de 390 px. */
 export const PHONE_COLUMN = 324
-/** Un exemple `app` ou `telephone`. */
+/** Un exemple `app` ou `telephone`, sauf la forme de l'app sur grand écran (`app` et `large`). */
 export const PHONE = 390
 /** Un exemple `large` : un écran de bureau, réduit à la colonne. */
 export const DESKTOP = 1280
@@ -21,7 +21,7 @@ export const reducedFrom = ({ options, width }: Shown) =>
   width ?? (options.includes('large') ? DESKTOP : undefined)
 
 export const isPhone = ({ options }: Shown) =>
-  options.includes('app') || options.includes('telephone')
+  !options.includes('large') && (options.includes('app') || options.includes('telephone'))
 
 /** La largeur où un exemple se met en page dans le site, sur un écran de bureau. */
 export const widthOf = (example: Shown) =>

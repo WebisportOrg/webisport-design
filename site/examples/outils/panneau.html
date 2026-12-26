@@ -389,22 +389,14 @@
 
 <!-- exemple app [app, bord, fond, hauteur 700] : Dans l’app, un écran poussé : le retour est dans le chrome de l’Enveloppe -->
 <div class="ws-app">
-  <header class="ws-app__chrome">
-    <div class="ws-app__tools">
-      <button type="button" class="ws-button ws-button--on-chrome ws-button--icon" aria-label="Revenir à la liste des Tâches">
-        <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
-      </button>
-    </div>
+  <header class="ws-app__chrome ws-app__chrome--detail">
+    <button type="button" class="ws-button ws-button--on-chrome ws-button--icon" aria-label="Revenir à la liste des Tâches">
+      <span class="ws-icon ws-icon--arrow_back" aria-hidden="true"></span>
+    </button>
     <p class="ws-app__title">Tâche</p>
-    <svg class="ws-page-header__bands" viewBox="0 0 96 70" aria-hidden="true">
-      <g class="ws-page-header__accent"><path d="M3.8 8.4 55.7 24" /><path d="M67.7 27.6h.01" /></g>
-      <path d="M13.4 34.3 67.2 50.4" /><path d="M79.2 54h.01" />
-      <path d="M3.8 60.2 61.4 77.5" /><path d="M73.4 81.1h.01" />
-    </svg>
   </header>
   <main class="ws-sheet" id="app" aria-labelledby="app-titre">
     <header class="ws-sheet__head">
-      <span class="ws-crest ws-crest--straddling ws-app__crest"><img src="{{identite.image}}" alt="{{identite.alt}}" /></span>
       <div class="ws-sheet__heading">
         <h1 class="ws-sheet__title" id="app-titre" tabindex="-1">Relire les Publications</h1>
       </div>

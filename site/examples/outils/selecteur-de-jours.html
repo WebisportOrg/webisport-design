@@ -1,0 +1,38 @@
+<!-- exemple app [app, fond] : Le mois choisi, puis ses jours : 28 est choisi, 29 a un match, les gris n’en ont pas -->
+<div class="ws-day-picker">
+  <div class="ws-day-picker__months" role="group" aria-label="Mois">
+      <button type="button" class="ws-day-picker__month" aria-pressed="true"><span>Novembre</span></button>
+      <button type="button" class="ws-day-picker__month" aria-pressed="false"><span>Décembre</span></button>
+      <span class="ws-day-picker__year">2027<span class="ws-icon ws-icon--chevron_right" aria-hidden="true"></span></span>
+      <button type="button" class="ws-day-picker__month" aria-pressed="false"><span>Janvier</span></button>
+      <button type="button" class="ws-day-picker__month" aria-pressed="false"><span>Février</span></button>
+      <button type="button" class="ws-day-picker__month" aria-pressed="false"><span>Mars</span></button>
+  </div>
+  <div class="ws-day-picker__days" role="group" aria-label="Jours de novembre">
+      <button type="button" class="ws-day-picker__day" aria-pressed="false" aria-label="Mardi 24&nbsp;novembre, aucun&nbsp;match"><span>24</span></button>
+      <button type="button" class="ws-day-picker__day" aria-pressed="false" aria-label="Mercredi 25&nbsp;novembre, aucun&nbsp;match"><span>25</span></button>
+      <button type="button" class="ws-day-picker__day" aria-pressed="false" aria-label="Jeudi 26&nbsp;novembre, aucun&nbsp;match"><span>26</span></button>
+      <button type="button" class="ws-day-picker__day" aria-pressed="false" aria-label="Vendredi 27&nbsp;novembre, aucun&nbsp;match"><span>27</span></button>
+      <button type="button" class="ws-day-picker__day ws-day-picker__day--filled" aria-pressed="true" aria-label="Samedi 28&nbsp;novembre, 3&nbsp;matchs"><span>28</span></button>
+      <button type="button" class="ws-day-picker__day ws-day-picker__day--filled" aria-pressed="false" aria-label="Dimanche 29&nbsp;novembre, 1&nbsp;match"><span>29</span></button>
+      <button type="button" class="ws-day-picker__day" aria-pressed="false" aria-label="Lundi 30&nbsp;novembre, aucun&nbsp;match"><span>30</span></button>
+  </div>
+</div>
+
+<!-- exemple etats [app, ligne, fond] : Chaque état d’un mois et d’un jour -->
+<!-- Repos : un mois, un jour qui a un match, un jour vide -->
+<button type="button" class="ws-day-picker__month" aria-pressed="false"><span>Décembre</span></button>
+<button type="button" class="ws-day-picker__day ws-day-picker__day--filled" aria-pressed="false" aria-label="Dimanche 29&nbsp;novembre, 1&nbsp;match"><span>29</span></button>
+<button type="button" class="ws-day-picker__day" aria-pressed="false" aria-label="Lundi 30&nbsp;novembre, aucun&nbsp;match"><span>30</span></button>
+
+<!-- Choisi -->
+<button type="button" class="ws-day-picker__month" aria-pressed="true"><span>Novembre</span></button>
+<button type="button" class="ws-day-picker__day ws-day-picker__day--filled" aria-pressed="true" aria-label="Samedi 28&nbsp;novembre, 3&nbsp;matchs"><span>28</span></button>
+
+<!-- Appui -->
+<button type="button" class="ws-day-picker__month" aria-pressed="false"><span>Décembre</span></button>
+<button type="button" class="ws-day-picker__day ws-day-picker__day--filled" aria-pressed="false" aria-label="Dimanche 29&nbsp;novembre, 1&nbsp;match"><span>29</span></button>
+<button type="button" class="ws-day-picker__day" aria-pressed="false" aria-label="Lundi 30&nbsp;novembre, aucun&nbsp;match"><span>30</span></button>
+
+<!-- Focus -->
+<button type="button" class="ws-day-picker__day ws-day-picker__day--filled" aria-pressed="false" aria-label="Dimanche 29&nbsp;novembre, 1&nbsp;match"><span>29</span></button>

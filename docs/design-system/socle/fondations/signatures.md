@@ -22,10 +22,10 @@ Les Signatures sont des traits de structure, nés des écrans de match, qui font
 |---|---|
 | le coin de 24 px du contenu clair sur le chrome | le chrome du haut des apps, l'en-tête au chrome d'un formulaire long, la Publication |
 | les bandes diagonales, issues de l'Emblème, aux couleurs du Thème | les mêmes lieux, les états vides des apps quand l'en-tête n'en porte pas, l'écran de démarrage |
-| l'ombre dure décalée, sans flou | sous une Boîte de chiffres : les chiffres d'un match, ou le seul chiffre qu'un écran met en avant |
+| l'ombre dure décalée, sans flou | sous une Boîte de chiffres : les chiffres d'un match, ou le seul chiffre qu'un écran met en avant ; dans l'app, aussi sous les jours et les deux Boutons de réponse |
 
 - **La Barre latérale n'a pas de bandes**, et les pages ordinaires du tableau de bord et de Webigestion n'ont pas de coin arrondi.
-- **L'ombre dure est un moyen, jamais une obligation.** Dans l'app, elle va sous le score seulement : les jours et les dates sont en aplat. Elle ne va ni sous une Carte, ni sous la rangée des chiffres clés, et ne se cumule pas avec le relief doux ([Élévation](elevation.md)).
+- **L'ombre dure est un moyen, jamais une obligation.** Dans l'app, elle donne du volume à ce qui se repère et à ce qui se répond : le score, les dates (cartes de match et d'événement, vignettes de l'Accueil), les jours du Sélecteur de jours, « Présent » et « Absent ». Les autres Boutons restent à plat. Elle ne va ni sous une Carte, ni sous la rangée des chiffres clés, et ne se cumule pas avec le relief doux ([Élévation](elevation.md)).
 - **Le trait oblique est debout**, dans les deux Gammes : une Signature n'a qu'une forme.
 - **Les dérives interdites ne sont pas une Signature** : une liste d'interdits ne fait reconnaître personne. Ce sont des règles, chacune à son niveau, dans [`regles.md`](../regles.md).
 
@@ -39,9 +39,9 @@ Les géométries que les ADR ne chiffrent pas ont été relevées dans les proto
 
 - **Règle** · Floor · relecture `spaced-capitals` : les capitales de Fjalla One gardent un interlettrage nul.
 - **Règle** · Floor · lint `uppercase-in-source` : les capitales viennent du style.
-- **Règle** · Reflex · relecture `hard-shadow-misused` : l'ombre dure ne va que sous une Boîte de chiffres : chiffres d'un match, ou seul chiffre mis en avant d'un écran.
-- **Règle** · Floor · lint `gradient-or-glow` : ni dégradé, ni halo, ni ombre colorée ; le relief doux passe par son jeton seulement.
-- **Règle** · Reflex · relecture `bands-misused` : un petit groupe de bandes au plus par écran des Outils, aux lieux du tableau ci-dessus, jamais sous un titre ; les grandes bandes restent au bloc en Affiche, au Studio et à l'écran de démarrage.
+- **Règle** · Reflex · relecture `hard-shadow-misused` : l'ombre dure ne va que sous une Boîte de chiffres (chiffres d'un match, ou seul chiffre mis en avant d'un écran) et, dans l'app, sous les dates, les jours et les deux Boutons de réponse.
+- **Règle** · Floor · lint `gradient-or-glow` : ni dégradé, ni halo, ni ombre colorée ; le relief doux passe par son jeton seulement, et l'ombre verte de « Présent » par le sien.
+- **Règle** · Reflex · relecture `bands-misused` : un petit groupe de bandes au plus par écran des Outils, aux lieux du tableau ci-dessus, jamais sous un titre, sauf dans l'en-tête de l'app ; les grandes bandes restent au bloc en Affiche, au Studio et à l'écran de démarrage.
 - **Règle** · Floor · relecture `crest-misplaced` : ni l'Écusson ni l'Emblème ne se placent dans les bandes.
 - **Règle** · Floor · relecture `decorative-not-hidden` : les bandes et l'ombre dure sont masquées aux technologies d'assistance.
 - **Règle** · Reflex · relecture : le chrome porte la couleur du rôle `chrome`, jamais une autre.
@@ -63,14 +63,15 @@ Fjalla One (graisse unique 400), `text-transform: uppercase`, interlettrage nul 
 | `dimension.hard-shadow-x` | 2 px | décalage horizontal | ADR 0005 |
 | `dimension.hard-shadow-y` | 3 px | décalage vertical | ADR 0005 |
 | `color.neutral.400` | `#aeb8c3` | couleur de l'ombre | O:l.158 |
-| `shadow.hard` | `2px 3px 0 0 #aeb8c3` | l'ombre sous un score, ou sous le seul chiffre mis en avant, sans flou | ADR 0005 |
+| `shadow.hard` | `2px 3px 0 0 #aeb8c3` | l'ombre dure, sans flou | ADR 0005 |
+| `shadow.hard-success` | `2px 3px 0 0 #083420` | la même, sous « Présent », d'un vert plus foncé que son aplat | #99 |
 <!-- jetons:fin -->
 
-Le score gagnant et le jour sélectionné passent en aplat de chrome avec `on-chrome`. Le score garde son ombre ; un jour, une date et une heure n'en ont pas dans l'app : une dizaine d'ombres dures à côté du relief doux brouillaient la liste (#63).
+Le score gagnant et le jour sélectionné passent en aplat de chrome avec `on-chrome`. Ils gardent leur ombre.<!-- provenance:debut --> Réservée au score en décembre 2026, parce qu'une dizaine d'ombres dures à côté du relief doux semblaient brouiller la liste (#63), elle est revenue sous les dates et les jours de l'app au vu des écrans entiers (#99).<!-- provenance:fin --> L'heure d'un match à venir, seule entre les deux équipes, reste en aplat.
 
 ### 3. Chrome, une Signature constante ; coin et languette, de lieu
 
-Le chrome est l'aplat du rôle `chrome` du Thème : en-tête et navigation basse de l'app, Barre latérale du tableau de bord et de Webigestion, en-tête d'un formulaire long, en-tête « Programme » du Site public. Dans l'app, l'Écusson se pose à cheval sur la limite du chrome et du contenu.
+Le chrome est l'aplat du rôle `chrome` du Thème : en-tête et navigation basse de l'app, Barre latérale du tableau de bord et de Webigestion, en-tête d'un formulaire long, en-tête « Programme » du Site public. Dans l'app, l'Écusson et les Boutons ronds de l'en-tête se posent à cheval sur la limite du chrome et du contenu.
 
 Le coin arrondi de 24 (`dimension.radius-24`) ne vit que là où le chrome est en haut : l'en-tête de l'app, l'en-tête au chrome d'un formulaire long, la Publication. À côté d'une Barre latérale, une page ordinaire a des coins droits.
 
@@ -118,7 +119,7 @@ Le petit groupe et les grandes bandes n'ont pas de jeton propre :
 
 | Emploi | Valeur | Provenance |
 |---|---|---|
-| petit groupe dans le chrome de l'app | 3 bandes, épaisseur 8, cadre 96 × 70 | O:l.279 ; conseil #18 |
+| petit groupe dans le chrome de l'app | 3 bandes, épaisseur 8, cadre 96 × 70 ; à droite, sous le titre, rognées par le contenu ; aucune quand l'en-tête a un « + », ni sur un écran de détail | O:l.279 ; conseil #18 ; #99 |
 | petit groupe dans l'en-tête au chrome d'un formulaire long | le même, à droite, jamais sous le titre | ADR 0016 |
 | état vide de l'app, quand l'en-tête n'a pas de bandes | 3 bandes, épaisseur 8, cadre 120 × 56, au chrome et à `theme-mark`, en plus de la pastille de l'état vide, qui reste toujours | O:l.337 ; conseil #18 ; ADR 0016, amendement (#63) |
 | bloc en Affiche | 5 bandes, épaisseur 46, cadre 720 × 520 ; sous 600 px de large, réduction uniforme à 300 × 220 et 20 px, dans le coin opposé au titre, jamais dessous | P:l.281, P:l.96 ; conseil #18 |
@@ -135,12 +136,12 @@ Le petit groupe et les grandes bandes n'ont pas de jeton propre :
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture `hard-shadow-misused` : poser l'ombre dure sous la Boîte de chiffres du score.
-- **À éviter** · Reflex · relecture `hard-shadow-misused` : l'ombre dure sous une Carte, sous la rangée des chiffres clés ou sous les dates d'une liste de matchs.
+- **À éviter** · Reflex · relecture `hard-shadow-misused` : l'ombre dure sous une Carte, sous la rangée des chiffres clés ou sous un Bouton secondaire.
 - **À faire** · Reflex · relecture `bands-misused` : un seul petit groupe de bandes, dans l'en-tête au chrome de l'app ou d'un formulaire long.
-- **À éviter** · Reflex · relecture `bands-misused` : des bandes dans la Barre latérale, ou sous le titre d'un écran.
+- **À éviter** · Reflex · relecture `bands-misused` : des bandes dans la Barre latérale, ou sous le titre d'une page web.
 - **À faire** · Reflex · relecture : un trait oblique debout, au rôle `theme-mark`, devant un titre de section ou de Carte.
 - **À éviter** · Floor · relecture `spaced-capitals` : espacer les lettres d'une étiquette en capitales.
 
 ## Jetons
 
-`font.display`, `dimension.hard-shadow-x`, `dimension.hard-shadow-y`, `shadow.hard`, `color.neutral.400`, `dimension.radius-24`, `number.band-slope`, `number.band-marker-skew`, `dimension.band-marker-width`, `dimension.band-marker-height`, `dimension.band-marker-section-width` et `dimension.band-marker-section-height` vivent dans `tokens/socle.tokens.json`. Les Gammes en tirent `shadow-hard`, `shadow-color` et `radius-corner` (`--ws-shadow-hard`, `--ws-radius-corner`), et les Outils la géométrie du trait devant un titre, `band-marker-width`, `band-marker-height` et `band-marker-skew` (`--ws-band-marker-*`, `WsTokens.bandMarker*`) ; la géométrie des bandes reste un primitif du Socle, que les Composants Bandes de chaque Gamme lisent dans la source. Les couleurs viennent du Thème résolu (`chrome`, `on-chrome`, `accent`, `theme-mark`).
+`font.display`, `dimension.hard-shadow-x`, `dimension.hard-shadow-y`, `shadow.hard`, `shadow.hard-success`, `color.neutral.400`, `dimension.radius-24`, `number.band-slope`, `number.band-marker-skew`, `dimension.band-marker-width`, `dimension.band-marker-height`, `dimension.band-marker-section-width` et `dimension.band-marker-section-height` vivent dans `tokens/socle.tokens.json`. Les Outils en tirent `shadow-hard-success` ; les deux Gammes, `shadow-hard`, `shadow-color` et `radius-corner` (`--ws-shadow-hard`, `--ws-radius-corner`), et les Outils la géométrie du trait devant un titre, `band-marker-width`, `band-marker-height` et `band-marker-skew` (`--ws-band-marker-*`, `WsTokens.bandMarker*`) ; la géométrie des bandes reste un primitif du Socle, que les Composants Bandes de chaque Gamme lisent dans la source. Les couleurs viennent du Thème résolu (`chrome`, `on-chrome`, `accent`, `theme-mark`).

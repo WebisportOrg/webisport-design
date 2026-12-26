@@ -35,9 +35,12 @@ Entre deux Cartes, l'écart est de `space-24` dans le tableau de bord et Webiges
 
 - **Simple** (défaut) : le cadre ci-dessus.
 - **Mise en avant** : la Carte prend un filet de 1 px `colored-text`, en plus de son relief, pour la seule Carte qui porte l'information principale de l'écran (Fondation [Hiérarchie](../../socle/fondations/hierarchie.md), ADR 0014) : la Prochaine action d'un Club (capture A2), la description d'une Tâche dans son Panneau. C'est le point focal de l'écran (Fondation [Élévation](../fondations/elevation.md)) ; une par écran au plus, Panneau compris, et seulement sur un écran où l'on traite une chose : un accueil, une liste ou une fiche à Onglets n'en a pas besoin (`one-main-information` ; arbitrage de Victor, #24 ; le filet est un des emplois de `colored-text` que nomme `colored-text-role`, et il ne prend pas l'accent, rare).
+- **Au bord vif** (l'app seulement) : un bord haut de 4 px (`space-4`) à `theme-mark`, au rayon de la Carte, sur une **publication, une actualité ou un projet**. C'est un rappel de la couleur vive du Club, là où l'app l'a toujours mis. Une carte de match ou d'événement n'en a pas : partout, il ne distinguerait plus rien (`accent-is-rare`, #99).
 - **Élément rendu** : `div` (défaut), `section` (avec un titre, nommée par lui), `article` (un contenu qui se lit seul, un Brouillon), `li` (dans une liste de Cartes). Le dessin ne change pas.
 
 <!-- exemple carte:mise-en-avant -->
+
+<!-- exemple carte:bord-vif -->
 
 <!-- exemple carte:liste -->
 
@@ -75,12 +78,13 @@ Aucun : la Carte ne se soulève pas au survol, et n'arrive pas en scène (`fade-
 | `colored-text` | filet, mise en avant | `background` | 3:1 | 7,17:1 | oui |
 <!-- jetons:fin -->
 
-Le relief de la Carte est décoratif : la Carte n'est pas un composant d'interface, et son contenu se lit sans lui. En contraste forcé (`forced-colors`), où les ombres disparaissent, elle reçoit un filet de 1 px.
+Le bord vif est décoratif et n'a pas de seuil : le titre de la Carte dit ce qu'elle est. Le relief de la Carte est décoratif aussi : la Carte n'est pas un composant d'interface, et son contenu se lit sans lui. En contraste forcé (`forced-colors`), où les ombres disparaissent, elle reçoit un filet de 1 px.
 
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture `soft-relief-misused` : détacher la Carte du fond par `shadow-soft`, sans filet.
 - **À éviter** · Reflex · relecture `hard-shadow-misused` : l'ombre dure sous une Carte ; elle reste sous une Boîte de chiffres.
+- **À éviter** · Reflex · relecture `accent-is-rare` : le bord vif sur une carte de match, ou dans le tableau de bord.
 - **À faire** · Reflex · relecture : un vrai titre, choisi par l'appelant, et au plus une action dans l'en-tête.
 - **À éviter** · Reflex · relecture `card-kit` : une Carte dans une Carte, ou une rangée de Cartes égales pour de simples arguments, une icône au-dessus d'un titre.
 - **À éviter** · Floor · lint `gradient-or-glow` : une ombre floue écrite à la main, comme celle de l'ancien `WSCard`.
@@ -96,9 +100,11 @@ Le relief de la Carte est décoratif : la Carte n'est pas un composant d'interfa
 | `surface` | `#fcfdfe` | le fond |
 | `shadow-soft` | `0 1px 2px 0 rgba(21, 25, 30, 0.05), 0 3px 10px 0 rgba(21, 25, 30, 0.07)` | le relief |
 | `colored-text` | `#004aad` | le filet de la Carte mise en avant |
+| `theme-mark` | `#da1212` | le bord vif, dans l'app |
 | `text` | `#15191e` | le contenu |
 | `text-muted` | `#56616e` | le texte secondaire |
 | `radius-card` | 8 px | le rayon |
+| `space-4` | 4 px | l'épaisseur du bord vif |
 | `space-8` | 8 px | l'écart entre les actions du pied |
 | `space-12` | 12 px | l'écart entre les enfants du corps |
 | `space-16` | 16 px | le retrait sous 640 px de fenêtre et dans l'app ; l'écart avant le pied ; entre deux Cartes dans l'app |
@@ -109,7 +115,7 @@ Le relief de la Carte est décoratif : la Carte n'est pas un composant d'interfa
 
 | Plateforme | Nom | Repose sur | Où vit le code |
 |---|---|---|---|
-| Flutter | `WSCard` | le `Card` de Material, `elevation: 0`, forme `RoundedRectangleBorder` au rayon `radius-card` et sans filet, couleur `surface`, dans un `DecoratedBox` qui porte `WsTokens.shadowSoft` | code partagé des Applications, `webisport/lib/core/widgets/` (`webisport_design` ne livre aucun widget, ADR 0011) |
+| Flutter | `WSCard` | le `Card` de Material, `elevation: 0`, forme `RoundedRectangleBorder` au rayon `radius-card` et sans filet, couleur `surface`, dans un `DecoratedBox` qui porte `WsTokens.shadowSoft` ; `accentEdge` pour le bord vif | code partagé des Applications, `webisport/lib/core/widgets/` (`webisport_design` ne livre aucun widget, ADR 0011) |
 | PHP | `.ws-card` | `<div>`, `<section>`, `<article>` ou `<li>` natifs, par une méthode de rendu | le plugin, tableau de bord |
 | React | `Card` | l'élément natif choisi (`as`), aucune primitive de Base UI (ADR 0013) | Webigestion (le paquet ne livre aucun Composant React) |
 

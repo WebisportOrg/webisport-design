@@ -481,10 +481,10 @@ function reliefBoard(c: Context): string {
 <div style="${box};width:280px"><h3 class="titre">${obliqueMark(c)}Sans relief</h3>Le même bloc, pour comparer.</div>
 </div>
 <h2>L'ombre dure</h2>
-<p class="note">Sous les chiffres d'un match, ou le seul chiffre mis en avant d'un écran ; dans l'app, sous le score seulement. Elle ne se cumule pas avec le relief doux : <span class="hex">${c.css('shadow-hard')}</span>.</p>
+<p class="note">Sous les chiffres d'un match, ou le seul chiffre mis en avant d'un écran ; dans l'app, aussi sous les dates, les jours et les deux Boutons de réponse. Elle ne se cumule pas avec le relief doux : <span class="hex">${c.css('shadow-hard')}</span>.</p>
 <div style="${line};align-items:center">
 <span class="numbox ombre on" style="width:52px;height:60px;font-size:var(--ws-font-size-title-1)">3</span><span class="fj">–</span><span class="numbox ombre" style="width:52px;height:60px;font-size:var(--ws-font-size-title-1)">1</span>
-<span class="numbox" style="width:52px;height:60px"><span style="font-size:var(--ws-font-size-title-2);line-height:var(--ws-line-height-title-2)">12</span><span style="font-size:var(--ws-font-size-label);line-height:var(--ws-line-height-label)">Sam</span></span><span>Un jour, une date : en aplat, sans ombre.</span>
+<span class="numbox ombre" style="width:52px;height:60px"><span style="font-size:var(--ws-font-size-title-2);line-height:var(--ws-line-height-title-2)">12</span><span style="font-size:var(--ws-font-size-label);line-height:var(--ws-line-height-label)">Sam</span></span><span>La date d'un match, dans l'app ; sur le web, en aplat, sans ombre.</span>
 </div>`,
   )
 }
@@ -577,7 +577,7 @@ ${matches
       [day, sem, hour, adv],
       i,
     ) => `<div style="display:flex;gap:12px;align-items:center;background:var(--ws-surface);border-radius:var(--ws-radius-card);box-shadow:var(--ws-shadow-soft);padding:var(--ws-space-16);margin-bottom:var(--ws-space-16)">
-<span class="numbox ${i === 0 ? 'on' : 'date'}" style="width:52px;height:60px"><span style="font-size:var(--ws-font-size-title-2);line-height:var(--ws-line-height-title-2)">${day}</span><span style="font-size:var(--ws-font-size-label);line-height:var(--ws-line-height-label)">${sem}</span></span>
+<span class="numbox ombre date" style="width:52px;height:60px"><span style="font-size:var(--ws-font-size-title-2);line-height:var(--ws-line-height-title-2)">${day}</span><span style="font-size:var(--ws-font-size-label);line-height:var(--ws-line-height-label)">${sem}</span></span>
 <div><div class="fj" style="font-size:var(--ws-font-size-title-3)">${adv}</div><div style="font-size:var(--ws-font-size-detail);color:var(--ws-text-muted)">${hour} · Stade municipal</div><a href="#" style="color:var(--ws-colored-text);font-weight:600;font-size:var(--ws-font-size-detail);text-underline-offset:3px">Voir la convocation</a></div></div>`,
   )
   .join('')}

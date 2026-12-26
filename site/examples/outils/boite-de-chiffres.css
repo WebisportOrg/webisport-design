@@ -54,6 +54,22 @@
   background: var(--ws-background);
 }
 
+/* Dans l'app, la date d'un match ou d'un événement garde l'ombre dure ; dans une Carte, sur le fond. */
+.ws-card .ws-number-box--date {
+  border-color: transparent;
+  background: var(--ws-background);
+}
+
+/* Sur l'image d'une vignette : le jour, puis l'heure. */
+.ws-number-box--thumbnail {
+  padding: var(--ws-space-4) var(--ws-space-12);
+}
+
+.ws-number-box--thumbnail .ws-number-box__value {
+  font-size: var(--ws-font-size-label);
+  line-height: var(--ws-line-height-label);
+}
+
 /* Au chrome : la Boîte qu'on distingue, avec ou sans l'ombre de ses voisines. */
 .ws-number-box.ws-number-box--chrome {
   border-color: transparent;
@@ -86,4 +102,33 @@
   display: block;
   color: var(--ws-text-muted);
   font-weight: var(--ws-font-weight-regular);
+}
+
+/* Une vignette de l'Accueil de l'app : la date chevauche le bas de l'image. */
+.ws-thumbnail {
+  overflow: hidden;
+  max-width: 176px;
+}
+
+[data-platform="app"] .ws-card.ws-thumbnail {
+  padding: 0;
+}
+
+.ws-thumbnail__image {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  background: var(--ws-theme-tint);
+  color: var(--ws-colored-text);
+}
+
+.ws-thumbnail__body {
+  display: grid;
+  justify-items: center;
+  gap: var(--ws-space-8);
+  padding: 0 var(--ws-space-12) var(--ws-space-12);
+}
+
+.ws-thumbnail__body .ws-number-box {
+  margin-top: calc(-1 * var(--ws-space-24));
 }

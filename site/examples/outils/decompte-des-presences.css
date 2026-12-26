@@ -1,0 +1,56 @@
+@import "./carte.css";
+@import "./squelette.css";
+
+/* Trois aplats de Lavis sur une ligne ; le texte agrandi les fait passer à la ligne, entiers. */
+.ws-attendance-count {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ws-space-8);
+}
+
+.ws-attendance-count__tile {
+  flex: 1 1 0;
+  display: grid;
+  justify-items: center;
+  min-width: max-content;
+  min-height: 64px;
+  padding: var(--ws-space-8) var(--ws-space-4);
+  border-radius: var(--ws-radius-control);
+}
+
+.ws-attendance-count__tile--success {
+  background: var(--ws-success-tint);
+  color: var(--ws-success);
+}
+
+.ws-attendance-count__tile--warning {
+  background: var(--ws-warning-tint);
+  color: var(--ws-warning);
+}
+
+.ws-attendance-count__tile--error {
+  background: var(--ws-error-tint);
+  color: var(--ws-error);
+}
+
+.ws-attendance-count__value {
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-2);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ws-line-height-title-2);
+}
+
+.ws-attendance-count__label {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-4);
+  font-size: var(--ws-font-size-body-dense);
+  font-weight: var(--ws-font-weight-semibold);
+  line-height: var(--ws-line-height-body-dense);
+  white-space: nowrap;
+}
+
+.ws-attendance-count__label .ws-icon {
+  width: 16px;
+  height: 16px;
+}

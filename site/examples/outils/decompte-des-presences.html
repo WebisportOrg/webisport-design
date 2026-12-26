@@ -1,0 +1,51 @@
+<!-- exemple app [app, fond] : Au pied d’une carte de match, dans l’app -->
+<article class="ws-card" aria-labelledby="match">
+  <div class="ws-section-title ws-section-title--card">
+    <h3 class="ws-section-title__text" id="match">U.S. de Valbourg – FC Exemple</h3>
+  </div>
+  <div class="ws-card__body">
+    <p class="ws-card__secondary">Samedi 28&nbsp;novembre, 14&nbsp;h</p>
+    <div class="ws-attendance-count">
+      <p class="ws-visually-hidden">7 présents, 2 en attente, 2 absents</p>
+      <span class="ws-attendance-count__tile ws-attendance-count__tile--success" aria-hidden="true">
+        <span class="ws-attendance-count__value">7</span>
+        <span class="ws-attendance-count__label"><span class="ws-icon ws-icon--check"></span>Présents</span>
+      </span>
+      <span class="ws-attendance-count__tile ws-attendance-count__tile--warning" aria-hidden="true">
+        <span class="ws-attendance-count__value">2</span>
+        <span class="ws-attendance-count__label"><span class="ws-icon ws-icon--schedule"></span>En attente</span>
+      </span>
+      <span class="ws-attendance-count__tile ws-attendance-count__tile--error" aria-hidden="true">
+        <span class="ws-attendance-count__value">2</span>
+        <span class="ws-attendance-count__label"><span class="ws-icon ws-icon--close"></span>Absents</span>
+      </span>
+    </div>
+  </div>
+</article>
+
+<!-- exemple etats [app] : Personne n’a encore répondu, puis le chargement -->
+<!-- Aucune réponse : les trois tuiles restent -->
+<div class="ws-attendance-count">
+  <p class="ws-visually-hidden">Aucun présent, 11 en attente, aucun absent</p>
+  <span class="ws-attendance-count__tile ws-attendance-count__tile--success" aria-hidden="true">
+    <span class="ws-attendance-count__value">0</span>
+    <span class="ws-attendance-count__label"><span class="ws-icon ws-icon--check"></span>Présent</span>
+  </span>
+  <span class="ws-attendance-count__tile ws-attendance-count__tile--warning" aria-hidden="true">
+    <span class="ws-attendance-count__value">11</span>
+    <span class="ws-attendance-count__label"><span class="ws-icon ws-icon--schedule"></span>En attente</span>
+  </span>
+  <span class="ws-attendance-count__tile ws-attendance-count__tile--error" aria-hidden="true">
+    <span class="ws-attendance-count__value">0</span>
+    <span class="ws-attendance-count__label"><span class="ws-icon ws-icon--close"></span>Absent</span>
+  </span>
+</div>
+
+<!-- Chargement -->
+<div role="group" aria-label="Présences du match" aria-busy="true">
+  <div class="ws-attendance-count" aria-hidden="true">
+    <span class="ws-skeleton ws-attendance-count__tile"></span>
+    <span class="ws-skeleton ws-attendance-count__tile"></span>
+    <span class="ws-skeleton ws-attendance-count__tile"></span>
+  </div>
+</div>

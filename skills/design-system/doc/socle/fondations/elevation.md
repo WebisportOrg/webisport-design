@@ -13,12 +13,12 @@ L'Élévation fixe la façon dont un écran Webisport fait du relief. **Il n'y a
 Cinq moyens, du plus courant au plus rare :
 
 1. **Deux plans.** Le **fond**, plus sombre, est le plan de l'écran. La **surface**, plus claire, est le plan de ce qui se pose dessus.
-2. **Le relief doux.** Il va sous une Carte, et sous ce qui flotte sur la page : un Menu, une liste ouverte, une Annonce. Une Carte n'a pas de filet : le relief suffit à la détacher du fond.
+2. **Le relief doux.** Il va sous une Carte, et sous ce qui flotte sur la page : un Menu, une liste ouverte, une Annonce, un Bouton rond de l'app. Une Carte n'a pas de filet : le relief suffit à la détacher du fond.
 3. **Le filet.** Il borde ce qui flotte quand son fond est clair, en plus du relief : sans lui, un Menu blanc se perd sur une Carte blanche. Il sépare aussi des lignes, et il borde une Fenêtre et un Panneau.
 4. **Le point focal.** Un écran où l'on traite une chose a un contenu mis en avant, celui qui porte son information principale (Fondation [Hiérarchie](hierarchie.md)). Il se marque par une couleur, pas par un relief plus fort. Chaque Gamme nomme le Composant qui le porte.
 5. **Le voile.** Ce qui est modal se pose sur un voile translucide, qui couvre l'écran rendu inerte. Une Fenêtre et un Panneau modal gardent leur voile et leur filet, sans relief.
 
-**Le relief doux ne va jamais** sous un Bouton, un Champ, un Statut ou une Étiquette, et ne se cumule pas avec l'ombre dure, qui reste sous une Boîte de chiffres (Fondation [Signatures](signatures.md)).
+**Le relief doux ne va jamais** sous un Bouton posé dans la page, un Champ, un Statut ou une Étiquette, et ne se cumule pas avec l'ombre dure, dont la Fondation [Signatures](signatures.md) donne les places. Seul Bouton à le prendre, le Bouton rond de l'app flotte : dans l'en-tête, à cheval sur le contenu, ou en bas de l'écran, au-dessus de lui.
 
 **Les plans ne s'empilent pas plus de deux fois.** Une Carte ne se pose pas dans une Carte. Pour poser des Cartes dans un conteneur, ce conteneur prend le fond. Un message posé dans une Carte ou une Fenêtre perd son relief.
 
@@ -26,9 +26,9 @@ Elle ne fixe pas : les rôles de chaque Gamme, qui déclinent ces primitifs (la 
 
 ## Règles
 
-- **Règle** · Reflex · relecture `soft-relief-misused` : le relief doux va sous les Cartes et sous ce qui flotte sur la page ; jamais sous un Bouton, un Champ, un Statut ou une Étiquette ; la Fenêtre et le Panneau modal gardent leur voile.
+- **Règle** · Reflex · relecture `soft-relief-misused` : le relief doux va sous les Cartes et sous ce qui flotte sur la page, Bouton rond de l'app compris ; jamais sous un autre Bouton, un Champ, un Statut ou une Étiquette ; la Fenêtre et le Panneau modal gardent leur voile.
 - **Règle** · Floor · lint `gradient-or-glow` : le relief doux passe par son jeton seulement ; ni ombre floue écrite à la main, ni ombre colorée, ni halo, ni flou d'arrière-plan.
-- **Règle** · Reflex · relecture `hard-shadow-misused` : l'ombre dure ne va que sous une Boîte de chiffres, jamais avec le relief doux.
+- **Règle** · Reflex · relecture `hard-shadow-misused` : l'ombre dure ne va que sous une Boîte de chiffres et, dans l'app, sous les dates, les jours et les deux Boutons de réponse ; jamais avec le relief doux.
 - **Règle** · Reflex · relecture `card-kit` : pas de Carte dans une Carte ; une rangée de Cartes égales porte des chiffres ou des étapes.
 - **Règle** · Reflex · relecture `one-main-information` : un seul point focal, celui de l'information principale, sur un écran où l'on traite une chose.
 - **Règle** · Reflex · relecture : le voile ne se pose que sous un plan modal (une fenêtre, un panneau modal, un tiroir), jamais pour assombrir un contenu ou faire du relief.
@@ -39,7 +39,7 @@ Elle ne fixe pas : les rôles de chaque Gamme, qui déclinent ces primitifs (la 
 |---|---|---|
 | 0, le fond | l'écran, le corps d'un panneau qui accueille des Cartes | `color.neutral.100` |
 | 1, la surface | une Carte, une table, un champ | `color.neutral.0` ; `shadow.soft` sous une Carte, sans filet |
-| flottant | un menu, une liste ouverte, une annonce | `shadow.soft`, et un filet `color.neutral.200` si le fond est clair |
+| flottant | un menu, une liste ouverte, une annonce, un bouton rond de l'app | `shadow.soft`, et un filet `color.neutral.200` si le fond est clair |
 | modal | une fenêtre, un panneau modal, un tiroir, au-dessus du voile | le voile `color.ink.scrim`, puis la surface et son filet, sans relief |
 
 <!-- jetons:debut elevation-plans -->

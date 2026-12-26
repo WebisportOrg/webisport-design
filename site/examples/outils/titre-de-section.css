@@ -96,3 +96,14 @@
     margin-block: 0;
   }
 }
+
+/* Dans l'app, « Voir plus » reste sur la ligne du titre, qui passe à la ligne à côté de lui. */
+[data-platform="app"] .ws-section-title:has(.ws-section-title__more) {
+  flex-wrap: nowrap;
+}
+
+[data-platform="app"] .ws-section-title__more {
+  flex: none;
+  min-height: var(--ws-target-touch);
+  margin-block: calc((var(--section-title-line) - var(--ws-target-touch)) / 2);
+}

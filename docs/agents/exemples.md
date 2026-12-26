@@ -39,7 +39,7 @@ Les options, entre crochets et séparées par des virgules :
 | `grille` | les éléments, ou les cas, dans des colonnes égales : des contrôles étroits |
 | `chrome`, `fond` | posé sur le chrome du Thème, ou sur le fond de l'écran ; sinon sur `surface` |
 | `bord` | sans marge : une Enveloppe, une Barre latérale |
-| `app` | une forme propre à l'app : largeur de téléphone, et la mention que ce n'est pas le widget Flutter |
+| `app` | une forme propre à l'app : largeur de téléphone, et la mention que ce n'est pas le widget Flutter ; avec `large`, sa forme sur grand écran |
 | `telephone` | la forme web d'un téléphone, à 390 px, sans la mention de l'app |
 | `large` | un écran de bureau de 1280 px, réduit à la colonne, avec un lien pour l'ouvrir à sa taille : un Modèle. Sa forme de téléphone est un autre exemple |
 | `largeur <px>` | la même chose à une autre largeur : la forme large d'un Composant qui ne tient pas dans la colonne, dont le cadre fait 806 px, soit 758 sans sa marge |

@@ -61,7 +61,10 @@
 }
 
 /* Ceux dont le fond répond au survol ne soulignent pas leur libellé. */
-:is(.ws-button--secondary, .ws-button--danger, .ws-button--on-chrome):is(:hover, :active)
+:is(.ws-button--secondary, .ws-button--danger, .ws-button--on-chrome, .ws-button--absent):is(
+    :hover,
+    :active
+  )
   .ws-button__label {
   text-decoration: none;
 }
@@ -86,10 +89,87 @@
   color: var(--ws-text);
 }
 
+/* Répondre « Présent » ou « Absent », dans l'app seulement : la couleur du sujet et l'ombre dure. */
+.ws-answer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ws-space-12);
+}
+
+/* Deux largeurs égales ; le texte agrandi les fait passer l'un sous l'autre. */
+.ws-answer .ws-button {
+  flex: 1 1 0;
+  min-width: max-content;
+}
+
+:is(.ws-button--absent, .ws-button--present) {
+  font-family: var(--ws-font-display);
+  font-size: var(--ws-font-size-title-3);
+  font-weight: var(--ws-font-weight-regular);
+  line-height: var(--ws-line-height-title-3);
+}
+
+.ws-button--absent {
+  border-color: var(--ws-line);
+  background: var(--ws-surface);
+  box-shadow: var(--ws-shadow-hard);
+  color: var(--ws-error);
+}
+
+.ws-button--absent:is(:hover, :active) {
+  background: var(--ws-error-tint);
+}
+
+.ws-button--present {
+  background: var(--ws-success);
+  box-shadow: var(--ws-shadow-hard-success);
+  color: var(--ws-surface);
+}
+
+/* Les Boutons ronds de l'app flottent sur la page : à cheval sur le chrome, ou en bas à droite. */
+:is(.ws-button--round, .ws-button--floating) {
+  border-radius: var(--ws-radius-full);
+  box-shadow: var(--ws-shadow-soft);
+}
+
+.ws-button--round {
+  background: var(--ws-surface);
+  color: var(--ws-text);
+}
+
+.ws-button--round:is(:hover, :active) {
+  background: var(--ws-theme-tint);
+}
+
+[data-platform="app"] .ws-button.ws-button--floating {
+  --floating-size: 56px;
+  width: var(--floating-size);
+  min-height: var(--floating-size);
+}
+
+.ws-button--floating {
+  position: relative;
+}
+
+.ws-button--floating .ws-icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* Sans libellé à souligner, l'appui pose le voile du chrome. */
+.ws-button--floating:is(:hover, :active)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ws-chrome-veil);
+}
+
 /* `aria-disabled` sans chargement : un Bouton en butée, qui garde le focus. */
 .ws-button:is(:disabled, [aria-disabled="true"]:not([aria-busy="true"])) {
   border: 1px dashed var(--ws-field-border);
   background: var(--ws-background);
+  box-shadow: none;
   color: var(--ws-text-muted);
   cursor: not-allowed;
 }

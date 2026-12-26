@@ -15,7 +15,8 @@ Le Bouton déclenche une action sur l'écran où l'on est : enregistrer, ajouter
 
 - **Une action principale par vue** : le Bouton principal, en aplat de chrome. Les autres actions sont secondaires (à la Teinte du Thème) ou discrètes (en texte dérivé). Aucun Bouton n'est à l'accent (`accent-is-rare`) : sous un Thème jaune, chaque action porterait la couleur la plus voyante du Club (ADR 0012).
 - **Aucun Bouton n'est gris** (`grey-button`) : le gris ne dit que le désactivé, et ce qui se clique porte la couleur du Club.
-- **Un Bouton agit, un Lien mène ailleurs** (`button-or-link`). Une fiche, un autre écran, un site web, un numéro à appeler est un [Lien](lien.md) souligné : le nom d'un Club dans « Ma journée », « Voir toutes les Inscriptions », « Ouvrir la Demo ». Une seule navigation prend l'allure d'un Bouton : celle qui ouvre la page où l'action commence (« Ajouter un licencié », qui ouvre son formulaire). Ce Bouton se rend sur un `<a href>` et garde le rôle `link`.
+- **Une seule réponse a ses couleurs** : « Présent » et « Absent », dans l'app, à une convocation ou à un entraînement ([ci-dessous](#la-réponse-à-une-convocation-dans-lapp)).
+- **Un Bouton agit, un Lien mène ailleurs** (`button-or-link`). Une fiche, un autre écran, un site web, un numéro à appeler est un [Lien](lien.md) souligné : le nom d'un Club dans « Ma journée », « Voir toutes les Inscriptions », « Ouvrir la Demo ». Une navigation prend l'allure d'un Bouton dans deux cas : celle qui ouvre la page où l'action commence (« Ajouter un licencié », qui ouvre son formulaire) et, dans l'app seulement, « Voir plus » sur la ligne d'un [Titre de section](titre-de-section.md). Ce Bouton se rend sur un `<a href>` et garde le rôle `link`.
 - **Une action destructrice** prend la variante danger, et passe par une [Confirmation](confirmation.md) si elle ne se défait pas.
 - **Un réglage qui prend effet tout de suite** est un [Interrupteur](interrupteur.md), pas un Bouton qui bascule. Un filtre qui bascule (une [Carte de chiffres](carte-de-chiffres.md) compacte, une Puce de filtre) garde la Fiche de son Composant.
 - **Une liste d'actions secondaires** sur une ligne de Table va dans un [Menu](menu.md), derrière un Bouton « Actions » ; le geste attendu de la ligne garde son Bouton à côté (Fiche [Table](table.md)).
@@ -45,8 +46,8 @@ Les Fiches de la Gamme Outils s'y réfèrent sans les répéter.<!-- provenance:
 | désactivé | texte `text-muted`, fond `background`, bordure tiretée de 1 px en `field-border` ; jamais d'opacité globale | Couleur (#21) |
 | couleurs | seulement des rôles ; ceux du Thème résolu : `chrome`, `on-chrome`, `accent`, `on-accent`, `colored-text`, `theme-tint`, `theme-tint-strong` et `theme-mark` ; l'accent est rare et ne fait jamais un contrôle | ADR 0004, 0012, 0015 |
 | élément coché, choisi ou actif | fond `theme-tint`, libellé et icône en `colored-text`, et toujours une marque qui ne tient pas à la couleur (coche, point, soulignement, icône pleine) ; au survol, `theme-tint-strong` | ADR 0015 ; #63 |
-| relief | `shadow-soft` sous une Carte et ce qui flotte sur la page, jamais sous un contrôle, un Statut ou une Étiquette | ADR 0016 ; Élévation |
-| icônes | Material Symbols Rounded, au contour ; le plein pour l'état actif seulement | ADR 0005 |
+| relief | `shadow-soft` sous une Carte et ce qui flotte sur la page, jamais sous un contrôle, un Statut ou une Étiquette ; dans l'app, un Bouton rond flotte, et l'ombre dure va sous un jour et sous les deux Boutons de réponse | ADR 0016 ; Élévation ; #99 |
+| icônes | Material Symbols Rounded, au contour ; le plein pour l'état actif seulement ; les glyphes métier (maillot, terrain, convocation…) du paquet, sur la même grille. [Où les prendre](#les-icônes-par-plateforme) | ADR 0005 |
 | mouvement | la couleur au survol et à l'appui, en `duration-fast` ; le reste suit la Fondation [Mouvement](../../socle/fondations/mouvement.md) ; tout est instantané sous `prefers-reduced-motion` | ADR 0009, 0016 |
 | densité | dans le tableau de bord, corps d'au moins 13 px | ADR 0005 |
 
@@ -77,6 +78,36 @@ Les Fiches de la Gamme Outils s'y réfèrent sans les répéter.<!-- provenance:
 
 Le secondaire garde la teinte du Club sous tout Thème, même sous un Club rouge : une action destructrice se reconnaît à son verbe, à son icône, à son filet et à sa Confirmation (ADR 0015). En contraste forcé (`forced-colors`), où les fonds disparaissent, le principal et le secondaire reçoivent un filet.
 
+### La réponse à une convocation, dans l'app
+
+La réponse à une convocation ou à un entraînement est le geste le plus fréquent d'un Parent. Ses deux Boutons gardent la couleur de leur sujet, la présence en vert et l'absence en rose, et le volume de l'ombre dure (#99). **Ces couleurs et cette ombre ne servent qu'à cette réponse** : un « Enregistrer » n'est jamais vert.
+
+| Bouton | Fond | Contour | Libellé et icône | Ombre dure |
+|---|---|---|---|---|
+| **Absent** | `surface` | 1 px `line` | `error`, icône `close` | `shadow-hard` |
+| **Présent** | `success` | aucun | `surface`, icône `check` | `shadow-hard-success` |
+
+- **L'aplat de « Présent » est `success`, l'encre du sujet, et non `success-solid`**, qui ne porte jamais de texte. Son ombre, d'un vert plus foncé, ne vient que de son jeton (`gradient-or-glow`).
+- **Le libellé** est en Fjalla One, `font-size-title-3` et `line-height-title-3`, en casse normale : la seule exception à DM Sans. Toujours l'icône et le mot.
+- **La place** : côte à côte, à largeur égale, « Absent » à gauche, séparés de `space-12`, sous le nom de la personne concernée (« Convocation pour Gabriel Bertrand »). Quand le texte agrandi ne tient plus, l'un passe sous l'autre.
+- **Une fois la réponse donnée**, les deux Boutons laissent la place à un [Statut](statut.md) (« Présent », « Absent ») et à un Bouton secondaire, « Modifier mon choix », qui les ramène.
+
+<!-- exemple bouton:reponse -->
+
+### Les Boutons ronds de l'app
+
+Des Boutons d'icône seule, ronds (`radius-full`), qui **flottent sur la page** : ils portent donc le relief doux, que les autres Boutons n'ont jamais (`soft-relief-misused`). Le web n'en a pas.
+
+| Bouton rond | Taille | Fond | Icône | Emploi |
+|---|---|---|---|---|
+| **de l'en-tête** | `target-touch` (48 px), icône de 20 px | `surface` | `text` | à cheval sur le chrome et le contenu : les messages, les notifications, la boutique, et « + » quand l'écran crée quelque chose (Modèle [Enveloppe](../modeles/enveloppe.md)) |
+| **flottant** | 56 px, icône de 24 px | `chrome` | `on-chrome` | l'action propre à un écran de détail, à portée du pouce : « Ajouter une photo », « Ouvrir la discussion ». Un seul par écran, en bas à droite, à `space-16` des bords et de la navigation basse |
+
+- Le flottant est l'action principale de son écran : pas d'autre Bouton principal à côté. Une action de liste (« Ajouter une convocation ») est le « + » de l'en-tête, jamais un flottant.
+- La fin du contenu lui laisse sa place, pour qu'il ne couvre jamais la dernière ligne.
+
+<!-- exemple bouton:ronds -->
+
 Une **largeur pleine** (le Bouton occupe toute la largeur de son conteneur) sert dans l'app, en pied de formulaire ; ce n'est pas une variante, mais une mise en page.
 
 <!-- exemple bouton:app -->
@@ -94,6 +125,10 @@ Une **largeur pleine** (le Bouton occupe toute la largeur de son conteneur) sert
 
 <!-- exemple bouton:etats -->
 
+**Présent et Absent** : à l'appui, « Présent » souligne son libellé et « Absent » passe à `error-tint`. Désactivés, ils prennent le désactivé commun, sans ombre. Pendant l'envoi, le Bouton pressé est en chargement et l'autre désactivé.
+
+**Les Boutons ronds** : à l'appui, celui de l'en-tête passe à `theme-tint`, et le flottant, qui n'a pas de libellé à souligner, reçoit le voile `chrome-veil`. Le relief ne change pas.
+
 **Sur le chrome**, le repos a un filet et un libellé `on-chrome`, sans fond ; le survol et l'appui posent le voile clair de la [Barre latérale](barre-laterale.md) ; le focus se voit par le contre-anneau `focus-backing`.
 
 Le principal reste lisible sous tout Thème : `on-chrome` est l'encre que la règle de dérivation pose sur `chrome` (4,5:1 au moins, ADR 0004), et un Thème sans couleur foncée prend le chrome de repli. Le désactivé est exempt de contraste (WCAG 1.4.3) ; il tient quand même 4,5:1, et la bordure tiretée le distingue sans la couleur.
@@ -105,7 +140,7 @@ Le principal reste lisible sous tout Thème : `on-chrome` est l'encre que la rè
 - **Désactivé** : à éviter quand on peut expliquer. Un Bouton d'envoi reste actif, et l'envoi montre les erreurs des Champs ; un Bouton désactivé laisse la personne sans savoir pourquoi. Il sert quand l'action est impossible pour une raison visible à côté (« Ajouter le Club », tant que la recherche de doublons tourne).
 - **Pointeur** : la cible fait au moins `target-pointer` (24 px) ; le Bouton standard du web fait `control-height` (40 px), le compact `control-height-compact` (32 px).
 - **Toucher** : dans l'app, au moins `target-touch` (48 × 48 dp), par le dessin ou par une zone élargie (`touch-target-too-small`) ; jamais `shrinkWrap` avec `Size.zero`.
-- **Mouvement** : l'indicateur tourne en continu tant que l'action dure, puis s'arrête ; sous le mouvement réduit, il ne tourne pas, et seule la zone d'annonce dit le chargement. Le fond change en `duration-fast` au survol et à l'appui. Aucune transition de taille, aucun relief, aucun rebond.
+- **Mouvement** : l'indicateur tourne en continu tant que l'action dure, puis s'arrête ; sous le mouvement réduit, il ne tourne pas, et seule la zone d'annonce dit le chargement. Le fond change en `duration-fast` au survol et à l'appui. Aucune transition de taille, aucun relief qui change, aucun rebond : un Bouton à ombre dure ne s'enfonce pas.
 
 <!-- exemple bouton:chargement -->
 
@@ -113,7 +148,7 @@ Le principal reste lisible sous tout Thème : `on-chrome` est l'encre que la rè
 
 ## Rédaction
 
-- **Règle** · Reflex · relecture `button-label` : le libellé dit un verbe à l'infinitif et son objet (« Ajouter un Club », « Marquer comme faite », « Envoyer la convocation »), jamais « OK », « Valider », « Oui » ni « Confirmer » seuls.
+- **Règle** · Reflex · relecture `button-label` : le libellé dit un verbe à l'infinitif et son objet (« Ajouter un Club », « Marquer comme faite », « Envoyer la convocation »), jamais « OK », « Valider », « Oui » ni « Confirmer » seuls. « Présent » et « Absent » font exception : la ligne au-dessus dit pour qui l'on répond.
 - **Règle** · Reflex · relecture `exclamation-mark` : aucun point d'exclamation dans un libellé.
 - **Règle** · Floor · lint `uppercase-in-source` : le libellé s'écrit en casse normale dans la source ; le Bouton n'est jamais en capitales.
 - **Règle** · Floor · lint `icon-button-without-name` : un Bouton d'icône a pour nom un verbe et son objet (« Fermer la fiche », « Ouvrir les actions de A.S. Port-Lavande »).
@@ -126,6 +161,8 @@ Le principal reste lisible sous tout Thème : `on-chrome` est l'encre que la rè
 **Critères RGAA** (4.1.2) : 3.2, 3.3, 7.1, 7.3, 10.7, 11.9 ; pour la cible, le critère 2.5.8 de WCAG 2.2.
 
 - **Rôle et nom** : `button` natif (ou `link` sur un `<a href>`), nommé par son libellé ; un Bouton d'icône par `aria-label` (web), `tooltip` ou `Semantics(label:)` (Flutter). L'icône est `aria-hidden="true"` (`ExcludeSemantics` dans Flutter) : le nom vient du Bouton, jamais de l'icône.
+- **Réponse** : « Absent » et « Présent » sont dans un groupe (`role="group"`, `Semantics(container: true)`) nommé par la ligne qui les précède (« Convocation pour Gabriel Bertrand ») : avec deux enfants convoqués, on sait pour qui l'on répond. Après la réponse, le focus va à « Modifier mon choix ».
+- **Bouton rond** : son nom dit le verbe et l'objet, et le nombre de son [Compteur](compteur.md) (« Ouvrir les notifications, 12 nouvelles »).
 - **Bascule** : un Bouton qui reste enfoncé (un filtre) porte `aria-pressed` et garde le même libellé dans les deux états.
 - **Chargement** : la zone `role="status"` existe dès le premier rendu, pour que le lecteur d'écran la suive (WCAG 4.1.3) ; `aria-disabled` plutôt que `disabled`, pour que le focus ne se perde pas pendant l'envoi.
 - **Désactivé** : `disabled` natif (hors de l'ordre de tabulation) ; la raison se lit à côté, jamais dans une infobulle seule. Un Bouton pressé en série, qui arrive en butée sous le doigt (le recadrage d'un [Envoi de fichier](envoi-de-fichier.md)), porte `aria-disabled` à la place, avec le même aspect, pour garder le focus.
@@ -147,6 +184,11 @@ Le principal reste lisible sous tout Thème : `on-chrome` est l'encre que la rè
 | `error` | danger, repos | `surface` | 4,5:1 | 8,11:1 | oui |
 | `error` | danger, survol | `error-tint` | 4,5:1 | 6,23:1 | oui |
 | `on-chrome` | sur le chrome, libellé et filet | `chrome` | 4,5:1 | 8,13:1 | oui |
+| `surface` | Présent, repos | `success` | 4,5:1 | 7,58:1 | oui |
+| `error` | Absent, repos | `surface` | 4,5:1 | 8,11:1 | oui |
+| `text` | rond de l'en-tête, icône | `surface` | 3:1 | 17,33:1 | oui |
+| `text` | rond de l'en-tête, appui | `theme-tint` | 3:1 | 14,35:1 | oui |
+| `on-chrome` | rond flottant, icône | `chrome` | 3:1 | 8,13:1 | oui |
 | `text-muted` | désactivé | `background` | 4,5:1 | 5,56:1 | oui |
 | `field-border` | désactivé, bordure tiretée | `background` | 3:1 | 3,23:1 | oui |
 | `focus` | focus, sur la carte | `surface` | 3:1 | 17,33:1 | oui |
@@ -161,12 +203,14 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 - **À éviter** · Finish · relecture `two-filled-buttons` : deux Boutons principaux côte à côte, comme « Marquer comme faite » et « Ajouter un Club » dans la même vue.
 - **À faire** · Floor · lint `icon-button-without-name` : nommer le Bouton d'icône des actions d'une ligne « Ouvrir les actions de FC Exemple ».
 - **À éviter** · Reflex · relecture `accent-is-rare` : un Bouton à l'accent du Club.
-- **À éviter** · Floor · relecture `one-color-one-subject` : un Bouton à une Couleur de sujet, comme le vert pour enregistrer.
+- **À éviter** · Floor · relecture `one-color-one-subject` : un Bouton à une Couleur de sujet, comme le vert pour enregistrer ; « Présent » et « Absent », dans l'app, sont les seuls.
+- **À éviter** · Reflex · relecture `hard-shadow-misused` : l'ombre dure sous un Bouton secondaire de l'app, comme sous ses boutons blancs d'aujourd'hui.
+- **À faire** · Reflex · relecture : le « + » rond de l'en-tête pour créer, et non un grand Bouton en tête de liste.
 - **À éviter** · Reflex · relecture `grey-button` : un secondaire gris, ou blanc à filet gris, qu'on prend pour un Bouton désactivé.
 - **À faire** · Reflex · relecture `button-or-link` : un Lien, et non un Bouton, pour le nom d'un Club qui ouvre sa fiche.
 - **À éviter** · Floor · relecture `fake-success` : un Bouton qui affiche « Envoyé » avant la réponse du serveur.
 - **À éviter** · Floor · test `touch-target-too-small` : un Bouton de l'app réduit sous 48 × 48 dp par `shrinkWrap` et `Size.zero`.
-- **À éviter** · Reflex · relecture `soft-relief-misused` : le relief doux sous un Bouton, même au survol.
+- **À éviter** · Reflex · relecture `soft-relief-misused` : le relief doux sous un Bouton posé dans la page, même au survol.
 
 ## Jetons consommés
 
@@ -178,12 +222,18 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | `theme-tint` | `#e1e7ff` | le fond du secondaire |
 | `theme-tint-strong` | `#cad7fc` | le survol et l'appui du secondaire |
 | `colored-text` | `#004aad` | le libellé du secondaire et du discret |
-| `text` | `#15191e` | l'icône du bouton Fermer |
-| `surface` | `#fcfdfe` | le fond du danger |
+| `text` | `#15191e` | l'icône du bouton Fermer et des ronds de l'en-tête |
+| `surface` | `#fcfdfe` | le fond du danger, d'« Absent » et des ronds de l'en-tête ; le libellé de « Présent » |
+| `success` | `#0f5f3a` | le fond de « Présent », dans l'app |
+| `line` | `#dde2e7` | le contour d'« Absent » |
+| `shadow-hard` | `2px 3px 0 0 #aeb8c3` | l'ombre d'« Absent » |
+| `shadow-hard-success` | `2px 3px 0 0 #083420` | l'ombre de « Présent » |
+| `shadow-soft` | `0 1px 2px 0 rgba(21, 25, 30, 0.05), 0 3px 10px 0 rgba(21, 25, 30, 0.07)` | le relief des Boutons ronds de l'app |
+| `chrome-veil` | `rgba(255, 255, 255, 0.08)` | l'appui du rond flottant |
 | `background` | `#eef1f4` | le fond du désactivé |
 | `field-border` | `#7a8796` | la bordure tiretée du désactivé |
-| `error` | `#96184f` | le filet et le libellé du danger |
-| `error-tint` | `#ffd4e9` | le survol du danger |
+| `error` | `#96184f` | le filet et le libellé du danger ; le libellé d'« Absent » |
+| `error-tint` | `#ffd4e9` | le survol du danger, l'appui d'« Absent » |
 | `text-muted` | `#56616e` | le libellé du désactivé |
 | `focus` | `#15191e` | l'anneau de focus |
 | `focus-backing` | `#ffffff` | le contre-anneau de focus |
@@ -193,7 +243,11 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | `font-weight-semibold` | 600 | le libellé |
 | `font-size-body-dense` | 14 px | le libellé |
 | `line-height-body-dense` | 20 px | le libellé |
+| `font-display` | `"Fjalla One", sans-serif` | le libellé de « Présent » et d'« Absent » |
+| `font-size-title-3` | 19 px | le même |
+| `line-height-title-3` | 24 px | le même |
 | `radius-control` | 4 px | l'arrondi |
+| `radius-full` | 9999 px | les Boutons ronds de l'app |
 | `space-8` | 8 px | l'écart entre l'icône et le libellé |
 | `space-12` | 12 px | la marge horizontale en compact |
 | `space-16` | 16 px | la marge horizontale en standard |
@@ -208,14 +262,25 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 
 | Plateforme | Nom | Où vit le code | Élément |
 |---|---|---|---|
-| Flutter | `WSButton` | le code partagé des Applications (`webisport/lib/core/widgets/`) ; `webisport_design` ne livre aucun widget (ADR 0011), seulement le `ThemeData` | `FilledButton` (principal), `FilledButton.tonal` (secondaire), `OutlinedButton` (danger, sur le chrome), `TextButton` (discret), habillés par le `ThemeData` du paquet ; `IconButton` pour le Bouton d'icône |
+| Flutter | `WSButton` | le code partagé des Applications (`webisport/lib/core/widgets/`) ; `webisport_design` ne livre aucun widget (ADR 0011), seulement le `ThemeData` | `FilledButton` (principal), `OutlinedButton` (secondaire), `TextButton` (discret), habillés par le `ThemeData` du paquet ; danger et sur le chrome, un `OutlinedButton` dont le widget pose le fond et le filet ; `IconButton` pour le Bouton d'icône ; `WSAnswerButtons` pour la réponse, dont chaque Bouton est un `TextButton` dans un `DecoratedBox` à l'ombre ; `WSRoundButton` pour les ronds, le flottant dans le `floatingActionButton` du `Scaffold`, `elevation: 0` et `WsTokens.shadowSoft` autour |
 | PHP | `.ws-button`, avec `.ws-button--secondary`, `--quiet`, `--danger`, `--on-chrome`, `--compact`, `--icon`, et `--close` pour le bouton Fermer | le plugin : le rendu dans `include/dashboard/components/` (`Webisport_Dashboard_Actions::button`), la feuille du tableau de bord pour les styles | `<button type="button">` natif, `<a href>` pour ouvrir la page où l'action commence |
 | React | `<Button>` | Webigestion (le paquet ne livre aucun Composant React, ADR 0011) | `<button>` natif (ADR 0013) ; l'ouverture d'une page passe par la prop `render`, qui reçoit le `<a>` ou le lien du routeur |
 
-Le `ThemeData` de `webisport_design` habille déjà les boutons de Material en `radius-control` et `target-touch`, avec un secondaire encore en filet : le widget de l'app pose lui-même le fond `theme-tint` et le libellé `colored-text` du secondaire, et le libellé en DM Sans demi-gras à `font-size-body-dense`, et non en Fjalla One (voir les conventions).
+Le `ThemeData` de `webisport_design` habille les boutons de Material : `radius-control`, `target-touch`, le libellé en DM Sans demi-gras à `font-size-body-dense`, le principal au chrome, le secondaire à `theme-tint` sans filet, le discret en `colored-text`, et le fond et le libellé du désactivé. Le widget de l'app ajoute ce que Material ne sait pas faire : la bordure tiretée du désactivé, l'anneau de focus double et le libellé souligné. `FilledButton.tonal` ne s'emploie pas : Material lui donne le thème de `FilledButton`, donc le chrome.
+
+### Les icônes par plateforme
+
+| Plateforme | Material Symbols Rounded | Glyphes métier |
+|---|---|---|
+| Flutter | le paquet pub [`material_symbols_icons`](https://pub.dev/packages/material_symbols_icons), à une version épinglée par l'app : `Icon(Symbols.close_rounded, weight: 400)`, et `fill: 1` pour l'état actif. Toujours la forme `_rounded`, jamais `Icons.` | `WsGlyphs` de `webisport_design`, des chemins SVG : `SvgPicture.asset(WsGlyphs.convocation)`, et `WsGlyphs.convocationFilled` pour l'état actif, par `flutter_svg`, que l'app a déjà ; la couleur par `colorFilter` |
+| PHP, React | un SVG par icône, copié de Google Fonts, au contour, en 20 px, graisse 400 | les SVG de `icones/` dans `@webisport/design`, `<nom>.svg` et `<nom>-plein.svg` |
+
+Une icône est décorative : `SvgPicture` porte `excludeFromSemantics: true` (`missing-alt`), et le nom vient du Bouton ou du libellé. Un `Icon` sans `semanticLabel` est déjà muet. Les SVG de `WsGlyphs` prennent la taille de l'icône qu'ils côtoient, 20 ou 24 px.
 
 ## Migration
 
 Le Bouton remplace `WhiteButton`, `GreenButton`, `WSTheme.filledButton*` (`filledButtonPrimaryStyle`, `filledButtonSecondaryStyle`, `filledButtonWhiteStyle`), `textButtonLinkStype` quand il déclenche une action, les `FilledButton` bruts de l'app, les `.webisport-btn*` et `.wsa-btn` du tableau de bord, `render_button` et `render_icon_button` (remplacés par `Webisport_Dashboard_Actions::button`). Sa largeur pleine remplace `.webisport-btn-block`.
 
 Disparaissent à la migration : les variantes `warning`, `success`, `info` et `outline-*` du tableau de bord (une couleur d'état ne fait pas une action), `GreenButton` et `WhiteButton` (le principal est au chrome, le secondaire à la Teinte du Thème).
+
+Dans l'app, la réponse remplace les deux icônes sans mot de `convocation_controls_presence.dart` et d'`evenement_controls_presence.dart`. Le rond flottant remplace les `FloatingActionButton` ronds à la couleur vive ; un `FloatingActionButton.extended`, qui porte un libellé, devient le « + » de l'en-tête ou un Bouton dans la page.
