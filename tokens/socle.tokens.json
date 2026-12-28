@@ -363,6 +363,146 @@
         }
       }
     },
+    "partner-link-call": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0824, 0.502, 0.2392],
+        "alpha": 1,
+        "hex": "#15803d"
+      },
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "l’app publiée (Applications club-house, partner_action_presentation.dart), « Appeler » ; gardé par Victor, 28/12/2026"
+        }
+      }
+    },
+    "partner-link-email": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1137, 0.3059, 0.8471],
+        "alpha": 1,
+        "hex": "#1d4ed8"
+      },
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "l’app publiée (Applications club-house, partner_action_presentation.dart), « Écrire » ; gardé par Victor, 28/12/2026"
+        }
+      }
+    },
+    "partner-link-directions": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.7608, 0.2549, 0.0471],
+        "alpha": 1,
+        "hex": "#c2410c"
+      },
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "l’app publiée (Applications club-house, partner_action_presentation.dart), « Itinéraire » ; gardé par Victor, 28/12/2026"
+        }
+      }
+    },
+    "partner-link-facebook": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0196, 0.4431, 0.9255],
+        "alpha": 1,
+        "hex": "#0571ec"
+      },
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "l’app publiée (Applications club-house, partner_action_presentation.dart), Facebook : #1877f2 (4,15:1 sur une Carte), foncé à teinte HCT égale jusqu’à 4,5:1 ; gardé par Victor, 28/12/2026"
+        }
+      }
+    },
+    "partner-link-instagram": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.8431, 0.2118, 0.3412],
+        "alpha": 1,
+        "hex": "#d73657"
+      },
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "l’app publiée (Applications club-house, partner_action_presentation.dart), Instagram : #e4405f (3,96:1 sur une Carte), foncé à teinte HCT égale jusqu’à 4,5:1 ; gardé par Victor, 28/12/2026"
+        }
+      }
+    },
+    "partner-link-linkedin": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0392, 0.4, 0.7608],
+        "alpha": 1,
+        "hex": "#0a66c2"
+      },
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "l’app publiée (Applications club-house, partner_action_presentation.dart), LinkedIn ; gardé par Victor, 28/12/2026"
+        }
+      }
+    },
+    "partner-link-youtube": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9255, 0.0, 0.0],
+        "alpha": 1,
+        "hex": "#ec0000"
+      },
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "l’app publiée (Applications club-house, partner_action_presentation.dart), YouTube : #ff0000 (3,92:1 sur une Carte), foncé à teinte HCT égale jusqu’à 4,5:1 ; gardé par Victor, 28/12/2026"
+        }
+      }
+    },
+    "partner-link-tiktok": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0667, 0.0667, 0.0667],
+        "alpha": 1,
+        "hex": "#111111"
+      },
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "l’app publiée (Applications club-house, partner_action_presentation.dart), TikTok ; gardé par Victor, 28/12/2026"
+        }
+      }
+    },
+    "partner-link-x": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0667, 0.0667, 0.0667],
+        "alpha": 1,
+        "hex": "#111111"
+      },
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "l’app publiée (Applications club-house, partner_action_presentation.dart), X ; gardé par Victor, 28/12/2026"
+        }
+      }
+    },
+    "partner-link-other": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.4863, 0.2275, 0.9294],
+        "alpha": 1,
+        "hex": "#7c3aed"
+      },
+      "$extensions": {
+        "fr.webisport.design": {
+          "source": "l’app publiée (Applications club-house, partner_action_presentation.dart), un autre lien ; gardé par Victor, 28/12/2026"
+        }
+      }
+    },
     "success": {
       "$type": "color",
       "$value": {

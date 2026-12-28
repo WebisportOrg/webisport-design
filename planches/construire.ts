@@ -328,6 +328,19 @@ const TAGS = [
 ]
 const tag = (role: string, text: string) =>
   `<span class="etiquette" style="color:var(--ws-${role});background:var(--ws-${role}-tint)">${text}</span>`
+/** Les liens d'un partenaire : le rôle et son mot, comme l'app l'écrit. */
+const PARTNER_LINKS = [
+  { role: 'partner-link-call', word: 'Appeler' },
+  { role: 'partner-link-email', word: 'Écrire' },
+  { role: 'partner-link-directions', word: 'Itinéraire' },
+  { role: 'partner-link-facebook', word: 'Facebook' },
+  { role: 'partner-link-instagram', word: 'Instagram' },
+  { role: 'partner-link-linkedin', word: 'LinkedIn' },
+  { role: 'partner-link-youtube', word: 'YouTube' },
+  { role: 'partner-link-tiktok', word: 'TikTok' },
+  { role: 'partner-link-x', word: 'X' },
+  { role: 'partner-link-other', word: 'Notre carte' },
+]
 const neutralTag = (text: string) =>
   `<span class="etiquette" style="color:var(--ws-text);background:var(--ws-background)">${text}</span>`
 
@@ -360,6 +373,10 @@ function colorBoard(c: Context): string {
     const [ink, tint] = [c.css(role), c.css(`${role}-tint`)]
     return `<tr><td><code>${role}</code></td><td>${tag(role, example)}</td><td><span class="pastille" style="background:${tint}"></span> <span class="hex">${tint}</span></td><td><span class="pastille" style="background:${ink}"></span> <span class="hex">${ink}</span></td><td class="num">${ratio(ink, tint)}</td></tr>`
   }).join('\n')
+  const partnerLinks = PARTNER_LINKS.map(({ role, word }) => {
+    const ink = c.css(role)
+    return `<tr><td><code>${role}</code></td><td><span class="bouton" style="background:var(--ws-surface);border:1px solid var(--ws-line);color:var(--ws-${role})">${word}</span></td><td><span class="pastille" style="background:${ink}"></span> <span class="hex">${ink}</span></td><td class="num">${ratio(ink, c.css('surface'))}</td></tr>`
+  }).join('\n')
   const reds = byTheme(
     c,
     (t) => `<p style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0">
@@ -385,6 +402,11 @@ ${subjects}
 <div class="panneau"><table><thead><tr><th>Rôle</th><th>Emploi</th><th>Fond</th><th>Encre</th><th>Encre sur fond</th></tr></thead><tbody>
 <tr><td>neutre</td><td>${neutralTag('Joueur')}</td><td><span class="pastille" style="background:${screenBackground}"></span> <span class="hex">${screenBackground}</span></td><td><span class="pastille" style="background:${c.css('text')}"></span> <span class="hex">${c.css('text')}</span></td><td class="num">${ratio(c.css('text'), screenBackground)}</td></tr>
 ${tags}
+</tbody></table></div>
+<h2>Les liens d'un partenaire</h2>
+<p class="note">Dans l'app, sur la fiche d'un partenaire et nulle part ailleurs : la couleur qu'on connaît à chaque lien, pour le logo et le mot, sur <code>surface</code> seulement. Le site du partenaire prend <code>colored-text</code>.</p>
+<div class="panneau"><table><thead><tr><th>Rôle</th><th>Emploi</th><th>Encre</th><th>Sur la Carte</th></tr></thead><tbody>
+${partnerLinks}
 </tbody></table></div>
 <h2>L'erreur face aux couleurs du Club</h2>
 <p class="note">Récit 42 : l'erreur s'écarte du rouge <code>#da1212</code> et des rouges des Clubs. En haut l'erreur du Socle, dessous les deux couleurs saisies du Thème.</p>

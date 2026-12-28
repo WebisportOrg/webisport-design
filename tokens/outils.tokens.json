@@ -1161,6 +1161,176 @@
       }
     }
   },
+  "partner-link-call": {
+    "$type": "color",
+    "$value": "{color.partner-link-call}",
+    "$description": "Le lien « Appeler » d’un partenaire, icône et mot.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Ce lien, sur la fiche d’un partenaire de l’app, posé sur surface.",
+        "avoid": "Tout le reste : un autre lien, un état, un sujet, un classement, un fond.",
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "partner-link-email": {
+    "$type": "color",
+    "$value": "{color.partner-link-email}",
+    "$description": "Le lien « Écrire » d’un partenaire, icône et mot.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Ce lien, sur la fiche d’un partenaire de l’app, posé sur surface.",
+        "avoid": "Tout le reste : un autre lien, un état, un sujet, un classement, un fond.",
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "partner-link-directions": {
+    "$type": "color",
+    "$value": "{color.partner-link-directions}",
+    "$description": "Le lien « Itinéraire » d’un partenaire, icône et mot.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Ce lien, sur la fiche d’un partenaire de l’app, posé sur surface.",
+        "avoid": "Tout le reste : un autre lien, un état, un sujet, un classement, un fond.",
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "partner-link-facebook": {
+    "$type": "color",
+    "$value": "{color.partner-link-facebook}",
+    "$description": "Le lien Facebook d’un partenaire, logo et mot.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Ce lien, sur la fiche d’un partenaire de l’app, posé sur surface.",
+        "avoid": "Tout le reste : un autre lien, un état, un sujet, un classement, un fond.",
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "partner-link-instagram": {
+    "$type": "color",
+    "$value": "{color.partner-link-instagram}",
+    "$description": "Le lien Instagram d’un partenaire, logo et mot.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Ce lien, sur la fiche d’un partenaire de l’app, posé sur surface.",
+        "avoid": "Tout le reste : un autre lien, un état, un sujet, un classement, un fond.",
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "partner-link-linkedin": {
+    "$type": "color",
+    "$value": "{color.partner-link-linkedin}",
+    "$description": "Le lien LinkedIn d’un partenaire, logo et mot.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Ce lien, sur la fiche d’un partenaire de l’app, posé sur surface.",
+        "avoid": "Tout le reste : un autre lien, un état, un sujet, un classement, un fond.",
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "partner-link-youtube": {
+    "$type": "color",
+    "$value": "{color.partner-link-youtube}",
+    "$description": "Le lien YouTube d’un partenaire, logo et mot.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Ce lien, sur la fiche d’un partenaire de l’app, posé sur surface.",
+        "avoid": "Tout le reste : un autre lien, un état, un sujet, un classement, un fond.",
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "partner-link-tiktok": {
+    "$type": "color",
+    "$value": "{color.partner-link-tiktok}",
+    "$description": "Le lien TikTok d’un partenaire, logo et mot.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Ce lien, sur la fiche d’un partenaire de l’app, posé sur surface.",
+        "avoid": "Tout le reste : un autre lien, un état, un sujet, un classement, un fond.",
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "partner-link-x": {
+    "$type": "color",
+    "$value": "{color.partner-link-x}",
+    "$description": "Le lien X d’un partenaire, logo et mot.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Ce lien, sur la fiche d’un partenaire de l’app, posé sur surface.",
+        "avoid": "Tout le reste : un autre lien, un état, un sujet, un classement, un fond.",
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "partner-link-other": {
+    "$type": "color",
+    "$value": "{color.partner-link-other}",
+    "$description": "Un lien d’un partenaire que le Club nomme lui-même, icône et mot.",
+    "$extensions": {
+      "fr.webisport.design": {
+        "usage": "Ce lien, sur la fiche d’un partenaire de l’app, posé sur surface.",
+        "avoid": "Tout le reste : un autre lien, un état, un sujet, un classement, un fond.",
+        "contrast": [
+          {
+            "on": "surface",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
   "shadow-hard": {
     "$type": "shadow",
     "$value": "{shadow.hard}",

@@ -101,6 +101,16 @@
   --ws-post-purple: #8338ec;
   --ws-post-yellow: #e9c46a;
   --ws-post-blue: #264653;
+  --ws-partner-link-call: #15803d;
+  --ws-partner-link-email: #1d4ed8;
+  --ws-partner-link-directions: #c2410c;
+  --ws-partner-link-facebook: #0571ec;
+  --ws-partner-link-instagram: #d73657;
+  --ws-partner-link-linkedin: #0a66c2;
+  --ws-partner-link-youtube: #ec0000;
+  --ws-partner-link-tiktok: #111111;
+  --ws-partner-link-x: #111111;
+  --ws-partner-link-other: #7c3aed;
   --ws-shadow-hard: 2px 3px 0 0 #aeb8c3;
   --ws-shadow-hard-success: 2px 3px 0 0 #083420;
   --ws-shadow-soft: 0 1px 2px 0 rgba(21, 25, 30, 0.05), 0 3px 10px 0 rgba(21, 25, 30, 0.07);

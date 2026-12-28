@@ -103,6 +103,16 @@
   --color-post-purple: var(--ws-post-purple);
   --color-post-yellow: var(--ws-post-yellow);
   --color-post-blue: var(--ws-post-blue);
+  --color-partner-link-call: var(--ws-partner-link-call);
+  --color-partner-link-email: var(--ws-partner-link-email);
+  --color-partner-link-directions: var(--ws-partner-link-directions);
+  --color-partner-link-facebook: var(--ws-partner-link-facebook);
+  --color-partner-link-instagram: var(--ws-partner-link-instagram);
+  --color-partner-link-linkedin: var(--ws-partner-link-linkedin);
+  --color-partner-link-youtube: var(--ws-partner-link-youtube);
+  --color-partner-link-tiktok: var(--ws-partner-link-tiktok);
+  --color-partner-link-x: var(--ws-partner-link-x);
+  --color-partner-link-other: var(--ws-partner-link-other);
   --shadow-hard: var(--ws-shadow-hard);
   --shadow-hard-success: var(--ws-shadow-hard-success);
   --shadow-soft: var(--ws-shadow-soft);

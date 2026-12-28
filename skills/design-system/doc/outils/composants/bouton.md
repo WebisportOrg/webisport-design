@@ -16,7 +16,7 @@ Le Bouton déclenche une action sur l'écran où l'on est : enregistrer, ajouter
 - **Une action principale par vue** : le Bouton principal, en aplat de chrome. Les autres actions sont secondaires (à la Teinte du Thème) ou discrètes (en texte dérivé). Aucun Bouton n'est à l'accent (`accent-is-rare`) : sous un Thème jaune, chaque action porterait la couleur la plus voyante du Club (ADR 0012).
 - **Aucun Bouton n'est gris** (`grey-button`) : le gris ne dit que le désactivé, et ce qui se clique porte la couleur du Club.
 - **Une seule réponse a ses couleurs** : « Présent » et « Absent », dans l'app, à une convocation ou à un entraînement ([ci-dessous](#la-réponse-à-une-convocation-dans-lapp)).
-- **Un Bouton agit, un Lien mène ailleurs** (`button-or-link`). Une fiche, un autre écran, un site web, un numéro à appeler est un [Lien](lien.md) souligné : le nom d'un Club dans « Ma journée », « Voir toutes les Inscriptions », « Ouvrir la Demo ». Une navigation prend l'allure d'un Bouton dans deux cas : celle qui ouvre la page où l'action commence (« Ajouter un licencié », qui ouvre son formulaire) et, dans l'app seulement, « Voir plus » sur la ligne d'un [Titre de section](titre-de-section.md). Ce Bouton se rend sur un `<a href>` et garde le rôle `link`.
+- **Un Bouton agit, un Lien mène ailleurs** (`button-or-link`). Une fiche, un autre écran, un site web, un numéro à appeler est un [Lien](lien.md) souligné : le nom d'un Club dans « Ma journée », « Voir toutes les Inscriptions », « Ouvrir la Demo ». Une navigation prend l'allure d'un Bouton dans trois cas : celle qui ouvre la page où l'action commence (« Ajouter un licencié », qui ouvre son formulaire) et, dans l'app seulement, « Voir plus » sur la ligne d'un [Titre de section](titre-de-section.md) et les [liens d'un partenaire](#les-liens-dun-partenaire-dans-lapp). Ce Bouton se rend sur un `<a href>` et garde le rôle `link`.
 - **Une action destructrice** prend la variante danger, et passe par une [Confirmation](confirmation.md) si elle ne se défait pas.
 - **Un réglage qui prend effet tout de suite** est un [Interrupteur](interrupteur.md), pas un Bouton qui bascule. Un filtre qui bascule (une [Carte de chiffres](carte-de-chiffres.md) compacte, une Puce de filtre) garde la Fiche de son Composant.
 - **Une liste d'actions secondaires** sur une ligne de Table va dans un [Menu](menu.md), derrière un Bouton « Actions » ; le geste attendu de la ligne garde son Bouton à côté (Fiche [Table](table.md)).
@@ -95,6 +95,18 @@ La réponse à une convocation ou à un entraînement est le geste le plus fréq
 <!-- exemple bouton:reponse -->
 
 <!-- exemple bouton:reponse-a-essayer -->
+
+### Les liens d'un partenaire, dans l'app
+
+Sur la fiche d'un partenaire, « Appeler », « Itinéraire », Facebook et les autres liens utiles sont des Boutons, chacun à la couleur qu'on lui connaît (Fondation [Couleur](../../socle/fondations/couleur.md#les-liens-dun-partenaire)). **Ces couleurs ne servent qu'à ces liens** ; l'action principale du partenaire (« Visiter le site ») reste le Bouton principal, au chrome.
+
+| Fond | Contour | Libellé, icône ou logo | Ombre |
+|---|---|---|---|
+| `surface` | 1 px `line` | le `partner-link-*` du lien ; `colored-text` pour le site du partenaire, `text-muted` pour un réseau sans couleur | aucune |
+
+- **Le fond ne change jamais** : à l'appui, le libellé se souligne. Sur la Teinte du Thème, plusieurs de ces couleurs passeraient sous 4,5:1.
+- **Le logo et le mot**, toujours les deux, de la même couleur. Le logo d'un réseau est tracé par l'app, puisque Material Symbols Rounded n'en a pas ; il est décoratif.
+- **Le rôle est `link`** : chacun ouvre une autre app ou un site.
 
 ### Les Boutons ronds de l'app
 
@@ -205,7 +217,7 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 - **À éviter** · Finish · relecture `two-filled-buttons` : deux Boutons principaux côte à côte, comme « Marquer comme faite » et « Ajouter un Club » dans la même vue.
 - **À faire** · Floor · lint `icon-button-without-name` : nommer le Bouton d'icône des actions d'une ligne « Ouvrir les actions de FC Exemple ».
 - **À éviter** · Reflex · relecture `accent-is-rare` : un Bouton à l'accent du Club.
-- **À éviter** · Floor · relecture `one-color-one-subject` : un Bouton à une Couleur de sujet, comme le vert pour enregistrer ; « Présent » et « Absent », dans l'app, sont les seuls.
+- **À éviter** · Floor · relecture `one-color-one-subject` : un Bouton à une Couleur de sujet, comme le vert pour enregistrer ; « Présent » et « Absent », dans l'app, sont les seuls. Les couleurs des liens d'un partenaire ne sont pas des Couleurs de sujet.
 - **À éviter** · Reflex · relecture `hard-shadow-misused` : l'ombre dure sous un Bouton secondaire de l'app, comme sous ses boutons blancs d'aujourd'hui.
 - **À faire** · Reflex · relecture : le « + » rond de l'en-tête pour créer, et non un grand Bouton en tête de liste.
 - **À éviter** · Reflex · relecture `grey-button` : un secondaire gris, ou blanc à filet gris, qu'on prend pour un Bouton désactivé.
@@ -237,6 +249,16 @@ Les ratios sont calculés sous le Thème Webisport ; sous le Thème d'un Club, `
 | `error` | `#96184f` | le filet et le libellé du danger ; le libellé d'« Absent » |
 | `error-tint` | `#ffd4e9` | le survol du danger, l'appui d'« Absent » |
 | `text-muted` | `#56616e` | le libellé du désactivé |
+| `partner-link-call` | `#15803d` | le lien d'un partenaire : « Appeler » |
+| `partner-link-email` | `#1d4ed8` | le lien d'un partenaire : « Écrire » |
+| `partner-link-directions` | `#c2410c` | le lien d'un partenaire : « Itinéraire » |
+| `partner-link-facebook` | `#0571ec` | le lien d'un partenaire : Facebook |
+| `partner-link-instagram` | `#d73657` | le lien d'un partenaire : Instagram |
+| `partner-link-linkedin` | `#0a66c2` | le lien d'un partenaire : LinkedIn |
+| `partner-link-youtube` | `#ec0000` | le lien d'un partenaire : YouTube |
+| `partner-link-tiktok` | `#111111` | le lien d'un partenaire : TikTok |
+| `partner-link-x` | `#111111` | le lien d'un partenaire : X |
+| `partner-link-other` | `#7c3aed` | le lien d'un partenaire : un autre lien |
 | `focus` | `#15191e` | l'anneau de focus |
 | `focus-backing` | `#ffffff` | le contre-anneau de focus |
 | `focus-width` | 2 px | l'épaisseur de l'anneau |
