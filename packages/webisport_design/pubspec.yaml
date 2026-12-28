@@ -3,7 +3,7 @@
 # `pnpm design:tokens` ; le `ThemeData` est écrit à la main. Aucun widget.
 name: webisport_design
 description: Le design system Webisport pour Flutter, constantes générées, ThemeData, formats de nombre, règle des deux lettres, encre d'une Étiquette et glyphes métier.
-version: 0.16.0
+version: 0.17.0
 publish_to: none
 
 environment:
