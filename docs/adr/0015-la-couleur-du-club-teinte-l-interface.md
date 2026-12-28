@@ -55,6 +55,8 @@ Un Club bleu approche du violet, un Club vert du succès, un Club rouge de l'err
 
 **Les fonds des publications ([#99](https://github.com/WebisportOrg/webisport-design/issues/99), décembre 2026).** L'auteur d'une publication choisit son fond parmi sept couleurs, que l'app écrivait dans son code. Elles restent, et le Socle les fournit. C'est un choix qui ne dit rien, comme la couleur qu'un Club donne à une Étiquette : ni une Couleur de sujet, ni un état. L'encre se choisit de la même façon.
 
+**Les liens d'un partenaire (décidé par Victor le 28/12/2026).** Dans l'app publiée, la fiche d'un partenaire donne à chaque lien, logo et mot, la couleur qu'on lui connaît : Facebook, Instagram, « Appeler », « Itinéraire », les autres réseaux. Passés à `colored-text`, ils se confondaient. Victor les garde, **pour les liens d'un partenaire et rien d'autre**. Le Socle les fournit (`partner-link-*`), fixes sous tout Thème. Elles ne disent ni un sujet ni un état. Facebook, Instagram et YouTube foncent, à teinte égale, juste assez pour que le mot tienne 4,5:1 sur une Carte ; les autres ne changent pas. Écartés : `colored-text` partout ; la couleur sur le seul logo, qui aurait gardé les teintes exactes des marques mais perdu le mot coloré.
+
 ## Les Étiquettes
 
 Une Étiquette est neutre ou prend une des quatre teintes de classement, fixes et sans signification :

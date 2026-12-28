@@ -170,6 +170,26 @@ abstract final class WsTokens {
   static const Color postYellow = Color(0xFFE9C46A);
   /// Le fond « Bleu » d’une publication, choisi par son auteur.
   static const Color postBlue = Color(0xFF264653);
+  /// Le lien « Appeler » d’un partenaire, icône et mot.
+  static const Color partnerLinkCall = Color(0xFF15803D);
+  /// Le lien « Écrire » d’un partenaire, icône et mot.
+  static const Color partnerLinkEmail = Color(0xFF1D4ED8);
+  /// Le lien « Itinéraire » d’un partenaire, icône et mot.
+  static const Color partnerLinkDirections = Color(0xFFC2410C);
+  /// Le lien Facebook d’un partenaire, logo et mot.
+  static const Color partnerLinkFacebook = Color(0xFF0571EC);
+  /// Le lien Instagram d’un partenaire, logo et mot.
+  static const Color partnerLinkInstagram = Color(0xFFD73657);
+  /// Le lien LinkedIn d’un partenaire, logo et mot.
+  static const Color partnerLinkLinkedin = Color(0xFF0A66C2);
+  /// Le lien YouTube d’un partenaire, logo et mot.
+  static const Color partnerLinkYoutube = Color(0xFFEC0000);
+  /// Le lien TikTok d’un partenaire, logo et mot.
+  static const Color partnerLinkTiktok = Color(0xFF111111);
+  /// Le lien X d’un partenaire, logo et mot.
+  static const Color partnerLinkX = Color(0xFF111111);
+  /// Un lien d’un partenaire que le Club nomme lui-même, icône et mot.
+  static const Color partnerLinkOther = Color(0xFF7C3AED);
   /// L’ombre dure décalée de 2/3, sans flou (Signature 2).
   static const BoxShadow shadowHard = BoxShadow(color: Color(0xFFAEB8C3), offset: Offset(2, 3), blurRadius: 0, spreadRadius: 0);
   /// L’ombre dure sous le Bouton « Présent », d’un vert plus foncé que son aplat.

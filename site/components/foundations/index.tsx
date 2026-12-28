@@ -31,6 +31,7 @@ const FAMILIES: Record<string, Visual> = {
   'couleur-focus': { Visual: ColorSwatches, replaces: true },
   'couleur-sujets': { Visual: Subjects, replaces: true },
   'couleur-classement': { Visual: ColorSwatches, replaces: true },
+  'couleur-liens-partenaire': { Visual: ColorSwatches, replaces: true },
   'typographie-familles': { Visual: Families, replaces: true },
   'typographie-outils': { Visual: ToolSizes, replaces: true },
   'typographie-interlignes': { Visual: LineHeights, replaces: true },

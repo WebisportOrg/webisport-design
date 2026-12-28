@@ -8,7 +8,7 @@ resume: Les couleurs du Socle (identité Webisport, encres, neutres, cinq Couleu
 
 ## Rôle
 
-La Couleur fixe toutes les valeurs brutes de couleur de Webisport : les deux couleurs de l'identité et leur variante foncée, deux encres, une rampe de neutres légèrement bleutés, le chrome de repli, cinq Couleurs de sujet en trois valeurs chacune, quatre teintes de classement et les sept fonds des publications. Une Gamme n'en crée aucune : elle les choisit par des rôles (`background`, `surface`, `text`, `line`, `error`…), écrits dans la source des jetons avec leur usage, ce qu'il faut éviter et leurs paires de contraste.
+La Couleur fixe toutes les valeurs brutes de couleur de Webisport : les deux couleurs de l'identité et leur variante foncée, deux encres, une rampe de neutres légèrement bleutés, le chrome de repli, cinq Couleurs de sujet en trois valeurs chacune, quatre teintes de classement, les sept fonds des publications et les dix couleurs des liens d'un partenaire. Une Gamme n'en crée aucune : elle les choisit par des rôles (`background`, `surface`, `text`, `line`, `error`…), écrits dans la source des jetons avec leur usage, ce qu'il faut éviter et leurs paires de contraste.
 
 Deux principes (ADR 0015 et 0016) :
 
@@ -226,6 +226,31 @@ L'auteur d'une publication de l'app peut lui donner un fond, parmi sept noms (#9
 - **Ils ne servent qu'à ce fond** : ni Carte, ni Bouton, ni bandeau. Le bord vif de la publication reste à `theme-mark`.
 - Un nom inconnu prend « Blanc ».
 
+### Les liens d'un partenaire
+
+Sur la fiche d'un partenaire, dans l'app, chaque lien garde la couleur qu'on lui connaît, le logo ou l'icône comme le mot : le bleu de Facebook, le rose d'Instagram, le vert d'« Appeler ». Décidé par Victor le 28/12/2026 : ses utilisateurs repèrent un lien à sa couleur avant de le lire.
+
+<!-- jetons:debut couleur-liens-partenaire -->
+| Jeton | Valeur | Emploi | Provenance |
+|---|---|---|---|
+| `color.partner-link-call` | `#15803d` | « Appeler » | l'app publiée |
+| `color.partner-link-email` | `#1d4ed8` | « Écrire » | l'app publiée |
+| `color.partner-link-directions` | `#c2410c` | « Itinéraire » | l'app publiée |
+| `color.partner-link-facebook` | `#0571ec` | Facebook | l'app publiée : `#1877f2`, 4,15:1 sur une Carte, foncé |
+| `color.partner-link-instagram` | `#d73657` | Instagram | l'app publiée : `#e4405f`, 3,96:1 sur une Carte, foncé |
+| `color.partner-link-linkedin` | `#0a66c2` | LinkedIn | l'app publiée |
+| `color.partner-link-youtube` | `#ec0000` | YouTube | l'app publiée : `#ff0000`, 3,92:1 sur une Carte, foncé |
+| `color.partner-link-tiktok` | `#111111` | TikTok | l'app publiée |
+| `color.partner-link-x` | `#111111` | X | l'app publiée |
+| `color.partner-link-other` | `#7c3aed` | un autre lien, que le Club nomme lui-même | l'app publiée |
+<!-- jetons:fin -->
+
+- **Les liens d'un partenaire, et rien d'autre.** Un autre lien de l'app prend `colored-text`, même vers Facebook ou un numéro à appeler ; un Bouton, un Statut, une Étiquette ou un fond n'en prennent jamais une.
+- **Ces couleurs ne disent ni un sujet ni un état** (`one-color-one-subject`) : le vert d'« Appeler » n'est pas « reçu », le rouge de YouTube n'est pas une erreur. Le mot est toujours écrit à côté du logo.
+- **Sur `surface` seulement**, au repos comme à l'appui : sur le fond de l'écran ou sur la Teinte du Thème, plusieurs passent sous 4,5:1. La forme de ces liens est dans la Fiche Bouton des Outils.
+- **Deux liens n'ont pas de couleur fixe** : le site du partenaire prend la couleur du Club, `colored-text`, et un réseau que cette table ne nomme pas prend `text-muted`.
+- **Trois teintes sont plus foncées que celles de la marque**, parce que le mot n'y tenait pas 4,5:1 : Facebook, Instagram et YouTube. Elles gardent leur teinte et ne descendent que jusqu'au seuil.
+
 ## Accessibilité
 
 **Critères RGAA** (4.1.2) : 3.1 (information par la couleur seule), 3.2 (contraste du texte), 3.3 (contraste des composants et éléments graphiques).
@@ -263,6 +288,16 @@ Les seuils : 4,5:1 pour un texte, 3:1 pour un texte de 24 px ou de 18,5 px gras 
 | `color.tag-indigo` | `color.tag-indigo-tint` | 4,5:1 | 7,28:1 | oui |
 | `color.tag-teal` | `color.tag-teal-tint` | 4,5:1 | 6,63:1 | oui |
 | `color.tag-sand` | `color.tag-sand-tint` | 4,5:1 | 7,23:1 | oui |
+| `color.partner-link-call` | `color.neutral.0` | 4,5:1 | 4,92:1 | oui |
+| `color.partner-link-email` | `color.neutral.0` | 4,5:1 | 6,58:1 | oui |
+| `color.partner-link-directions` | `color.neutral.0` | 4,5:1 | 5,08:1 | oui |
+| `color.partner-link-facebook` | `color.neutral.0` | 4,5:1 | 4,50:1 | oui |
+| `color.partner-link-instagram` | `color.neutral.0` | 4,5:1 | 4,52:1 | oui |
+| `color.partner-link-linkedin` | `color.neutral.0` | 4,5:1 | 5,58:1 | oui |
+| `color.partner-link-youtube` | `color.neutral.0` | 4,5:1 | 4,51:1 | oui |
+| `color.partner-link-tiktok` | `color.neutral.0` | 4,5:1 | 18,54:1 | oui |
+| `color.partner-link-x` | `color.neutral.0` | 4,5:1 | 18,54:1 | oui |
+| `color.partner-link-other` | `color.neutral.0` | 4,5:1 | 5,59:1 | oui |
 | `color.neutral.500` | `color.neutral.0` | 3:1 | 3,59:1 | oui |
 | `color.neutral.500` | `color.neutral.100` | 3:1 | 3,23:1 | oui |
 | `color.focus` | `color.neutral.100` | 3:1 | 15,57:1 | oui |

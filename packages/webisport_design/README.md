@@ -17,6 +17,8 @@ Le relief doux est `WsTokens.shadowSoft`, une liste de deux `BoxShadow` à donne
 
 `inkOn(color)` rend l'encre d'une Étiquette dont le Club a choisi la couleur (secteur d'un partenaire, catégorie du wiki) : le blanc, l'encre foncée ou le noir pur, la première qui tient 4,5:1 (Fiche Étiquette). Sans couleur, l'Étiquette est neutre et ne l'appelle pas. Elle sert aussi sur les sept fonds qu'un auteur donne à sa publication, `WsTokens.postWhite`, `postRed`, `postBlack`, `postGreen`, `postPurple`, `postYellow` et `postBlue` (Fondation Couleur) : l'app traduit le nom enregistré par l'API (« Vert ») en l'une d'elles.
 
+**Les liens d'un partenaire** ont leurs couleurs fixes, pour le logo et le mot : `WsTokens.partnerLinkCall`, `partnerLinkEmail`, `partnerLinkDirections`, `partnerLinkFacebook`, `partnerLinkInstagram`, `partnerLinkLinkedin`, `partnerLinkYoutube`, `partnerLinkTiktok`, `partnerLinkX` et `partnerLinkOther`. Elles se posent sur `WsTokens.surface`, et ne servent qu'à la fiche d'un partenaire (Fondation Couleur). Le site du partenaire prend `WsBrand.coloredText`, un réseau sans couleur `WsTokens.textMuted`.
+
 **Les polices** s'emploient par `WsTokens.fontDisplay` et `WsTokens.fontText`, qui portent déjà le préfixe `packages/webisport_design/` sous lequel Flutter les enregistre dans une app : ne pas ajouter `package:` au `TextStyle`, ni écrire « DM Sans » à la main, qui donnerait la police du téléphone sans erreur.
 
 **Les glyphes métier** (maillot, terrain, convocation, classement, résultats, score, cône, joueur) sont des SVG, au contour et en plein pour l'état actif ; `WsGlyphs` en donne les chemins. Les autres icônes sont Material Symbols Rounded, que l'app tire de `material_symbols_icons`.
